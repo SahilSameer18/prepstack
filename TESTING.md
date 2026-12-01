@@ -1,3 +1,26 @@
+## Notes and My Plan dropdown reliability — 1 Dec 2026
+
+Reproduced on the deployed site before editing: opening the Notes subject select after scrolling detached both sticky sidebars and placed the menu above the viewport. In the phone Sections drawer the select reported open but its portal was outside the native modal, leaving its options hidden/inert. The two copies also reused notes-subject, producing the accessible name Subject Subject. The public builder's five initial selects opened/closed at mobile width; no claim was made that every mobile dropdown was broken.
+
+Fix: shared SelectField resolves its containing dialog when opening and portals there, otherwise retaining the ordinary body portal. The existing pointer/touch toggle logic remains. The scroll-lock CSS retains horizontal clip/vertical visible overflow while Radix continues suppressing background wheel/touch events; it no longer creates a scroll container around the sticky sidebars. SectionList uses useId for each label/control pair. No dependency or application backend change is needed. The disposable browser fixture now seeds OS and DBMS so its actual switcher is exercised; no live seed was run.
+
+| Final check | Result |
+|---|---|
+| Focused browser regressions | 3/3 passed, 28.8 seconds. Desktop scrolled Notes, mobile Notes with actual synthesized touch, and all six builder selects across goal variants. |
+| Full planner browser suite | 28/28 passed, 3.3 minutes. Includes the new dropdown tests plus saved-plan pace/dialog controls, nested navigation, reviews, learning practice, custom tasks, history and recovery. |
+| Full server | 1,190 tests in 225 suites passed; no failures/skips/cancellations; 277.8 seconds. |
+| Full client | 218 tests in 17 files passed. |
+| Lint/build/SEO | ESLint and production build/prerender passed; 101 pages, 91 indexable URLs, zero SEO warnings. Existing large-chunk advisory remains. |
+| Visual recheck | Local Chrome desktop Notes after scrolling, mobile Notes drawer after scrolling and successful subject navigation, plus mobile My Plan sheet options. Menus remain visible and contained. |
+| Direct-pointer scroll check | Opening the scrolled desktop subject select at its visible screen coordinates preserved scrollY. Automated regression also checks page width, scroll position and menu bounds. |
+| Static design detector | One advisory for the existing decorative grid background in index.css; outside this functional fix. No new design was introduced. |
+
+The permanent regressions are in the existing client/e2e/study-plan.spec.js. They check unique IDs, exact accessible name, native-dialog containment, pointer hit-testing, second-tap dismissal, keyboard opening, Escape leaving the drawer open, restored trigger focus, subject navigation, menu bounds and page overflow. Screenshots/traces/logs live in ignored .tmp/dropdown-* paths; no new standalone project test or audit file was introduced.
+
+Initial failures and corrections: the first body override clipped both axes, which caused a vertical scroll jump; retaining vertical visible overflow fixed it. Initial browser selectors attempted to find a trigger by its accessible name while Radix deliberately hid it from accessibility navigation during an open menu; open-state trigger selectors were used for the second tap and position measurement. The role selector test was corrected to the actual label Choose your role roadmap. Focused and final full browser runs passed after those corrections. An initial visual-check navigation reached a stopped disposable server; the owned local fixture/Vite servers were restarted before rechecking. Client/Vite/Chrome checks used approved execution outside the sandbox because of its existing config-access restriction.
+
+This is local Chromium verification, with 1440 x 900 desktop and 390 x 844 mobile regression viewports plus existing phone tests. Touch was synthesized by Chrome; physical phones, mobile Safari/Firefox and production deployment remain unverified. Earlier full browser results below are historical. No production environment, user records, real AI/email/Google login or live content was changed. README feature descriptions did not need changes for this behavior repair.
+
 ## Remaining My Plan audit repairs — 23 Nov 2026
 
 The three findings in the historical audit below are repaired. The initial reproduction reran the unchanged 482-case matrix: 84 temporary-capacity failures, 14 locked-part ordering failures and six mixed-field evidence failures. The final replay passed all 482 cases, including all 104 previously failing cases.

@@ -2,6 +2,111 @@ import { test, expect } from "@playwright/test";
 
 const API = "http://localhost:3100";
 
+test('dropdown regression: scrolled Notes keeps sticky sidebars, menu placement and keyboard focus', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/notes/os');
+  const subject = page.getByRole('combobox', { name: 'Subject', exact: true });
+  await expect(subject).toBeVisible();
+  await page.mouse.wheel(0, 1800);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(700);
+  const before = await subject.boundingBox();
+  const position = await page.evaluate(() => ({ y: scrollY, width: document.documentElement.clientWidth }));
+  await subject.click();
+  const menu = page.getByRole('listbox');
+  await expect(menu).toBeVisible();
+  const box = await menu.boundingBox();
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(900);
+  const openTrigger = page.locator('[role="combobox"][aria-expanded="true"]');
+  expect(Math.abs((await openTrigger.boundingBox()).y - before.y)).toBeLessThan(2);
+  expect(await page.evaluate(() => document.documentElement.clientWidth)).toBe(position.width);
+  expect(Math.abs(await page.evaluate(() => scrollY) - position.y)).toBeLessThan(2);
+  await page.screenshot({ path: '../.tmp/dropdown-notes-desktop.png' });
+  await menu.press('Escape');
+  await expect(menu).toHaveCount(0);
+  await expect(subject).toBeFocused();
+  await subject.press('ArrowDown');
+  await expect(menu).toBeVisible();
+  await page.getByRole('option', { name: 'Database Management Systems', exact: true }).click();
+  await expect(page).toHaveURL(/\/notes\/dbms$/);
+  await assertFits(page);
+});
+
+test.describe('dropdown regression: mobile touch', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('Notes subject options stay inside the modal and work before and after scrolling', async ({ page }) => {
+    await page.goto('/notes/os');
+    for (const scrolled of [false, true]) {
+      await expect(page.getByRole('button', { name: 'Sections', exact: true })).toBeVisible();
+      if (scrolled) {
+        await page.mouse.wheel(0, 1200);
+        await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
+      }
+      await page.getByRole('button', { name: 'Sections', exact: true }).tap();
+      const drawer = page.getByRole('dialog', { name: 'Sections', exact: true });
+      const subject = drawer.getByRole('combobox', { name: 'Subject', exact: true });
+      await expect(subject).toHaveCount(1);
+      expect(await page.locator('[id]').evaluateAll(elements => {
+        const ids = elements.map(element => element.id);
+        return ids.filter((id, index) => ids.indexOf(id) !== index);
+      })).toEqual([]);
+      await subject.tap();
+      const menu = page.getByRole('listbox');
+      await expect(menu).toBeVisible();
+      expect(await menu.evaluate(element => !!element.closest('dialog[open]'))).toBe(true);
+      expect(await menu.evaluate(element => {
+        const box = element.getBoundingClientRect();
+        return element.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      })).toBe(true);
+      await page.screenshot({ path: `../.tmp/dropdown-notes-mobile-${scrolled ? 'scrolled' : 'top'}.png` });
+      await page.locator('[role="combobox"][aria-expanded="true"]').tap();
+      await expect(menu).toHaveCount(0);
+      await expect(drawer).toBeVisible();
+      await subject.press('ArrowDown');
+      await expect(menu).toBeVisible();
+      await menu.press('Escape');
+      await expect(menu).toHaveCount(0);
+      await expect(drawer).toBeVisible();
+      await expect(subject).toBeFocused();
+      await subject.tap();
+      const next = scrolled ? 'Operating Systems' : 'Database Management Systems';
+      await page.getByRole('option', { name: next, exact: true }).tap();
+      await expect(drawer).toHaveCount(0);
+      await expect(page).toHaveURL(scrolled ? /\/notes\/os$/ : /\/notes\/dbms$/);
+      await assertFits(page);
+    }
+  });
+
+  test('My Plan builder selects support touch toggle, selection and keyboard dismissal', async ({ page }) => {
+    await page.goto('/my-plan');
+    for (const name of ['What are you preparing for?', 'Weekly rest day', 'How do you like to study?',
+      'How fast do you solve problems?', 'Choose a DSA sheet']) {
+      const trigger = page.getByRole('combobox', { name, exact: true });
+      await trigger.tap();
+      const menu = page.getByRole('listbox');
+      await expect(menu).toBeVisible();
+      const box = await menu.boundingBox();
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height).toBeLessThanOrEqual(844);
+      await page.locator('[role="combobox"][aria-expanded="true"]').tap();
+      await expect(menu).toHaveCount(0);
+      await trigger.press('ArrowDown');
+      await expect(menu).toBeVisible();
+      await menu.press('Escape');
+      await expect(trigger).toBeFocused();
+    }
+    await page.getByRole('combobox', { name: 'What are you preparing for?', exact: true }).tap();
+    await page.getByRole('option', { name: 'Switch to a developer role', exact: true }).tap();
+    const roadmap = page.getByRole('combobox', { name: 'Choose your role roadmap', exact: true });
+    await expect(roadmap).toBeVisible();
+    await roadmap.tap();
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await page.getByRole('listbox').press('Escape');
+    await assertFits(page);
+  });
+});
+
 test('Phase 1: oversized public previews explain the limit before login or save', async ({page}) => {
   await page.setViewportSize({width:375,height:812});
   const privateCalls = [];

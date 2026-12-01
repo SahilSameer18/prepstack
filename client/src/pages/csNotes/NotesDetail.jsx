@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { CaretLeft, CaretRight, ChatCircle, Check, CheckCircle, Clock, Flag, Info, List, Warning } from "@phosphor-icons/react";
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useNotes, useNotesSummary } from '../../hooks/useNotes';
@@ -231,22 +231,23 @@ const ReviewedSection = ({ section }) => {
 // slideId: the desktop list and the phone drawer each slide their own highlight
 const SectionList = ({ subject, subjectTitle, sections, activeId, onPick, slideId }) => {
   const navigate = useNavigate();
+  const subjectId = useId();
   const calm = useReducedMotion();
   const summary = useNotesSummary();
   const subjects = summary ? Object.values(summary) : [];
   return (
     <div className="text-left">
-      <label htmlFor="notes-subject" className="mb-1.5 block font-code text-xs uppercase tracking-[0.14em] text-muted">Subject</label>
+      <label htmlFor={subjectId} className="mb-1.5 block font-code text-xs uppercase tracking-[0.14em] text-muted">Subject</label>
       {subjects.length > 1 ? (
         <SelectField
-          id="notes-subject"
+          id={subjectId}
           value={subject}
           options={subjects.map((s) => ({ value: s.subjectSlug, label: s.subject || s.subjectSlug }))}
           onValueChange={(v) => { onPick?.(); navigate(`/notes/${v}`); }}
           className="!bg-card font-semibold"
         />
       ) : (
-        <p id="notes-subject" className="min-h-[44px] content-center text-sm font-semibold text-fg">{subjectTitle}</p>
+        <p id={subjectId} className="min-h-[44px] content-center text-sm font-semibold text-fg">{subjectTitle}</p>
       )}
       <p className="mb-2 mt-5 font-code text-xs uppercase tracking-[0.14em] text-muted">{sections.length} sections</p>
       <nav aria-label="Sections">

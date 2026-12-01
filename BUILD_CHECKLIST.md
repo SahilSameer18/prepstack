@@ -1,10 +1,12 @@
 # PrepStack build checklist
 
-The order of work, from now on. **Tick a box (`[x]`) when a feature is finished, tested, and the owner has the `git add` and commit commands.** The owner decides the order; an agent recommends and asks before changing it. Status and details: `PROJECT_STATUS.md`. Last updated 23 Nov 2026.
+The order of work, from now on. **Tick a box (`[x]`) when a feature is finished, tested, and the owner has the `git add` and commit commands.** The owner decides the order; an agent recommends and asks before changing it. Status and details: `PROJECT_STATUS.md`. Last updated 1 Dec 2026.
 
 Items marked **optional** are the owner's call: whether and when. Sections 1 to 8 are the committed order, apart from those. Sections 9 to 17 are later work from the existing plans: each starts only when the owner says so, and may be reordered.
 
 ## Done
+
+- [x] Dropdown reliability (1 Dec 2026): dialog-aware menus, stable scrolled Notes sidebars and unique subject labels. Desktop/mobile visual recheck, all 28 browser flows, server/client tests, build/lint/SEO passed. Local changes await deployment; see TESTING.md.
 
 - [x] Remaining My Plan audit repairs (23 Nov 2026): actual remaining-day capacity, chronological pending split labels and activity-specific learning evidence. All 104 failing cases pass; permanent regressions, earlier/fresh scenarios and full checks are recorded in TESTING.md. DebugLab is next.
 

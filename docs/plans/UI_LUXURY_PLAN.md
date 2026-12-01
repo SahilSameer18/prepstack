@@ -1,5 +1,8 @@
 # UI luxury plan: from "polished template" to "ours" (planned 21 Nov 2026; revised the same day)
 
+**Dropdown reliability, 1 Dec 2026:** fixed the scrolled Notes subject menu and mobile drawer interaction. Shared SelectField portals into its containing native dialog when present; scroll locking preserves the body's normal overflow so sticky sidebars keep their viewport anchor. Desktop and phone subject controls now have unique IDs. Verified: three targeted dropdown regressions and the full 28-flow browser suite, including synthesized Chrome touch taps, selection, second-tap close, keyboard/Escape/focus return, scrolled menu bounds, saved-plan dialogs and existing recovery flows; 1,190 server/218 client tests, lint, build and SEO passed. Visual recheck covered desktop scrolled Notes and mobile Notes/My Plan. Local verification only; production deployment and physical-device/Safari/Firefox checks were not performed. Details are in TESTING.md.
+
+
 Source: the honest audit of 21 Nov 2026 (overall 6.5 of 10 against "million dollar, futuristic, luxury, not generic"; distinctiveness 5, futuristic 4, luxury 5.5, typography 6, colour 6, cards 6.5), plus a second opinion from another agent that the owner pasted (adopted in part, see "Second opinion").
 
 ## Brand idea (owner, 21 Nov 2026): precise, calm, ambitious

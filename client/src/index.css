@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Radix blocks background wheel/touch events. Preserve the body's normal
+   overflow so locking does not create a scroll container around sticky sidebars. */
+html body[data-scroll-locked] {
+  overflow: clip visible !important;
+}
+
 /* Dropdown scroll locking must not move the page. The stable gutter already reserves the gap. */
 @supports (scrollbar-gutter: stable) {
   html {

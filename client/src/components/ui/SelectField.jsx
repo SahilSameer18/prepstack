@@ -14,9 +14,17 @@ export default function SelectField({
   ...triggerProps
 }) {
   const [open, setOpen] = useState(false);
+  const [portalContainer, setPortalContainer] = useState(undefined);
   const triggerRef = useRef(null);
   const wasOpenOnPointerDown = useRef(false);
   const selected = options.find((option) => String(option.value) === String(value));
+
+  function handleOpenChange(nextOpen) {
+    // A native modal makes everything outside it inert. Keep its menu inside
+    // that dialog so the options remain visible, focusable and tappable.
+    if (nextOpen) setPortalContainer(triggerRef.current?.closest('dialog') || undefined);
+    setOpen(nextOpen);
+  }
 
   // Remember the state at the start of a tap, before Radix handles mouse/touch opening.
   function handleTriggerPointerDown(event) {
@@ -35,7 +43,7 @@ export default function SelectField({
   return (
     <Select.Root
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={handleOpenChange}
       value={selected ? String(selected.value) : ''}
       onValueChange={onValueChange}
       disabled={disabled}
@@ -56,7 +64,7 @@ export default function SelectField({
         </Select.Icon>
       </Select.Trigger>
 
-      <Select.Portal>
+      <Select.Portal container={portalContainer}>
         <Select.Content
           position="popper"
           sideOffset={6}

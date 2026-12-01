@@ -9,8 +9,11 @@ async function start() {
   const app = await t.start();
   const { DSASheet, Notes } = t.getModels();
   await DSASheet.insertMany(sheets);
-  const data = require('../../src/modules/notes/content/os');
-  await Notes.create({ subject: data.subject, subjectSlug: 'os', sections: data.sections });
+  // Two subjects exercise the real subject switcher, including inside a drawer.
+  for (const slug of ['os', 'dbms']) {
+    const data = require('../../src/modules/notes/content/' + slug);
+    await Notes.create({ subject: data.subject, subjectSlug: slug, sections: data.sections });
+  }
   const fixture = express();
   fixture.use(express.json());
   const { planClock } = require('../../src/shared/calendar/clock');
