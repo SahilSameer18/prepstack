@@ -40,6 +40,11 @@ html body[data-scroll-locked] {
 
 /* ---------------- LEETCODE THEME ---------------- */
 
+/* Native dialogs trap focus; also keep wheel and touch scrolling off the page behind them. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;

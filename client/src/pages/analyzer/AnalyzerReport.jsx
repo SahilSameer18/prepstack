@@ -251,6 +251,12 @@ const AnalyzerReport = () => {
 
               {tab === "questions" && (
                 <>
+                  {!report.technicalQuestions?.length && !report.behavioralQuestions?.length && (
+                    <section>
+                      <p className="text-sm text-muted">No interview questions were included in this report.</p>
+                      <Link to="/behavioral" className="group mt-3 inline-flex min-h-[44px] items-center gap-2 font-display text-sm font-bold text-brand">Practise with Behavioral Prep <ArrowRight aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" /></Link>
+                    </section>
+                  )}
                   {report.technicalQuestions?.length > 0 && (
                     <section>
                       <h2 className={heading}>Technical questions</h2>

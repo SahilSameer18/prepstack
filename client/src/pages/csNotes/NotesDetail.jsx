@@ -160,7 +160,7 @@ const ReviewedSection = ({ section }) => {
   const { user, loading: authLoading } = useAuth();
   const [quizDone, setQuizDone] = useState(false);
   return (
-  <div className="space-y-14">
+  <div className="min-w-0 space-y-14 [overflow-wrap:anywhere]">
     <div className="space-y-3 text-fg-2 text-[17px] leading-[1.75] text-left">
       {section.overview.map((line, i) => <p key={i}>{line}</p>)}
     </div>
@@ -291,16 +291,13 @@ export default function NotesDetail() {
   const gate = useLoadingGate(loading);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  // Keep the article still beneath the modal and close it when the desktop list takes over.
+  // Native dialogs share the document scroll lock in index.css; only the breakpoint is local.
   useEffect(() => {
     if (!isSidebarOpen) return undefined;
-    const previousOverflow = document.body.style.overflow;
     const desktop = window.matchMedia('(min-width: 1024px)');
     const closeOnDesktop = () => { if (desktop.matches) setIsSidebarOpen(false); };
-    document.body.style.overflow = 'hidden';
     desktop.addEventListener('change', closeOnDesktop);
     return () => {
-      document.body.style.overflow = previousOverflow;
       desktop.removeEventListener('change', closeOnDesktop);
     };
   }, [isSidebarOpen]);

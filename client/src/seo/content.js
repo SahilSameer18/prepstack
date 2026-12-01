@@ -323,73 +323,73 @@ export default {
   },
   {
    "id": "hld-case-url-shortener",
-   "title": "\"Case Study: URL Shortener\"",
+   "title": "Case Study: URL Shortener",
    "readMinutes": 10,
    "description": "A URL shortener is a small problem with real choices inside it. This note builds one design from stated assumptions, not \"the\" answer."
   },
   {
    "id": "hld-case-rate-limiter",
-   "title": "\"Case Study: Distributed Rate Limiter\"",
+   "title": "Case Study: Distributed Rate Limiter",
    "readMinutes": 10,
    "description": "A rate limiter protects an API from overload and from one noisy caller. With one server it is a counter. With many servers the hard part is that the count must…"
   },
   {
    "id": "hld-case-key-value-store",
-   "title": "\"Case Study: Distributed Key-Value Store\"",
+   "title": "Case Study: Distributed Key-Value Store",
    "readMinutes": 10,
    "description": "A key-value store must keep working when machines fail. This note builds one design from stated assumptions, close to the Dynamo paper, and says where it…"
   },
   {
    "id": "hld-case-chat",
-   "title": "\"Case Study: Chat System\"",
+   "title": "Case Study: Chat System",
    "readMinutes": 10,
    "description": "A chat system looks easy until messages must arrive in the right order, once, even when a phone is off. This note builds one design from stated assumptions…"
   },
   {
    "id": "hld-case-notifications",
-   "title": "\"Case Study: Notification Service\"",
+   "title": "Case Study: Notification Service",
    "readMinutes": 10,
    "description": "A notification service must handle sudden bursts, mixed urgency, and providers that fail. A push is a pop-up message an app sends to a phone."
   },
   {
    "id": "hld-case-news-feed",
-   "title": "\"Case Study: News Feed\"",
+   "title": "Case Study: News Feed",
    "readMinutes": 10,
    "description": "A news feed is read far more often than it is written, so the question is when to do the work: when someone posts, or when someone opens the app."
   },
   {
    "id": "hld-case-file-storage",
-   "title": "\"Case Study: File Storage and Sync\"",
+   "title": "Case Study: File Storage and Sync",
    "readMinutes": 10,
    "description": "A file storage and sync service keeps a user's files safe in the cloud and the same on every device. This note builds one reasonable design from stated…"
   },
   {
    "id": "hld-case-video-streaming",
-   "title": "\"Case Study: Video Streaming\"",
+   "title": "Case Study: Video Streaming",
    "readMinutes": 9,
    "description": "A video streaming service lets people upload videos and watch them without long waits, on fast and slow connections."
   },
   {
    "id": "hld-case-ride-sharing",
-   "title": "\"Case Study: Ride Sharing\"",
+   "title": "Case Study: Ride Sharing",
    "readMinutes": 9,
    "description": "A ride-sharing service shows nearby drivers to a rider and gives each ride request to one driver. This note builds one reasonable design from stated…"
   },
   {
    "id": "hld-case-web-crawler",
-   "title": "\"Case Study: Web Crawler\"",
+   "title": "Case Study: Web Crawler",
    "readMinutes": 10,
    "description": "A web crawler feeds a search index. It must be fast, yet never overload one site and never add the same URL twice. This design rests on made-up assumptions."
   },
   {
    "id": "hld-case-ticket-booking",
-   "title": "\"Case Study: Ticket Booking\"",
+   "title": "Case Study: Ticket Booking",
    "readMinutes": 10,
    "description": "A ticket site sells a fixed number of seats, and many people want the same ones at the same second. The central trade-off is correctness against speed: one…"
   },
   {
    "id": "hld-case-top-k-counting",
-   "title": "\"Case Study: Top-K and Click Counting\"",
+   "title": "Case Study: Top-K and Click Counting",
    "readMinutes": 10,
    "description": "Many servers see a stream of events, and a dashboard must show the top K items of the last hour. The central trade-off is exactness against memory: counting…"
   }

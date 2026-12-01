@@ -47,6 +47,11 @@ test.describe('dropdown regression: mobile touch', () => {
       const drawer = page.getByRole('dialog', { name: 'Sections', exact: true });
       const subject = drawer.getByRole('combobox', { name: 'Subject', exact: true });
       await expect(subject).toHaveCount(1);
+      // Backdrop scrolling must leave the article still, including while a nested select is open.
+      const articleY = await page.evaluate(() => scrollY);
+      await page.mouse.move(385, 500);
+      await page.mouse.wheel(0, 700);
+      await expect.poll(() => page.evaluate(() => scrollY)).toBe(articleY);
       expect(await page.locator('[id]').evaluateAll(elements => {
         const ids = elements.map(element => element.id);
         return ids.filter((id, index) => ids.indexOf(id) !== index);
@@ -54,6 +59,9 @@ test.describe('dropdown regression: mobile touch', () => {
       await subject.tap();
       const menu = page.getByRole('listbox');
       await expect(menu).toBeVisible();
+      await page.mouse.move(385, 500);
+      await page.mouse.wheel(0, 700);
+      await expect.poll(() => page.evaluate(() => scrollY)).toBe(articleY);
       expect(await menu.evaluate(element => !!element.closest('dialog[open]'))).toBe(true);
       expect(await menu.evaluate(element => {
         const box = element.getBoundingClientRect();
@@ -154,6 +162,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Recovery phase 2: personal clock, a two-week pause and returning from a sprint', async ({ page }) => {
+  test.setTimeout(120000); // Several previews, saves and full-page captures make this a longer journey.
   await page.request.post(API + '/__test/clock', { data: { now: '2026-11-16T19:00:00Z' } });
   const { plan, body } = await createPlan(page);
   await page.setViewportSize({ width: 375, height: 812 });

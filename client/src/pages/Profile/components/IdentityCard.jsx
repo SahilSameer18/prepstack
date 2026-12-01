@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useId } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowsClockwise, Check, Copy, Envelope, FloppyDisk, User } from "@phosphor-icons/react";
 import toast from "react-hot-toast";
@@ -12,6 +12,7 @@ import { getDiceBearAvatar, PRESET_AVATARS } from "../../../utils/avatar";
 //      hero banner can preview the avatar live while the user edits. ──
 const IdentityCard = ({ profileForm, setProfileForm }) => {
   const { user, setUser } = useAuth();
+  const usernameId = useId();
   const [isSavingProfile, setIsSavingProfile] = useState(false);
   const [profileError, setProfileError] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -108,15 +109,16 @@ const IdentityCard = ({ profileForm, setProfileForm }) => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Username (Unique & Editable) */}
           <div className="space-y-1.5">
-            <label className="font-code text-xs uppercase tracking-[0.14em] text-muted">Username</label>
+            <label htmlFor={usernameId} className="font-code text-xs uppercase tracking-[0.14em] text-muted">Username</label>
             <div className="flex items-center gap-3 bg-card border border-ink/[0.14] focus-within:border-brand rounded-xl px-4 h-12 transition-colors">
               <User className="text-muted text-base shrink-0" />
               <input
+                id={usernameId}
                 type="text"
                 value={profileForm.username}
                 onChange={(e) => handleProfileChange("username", e.target.value)}
                 placeholder="Username"
-                className="w-full bg-transparent text-fg placeholder-faint outline-none text-sm font-ui font-medium"
+                className="min-w-0 w-full bg-transparent text-fg placeholder-faint outline-none text-sm font-ui font-medium"
                 required
                 minLength={4}
                 maxLength={30}
@@ -151,9 +153,9 @@ const IdentityCard = ({ profileForm, setProfileForm }) => {
         {/* Identicon Presets */}
         <div className="pt-4 border-t border-ink/[0.06] space-y-3">
           <div className="flex items-center justify-between">
-            <label className="font-code text-xs uppercase tracking-[0.14em] text-muted">
+            <p className="font-code text-xs uppercase tracking-[0.14em] text-muted">
               Avatar
-            </label>
+            </p>
             <button
               type="button"
               onClick={handleRandomizeAvatar}
@@ -163,7 +165,7 @@ const IdentityCard = ({ profileForm, setProfileForm }) => {
             </button>
           </div>
 
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div role="group" aria-label="Preset avatars" className="flex items-center gap-2.5 flex-wrap">
             {PRESET_AVATARS.map((preset) => {
               const avatarUrl = getDiceBearAvatar(preset.seed);
               const isSelected = profileForm.avatar === avatarUrl;
@@ -171,6 +173,7 @@ const IdentityCard = ({ profileForm, setProfileForm }) => {
                 <button
                   key={preset.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => handlePresetAvatar(preset.seed)}
                   className={`flex items-center gap-2 px-3 py-2 rounded-xl border transition-colors cursor-pointer min-h-[44px] ${
                     isSelected
@@ -178,7 +181,7 @@ const IdentityCard = ({ profileForm, setProfileForm }) => {
                       : "bg-card border-ink/[0.2] text-fg-3 hover:border-ink/[0.4] hover:text-fg"
                   }`}
                 >
-                  <img src={avatarUrl} alt={preset.label} className="w-6 h-6 rounded-lg bg-inset/40" />
+                  <img src={avatarUrl} alt="" className="w-6 h-6 rounded-lg bg-inset/40" />
                   <span className="text-xs font-ui font-medium">{preset.label}</span>
                 </button>
               );

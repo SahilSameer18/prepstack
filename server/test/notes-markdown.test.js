@@ -63,6 +63,16 @@ const sectionOf = (text, file = 'dbms-demo.md') => parseSection(text, file);
 const problems = (section) => checkNotesSubject('dbms', { subject: 'DBMS', sections: [section] });
 
 describe('parseSection: a good file', () => {
+  it('removes matching title delimiters without changing internal quotes or section IDs', () => {
+    for (const title of ['"Case Study: URL Shortener"', "'Case Study: URL Shortener'"]) {
+      const section = sectionOf(valid().replace('title: Demo', `title: ${title}`));
+      assert.equal(section.title, 'Case Study: URL Shortener');
+      assert.equal(section.id, 'dbms-demo');
+    }
+    for (const title of ['The "quoted" word', 'An unmatched "quote', '"Unmatched']) {
+      assert.equal(sectionOf(valid().replace('title: Demo', `title: ${title}`)).title, title);
+    }
+  });
   const s = sectionOf(valid());
   it('reads the header', () => {
     assert.equal(s.id, 'dbms-demo');

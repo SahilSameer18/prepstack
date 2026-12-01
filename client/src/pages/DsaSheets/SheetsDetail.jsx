@@ -270,7 +270,7 @@ const SheetsDetail = () => {
                   className="grid w-full cursor-pointer grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-5 text-left transition-colors hover:bg-ink/[0.02] sm:grid-cols-[40px_minmax(0,1fr)_150px_56px_24px]"
                 >
                   <span className="font-code text-sm text-muted">{String(index + 1).padStart(2, '0')}</span>
-                  <h2 className="truncate font-display text-lg font-bold tracking-tight text-fg sm:text-xl">{topic.title || topic.topic || `Topic ${index + 1}`}</h2>
+                  <h2 className="min-w-0 font-display text-lg font-bold tracking-tight text-fg [overflow-wrap:anywhere] sm:text-xl">{topic.title || topic.topic || `Topic ${index + 1}`}</h2>
                   {topicSolvedCount > 0
                     ? <ProgressMarks value={topicSolvedCount} total={topicTotal} max={12} label={`${topicPct}% of ${topic.title || topic.topic || 'this topic'} solved`} className="col-start-2 sm:col-start-auto" />
                     : <span aria-hidden="true" className="hidden sm:block" />}

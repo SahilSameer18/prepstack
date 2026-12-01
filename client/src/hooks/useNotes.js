@@ -13,7 +13,15 @@ export const useNotes = (subject) => {
         setError(null);
         // data.data is the actual payload from our API format: {success: true, data: { ... }}
         const response = await notesService.getNotesBySubject(subject);
-        setData(response.data);
+        // Older published sections can still contain the header's outer quote marks.
+        const notes = response.data;
+        setData({
+          ...notes,
+          sections: notes.sections.map((section) => ({
+            ...section,
+            title: section.title.replace(/^(["'])([\s\S]*)\1$/, '$2'),
+          })),
+        });
       } catch (err) {
         setError(err.response?.data?.message || err.message || 'Failed to fetch notes');
       } finally {

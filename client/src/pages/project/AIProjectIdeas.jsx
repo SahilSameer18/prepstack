@@ -153,7 +153,7 @@ const AIProjectIdeas = () => {
 
             <div role="group" aria-labelledby="level-label">
               <p id="level-label" className="mb-3 font-ui text-sm font-semibold text-fg">Difficulty</p>
-              <div className="grid grid-cols-3 gap-1 rounded-xl border border-ink/[0.1] p-1">
+              <div className="grid grid-cols-1 gap-1 rounded-xl border border-ink/[0.1] p-1 sm:grid-cols-3">
                 {complexities.map((c) => (
                   <button
                     key={c} type="button" aria-pressed={form.complexity === c}

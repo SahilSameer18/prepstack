@@ -6,6 +6,8 @@ Items marked **optional** are the owner's call: whether and when. Sections 1 to 
 
 ## Done
 
+- [x] Nine UI audit repairs (1 Dec 2026): readable mobile learning text, contained native dialogs, responsive controls, complete labels, accessible profile choices, auth recovery, report empty states and clean notes titles. All 56 browser journeys, 1,191 server/218 client tests, build/lint/SEO verified across main runs and targeted reruns; details and limits in TESTING.md. Ready for owner commit/deployment and outside review.
+
 - [x] Dropdown reliability (1 Dec 2026): dialog-aware menus, stable scrolled Notes sidebars and unique subject labels. Desktop/mobile visual recheck, all 28 browser flows, server/client tests, build/lint/SEO passed. Local changes await deployment; see TESTING.md.
 
 - [x] Remaining My Plan audit repairs (23 Nov 2026): actual remaining-day capacity, chronological pending split labels and activity-specific learning evidence. All 104 failing cases pass; permanent regressions, earlier/fresh scenarios and full checks are recorded in TESTING.md. DebugLab is next.

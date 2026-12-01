@@ -21,7 +21,7 @@ const Quiz = ({ quiz, onComplete, disabled = false }) => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6 [overflow-wrap:anywhere]">
       {quiz.map((q, i) => {
         const chosen = picks[i];
         const answered = chosen !== null;
@@ -46,7 +46,7 @@ const Quiz = ({ quiz, onComplete, disabled = false }) => {
                     } ${answered ? "cursor-default" : "cursor-pointer"}`}
                   >
                     <span className="font-ui font-bold text-xs mt-0.5 w-5 shrink-0 text-muted">{LETTERS[o]}</span>
-                    <span className="flex-1">{option}</span>
+                    <span className="min-w-0 flex-1">{option}</span>
                     {isRight && <motion.span className="mt-0.5 flex shrink-0 text-ok" initial={calm ? false : { scale: 0.5 }} animate={{ scale: 1 }} transition={{ type: "spring", duration: 0.3, bounce: 0.4 }}><Check weight="bold" aria-label="Correct answer" /></motion.span>}
                     {isWrongPick && <motion.span className="mt-0.5 flex shrink-0 text-bad" initial={calm ? false : { scale: 0.5 }} animate={{ scale: 1 }} transition={{ type: "spring", duration: 0.3, bounce: 0.25 }}><X weight="bold" aria-label="Your answer was wrong" /></motion.span>}
                   </button>

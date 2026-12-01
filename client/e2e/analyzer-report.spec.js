@@ -37,3 +37,10 @@ test("the report fits a phone screen", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   await page.screenshot({ path: "../.tmp/analyzer-report-mobile.png", fullPage: true });
 });
+
+test("a report without questions explains the empty state and offers practice", async ({ page }) => {
+  await openReport(page);
+  await page.getByRole('tab', { name: /Questions/ }).click();
+  await expect(page.getByText('No interview questions were included in this report.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Practise with Behavioral Prep' })).toHaveAttribute('href', '/behavioral');
+});

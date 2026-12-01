@@ -129,7 +129,9 @@ const parseSection = (source, fileName = 'section.md') => {
   const { head, body: rawBody, bodyStart } = splitFrontMatter(lines, fileName);
   // <!-- notes to the author --> are dropped, but the lines are kept (blank) so error line numbers stay right
   const body = rawBody.join('\n').replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, '')).split('\n');
-  const section = { id: head.id, title: head.title };
+  // Titles may use matching outer quotes; those delimiters are not display text.
+  const title = head.title?.replace(/^(["'])([\s\S]*)\1$/, '$2');
+  const section = { id: head.id, title };
   if (!section.id) fail(fileName, 'the header needs an id');
   if (!section.title) fail(fileName, 'the header needs a title');
   const expected = path.basename(fileName, '.md');

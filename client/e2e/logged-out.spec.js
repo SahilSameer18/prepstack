@@ -2,6 +2,40 @@ import { test, expect } from "@playwright/test";
 
 const API = "http://localhost:3100";
 
+test('long notes, quiz text and sheet headings stay readable across screen sizes', async ({ page }) => {
+  test.setTimeout(120000);
+  const widths = [320, 390, 768, 1366];
+  // Resize each loaded article instead of repeatedly fetching the same content.
+  for (const section of ['oops-pillars', 'oops-java-keywords', 'oops-solid-principles', 'oops-design-patterns']) {
+    await page.goto('/notes/oops/' + section);
+    await expect(page.locator('article').first()).toBeVisible();
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await page.locator('article p, #quiz + div p, [role="checkbox"]').evaluateAll(elements =>
+        elements.filter(element => element.scrollWidth > element.clientWidth + 2).map(element => element.textContent.slice(0, 60))
+      )).toEqual([]);
+    }
+  }
+  await page.goto('/dsa/blind-75');
+  await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.locator('button h2').evaluateAll(elements =>
+      elements.every(element => element.scrollWidth <= element.clientWidth + 2 && getComputedStyle(element).whiteSpace !== 'nowrap')
+    )).toBe(true);
+  }
+  // Existing deployments can still return titles published before the header parser fix.
+  await page.route('**/api/notes/hld', async route => {
+    const response = await route.fetch();
+    const json = await response.json();
+    const section = json.data.sections.find(section => section.id === 'hld-case-url-shortener');
+    section.title = '"Case Study: URL Shortener"';
+    await route.fulfill({ response, json });
+  });
+  await page.goto('/notes/hld/hld-case-url-shortener');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Case Study: URL Shortener');
+});
+
 // Sheets, notes, roadmaps and the behavioral guide are open to everyone. Signed out, a page must read normally, never ask the server for
 // personal data, and ask for an account only when the visitor tries to save something.
 const PERSONAL = /\/api\/(sheets\/[^/]+\/progress|problem-notes|plan|user|analyzer|projects|usage)/;

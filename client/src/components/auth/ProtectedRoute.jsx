@@ -6,19 +6,20 @@ import { PageErrorState } from "../ui/ErrorComponents";
 const ProtectedRoute = ({ children }) => {
   const { user, loading, authError, retrySession } = useAuth();
   const location = useLocation();
+  const returnTo = location.pathname + location.search + location.hash;
+  const loginPath = `/login?returnTo=${encodeURIComponent(returnTo)}`;
 
   if (loading) {
     return <PageLoader message="Verifying your session..." />;
   }
 
-  // The server could not be reached, so we do not know whether this person is signed in: ask again instead of sending them to log in.
+  // Keep retry available for temporary failures, with an explicit way to sign in again.
   if (!user && authError) {
-    return <PageErrorState message={authError} onRetry={retrySession} backTo="/" backLabel="Go Home" />;
+    return <PageErrorState message={authError} onRetry={retrySession} backTo={loginPath} backLabel="Sign in" />;
   }
 
   if (!user) {
-    const returnTo = location.pathname + location.search + location.hash;
-    return <Navigate to={`/login?returnTo=${encodeURIComponent(returnTo)}`} replace />;
+    return <Navigate to={loginPath} replace />;
   }
 
   return <div className="page-enter">{children}</div>;

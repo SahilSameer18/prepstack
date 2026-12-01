@@ -139,10 +139,37 @@ test("a signed-in person is not sent to log in when the server cannot be reached
   await page.goto("/dashboard");
   await expect(page.getByRole("heading", { name: "Can't reach the server" })).toBeVisible();
   await expect(page).not.toHaveURL(/\/login/);
+  await expect(page.getByRole('link', { name: 'Sign in', exact: true })).toHaveAttribute('href', '/login?returnTo=%2Fdashboard');
 
   await page.unroute(sessionCheck);
   await page.getByRole("button", { name: /try again/i }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(username);
+});
+
+test('small phones keep project choices, dashboard labels and profile controls usable', async ({ page }) => {
+  await signUp(page, 'ui_polish');
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/ai-projects');
+    const difficulty = page.getByRole('group', { name: 'Difficulty', exact: true });
+    await expect(difficulty).toBeVisible();
+    for (const level of ['Beginner', 'Intermediate', 'Advanced']) {
+      const choice = difficulty.getByRole('button', { name: level, exact: true });
+      await expect(choice).toBeVisible();
+      expect(await choice.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+    }
+    await page.goto('/dashboard');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await page.getByText('Solve one today to start', { exact: true }).evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+  }
+  await page.goto('/profile');
+  const username = page.getByLabel('Username', { exact: true });
+  await expect(username).toBeVisible();
+  const avatars = page.getByRole('group', { name: 'Preset avatars' });
+  const first = avatars.getByRole('button').first();
+  await first.click();
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  await expect(avatars.locator('[aria-pressed="true"]')).toHaveCount(1);
 });
 
 test("the home page and a new user's dashboard fit a phone", async ({ page }) => {

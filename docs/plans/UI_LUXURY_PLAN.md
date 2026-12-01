@@ -1,5 +1,80 @@
 # UI luxury plan: from "polished template" to "ours" (planned 21 Nov 2026; revised the same day)
 
+## UI audit repairs - 1 Dec 2026
+
+UI-01 through UI-09 are fixed and rechecked locally. The changes preserve the existing visual design, motion and Today's single Start button. Verification: 1,191 server tests, 218 client tests and all 56 distinct browser journeys passed across the full runs and targeted reruns; lint, production build and SEO checks passed. TESTING.md records the timeouts, fixture limits, reruns and visual coverage. Deployment and physical-device/Safari/Firefox checks remain unverified. The historical audit below describes the original defects.
+
+- Long educational text wraps inside Notes and quizzes, including unbroken Java expressions. Existing preformatted line breaks remain intact.
+- A shared native-modal document lock contains background scrolling. Notes no longer maintains a separate body lock; nested subject selects retain their dialog portal and desktop sticky behavior.
+- Project difficulty choices stack on narrow screens. DSA topic headings and short dashboard guidance wrap instead of losing text.
+- Reports with no questions show an explanation and a Behavioral Prep link. Auth failures retain Retry and offer direct sign-in with the original return destination.
+- Profile username labels target their field; preset avatars have one accessible name and an announced pressed state.
+- Matching outer title quotes are removed by the Markdown reader. The client also handles previously published titles, so this UI repair needs no live seed or database rewrite. Generated SEO titles were rebuilt; section IDs are unchanged.
+
+Regression coverage was added to the existing browser and Markdown test files; no new dependency or application source file was introduced. The browser fixture now includes OOP and HLD so real learning text can be checked without production data.
+
+## Historical comprehensive UI audit - 1 Dec 2026 (before repairs)
+
+Application code was not edited. This audit used the current workspace, the existing disposable browser fixture and two fake accounts (populated and empty). It did not verify deployment parity. The earlier dropdown repair remains in place; the background-scroll issue below concerns the surrounding native dialog when the select is closed.
+
+### Coverage and evidence
+
+- **748 recorded layout checks across 107 distinct page/tab URLs.** These are DOM/layout observations, not 748 individually reviewed screenshots or 107 different page designs. Representative screenshots and direct interactions were inspected separately.
+- **Nine viewports:** 320 x 568, 360 x 800, 390 x 844, 768 x 1024, 1024 x 768, 1366 x 768, 1440 x 900, 1920 x 1080 and 844 x 390 landscape.
+- All five DSA sheet details and nine roadmap details: all nine sizes. Public navigation/list/legal/auth/error pages: all nine sizes in dark mode.
+- **All 64 Notes sections:** 320, 390, 768 and 1366 px; 11 OS, 10 DBMS, 10 networking, 10 OOP and 23 system-design sections. Included actual code examples, quizzes and complex diagrams.
+- Populated dashboard tabs, five study tabs, profile, Analyzer entry/report, AI Projects entry/saved result and Resume: all nine sizes. Additional profile/report tabs and delete-confirmation layouts were checked separately.
+- Light mode: 20 representative routes at 320/768/1366, plus all four authentication routes at those sizes. Empty-account dashboard/study states were also checked at these three sizes. This is representative theme coverage, not every Notes section in both themes.
+- Direct checks included mobile navigation scrolling/Escape, diagram panning, Notes drawer/dropdown, My Plan rebuild dialog, global search/no-results/short-screen layout, subject switching, keyboard focus, populated/empty reports, invalid password-reset link and account-switch navigation. Destructive confirmation was opened and dismissed; deletion was never submitted.
+- **No page-level horizontal overflow in the 748 recorded checks.** This does not imply all content fits: nested prose and controls below still lose or overlap text.
+- Existing browser suites: **49/53 passed on the combined run.** The other four encountered shared test-IP limits: three registration requests returned 429 and the signed-out guard encountered the refresh-limit error screen. **All four passed on a fresh disposable server (4/4, 27 seconds)** with no application changes. Evidence: ignored `.tmp/ui-audit-existing-browser.log` and `.tmp/ui-audit-replay.log`. Do not describe this as a single clean 53/53 run.
+
+### Confirmed findings, ordered for fixing
+
+| ID | Priority | Finding and reproduction | Recommended fix |
+|---|---|---|---|
+| UI-01 | P1 | **Small-phone lesson content is lost.** At 320 px, code/example paragraphs overflow their reading column in `oops-pillars` (49 px), `oops-java-keywords` (69 px), `oops-solid-principles` (27 px), and `oops-design-patterns` (up to 91 px). The design-patterns quiz question containing `list.sort(Comparator.reverseOrder())` also exceeds its column by 28 px. One design-pattern example already exceeds its column by 21 px at 390 px. Page-level clipping provides no usable prose scroll area. | Give code a deliberate code-block layout with usable overflow; allow inline identifiers/questions to wrap safely. Keep indentation and syntax readable. Verify the actual paragraphs and quiz at 320/360/390, not only document.scrollWidth. |
+| UI-02 | P2 | **Native dialogs allow background scrolling.** Open mobile Notes Sections, then scroll outside the drawer: window scrollY moved from about 826 to 1,980 while the drawer remained open. In My Plan's Rebuild dialog, scrolling over the outside margin moved the page from 1,844 to about 690. Closing changes the reader's position without navigating. | Add shared, reversible scroll containment for native modals, including cleanup/nesting. Preserve sticky positioning and the recent select scroll-lock fix. Recheck backdrop wheel/touch, inside-dialog scrolling, Escape and focus return. |
+| UI-03 | P2 | **Project difficulty labels overlap on narrow phones.** At 320 px, Intermediate is about 78 px wide inside a 61 px button; it runs into Advanced. Also flagged at 360 px. The same form appears alongside saved project details. | Let the segmented choices wrap or stack below a suitable breakpoint, with a readable selected state and full touch targets. |
+| UI-04 | P2 | **Questions 0 produces a blank report panel.** A valid owned fixture with no technical/behavioral questions renders an empty tabpanel. Resume tips 0 already has a helpful fallback. | Add an explicit no-questions message and an appropriate next step; do not imply a load failure or silently generate new paid work. Test both zero arrays and populated questions. |
+| UI-05 | P2 | **DSA topic headings lose their full names on phones.** All five sheets have truncated topics at 320 px; some also truncate at 360 px. Recursion and Backtracking has a 152 px title box for about 234 px of text, no title attribute, and stays truncated after expansion. | Allow topic headings to wrap while retaining counts and chevrons. A hover-only tooltip is not a complete phone solution. |
+| UI-06 | P2 | **Avatar selection is visual only; profile labelling needs hardening.** Preset buttons have a selected CSS style but no announced selected/pressed state. Image alt plus visible text produces names such as Cyber Cyber. Username has a visible label without for/id association; Chromium currently obtains a name from its placeholder. | Give the avatar picker explicit selection semantics, avoid duplicate decorative-image naming and associate Username's label with its control. Do not describe the current Username field as nameless in Chromium. |
+| UI-07 | P2 | **Session-error recovery lacks the action its message requests.** Under the observed refresh quota, a protected page says to log in again but offers Try again and Go Home, without a direct sign-in action in the error panel. The header still provides an indirect route. | Keep the conservative auth guard and Retry; provide a direct sign-in recovery link with the return destination when appropriate. Do not weaken quotas to solve this UX issue. |
+| UI-08 | P3 | **Dashboard stat guidance is unnecessarily ellipsized.** Solve one today to start is cut even at 390 px; Across all sheets also truncates at 320 px. There is vertical room to wrap. | Wrap short supporting labels instead of truncating them; retain the numeric hierarchy. |
+| UI-09 | P3 | **Twelve system-design case titles show serialization quotes.** For example, the heading/breadcrumb reads `"Case Study: URL Shortener"`. The Markdown header parser keeps the quoted scalar verbatim. | Normalize supported quoted title metadata at ingestion, with tests and regenerated affected content as required. Keep stable section IDs. |
+
+Priority meaning here: P1 is actual loss of educational content on supported small screens; P2 is interaction, accessibility or recovery work with a workaround; P3 is presentation polish. No P0/task-wide blocker was established in this audit.
+
+### Code locations
+
+- UI-01: `client/src/pages/csNotes/NotesDetail.jsx:97` and `client/src/components/notes/Quiz.jsx:30`; `server/src/modules/notes/content/markdownSections.js:30` strips fence markers and retains code as text.
+- UI-02: `client/src/components/ui/PlanDialog.jsx:12`; the surrounding drawer/modal does not establish document scroll containment. The select's own lock is a separate lifecycle.
+- UI-03: `client/src/pages/project/AIProjectIdeas.jsx:156` (three fixed grid columns).
+- UI-04: `client/src/pages/analyzer/AnalyzerReport.jsx` questions branch (both arrays are conditional, without an empty fallback).
+- UI-05: `client/src/pages/DsaSheets/SheetsDetail.jsx:273` (nowrap/truncate heading).
+- UI-06: `client/src/pages/Profile/components/IdentityCard.jsx` Username and preset avatar controls.
+- UI-07: `client/src/components/auth/ProtectedRoute.jsx:16` and the existing error-state actions.
+- UI-08: `client/src/pages/Dashboard/UnifiedDashboard.jsx:219` (truncate supporting text).
+- UI-09: `server/src/modules/notes/content/markdownSections.js:41` and the twelve quoted HLD case-study title headers.
+
+### What worked; false positives excluded
+
+The repaired select portals work inside the mobile Notes modal. The short landscape navigation scrolls to its final links and closes with Escape. System-design diagrams have functional horizontal panning; their initial crop is not permanent data loss. Report tab strips scroll on phones. Empty project/report/plan dashboard states have useful guidance. Invalid reset links show an explicit explanation and a recovery link. Base layouts held across the tested range, and light mode did not introduce a new page-width failure.
+
+Hidden Radix selects, sr-only announcements, transient animated score values and expected title/card truncation were not counted as separate breakages. Report titles are deliberately shortened by formatTitle; that observation is not listed as a new regression. The same defect at several widths is one finding group, not several bugs.
+
+### Suggested repair batches (not implementation approval)
+
+1. **Behavior and readable content:** UI-01 to UI-04; add focused small-phone and backdrop-scroll regressions.
+2. **Labels, accessibility and polish:** UI-05 to UI-09; verify with populated/empty data, both themes and keyboard/touch interaction.
+
+These are recommendations for the owner's next decision. No feature priorities were reordered and no application changes were made.
+
+### Limits
+
+Chromium responsive viewports and synthesized Chrome touch were used; no physical-device, Safari/Firefox or real software-keyboard certification is claimed. Existing tests cover several loading/failure/retry flows, not every conceivable network condition. Fake AI/email/Google services and disposable databases were used; real uploads/resumes, external providers, external-link availability, real user data and production deployment were outside scope. No screen-reader certification or complete contrast/performance certification was performed. No fresh server/client unit/build/lint run was needed or claimed for this audit-only pass; the browser runs above are the new verification.
+
+
 **Dropdown reliability, 1 Dec 2026:** fixed the scrolled Notes subject menu and mobile drawer interaction. Shared SelectField portals into its containing native dialog when present; scroll locking preserves the body's normal overflow so sticky sidebars keep their viewport anchor. Desktop and phone subject controls now have unique IDs. Verified: three targeted dropdown regressions and the full 28-flow browser suite, including synthesized Chrome touch taps, selection, second-tap close, keyboard/Escape/focus return, scrolled menu bounds, saved-plan dialogs and existing recovery flows; 1,190 server/218 client tests, lint, build and SEO passed. Visual recheck covered desktop scrolled Notes and mobile Notes/My Plan. Local verification only; production deployment and physical-device/Safari/Firefox checks were not performed. Details are in TESTING.md.
 
 
