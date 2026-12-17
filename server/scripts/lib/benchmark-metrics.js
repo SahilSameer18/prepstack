@@ -126,4 +126,7 @@ function aggregate(rows) {
 /** Rows grouped by the provider that answered, to see whether the models disagree. */
 const byProvider = (rows) => Object.fromEntries(Object.entries(rows.reduce((groups, r) => { (groups[r.provider || 'unknown'] ||= []).push(r); return groups; }, {})).map(([k, v]) => [k, aggregate(v)]));
 
-module.exports = { scorePair, aggregate, byProvider, findRequirement, keywordBaseline, selectPairs, wilson, perClass, CLASSES };
+const formatPct = (v) => (v === null || v === undefined ? 'n/a' : `${(v * 100).toFixed(1)}%`);
+const formatRange = (iv) => (iv ? `${(iv[0] * 100).toFixed(0)} to ${(iv[1] * 100).toFixed(0)}%` : 'n/a');
+
+module.exports = { scorePair, aggregate, byProvider, findRequirement, keywordBaseline, selectPairs, wilson, perClass, CLASSES, formatPct, formatRange };

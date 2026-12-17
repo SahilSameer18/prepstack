@@ -71,15 +71,15 @@ Build in this exact order (each phase delivers working value on its own):
 
 ### Phase 0 — Contracts, Index Prep, Console Limits & Benchmark Set
 
-- [ ] **0.1** Confirm `npm run seed:notes` / `markdownSections.js` metadata: `64` active note files across `cn`, `dbms`, `hld`, `oops`, `os`, excluding `_example.md`.
-- [ ] **0.2** Create `server/test/fixtures/knowledge-eval.json` with **~50 questions** split **~25 `dev` / ~25 `holdout`** (`{ id, split: "dev" | "holdout", type: "direct" | "paraphrase" | "hinglish" | "out_of_scope", question, goldSectionIds: [...] }`):
+- [x] **0.1** Confirm `npm run seed:notes` / `markdownSections.js` metadata: `64` active note files across `cn`, `dbms`, `hld`, `oops`, `os`, excluding `_example.md`.
+- [x] **0.2** Create `server/test/fixtures/knowledge-eval.json` with **~50 questions** split **~25 `dev` / ~25 `holdout`** (`{ id, split: "dev" | "holdout", type: "direct" | "paraphrase" | "hinglish" | "out_of_scope", question, goldSectionIds: [...] }`):
   - **Dev (~25):** ~`10` direct questions, ~`10` **paraphrases** sharing little vocabulary with the note (e.g., *"two transactions overwriting each other"*), and ~`5` **Hinglish / mixed-language** questions (`type: "hinglish"`, e.g., *"deadlock aur livelock mein kya difference hai?"*) so retrieval on Indian student queries is measured, not assumed.
   - **Holdout (~25):** **15–20 anonymous, opt-in questions** from classmates/friends (consent obtained, personal details stripped since the repo is public, pasted manually by the owner, nothing logged) plus ~`5–10` out-of-scope / trick questions where Ask must abstain.
   - **Labeling rule:** Write all `goldSectionIds` from the notes and quizzes **before** running any retrieval on them, and do not inspect holdout results while tuning.
-- [ ] **0.3** Record Atlas index definition (`knowledge_vector_index`, `cosine`, `numDimensions: 768`, filter fields: `subject`, `sourceType`, `embeddingModel`). Add `npm run knowledge:index` to create the index if missing, **wait until it is queryable**, and never print the connection string.
-- [ ] **0.4** Review `client/src/pages/legal/PrivacyPolicy.jsx` for D9 wording before Phase 2 ships.
-- [ ] **0.5** Extend the benchmark runner so `benchmark:analyzer` and `benchmark:knowledge` share Wilson-interval and reporting code.
-- [ ] **0.6** Read Gemini embedding/generation limits from Google AI Studio and Groq limits from the Groq console; record **dated values** in Appendix A and put them in env config (`AI_BUDGETS`), including the required embedding and Ask-generation entries (verifying fail-closed startup warnings when missing).
+- [x] **0.3** Record Atlas index definition (`knowledge_vector_index`, `cosine`, `numDimensions: 768`, filter fields: `subject`, `sourceType`, `embeddingModel`). Add `npm run knowledge:index` to create the index if missing, **wait until it is queryable**, and never print the connection string.
+- [x] **0.4** Review `client/src/pages/legal/PrivacyPolicy.jsx` for D9 wording before Phase 2 ships.
+- [x] **0.5** Extend the benchmark runner so `benchmark:analyzer` and `benchmark:knowledge` share Wilson-interval and reporting code.
+- [x] **0.6** Read Gemini embedding/generation limits from Google AI Studio and Groq limits from the Groq console; record **dated values** in Appendix A and put them in env config (`AI_BUDGETS`), including the required embedding and Ask-generation entries (verifying fail-closed startup warnings when missing).
 
 **Exit:** benchmark fixture reviewed; dated console limits recorded; index script works on a throwaway collection.
 

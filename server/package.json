@@ -8,6 +8,7 @@
     "start": "node server.js",
     "start:cluster": "node cluster.js",
     "seed:notes": "node src/modules/notes/notesSeed.js",
+    "knowledge:index": "node scripts/knowledgeIndex.js",
     "seed:all": "node src/modules/sheets/seeds/masterSeed.js",
     "check:links": "node scripts/check-links.js",
     "build:plan-catalogs": "node scripts/build-plan-catalogs.js",
