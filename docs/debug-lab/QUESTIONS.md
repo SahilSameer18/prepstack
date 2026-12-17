@@ -1,3 +1,5 @@
+> **Note (17 Dec 2026):** The *"Start with QuixBugs / adapt QuixBugs items"* advice below is **superseded** by [DEBUGLAB_PLAN2.md](DEBUGLAB_PLAN2.md) §4.2. Write original exercises instead; public datasets (`QuixBugs`, `Defects4J`, `BugsInPy`, `BugsJS`) are for **theme inspiration only**, never adapted directly into student items.
+
 Yes, several public repos hold exactly this kind of material: a buggy program, a failing test and a known fix.
 
 | Dataset | What it has | Fit for DebugLab |
