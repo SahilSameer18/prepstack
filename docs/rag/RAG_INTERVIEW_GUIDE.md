@@ -1,0 +1,69 @@
+# PrepStack RAG & Embeddings — Simple Learning & Interview Guide
+
+> **Goal:** Easy, beginner-friendly notes for everything we build in PrepStack's Knowledge Engine—so you understand how it works and can explain it clearly in any interview.
+
+---
+
+## Part 1: The Basics (In Plain English)
+
+### 1. Why normal search isn't enough
+- **Keyword search** only looks for exact words. If a student searches *"two transactions overwriting each other"*, keyword search misses our note titled *"Concurrency Control"* because the words don't match.
+- **Semantic (meaning) search** looks for **meaning**. It finds *"Concurrency Control"* even when the student uses completely different words—or Hinglish like *"deadlock aur livelock mein kya difference hai?"*.
+
+### 2. What is an Embedding?
+- An **embedding** is just a list of numbers (for us, **768 numbers**, like `[0.012, -0.44, ...]`) that represents the **meaning** of a piece of text.
+- Think of it like GPS coordinates for meaning: two sentences that mean the same thing get coordinates close to each other, even if they use different words.
+
+### 3. How do we measure how close two meanings are?
+- **Cosine similarity** checks how close two number lists point (`1` = exact same meaning, `0` = unrelated).
+- **One MongoDB Atlas quirk:** MongoDB Atlas `$vectorSearch` turns that score into `(1 + cosine) / 2` so the score always stays between `0` and `1`.
+- Because of that, our offline backup search in JavaScript uses the **exact same `(1 + cosine) / 2` formula** so our tests and live website always behave the same way.
+
+### 4. What is Chunking (and why cut notes into pieces)?
+- A full CS note has 1,000–2,000 words and covers 5–10 different topics. If we turn the whole file into 1 embedding, search becomes blurry.
+- **Chunking** means cutting each note into small pieces (~150–400 words each, one per `## Topic:`) so search finds the *exact* paragraph the student needs—without cutting inside code blocks.
+
+### 5. What is RAG?
+- **Normal AI (without RAG):** You ask a question → the AI guesses from memory → it can make up wrong answers (hallucinations) and gives no links.
+- **RAG (Retrieval-Augmented Generation = "Open-Book Exam"):**
+  1. **Search:** Turn the student's question into an embedding and grab the top 3–4 matching PrepStack note pieces.
+  2. **Answer:** Give those 3–4 pieces to Gemini and say: *"Answer using ONLY these pieces, and quote the exact line you used."*
+  3. **Check in code:** Our backend checks that the note link and quote actually exist inside those pieces before showing the answer.
+- **Why RAG instead of training/fine-tuning a model?** Training a model is expensive, slow, and hard to update when you edit a note. With RAG, your notes stay in MongoDB—when you edit a note, you only update that one chunk, and every answer links straight back to your notes.
+
+### 6. Why `768` numbers instead of `3072`?
+- Google's `gemini-embedding-001` can output `3072` numbers, or shrink down to `768` numbers. Using `768` keeps search accurate while using **4x less space** (~5–10 MB total for ~800 chunks, easily fitting MongoDB Atlas's 512 MB free tier).
+
+---
+
+## Part 2: What We Built (Updated Phase by Phase)
+
+### Phase 0 — Checking & Prep *(Done)*
+- **Counted our real notes:** Confirmed **64** active CS note files (`cn`: 10, `dbms`: 10, `hld`: 23, `oops`: 10, `os`: 11), ignoring `_example.md`.
+- **Built a 50-question "exam paper" (`server/test/fixtures/knowledge-eval.json`):**
+  - **25 `dev` questions** (10 normal, 10 written in different words, 5 in Hinglish) to tune search.
+  - **25 `holdout` questions** (15 unseen questions + 10 out-of-scope questions like *"Write my resume"*) kept separate so we test honestly at the end.
+- **Added Atlas index script (`npm run knowledge:index`):** Creates the `768`-number vector search index in MongoDB Atlas and waits until it's ready, without ever printing `MONGO_URI`.
+- **Shared math helper:** Reused the `wilson` confidence-interval helper in `server/scripts/lib/benchmark-metrics.js` so our accuracy numbers stay honest.
+
+### Phase 1 — Cutting Notes, Embeddings & Search *(Next)*
+- *(We will add simple notes here as we build each file.)*
+
+---
+
+## Part 3: Interview Questions & Easy Answers
+
+**Q1: What is RAG in simple words, and why did you use it instead of fine-tuning?**
+> RAG is like giving the AI an open-book exam. Instead of guessing from memory, our code first searches PrepStack's 64 CS notes, passes only the top 3–4 matching pieces to Gemini, and checks the citations in code. We chose RAG over fine-tuning because notes change often—with RAG we just re-embed the changed chunk in MongoDB, and every answer gives the student a clickable note link.
+
+**Q2: Why did you use `gemini-embedding-001` with 768 dimensions?**
+> Our notes are short text chunks (150–400 words). `gemini-embedding-001` is built for text search and has separate modes for saving notes (`RETRIEVAL_DOCUMENT`) and asking questions (`RETRIEVAL_QUERY`). Shrinking the vector to 768 numbers keeps our entire database under ~10 MB on MongoDB Atlas's 512 MB free tier.
+
+**Q3: Why did you create a 50-question test file before building the search?**
+> Without real test questions—especially paraphrased and Hinglish ones—you are just guessing whether search works. Splitting 25 tuning questions and 25 hidden holdout questions lets us measure whether vector search actually beats basic keyword search (`$text`).
+
+**Q4: Why didn't you use LangChain or a separate vector database like Pinecone?**
+> Our notes are only ~600–800 chunks. MongoDB Atlas `$vectorSearch` works directly inside our existing database with no extra service to host or pay for, and writing our own small `chunker`, `embedder`, and `retriever` files in Node.js gives us full control over free-tier rate limits, caching, and tests.
+
+**Q5: How do you stop the AI from making things up or burning your free API limits?**
+> Four safety layers: (1) If no note chunk scores high enough, we say *"I couldn't find this in PrepStack's notes"* with **0 AI calls**. (2) Good answers are cached so repeat questions are free. (3) A budget reserve makes sure `Ask` never steals free quota from Role Analyzer or AI Project Ideas. (4) Our code checks that every cited note link and quote actually came from the retrieved chunks—and if all AI providers are down, we still show the top matching note snippets.
