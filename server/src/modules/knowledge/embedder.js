@@ -41,7 +41,7 @@ function isEmbeddingBudgetConfigured({ warn = false } = {}) {
 }
 
 function getClient() {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
   if (!cachedClient || cachedKey !== apiKey) {
     cachedClient = new GoogleGenAI({ apiKey });
@@ -94,7 +94,7 @@ async function embedText(
     }
   }
   if (!client) {
-    const err = new Error("GEMINI_API_KEY is not configured");
+    const err = new Error("GOOGLE_API_KEY is not configured");
     err.code = "EMBEDDING_NO_KEY";
     throw err;
   }
