@@ -230,4 +230,17 @@ const refreshLimiter = rateLimit({
   legacyHeaders: false,
 });
 
-module.exports = { authLimiter, registerLimiter, accountActionLimiter, analyzerLimiter, planTickLimiter, planPreviewLimiter, planGenerateLimiter, planChangeLimiter, problemNoteLimiter, aiProjectLimiter, linkGoogleLimiter, refreshLimiter, forgotPasswordLimiter, resetPasswordLimiter, limiterNames };
+const knowledgeSearchLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: Number(process.env.KNOWLEDGE_SEARCH_PER_MINUTE) || 30, // per IP
+  store: redisStore("knowledge-search"),
+  message: {
+    success: false,
+    message: "Too many search requests. Please wait a moment and try again.",
+    errors: ["Rate limit exceeded for knowledge search."],
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+module.exports = { authLimiter, registerLimiter, accountActionLimiter, analyzerLimiter, planTickLimiter, planPreviewLimiter, planGenerateLimiter, planChangeLimiter, problemNoteLimiter, aiProjectLimiter, linkGoogleLimiter, refreshLimiter, forgotPasswordLimiter, resetPasswordLimiter, knowledgeSearchLimiter, limiterNames };

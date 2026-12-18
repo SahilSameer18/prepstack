@@ -128,19 +128,19 @@ Build in this exact order (each phase delivers working value on its own):
 
 ### Phase 2 — Semantic Search (`Ctrl+K` & `/notes`)
 
-- [ ] **2.1** Add `GET /api/knowledge/search?q=...&subject=...`:
+- [x] **2.1** Add `GET /api/knowledge/search?q=...&subject=...`:
   - Zod validation (`q`: 2–200 chars), per-IP rate limiter, query-embedding cache (Redis/memory), and D10 embedding budget (keyword-only `$text` results when spent).
   - Returns top `5` deduplicated sections `{ sectionId, title, subject, sourceType, url, snippet, score }`.
-- [ ] **2.2** Add `npm run benchmark:knowledge`:
+- [x] **2.2** Add `npm run benchmark:knowledge`:
   - Compares **keyword baseline (`$text`) vs vector** on `dev` (`hit@1`, `hit@3`, `hit@5`, MRR, Wilson 95% intervals).
   - Picks `searchMinScore` and stricter `askMinScore` on the normalized `(1 + cosine) / 2` scale (never applied to `$text` scores), stored alongside `embeddingModel` and `chunkerVersion` (D8), plus tests a **top-1 vs top-2 score gap** rule.
   - *Quota rule for chunk-size experiments:* run with a separate Google project/key, or one variant per day / second provider.
   - Runs `holdout` **once** at the end and records results in `docs/research/KNOWLEDGE_BENCHMARK.md`.
-- [ ] **2.3** Wire into `client/src/components/CommandPalette.jsx` (`Ctrl+K` on desktop) and `client/src/pages/csNotes/Notes.jsx` (also serves as mobile entry point since phones have no `Ctrl+K`):
+- [x] **2.3** Wire into `client/src/components/CommandPalette.jsx` (`Ctrl+K` on desktop) and `client/src/pages/csNotes/Notes.jsx` (also serves as mobile entry point since phones have no `Ctrl+K`):
   - Instant keyword results stay immediate (Layer 1).
   - Semantic results fetch **only on Enter or `>= 450 ms` pause** (`>= 4` chars), labelled *"Related by meaning"*.
   - **Client robustness:** use `AbortController` to prevent stale responses overwriting newer ones, plus clean loading/error states and a clear message for slow Render cold starts.
-- [ ] **2.4** Tests: search endpoint, threshold/dedup rules, per-IP limiter, budget-spent keyword fallback, client build and lint.
+- [x] **2.4** Tests: search endpoint, threshold/dedup rules, per-IP limiter, budget-spent keyword fallback, client build and lint.
 - [ ] **2.5** *(Optional, only if benchmark shows keyword and vector fail on different queries.)* Reciprocal rank fusion in code.
 
 **Go / No-Go Gate after Phase 2:** Check whether vector search clearly beats the `$text` keyword baseline on the **paraphrase** (and Hinglish) questions—e.g. non-overlapping Wilson intervals or a pre-set margin. If the gap is small, pause and inspect chunking before building Phase 3 (`Ask`). A hybrid keyword + semantic search is still a clean, shippable improvement on its own.

@@ -147,8 +147,8 @@ const PrivacyPolicy = () => {
           </p>
           <ul className="list-disc pl-5 space-y-1 text-muted">
             <li><strong className="text-fg">Google OAuth 2.0:</strong> Identity provider for single sign-on.</li>
-            <li><strong className="text-fg">Google Gemini API:</strong> Generative AI engine for project ideas. It receives the options you enter when you generate an idea, and the text you submit to the Role Analyzer.</li>
-            <li><strong className="text-fg">Groq API:</strong> Backup AI engine used only when Gemini is busy or unavailable. It receives the same text. We use the free plans of both AI services, and under their own terms they may use what is sent to them to improve their services, so please keep personal information out of the extra notes, the job description and your resume text.</li>
+            <li><strong className="text-fg">Google Gemini API:</strong> Generative AI and embedding engine. It receives the options you enter when generating a project idea, the sanitized text you submit to the Role Analyzer, and questions typed into Search and Ask PrepStack.</li>
+            <li><strong className="text-fg">Groq API:</strong> Backup AI engine used only when Gemini is busy or unavailable. It receives the same text (and Ask PrepStack fallback queries). We use the free plans of both AI services, and under their own terms they may use what is sent to them to improve their services, so please keep personal information out of extra notes, job descriptions, resume text, and search questions.</li>
             <li><strong className="text-fg">Brevo (email delivery):</strong> when you ask to reset your password, it receives your email address and the reset message (which contains your one-time link and username) so it can deliver the email. We send no marketing email.</li>
             <li><strong className="text-fg">MongoDB Atlas:</strong> Encrypted cloud database for accounts, progress and sessions.</li>
             <li><strong className="text-fg">Our hosting providers:</strong> serve the website and the API and keep standard server logs.</li>

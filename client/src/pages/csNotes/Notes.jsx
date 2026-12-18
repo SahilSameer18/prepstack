@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
 import { useNotesSummary } from '../../hooks/useNotes';
+import { knowledgeService } from '../../api/services/knowledgeService';
 import { SkeletonStat } from '../../components/ui/Skeletons';
 import { formatDate } from '../../utils/formatDate';
 import { EmptyState } from "../../components/ui/StateComponents";
@@ -51,10 +52,38 @@ const NoteRow = ({ s, stats, index }) => (
 
 const Notes = () => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [semantic, setSemantic] = useState({ loading: false, error: false, results: [] });
+  const abortRef = useRef(null);
   const summary = useNotesSummary();
 
-  const term = searchTerm.toLowerCase();
+  const trimmed = searchTerm.trim();
+  const term = trimmed.toLowerCase();
   const filtered = subjects.filter((s) => s.title.toLowerCase().includes(term) || s.description.toLowerCase().includes(term));
+  const visibleSemantic = trimmed.length >= 4 ? semantic : { loading: false, error: false, results: [] };
+
+  const runSemantic = async (text) => {
+    if (text.length < 4) return;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setSemantic((prev) => ({ ...prev, loading: true, error: false }));
+    try {
+      const data = await knowledgeService.search(text, { signal: controller.signal });
+      setSemantic({ loading: false, error: false, results: data.results || [] });
+    } catch (err) {
+      if (err?.name === "CanceledError" || err?.code === "ERR_CANCELED") return;
+      setSemantic({ loading: false, error: true, results: [] });
+    }
+  };
+
+  useEffect(() => {
+    if (trimmed.length < 4) {
+      abortRef.current?.abort();
+      return;
+    }
+    const timer = setTimeout(() => { runSemantic(trimmed); }, 450);
+    return () => clearTimeout(timer);
+  }, [trimmed]);
 
   return (
     <div className="relative">
@@ -71,18 +100,53 @@ const Notes = () => {
           </p>
         </div>
 
-        {/* ── SEARCH ── */}
-        <div className="relative mb-10 w-full md:w-96">
+        {/* ── SEARCH (desktop & mobile entry point) ── */}
+        <div className="relative mb-10 w-full md:max-w-lg">
           <MagnifyingGlass aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
           <input
             type="text"
-            placeholder="Search subjects"
-            aria-label="Search subjects"
+            placeholder="Search subjects or topics by meaning…"
+            aria-label="Search subjects or topics by meaning"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter' && trimmed.length >= 4) runSemantic(trimmed); }}
             className="w-full rounded-xl border border-ink/[0.1] bg-card py-3 pl-12 pr-4 text-sm font-normal text-fg outline-none transition-colors placeholder-faint hover:border-ink/[0.18] focus:border-brand focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--brand)_12%,transparent)]"
           />
         </div>
+
+        {/* ── SEMANTIC RESULTS ("Related by meaning") ── */}
+        {(visibleSemantic.loading || visibleSemantic.error || visibleSemantic.results.length > 0) && (
+          <div className="mb-10 rounded-xl border border-ink/[0.1] bg-card p-5">
+            <p className="mb-3 font-code text-xs uppercase tracking-wider text-muted">Related by meaning</p>
+            {visibleSemantic.loading && (
+              <p className="text-sm text-muted">Searching notes (first request may take a few seconds if the server is waking up)…</p>
+            )}
+            {!visibleSemantic.loading && visibleSemantic.error && (
+              <p className="text-sm text-muted">Could not reach semantic search right now. Try again in a moment.</p>
+            )}
+            {!visibleSemantic.loading && !visibleSemantic.error && visibleSemantic.results.length > 0 && (
+              <ul className="divide-y divide-ink/[0.08]">
+                {visibleSemantic.results.map((r) => (
+                  <li key={`${r.sourceType}:${r.sectionId}`}>
+                    <Link
+                      to={r.url}
+                      className="group flex items-start justify-between gap-4 py-3 text-left transition-colors hover:text-brand"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="rounded bg-ink/[0.06] px-1.5 py-0.5 font-code text-[11px] uppercase text-muted">{r.subject}</span>
+                          <span className="font-display text-base font-bold text-fg group-hover:text-brand">{r.title}</span>
+                        </div>
+                        <p className="mt-1 line-clamp-2 text-xs text-muted">{r.snippet}</p>
+                      </div>
+                      <ArrowRight aria-hidden="true" className="mt-1 shrink-0 text-brand transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
 
         {/* ── SUBJECTS ── */}
         <div className="border-t border-ink">
@@ -90,8 +154,8 @@ const Notes = () => {
             <Reveal key={s.slug} y={10} delay={Math.min(i, 5) * 0.06}><NoteRow s={s} stats={summary && summary[s.slug]} index={i} /></Reveal>
           ))}
         </div>
-        {filtered.length === 0 && (
-          <EmptyState icon={MagnifyingGlass} title="No subjects found" text="Try a different search query." />
+        {filtered.length === 0 && !visibleSemantic.loading && visibleSemantic.results.length === 0 && (
+          <EmptyState icon={MagnifyingGlass} title="No subjects or notes found" text="Try a different search query." />
         )}
       </div>
     </div>

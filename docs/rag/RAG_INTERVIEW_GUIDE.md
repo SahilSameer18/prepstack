@@ -55,6 +55,18 @@
 - **Safe seed script (`npm run seed:knowledge`):** Supports `--dry-run` (0 API calls) and `--max N`, skips unchanged chunks using `embedKey`, deletes old removed chunks, and has a `knowledge-manifest.json` drift test.
 - **Retriever (`retriever.js`):** Uses MongoDB Atlas `$vectorSearch` in production, automatically falls back to an in-memory `(1 + cosine) / 2` scan if Atlas is warming up or in tests, and falls back to `$text` keyword search if embeddings are unavailable.
 
+### Phase 2 — Semantic Search (`Ctrl+K` & `/notes`) *(Done)*
+- **Search API (`GET /api/knowledge/search`):**
+  - Checks query validity (`2–200` chars) and limits requests per IP (`30/min`).
+  - Caches query embeddings (`15 min`) so repeat searches don't waste Gemini quota.
+  - Deduplicates chunks by `sectionId` (so 1 note doesn't fill all 5 slots) and applies `searchMinScore` **only** to vector scores—if embeddings are off/spent, it falls back to `$text` keyword search automatically.
+- **Frontend (`Ctrl+K` & `/notes`):**
+  - Instant page matching stays immediate (0 API calls while typing short words).
+  - Semantic search only runs after a `450 ms` pause (or `Enter`) on 4+ chars, using `AbortController` so old slow responses never overwrite newer ones.
+  - Updated `PrivacyPolicy.jsx` to tell users that Search/Ask questions go to Gemini/Groq.
+- **Keyword Baseline Benchmark (`npm run benchmark:knowledge -- --baseline-only`):**
+  - On our 25 `dev` questions, keyword search got `80.0% hit@1` (`84.0% hit@3`) overall, **but dropped to `50.0% hit@1` (`60.0% hit@3`) on paraphrased questions**—proving why vector search is needed once you seed Atlas!
+
 ---
 
 ## Part 3: Interview Questions & Easy Answers
