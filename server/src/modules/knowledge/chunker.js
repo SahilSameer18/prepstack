@@ -1,0 +1,173 @@
+// Pure chunker: turns PrepStack's 64 CS notes, 9 roadmaps, and 50 behavioral Qs into ~623 self-contained chunks.
+// Keeping Definition, Why, Example, and Failure together per topic preserves context and avoids broken code blocks.
+const crypto = require('node:crypto');
+const roadmapCatalog = require('../../shared/content/roadmapCatalog.json');
+const behavioralQuestions = require('../../shared/content/behavioralQuestions.json');
+
+const CHUNKER_VERSION = 'v1';
+// Static literal requires so server/test/architecture.test.js can verify module boundaries.
+const NOTE_MODULES = {
+  cn: require('../notes/content/cn'),
+  dbms: require('../notes/content/dbms'),
+  hld: require('../notes/content/hld'),
+  oops: require('../notes/content/oops'),
+  os: require('../notes/content/os'),
+};
+const NOTE_SUBJECTS = Object.keys(NOTE_MODULES);
+
+const sha256 = (value) => crypto.createHash('sha256').update(String(value)).digest('hex');
+
+// Including title, model, dims, and taskType ensures any change to them triggers re-embedding.
+const computeEmbedKey = ({ title, text, embeddingModel, embeddingDims, taskType = 'RETRIEVAL_DOCUMENT' }) =>
+  sha256(JSON.stringify({ title, text, embeddingModel, embeddingDims, taskType }));
+
+// Single global fingerprint of the whole corpus used for cache invalidation.
+const computeCorpusVersion = (embedKeys) =>
+  sha256([...embedKeys].sort().join('\n')).slice(0, 16);
+
+function makeChunk({ chunkId, sourceType, subject, sectionId, title, url, text, embeddingModel, embeddingDims }) {
+  const cleanText = String(text || '').trim();
+  const cleanTitle = String(title || '').trim();
+  const contentHash = sha256(JSON.stringify({ chunkId, sourceType, subject, sectionId, title: cleanTitle, url, text: cleanText }));
+  const embedKey = computeEmbedKey({ title: cleanTitle, text: cleanText, embeddingModel, embeddingDims });
+  return {
+    chunkId,
+    sourceType,
+    subject,
+    sectionId,
+    title: cleanTitle,
+    url,
+    contentHash,
+    embedKey,
+    embeddingModel,
+    embeddingDims,
+    text: cleanText,
+  };
+}
+
+function formatTopicText(prefix, topic) {
+  const parts = [`${prefix} > ${topic.name}`];
+  if (topic.definition) parts.push(`Definition: ${topic.definition}`);
+  if (topic.why) parts.push(`Why: ${topic.why}`);
+  if (topic.example) parts.push(`Example: ${topic.example}`);
+  if (topic.failure) parts.push(`Failure: ${topic.failure}`);
+  return parts.join('\n\n');
+}
+
+function chunkNoteSection(subjectSlug, subjectTitle, section, opts = {}) {
+  const prefix = `${subjectTitle} > ${section.title}`;
+  const url = `/notes/${subjectSlug}/${section.id}`;
+  const chunks = [];
+
+  if (Array.isArray(section.overview) && section.overview.length) {
+    const overviewParts = [prefix, ...section.overview];
+    if (Array.isArray(section.mistakes) && section.mistakes.length) {
+      overviewParts.push(`Common mistakes:\n- ${section.mistakes.join('\n- ')}`);
+    }
+    chunks.push(makeChunk({
+      chunkId: `${section.id}#overview`,
+      sourceType: 'notes',
+      subject: subjectSlug,
+      sectionId: section.id,
+      title: `${section.title} — Overview`,
+      url,
+      text: overviewParts.join('\n\n'),
+      ...opts,
+    }));
+  }
+
+  if (Array.isArray(section.topics)) {
+    section.topics.forEach((topic, idx) => {
+      const slug = String(topic.name || `topic-${idx}`)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || `topic-${idx}`;
+      chunks.push(makeChunk({
+        chunkId: `${section.id}#${slug}-${idx}`,
+        sourceType: 'notes',
+        subject: subjectSlug,
+        sectionId: section.id,
+        title: `${section.title}: ${topic.name}`,
+        url,
+        text: formatTopicText(prefix, topic),
+        ...opts,
+      }));
+    });
+  }
+
+  return chunks;
+}
+
+function chunkRoadmap(roadmap, opts = {}) {
+  const url = `/roadmaps/${roadmap.slug}`;
+  return (roadmap.steps || []).map((step) => {
+    const parts = [`Roadmap: ${roadmap.title} > ${step.title}`];
+    if (step.goal) parts.push(`Goal: ${step.goal}`);
+    if (Array.isArray(step.topics) && step.topics.length) {
+      parts.push(`Topics:\n- ${step.topics.join('\n- ')}`);
+    }
+    if (Array.isArray(step.checkpoint) && step.checkpoint.length) {
+      parts.push(`Checkpoint:\n- ${step.checkpoint.join('\n- ')}`);
+    }
+    return makeChunk({
+      chunkId: `roadmap-${roadmap.slug}#${step.id}`,
+      sourceType: 'roadmap',
+      subject: roadmap.slug,
+      sectionId: `${roadmap.slug}:${step.id}`,
+      title: `${roadmap.title} — ${step.title}`,
+      url,
+      text: parts.join('\n\n'),
+      ...opts,
+    });
+  });
+}
+
+function chunkBehavioralItem(item, opts = {}) {
+  return makeChunk({
+    chunkId: `behavioral-${item.id}`,
+    sourceType: 'behavioral',
+    subject: 'behavioral',
+    sectionId: String(item.id),
+    title: item.question,
+    url: '/behavioral',
+    text: `Behavioral Interview Question\n\n${item.question}`,
+    ...opts,
+  });
+}
+
+function buildChunks({
+  embeddingModel = process.env.EMBEDDING_MODEL || 'gemini-embedding-001',
+  embeddingDims = Number(process.env.EMBEDDING_DIMS) || 768,
+} = {}) {
+  const opts = { embeddingModel, embeddingDims };
+  const chunks = [];
+
+  for (const subjectSlug of NOTE_SUBJECTS) {
+    const mod = NOTE_MODULES[subjectSlug];
+    for (const section of mod.sections) {
+      chunks.push(...chunkNoteSection(subjectSlug, mod.subject, section, opts));
+    }
+  }
+
+  for (const roadmap of roadmapCatalog) {
+    chunks.push(...chunkRoadmap(roadmap, opts));
+  }
+
+  for (const item of behavioralQuestions) {
+    chunks.push(chunkBehavioralItem(item, opts));
+  }
+
+  return chunks;
+}
+
+module.exports = {
+  CHUNKER_VERSION,
+  NOTE_SUBJECTS,
+  sha256,
+  computeEmbedKey,
+  computeCorpusVersion,
+  chunkNoteSection,
+  chunkRoadmap,
+  chunkBehavioralItem,
+  buildChunks,
+};

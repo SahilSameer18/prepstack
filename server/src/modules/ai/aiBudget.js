@@ -89,6 +89,8 @@ async function hasBudget(name, now = Date.now()) {
   return !((limits.perMinute && minute >= limits.perMinute) || (limits.perDay && day >= limits.perDay));
 }
 
+const hasConfiguredBudget = (name) => Boolean(limitsFor(name));
+
 const resetBudgetMemory = () => memory.clear();
 
-module.exports = { reserveBudget, hasBudget, resetBudgetMemory, RESERVE };
+module.exports = { reserveBudget, hasBudget, hasConfiguredBudget, resetBudgetMemory, RESERVE };

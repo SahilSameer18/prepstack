@@ -46,8 +46,14 @@
 - **Added Atlas index script (`npm run knowledge:index`):** Creates the `768`-number vector search index in MongoDB Atlas and waits until it's ready, without ever printing `MONGO_URI`.
 - **Shared math helper:** Reused the `wilson` confidence-interval helper in `server/scripts/lib/benchmark-metrics.js` so our accuracy numbers stay honest.
 
-### Phase 1 — Cutting Notes, Embeddings & Search *(Next)*
-- *(We will add simple notes here as we build each file.)*
+### Phase 1 — Cutting Notes, Embeddings & Search *(Done)*
+- **Database models (`knowledgeChunk.model.js`):**
+  - `KnowledgeChunk` stores each piece of text, its `768`-number embedding, its `url`, and its `embedKey` (a fingerprint of the text + model).
+  - `KnowledgeMeta` is **1 tiny document** that stores `corpusVersion` so caches know when any note changed without rewriting all 623 rows.
+- **Chunker (`chunker.js`):** Cut our 64 CS notes, 9 roadmaps, and 50 behavioral Qs into **623 clean chunks** (keeping each topic's Definition, Why, Example, and Failure together, and never cutting inside code blocks).
+- **Embedder (`embedder.js`):** Calls `gemini-embedding-001` (`768` numbers), normalizes every vector, and **fails closed** if its budget entry is missing in `AI_BUDGETS` so Search can never silently burn your free quota.
+- **Safe seed script (`npm run seed:knowledge`):** Supports `--dry-run` (0 API calls) and `--max N`, skips unchanged chunks using `embedKey`, deletes old removed chunks, and has a `knowledge-manifest.json` drift test.
+- **Retriever (`retriever.js`):** Uses MongoDB Atlas `$vectorSearch` in production, automatically falls back to an in-memory `(1 + cosine) / 2` scan if Atlas is warming up or in tests, and falls back to `$text` keyword search if embeddings are unavailable.
 
 ---
 

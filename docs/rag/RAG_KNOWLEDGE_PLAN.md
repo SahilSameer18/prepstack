@@ -87,7 +87,7 @@ Build in this exact order (each phase delivers working value on its own):
 
 ### Phase 1 — Chunking, Model, Manifest & Ingestion (`seed:knowledge`)
 
-- [ ] **1.1** Create `server/src/modules/knowledge/knowledgeChunk.model.js` with schema:
+- [x] **1.1** Create `server/src/modules/knowledge/knowledgeChunk.model.js` with schema:
   ```js
   {
     chunkId: String,         // e.g. "dbms-transactions#atomicity"
@@ -106,21 +106,21 @@ Build in this exact order (each phase delivers working value on its own):
   ```
   - **Metadata doc:** Store `corpusVersion` (hash of all sorted `embedKey`s) in **one small metadata document** (e.g. `KnowledgeMeta`), not on all ~800 chunk rows, so cache keys read from one place without rewriting every chunk on any edit.
   - **Indexes:** unique index on `chunkId`, compound index on `{ sourceType: 1, subject: 1 }`, and text index on `{ title: "text", text: "text" }` for the `$text` keyword path.
-- [ ] **1.2** Create `server/src/modules/knowledge/embedder.js` wrapping `gemini-embedding-001` (`@google/genai`, `outputDimensionality: 768`):
+- [x] **1.2** Create `server/src/modules/knowledge/embedder.js` wrapping `gemini-embedding-001` (`@google/genai`, `outputDimensionality: 768`):
   - `embedDocument(text, title)` (`RETRIEVAL_DOCUMENT`) and `embedQuery(text)` (`RETRIEVAL_QUERY`).
   - Normalizes vectors, applies timeout, normalizes errors, and records usage against its **own** budget key (D10).
-- [ ] **1.3** Create `server/src/modules/knowledge/chunker.js` (pure function):
+- [x] **1.3** Create `server/src/modules/knowledge/chunker.js` (pure function):
   - Splits CS notes by `## Overview` and `## Topic:`, keeping `Definition`, `Why`, `Example`, and `Failure` together. Never split inside code blocks. Prefix each chunk with its path (`"Operating Systems > Deadlocks"`).
   - Formats roadmap steps and behavioral questions into searchable chunks.
-- [ ] **1.4** Add `server/scripts/seedKnowledge.js` (`npm run seed:knowledge`) and `build:knowledge-manifest`:
+- [x] **1.4** Add `server/scripts/seedKnowledge.js` (`npm run seed:knowledge`) and `build:knowledge-manifest`:
   - **Quota-safe seeding:** throttle below RPM cap, back off on `429`, resume safely by skipping unchanged `embedKey`s, and accept `--max N` and `--dry-run` (prints count to embed with 0 API calls).
   - **Orphan cleanup:** delete chunks from MongoDB whose `chunkId` is not in the current build.
   - **Corpus version:** compute `corpusVersion` as a hash of all sorted `embedKey`s and write it to the single `KnowledgeMeta` document; clear answer/query caches when Redis is set.
   - **Drift guard:** commit `knowledge-manifest.json` (listing expected `chunkId`s) and add a test that fails until `npm run build:knowledge-manifest` is re-run after content changes, plus a test verifying every chunk `url` resolves to a real note section, roadmap, or behavioral item.
-- [ ] **1.5** Create `server/src/modules/knowledge/retriever.js`:
+- [x] **1.5** Create `server/src/modules/knowledge/retriever.js`:
   - Production: Atlas `$vectorSearch` with `filter` on `subject`, `sourceType`, and `embeddingModel` (and verify `embeddingDims` matches config).
   - **Runtime fallback (D7):** if `$vectorSearch` is unavailable or errors, run the in-memory JS cosine scan normalized to `(1 + cosine) / 2` so scores match Atlas exactly. If embeddings are unavailable, fall back to `$text` keyword search (returning a `path` field for logging).
-- [ ] **1.6** Tests: chunker stability, **offline contract test** verifying Atlas-shaped and in-memory paths return the same `(1 + cosine) / 2` score within tolerance, model/dim mismatch guard, manifest drift test, URL resolution test, and mutation checks on cosine scoring and filtering. Also ensure `test:knowledge-live` asserts real Atlas `$vectorSearch` scores match the in-memory path within tolerance for known vector pairs.
+- [x] **1.6** Tests: chunker stability, **offline contract test** verifying Atlas-shaped and in-memory paths return the same `(1 + cosine) / 2` score within tolerance, model/dim mismatch guard, manifest drift test, URL resolution test, and mutation checks on cosine scoring and filtering. Also ensure `test:knowledge-live` asserts real Atlas `$vectorSearch` scores match the in-memory path within tolerance for known vector pairs.
 
 **Exit:** `npm run seed:knowledge -- --dry-run` and live seed run idempotently; all offline tests pass; `test:knowledge-live` passes on Atlas.
 

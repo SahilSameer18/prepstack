@@ -1,0 +1,234 @@
+const { describe, it, before, after, beforeEach } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const mongoose = require('mongoose');
+const { MongoMemoryServer } = require('mongodb-memory-server');
+
+const { buildChunks, NOTE_SUBJECTS } = require('../src/modules/knowledge/chunker');
+const { generateManifest, MANIFEST_PATH } = require('../scripts/buildKnowledgeManifest');
+const {
+  normalizeVector,
+  embedDocument,
+  embedQuery,
+  resetEmbedderState,
+} = require('../src/modules/knowledge/embedder');
+const {
+  normalizedCosineScore,
+  atlasVectorSearch,
+  inMemoryVectorSearch,
+  keywordSearch,
+  retrieve,
+} = require('../src/modules/knowledge/retriever');
+const { KnowledgeChunk } = require('../src/modules/knowledge/knowledgeChunk.model');
+const { resetBudgetMemory } = require('../src/modules/ai/aiBudget');
+const roadmapCatalog = require('../src/shared/content/roadmapCatalog.json');
+
+describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
+  it('builds deterministic chunks and never leaves unbalanced code fences', () => {
+    const a = buildChunks();
+    const b = buildChunks();
+    assert.equal(a.length, b.length);
+    assert.ok(a.length > 500);
+    for (let i = 0; i < a.length; i += 1) {
+      assert.equal(a[i].chunkId, b[i].chunkId);
+      assert.equal(a[i].contentHash, b[i].contentHash);
+      assert.equal(a[i].embedKey, b[i].embedKey);
+      const fences = (a[i].text.match(/```/g) || []).length;
+      assert.equal(fences % 2, 0, `Unbalanced code fence in ${a[i].chunkId}`);
+    }
+  });
+
+  it('matches committed knowledge-manifest.json (drift test)', () => {
+    const committed = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+    const current = generateManifest();
+    assert.deepEqual(current, committed, 'Run npm run build:knowledge-manifest after editing content');
+  });
+
+  it('resolves every chunk url to a valid note section, roadmap, or behavioral route', () => {
+    const validNoteUrls = new Set();
+    for (const s of NOTE_SUBJECTS) {
+      const mod = require(`../src/modules/notes/content/${s}`);
+      for (const sec of mod.sections) validNoteUrls.add(`/notes/${s}/${sec.id}`);
+    }
+    const validRoadmapUrls = new Set(roadmapCatalog.map((r) => `/roadmaps/${r.slug}`));
+
+    for (const chunk of buildChunks()) {
+      if (chunk.sourceType === 'notes') {
+        assert.ok(validNoteUrls.has(chunk.url), `Invalid note url: ${chunk.url}`);
+      } else if (chunk.sourceType === 'roadmap') {
+        assert.ok(validRoadmapUrls.has(chunk.url), `Invalid roadmap url: ${chunk.url}`);
+      } else {
+        assert.equal(chunk.url, '/behavioral');
+      }
+    }
+  });
+
+  it('fails closed when AI_BUDGETS is missing embedding entry, and normalizes vectors', async () => {
+    const prevBudgets = process.env.AI_BUDGETS;
+    delete process.env.AI_BUDGETS;
+    resetEmbedderState();
+    resetBudgetMemory();
+
+    let called = false;
+    const fakeClient = {
+      models: {
+        embedContent: async () => {
+          called = true;
+          return { embeddings: [{ values: new Array(768).fill(1) }] };
+        },
+      },
+    };
+
+    await assert.rejects(
+      () => embedQuery('deadlock', { client: fakeClient }),
+      (err) => err.code === 'EMBEDDING_BUDGET_MISSING'
+    );
+    assert.equal(called, false);
+
+    process.env.AI_BUDGETS = JSON.stringify({ 'gemini:gemini-embedding-001': { perMinute: 10, perDay: 100 } });
+    resetEmbedderState();
+
+    let capturedConfig;
+    const vec = await embedDocument('Mutex prevents race conditions', 'OS Synchronization', {
+      client: {
+        models: {
+          embedContent: async (req) => {
+            capturedConfig = req.config;
+            const raw = new Array(768).fill(0);
+            raw[0] = 3;
+            raw[1] = 4;
+            return { embeddings: [{ values: raw }] };
+          },
+        },
+      },
+    });
+    assert.equal(capturedConfig.taskType, 'RETRIEVAL_DOCUMENT');
+    assert.equal(capturedConfig.title, 'OS Synchronization');
+    assert.equal(capturedConfig.outputDimensionality, 768);
+    assert.ok(Math.abs(vec[0] - 0.6) < 1e-6);
+    assert.ok(Math.abs(vec[1] - 0.8) < 1e-6);
+
+    const normed = normalizeVector([3, 4]);
+    assert.ok(Math.abs(normed[0] - 0.6) < 1e-6);
+
+    if (prevBudgets === undefined) delete process.env.AI_BUDGETS;
+    else process.env.AI_BUDGETS = prevBudgets;
+    resetEmbedderState();
+    resetBudgetMemory();
+  });
+
+  describe('Retriever (mongodb-memory-server + Atlas-shaped parity)', () => {
+    let mongo;
+
+    const unitVec = (i) => {
+      const v = new Array(768).fill(0);
+      v[i] = 1;
+      return v;
+    };
+
+    before(async () => {
+      mongo = await MongoMemoryServer.create();
+      await mongoose.connect(mongo.getUri());
+      await KnowledgeChunk.init();
+    });
+
+    after(async () => {
+      await mongoose.disconnect();
+      await mongo.stop();
+    });
+
+    beforeEach(async () => {
+      await KnowledgeChunk.deleteMany({});
+      await KnowledgeChunk.insertMany([
+        {
+          chunkId: 'os-deadlocks#overview',
+          sourceType: 'notes',
+          subject: 'os',
+          sectionId: 'os-deadlocks',
+          title: 'Deadlocks — Overview',
+          url: '/notes/os/os-deadlocks',
+          contentHash: 'h1',
+          embedKey: 'k1',
+          embeddingModel: 'gemini-embedding-001',
+          embeddingDims: 768,
+          text: 'Operating Systems > Deadlocks: four Coffman conditions cause circular wait.',
+          embedding: unitVec(0),
+        },
+        {
+          chunkId: 'dbms-transactions#acid',
+          sourceType: 'notes',
+          subject: 'dbms',
+          sectionId: 'dbms-transactions',
+          title: 'Transactions — ACID',
+          url: '/notes/dbms/dbms-transactions',
+          contentHash: 'h2',
+          embedKey: 'k2',
+          embeddingModel: 'gemini-embedding-001',
+          embeddingDims: 768,
+          text: 'Database Management Systems > Transactions: atomicity and rollback.',
+          embedding: unitVec(1),
+        },
+        {
+          chunkId: 'legacy-model-chunk',
+          sourceType: 'notes',
+          subject: 'os',
+          sectionId: 'os-deadlocks',
+          title: 'Legacy Deadlock Chunk',
+          url: '/notes/os/os-deadlocks',
+          contentHash: 'h3',
+          embedKey: 'k3',
+          embeddingModel: 'old-embedding-model',
+          embeddingDims: 768,
+          text: 'Old model chunk that must be refused.',
+          embedding: unitVec(0),
+        },
+      ]);
+    });
+
+    it('matches Atlas (1 + cosine) / 2 scale and filters out mismatched models', async () => {
+      const q = unitVec(0);
+      assert.equal(normalizedCosineScore(q, unitVec(0)), 1);
+      assert.equal(normalizedCosineScore(q, unitVec(1)), 0.5);
+
+      const mem = await inMemoryVectorSearch({ queryEmbedding: q, limit: 5 });
+      assert.equal(mem.length, 2);
+      assert.equal(mem[0].chunkId, 'os-deadlocks#overview');
+      assert.equal(mem[0].score, 1);
+      assert.equal(mem[1].chunkId, 'dbms-transactions#acid');
+      assert.equal(mem[1].score, 0.5);
+
+      // Faked Atlas $vectorSearch response returns the exact same score shape
+      const origAggregate = KnowledgeChunk.aggregate.bind(KnowledgeChunk);
+      KnowledgeChunk.aggregate = async () => mem.map((m) => ({ ...m }));
+      try {
+        const atlas = await atlasVectorSearch({ queryEmbedding: q, limit: 5 });
+        assert.equal(atlas.length, mem.length);
+        assert.ok(Math.abs(atlas[0].score - mem[0].score) < 1e-6);
+      } finally {
+        KnowledgeChunk.aggregate = origAggregate;
+      }
+    });
+
+    it('falls back to in-memory vector search when Atlas $vectorSearch fails, and $text when no vector', async () => {
+      const { results: vecRes, path: vecPath } = await retrieve({
+        query: 'deadlock',
+        queryEmbedding: unitVec(0),
+        limit: 2,
+        subject: 'os',
+      });
+      assert.equal(vecPath, 'memory');
+      assert.equal(vecRes.length, 1);
+      assert.equal(vecRes[0].chunkId, 'os-deadlocks#overview');
+
+      const { results: textRes, path: textPath } = await retrieve({
+        query: 'Coffman',
+        queryEmbedding: null,
+        limit: 2,
+      });
+      assert.equal(textPath, 'text');
+      assert.equal(textRes.length, 1);
+      assert.equal(textRes[0].chunkId, 'os-deadlocks#overview');
+    });
+  });
+});
