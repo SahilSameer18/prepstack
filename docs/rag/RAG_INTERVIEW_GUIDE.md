@@ -89,6 +89,15 @@
 - **Direct link first (`0` API calls):** Catalog `notes`, `roadmap`, and `behavioral` items already know their PrepStack link, so they open instantly.
 - **Semantic search only for custom tasks:** Tasks a student typed themselves get a click-to-search **"Find related PrepStack notes"** button calling `GET /api/knowledge/search` with `AbortController`. `dsa` items show nothing in v1 (external links, no forced note matches).
 
+### Final Test Scorecard (All 5 Runs Combined — 19 Dec 2026)
+- **All 5 eval sets (`137` real CS questions total):** Vector `hit@3` = **`137 / 137` (`100.0%`)**
+  - `holdout` (`n=15`): `hit@1` **60.0% → 93.3%**, paraphrase `hit@1` **42.9% → 100.0%**
+  - `v2` hard stress test (`n=35`): **pure Hinglish** `hit@1` **25.0% → 75.0%** (`hit@3` **37.5% → 100.0%**)
+  - `v3` unseen final set (`n=32`): `hit@1` **75.0% → 90.6%**, **pure Hinglish** `hit@1` **33.3% → 66.7%**
+  - `v4` real-world `r/developersIndia` set (`n=30`): `hit@1` **93.3% → 96.7%** (`MRR 0.961 → 0.978`)
+- **Off-topic blocking at `askMinScore = 0.80` (`v2 + v3 + v4`):** **`38 / 43` (`88.4%`) blocked with `0` AI calls**, and **`0 / 97` (`0.0%`) real CS questions wrongly blocked**.
+- Full tables: `docs/research/KNOWLEDGE_BENCHMARK.md`.
+
 ### Ready-to-Use Resume Bullet
 > **Semantic Search & Grounded Q&A (RAG):** Built a custom topic-chunked RAG pipeline over 64 CS notes (`gemini-embedding-001`, MongoDB Atlas `$vectorSearch`, Redis caching, zero-LLM extractive fallback) with code-verified citations and a budget reserve protecting existing AI features; improved unseen holdout retrieval `hit@1` from **60.0% to 93.3%** (`MRR 0.756 → 0.967`; paraphrase `hit@1` **42.9% → 100.0%**) against a `$text` keyword baseline.
 
@@ -112,4 +121,7 @@
 > Four safety layers: (1) If no note chunk scores high enough, we say *"I couldn't find this in PrepStack's notes"* with **0 AI calls**. (2) Good answers are cached so repeat questions are free. (3) A budget reserve makes sure `Ask` never steals free quota from Role Analyzer or AI Project Ideas. (4) Our code checks that every cited note link and quote actually came from the retrieved chunks—and if all AI providers are down, we still show the top matching note snippets.
 
 **Q6: How did you choose your similarity threshold for refusing off-topic questions?**
-> We first guessed `0.68`, and then stress-tested it on **15 near-miss tech traps** (React hooks, Spring Boot annotations, Kubernetes, prompt injection) vs. **35 hard in-scope questions**. Because Atlas's normalized `(1 + cosine) / 2` scores for `gemini-embedding-001` cluster tightly between `0.72` and `0.91`, `0.68` blocked **0/15** traps! Sweeping thresholds showed **`0.80`** cleanly blocked **15/15 (100%)** of traps with **0/35** false abstains, so we updated `KNOWLEDGE_ASK_MIN_SCORE` to `0.80` and `KNOWLEDGE_SEARCH_MIN_SCORE` to `0.78`.
+> We first guessed `0.68`, and then stress-tested it on `v2` (**15 near-miss tech traps** vs. **35 hard in-scope questions**). Because Atlas's normalized `(1 + cosine) / 2` scores for `gemini-embedding-001` cluster tightly between `0.72` and `0.91`, `0.68` blocked **0/15** traps! Sweeping thresholds showed **`0.80`** blocked **15/15 (100%)** on `v2` with **0/35** false abstains. We then verified `0.80` without retuning on unseen `v3` (**17/18** blocked, **0/32** false abstains) and real-world `v4` (**6/10** blocked, **0/30** false abstains — where the 4 borderline leaks were CS-adjacent topics handled downstream by `insufficientContext` and quote checking). Combined: **38/43 (88.4%)** off-topic blocked with `0` AI calls and **0/97** false abstains.
+
+**Q7: What happens when you add or edit a note later?**
+> Just run `npm run build:knowledge-manifest` and `npm run seed:knowledge`. Every chunk has an `embedKey` fingerprint (title + text + model + dims + task type), so only new or edited chunks are re-embedded. Deleted note chunks are cleaned up automatically, and `KnowledgeMeta.corpusVersion` updates so old cached answers are never served.
