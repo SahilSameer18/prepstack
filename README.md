@@ -25,7 +25,7 @@ Most people do not fail interview preparation for lack of material. They fail be
 - **Keeps going after a bad week.** Pause, resume, rebuild from today, lighter days and a changed study calendar all show a preview before anything is saved, and finished work is kept.
 - **Brings problems back for review** (spaced reviews that depend on whether you solved it alone, with hints, or needed the solution).
 - **Keeps everything in one place:** five DSA sheets, sourced CS notes with quizzes (OS, DBMS, networks, OOP, system design), nine roadmaps, a behavioral guide, and a Role Analyzer that matches your resume to a job description and turns the gaps into a plan.
-- **The schedule is plain code, not AI guesses**, so the same input gives the same plan. AI is used only for project ideas and for reading a resume and a job description, and its replies are checked by code.
+- **The schedule is plain code, not AI guesses**, so the same input gives the same plan. AI is used for project ideas, for reading a resume and a job description (replies checked by code), and for embedding queries in semantic note search (zero LLM generation calls).
 
 **Free.** Reading (sheets, notes, roadmaps, the plan preview) needs no account; saving a plan and progress needs a login.
 
@@ -116,9 +116,10 @@ Paste a job description and add your resume (PDF or pasted text). You get a repo
 - **Industry Sheets:** Tracks Blind 75, NeetCode 150, Striver A2Z, Striver SDE, and Love Babbar 450. Problems link to their practice pages; the Striver sheets also show his video lecture and article beside each problem. Filter by difficulty, hide solved problems, search, and continue from your next unsolved problem.
 - **Live Sync:** Problem completions toggle asynchronously, instantly refreshing dashboard metrics.
 
-### CS Fundamentals Library
+### CS Fundamentals Library & Semantic Search
 
 - **Notes written from sources:** All five subjects are written as Markdown sections from sources: DBMS 10, Computer Networks 10, Operating Systems 11, OOP 10 (OOP uses Java, and every Java example was compiled and run) and System Design 23 (11 concepts and 12 case studies, with architecture and sequence diagrams and every number computed by a script). Each has an overview, topics with an example and a failure case, interview questions, mistakes, a 5-question quiz and diagrams, in easy words, with a source list and a claims table in `docs/content/`. Diagrams are drawn from plain data in four kinds: flow, layers, graph (architecture pictures with database, queue and cache shapes, zone boxes and numbered or dashed arrows) and sequence (messages over time); the planned System Design notes (`docs/archive/HLD_NOTES_PLAN.md`) may have up to 6 per section, every other subject 3. A section shows its last-checked date.
+- **Semantic search (`Ctrl+K` & `/notes`):** The 64 CS notes, 9 roadmaps and 50 behavioral questions are chunked into **623** self-contained pieces (`chunker.js`), embedded with `gemini-embedding-001` (`768` dims, normalized), and indexed in MongoDB Atlas `$vectorSearch`. Client-side page matching stays instant; semantic search fires only after a `450 ms` pause (or `Enter`) on 4+ characters, with `AbortController`, a 15-minute query-embedding cache and zero LLM generation calls. If Atlas or the embedding budget is unavailable, search falls back seamlessly to an in-memory `(1 + cosine) / 2` scan or MongoDB `$text` keyword search.
 
 ### STAR Resume & Behavioral Hub
 
@@ -154,6 +155,7 @@ Paste a job description and add your resume (PDF or pasted text). You get a repo
 | **Caches are bounded and expire** | The free Redis host has 298 MB and evicts nothing, so every key has a jittered expiry, a refill takes one lock, and writes have a budget | [Performance and scale](#performance-and-scale) |
 | **Measure before scaling** | A load test and a CPU profile showed the one Node thread was the limit; cheap CPU fixes took 100 simultaneous users from 24 to 122 requests a second | [SCALING_REPORT.md](docs/research/SCALING_REPORT.md) |
 | **Free AI tiers are protected by a provider chain, a circuit breaker and an app-wide budget** | Quotas are small and shared; a spent or failing provider is skipped without a call, and a wrong budget number can never make AI unavailable | [AI project ideas](#ai-powered-project-generation), [Performance and scale](#performance-and-scale) |
+| **Semantic search fails closed on embeddings and falls back to `$text` keyword search** | Separate embedding budget and circuit breaker ensure search never drains or trips generation; in-memory fallback uses Atlas's `(1 + cosine) / 2` scale so thresholds match tests and production | [CS Fundamentals Library & Semantic Search](#cs-fundamentals-library--semantic-search), [RAG_KNOWLEDGE_PLAN.md](docs/rag/RAG_KNOWLEDGE_PLAN.md) |
 | **The resume is never stored** | It is read in memory, contact details are removed before anything leaves the server, and only the report with short quotes is saved | [Role Analyzer](#role-analyzer-resume-vs-job-description) |
 | **Backend code is grouped by feature, and a test enforces the boundaries** | A new feature lives in one folder; the architecture test fails on a forbidden import or a circular dependency | [Architecture](#architecture) |
 
@@ -317,6 +319,7 @@ prepstack/
     │   │   ├── sheets/          # DSA sheets, progress, problem identity and seeds
     │   │   ├── problem-notes/   # Saved problem notes and allowed choices
     │   │   ├── notes/           # CS notes, validators, content and notes seed
+    │   │   ├── knowledge/       # Semantic search, chunker, embedder, retriever and manifest
     │   │   ├── ai/              # AI provider chain and shared provider budgets
     │   │   ├── project/         # Generated project ideas
     │   │   ├── usage/           # Usage API
@@ -354,7 +357,7 @@ More detail on sessions, account erasure, OAuth, cookies and loading work is in 
 
 ### Rate limiting
 
-12 of the 14 limiters count in **Redis** when it is on (both algorithms are atomic Lua scripts: a sliding window for login, a fixed window for the rest), so every server copy shares one count and a restart keeps it. Plan ticks and problem-note saves count in memory by default, because a Redis count costs about 36 ms per request (measured); `RATE_LIMIT_REDIS` opts them in. With Redis off or failing, every limiter counts in memory, per server.
+13 of the 15 limiters count in **Redis** when it is on (both algorithms are atomic Lua scripts: a sliding window for login, a fixed window for the rest), so every server copy shares one count and a restart keeps it. Plan ticks and problem-note saves count in memory by default, because a Redis count costs about 36 ms per request (measured); `RATE_LIMIT_REDIS` opts them in. With Redis off or failing, every limiter counts in memory, per server.
 
 | Limiter | Keyed by | Limit |
 |---|---|---|
@@ -367,6 +370,7 @@ More detail on sessions, account erasure, OAuth, cookies and loading work is in 
 | Change password, delete account | signed-in user | 10 failed / 15 min |
 | AI project ideas | signed-in user | 4 / hour (and 15 saved per 24 hours) |
 | Role Analyzer | signed-in user | 3 / hour (and 5 per 24 hours) |
+| Knowledge search | client IP | 30 / min |
 
 On login and Google sign-in only **failed** attempts count, so many students behind one campus Wi-Fi address can still log in; sign-ups and refreshes count every request; the AI limiters skip failed requests. There are also limiters on plan and note writes.
 
@@ -496,6 +500,30 @@ erDiagram
         array sections
         date createdAt
         date updatedAt
+    }
+
+    KNOWLEDGECHUNK {
+        ObjectId _id PK
+        string chunkId "Unique"
+        string sourceType "notes, roadmap, or behavioral"
+        string subject
+        string sectionId
+        string title
+        string url
+        string embedKey "SHA-256 of title, text, model, dims, taskType"
+        string embeddingModel
+        number embeddingDims
+        string text
+        array embedding "Normalized 768-float vector"
+    }
+
+    KNOWLEDGEMETA {
+        ObjectId _id PK
+        string key "Unique ('corpus')"
+        string corpusVersion
+        string embeddingModel
+        number embeddingDims
+        number chunkCount
     }
 
     INTERVIEWREPORT {
@@ -647,6 +675,12 @@ Everything except the preview and the options needs a login. Changes are two cal
 | `GET`  | `/`         | None | Returns each subject with its section count, topic count, reading time and last checked date (no sections); cached, with the public `Cache-Control` header above |
 | `GET`  | `/:subject` | None | Returns the subject with its sections; each section has a permanent `id` and its reading time; cached, same header |
 
+### Knowledge Search: `/api/knowledge`
+
+| Method | Endpoint | Auth | Description |
+| ------ | -------- | ---- | ----------- |
+| `GET` | `/search?q=...&subject=...` | None | Semantic search over CS notes, roadmaps and behavioral questions (returns top 5 deduplicated sections with `mode: "vector" \| "keyword"`; falls back to `$text` when embedding budget is missing or spent; _rate-limited: 30/min per IP_) |
+
 ---
 
 ## Getting Started
@@ -721,7 +755,8 @@ _(Idempotent upserts: safe to run more than once. It also clears the cached copi
 |---|---|
 | `GROQ_API_KEY`, `GEMINI_PRIMARY_MODEL`, `GEMINI_FALLBACK_MODEL`, `GEMINI_FALLBACK_2_MODEL`, `GROQ_MODEL` | The AI providers tried in order (defaults: `gemini-3-flash-preview`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, then Groq `openai/gpt-oss-120b`) |
 | `AI_DAILY_LIMIT` (15), `ANALYZER_DAILY_LIMIT` (5) | Saved ideas and reports per user per 24 hours |
-| `AI_BUDGETS` | An app-wide budget of AI calls per provider or family, as JSON taken from your own AI consoles, for example `{"gemini":{"perMinute":5,"perDay":20}}`. A provider with no entry has no limit; if every provider is spent they are all tried anyway. `AI_BUDGET_DAY_TIMEZONE` sets when the day starts (default `America/Los_Angeles`) |
+| `AI_BUDGETS` | An app-wide budget of AI calls per provider or family, as JSON taken from your own AI consoles, for example `{"gemini:gemini-embedding-001":{"perMinute":100,"perDay":1000},"gemini:gemini-3.5-flash-lite":{"perMinute":15,"perDay":500}}`. For generation, a missing entry means no limit; for knowledge embeddings, a missing entry **fails closed** (search stays keyword-only). `AI_BUDGET_DAY_TIMEZONE` sets when the day starts (default `America/Los_Angeles`) |
+| `EMBEDDING_MODEL`, `EMBEDDING_DIMS`, `KNOWLEDGE_VECTOR_INDEX`, `KNOWLEDGE_COLLECTION`, `KNOWLEDGE_SEARCH_MIN_SCORE`, `KNOWLEDGE_SEARCH_PER_MINUTE` | Optional Knowledge Engine settings (defaults: `gemini-embedding-001`, `768`, `knowledge_vector_index`, `knowledgechunks`, `0.62`, `30`) |
 | `EMAIL_PROVIDER`, `EMAIL_FROM`, `BREVO_SMTP_LOGIN`, `BREVO_SMTP_KEY`, `CLIENT_URL` | Password reset email through Brevo SMTP. Without them, "Forgot password?" answers 503 |
 | `REDIS_URL` | Optional. Empty means the server runs on memory and MongoDB only, and an unreachable Redis never stops it. The address holds a password: keep it only in your own `.env` |
 | `REDIS_PREFIX` | Key prefix (default `prepstack:<NODE_ENV>:`) so development and the live site never share keys |
@@ -755,6 +790,9 @@ With Redis on, cached public reads can show content up to about 15 minutes old a
 |---|---|
 | `npm run seed:all` | Idempotently seeds DSA sheets and CS notes (both seeds also clear the cached copies when Redis is set) |
 | `npm run seed:notes` | Validates and atomically replaces CS notes; requires a MongoDB replica set or Atlas, rolls back failures and returns a failing exit code (run after changing `src/modules/notes/content`) |
+| `npm run knowledge:index` | Creates the MongoDB Atlas vector search index (`knowledge_vector_index`, cosine, 768 dims, filters on `subject`, `sourceType`, `embeddingModel`) if missing and waits until queryable |
+| `npm run build:knowledge-manifest` | Rebuilds `src/modules/knowledge/knowledge-manifest.json` after editing notes, roadmaps or behavioral questions; a drift test fails until you do |
+| `npm run seed:knowledge` | Idempotently chunks and embeds the corpus (623 chunks); supports `-- --dry-run` (0 API calls), `-- --max N` and `-- --pace ms`, skips unchanged `embedKey`s, cleans orphans and clears Redis caches |
 | `npm run build:plan-catalogs` | Rebuilds the planner's roadmap and sheet-topic catalogs after a roadmap or sheet change; a test fails until you do |
 | `npm run build:plan-choices` | Copies the planner's public form choices into the client (`client/src/data/planChoices.json`) so the My plan form opens at once, even while the server is waking up; a test fails until you re-run it after a sheet or roadmap change |
 | `npm run build:home-facts` | Writes the size of the DSA library (sheets, problems per sheet and in total) into the client (`client/src/data/homeFacts.json`) so the home page shows its numbers at once, without waiting for the server; a test fails until you re-run it after a sheet seed changes |
@@ -773,6 +811,7 @@ With Redis on, cached public reads can show content up to about 15 minutes old a
 | `node scripts/build-takeuforward-seeds.js` | Rebuilds the Striver A2Z and Striver SDE seed files from takeUforward's own sheet pages (problem names, practice pages, video and article links); needs internet, writes no database, then run the master seed |
 | `npm run load:test` | Starts the real server on an in-memory database and measures requests per second and latency at 10, 50 and 100 at once; `PROFILE=1` adds a CPU profile, `ONLY=` one request kind, `CLUSTER=4` four copies |
 | `npm run benchmark:analyzer` | Runs the real Role Analyzer on labelled resume and job pairs (the 12-pair starter set by default) and prints precision, recall and F1 per status, false reassurance, quote checks, score error, run-to-run and per-model spread with 95% intervals, next to a keyword baseline. `-- --baseline-only` needs no AI; `--split dev` or `--split holdout`; `--data <file>` for your own pairs (real AI calls otherwise; see [docs/research/ANALYZER_BENCHMARK.md](docs/research/ANALYZER_BENCHMARK.md)) |
+| `npm run benchmark:knowledge` | Compares MongoDB `$text` keyword baseline vs `gemini-embedding-001` vector search on `test/fixtures/knowledge-eval.json` (`hit@1`, `hit@3`, `hit@5`, MRR and 95% Wilson intervals by query type); `-- --baseline-only` needs no API calls |
 | `node scripts/student-check-report.js <usernames>` | Read-only counts for the student check (tasks done, days active, reviews); never prints emails (see [docs/research/STUDENT_CHECK.md](docs/research/STUDENT_CHECK.md)) |
 | `npm run redis:check` | Checks the Redis service in `server/.env`: version, eviction policy, expiry, locks, counters, Lua, connections; prints no address |
 | `npm run measure:cache` | Counts database reads and generator runs for 400 public requests without Redis and with the real service |
@@ -785,6 +824,7 @@ With Redis on, cached public reads can show content up to about 15 minutes old a
 | `npm test` | Runs the API test suite (in-memory database, no real keys needed) |
 | `npm run test:coverage` | The same, with a coverage report |
 | `npm run test:redis-live` | Opt-in test of the app's Redis connection against the real service (unique key prefix, deletes only its own keys) |
+| `npm run test:knowledge-live` | Opt-in Atlas `$vectorSearch` parity check (`LIVE_KNOWLEDGE_TEST=1`); verifies real Atlas scores match the local `(1 + cosine) / 2` formula |
 
 ### Frontend (`client/`)
 
@@ -804,7 +844,7 @@ With Redis on, cached public reads can show content up to about 15 minutes old a
 
 | Suite | Count | How to run |
 |---|---|---|
-| Server (`node:test` + `supertest` + in-memory MongoDB) | **1142 tests** | `cd server && npm test` |
+| Server (`node:test` + `supertest` + in-memory MongoDB) | **1206 tests** | `cd server && npm test` |
 | Client unit tests (Vitest, no browser) | **141 tests** in 15 files | `cd client && npm test` |
 | Browser flows (Playwright) | **34 flows** in 4 files | `cd client && npm run test:browser` |
 
@@ -830,6 +870,19 @@ The Role Analyzer was also checked against the real AI with hand-run scripts in 
 | Hours-and-sheet sweep (`node scripts/plan-scenarios.js`) | 320 combinations, **0 errors and 0 empty plans** |
 
 The rules checked on every plan: no duplicate items; nothing outside the plan window or on a day with no study hours; no day over its minute limit; the planned and left-out work add up to the syllabus; minutes follow difficulty and pace; solved problems and known topics are never planned; and a topic never starts more than one place ahead of its turn in the catalog's dependency order (up to three in the "mix from the start" style, which rotates over three neighbouring topics). For a change to an existing plan: finished work is untouched, no open work is left before today or after the deadline, the pace is applied, and the preview carries a checksum. 800 of these requests also run in the normal test suite (`npm test`). When the hours are too short, plans trim lower-priority work and explain what was left out. These are generated requests on the real data, not real students.
+
+### Knowledge Search: a labelled benchmark (`dev` split)
+
+`npm run benchmark:knowledge -- --split dev` compares MongoDB `$text` keyword search against `gemini-embedding-001` + Atlas `$vectorSearch` on 25 `dev` questions (10 direct, 10 paraphrased, 5 Hinglish) from `server/test/fixtures/knowledge-eval.json`. The 25 `holdout` questions (including 10 out-of-scope traps) remain untouched for final evaluation. Run on 18 Dec 2026:
+
+| Metric (`dev`, `n=25`) | Keyword baseline (`$text`) | Vector (`gemini-embedding-001`) |
+|---|---|---|
+| Overall `hit@1` | 80.0% (95% CI 61–91%) | **84.0%** (95% CI 65–94%) |
+| Overall `hit@3` | 84.0% (95% CI 65–94%) | **100.0%** (95% CI 87–100%) |
+| Overall `MRR` | 0.813 | **0.920** |
+| Paraphrase `hit@1` (`n=10`) | 50.0% | **60.0%** |
+| Paraphrase `hit@3` (`n=10`) | 60.0% | **100.0%** |
+| Paraphrase `MRR` (`n=10`) | 0.533 | **0.800** |
 
 ### Role Analyzer: a labelled benchmark
 
@@ -870,6 +923,8 @@ The full index is [docs/README.md](docs/README.md). The most useful files:
 | [docs/plans/REDIS_PLAN.md](docs/plans/REDIS_PLAN.md) | The Redis plan, phases and decisions |
 | [docs/plans/BACKEND_MODULES_PLAN.md](docs/plans/BACKEND_MODULES_PLAN.md) | The move to feature modules |
 | [docs/plans/READINESS_PLAN.md](docs/plans/READINESS_PLAN.md) | Proposed: readiness by topic |
+| [docs/rag/RAG_KNOWLEDGE_PLAN.md](docs/rag/RAG_KNOWLEDGE_PLAN.md) | Knowledge Engine (RAG & embeddings) plan and decisions |
+| [docs/rag/RAG_INTERVIEW_GUIDE.md](docs/rag/RAG_INTERVIEW_GUIDE.md) | Plain-English RAG learning and interview guide |
 | [docs/research/SCALING_REPORT.md](docs/research/SCALING_REPORT.md) | Load test, CPU profile and what changed |
 | [docs/research/REDIS_INTERVIEW_NOTES.md](docs/research/REDIS_INTERVIEW_NOTES.md) | The Redis decisions in interview form |
 | [docs/research/ANALYZER_BENCHMARK.md](docs/research/ANALYZER_BENCHMARK.md) | How the Role Analyzer is benchmarked |
