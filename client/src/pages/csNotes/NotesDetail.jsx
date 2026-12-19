@@ -14,6 +14,7 @@ import SelectField from '../../components/ui/SelectField';
 import Accordion from '../../components/ui/Accordion';
 import Quiz from '../../components/notes/Quiz';
 import Diagram from '../../components/notes/Diagram';
+import AskPrepStack from '../../components/notes/AskPrepStack';
 import { formatDate } from '../../utils/formatDate';
 import { CONTACT_EMAIL } from '../../data/contact';
 import { SPRING } from "../../utils/motion";
@@ -386,6 +387,8 @@ export default function NotesDetail() {
             </div>
 
             {reviewed ? <ReviewedSection section={section} /> : <LegacySection section={section} />}
+
+            <AskPrepStack subject={subject} heading={`Ask about ${subjectTitle}`} />
 
             <div className="mt-14 grid grid-cols-1 gap-4 border-t border-ink/[0.1] pt-8 sm:grid-cols-2">
               {prevSection ? (

@@ -66,6 +66,19 @@
   - Updated `PrivacyPolicy.jsx` to tell users that Search/Ask questions go to Gemini/Groq.
 - **Keyword Baseline Benchmark (`npm run benchmark:knowledge -- --baseline-only`):**
   - On our 25 `dev` questions, keyword search got `80.0% hit@1` (`84.0% hit@3`) overall, **but dropped to `50.0% hit@1` (`60.0% hit@3`) on paraphrased questions**—proving why vector search is needed once you seed Atlas!
+- **Real Vector Benchmark (`npm run benchmark:knowledge -- --split dev`, 18 Dec 2026):**
+  - Overall `hit@1`: **84.0%** (vs 80.0% keyword) | `hit@3`: **100.0%** (vs 84.0% keyword) | `MRR`: **0.920** (vs 0.813 keyword).
+  - **Paraphrase (`n=10`):** `hit@3` jumped from **60.0% → 100.0%** (`MRR 0.533 → 0.800`).
+
+### Phase 3 — Ask PrepStack (`POST /api/knowledge/ask` + UI) *(Done — ready for final `holdout` run)*
+- **Login, validation & double-click lock:** Only signed-in users can ask (`401` otherwise), questions are checked with Zod (`3–300` chars), and a lock returns `409` if you click Ask twice before the first answer finishes.
+- **Saves free quota:**
+  - Good answers are **cached** by `(question + subject + interviewMode + corpusVersion)`—repeat questions cost **0 AI calls** and **0 daily user quota**.
+  - If no note scores above `askMinScore` (`0.68`), we say *"I couldn't find this in PrepStack's notes."* with **0 AI calls**.
+  - A **budget reserve (`ASK_BUDGET_RESERVE_PCT`, default `25%`)** keeps quota safe for Role Analyzer and AI Project Ideas. If quota is low or missing, we show **"Related sections"** snippets instead of failing.
+- **No fake citations:** After Gemini/Groq answers, our code checks that every `sectionId` is real **and** the exact `quote` appears inside that note (ignoring markdown formatting). Bad quotes are dropped; if none survive, we show **"Related sections"** and do **not** cache it.
+- **Privacy-safe usage counter:** `KnowledgeAskUsage` stores only your user ID and timestamp (never your question text) and shows remaining daily questions via `GET /api/usage`.
+- **Clean UI (`AskPrepStack.jsx`):** Placed on `/notes` and `/notes/:subject/:sectionId` with a *"45-second interview answer"* toggle, remaining daily count, sign-in prompt when logged out, and clickable note links.
 
 ---
 

@@ -8,4 +8,12 @@ export const knowledgeService = {
     });
     return response.data?.data ?? { mode: 'keyword', results: [] };
   },
+  ask: async (question, { subject, interviewMode = false, signal } = {}) => {
+    const response = await api.post(
+      '/api/knowledge/ask',
+      { question, ...(subject ? { subject } : {}), interviewMode },
+      { signal }
+    );
+    return response.data?.data;
+  },
 };

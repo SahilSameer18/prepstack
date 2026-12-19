@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
 import { useNotesSummary } from '../../hooks/useNotes';
 import { knowledgeService } from '../../api/services/knowledgeService';
+import AskPrepStack from '../../components/notes/AskPrepStack';
 import { SkeletonStat } from '../../components/ui/Skeletons';
 import { formatDate } from '../../utils/formatDate';
 import { EmptyState } from "../../components/ui/StateComponents";
@@ -157,6 +158,9 @@ const Notes = () => {
         {filtered.length === 0 && !visibleSemantic.loading && visibleSemantic.results.length === 0 && (
           <EmptyState icon={MagnifyingGlass} title="No subjects or notes found" text="Try a different search query." />
         )}
+
+        {/* ── ASK PREPSTACK (signed-in Q&A from CS notes) ── */}
+        <AskPrepStack />
       </div>
     </div>
   );

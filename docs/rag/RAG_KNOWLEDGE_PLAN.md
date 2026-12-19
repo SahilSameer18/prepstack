@@ -164,7 +164,7 @@ Build in this exact order (each phase delivers working value on its own):
   10. Cache **only** verified LLM answers, **increment the user's daily Ask count**, and return.
   11. **Zero-LLM extractive fallback:** if embeddings were unavailable, use the `$text` results (labelled *"Related sections"*); otherwise use the top 3 vector results. Return `{ mode: "extractive", answer: null, citations: top3Snippets }`, uncached or cached ~1 minute.
 - [x] **3.2** Prompt-injection resilience: treat questions and chunk text strictly as untrusted data, not instructions. Test both.
-- [ ] **3.3** Frontend on `Notes.jsx` / `NotesDetail.jsx` (**client-only** so prerender/SEO checks stay unaffected):
+- [x] **3.3** Frontend on `Notes.jsx` / `NotesDetail.jsx` (**client-only** so prerender/SEO checks stay unaffected):
   - "Ask PrepStack" box + *"45-second interview answer"* toggle + remaining daily Ask count via `/api/usage`.
   - `AbortController` + loading/error/Render-cold-start states + login prompt for signed-out visitors.
   - Graceful *"Related sections"* view for extractive and abstain modes.
