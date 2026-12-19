@@ -844,8 +844,8 @@ With Redis on, cached public reads can show content up to about 15 minutes old a
 
 | Suite | Count | How to run |
 |---|---|---|
-| Server (`node:test` + `supertest` + in-memory MongoDB) | **1206 tests** | `cd server && npm test` |
-| Client unit tests (Vitest, no browser) | **141 tests** in 15 files | `cd client && npm test` |
+| Server (`node:test` + `supertest` + in-memory MongoDB) | **1214 tests** | `cd server && npm test` |
+| Client unit tests (Vitest, no browser) | **218 tests** in 17 files | `cd client && npm test` |
 | Browser flows (Playwright) | **34 flows** in 4 files | `cd client && npm run test:browser` |
 
 The server tests need no real keys and no network: the AI providers, Google sign-in, email and Redis are faked (Redis by `ioredis-mock`, which runs the real Lua scripts, and a small fake with its own clock in `server/test/helpers/fake-redis.js`). They cover auth and sessions (refresh rotation, replay defence, revocation, attack-style races and cross-site requests), the DSA, notes and project APIs, account deletion, the per-account login lock, password reset by email, rate limits, the AI provider chain and budget, the session cache, My plan (including generated scenarios and simulated student lives), the Role Analyzer (score maths, quote checking, closed skill list, PDF checks, privacy rules), and an architecture test that fails when a module imports one it should not. Two Redis checks need the real service and are opt-in: `npm run test:redis-live` and `npm run measure:cache`.
@@ -871,18 +871,16 @@ The Role Analyzer was also checked against the real AI with hand-run scripts in 
 
 The rules checked on every plan: no duplicate items; nothing outside the plan window or on a day with no study hours; no day over its minute limit; the planned and left-out work add up to the syllabus; minutes follow difficulty and pace; solved problems and known topics are never planned; and a topic never starts more than one place ahead of its turn in the catalog's dependency order (up to three in the "mix from the start" style, which rotates over three neighbouring topics). For a change to an existing plan: finished work is untouched, no open work is left before today or after the deadline, the pace is applied, and the preview carries a checksum. 800 of these requests also run in the normal test suite (`npm test`). When the hours are too short, plans trim lower-priority work and explain what was left out. These are generated requests on the real data, not real students.
 
-### Knowledge Search: a labelled benchmark (`dev` split)
+### Knowledge Search: a labelled benchmark (`dev` + `holdout` splits)
 
-`npm run benchmark:knowledge -- --split dev` compares MongoDB `$text` keyword search against `gemini-embedding-001` + Atlas `$vectorSearch` on 25 `dev` questions (10 direct, 10 paraphrased, 5 Hinglish) from `server/test/fixtures/knowledge-eval.json`. The 25 `holdout` questions (including 10 out-of-scope traps) remain untouched for final evaluation. Run on 18 Dec 2026:
+`npm run benchmark:knowledge` compares MongoDB `$text` keyword search against `gemini-embedding-001` + Atlas `$vectorSearch` on `server/test/fixtures/knowledge-eval.json` (25 `dev`, 15 in-scope `holdout`; 10 `out_of_scope` reserved for abstention checks). Full report: [docs/research/KNOWLEDGE_BENCHMARK.md](docs/research/KNOWLEDGE_BENCHMARK.md).
 
-| Metric (`dev`, `n=25`) | Keyword baseline (`$text`) | Vector (`gemini-embedding-001`) |
+| Split & Metric | Keyword baseline (`$text`) | Vector (`gemini-embedding-001`) |
 |---|---|---|
-| Overall `hit@1` | 80.0% (95% CI 61–91%) | **84.0%** (95% CI 65–94%) |
-| Overall `hit@3` | 84.0% (95% CI 65–94%) | **100.0%** (95% CI 87–100%) |
-| Overall `MRR` | 0.813 | **0.920** |
-| Paraphrase `hit@1` (`n=10`) | 50.0% | **60.0%** |
-| Paraphrase `hit@3` (`n=10`) | 60.0% | **100.0%** |
-| Paraphrase `MRR` (`n=10`) | 0.533 | **0.800** |
+| `dev` overall `hit@1` / `hit@3` (`n=25`) | 80.0% / 84.0% (MRR 0.813) | **84.0% / 100.0% (MRR 0.920)** |
+| `dev` paraphrase `hit@3` (`n=10`) | 60.0% (MRR 0.533) | **100.0% (MRR 0.800)** |
+| `holdout` overall `hit@1` / `hit@3` (`n=15`) | 60.0% / 93.3% (MRR 0.756) | **93.3% / 100.0% (MRR 0.967)** |
+| `holdout` paraphrase `hit@1` (`n=7`) | 42.9% (MRR 0.643) | **100.0% (MRR 1.000)** |
 
 ### Role Analyzer: a labelled benchmark
 

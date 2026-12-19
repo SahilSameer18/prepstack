@@ -79,6 +79,13 @@
 - **No fake citations:** After Gemini/Groq answers, our code checks that every `sectionId` is real **and** the exact `quote` appears inside that note (ignoring markdown formatting). Bad quotes are dropped; if none survive, we show **"Related sections"** and do **not** cache it.
 - **Privacy-safe usage counter:** `KnowledgeAskUsage` stores only your user ID and timestamp (never your question text) and shows remaining daily questions via `GET /api/usage`.
 - **Clean UI (`AskPrepStack.jsx`):** Placed on `/notes` and `/notes/:subject/:sectionId` with a *"45-second interview answer"* toggle, remaining daily count, sign-in prompt when logged out, and clickable note links.
+- **Final Unseen `holdout` Benchmark (`npm run benchmark:knowledge -- --split holdout`, `n=15`, 19 Dec 2026):**
+  - Overall `hit@1`: **93.3%** (vs 60.0% keyword) | `hit@3`: **100.0%** (vs 93.3% keyword) | `MRR`: **0.967** (vs 0.756 keyword).
+  - **Paraphrase (`n=7`):** `hit@1` jumped from **42.9% → 100.0%** (`MRR 0.643 → 1.000`).
+  - Full report: `docs/research/KNOWLEDGE_BENCHMARK.md`.
+
+### Ready-to-Use Resume Bullet
+> **Semantic Search & Grounded Q&A (RAG):** Built a custom topic-chunked RAG pipeline over 64 CS notes (`gemini-embedding-001`, MongoDB Atlas `$vectorSearch`, Redis caching, zero-LLM extractive fallback) with code-verified citations and a budget reserve protecting existing AI features; improved unseen holdout retrieval `hit@1` from **60.0% to 93.3%** (`MRR 0.756 → 0.967`; paraphrase `hit@1` **42.9% → 100.0%**) against a `$text` keyword baseline.
 
 ---
 
