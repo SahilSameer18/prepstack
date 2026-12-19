@@ -84,6 +84,11 @@
   - **Paraphrase (`n=7`):** `hit@1` jumped from **42.9% → 100.0%** (`MRR 0.643 → 1.000`).
   - Full report: `docs/research/KNOWLEDGE_BENCHMARK.md`.
 
+### Phase 4 — "Stuck?" Help in My Plan *(Done)*
+- **Zero clutter on `Today`:** Placed inside the task options dialog (`StudyDialogs.jsx`), never touching `StudyToday.jsx`.
+- **Direct link first (`0` API calls):** Catalog `notes`, `roadmap`, and `behavioral` items already know their PrepStack link, so they open instantly.
+- **Semantic search only for custom tasks:** Tasks a student typed themselves get a click-to-search **"Find related PrepStack notes"** button calling `GET /api/knowledge/search` with `AbortController`. `dsa` items show nothing in v1 (external links, no forced note matches).
+
 ### Ready-to-Use Resume Bullet
 > **Semantic Search & Grounded Q&A (RAG):** Built a custom topic-chunked RAG pipeline over 64 CS notes (`gemini-embedding-001`, MongoDB Atlas `$vectorSearch`, Redis caching, zero-LLM extractive fallback) with code-verified citations and a budget reserve protecting existing AI features; improved unseen holdout retrieval `hit@1` from **60.0% to 93.3%** (`MRR 0.756 → 0.967`; paraphrase `hit@1` **42.9% → 100.0%**) against a `$text` keyword baseline.
 

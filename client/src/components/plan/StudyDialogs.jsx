@@ -13,6 +13,7 @@ import { PACES, dateInIndia, paceMinutes } from "../../utils/planBuilder";
 import PlanCoverage from "./PlanCoverage";
 import { isPlanItemDone } from "../../utils/studyPlan";
 import ProblemSubstitute from './ProblemSubstitute';
+import RelatedHelp from './RelatedHelp';
 
 const INPUT =
   "min-h-[44px] w-full rounded-xl border border-ink/[0.2] bg-card-hover px-3 py-2 text-fg";
@@ -388,6 +389,7 @@ export function StudyTaskDialog({ item, plan, model, onClose }) {
           </div>
         )}
         {item?.type === 'dsa' && editable && <ProblemSubstitute item={item} model={model} onClose={onClose} />}
+        {item && <RelatedHelp item={item} onClose={onClose} />}
         {notice && (
           <p role="status" className="text-sm text-warn">
             {notice}

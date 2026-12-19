@@ -847,7 +847,7 @@ With Redis on, cached public reads can show content up to about 15 minutes old a
 | Suite | Count | How to run |
 |---|---|---|
 | Server (`node:test` + `supertest` + in-memory MongoDB) | **1214 tests** | `cd server && npm test` |
-| Client unit tests (Vitest, no browser) | **218 tests** in 17 files | `cd client && npm test` |
+| Client unit tests (Vitest, no browser) | **222 tests** in 18 files | `cd client && npm test` |
 | Browser flows (Playwright) | **34 flows** in 4 files | `cd client && npm run test:browser` |
 
 The server tests need no real keys and no network: the AI providers, Google sign-in, email and Redis are faked (Redis by `ioredis-mock`, which runs the real Lua scripts, and a small fake with its own clock in `server/test/helpers/fake-redis.js`). They cover auth and sessions (refresh rotation, replay defence, revocation, attack-style races and cross-site requests), the DSA, notes and project APIs, account deletion, the per-account login lock, password reset by email, rate limits, the AI provider chain and budget, the session cache, My plan (including generated scenarios and simulated student lives), the Role Analyzer (score maths, quote checking, closed skill list, PDF checks, privacy rules), and an architecture test that fails when a module imports one it should not. Two Redis checks need the real service and are opt-in: `npm run test:redis-live` and `npm run measure:cache`.

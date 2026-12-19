@@ -179,13 +179,13 @@ Build in this exact order (each phase delivers working value on its own):
 
 ### Phase 4 — "Stuck?" Contextual Help in `My Plan`
 
-- [ ] **4.0 Audit (blocking check before 4.1):**
+- [x] **4.0 Audit (blocking check before 4.1):**
   - Inspect `plan.model.js`, `planGenerator.js`, and `planLearning.js`: list every item `type`, which ones carry note/roadmap references and their exact field names (`ref`, `materialRef`, `stepId` — note `noteSectionId` does not exist), and measure what share of typical plan minutes they cover (most plan time is DSA problems, which have external `link`s and no CS notes).
   - Re-read `IMP/MY_PLAN_USER_FEEDBACK_RESEARCH_2026-12-11.md` to confirm what "stuck" means for learners. If the covered share is too small, defer Phase 4 below Appendix B items.
-- [ ] **4.1** Deterministic-first lookup in `StudyLearning.jsx` / task detail modal (**never** `StudyToday.jsx`):
+- [x] **4.1** Deterministic-first lookup in `StudyLearning.jsx` / task detail modal (**never** `StudyToday.jsx`):
   - For audited catalog types with `ref` / `materialRef` / `stepId`, show the direct note or prerequisite link immediately (0 API calls). For DSA problems, show nothing in v1.
   - Only for **custom/unlinked** tasks, offer *"Find related PrepStack notes"* calling `GET /api/knowledge/search`.
-- [ ] **4.2** Tests: catalog tasks resolve deterministically; custom tasks fall back to `/api/knowledge/search`; `StudyToday.jsx` remains untouched.
+- [x] **4.2** Tests: catalog tasks resolve deterministically; custom tasks fall back to `/api/knowledge/search`; `StudyToday.jsx` remains untouched.
 
 **Exit & Documentation Checklist:**
 - Full server tests, `architecture.test.js`, client unit tests, `npm run build`, `npm run lint`, and SEO checks pass.
