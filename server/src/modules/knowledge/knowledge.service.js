@@ -15,7 +15,8 @@ const hashQuery = (q) => crypto.createHash('sha256').update(`${getModel()}:${nor
 
 const getSearchMinScore = () => {
   const n = Number(process.env.KNOWLEDGE_SEARCH_MIN_SCORE);
-  return Number.isFinite(n) && n >= 0 && n <= 1 ? n : 0.62;
+  // Calibrated on normalized (1 + cosine) / 2 scale via knowledge-eval-v2.json (filters off-topic noise below ~0.78)
+  return Number.isFinite(n) && n >= 0 && n <= 1 ? n : 0.78;
 };
 
 async function getCachedQueryEmbedding(query, embedFn = embedQuery) {

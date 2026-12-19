@@ -1,10 +1,11 @@
 // Knowledge Engine benchmark: compares MongoDB $text keyword baseline vs vector retrieval
-// on server/test/fixtures/knowledge-eval.json (dev / holdout splits).
+// AND evaluates abstention accuracy on out_of_scope traps at askMinScore.
 //
 // Usage:
-//   npm run benchmark:knowledge -- --baseline-only            (no API calls, uses in-memory MongoDB)
-//   npm run benchmark:knowledge -- --split dev                (compares keyword vs vector on dev)
-//   npm run benchmark:knowledge -- --split holdout            (run ONCE after tuning on dev)
+//   npm run benchmark:knowledge -- --baseline-only
+//   npm run benchmark:knowledge -- --split dev
+//   npm run benchmark:knowledge -- --split holdout
+//   npm run benchmark:knowledge -- --file test/fixtures/knowledge-eval-v2.json --min-score 0.68
 const fs = require('node:fs');
 const path = require('node:path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env'), quiet: true });
@@ -53,15 +54,51 @@ function printReport(title, rows) {
   console.log(`  hit@5: ${formatPct(overall.hit5)} (95% CI ${formatRange(overall.intervals.hit5)})`);
   console.log(`  MRR:   ${overall.mrr.toFixed(3)}`);
 
-  for (const type of ['direct', 'paraphrase', 'hinglish']) {
+  const types = [...new Set(rows.map((r) => r.type))];
+  for (const type of types) {
     const sub = rows.filter((r) => r.type === type);
-    if (!sub.length) continue;
     const m = scoreMetrics(sub);
     console.log(`    ${type.padEnd(11)} n=${String(m.n).padEnd(2)} | hit@1 ${formatPct(m.hit1).padStart(6)} | hit@3 ${formatPct(m.hit3).padStart(6)} | MRR ${m.mrr.toFixed(3)}`);
   }
+
+  const misses = rows.filter((r) => r.rank === 0 || r.rank > 3);
+  if (misses.length) {
+    console.log(`  misses (outside top 3): ${misses.map((m) => `${m.id}(rank=${m.rank},score=${m.topScore.toFixed(3)})`).join(', ')}`);
+  }
 }
 
-async function runEval(items, { useVector = false, paceMs = 700 } = {}) {
+function printAbstentionReport(inScopeRows, oosRows, minScore) {
+  if (!oosRows.length) return;
+  const blocked = oosRows.filter((r) => r.topScore < minScore);
+  const falseAbstain = inScopeRows.filter((r) => r.topScore < minScore);
+  const sortedIn = inScopeRows.map((r) => r.topScore).sort((a, b) => a - b);
+  const sortedOos = oosRows.map((r) => r.topScore).sort((a, b) => a - b);
+
+  console.log(`\nAbstention check at askMinScore=${minScore.toFixed(2)}`);
+  console.log(`  OOS blocked (0 LLM calls): ${blocked.length}/${oosRows.length} (${formatPct(blocked.length / oosRows.length)})`);
+  console.log(`  In-scope false abstains:   ${falseAbstain.length}/${inScopeRows.length} (${formatPct(falseAbstain.length / inScopeRows.length)})`);
+  console.log(`  In-scope score min/med/max: ${sortedIn[0]?.toFixed(3)} / ${sortedIn[Math.floor(sortedIn.length / 2)]?.toFixed(3)} / ${sortedIn.at(-1)?.toFixed(3)}`);
+  console.log(`  OOS      score min/med/max: ${sortedOos[0]?.toFixed(3)} / ${sortedOos[Math.floor(sortedOos.length / 2)]?.toFixed(3)} / ${sortedOos.at(-1)?.toFixed(3)}`);
+
+  const leaked = oosRows.filter((r) => r.topScore >= minScore);
+  if (leaked.length) {
+    console.log('  OOS leaked (scored >= minScore):');
+    for (const l of leaked) console.log(`    - ${l.id}: score=${l.topScore.toFixed(3)} -> ${l.topSection}`);
+  }
+  if (falseAbstain.length) {
+    console.log('  In-scope falsely abstained:');
+    for (const f of falseAbstain) console.log(`    - ${f.id}: score=${f.topScore.toFixed(3)}`);
+  }
+
+  console.log('\n  Threshold sweep (OOS blocked / false abstains):');
+  for (const t of [0.68, 0.72, 0.75, 0.78, 0.80, 0.82, 0.84]) {
+    const b = oosRows.filter((r) => r.topScore < t).length;
+    const fa = inScopeRows.filter((r) => r.topScore < t).length;
+    console.log(`    ${t.toFixed(2)}: blocked ${b}/${oosRows.length} (${formatPct(b / oosRows.length)}) | false-abstain ${fa}/${inScopeRows.length} (${formatPct(fa / inScopeRows.length)})`);
+  }
+}
+
+async function runEval(items, { useVector = false, paceMs = 250 } = {}) {
   const rows = [];
   for (const item of items) {
     let queryEmbedding = null;
@@ -77,12 +114,13 @@ async function runEval(items, { useVector = false, paceMs = 700 } = {}) {
     });
     const deduped = deduplicateBySection(results, 5);
     const gold = new Set(item.goldSectionIds);
-    const idx = deduped.findIndex((r) => gold.has(r.sectionId));
+    const idx = item.type === 'out_of_scope' ? -1 : deduped.findIndex((r) => gold.has(r.sectionId));
     rows.push({
       id: item.id,
       type: item.type,
       rank: idx === -1 ? 0 : idx + 1,
       topScore: deduped[0]?.score ?? 0,
+      topSection: deduped[0]?.sectionId ?? '',
       secondScore: deduped[1]?.score ?? 0,
     });
   }
@@ -91,11 +129,18 @@ async function runEval(items, { useVector = false, paceMs = 700 } = {}) {
 
 if (require.main === module) {
   (async () => {
-    const split = arg('split', 'dev');
+    const fileArg = arg('file', null);
+    const split = arg('split', fileArg ? 'all' : 'dev');
     const baselineOnly = flag('baseline-only');
-    const paceMs = Number(arg('pace', 700));
-    const all = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'test', 'fixtures', 'knowledge-eval.json'), 'utf8'));
-    const items = all.filter((x) => (split === 'all' || x.split === split) && x.type !== 'out_of_scope');
+    const paceMs = Number(arg('pace', 250));
+    const minScore = Number(arg('min-score', process.env.KNOWLEDGE_ASK_MIN_SCORE || 0.68));
+    const evalPath = fileArg
+      ? path.resolve(__dirname, '..', fileArg)
+      : path.join(__dirname, '..', 'test', 'fixtures', 'knowledge-eval.json');
+    const all = JSON.parse(fs.readFileSync(evalPath, 'utf8'));
+    const chosen = split === 'all' ? all : all.filter((x) => x.split === split);
+    const inScope = chosen.filter((x) => x.type !== 'out_of_scope');
+    const oos = chosen.filter((x) => x.type === 'out_of_scope');
 
     let mongoMem = null;
     try {
@@ -111,13 +156,17 @@ if (require.main === module) {
         await mongoose.connect(process.env.MONGO_URI);
       }
 
-      console.log(`Evaluating ${items.length} questions (split=${split})...`);
-      const keywordRows = await runEval(items, { useVector: false });
+      console.log(`Evaluating ${inScope.length} in-scope + ${oos.length} out_of_scope questions from ${path.basename(evalPath)} (split=${split})...`);
+      const keywordRows = await runEval(inScope, { useVector: false });
       printReport('Keyword baseline ($text)', keywordRows);
 
       if (!baselineOnly) {
-        const vectorRows = await runEval(items, { useVector: true, paceMs });
-        printReport('Vector search (gemini-embedding-001)', vectorRows);
+        const vectorIn = await runEval(inScope, { useVector: true, paceMs });
+        printReport('Vector search (gemini-embedding-001)', vectorIn);
+        if (oos.length) {
+          const vectorOos = await runEval(oos, { useVector: true, paceMs });
+          printAbstentionReport(vectorIn, vectorOos, minScore);
+        }
       }
     } catch (err) {
       console.error('benchmark:knowledge failed:', err.message);

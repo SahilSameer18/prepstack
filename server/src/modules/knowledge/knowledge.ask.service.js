@@ -41,7 +41,8 @@ delete askJsonSchema.additionalProperties;
 const normalizeQuestion = (q) => String(q || '').trim().toLowerCase().replace(/\s+/g, ' ');
 const getAskMinScore = () => {
   const n = Number(process.env.KNOWLEDGE_ASK_MIN_SCORE);
-  return Number.isFinite(n) && n >= 0 && n <= 1 ? n : 0.68;
+  // Calibrated on normalized (1 + cosine) / 2 scale via knowledge-eval-v2.json (0.80 blocked 15/15 OOS, 0/35 false abstains)
+  return Number.isFinite(n) && n >= 0 && n <= 1 ? n : 0.80;
 };
 const getAskPerDay = () => {
   const n = Number(process.env.KNOWLEDGE_ASK_PER_DAY);

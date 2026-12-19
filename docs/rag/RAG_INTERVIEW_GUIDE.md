@@ -74,7 +74,7 @@
 - **Login, validation & double-click lock:** Only signed-in users can ask (`401` otherwise), questions are checked with Zod (`3–300` chars), and a lock returns `409` if you click Ask twice before the first answer finishes.
 - **Saves free quota:**
   - Good answers are **cached** by `(question + subject + interviewMode + corpusVersion)`—repeat questions cost **0 AI calls** and **0 daily user quota**.
-  - If no note scores above `askMinScore` (`0.68`), we say *"I couldn't find this in PrepStack's notes."* with **0 AI calls**.
+  - If no note scores above `askMinScore` (`0.80`), we say *"I couldn't find this in PrepStack's notes."* with **0 AI calls**.
   - A **budget reserve (`ASK_BUDGET_RESERVE_PCT`, default `25%`)** keeps quota safe for Role Analyzer and AI Project Ideas. If quota is low or missing, we show **"Related sections"** snippets instead of failing.
 - **No fake citations:** After Gemini/Groq answers, our code checks that every `sectionId` is real **and** the exact `quote` appears inside that note (ignoring markdown formatting). Bad quotes are dropped; if none survive, we show **"Related sections"** and do **not** cache it.
 - **Privacy-safe usage counter:** `KnowledgeAskUsage` stores only your user ID and timestamp (never your question text) and shows remaining daily questions via `GET /api/usage`.
@@ -110,3 +110,6 @@
 
 **Q5: How do you stop the AI from making things up or burning your free API limits?**
 > Four safety layers: (1) If no note chunk scores high enough, we say *"I couldn't find this in PrepStack's notes"* with **0 AI calls**. (2) Good answers are cached so repeat questions are free. (3) A budget reserve makes sure `Ask` never steals free quota from Role Analyzer or AI Project Ideas. (4) Our code checks that every cited note link and quote actually came from the retrieved chunks—and if all AI providers are down, we still show the top matching note snippets.
+
+**Q6: How did you choose your similarity threshold for refusing off-topic questions?**
+> We first guessed `0.68`, and then stress-tested it on **15 near-miss tech traps** (React hooks, Spring Boot annotations, Kubernetes, prompt injection) vs. **35 hard in-scope questions**. Because Atlas's normalized `(1 + cosine) / 2` scores for `gemini-embedding-001` cluster tightly between `0.72` and `0.91`, `0.68` blocked **0/15** traps! Sweeping thresholds showed **`0.80`** cleanly blocked **15/15 (100%)** of traps with **0/35** false abstains, so we updated `KNOWLEDGE_ASK_MIN_SCORE` to `0.80` and `KNOWLEDGE_SEARCH_MIN_SCORE` to `0.78`.
