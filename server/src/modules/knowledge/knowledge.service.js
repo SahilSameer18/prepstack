@@ -104,6 +104,8 @@ const resetSearchCache = () => memoryQueryCache.clear();
 
 module.exports = {
   searchKnowledge,
+  getCachedQueryEmbedding,
+  makeSnippet,
   deduplicateBySection,
   getSearchMinScore,
   resetSearchCache,

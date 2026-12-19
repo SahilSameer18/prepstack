@@ -9,8 +9,20 @@ const { RedisRateLimitStore } = require("../infra/rateLimitStore");
 // RATE_LIMIT_MEMORY_ONLY=all (or login,register,...) puts any limiter back in memory; RATE_LIMIT_REDIS=plan-tick,problem-note (or all) opts the two in.
 // limiterNames lists every limiter built here, so a test can prove that none was left on the default in-memory store.
 const limiterNames = [];
-const redisStore = (name, algorithm = "fixed", defaultStore = "redis") => { limiterNames.push(name); return new RedisRateLimitStore({ name, algorithm, defaultStore }); };
-const { HOUR_MS, PROJECTS_PER_HOUR, REPORTS_PER_HOUR, PLAN_TICKS_PER_MINUTE, PLAN_PREVIEWS_PER_MINUTE, PLAN_GENERATES_PER_HOUR, PLAN_CHANGES_PER_MINUTE, PROBLEM_NOTE_WRITES_PER_MINUTE } = require("../config/limits");
+const redisStore = (name, algorithm = "fixed", defaultStore = "redis") => {
+  limiterNames.push(name);
+  return new RedisRateLimitStore({ name, algorithm, defaultStore });
+};
+const {
+  HOUR_MS,
+  PROJECTS_PER_HOUR,
+  REPORTS_PER_HOUR,
+  PLAN_TICKS_PER_MINUTE,
+  PLAN_PREVIEWS_PER_MINUTE,
+  PLAN_GENERATES_PER_HOUR,
+  PLAN_CHANGES_PER_MINUTE,
+  PROBLEM_NOTE_WRITES_PER_MINUTE,
+} = require("../config/limits");
 
 const aiProjectLimiter = rateLimit({
   store: redisStore("ai-project"),
@@ -21,8 +33,11 @@ const aiProjectLimiter = rateLimit({
   validate: { keyGeneratorIpFallback: false },
   message: {
     success: false,
-    message: "Too many Project idea generation requests. Please try again after an hour.",
-    errors: [`Rate limit exceeded. Maximum ${PROJECTS_PER_HOUR} project ideas generated per hour.`],
+    message:
+      "Too many Project idea generation requests. Please try again after an hour.",
+    errors: [
+      `Rate limit exceeded. Maximum ${PROJECTS_PER_HOUR} project ideas generated per hour.`,
+    ],
   },
   standardHeaders: true, // sends RateLimit headers in response
   legacyHeaders: false,
@@ -59,11 +74,11 @@ const registerLimiter = rateLimit({
 });
 
 const linkGoogleLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,  // 15 minutes
-  max: 5,                      // 5 attempts per 15 min per IP
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 5, // 5 attempts per 15 min per IP
   store: redisStore("link-google"),
-  message: { 
-    success: false, 
+  message: {
+    success: false,
     message: "Too many linking attempts. Please try again later.",
     errors: ["Rate limit exceeded. Please try again after 15 minutes."],
   },
@@ -100,8 +115,11 @@ const analyzerLimiter = rateLimit({
   validate: { keyGeneratorIpFallback: false },
   message: {
     success: false,
-    message: "You've created several reports in the last hour. Please try again later.",
-    errors: [`Rate limit exceeded. Maximum ${REPORTS_PER_HOUR} reports per hour.`],
+    message:
+      "You've created several reports in the last hour. Please try again later.",
+    errors: [
+      `Rate limit exceeded. Maximum ${REPORTS_PER_HOUR} reports per hour.`,
+    ],
   },
   standardHeaders: true,
   legacyHeaders: false,
@@ -117,7 +135,9 @@ const planTickLimiter = rateLimit({
   message: {
     success: false,
     message: "You're ticking items too fast. Please wait a moment.",
-    errors: [`Rate limit exceeded. Maximum ${PLAN_TICKS_PER_MINUTE} ticks per minute.`],
+    errors: [
+      `Rate limit exceeded. Maximum ${PLAN_TICKS_PER_MINUTE} ticks per minute.`,
+    ],
   },
   standardHeaders: true,
   legacyHeaders: false,
@@ -129,11 +149,14 @@ const planPreviewLimiter = rateLimit({
   store: redisStore("plan-preview"),
   windowMs: 60 * 1000,
   max: PLAN_PREVIEWS_PER_MINUTE,
-  keyGenerator: (req) => req.user ? `user:${req.user._id}` : ipKeyGenerator(req.ip),
+  keyGenerator: (req) =>
+    req.user ? `user:${req.user._id}` : ipKeyGenerator(req.ip),
   message: {
     success: false,
     message: "You're previewing plans too fast. Please wait a moment.",
-    errors: [`Rate limit exceeded. Maximum ${PLAN_PREVIEWS_PER_MINUTE} previews per minute.`],
+    errors: [
+      `Rate limit exceeded. Maximum ${PLAN_PREVIEWS_PER_MINUTE} previews per minute.`,
+    ],
   },
   standardHeaders: true,
   legacyHeaders: false,
@@ -149,8 +172,11 @@ const planGenerateLimiter = rateLimit({
   validate: { keyGeneratorIpFallback: false },
   message: {
     success: false,
-    message: "You've made several plans in the last hour. Please try again later.",
-    errors: [`Rate limit exceeded. Maximum ${PLAN_GENERATES_PER_HOUR} plans per hour.`],
+    message:
+      "You've made several plans in the last hour. Please try again later.",
+    errors: [
+      `Rate limit exceeded. Maximum ${PLAN_GENERATES_PER_HOUR} plans per hour.`,
+    ],
   },
   standardHeaders: true,
   legacyHeaders: false,
@@ -166,7 +192,9 @@ const planChangeLimiter = rateLimit({
   message: {
     success: false,
     message: "You're changing the plan too fast. Please wait a moment.",
-    errors: [`Rate limit exceeded. Maximum ${PLAN_CHANGES_PER_MINUTE} plan changes per minute.`],
+    errors: [
+      `Rate limit exceeded. Maximum ${PLAN_CHANGES_PER_MINUTE} plan changes per minute.`,
+    ],
   },
   standardHeaders: true,
   legacyHeaders: false,
@@ -182,7 +210,9 @@ const problemNoteLimiter = rateLimit({
   message: {
     success: false,
     message: "You're saving notes too fast. Please wait a moment.",
-    errors: [`Rate limit exceeded. Maximum ${PROBLEM_NOTE_WRITES_PER_MINUTE} note saves per minute.`],
+    errors: [
+      `Rate limit exceeded. Maximum ${PROBLEM_NOTE_WRITES_PER_MINUTE} note saves per minute.`,
+    ],
   },
   standardHeaders: true,
   legacyHeaders: false,
@@ -243,4 +273,38 @@ const knowledgeSearchLimiter = rateLimit({
   legacyHeaders: false,
 });
 
-module.exports = { authLimiter, registerLimiter, accountActionLimiter, analyzerLimiter, planTickLimiter, planPreviewLimiter, planGenerateLimiter, planChangeLimiter, problemNoteLimiter, aiProjectLimiter, linkGoogleLimiter, refreshLimiter, forgotPasswordLimiter, resetPasswordLimiter, knowledgeSearchLimiter, limiterNames };
+const knowledgeAskLimiter = rateLimit({
+  windowMs: HOUR_MS,
+  max: Number(process.env.KNOWLEDGE_ASK_PER_HOUR) || 20, // per user
+  keyGenerator: (req) => req.user?._id?.toString() || req.ip,
+  validate: { keyGeneratorIpFallback: false },
+  store: redisStore("knowledge-ask"),
+  message: {
+    success: false,
+    message:
+      "Too many Ask PrepStack questions this hour. Please try again later.",
+    errors: ["Rate limit exceeded for Ask PrepStack."],
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+module.exports = {
+  authLimiter,
+  registerLimiter,
+  accountActionLimiter,
+  analyzerLimiter,
+  planTickLimiter,
+  planPreviewLimiter,
+  planGenerateLimiter,
+  planChangeLimiter,
+  problemNoteLimiter,
+  aiProjectLimiter,
+  linkGoogleLimiter,
+  refreshLimiter,
+  forgotPasswordLimiter,
+  resetPasswordLimiter,
+  knowledgeSearchLimiter,
+  knowledgeAskLimiter,
+  limiterNames,
+};

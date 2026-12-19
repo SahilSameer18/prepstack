@@ -91,6 +91,33 @@ async function hasBudget(name, now = Date.now()) {
 
 const hasConfiguredBudget = (name) => Boolean(limitsFor(name));
 
+/**
+ * D13 fail-closed reserve check for best-effort features like Ask PrepStack.
+ * Returns true ONLY when a daily budget is explicitly configured AND remaining daily quota > reservePct.
+ */
+async function hasReserveBudget(name, reservePct = 25, now = Date.now()) {
+  const limits = limitsFor(name);
+  if (!limits || !limits.perDay) return false;
+  const [minuteKey, dayKey] = keys(name, now);
+  const client = getRedis();
+  let minute;
+  let day;
+  if (client) {
+    try {
+      [minute, day] = (await client.mget(minuteKey, dayKey)).map((v) => Number(v || 0));
+    } catch {
+      minute = undefined;
+    }
+  }
+  if (minute === undefined) {
+    minute = memoryCount(minuteKey, now);
+    day = memoryCount(dayKey, now);
+  }
+  if (limits.perMinute && minute >= limits.perMinute) return false;
+  const remainingPct = ((limits.perDay - day) / limits.perDay) * 100;
+  return remainingPct > reservePct;
+}
+
 const resetBudgetMemory = () => memory.clear();
 
-module.exports = { reserveBudget, hasBudget, hasConfiguredBudget, resetBudgetMemory, RESERVE };
+module.exports = { reserveBudget, hasBudget, hasConfiguredBudget, hasReserveBudget, resetBudgetMemory, RESERVE };

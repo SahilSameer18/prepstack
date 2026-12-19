@@ -30,10 +30,10 @@ describe('GET /api/usage', () => {
     assert.equal((await t.api.get('/api/usage')).status, 401);
   });
 
-  it('a new user has used nothing, and the allowed numbers are the limit constants (15 ideas, 5 reports)', async () => {
+  it('a new user has used nothing, and the allowed numbers are the limit constants (15 ideas, 5 reports, 10 ask)', async () => {
     const acct = await t.register();
     const u = await usage(acct);
-    assert.deepEqual(u, { projects: { used: 0, allowed: 15, resetsAt: null }, reports: { used: 0, allowed: 5, resetsAt: null } });
+    assert.deepEqual(u, { projects: { used: 0, allowed: 15, resetsAt: null }, reports: { used: 0, allowed: 5, resetsAt: null }, ask: { used: 0, allowed: 10, resetsAt: null } });
     assert.equal(u.projects.allowed, limits.projectsPerDay());
     assert.equal(u.reports.allowed, limits.reportsPerDay());
   });

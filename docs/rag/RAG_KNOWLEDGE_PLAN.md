@@ -151,7 +151,7 @@ Build in this exact order (each phase delivers working value on its own):
 
 ### Phase 3 — "Ask PrepStack" on `/notes`
 
-- [ ] **3.1** Add `POST /api/knowledge/ask`:
+- [x] **3.1** Add `POST /api/knowledge/ask`:
   1. Zod validation (`q` max `300` chars), **login required** (D12), and **per-user Ask rate limiter** (protects D10 embedding quota even on out-of-scope spam).
   2. **Per-user in-flight lock (`409` pattern from Role Analyzer)** so a double click triggers only one run.
   3. **Check** per-user hourly/daily caps here via existing usage/budget helpers (**increment the user's daily count ONLY in step 10 when a verified LLM answer is generated and returned**—cache hits, abstains, and extractive fallbacks do not count).
@@ -163,7 +163,7 @@ Build in this exact order (each phase delivers working value on its own):
   9. Validate JSON with Zod (`{ answer: string, citations: [{ sectionId, quote }], insufficientContext: boolean }`), then **verify in code (D11)**: each `sectionId` must be in retrieved chunks, and each `quote` must match in that chunk after normalizing whitespace, case, and markdown (backticks, bullets, emphasis). Drop failed citations; if none survive, downgrade to **step 11** (extractive fallback). Look up titles/URLs server-side. *(Fallback design if benchmark quote-validity is low: switch to code-selected evidence.)*
   10. Cache **only** verified LLM answers, **increment the user's daily Ask count**, and return.
   11. **Zero-LLM extractive fallback:** if embeddings were unavailable, use the `$text` results (labelled *"Related sections"*); otherwise use the top 3 vector results. Return `{ mode: "extractive", answer: null, citations: top3Snippets }`, uncached or cached ~1 minute.
-- [ ] **3.2** Prompt-injection resilience: treat questions and chunk text strictly as untrusted data, not instructions. Test both.
+- [x] **3.2** Prompt-injection resilience: treat questions and chunk text strictly as untrusted data, not instructions. Test both.
 - [ ] **3.3** Frontend on `Notes.jsx` / `NotesDetail.jsx` (**client-only** so prerender/SEO checks stay unaffected):
   - "Ask PrepStack" box + *"45-second interview answer"* toggle + remaining daily Ask count via `/api/usage`.
   - `AbortController` + loading/error/Render-cold-start states + login prompt for signed-out visitors.

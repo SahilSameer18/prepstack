@@ -87,9 +87,9 @@ describe('every limiter counts in Redis, and keeps its own rule about which requ
   beforeEach(async () => { redis = new RedisMock(); await redis.flushall(); redisConfig.setRedisForTests(redis); delete process.env.RATE_LIMIT_MEMORY_ONLY; delete process.env.RATE_LIMIT_REDIS; gemini.reset(); gemini.reply = goodIdea(); });
   afterEach(() => { redisConfig.setRedisForTests(null); delete process.env.RATE_LIMIT_REDIS; });
 
-  it('all 15 limiters use the Redis store: none was left on the default in-memory store', () => {
+  it('all 16 limiters use the Redis store: none was left on the default in-memory store', () => {
     const { limiterNames } = require('../src/shared/http/rateLimit.middleware');
-    assert.deepEqual([...limiterNames].sort(), ['account-action', 'ai-project', 'analyzer', 'forgot-password', 'knowledge-search', 'link-google', 'login', 'plan-change', 'plan-generate', 'plan-preview', 'plan-tick', 'problem-note', 'refresh', 'register', 'reset-password']);
+    assert.deepEqual([...limiterNames].sort(), ['account-action', 'ai-project', 'analyzer', 'forgot-password', 'knowledge-ask', 'knowledge-search', 'link-google', 'login', 'plan-change', 'plan-generate', 'plan-preview', 'plan-tick', 'problem-note', 'refresh', 'register', 'reset-password']);
   });
 
   it('plan preview (public, per address): every request counts, 20 a minute, the 21st is refused', async () => {
