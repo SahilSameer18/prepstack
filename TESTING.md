@@ -1,3 +1,16 @@
+## Knowledge Engine (RAG & semantic search) — 19 Dec 2026
+
+- **Server full suite (`--test-concurrency=1`):** **1,214 / 1,214 tests passed** across **231 suites** (0 failures, 0 skipped, `7m21s`), including:
+  - `test/knowledge-phase0.test.js` (4 tests: 64 active notes, `knowledge-eval.json` split/IDs, `knowledge:index` wait logic)
+  - `test/knowledge-phase1.test.js` (6 tests: deterministic chunker & code-fence balance, manifest drift, URL validity, fail-closed embedder, `(1 + cosine) / 2` Atlas/in-memory parity, `$text` fallback)
+  - `test/knowledge-phase2.test.js` (5 tests: `422` validation, budget-missing `$text` fallback, `sectionId` dedup, `searchMinScore`, per-IP `429`)
+  - `test/knowledge-phase3.test.js` (8 tests: `401` auth, `422` validation, `409` in-flight lock, `GET /api/usage` `ask` count without question text, `D13` fail-closed reserve, `D11` quote/prompt-injection checks, early abstain, notes-only isolation, no extractive caching, verified answer caching + `429` daily cap)
+  - `test/redis-limits-http.test.js` (all 16 Redis-backed limiters including `knowledge-search` and `knowledge-ask`)
+  - `test/architecture.test.js` and `test/usage.test.js` (updated for `knowledge` module and `ask` usage field)
+- **Client:** **218 / 218 Vitest unit tests passed** across **17 files** (including `colorGuard.test.js`), ESLint clean, `vite build`, prerender (101 pages), and `seo-check` (91 indexable, 0 warnings).
+- **Retrieval benchmark (`docs/research/KNOWLEDGE_BENCHMARK.md`):** `dev` (`n=25`) vector `hit@1 84.0% / hit@3 100.0% / MRR 0.920` vs keyword `80.0% / 84.0% / 0.813`; unseen `holdout` (`n=15`) vector `hit@1 93.3% / hit@3 100.0% / MRR 0.967` vs keyword `60.0% / 93.3% / 0.756` (paraphrase `hit@1 42.9% -> 100.0%`).
+- **Opt-in live Atlas parity:** `npm run test:knowledge-live` (skipped in default `npm test` unless `LIVE_KNOWLEDGE_TEST=1`).
+
 ## UI audit repair verification - 1 Dec 2026
 
 Browser run accounting: the planner run passed 26/28; both time-limited journeys passed in a five-case targeted rerun that also rechecked the three dropdown regressions after the final scroll-lock cleanup. The other four browser files passed 25/28 initially. The long responsive case was optimized from repeated page reloads to resizing each loaded article, then passed independently. The two remaining cases passed on a fresh fixture: protected-page routing had encountered the shared 30-per-15-minute refresh quota; the saved-sheet case suffered a test-artifact collision because overlapping runs used the same output directory. Final reruns were serial and used a distinct output directory. This is **56 distinct journeys covered successfully across runs**, not a claim that the first combined invocation was clean. Keep disposable fixtures/quotas and output directories isolated for future broad audits; production rate limits were not relaxed.

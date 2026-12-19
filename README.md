@@ -29,7 +29,7 @@ Most people do not fail interview preparation for lack of material. They fail be
 
 **Free.** Reading (sheets, notes, roadmaps, the plan preview) needs no account; saving a plan and progress needs a login.
 
-**Status:** live at [prepstack-ss.vercel.app](https://prepstack-ss.vercel.app) and in active development. Current work: My Plan reliability and scenario verification; DebugLab is the next implementation priority. Workspace verification does not mean these changes are deployed. Student validation and the Role Analyzer benchmark remain separate work (see [Roadmap](#deployment-notes-and-roadmap)).
+**Status:** live at [prepstack-ss.vercel.app](https://prepstack-ss.vercel.app) and in active development. Current work: Knowledge Engine (semantic search & Ask PrepStack) built and benchmarked locally; DebugLab is the next implementation priority. Workspace verification does not mean these changes are deployed. The Role Analyzer benchmark remains separate work (see [Roadmap](#deployment-notes-and-roadmap)).
 
 ## Product Tour
 
@@ -357,7 +357,7 @@ More detail on sessions, account erasure, OAuth, cookies and loading work is in 
 
 ### Rate limiting
 
-13 of the 15 limiters count in **Redis** when it is on (both algorithms are atomic Lua scripts: a sliding window for login, a fixed window for the rest), so every server copy shares one count and a restart keeps it. Plan ticks and problem-note saves count in memory by default, because a Redis count costs about 36 ms per request (measured); `RATE_LIMIT_REDIS` opts them in. With Redis off or failing, every limiter counts in memory, per server.
+14 of the 16 limiters count in **Redis** when it is on (both algorithms are atomic Lua scripts: a sliding window for login, a fixed window for the rest), so every server copy shares one count and a restart keeps it. Plan ticks and problem-note saves count in memory by default, because a Redis count costs about 36 ms per request (measured); `RATE_LIMIT_REDIS` opts them in. With Redis off or failing, every limiter counts in memory, per server.
 
 | Limiter | Keyed by | Limit |
 |---|---|---|
@@ -371,6 +371,7 @@ More detail on sessions, account erasure, OAuth, cookies and loading work is in 
 | AI project ideas | signed-in user | 4 / hour (and 15 saved per 24 hours) |
 | Role Analyzer | signed-in user | 3 / hour (and 5 per 24 hours) |
 | Knowledge search | client IP | 30 / min |
+| Ask PrepStack | signed-in user | 20 / hour (and 10 verified LLM answers per 24 hours) |
 
 On login and Google sign-in only **failed** attempts count, so many students behind one campus Wi-Fi address can still log in; sign-ups and refreshes count every request; the AI limiters skip failed requests. There are also limiters on plan and note writes.
 
@@ -603,7 +604,7 @@ erDiagram
 
 | Method   | Endpoint | Auth   | Description                                                                                      |
 | -------- | -------- | ------ | ------------------------------------------------------------------------------------------------ |
-| `GET`    | `/`      | ✅ JWT | How much of today's allowance is used for project ideas and reports (`used`, `allowed`, `resetsAt`, last 24 hours) |
+| `GET`    | `/`      | ✅ JWT | How much of today's allowance is used for project ideas, reports and Ask PrepStack (`used`, `allowed`, `resetsAt`, last 24 hours) |
 
 ### AI Projects: `/api/project`
 
@@ -675,11 +676,12 @@ Everything except the preview and the options needs a login. Changes are two cal
 | `GET`  | `/`         | None | Returns each subject with its section count, topic count, reading time and last checked date (no sections); cached, with the public `Cache-Control` header above |
 | `GET`  | `/:subject` | None | Returns the subject with its sections; each section has a permanent `id` and its reading time; cached, same header |
 
-### Knowledge Search: `/api/knowledge`
+### Knowledge Engine: `/api/knowledge`
 
 | Method | Endpoint | Auth | Description |
 | ------ | -------- | ---- | ----------- |
 | `GET` | `/search?q=...&subject=...` | None | Semantic search over CS notes, roadmaps and behavioral questions (returns top 5 deduplicated sections with `mode: "vector" \| "keyword"`; falls back to `$text` when embedding budget is missing or spent; _rate-limited: 30/min per IP_) |
+| `POST` | `/ask` | ✅ JWT | Grounded Q&A strictly from CS notes (`question`, optional `subject`, `interviewMode`); caches verified answers, abstains early with 0 LLM calls, enforces `ASK_BUDGET_RESERVE_PCT`, verifies `sectionId` + `quote` in code, and falls back to extractive snippets (_20/hr, 10 verified answers/24h, one at a time `409`_) |
 
 ---
 
@@ -926,6 +928,7 @@ The full index is [docs/README.md](docs/README.md). The most useful files:
 | [docs/research/SCALING_REPORT.md](docs/research/SCALING_REPORT.md) | Load test, CPU profile and what changed |
 | [docs/research/REDIS_INTERVIEW_NOTES.md](docs/research/REDIS_INTERVIEW_NOTES.md) | The Redis decisions in interview form |
 | [docs/research/ANALYZER_BENCHMARK.md](docs/research/ANALYZER_BENCHMARK.md) | How the Role Analyzer is benchmarked |
+| [docs/research/KNOWLEDGE_BENCHMARK.md](docs/research/KNOWLEDGE_BENCHMARK.md) | Knowledge Engine `dev` and `holdout` retrieval benchmark |
 | [docs/research/STUDENT_CHECK.md](docs/research/STUDENT_CHECK.md) | The kit for a two-week study with students |
 
 ---
