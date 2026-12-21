@@ -9,7 +9,7 @@ const putProfile = (acct, body) => t.api.put('/api/user/profile', { cookies: acc
 const googleAccount = async (n = Math.random().toString(36).slice(2, 8)) => {
   const email = `g${n}@example.com`;
   const res = await t.api.post('/api/auth/google', { body: { idToken: t.google.token({ email, sub: `sub-${n}`, name: `Goo ${n}` }) } });
-  return { res, email, cookies: t.parseCookies(res), id: res.body.data.user.id };
+  return { res, email, sub: 'sub-' + n, cookies: t.parseCookies(res), id: res.body.data.user.id };
 };
 
 describe('User: stats, dashboard, profile, password, account deletion', () => {
@@ -324,23 +324,24 @@ describe('User: stats, dashboard, profile, password, account deletion', () => {
       assert.equal(again.res.status, 201);
     });
 
-    it('Google-only accounts confirm with their email instead (case/space-insensitive)', async () => {
+    it('Google-only accounts require a fresh Google confirmation before deletion', async () => {
       const g = await googleAccount();
       await Project.create({ title: 't', tagline: 't', description: 'd', techStack: 'x', difficulty: 'Beginner', user: g.id });
-      assert.equal((await del(g, {})).status, 400);
-      const wrong = await del(g, { confirmationEmail: 'someone.else@example.com' });
-      assert.equal(wrong.status, 400);
-      assert.match(wrong.body.message, /email correctly/);
+      assert.equal((await del(g, { confirmationEmail: g.email })).status, 403);
       assert.ok(await User.exists({ _id: g.id }));
-      const ok = await del(g, { confirmationEmail: `  ${g.email.toUpperCase()} ` });
-      assert.equal(ok.status, 200);
+      const challenge = await t.api.post('/api/auth/google-confirmation', { cookies: g.cookies, body: { action: 'delete-account' } });
+      assert.equal(challenge.status, 200);
+      const idToken = t.google.token({ email: g.email, sub: g.sub, nonce: challenge.body.data.nonce });
+      const results = await Promise.all([del(g, { idToken }), del(g, { idToken })]);
+      assert.equal(results.filter((result) => result.status === 200).length, 1);
+      assert.ok(results.some((result) => [401, 403, 404].includes(result.status)));
       assert.equal(await User.exists({ _id: g.id }), null);
       assert.equal(await Project.countDocuments({ user: g.id }), 0);
     });
 
-    it('validates the confirmation email format (422) and requires login (401)', async () => {
+    it('validates Google credential type and requires login', async () => {
       const g = await googleAccount();
-      assert.equal((await del(g, { confirmationEmail: 'not-an-email' })).status, 422);
+      assert.equal((await del(g, { idToken: 12 })).status, 422);
       assert.equal((await t.api.del('/api/user/account', { body: { password: 'x' } })).status, 401);
     });
     it('stops password guessing on delete: 10 wrong passwords, then 429, and the account is still there', async () => {

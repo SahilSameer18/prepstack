@@ -4,6 +4,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { getDiceBearAvatar } from "../../utils/avatar";
 import ProfileHero from "./components/ProfileHero";
 import IdentityCard from "./components/IdentityCard";
+import EmailVerification from "./components/EmailVerification";
 import SecurityCard from "./components/SecurityCard";
 import SessionsCard from "./components/SessionsCard";
 import SignOutCard from "./components/SignOutCard";
@@ -74,7 +75,8 @@ const Profile = () => {
 
           {/* Every section stays mounted (just hidden) so a half-typed password or a device list is not lost when switching */}
           <div className="min-w-0">
-            <section hidden={tab !== "account"} aria-label="Account" className="page-enter">
+            <section hidden={tab !== "account"} aria-label="Account" className="page-enter space-y-5">
+              <EmailVerification />
               <IdentityCard profileForm={profileForm} setProfileForm={setProfileForm} />
             </section>
             <section hidden={tab !== "security"} aria-label="Security" className="page-enter">

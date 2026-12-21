@@ -139,7 +139,7 @@ Paste a job description and add your resume (PDF or pasted text). You get a repo
 - **Active Devices & Sessions Manager:** Visual inspection of all authenticated devices (*"Chrome on Windows 11"*, *"Safari on iPhone"*) with IP addresses, last-active timestamps, live current device indicators, and individual remote session revocation.
 - **Password Reset by Email:** "Forgot password?" on the login page sends a one-time link (valid for 1 hour, works once). Setting a new password signs out all devices.
 - **Dual Session Sign-Out Controls:** Supports isolated single-device logout or global session flushing (*"Sign Out of All Devices"* via `POST /api/auth/logout-all`).
-- **Self-Service Account Deletion:** Built-in modal allowing users to permanently erase their account with password/email verification. All of their data (progress, projects and role reports) is wiped in one step; this is a single transaction on a replica set such as MongoDB Atlas, and falls back to a plain sequence of deletes on a standalone MongoDB.
+- **Self-Service Account Deletion:** Built-in modal allowing users to permanently erase their account with a current password or a fresh confirmation from their linked Google account. All of their data (progress, projects and role reports) is wiped in one step; this is a single transaction on a replica set such as MongoDB Atlas, and falls back to a plain sequence of deletes on a standalone MongoDB.
 - **Full-Screen Logout Overlay:** Seamless full-screen transition overlay that smoothly clears session state with visual feedback.
 - **Dynamic Avatars:** Integrates the open-source DiceBear API to automatically generate unique, tech-themed robot avatars for users without Google profile pictures.
 - **Live Stats Engine:** Aggregation of your total solved DSA problems, generated AI projects and role reports, shown in a dashboard with DSA / Projects / Reports tabs.
@@ -578,11 +578,14 @@ erDiagram
 
 | Method   | Endpoint                | Auth   | Description                                                    |
 | -------- | ----------------------- | ------ | -------------------------------------------------------------- |
-| `POST`   | `/register`             | None   | Register user _(rate-limited: 30/15min)_                       |
+| `POST`   | `/register`             | None   | Register user and queue an email verification link _(30/15min)_ |
 | `POST`   | `/login`                | None   | Login user _(10 failed tries/15min per address; 10 per account locks it for 15min)_ |
 | `POST`   | `/google`               | None   | Google OAuth login/registration                                |
 | `POST`   | `/link-google`          | ✅ JWT | Link Google account to existing user _(rate-limited: 5/15min)_ |
-| `PUT`    | `/set-password`         | ✅ JWT | Sets a permanent password for OAuth-only users                 |
+| `POST`   | `/google-confirmation`  | ✅ JWT | Starts a five-minute Google confirmation for setting a first password or deleting the account |
+| `PUT`    | `/set-password`         | ✅ JWT | Sets a first password after Google confirms the action |
+| `POST`   | `/resend-verification`  | ✅ JWT | Requests a new verification link, with a per-account cooldown |
+| `POST`   | `/verify-email`          | ✅ JWT | Verifies the current account with the single-use email link |
 | `POST`   | `/forgot-password`      | None   | Emails a one-time reset link _(same answer for any email; 5/15min)_ |
 | `POST`   | `/reset-password`       | None   | Sets a new password with the link, signs out all devices _(10 failed/15min)_ |
 | `POST`   | `/refresh`              | Cookie | Rotates access token and refresh token hash _(30/15min)_        |
@@ -600,7 +603,7 @@ erDiagram
 | `GET`    | `/stats`             | ✅ JWT | Aggregates and returns total solved DSA and AI projects         |
 | `PUT`    | `/profile`           | ✅ JWT | Updates unique username and avatar with strict Zod validation   |
 | `PUT`    | `/change-password`   | ✅ JWT | Verifies password, updates hash, and revokes other devices      |
-| `DELETE` | `/account`           | ✅ JWT | Permanently deletes the account and all of its data              |
+| `DELETE` | `/account`           | ✅ JWT | Permanently deletes the account after password or Google confirmation |
 
 ### Usage: `/api/usage`
 

@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
-import { login, logout, logoutAll, register, getCurrentUser, loginWithGoogle, linkGoogle, setPassword } from "../api/services/authService";
+import { login, logout, logoutAll, register, getCurrentUser, loginWithGoogle, linkGoogle } from "../api/services/authService";
 import { extractError } from "../utils/extractError";
 import { signOut } from "../utils/signOut";
 
@@ -89,18 +89,6 @@ export const useAuth = () => {
     }
   };
 
-  const handleSetPassword = async (password) => {
-    try {
-      setLoading(true);
-      const data = await setPassword(password);
-      setUser(data?.data?.user || data?.user);
-    } catch (error) {
-      throw new Error(extractError(error, "Setting password failed."));
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return {
     user,
     setUser,
@@ -117,7 +105,6 @@ export const useAuth = () => {
     handleGetCurrentUser,
     handleGoogleLogin,
     handleLinkGoogle,
-    handleSetPassword,
   };
 };
 

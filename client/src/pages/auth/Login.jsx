@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Envelope, Lock } from "@phosphor-icons/react";
 import { GoogleLogin } from "@react-oauth/google";
 import toast from 'react-hot-toast';
@@ -25,7 +25,9 @@ const Login = () => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   // Keep the builder's settings through password login, Google login and the sign-up link.
-  const returnTo = safeReturnTo(params.get('returnTo'));
+  const returnPath = safeReturnTo(params.get('returnTo'));
+  const { hash } = useLocation();
+  const returnTo = returnPath === '/profile' && /^#verify-email=[a-f0-9]{64}$/.test(hash) ? returnPath + hash : returnPath;
   const { handleLogin, handleGoogleLogin, handleLinkGoogle, loading } = useAuth();
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -69,7 +71,7 @@ const Login = () => {
       if (error.response?.status === 409) {
         setPendingGoogleToken(idToken);
         setLinkingMode(true);
-        setError("An account with this email already exists. Please enter your password below to link your Google identity.");
+        setError("An account with this email already exists. Sign in with your password to link Google. If this is your email but you did not create the account, use Forgot password.");
       } else {
         setError(extractError(error, "Google sign-in failed. Please try again."));
       }
@@ -181,7 +183,7 @@ const Login = () => {
           <Item>
           <p className="text-center text-sm text-muted">
             Don&apos;t have an account?{" "}
-            <Link to={`/register?returnTo=${encodeURIComponent(returnTo)}`} className="font-semibold text-brand transition-colors hover:text-brand-hover">
+            <Link to={`/register?returnTo=${encodeURIComponent(returnPath)}`} className="font-semibold text-brand transition-colors hover:text-brand-hover">
               Create one for free
             </Link>
           </p>

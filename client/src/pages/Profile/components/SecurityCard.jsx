@@ -7,10 +7,13 @@ import { useAuth } from "../../../hooks/useAuth";
 import { InlineSpinner } from "../../../components/ui/Skeletons";
 import { InlineErrorAlert } from "../../../components/ui/ErrorComponents";
 import { changeUserPassword } from "../../../api/services/userService";
+import { setPassword } from "../../../api/services/authService";
+import { extractError } from "../../../utils/extractError";
+import GoogleActionConfirmation from "./GoogleActionConfirmation";
 
 // ── 3. Security & Authentication Card (Google link status + set/change password) ──
 const SecurityCard = () => {
-  const { user, setUser, handleLinkGoogle, handleSetPassword } = useAuth();
+  const { user, setUser, handleLinkGoogle } = useAuth();
   const [showPasswordSection, setShowPasswordSection] = useState(false);
   const [passwordForm, setPasswordForm] = useState({
     currentPassword: "",
@@ -21,6 +24,7 @@ const SecurityCard = () => {
   const [showNewPw, setShowNewPw] = useState(false);
   const [isSubmittingPassword, setIsSubmittingPassword] = useState(false);
   const [passwordError, setPasswordError] = useState(null);
+  const [googleCredential, setGoogleCredential] = useState(null);
 
   const isGoogleLinked = user.providers?.some((p) => p.providerName === "google");
 
@@ -28,69 +32,43 @@ const SecurityCard = () => {
     e.preventDefault();
     setPasswordError(null);
 
-    if (user.hasPassword) {
-      // Changing existing password: verify old password & new password
-      if (!passwordForm.currentPassword) {
-        setPasswordError("Please enter your current password.");
-        return;
-      }
-      if (passwordForm.newPassword.length < 8) {
-        setPasswordError("New password must be at least 8 characters long.");
-        return;
-      }
-      if (passwordForm.currentPassword === passwordForm.newPassword) {
-        setPasswordError("New password must be different from your current password.");
-        return;
-      }
-      if (passwordForm.newPassword !== passwordForm.confirmPassword) {
-        setPasswordError("New passwords do not match.");
-        return;
-      }
+    const { currentPassword, newPassword, confirmPassword } = passwordForm;
+    if (newPassword.length < 8 || newPassword !== confirmPassword) {
+      setPasswordError("Enter matching passwords with at least 8 characters.");
+      return;
+    }
+    if (user.hasPassword && (!currentPassword || currentPassword === newPassword)) {
+      setPasswordError("Enter your current password and choose a different new password.");
+      return;
+    }
+    if (!user.hasPassword && !googleCredential) {
+      setPasswordError("Confirm with Google before saving your password.");
+      return;
+    }
 
-      setIsSubmittingPassword(true);
-      try {
-        const response = await changeUserPassword({
-          currentPassword: passwordForm.currentPassword,
-          newPassword: passwordForm.newPassword,
-        });
-        const updatedUser = response?.data?.user || response?.user;
-        if (updatedUser) {
-          setUser(updatedUser);
-        }
-        toast.success("Password changed successfully!");
-        setPasswordForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
-        setShowPasswordSection(false);
-      } catch (err) {
-        setPasswordError(
-          err?.response?.data?.message || err.message || "Failed to change password. Please check your current password."
-        );
-      } finally {
-        setIsSubmittingPassword(false);
-      }
-    } else {
-      // Setting password for the first time (Google SSO account)
-      if (passwordForm.newPassword.length < 8) {
-        setPasswordError("Password must be at least 8 characters long.");
-        return;
-      }
-      if (passwordForm.newPassword !== passwordForm.confirmPassword) {
-        setPasswordError("Passwords do not match.");
-        return;
-      }
-
-      setIsSubmittingPassword(true);
-      try {
-        await handleSetPassword(passwordForm.newPassword);
-        toast.success("Password set successfully!");
-        setPasswordForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
-        setShowPasswordSection(false);
-      } catch (err) {
-        setPasswordError(err.message || "Failed to set password.");
-      } finally {
-        setIsSubmittingPassword(false);
-      }
+    setIsSubmittingPassword(true);
+    try {
+      // Keep loading local so a failure stays in the open Profile form.
+      const response = user.hasPassword
+        ? await changeUserPassword({ currentPassword, newPassword })
+        : await setPassword(newPassword, googleCredential);
+      toast.success(user.hasPassword ? "Password changed successfully!" : "Password set successfully!");
+      setUser(response.data.user);
+      setPasswordForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
+      closePasswordForm();
+    } catch (failure) {
+      setGoogleCredential(null);
+      setPasswordError(extractError(failure, "Could not save your password. Try again."));
+    } finally {
+      setIsSubmittingPassword(false);
     }
   };
+
+  function closePasswordForm() {
+    setShowPasswordSection(false);
+    setGoogleCredential(null);
+    setPasswordError(null);
+  }
 
   const handleGoogleSuccess = async (credentialResponse) => {
     try {
@@ -150,7 +128,7 @@ const SecurityCard = () => {
                 <p className="text-sm font-semibold text-fg">Account Password</p>
                 <p className="text-xs font-ui text-muted">
                   {user.hasPassword
-                    ? "Encrypted bcrypt password configured for direct login"
+                    ? "Use your password to sign in"
                     : "No password configured (SSO-only account)"}
                 </p>
               </div>
@@ -159,8 +137,8 @@ const SecurityCard = () => {
             <button
               type="button"
               onClick={() => {
-                setShowPasswordSection(!showPasswordSection);
-                setPasswordError(null);
+                if (showPasswordSection) closePasswordForm();
+                else setShowPasswordSection(true);
               }}
               className="px-4 py-2 text-xs font-ui font-semibold rounded-xl bg-ink/[0.05] text-fg hover:bg-ink/[0.1] transition-colors self-start sm:self-auto cursor-pointer min-h-[44px]"
             >
@@ -241,17 +219,21 @@ const SecurityCard = () => {
                   </div>
                 </div>
 
+                {!user.hasPassword && (
+                  <GoogleActionConfirmation action="set-password" confirmed={Boolean(googleCredential)}
+                    onConfirm={setGoogleCredential} disabled={isSubmittingPassword} />
+                )}
                 <div className="flex justify-end gap-2 pt-2">
                   <button
                     type="button"
-                    onClick={() => setShowPasswordSection(false)}
+                    onClick={closePasswordForm}
                     className="px-4 py-2 text-xs font-ui font-semibold rounded-xl bg-ink/[0.05] text-muted hover:bg-ink/[0.1] transition-colors cursor-pointer min-h-[44px]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    disabled={isSubmittingPassword}
+                    disabled={isSubmittingPassword || (!user.hasPassword && !googleCredential)}
                     className="px-5 py-2 text-xs font-display font-semibold rounded-xl amber-specular-button text-on-brand transition-colors disabled:opacity-50 flex items-center gap-2 cursor-pointer font-bold min-h-[44px]"
                   >
                     {isSubmittingPassword ? <InlineSpinner size={14} color="var(--on-brand)" /> : null}

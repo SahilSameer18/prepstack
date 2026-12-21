@@ -1,4 +1,4 @@
-// Sends email (today only password-reset mail) through Brevo's SMTP relay.
+// Sends account emails through Brevo's SMTP relay.
 // The provider is a setting (EMAIL_PROVIDER) so another one can be added later without touching the callers.
 // Settings (all in server/.env, never logged): EMAIL_PROVIDER=brevo, EMAIL_FROM, BREVO_SMTP_LOGIN, BREVO_SMTP_KEY, CLIENT_URL
 const nodemailer = require('nodemailer');
@@ -21,7 +21,7 @@ const isEmailConfigured = () => {
 };
 
 // One line for the startup log: says whether email works, never shows a key or an address.
-const describeEmail = () => (isEmailConfigured() ? 'email: brevo configured' : 'email: NOT configured (password reset is switched off)');
+const describeEmail = () => (isEmailConfigured() ? 'email: brevo configured' : 'email: NOT configured (account email is switched off)');
 
 const getTransport = () => {
   const s = settings();

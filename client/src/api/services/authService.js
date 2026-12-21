@@ -44,8 +44,23 @@ export async function linkGoogle(idToken) {
   return response.data;
 }
 
-export async function setPassword(password) {
-  const response = await api.put("/api/auth/set-password", { password });
+export async function requestGoogleConfirmation(action) {
+  const response = await api.post("/api/auth/google-confirmation", { action });
+  return response.data;
+}
+
+export async function setPassword(password, idToken) {
+  const response = await api.put("/api/auth/set-password", { password, idToken });
+  return response.data;
+}
+
+export async function resendVerification() {
+  const response = await api.post("/api/auth/resend-verification");
+  return response.data;
+}
+
+export async function verifyEmail(token) {
+  const response = await api.post("/api/auth/verify-email", { token });
   return response.data;
 }
 

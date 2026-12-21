@@ -7,6 +7,7 @@ const formatUserResponse = (user) => ({
   id: user._id,
   username: user.username,
   email: user.email,
+  emailVerified: user.emailVerified === true,
   avatar: user.avatar || defaultAvatar(user.username),
   providers: user.providers || [],
   hasPassword: !!user.password,

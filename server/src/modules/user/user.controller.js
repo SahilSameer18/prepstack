@@ -3,6 +3,7 @@ const userModel = require('../auth/auth.model');
 const projectModel = require('../project/project.model');
 const progressModel = require('../sheets/progress.model');
 const PasswordReset = require('../auth/passwordReset.model');
+const { consumeGoogleConfirmation } = require('../auth/googleConfirmation');
 const DSASheet = require('../sheets/sheets.model');
 const AppError = require('../../shared/http/AppError');
 const { invalidateUser } = require('../../shared/infra/sessionCache');
@@ -221,7 +222,7 @@ const wipeUserData = async (userId, session) => {
 const deleteAccount = async (req, res, next) => {
   try {
     const userId = req.user._id;
-    const { password, confirmationEmail } = req.body;
+    const { password, idToken } = req.body;
 
     const user = await userModel.findById(userId);
     if (!user) {
@@ -239,10 +240,7 @@ const deleteAccount = async (req, res, next) => {
         return next(new AppError(401, 'Incorrect password. Verification failed.'));
       }
     } else {
-      // 2. Google OAuth account with no password set: verify email matches
-      if (!confirmationEmail || confirmationEmail.toLowerCase().trim() !== user.email.toLowerCase().trim()) {
-        return next(new AppError(400, 'Please enter your account email correctly to confirm deletion.'));
-      }
+      await consumeGoogleConfirmation(user, req.user.sid, 'delete-account', idToken);
     }
 
     // Atomic Cascade Deletion across all collections

@@ -19,6 +19,12 @@ Start with [Current execution](../BUILD_CHECKLIST.md#current-execution) and [Pro
 
 **Historical audit before repairs, 23 Nov 2026 — four defects found:** a fresh 3,000-case scheduling sweep passed its existing invariants, but 163 adversarial learning interactions produced 58 failing cases across four issues: duplicate keys when skipped foundation/rehearsal activities are re-added; pending learning work exceeding reduced daily hours; application-check times ignoring the saved effort multiplier; and rehearsals splitting after an hours cut and resume. Three issues were confirmed through 37 disposable planner API requests; the rehearsal recovery issue is a deterministic pure-module reproduction. No application fix was made in this recheck. See TESTING.md for exact examples and scope. These findings supersede any interpretation of the Phase 2 close-out as a guarantee that all interactions are correct.
 
+## Auth rollout
+
+Deploy the backend first, then the client. The client refreshes only when auth middleware returns `SESSION_REQUIRED`. Google-only accounts need a five-minute challenge tied to the current login session and requested action before adding a password or deleting the account. Signup stays open while email verification is pending. The verification link opens Profile and requires the matching signed-in account. If an email is already taken, the mailbox owner can use password reset to recover access and then link Google from Profile.
+
+Before announcing the release, check real Google confirmation, email delivery, login persistence, and sign-out on the deployed site. Existing email settings are used for verification.
+
 ## Learning audit Phase 2 handoff, 23 Nov 2026
 
 - New owner-only routes: `GET /api/plan/learning`, `POST /learning/check`, `POST /learning/preview`, `POST /learning/apply`, and `POST /items/:id/practice` under `/api/plan`. They return private/no-store responses. Checks are optional and separate from item completion. Schedule writes recompute the owned suggestion and verify checksum, current study day/progress and plan revision; stale/concurrent writes return 409.

@@ -6,8 +6,10 @@ import { PageErrorState } from "../ui/ErrorComponents";
 const ProtectedRoute = ({ children }) => {
   const { user, loading, authError, retrySession } = useAuth();
   const location = useLocation();
-  const returnTo = location.pathname + location.search + location.hash;
-  const loginPath = `/login?returnTo=${encodeURIComponent(returnTo)}`;
+  // Verification links contain an inbox credential. Keep it out of the login URL and logs.
+  const isVerificationLink = location.pathname === "/profile" && location.hash.startsWith("#verify-email=");
+  const returnTo = location.pathname + location.search + (isVerificationLink ? "" : location.hash);
+  const loginPath = `/login?returnTo=${encodeURIComponent(returnTo)}${isVerificationLink ? location.hash : ""}`;
 
   if (loading) {
     return <PageLoader message="Verifying your session..." />;

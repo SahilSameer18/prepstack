@@ -48,6 +48,79 @@ test("login shows one field focus outline and keeps the password toggle keyboard
   await expect(password).toHaveAttribute("type", "text");
 });
 
+test("a wrong current password stays in the form and sends one request", async ({ page }) => {
+  await signUp(page, "password");
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Security", exact: true }).click();
+  await page.getByRole("button", { name: "Change Password", exact: true }).click();
+  await page.getByPlaceholder("Enter current password to verify").fill("WrongPass1");
+  await page.getByPlaceholder("Min 8 characters").fill("Replacement1");
+  await page.getByPlaceholder("Confirm new password").fill("Replacement1");
+  const calls = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path === "/api/user/change-password" || path === "/api/auth/refresh") calls.push(path);
+  });
+  await page.getByRole("button", { name: "Verify & Update Password" }).click();
+  await expect(page.getByText("Incorrect current password", { exact: true })).toBeVisible();
+  expect(calls).toEqual(["/api/user/change-password"]);
+});
+
+test("an email confirmation link stays out of the login query and returns to the verification form", async ({ page }) => {
+  const email = `verify_${Date.now()}@example.com`;
+  const signup = await page.request.post(API + "/api/auth/register", {
+    data: { username: `verify_${Date.now()}`, email, password: "Passw0rdX" },
+  });
+  expect(signup.status()).toBe(201);
+  await page.context().clearCookies();
+  const fragment = "#verify-email=" + "a".repeat(64);
+  await page.goto("/profile" + fragment);
+  await expect(page).toHaveURL((url) => url.pathname === "/login" && url.searchParams.get("returnTo") === "/profile" && url.hash === fragment);
+  await page.getByLabel("Email address").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill("Passw0rdX");
+  await page.getByRole("button", { name: "Log In to PrepStack" }).click();
+  await expect(page).toHaveURL((url) => url.pathname === "/profile" && url.hash === fragment);
+  await expect(page.getByRole("button", { name: "Verify this email address" })).toBeVisible();
+});
+
+test("a Google-only user confirms the action before adding a password", async ({ page }) => {
+  const account = { email: `confirm_${Date.now()}@gmail.com`, sub: `fixture-${Date.now()}`, name: "Auth Browser" };
+  const login = await page.request.post(API + "/api/auth/google", {
+    data: { idToken: JSON.stringify({ ...account, email_verified: true }) },
+  });
+  expect(login.ok()).toBe(true);
+  // The browser exercises the real challenge endpoint while the provider is mocked locally.
+  await page.route("https://accounts.google.com/gsi/client", (route) => route.fulfill({
+    contentType: "application/javascript",
+    body: `let settings;
+      window.google = { accounts: { id: {
+        initialize(config) { settings = config; },
+        renderButton(element) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = 'Choose linked Google account';
+          button.onclick = () => settings.callback({
+            credential: JSON.stringify({ ...${JSON.stringify(account)}, nonce: settings.nonce, email_verified: true })
+          });
+          element.replaceChildren(button);
+        },
+        cancel() {}
+      } } };`,
+  }));
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Security", exact: true }).click();
+  await page.getByRole("button", { name: "Set Password", exact: true }).click();
+  await page.getByPlaceholder("Min 8 characters").fill("BrowserReplacement1");
+  await page.getByPlaceholder("Confirm new password").fill("BrowserReplacement1");
+  const save = page.getByRole("button", { name: "Set Password", exact: true });
+  await expect(save).toBeDisabled();
+  await page.getByRole("button", { name: "Confirm with Google", exact: true }).click();
+  await page.getByRole("button", { name: "Choose linked Google account" }).click();
+  await expect(page.getByText("Google account confirmed.")).toBeVisible();
+  await save.click();
+  await expect(page.getByRole("button", { name: "Change Password", exact: true })).toBeVisible();
+});
+
 for (const destination of ["/dashboard", "/my-plan?weeks=9"]) {
   test(`signup returns to ${destination}`, async ({ page }) => {
     if (destination === "/dashboard") {

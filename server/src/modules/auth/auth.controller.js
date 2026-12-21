@@ -1,5 +1,6 @@
 const userModel = require('./auth.model')
 const PasswordReset = require('./passwordReset.model');
+const { sendVerification, verifyEmail } = require('./emailVerification');
 const crypto = require('crypto');
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
@@ -7,7 +8,7 @@ const jwt = require('jsonwebtoken');
 const { generateAccessToken, generateRefreshToken, hashToken } = require('./tokens');
 const AppError = require('../../shared/http/AppError');
 const { invalidateUser } = require('../../shared/infra/sessionCache');
-const googleClient = require('./googleClient');
+const { verifyGoogleToken, startGoogleConfirmation, consumeGoogleConfirmation } = require('./googleConfirmation');
 const { generateUniqueUsername, findUserByUsername } = require('./usernameHelper');
 const { parseDeviceInfo } = require('./deviceParser');
 const { sendSuccess } = require('../../shared/http/responseFormatter');
@@ -116,6 +117,9 @@ const registerUser = async (req, res, next) => {
 
     const userResponse = formatUserResponse(user);
     sendSuccess(res, 201, 'User registered successfully', { user: userResponse }, { user: userResponse });
+    if (isEmailConfigured()) {
+      sendVerification(user._id).catch(() => console.warn('Registration verification email could not be sent.'));
+    }
   } catch (error) {
     next(error);
   }
@@ -320,27 +324,20 @@ const refreshAccessToken = async (req, res, next) => {
   }
 };
 
-// Verifies a Google ID token and returns its payload. An invalid, expired or wrongly-targeted token is the
-// caller's problem (401), not a server error (500).
-const verifyGoogleToken = async (idToken) => {
-  try {
-    const ticket = await googleClient.verifyIdToken({ idToken, audience: process.env.GOOGLE_CLIENT_ID });
-    return ticket.getPayload();
-  } catch {
-    throw new AppError(401, 'Invalid Google sign-in token. Please try again.');
-  }
-};
-
 // ── Google OAuth ──────────────────────────────────────────────────────────────
+
+// Google is authoritative for Gmail and Workspace, but a third-party mailbox can change owners.
+const hasGoogleMailbox = ({ email, hd }) => email.toLowerCase().endsWith('@gmail.com') || Boolean(hd);
 
 const googleLogin = async (req, res, next) => {
   try {
     const { idToken } = req.body;
 
     const payload = await verifyGoogleToken(idToken);
-    const { email, email_verified, name, sub: googleId, picture } = payload;
+    const { email_verified, name, sub: googleId, picture } = payload;
+    const email = payload.email?.trim().toLowerCase();
 
-    if (!email_verified) {
+    if (!email_verified || !email) {
       return next(new AppError(400, "Google account email is not verified. Please verify your email with Google and try again."));
     }
 
@@ -351,11 +348,9 @@ const googleLogin = async (req, res, next) => {
     let user = await userModel.findOne({ 'providers.providerName': 'google', 'providers.providerId': googleId });
 
     if (user) {
-      // Existing Google user
-      if (validGooglePicture && user.avatar !== validGooglePicture) {
-        user.avatar = validGooglePicture;
-        await user.save();
-      }
+      if (validGooglePicture && user.avatar !== validGooglePicture) user.avatar = validGooglePicture;
+      if (user.email === email && hasGoogleMailbox(payload)) user.emailVerified = true;
+      if (user.isModified()) await user.save();
     } else {
       // Not found by Google ID, check by email
       user = await userModel.findOne({ email });
@@ -374,6 +369,7 @@ const googleLogin = async (req, res, next) => {
             user = await userModel.create({
               username,
               email,
+              emailVerified: hasGoogleMailbox(payload),
               avatar: validGooglePicture || defaultAvatar(username),
               providers: [{ providerName: 'google', providerId: googleId }]
             });
@@ -463,9 +459,19 @@ const linkGoogle = async (req, res, next) => {
   }
 };
 
+const requestGoogleConfirmation = async (req, res, next) => {
+  try {
+    const nonce = await startGoogleConfirmation(req.user, req.body.action);
+    res.set('Cache-Control', 'no-store');
+    sendSuccess(res, 200, 'Google confirmation ready', { nonce });
+  } catch (error) {
+    next(error);
+  }
+};
+
 const setPassword = async (req, res, next) => {
   try {
-    const { password } = req.body;
+    const { password, idToken } = req.body;
     
     if (!password || password.length < 8) {
       return next(new AppError(400, "Password must be at least 8 characters long"));
@@ -480,11 +486,16 @@ const setPassword = async (req, res, next) => {
       return next(new AppError(400, "This account already has a password set."));
     }
 
+    await consumeGoogleConfirmation(user, req.user.sid, 'set-password', idToken);
     const hash = await bcrypt.hash(password, 12);
-    user.password = hash;
-    await user.save();
+    const updated = await userModel.findOneAndUpdate(
+      { _id: user._id, password: null, refreshTokens: { $elemMatch: { _id: req.user.sid, expiresAt: { $gt: new Date() } } } },
+      { $set: { password: hash } },
+      { returnDocument: 'after' }
+    );
+    if (!updated) return next(new AppError(409, 'Your account has changed. Sign in again and retry.'));
 
-    const userResponse = formatUserResponse(user);
+    const userResponse = formatUserResponse(updated);
     sendSuccess(res, 200, 'Password set successfully', { user: userResponse }, { user: userResponse });
   } catch (error) {
     next(error);
@@ -591,19 +602,24 @@ const forgotPassword = async (req, res, next) => {
   try {
     if (!isEmailConfigured()) return next(new AppError(503, 'Password reset is not available right now. Please try again later.'));
 
-    const user = await userModel.findOne({ email: req.body.email });
+    // Reserve the mail slot before sending, including for accounts without a password.
+    const now = new Date();
+    const user = await userModel.findOneAndUpdate(
+      { email: req.body.email, $or: [
+        { passwordResetSentAt: { $exists: false } },
+        { passwordResetSentAt: { $lte: new Date(now.getTime() - RESET_COOLDOWN_MS) } },
+      ] },
+      { $set: { passwordResetSentAt: now } }
+    );
     if (user && !user.password) {
       // Google-only account: nothing to reset, so tell them how to get in (no link)
       sendInBackground(user.email, googleOnlyEmail({ username: user.username }));
     } else if (user) {
-      const recent = await PasswordReset.exists({ user: user._id, createdAt: { $gt: new Date(Date.now() - RESET_COOLDOWN_MS) } });
-      if (!recent) {
-        const token = crypto.randomBytes(32).toString('hex'); // only its hash is stored
-        await PasswordReset.deleteMany({ user: user._id }); // a new link replaces any older one
-        await PasswordReset.create({ user: user._id, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + RESET_TTL_MS) });
-        const link = `${emailSettings().clientUrl}/reset-password?token=${token}`;
-        sendInBackground(user.email, passwordResetEmail({ username: user.username, link }));
-      }
+      const token = crypto.randomBytes(32).toString('hex');
+      await PasswordReset.deleteMany({ user: user._id });
+      await PasswordReset.create({ user: user._id, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + RESET_TTL_MS) });
+      const link = `${emailSettings().clientUrl}/reset-password?token=${token}`;
+      sendInBackground(user.email, passwordResetEmail({ username: user.username, link }));
     }
     sendSuccess(res, 200, RESET_ASKED, null);
   } catch (error) {
@@ -620,7 +636,7 @@ const resetPassword = async (req, res, next) => {
 
     const hash = await bcrypt.hash(password, 12);
     // new password, every device signed out (empty session list), and any login lock cleared
-    const result = await userModel.updateOne({ _id: record.user }, { $set: { password: hash, refreshTokens: [] }, $unset: { loginFailures: 1 } });
+    const result = await userModel.updateOne({ _id: record.user }, { $set: { password: hash, emailVerified: true, refreshTokens: [] }, $unset: { loginFailures: 1, emailVerification: 1 } });
     if (result.matchedCount === 0) return next(new AppError(400, RESET_INVALID));
     await invalidateUser(record.user);
     await PasswordReset.deleteMany({ user: record.user });
@@ -631,7 +647,27 @@ const resetPassword = async (req, res, next) => {
   }
 };
 
+const requestVerificationEmail = async (req, res, next) => {
+  try {
+    await sendVerification(req.user._id);
+    sendSuccess(res, 200, 'Check your inbox for the verification email.', null);
+  } catch (error) {
+    next(error);
+  }
+};
+
+const confirmEmail = async (req, res, next) => {
+  try {
+    const user = await verifyEmail(req.user._id, req.body.token);
+    sendSuccess(res, 200, 'Email verified.', { user: formatUserResponse(user) });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
+  requestVerificationEmail,
+  confirmEmail,
   forgotPassword,
   resetPassword,
   registerUser, 
@@ -642,6 +678,7 @@ module.exports = {
   refreshAccessToken, 
   googleLogin, 
   linkGoogle, 
+  requestGoogleConfirmation,
   setPassword,
   getActiveSessions,
   revokeSession

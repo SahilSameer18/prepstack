@@ -44,6 +44,7 @@ const googleLoginSchema = z.object({
 });
 
 const setPasswordSchema = z.object({
+  idToken: googleLoginSchema.shape.idToken.optional(),
   password: z
     .string({ error: 'Password is required' })
     .min(8, 'Password must be at least 8 characters')
@@ -69,5 +70,10 @@ const resetPasswordSchema = z.object({
   password: setPasswordSchema.shape.password,
 });
 
-module.exports = { registerSchema, loginSchema, googleLoginSchema, setPasswordSchema, forgotPasswordSchema, resetPasswordSchema };
+const googleConfirmationSchema = z.object({ action: z.enum(['set-password', 'delete-account']) });
+const verifyEmailSchema = z.object({
+  token: z.string().regex(/^[a-f0-9]{64}$/, 'This verification link is invalid.'),
+});
+
+module.exports = { registerSchema, loginSchema, googleLoginSchema, setPasswordSchema, forgotPasswordSchema, resetPasswordSchema, googleConfirmationSchema, verifyEmailSchema };
 

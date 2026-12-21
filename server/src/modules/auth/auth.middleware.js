@@ -4,7 +4,7 @@ const userModel = require('./auth.model');
 const { sessionFor } = require('../../shared/infra/sessionCache');
 
 const unauthorized = (res, message) =>
-  res.status(401).json({ success: false, message, errors: [message] });
+  res.status(401).json({ success: false, code: 'SESSION_REQUIRED', message, errors: [message] });
 
 const authMiddleware = async (req, res, next) => {
   try {

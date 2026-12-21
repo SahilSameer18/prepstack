@@ -3,6 +3,7 @@
 ## Current execution
 
 - [x] Reconcile planning links and status after the move into `direction/`.
+- [x] Implement Google confirmation, email verification, and session-only retries. See the [auth rollout](docs/HANDOFF.md#auth-rollout).
 - [ ] **Next decision** — Confirm the Phase 0 release check. Record which versions are running, then try previewing, saving, and opening a plan on the live site. Record anything that blocks those steps. See the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md#first-five-working-days-proposed).
 
 The owner approves implementation slices here. For phase dependencies, see the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md). For verification, see [Project status](PROJECT_STATUS.md).
@@ -95,10 +96,10 @@ Decided 16 Nov: when a waiting task is bigger than the day, Today shows the smal
 - [x] 8.2 Light theme (B12), built 19 Nov 2026: warm cream and amber light tokens, a sun/moon button in the navbar (follows the system until chosen, saved in the browser), set before the first paint, a circle-reveal switch. Checked at 375 px and desktop width; the full redesign comes after
 - [ ] 8.3 Opt-in public profile (B8)
 - [ ] 8.4 CI run of the server tests (B9, optional)
-- [ ] 8.5 Security S3: lower-case the Google email on sign-in, and warn at start when `NODE_ENV=development` (`direction/before/SECURITY_FIXES_PLAN.md`, about 1 hour)
-- [ ] 8.6 Security S1: require a fresh Google sign-in before a Google-only account sets a password or is deleted (about half a day)
-- [ ] 8.7 Security S2: email confirmation after sign-up without blocking login, and Google sign-in takes over an unverified squatter account (about 1 day)
-- [ ] 8.8 Security S4: login hashing cost, measure on a test deployment first, then cap concurrent hashing or lower the cost with re-hash at login (later)
+- [x] 8.5 Normalize Google email and warn when a server starts in development mode.
+- [x] 8.6 Require fresh Google confirmation before adding a first password or deleting a Google-only account.
+- [x] 8.7 Verify email through a one-time link. Use password reset to reclaim a reserved address and link Google explicitly.
+- [ ] 8.8 Measure production-like login hashing latency before changing the hashing cost or adding a concurrency cap.
 
 ## 9. The DSA problems file shared by all sheets (`docs/plans/DSA_PROBLEMS_PLAN.md`)
 

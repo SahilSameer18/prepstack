@@ -14,16 +14,17 @@ let gn = 0;
 const forgot = (email, opts = {}) => t.api.post('/api/auth/forgot-password', { body: { email }, ...opts });
 const reset = (token, password = NEW_PASSWORD, opts = {}) => t.api.post('/api/auth/reset-password', { body: { token, password }, ...opts });
 const tokenOf = (message) => (message.text.match(/token=([a-f0-9]{64})/) || [])[1];
+const resetMail = () => t.mail.sent.filter((message) => message.subject !== 'Verify your PrepStack email');
 // Ask for a reset for a real account and return the token from the (fake) email
 const askFor = async (acct) => {
-  const before = t.mail.sent.length;
+  const before = resetMail().length;
   const res = await forgot(acct.email);
   assert.equal(res.status, 200);
-  assert.equal(t.mail.sent.length, before + 1, 'one email should have been sent');
-  return tokenOf(t.mail.sent.at(-1));
+  assert.equal(resetMail().length, before + 1, 'one email should have been sent');
+  return tokenOf(resetMail().at(-1));
 };
-// skip the 1-minute wait (createdAt is protected in the model, so go around it)
-const forget = (acct) => PasswordReset.collection.updateMany({ user: acct.userId }, { $set: { createdAt: new Date(Date.now() - 5 * MIN) } });
+// Skip the per-account mail cooldown.
+const forget = (acct) => User.updateOne({ _id: acct.userId }, { $unset: { passwordResetSentAt: 1 } });
 
 describe('Password reset by email (the email service is faked)', () => {
   before(async () => {
@@ -35,13 +36,57 @@ describe('Password reset by email (the email service is faked)', () => {
 
   const account = async () => { const a = await t.register(); a.userId = (await User.findOne({ email: a.email }))._id; return a; };
 
+  describe('Email ownership verification', () => {
+    const messageFor = (email) => t.mail.sent.find((message) => message.to === email && message.subject === 'Verify your PrepStack email');
+    const verify = (acct, token) => t.api.post('/api/auth/verify-email', { cookies: acct.cookies, body: { token } });
+
+    async function linkFor(acct) {
+      // Registration sends the email in the background.
+      for (let attempt = 0; attempt < 50 && !messageFor(acct.email); attempt++) await t.sleep(20);
+      const message = messageFor(acct.email);
+      assert.ok(message, 'registration sent a verification email');
+      return message.text.match(/#verify-email=([a-f0-9]{64})/)[1];
+    }
+
+    it('allows sign-in before verification and consumes the link only for the matching signed-in account', async () => {
+      const acct = await account();
+      const other = await account();
+      const token = await linkFor(acct);
+      assert.equal((await t.login(acct)).res.body.data.user.emailVerified, false);
+      assert.equal((await verify({ cookies: {} }, token)).status, 401);
+      assert.equal((await verify(other, token)).status, 400);
+      const results = await Promise.all([verify(acct, token), verify(acct, token)]);
+      assert.deepEqual(results.map((res) => res.status).sort(), [200, 400]);
+      assert.equal(results.find((res) => res.status === 200).body.data.user.emailVerified, true);
+      assert.equal((await t.login(acct)).res.body.data.user.emailVerified, true);
+    });
+
+    it('resends only after the cooldown and expires the link without locking the account', async () => {
+      const acct = await account();
+      const first = await linkFor(acct);
+      const resend = () => t.api.post('/api/auth/resend-verification', { cookies: acct.cookies });
+      assert.equal((await resend()).status, 200);
+      assert.equal(t.mail.sent.filter((message) => message.to === acct.email).length, 1);
+      await User.updateOne({ _id: acct.userId }, { $set: { 'emailVerification.sentAt': new Date(0) } });
+      const results = await Promise.all([resend(), resend()]);
+      assert.deepEqual(results.map((res) => res.status), [200, 200]);
+      const emails = t.mail.sent.filter((message) => message.to === acct.email);
+      assert.equal(emails.length, 2);
+      const latest = emails.at(-1).text.match(/#verify-email=([a-f0-9]{64})/)[1];
+      assert.equal((await verify(acct, first)).status, 400);
+      await User.updateOne({ _id: acct.userId }, { $set: { 'emailVerification.expiresAt': new Date(0) } });
+      assert.equal((await verify(acct, latest)).status, 400);
+      assert.equal((await t.login(acct)).res.status, 200);
+    });
+  });
+
   describe('POST /api/auth/forgot-password', () => {
     it('answers the same for a real email and an unknown one, and only emails the real one', async () => {
       const acct = await account();
       const real = await forgot(acct.email);
-      assert.equal(t.mail.sent.length, 1);
+      assert.equal(resetMail().length, 1);
       const unknown = await forgot('nobody.here@example.com');
-      assert.equal(t.mail.sent.length, 1, 'no email for an unknown address');
+      assert.equal(resetMail().length, 1, 'no email for an unknown address');
       assert.equal(real.status, 200); assert.equal(unknown.status, 200);
       assert.deepEqual(real.body, unknown.body);
       assert.equal(real.body.message, 'If an account with that email exists, we have sent a password reset link.');
@@ -50,7 +95,7 @@ describe('Password reset by email (the email service is faked)', () => {
     it('sends one email from the configured sender to the account, with a one-time link built from CLIENT_URL', async () => {
       const acct = await account();
       await forgot(acct.email);
-      const [m] = t.mail.sent;
+      const [m] = resetMail();
       assert.equal(m.to, acct.email);
       assert.equal(m.from, SENDER);
       assert.equal(m.subject, 'Reset your PrepStack password');
@@ -97,7 +142,7 @@ describe('Password reset by email (the email service is faked)', () => {
       await forgot(acct.email);
       const again = await forgot(acct.email);
       assert.equal(again.status, 200);
-      assert.equal(t.mail.sent.length, 1);
+      assert.equal(resetMail().length, 1);
     });
 
     it('a Google-only account gets a "sign in with Google" email and NO link or reset row', async () => {
@@ -107,9 +152,11 @@ describe('Password reset by email (the email service is faked)', () => {
       assert.equal(signup.status, 200);
       const res = await forgot(g.email);
       assert.equal(res.status, 200);
-      assert.equal(t.mail.sent.length, 1);
-      assert.match(t.mail.sent[0].text, /Continue with Google/);
-      assert.ok(!/token=/.test(t.mail.sent[0].text) && !/reset-password/.test(t.mail.sent[0].html));
+      assert.equal(resetMail().length, 1);
+      assert.match(resetMail()[0].text, /Continue with Google/);
+      await forgot(g.email);
+      assert.equal(resetMail().length, 1);
+      assert.ok(!/token=/.test(resetMail()[0].text) && !/reset-password/.test(resetMail()[0].html));
       const googleUser = await User.findOne({ email: g.email });
       assert.equal(await PasswordReset.countDocuments({ user: googleUser._id }), 0);
     });
@@ -135,7 +182,7 @@ describe('Password reset by email (the email service is faked)', () => {
       try {
         assert.equal((await forgot(acct.email)).status, 503);
         assert.equal((await forgot('nobody@example.com')).status, 503);
-        assert.equal(t.mail.sent.length, 0);
+        assert.equal(resetMail().length, 0);
       } finally { process.env.BREVO_SMTP_KEY = key; }
     });
 
@@ -160,6 +207,7 @@ describe('Password reset by email (the email service is faked)', () => {
       const res = await reset(token);
       assert.equal(res.status, 200);
       assert.equal(res.body.message, 'Your password has been updated. Please log in with your new password.');
+      assert.equal((await User.findById(acct.userId)).emailVerified, true);
       assert.equal((await t.api.post('/api/auth/login', { body: { email: acct.email, password: NEW_PASSWORD } })).status, 200);
       assert.equal((await t.api.post('/api/auth/login', { body: { email: acct.email, password: acct.password } })).status, 401);
     });
@@ -272,7 +320,7 @@ describe('Password reset by email (the email service is faked)', () => {
     it('never shows a token, hash or reset row in any response', async () => {
       const acct = await account();
       const a = await forgot(acct.email);
-      const token = tokenOf(t.mail.sent[0]);
+      const token = tokenOf(resetMail()[0]);
       const b = await reset(token);
       const c = await reset(token);
       for (const r of [a, b, c]) {

@@ -14,6 +14,7 @@ let script; // path -> list of replies, used in order (the last one repeats)
 
 const ok = (data = {}) => ({ status: 200, data });
 const fail = (status) => ({ status, data: { message: `fake ${status}` } });
+const sessionRequired = () => ({ status: 401, data: { code: 'SESSION_REQUIRED' } });
 const timeout = () => ({ timeout: true });
 const offline = () => ({ offline: true });
 
@@ -63,7 +64,7 @@ describe('Google conflict through the auth hook', () => {
 
 describe('shared axios instance: refreshing the login', () => {
   it('a 401 on a normal request triggers ONE refresh, then retries the request and returns its data', async () => {
-    script['/api/user/stats'] = [fail(401), ok({ solved: 7 })];
+    script['/api/user/stats'] = [sessionRequired(), ok({ solved: 7 })];
     script['/api/auth/refresh'] = [ok()];
     const res = await api.get('/api/user/stats');
     expect(res.data).toEqual({ solved: 7 });
@@ -72,9 +73,9 @@ describe('shared axios instance: refreshing the login', () => {
   });
 
   it('parallel requests that all get a 401 share a single refresh, and every one of them succeeds', async () => {
-    script['/api/a'] = [fail(401), ok({ n: 'a' })];
-    script['/api/b'] = [fail(401), ok({ n: 'b' })];
-    script['/api/c'] = [fail(401), ok({ n: 'c' })];
+    script['/api/a'] = [sessionRequired(), ok({ n: 'a' })];
+    script['/api/b'] = [sessionRequired(), ok({ n: 'b' })];
+    script['/api/c'] = [sessionRequired(), ok({ n: 'c' })];
     script['/api/auth/refresh'] = [{ ...ok(), delayMs: 20 }];
     const results = await Promise.all([api.get('/api/a'), api.get('/api/b'), api.get('/api/c')]);
     expect(results.map((r) => r.data.n)).toEqual(['a', 'b', 'c']);
@@ -83,11 +84,28 @@ describe('shared axios instance: refreshing the login', () => {
   });
 
   it('a request that is still refused after the refresh is not retried again (no endless loop)', async () => {
-    script['/api/user/stats'] = [fail(401)]; // always 401
+    script['/api/user/stats'] = [sessionRequired()]; // always 401
     script['/api/auth/refresh'] = [ok()];
     await expect(api.get('/api/user/stats')).rejects.toMatchObject({ response: { status: 401 } });
     expect(count('POST /api/auth/refresh')).toBe(1);
     expect(count('GET /api/user/stats')).toBe(2); // the original and one retry, no more
+  });
+
+  it('wrong password responses do not refresh or repeat an account action', async () => {
+    script['/api/user/change-password'] = [fail(401)];
+    script['/api/user/account'] = [fail(401)];
+    await expect(api.put('/api/user/change-password', {})).rejects.toMatchObject({ response: { status: 401 } });
+    await expect(api.delete('/api/user/account')).rejects.toMatchObject({ response: { status: 401 } });
+    expect(calls).toEqual(['PUT /api/user/change-password', 'DELETE /api/user/account']);
+  });
+
+  it('a queued request can retry only once even when the session is still refused', async () => {
+    script['/api/a'] = [sessionRequired()];
+    script['/api/b'] = [sessionRequired()];
+    script['/api/auth/refresh'] = [{ ...ok(), delayMs: 20 }];
+    await Promise.allSettled([api.get('/api/a'), api.get('/api/b')]);
+    expect(count('POST /api/auth/refresh')).toBe(1);
+    expect(count('GET /api/b')).toBe(2);
   });
 
   it('errors other than 401 are passed on without any refresh', async () => {
@@ -110,7 +128,7 @@ describe('shared axios instance: refreshing the login', () => {
 
 describe('shared axios instance: when the user is signed out', () => {
   it('the server refusing the refresh (401) signs the user out once and rejects the request', async () => {
-    script['/api/user/stats'] = [fail(401)];
+    script['/api/user/stats'] = [sessionRequired()];
     script['/api/auth/refresh'] = [fail(401)];
     await expect(api.get('/api/user/stats')).rejects.toMatchObject({ response: { status: 401 } });
     expect(logout).toHaveBeenCalledTimes(1);
@@ -118,15 +136,15 @@ describe('shared axios instance: when the user is signed out', () => {
   });
 
   it('the server refusing the refresh (403, an old or reused token) also signs the user out', async () => {
-    script['/api/user/stats'] = [fail(401)];
+    script['/api/user/stats'] = [sessionRequired()];
     script['/api/auth/refresh'] = [fail(403)];
     await expect(api.get('/api/user/stats')).rejects.toMatchObject({ response: { status: 403 } });
     expect(logout).toHaveBeenCalledTimes(1);
   });
 
   it('parallel requests when the refresh fails: all are rejected, the user is signed out ONCE', async () => {
-    script['/api/a'] = [fail(401)];
-    script['/api/b'] = [fail(401)];
+    script['/api/a'] = [sessionRequired()];
+    script['/api/b'] = [sessionRequired()];
     script['/api/auth/refresh'] = [{ ...fail(401), delayMs: 20 }];
     const results = await Promise.allSettled([api.get('/api/a'), api.get('/api/b')]);
     expect(results.every((r) => r.status === 'rejected')).toBe(true);
@@ -137,21 +155,21 @@ describe('shared axios instance: when the user is signed out', () => {
 
 describe('shared axios instance: when it must NOT sign the user out', () => {
   it('a timeout while refreshing says nothing about the session: no sign-out, the error is passed on', async () => {
-    script['/api/user/stats'] = [fail(401)];
+    script['/api/user/stats'] = [sessionRequired()];
     script['/api/auth/refresh'] = [timeout()];
     await expect(api.get('/api/user/stats')).rejects.toMatchObject({ code: 'ECONNABORTED' });
     expect(logout).not.toHaveBeenCalled();
   });
 
   it('losing the connection while refreshing does not sign the user out either', async () => {
-    script['/api/user/stats'] = [fail(401)];
+    script['/api/user/stats'] = [sessionRequired()];
     script['/api/auth/refresh'] = [offline()];
     await expect(api.get('/api/user/stats')).rejects.toMatchObject({ code: 'ERR_NETWORK' });
     expect(logout).not.toHaveBeenCalled();
   });
 
   it('a server error (500) while refreshing does not sign the user out', async () => {
-    script['/api/user/stats'] = [fail(401)];
+    script['/api/user/stats'] = [sessionRequired()];
     script['/api/auth/refresh'] = [fail(500)];
     await expect(api.get('/api/user/stats')).rejects.toMatchObject({ response: { status: 500 } });
     expect(logout).not.toHaveBeenCalled();
@@ -167,7 +185,7 @@ describe('shared axios instance: when it must NOT sign the user out', () => {
 
 describe('shared axios instance: state is reset between refreshes', () => {
   it('after a failed refresh, the next 401 starts a brand new refresh (it does not stay stuck)', async () => {
-    script['/api/user/stats'] = [fail(401), fail(401), ok({ solved: 1 })];
+    script['/api/user/stats'] = [sessionRequired(), sessionRequired(), ok({ solved: 1 })];
     script['/api/auth/refresh'] = [timeout(), ok()];
     await expect(api.get('/api/user/stats')).rejects.toMatchObject({ code: 'ECONNABORTED' }); // first refresh times out
     const second = await api.get('/api/user/stats'); // 401 again, a second refresh now works

@@ -41,7 +41,7 @@ const changePasswordSchema = z.object({
 
 const deleteAccountSchema = z.object({
   password: z.string().optional(),
-  confirmationEmail: z.string().trim().email('Please enter a valid confirmation email').optional(),
+  idToken: z.string().min(1).optional(),
 });
 
 module.exports = { updateProfileSchema, changePasswordSchema, deleteAccountSchema };

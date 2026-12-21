@@ -14,6 +14,10 @@ if (process.env.ACCESS_SECRET.length < 32 || process.env.REFRESH_SECRET.length <
   console.warn('⚠️  ACCESS_SECRET/REFRESH_SECRET is shorter than the recommended 32 chars.');
 }
 
+if (process.env.NODE_ENV === 'development') {
+  console.warn('Development mode returns stack traces in API errors. Use NODE_ENV=production on public hosts.');
+}
+
 const mongoose = require('mongoose');
 const dns = require('dns');
 const app = require('./src/app');

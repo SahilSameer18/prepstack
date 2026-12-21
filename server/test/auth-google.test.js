@@ -72,7 +72,7 @@ describe('Google sign-in, linking and set-password (Google is faked)', () => {
 
     it('refuses to auto-merge into an existing password account with the same email (409)', async () => {
       const acct = await t.register();
-      const res = await googleLogin(gAcct({ email: acct.email }));
+      const res = await googleLogin(gAcct({ email: acct.email.toUpperCase() }));
       assert.equal(res.status, 409);
       assert.match(res.body.message, /already exists/);
       assert.equal(await User.countDocuments({ email: acct.email }), 1);
@@ -102,12 +102,36 @@ describe('Google sign-in, linking and set-password (Google is faked)', () => {
     it('lets a Google-only account add a password, then it can log in with it', async () => {
       const g = gAcct();
       const cookies = t.parseCookies(await googleLogin(g));
-      const res = await t.api.put('/api/auth/set-password', { cookies, body: { password: 'BrandNew123' } });
+      const challenge = await t.api.post('/api/auth/google-confirmation', { cookies, body: { action: 'set-password' } });
+      assert.equal(challenge.status, 200);
+      const idToken = t.google.token({ ...g, nonce: challenge.body.data.nonce });
+      const res = await t.api.put('/api/auth/set-password', { cookies, body: { password: 'BrandNew123', idToken } });
       assert.equal(res.status, 200);
       assert.equal(res.body.data.user.hasPassword, true);
       const login = await t.api.post('/api/auth/login', { body: { email: g.email, password: 'BrandNew123' } });
       assert.equal(login.status, 200);
     });
+    it('requires a new confirmation for the linked identity, current session and action', async () => {
+      const g = gAcct();
+      const cookies = t.parseCookies(await googleLogin(g));
+      const second = t.parseCookies(await googleLogin(g));
+      const challenge = await t.api.post('/api/auth/google-confirmation', { cookies, body: { action: 'delete-account' } });
+      const credential = t.google.token({ ...g, nonce: challenge.body.data.nonce });
+      const set = (idToken, device = cookies) => t.api.put('/api/auth/set-password', {
+        cookies: device, body: { password: 'BrandNew123', idToken },
+      });
+      assert.equal((await set(undefined)).status, 403);
+      assert.equal((await set(credential)).status, 403);
+      const next = await t.api.post('/api/auth/google-confirmation', { cookies, body: { action: 'set-password' } });
+      const nonce = next.body.data.nonce;
+      assert.equal((await set(t.google.token({ ...g, sub: 'other-linked-identity', nonce }))).status, 403);
+      assert.equal((await set(t.google.token({ ...g, nonce }), second)).status, 403);
+      await User.updateOne({ email: g.email, 'refreshTokens.googleConfirmation.action': 'set-password' },
+        { $set: { 'refreshTokens.$.googleConfirmation.expiresAt': new Date(0) } });
+      assert.equal((await set(t.google.token({ ...g, nonce }))).status, 403);
+      assert.equal((await User.findOne({ email: g.email })).password, undefined);
+    });
+
     it('refuses when the account already has a password (400)', async () => {
       const acct = await t.register();
       const res = await t.api.put('/api/auth/set-password', { cookies: acct.cookies, body: { password: 'BrandNew123' } });

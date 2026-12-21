@@ -35,18 +35,10 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    const is401 = error.response?.status === 401;
-    const alreadyRetried = originalRequest._retry;
-
-    // Never attempt a refresh on these endpoints: a 401 here is a genuine
-    // "credentials wrong" error, not an expired access token.
-    const isRefreshEndpoint = originalRequest.url?.includes("/api/auth/refresh");
-    const isLoginEndpoint   = originalRequest.url?.includes("/api/auth/login");
-    const isRegisterEndpoint = originalRequest.url?.includes("/api/auth/register");
-    const isGoogleEndpoint = originalRequest.url?.includes("/api/auth/google");
-    const isPublicAuthEndpoint = isRefreshEndpoint || isLoginEndpoint || isRegisterEndpoint || isGoogleEndpoint;
-
-    if (is401 && !alreadyRetried && !isPublicAuthEndpoint) {
+    // Only the auth middleware can request a refresh. A wrong password is final.
+    const needsSession = error.response?.status === 401 && error.response.data?.code === "SESSION_REQUIRED";
+    if (originalRequest && needsSession && !originalRequest._retry) {
+      originalRequest._retry = true;
       // If a refresh is already in-flight, queue this request
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
@@ -56,7 +48,6 @@ api.interceptors.response.use(
           .catch((err) => Promise.reject(err));
       }
 
-      originalRequest._retry = true;
       isRefreshing = true;
 
       try {

@@ -8,6 +8,7 @@ import { InlineSpinner } from "../../../components/ui/Skeletons";
 import { InlineErrorAlert } from "../../../components/ui/ErrorComponents";
 import { deleteUserAccount } from "../../../api/services/userService";
 import { SPRING } from "../../../utils/motion";
+import GoogleActionConfirmation from "./GoogleActionConfirmation";
 
 // ── 6. GDPR Privacy & Account Deletion (warning card + confirmation modal) ──
 const DeleteAccountCard = () => {
@@ -15,6 +16,7 @@ const DeleteAccountCard = () => {
   const navigate = useNavigate();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteConfirmation, setDeleteConfirmation] = useState("");
+  const [googleCredential, setGoogleCredential] = useState(null);
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
   const [deleteError, setDeleteError] = useState(null);
   const dialogRef = useRef(null);
@@ -33,23 +35,20 @@ const DeleteAccountCard = () => {
     e.preventDefault();
     setDeleteError(null);
 
-    if (user.hasPassword) {
-      if (!deleteConfirmation) {
-        setDeleteError("Please enter your current password to confirm deletion.");
-        return;
-      }
-    } else {
-      if (deleteConfirmation.trim().toLowerCase() !== user.email.toLowerCase()) {
-        setDeleteError(`Please type your exact email (${user.email}) to confirm deletion.`);
-        return;
-      }
+    if (user.hasPassword && !deleteConfirmation) {
+      setDeleteError("Enter your current password to confirm deletion.");
+      return;
+    }
+    if (!user.hasPassword && !googleCredential) {
+      setDeleteError("Confirm with Google before deleting your account.");
+      return;
     }
 
     setIsDeletingAccount(true);
     try {
       const payload = user.hasPassword
         ? { password: deleteConfirmation }
-        : { confirmationEmail: deleteConfirmation.trim() };
+        : { idToken: googleCredential };
 
       await deleteUserAccount(payload);
       try { localStorage.removeItem(`prepstack_problem_notes_pending_v1:${user._id || user.id}`); } catch { /* Browser storage may be unavailable. */ }
@@ -60,6 +59,7 @@ const DeleteAccountCard = () => {
       await navigate("/register", { flushSync: true });
       setUser(null);
     } catch (err) {
+      setGoogleCredential(null);
       setDeleteError(
         err?.response?.data?.message || err.message || "Failed to delete account. Please check your credentials."
       );
@@ -83,6 +83,7 @@ const DeleteAccountCard = () => {
           onClick={() => {
             setDeleteError(null);
             setDeleteConfirmation("");
+            setGoogleCredential(null);
             setShowDeleteModal(true);
           }}
           className="px-4 py-2.5 rounded-xl bg-bad-solid/10 hover:bg-bad-solid/20 text-bad border border-bad-solid/25 hover:border-bad-solid/40 transition-colors font-ui font-semibold text-xs cursor-pointer shrink-0 min-h-[44px]"
@@ -149,24 +150,19 @@ const DeleteAccountCard = () => {
               <InlineErrorAlert message={deleteError} onDismiss={() => setDeleteError(null)} />
 
               <form onSubmit={handleDeleteAccount} className="space-y-4">
-                <div className="space-y-1.5">
-                  <label htmlFor="delete-account-confirmation" className="text-xs font-ui font-medium text-fg-3">
-                    {user.hasPassword ? (
-                      "Enter current password to verify:"
-                    ) : (
-                      <span>Type email <strong className="text-fg select-all">{user.email}</strong> to verify:</span>
-                    )}
-                  </label>
-                  <input
-                    id="delete-account-confirmation"
-                    type={user.hasPassword ? "password" : "text"}
-                    value={deleteConfirmation}
-                    onChange={(e) => setDeleteConfirmation(e.target.value)}
-                    placeholder={user.hasPassword ? "Enter current password" : user.email}
-                    required
-                    className="w-full bg-card-hover border border-ink/[0.08] focus:border-bad-solid/50 rounded-xl px-4 py-2.5 text-sm text-fg placeholder-faint outline-none transition-colors font-ui"
-                  />
-                </div>
+                {user.hasPassword ? (
+                  <div className="space-y-1.5">
+                    <label htmlFor="delete-account-confirmation" className="text-xs font-medium text-fg-3">
+                      Enter your current password
+                    </label>
+                    <input id="delete-account-confirmation" type="password" autoComplete="current-password"
+                      value={deleteConfirmation} onChange={(event) => setDeleteConfirmation(event.target.value)} required
+                      className="w-full rounded-xl border border-ink/[0.08] bg-card-hover px-4 py-2.5 text-sm text-fg" />
+                  </div>
+                ) : (
+                  <GoogleActionConfirmation action="delete-account" confirmed={Boolean(googleCredential)}
+                    onConfirm={setGoogleCredential} disabled={isDeletingAccount} />
+                )}
 
                 <div className="flex items-center justify-end gap-3 pt-2">
                   <button
@@ -180,7 +176,7 @@ const DeleteAccountCard = () => {
                   </button>
                   <button
                     type="submit"
-                    disabled={isDeletingAccount}
+                    disabled={isDeletingAccount || (!user.hasPassword && !googleCredential)}
                     className="px-5 py-2 text-xs font-display font-semibold rounded-xl bg-bad-solid hover:bg-bad-solid text-fg transition-colors disabled:opacity-50 flex items-center gap-2 cursor-pointer shadow-lg shadow-bad-solid/20 min-h-[44px]"
                   >
                     {isDeletingAccount && <InlineSpinner size={14} color="var(--fg)" />}

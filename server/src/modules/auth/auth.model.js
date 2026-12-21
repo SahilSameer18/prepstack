@@ -29,6 +29,13 @@ const userSchema = new mongoose.Schema({
       message: 'Please enter a valid email'
     }
   },
+  emailVerified: { type: Boolean, default: false },
+  emailVerification: {
+    tokenHash: String,
+    expiresAt: Date,
+    sentAt: Date,
+  },
+  passwordResetSentAt: Date,
   password: {
     type: String,
     // Password is only required when the user has no linked OAuth providers.
@@ -77,6 +84,11 @@ const userSchema = new mongoose.Schema({
     },
     rotatedAt: {
       type: Date
+    },
+    googleConfirmation: {
+      action: String,
+      nonceHash: String,
+      expiresAt: Date,
     },
     device: {
       type: String,

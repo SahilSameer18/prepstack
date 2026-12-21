@@ -103,7 +103,7 @@ describe('session cache in the auth middleware', () => {
     it('a password reset by email', async () => {
       const acct = await t.register(); await me(acct);
       assert.equal((await t.api.post('/api/auth/forgot-password', { body: { email: acct.email } })).status, 200);
-      const token = (t.mail.sent.at(-1).text.match(/token=([a-f0-9]{64})/) || [])[1];
+      const token = (t.mail.sent.findLast((message) => message.subject === 'Reset your PrepStack password').text.match(/token=([a-f0-9]{64})/) || [])[1];
       assert.equal((await t.api.post('/api/auth/reset-password', { body: { token, password: 'BrandNew1pass' } })).status, 200);
       assert.equal((await me(acct)).status, 401);
     });
