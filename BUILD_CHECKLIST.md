@@ -1,8 +1,14 @@
 # PrepStack build checklist
 
-The order of work, from now on. **Tick a box (`[x]`) when a feature is finished, tested, and the owner has the `git add` and commit commands.** The owner decides the order; an agent recommends and asks before changing it. Status and details: `PROJECT_STATUS.md`. Last updated 1 Dec 2026.
+## Current execution
 
-Items marked **optional** are the owner's call: whether and when. Sections 1 to 8 are the committed order, apart from those. Sections 9 to 17 are later work from the existing plans: each starts only when the owner says so, and may be reordered.
+- [x] Reconcile planning links and status after the move into `direction/`.
+- [ ] **Next decision** — Confirm the Phase 0 release check. Record which versions are running, then try previewing, saving, and opening a plan on the live site. Record anything that blocks those steps. See the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md#first-five-working-days-proposed).
+
+The owner approves implementation slices here. For phase dependencies, see the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md). For verification, see [Project status](PROJECT_STATUS.md).
+
+<details>
+<summary>Earlier checklist and backlog</summary>
 
 ## Done
 
@@ -10,7 +16,7 @@ Items marked **optional** are the owner's call: whether and when. Sections 1 to 
 
 - [x] Dropdown reliability (1 Dec 2026): dialog-aware menus, stable scrolled Notes sidebars and unique subject labels. Desktop/mobile visual recheck, all 28 browser flows, server/client tests, build/lint/SEO passed. Local changes await deployment; see TESTING.md.
 
-- [x] Remaining My Plan audit repairs (23 Nov 2026): actual remaining-day capacity, chronological pending split labels and activity-specific learning evidence. All 104 failing cases pass; permanent regressions, earlier/fresh scenarios and full checks are recorded in TESTING.md. DebugLab is next.
+- [x] Remaining My Plan audit repairs (23 Nov 2026): actual remaining-day capacity, chronological pending split labels and activity-specific learning evidence. All 104 failing cases pass; permanent regressions, earlier/fresh scenarios and full checks are recorded in TESTING.md. DebugLab planning is tracked in section 14.
 
 - [x] Learning-interaction repairs (23 Nov 2026): unique re-offer identities, reduced-hours practice refitting, consistent calibrated application estimates and uninterrupted rehearsal recovery. Full server/client/browser checks and the previously failing scenario matrix passed; details in TESTING.md.
 
@@ -89,7 +95,7 @@ Decided 16 Nov: when a waiting task is bigger than the day, Today shows the smal
 - [x] 8.2 Light theme (B12), built 19 Nov 2026: warm cream and amber light tokens, a sun/moon button in the navbar (follows the system until chosen, saved in the browser), set before the first paint, a circle-reveal switch. Checked at 375 px and desktop width; the full redesign comes after
 - [ ] 8.3 Opt-in public profile (B8)
 - [ ] 8.4 CI run of the server tests (B9, optional)
-- [ ] 8.5 Security S3: lower-case the Google email on sign-in, and warn at start when `NODE_ENV=development` (`docs/plans/SECURITY_FIXES_PLAN.md`, about 1 hour)
+- [ ] 8.5 Security S3: lower-case the Google email on sign-in, and warn at start when `NODE_ENV=development` (`direction/before/SECURITY_FIXES_PLAN.md`, about 1 hour)
 - [ ] 8.6 Security S1: require a fresh Google sign-in before a Google-only account sets a password or is deleted (about half a day)
 - [ ] 8.7 Security S2: email confirmation after sign-up without blocking login, and Google sign-in takes over an unverified squatter account (about 1 day)
 - [ ] 8.8 Security S4: login hashing cost, measure on a test deployment first, then cap concurrent hashing or lower the cost with re-hash at login (later)
@@ -103,7 +109,7 @@ Decided 16 Nov: when a waiting task is bigger than the day, Today shows the smal
 - [ ] 9.5 Phase 5: the add-sheet tool and docs (about 1.5 days)
 - [ ] 9.6 Phase 6: link and quality check (about 1 day)
 
-## 10. Redis, BullMQ and background jobs (`docs/plans/REDIS_PLAN.md`; a learning track, then production steps)
+## 10. Redis, BullMQ and background jobs (`direction/before/REDIS_PLAN.md`; a learning track, then production steps)
 
 Learning track:
 
@@ -148,7 +154,7 @@ A dedicated 1–2 week interview scheduler was dropped on 15 Nov. The recovery f
 - [ ] 12.3 Analyzer reliability (19 Nov 2026 benchmark run): 9 of 14 attempted runs failed under the live limits (Gemini 503 or timeout at 20 s per call, wrong-shape JSON from `gemini-3.1-flash-lite` and Groq). Measure per-provider answer time and wrong-shape rate on the live chain, then decide: a longer per-call limit for the analyzer, a smaller answer, a simpler schema, or a queue (REDIS_PLAN phase 7)
 - [ ] 12.2 Part 2, "interconnection": the rest of PrepStack changes because of the analyzer (`docs/archive/ANALYZER_PLAN.md`, section 12; starts only if students say yes)
 
-## 13. LeetCode auto-sync extension (`docs/plans/EXTENSION.md`)
+## 13. LeetCode auto-sync extension (`direction/before/EXTENSION.md`)
 
 - [ ] 13.1 Step 0: one-day spike
 - [ ] 13.2 Step 1: server (about 1.5 days)
@@ -157,16 +163,13 @@ A dedicated 1–2 week interview scheduler was dropped on 15 Nov. The recovery f
 - [ ] 13.5 Step 4: tests (about 1 day)
 - [ ] 13.6 Step 5: release
 
-## 14. DebugLab (`docs/plans/DEBUGLAB_PLAN.md`; v3)
+## 14. DebugLab
 
-**Owner priority, 23 Nov 2026: next implementation after the remaining My Plan fixes are completed and verified.** Section numbering does not place this behind the other later-work sections.
+Use the [DebugLab v5 plan](docs/debug-lab/DEBUGLAB_MASTER_PLAN_V5.md) for scope and delivery. The [v3 plan](docs/debug-lab/DEBUGLAB_PLAN.md) records the earlier design.
 
-- [ ] 14.1 Phase 0: review contracts, current ownership/deletion conventions, fixture APIs, byte budgets and attempt records
-- [ ] 14.2 Phase 1: deployed separate-site isolation spike across Chrome, Firefox and Safari; blocks further work if unsafe
-- [ ] 14.3 Phase 2: one complete vertical slice with safe execution, private attempts, retry-safe results and usable UI; re-estimate remaining work
-- [ ] 14.4 Phase 3: pilot content and QA: three warm-ups, one Repo, one Incident and an unfamiliar follow-up
-- [ ] 14.5 Phase 4: observed pilot with JavaScript-comfortable students and professionals, after separate approval to recruit/collect data
-- [ ] 14.6 Phase 5: owner decision on MVP expansion, drafts, catalogue and PrepStack integration based on evidence
+- [ ] Shared skill and evidence contracts (Phase 2A).
+- [ ] Owner approval for a standalone exercise and, if in scope, the v5 browser isolation spike.
+- [ ] Integration with My Plan after its evidence contract is available (Phase 10D → 11A).
 
 ## 15. Growth (`docs/research/GROWTH_IDEAS.md`)
 
@@ -185,3 +188,5 @@ A dedicated 1–2 week interview scheduler was dropped on 15 Nov. The recovery f
 - [ ] The owner uses My plan daily from December for their own MAANG prep and notes what feels wrong
 - [ ] Find 3 to 5 students and 2 to 3 job switchers to try My plan
 - [ ] Find one outside reader for each notes subject, each roadmap and the behavioral guide
+
+</details>

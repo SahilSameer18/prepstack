@@ -1,7 +1,11 @@
 # PrepStack Knowledge Engine (RAG & Embeddings) — Implementation Plan
 
-**Status:** **Complete (Phases 0–4 built, tested, and benchmarked — 19 Dec 2026).** See `docs/research/KNOWLEDGE_BENCHMARK.md` for `dev` (`n=25`) and unseen `holdout` (`n=15`) results. **Revision 4** (fixes Phase 3.1 step numbering & `$text` extractive source, Ask counting/embedding-budget/in-flight lock, atomic `KnowledgeChunkV2` migration, fail-closed `AI_BUDGETS`, `title` in `embedKey`, and single-doc `corpusVersion`; tightens 25/25 dev-holdout split + Hinglish evals, quote normalization/fallback, model-tied thresholds, real-Atlas parity check, D5 wording, and Phase 2 go/no-go gate).  
-**Owner priority note:** Execute after Phase 0 user validation / DebugLab priorities in `BUILD_CHECKLIST.md`, or when the owner explicitly starts Knowledge Engine work. The benchmark harness (Phase 0 and Phase 2) may start earlier because it shares code with `benchmark:analyzer`.  
+**Status:** Phases 0–4 are implemented. The [retrieval benchmark](../../docs/research/KNOWLEDGE_BENCHMARK.md) evaluates search. Phase 4 adds task-dialog help and has separate client lookup tests.
+
+**Revision 4** (fixes Phase 3.1 step numbering & `$text` extractive source, Ask counting/embedding-budget/in-flight lock, atomic `KnowledgeChunkV2` migration, fail-closed `AI_BUDGETS`, `title` in `embedKey`, and single-doc `corpusVersion`; tightens 25/25 dev-holdout split + Hinglish evals, quote normalization/fallback, model-tied thresholds, real-Atlas parity check, D5 wording, and Phase 2 go/no-go gate).
+
+**Follow-up work:** See [Current execution](../../BUILD_CHECKLIST.md#current-execution) for the next approved slice and [Project status](../../PROJECT_STATUS.md) for local and deployment evidence.
+
 **Purpose:** Give any engineer or AI agent the exact architecture, design rationale ("why we chose this"), free-tier constraints, and step-by-step build order for adding Semantic Search, **Ask PrepStack**, and **"Stuck?"** contextual help.
 
 ---
@@ -181,7 +185,7 @@ Build in this exact order (each phase delivers working value on its own):
 
 - [x] **4.0 Audit (blocking check before 4.1):**
   - Inspect `plan.model.js`, `planGenerator.js`, and `planLearning.js`: list every item `type`, which ones carry note/roadmap references and their exact field names (`ref`, `materialRef`, `stepId` — note `noteSectionId` does not exist), and measure what share of typical plan minutes they cover (most plan time is DSA problems, which have external `link`s and no CS notes).
-  - Re-read `IMP/MY_PLAN_USER_FEEDBACK_RESEARCH_2026-12-11.md` to confirm what "stuck" means for learners. If the covered share is too small, defer Phase 4 below Appendix B items.
+  - Re-read [My Plan user feedback](IMP/MY_PLAN_USER_FEEDBACK_RESEARCH_2026-12-11.md) to confirm what "stuck" means for learners. If the covered share is too small, defer Phase 4 below Appendix B items.
 - [x] **4.1** Deterministic-first lookup in `StudyLearning.jsx` / task detail modal (**never** `StudyToday.jsx`):
   - For audited catalog types with `ref` / `materialRef` / `stepId`, show the direct note or prerequisite link immediately (0 API calls). For DSA problems, show nothing in v1.
   - Only for **custom/unlinked** tasks, offer *"Find related PrepStack notes"* calling `GET /api/knowledge/search`.

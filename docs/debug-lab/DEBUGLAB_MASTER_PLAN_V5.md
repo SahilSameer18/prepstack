@@ -578,10 +578,8 @@ Confirm compatibility and current licensing before installation.
 ## 39. Execution strategy
 
 1. **Static reasoning (first release):** no learner code execution; fast, mobile-compatible, low-cost.
-2. **Real repository labs (first release):** GitHub templates executed in learner development environment.
-3. **Browser execution (conditional):** QuickJS for portable JS/TS tasks; WebContainers only if suitable for full Node.js labs.
-
-Local repository labs are guaranteed fallback if browser execution is unsuitable or commercially restricted.
+2. **In-browser JS/TS sandbox (default for JS/TS if Phase 0/1 spike passes):** QuickJS WASM inside a locked `iframe` (`sandbox="allow-scripts"`, no `allow-same-origin`, or separate origin) for multi-file JS/TS and simulated Express `req`/`res` tests at ₹0 with zero cloning friction. WebContainers evaluated separately if full `npm test` in-browser is needed and license/isolation pass.
+3. **Repository labs (optional "Open in VS Code" / Codespaces + guaranteed fallback):** GitHub templates executed in learner's local environment or Codespaces, and primary path later for Java/Spring Boot.
 
 ## 40. Browser execution workspace
 
@@ -876,13 +874,13 @@ Indicative 12-week schedule, five focused development days per week:
 | Simulation engine | 8–9 |
 | Pilot and hardening | 9–11 |
 | Public MVP release | 12 |
-| Optional browser runner spike | 11–12 |
+| Early browser runner spike (QuickJS + WebContainers check) | 1–2 |
 
-Overlaps represent sequencing possibilities, not parallel staffing commitments. Browser research does not block MVP. Solo development and content verification require revising estimates after first phase.
+Overlaps represent sequencing possibilities, not parallel staffing commitments. If the early browser spike fails security/licensing, local GitHub repos remain the guaranteed fallback so MVP is never blocked. Solo development and content verification require revising estimates after first phase.
 
-## 55. Phase 0 — Architecture audit and contracts
+## 55. Phase 0 — Architecture audit, contracts & browser spike
 
-**3–5 working days.** Inspect modules, routes, database models, review system, adaptive logic, authentication, account deletion, hosting and dependencies. Finalize challenge schema, evidence model, skill mapping, integration contracts, privacy policy and initial content specifications.
+**3–5 working days (plus max 3–5 days for browser spike).** Inspect modules, routes, database models, review system, adaptive logic, authentication, account deletion, hosting and dependencies. Finalize challenge schema, evidence model, skill mapping, integration contracts, privacy policy and initial content specifications. Run the **QuickJS WASM isolation spike** (`iframe` without `allow-same-origin` / separate origin, memory & timeout limits, multi-file JS/TS + mock Express tests) and separately check **WebContainers** licensing & `COOP/COEP` rules.
 
 **Exit:** Reviewed architecture decisions and validated schema; no parallel adaptive system or incompatible model.
 
@@ -922,9 +920,9 @@ Overlaps represent sequencing possibilities, not parallel staffing commitments. 
 
 **Exit:** Public MVP passes checklist; usability problems addressed or documented.
 
-## 62. Phase 7 — Browser execution expansion
+## 62. Phase 7 — Full Node.js / Monaco Workspace Expansion (Conditional)
 
-**Maximum 5–8 working days for feasibility spike.** Test QuickJS multi-file JS, TS compilation, async operations, test harness compatibility and isolation. Independently evaluate WebContainers for full Node.js. If security, licensing or cost fails, do not release; use local repos. Production workspace needs additional development.
+**Only if Phase 0/1 spike or learner feedback justifies it.** If QuickJS WASM already handles JS/TS labs smoothly, keep it lightweight; only add lazy-loaded Monaco or WebContainers if security, licensing (`₹0`), and `COOP/COEP` isolation are verified. Local GitHub repos remain the fallback.
 
 ## 63. Phase 8 — Java and Spring Boot
 
@@ -1049,8 +1047,8 @@ Each content release includes schema validation, automated content tests, depend
 | Challenge structure | Hybrid |
 | Learning experience | Learn, Practice, Simulate |
 | Adaptiveness | Evidence-based and deterministic |
-| Repository execution | Local first |
-| Browser execution | Conditional |
+| Repository execution | In-browser JS/TS (QuickJS spike-gated) + optional Local/Codespaces |
+| Browser execution | Phase 0/1 spike-gated, isolated origin/sandbox |
 | AI assistance | No mandatory paid APIs |
 | Evaluation | Observable skill evidence |
 | Architecture | Existing PrepStack integration |
@@ -1061,17 +1059,17 @@ Each content release includes schema validation, automated content tests, depend
 ## 72. Immediate first ten implementation tasks
 
 1. Audit existing PrepStack repository.
-2. Review and map existing skill and review models.
-3. Finalize versioned challenge schema.
-4. Finalize attempt and evidence contracts.
+2. Run 3–5 day QuickJS WASM isolation spike (+ WebContainers license/COOP-COEP check).
+3. Review and map existing skill and review models.
+4. Finalize versioned challenge schema, attempt and evidence contracts.
 5. Build content registry and validation scripts.
 6. Author and verify first JavaScript debugging exercise.
-7. Build reusable question player.
+7. Build reusable question player (plus lightweight in-browser Run Tests if spike passes).
 8. Add progress persistence and adaptive recommendations.
-9. Author first real Express repository lab.
+9. Author first real Express repository lab (with browser harness if spike passed, plus GitHub/Codespaces).
 10. Complete first end-to-end learner journey.
 
-Do not start with Monaco, browser execution or an AI chatbot. First milestone: complete working adaptive journey with one thoroughly verified exercise.
+Do not start with Monaco or an AI chatbot. First milestone: complete working adaptive journey with one thoroughly verified exercise (and passing isolation spike if in-browser execution is enabled).
 
 ## 73. Definition of ultimate product
 

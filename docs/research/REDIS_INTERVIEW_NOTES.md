@@ -1,6 +1,6 @@
 # Redis for interviews: basics, patterns and PrepStack's decisions
 
-Started 18 Nov 2026. Kept up to date by the agent after every Redis phase (`docs/plans/REDIS_PLAN.md`). The owner does the hands-on learning separately; this file is what to read and say before an SDE interview.
+Started 18 Nov 2026. Kept up to date by the agent after every Redis phase (`direction/before/REDIS_PLAN.md`). The owner does the hands-on learning separately; this file is what to read and say before an SDE interview.
 
 **How to use it.** Part 1 and 2 are general questions with short answers. Part 3 is the log of every decision made in PrepStack: what the situation was, what we chose, what we rejected and why. Part 4 holds the numbers we measured. Part 5 holds mistakes. Say only what is marked *built and measured* as "I built". Say *decided* or *planned* as "I designed" or "I planned".
 

@@ -1,3 +1,10 @@
+## Planning docs reconciliation — 21 Dec 2026
+
+- Checked 160 tracked Markdown files, 202 relative targets, and 75 Markdown fragments. No broken internal links were found.
+- All 1,214 server tests passed across 231 suites.
+- All 222 client tests passed. Client lint, production build, prerender (101 pages), and SEO checks (91 indexable pages, zero warnings) passed. Vite still reports the existing large-chunk advisory.
+- The changes are documentation only. Current deployment and external URLs were outside this check.
+
 ## Knowledge Engine (RAG & semantic search) — 19 Dec 2026
 
 - **Server full suite (`--test-concurrency=1`):** **1,214 / 1,214 tests passed** across **231 suites** (0 failures, 0 skipped, `7m21s`), including:

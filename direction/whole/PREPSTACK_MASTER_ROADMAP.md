@@ -2,7 +2,9 @@
 Version 3.0 | Proposed dependency-driven execution
 
 ## Execution rules
-One active primary implementation slice at a time for solo development; verification runs throughout. Time boxes are planning proposals, not promises. At five focused days/week, pilot actual throughput before committing dates. Do not waive gates to meet dates. Preserve older plans and record supersession explicitly. DebugLab may run in parallel only with capacity and prerequisites; final stack curriculum order remains fixed.
+[Current execution](../../BUILD_CHECKLIST.md#current-execution) records the next decision and approved work. This roadmap defines phase dependencies and release gates.
+
+One active primary implementation slice at a time for solo development; verification runs throughout. Time boxes are planning proposals, not promises. At five focused days/week, pilot actual throughput before committing dates. Do not waive gates to meet dates. Preserve older plans and record supersession explicitly. A standalone DebugLab prototype may run after Phase 2A with owner approval and available capacity. Product integration follows Phase 11A and requires the Phase 10D evidence contract; final stack curriculum order remains fixed.
 
 | Phase | Dependency | Deliverable / exit evidence | Initial planning window |
 |---|---|---|---|
@@ -17,7 +19,7 @@ One active primary implementation slice at a time for solo development; verifica
 | 8 Roadmaps | 2, relevant content | nine paths, DAG, migration, precise links | pilot then estimate |
 | 9 Content UX | 2, content pilot | five modes, accessibility, old renderer parity | pilot then estimate |
 | 10 Adaptive | 2, 8–9 | evidence adapter, schedule regression, learner pilot | pilot then estimate |
-| 11 DebugLab integration | 2, evidence contract | v5 integration gates, local verified exercises | separate v5 estimate |
+| 11 DebugLab integration | 2A and the 10D evidence contract | v5 integration gates, local verified exercises | separate v5 estimate |
 | 12 Simulations | relevant modules, 10 | rubrics, authored follow-ups, feedback | pilot then estimate |
 | 13 JS/TS | earlier core phases accepted | detailed syllabus, verified flagship | estimate at entry |
 | 14 Backend | 13 | detailed syllabus, verified flagship | estimate at entry |
@@ -33,7 +35,7 @@ Day 1 freeze SHA and inventory content/routes/features. Day 2 capture schemas/AP
 Entry: owner, dependencies, exact files, baseline, acceptance tests, risks, estimate and rollback. Exit: all 12 common gates in master plan and protection policy, evidence links, unresolved issues classified, independent review where required, explicit owner approval. If blocked, stop release, resolve or defer scope transparently; never silently remove content. Weekly review: completed evidence, next slice, blockers, cost, scope changes, learner impact. Decision log includes date, alternatives, reason, owner and affected documents.
 
 ## Document placement proposal
-Root docs: charter and master roadmap. docs/content-upgrade: protection, master plan, coverage, governance, module plans. Existing docs/plans, docs/content, docs/research, docs/debug-lab remain intact. Seven files are consolidated deliverables, not a command to delete earlier docs. Governance combines quality/question/freshness; module plans combines detailed workstreams. Cross-reference by filename; reconcile with repository paths at Phase 0.
+The charter, roadmap, protection policy, coverage matrix, governance standard, master upgrade plan, and module plans live in `direction/whole/`. The [Direction index](../README.md) links these with the existing plans and research.
 
 ## Flagship execution overlay (revision 3)
 Phase numbers above remain stable; these subphases are required scope additions, not a second roadmap. Reconcile existing 2027 master plan before approving sequence. One primary slice at a time; estimates after baseline.

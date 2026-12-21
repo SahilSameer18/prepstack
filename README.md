@@ -15,6 +15,8 @@
 
 </div>
 
+[Current checklist](BUILD_CHECKLIST.md#current-execution) · [Project status](PROJECT_STATUS.md) · [Direction](direction/README.md)
+
 ---
 
 Most people do not fail interview preparation for lack of material. They fail because the plan breaks: they miss a week, fall behind, feel guilty and quit. PrepStack is built around that problem.
@@ -25,7 +27,7 @@ Most people do not fail interview preparation for lack of material. They fail be
 - **Keeps going after a bad week.** Pause, resume, rebuild from today, lighter days and a changed study calendar all show a preview before anything is saved, and finished work is kept.
 - **Brings problems back for review** (spaced reviews that depend on whether you solved it alone, with hints, or needed the solution).
 - **Keeps everything in one place:** five DSA sheets, sourced CS notes with quizzes (OS, DBMS, networks, OOP, system design), nine roadmaps, a behavioral guide, and a Role Analyzer that matches your resume to a job description and turns the gaps into a plan.
-- **The schedule is plain code, not AI guesses**, so the same input gives the same plan. AI is used for project ideas, for reading a resume and a job description (replies checked by code), and for embedding queries in semantic note search (zero LLM generation calls).
+- **The planner uses deterministic scheduling rules**, so the same input gives the same plan. Separate AI features help with project ideas, resume-to-role analysis, semantic search, and cited answers in Ask PrepStack.
 
 **Free.** Reading (sheets, notes, roadmaps, the plan preview) needs no account; saving a plan and progress needs a login.
 
@@ -151,11 +153,11 @@ Paste a job description and add your resume (PDF or pasted text). You get a repo
 | **The plan is made by deterministic code, not AI** | The same input always gives the same plan, so the numbers can be tested; it has been run against generated scenarios and simulated student lives | [My plan](#my-plan), [TESTING.md](TESTING.md) |
 | **The Role Analyzer's score is computed by the server; the AI only reads and quotes** | Every quote is checked against the resume and a quote that cannot be found downgrades that requirement, so the score can be traced | [Role Analyzer](#role-analyzer-resume-vs-job-description) |
 | **Refresh tokens are hashed, single use and rotated by one atomic swap; replaying an old one signs the whole session out** | A stolen token is detected, and two tabs refreshing together do not log the user out | [Security](#security-engineering) |
-| **Redis is optional, and its cost was measured** | A Redis rate-limit count adds about 36 ms per request (laptop to the free Aiven service), so the two chattiest limiters stay in memory by default; every Redis use falls back to memory | [Performance and scale](#performance-and-scale), [REDIS_PLAN.md](docs/plans/REDIS_PLAN.md) |
+| **Redis is optional, and its cost was measured** | A Redis rate-limit count adds about 36 ms per request (laptop to the free Aiven service), so the two chattiest limiters stay in memory by default; every Redis use falls back to memory | [Performance and scale](#performance-and-scale), [REDIS_PLAN.md](direction/before/REDIS_PLAN.md) |
 | **Caches are bounded and expire** | The free Redis host has 298 MB and evicts nothing, so every key has a jittered expiry, a refill takes one lock, and writes have a budget | [Performance and scale](#performance-and-scale) |
 | **Measure before scaling** | A load test and a CPU profile showed the one Node thread was the limit; cheap CPU fixes took 100 simultaneous users from 24 to 122 requests a second | [SCALING_REPORT.md](docs/research/SCALING_REPORT.md) |
 | **Free AI tiers are protected by a provider chain, a circuit breaker and an app-wide budget** | Quotas are small and shared; a spent or failing provider is skipped without a call, and a wrong budget number can never make AI unavailable | [AI project ideas](#ai-powered-project-generation), [Performance and scale](#performance-and-scale) |
-| **Semantic search fails closed on embeddings and falls back to `$text` keyword search** | Separate embedding budget and circuit breaker ensure search never drains or trips generation; in-memory fallback uses Atlas's `(1 + cosine) / 2` scale so thresholds match tests and production | [CS Fundamentals Library & Semantic Search](#cs-fundamentals-library--semantic-search), [RAG_KNOWLEDGE_PLAN.md](docs/rag/RAG_KNOWLEDGE_PLAN.md) |
+| **Semantic search fails closed on embeddings and falls back to `$text` keyword search** | Separate embedding budget and circuit breaker ensure search never drains or trips generation; in-memory fallback uses Atlas's `(1 + cosine) / 2` scale so thresholds match tests and production | [CS Fundamentals Library & Semantic Search](#cs-fundamentals-library--semantic-search), [RAG_KNOWLEDGE_PLAN.md](direction/before/RAG_KNOWLEDGE_PLAN.md) |
 | **The resume is never stored** | It is read in memory, contact details are removed before anything leaves the server, and only the report with short quotes is saved | [Role Analyzer](#role-analyzer-resume-vs-job-description) |
 | **Backend code is grouped by feature, and a test enforces the boundaries** | A new feature lives in one folder; the architecture test fails on a forbidden import or a circular dependency | [Architecture](#architecture) |
 
@@ -390,7 +392,7 @@ On login and Google sign-in only **failed** attempts count, so many students beh
 - **Type-safe AI pipeline:** the response schema is built with Zod's `z.toJSONSchema` and sent to the Gemini SDK, and the reply is checked again with `safeParse` before anything is saved.
 - **App-wide AI budget:** `AI_BUDGETS` reserves each AI call with an atomic Lua script; a spent provider is skipped without a call, and if every provider is spent they are all tried anyway.
 
-The Redis plan and the interview-oriented notes are in [docs/plans/REDIS_PLAN.md](docs/plans/REDIS_PLAN.md) and [docs/research/REDIS_INTERVIEW_NOTES.md](docs/research/REDIS_INTERVIEW_NOTES.md).
+The Redis plan and the interview-oriented notes are in [direction/before/REDIS_PLAN.md](direction/before/REDIS_PLAN.md) and [docs/research/REDIS_INTERVIEW_NOTES.md](docs/research/REDIS_INTERVIEW_NOTES.md).
 
 ---
 
@@ -911,7 +913,7 @@ The rules checked on every plan: no duplicate items; nothing outside the plan wi
 
 ## Project Documentation
 
-The full index is [docs/README.md](docs/README.md). The most useful files:
+See the [docs index](docs/README.md) for implementation notes, research, and plans.
 
 | File | What is in it |
 |---|---|
@@ -920,10 +922,10 @@ The full index is [docs/README.md](docs/README.md). The most useful files:
 | [TESTING.md](TESTING.md) | What is tested, how, and what is not covered |
 | [docs/ENGINEERING.md](docs/ENGINEERING.md) | More engineering details behind the highlights above |
 | [docs/plans/MY_PLAN_PLAN.md](docs/plans/MY_PLAN_PLAN.md) | How My plan works and why |
-| [docs/plans/REDIS_PLAN.md](docs/plans/REDIS_PLAN.md) | The Redis plan, phases and decisions |
+| [direction/before/REDIS_PLAN.md](direction/before/REDIS_PLAN.md) | The Redis plan, phases and decisions |
 | [docs/plans/BACKEND_MODULES_PLAN.md](docs/plans/BACKEND_MODULES_PLAN.md) | The move to feature modules |
-| [docs/plans/READINESS_PLAN.md](docs/plans/READINESS_PLAN.md) | Proposed: readiness by topic |
-| [docs/rag/RAG_KNOWLEDGE_PLAN.md](docs/rag/RAG_KNOWLEDGE_PLAN.md) | Knowledge Engine (RAG & embeddings) plan and decisions |
+| [direction/before/READINESS_PLAN.md](direction/before/READINESS_PLAN.md) | Proposed: readiness by topic |
+| [direction/before/RAG_KNOWLEDGE_PLAN.md](direction/before/RAG_KNOWLEDGE_PLAN.md) | Knowledge Engine (RAG & embeddings) plan and decisions |
 | [docs/rag/RAG_INTERVIEW_GUIDE.md](docs/rag/RAG_INTERVIEW_GUIDE.md) | Plain-English RAG learning and interview guide |
 | [docs/research/SCALING_REPORT.md](docs/research/SCALING_REPORT.md) | Load test, CPU profile and what changed |
 | [docs/research/REDIS_INTERVIEW_NOTES.md](docs/research/REDIS_INTERVIEW_NOTES.md) | The Redis decisions in interview form |

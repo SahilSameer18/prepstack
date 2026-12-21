@@ -1,6 +1,6 @@
 # Security follow-ups: plan (19 Nov 2026, decided to do later, nothing built)
 
-Source: the findings in [`docs/research/SECURITY_REVIEW.md`](../research/SECURITY_REVIEW.md). The owner chose on 19 Nov 2026 to **document these now and build them later**. This file is written so an agent that has not seen the earlier conversation can do the work. Nothing here is started.
+Source: the findings in [`docs/research/SECURITY_REVIEW.md`](../../docs/research/SECURITY_REVIEW.md). The owner chose on 19 Nov 2026 to **document these now and build them later**. This file is written so an agent that has not seen the earlier conversation can do the work. Nothing here is started.
 
 ## 0. Rules for the agent (from `CLAUDE.md`)
 1. **Never stage, commit or push.** Give the owner `git add` and a one-line `git commit -m "..."` after each item. No `Co-Authored-By` or other trailer.
