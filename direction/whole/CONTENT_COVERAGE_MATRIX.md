@@ -1,0 +1,161 @@
+# Content Coverage Matrix
+Version 3.0 | Historical audit baseline; refresh at Phase 0
+
+Status key: E = existing observed; P = proposed/planned; V = verification pending. A target is not a confirmed omission. No percentages of mastery or completeness inferred from counts.
+
+| Domain | Existing baseline | Upgrade target | Status |
+|---|---|---|---|
+| OS | 11 sections / 76 topics | precision, Linux internals, practical diagnosis | E/V |
+| DBMS | 10 / 68 | isolation, query plans, recovery, practical SQL | E/V |
+| CN | 10 / 61 | protocol precision, troubleshooting | E/V |
+| OOP | 10 / 66 | Java semantics, invariants, applied design | E/V |
+| HLD | 23 / 155; 12 cases | failure reasoning, delivery, defense | E/V |
+| DSA | five sheets; 13 roadmap steps | 34 planned lessons, correctness, transfer | E/P/V |
+| SQL | eight topics in DBMS | 14 modules, 25 initial exercises | E/P/V |
+| LLD | OOP/SOLID/patterns; prior 7-case proposal | 8 proposed cases, 12 guides | P |
+| Machine coding | planned | 10 proposed Java assignments | P |
+| Behavioral | 50 questions, ten categories | 15 additional, follow-ups, story bank | E/P/V |
+| Resume | 11 sections, fresher example | two experienced examples, evidence mapping | E/P/V |
+| Project defense | project resources/Role Analyzer | 15 competency areas | P/V |
+| Roadmaps | nine / 83 steps | stable graph, precise links | E/P/V |
+| Adaptive | existing planner, reviews, repair/transfer | shared evidence | E/P/V |
+| DebugLab | v5 plan | separate implementation | P |
+| JS/TS | roadmap resources | final flagship curriculum | P/V |
+| Backend | roadmap and CS overlap | final flagship curriculum | P/V |
+
+## Roadmap link inventory
+| Roadmap | Steps | Linked | Unlinked |
+|---|---:|---:|---:|
+| Backend | 8 | 8 | 0 |
+| DSA | 13 | 13 | 0 |
+| Full-stack | 9 | 7 | 2 |
+| Java/Spring | 9 | 6 | 3 |
+| Android | 8 | 3 | 5 |
+| Frontend | 9 | 3 | 6 |
+| DevOps | 9 | 3 | 6 |
+| Analytics | 9 | 2 | 7 |
+| ML | 9 | 2 | 7 |
+| Total | 83 | 47 | 36 |
+
+## Section inventory and targeted review queue
+Individual DBMS/CN/OOP/HLD counts in the earlier package were not independently established; removed rather than treating inferred allocations as facts. Aggregate historical counts retained.
+
+### OS
+| Section filename (resolve exact path at baseline) | Topics | State |
+|---|---:|---|
+| os-introduction.md | 7 | E/V |
+| os-cpu-scheduling.md | 7 | E/V |
+| os-deadlocks.md | 6 | E/V |
+| os-file-systems-disk.md | 8 | E/V |
+| os-ipc.md | 6 | E/V |
+| os-linux-security-interview.md | 6 | E/V |
+| os-memory-management.md | 8 | E/V |
+| os-processes.md | 7 | E/V |
+| os-synchronization.md | 7 | E/V |
+| os-threads.md | 7 | E/V |
+| os-virtual-memory.md | 7 | E/V |
+
+### DBMS
+| Section filename (resolve exact path at baseline) | Topics | State |
+|---|---:|---|
+| dbms-introduction.md | pending | E/V |
+| dbms-er-model.md | pending | E/V |
+| dbms-keys-constraints.md | pending | E/V |
+| dbms-functional-dependency.md | pending | E/V |
+| dbms-normalization.md | pending | E/V |
+| dbms-sql.md | pending | E/V |
+| dbms-transactions.md | pending | E/V |
+| dbms-concurrency-control.md | pending | E/V |
+| dbms-indexing-file-organization.md | pending | E/V |
+| dbms-advanced-concepts.md | pending | E/V |
+
+### CN
+| Section filename (resolve exact path at baseline) | Topics | State |
+|---|---:|---|
+| cn-basics.md | pending | E/V |
+| cn-osi-tcpip-models.md | pending | E/V |
+| cn-ip-addressing.md | pending | E/V |
+| cn-subnetting.md | pending | E/V |
+| cn-transport-layer.md | pending | E/V |
+| cn-dns-email.md | pending | E/V |
+| cn-http-https-tls.md | pending | E/V |
+| cn-devices-routing-security.md | pending | E/V |
+| cn-key-flows.md | pending | E/V |
+| cn-system-design-concepts.md | pending | E/V |
+
+### OOP
+| Section filename (resolve exact path at baseline) | Topics | State |
+|---|---:|---|
+| oops-basics.md | pending | E/V |
+| oops-pillars.md | pending | E/V |
+| oops-abstraction.md | pending | E/V |
+| oops-constructors.md | pending | E/V |
+| oops-polymorphism.md | pending | E/V |
+| oops-java-keywords.md | pending | E/V |
+| oops-relationships.md | pending | E/V |
+| oops-solid-principles.md | pending | E/V |
+| oops-design-patterns.md | pending | E/V |
+| oops-interview-questions.md | pending | E/V |
+
+### HLD
+| Section filename (resolve exact path at baseline) | Topics | State |
+|---|---:|---|
+| hld-approach-estimation.md | pending | E/V |
+| hld-scaling-basics.md | pending | E/V |
+| hld-api-rate-limiting.md | pending | E/V |
+| hld-caching.md | pending | E/V |
+| hld-choosing-databases.md | pending | E/V |
+| hld-storage-indexes.md | pending | E/V |
+| hld-replication-partitioning.md | pending | E/V |
+| hld-consistency-cap.md | pending | E/V |
+| hld-consensus-coordination.md | pending | E/V |
+| hld-messaging-streaming.md | pending | E/V |
+| hld-reliability.md | pending | E/V |
+| hld-case-url-shortener.md | pending | E/V |
+| hld-case-rate-limiter.md | pending | E/V |
+| hld-case-chat.md | pending | E/V |
+| hld-case-news-feed.md | pending | E/V |
+| hld-case-notifications.md | pending | E/V |
+| hld-case-key-value-store.md | pending | E/V |
+| hld-case-file-storage.md | pending | E/V |
+| hld-case-ticket-booking.md | pending | E/V |
+| hld-case-ride-sharing.md | pending | E/V |
+| hld-case-video-streaming.md | pending | E/V |
+| hld-case-web-crawler.md | pending | E/V |
+| hld-case-top-k-counting.md | pending | E/V |
+
+## Correction candidates (reopen exact text before editing)
+- OS: page faults need not read disk; demand-zero/minor/major; pipe capacity not fixed; blocking send not necessarily rendezvous; unlink lifetime includes open descriptors; wait can return immediately/error; pools may resize; atomics versus locks; microkernel performance conditional; fragmentation model scope; printf buffering; journaling modes; inode pointer examples model-specific; Banker safe-state nuance.
+- DBMS: synchronous replication durability assumptions; index not always sorted; B+ internal separator keys and boundary diagram; M:N identifying attributes; controlled redundancy; normalization heuristic; isolation-level scope; optimizer limited search; deadlock recovery implementation; concurrency not monotonically reduced by isolation.
+- SQL: scalar NOT IN NULL qualification; CTE materialization; view snapshot visibility; FULL JOIN emulation duplicate multiplicity; QUALIFY dialect; LIMIT determinism; correlated subquery optimizer transformation.
+- CN: idempotency effect not response; GET URL not semantics; POST application idempotency; 403 identity not required; stateless protocol vs app; A/AAAA; NAT/NAPT; ARP/ND; VLAN; VPN encryption not inherent; L4 routing nuance; dynamic CDN; TIME_WAIT; connection reuse; UDP overhead not guaranteed speed.
+- OOP: encapsulation vs getters; abstraction beyond interfaces; object creation beyond new; narrower checked exceptions; covariant reference returns; singleton not necessarily mutable; composition vs GC; conditional not inherently OCP violation; super not reference; generics as parametric polymorphism.
+- HLD: Raft current-term commit restriction; majority intersection insufficient alone; scaling can reduce queue latency; Bloom assumptions; hash skew; ISR durability/election; retry counts/budgets examples; request ID not sufficient for idempotency; write-through partial failure; Dynamo availability conditional; consistent hashing assumptions; stateless draining; time-based vs request-based SLO.
+
+## Required next evidence
+For each of 426 topics create stable topic/claim rows with exact location, existing text, source section, severity, proposed correction, execution evidence, reviewer, version and disposition. Current section-level inventory is not a complete claim ledger. Reconcile counts and every question/diagram/quiz with baseline. See governance and module plans for targets.
+
+## Flagship capability inventory (historical, refresh at Phase 0)
+| Area | Existing observed or documented | Upgrade / verification queue |
+|---|---|---|
+| My Plan | goals, pace, mixed/single, capacity, rest/light days, recovery, previews, sprint, review, repair/transfer/rehearsal | onboarding, backlog, objective evidence, role gaps, practical activities, maintenance |
+| Projects | stack/domain/difficulty/custom notes, saved history, Gemini/Groq, schema, locks/limits | blueprint, milestone acceptance, originality, realistic estimates, quota ledger |
+| Analyzer | requirement status, quote checks, deterministic score, questions/followups, 14-day plan, reports | context, truncation, consistency, corrections, privacy, existing import |
+| Knowledge | vector/text/cosine retrieval, notes-only Ask, citations, cache, abstention | entailment, corpus scaling, version switch, threshold calibration |
+| AI infrastructure | retries, circuit breaker, budgets, Redis fallback | invalid config, multi-instance limits, reserve isolation |
+| Roadmaps | nine paths, sequential steps, project links | graph/list, search, zoom/pan, keyboard, stable IDs, depth and next action |
+| Dashboard | unified interface | daily plan, evidence, project/review summaries; no second scheduler |
+| Other product | homepage, navigation, command palette, profile, theme, auth, recovery, privacy, terms, SEO, errors | route and functional regression, accessibility, mobile, performance |
+| Strategic proposals | Coach, Campus, Autopilot, event-driven backend | reconcile existing master plan; conditional, no implied implementation |
+
+Historical evaluation records to reopen: MY_PLAN_LEARNING_AUDIT.md (1,512 plans, 5,000 invariants, 553 disposable API requests); ANALYZER_BENCHMARK.md (12-pair starter, second reviewer/live evaluation pending at snapshot); KNOWLEDGE_BENCHMARK.md (623 chunks, 137/137 hit@3 across documented runs, 38/43 out-of-scope blocked and 0/97 in-scope false abstentions in threshold tests). These are reported historical counts, not rerun results or learning/answer accuracy. Exact current SHA, deployment and all individual counts pending.
+
+## Companion documents
+- [PREPSTACK_PRODUCT_CHARTER.md](PREPSTACK_PRODUCT_CHARTER.md)
+- [UPGRADE_PROTECTION_POLICY.md](UPGRADE_PROTECTION_POLICY.md)
+- [CONTENT_GOVERNANCE_STANDARD.md](CONTENT_GOVERNANCE_STANDARD.md)
+- [MODULE_IMPLEMENTATION_PLANS.md](MODULE_IMPLEMENTATION_PLANS.md)
+- [CONTENT_UPGRADE_MASTER_PLAN_V2.md](CONTENT_UPGRADE_MASTER_PLAN_V2.md)
+- [PREPSTACK_MASTER_ROADMAP.md](PREPSTACK_MASTER_ROADMAP.md)
+
+Revision 3 preserves the prior planning text (except explicitly corrected unsupported counts) and incorporates subsequent flagship and competitor research from the conversation. No fresh repository/source audit, test execution or live benchmark was performed during packaging. Proposed targets require approval and baseline reconciliation.
