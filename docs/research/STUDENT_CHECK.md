@@ -1,62 +1,73 @@
-# Student check: a two-week test of My plan with real people (kit, 19 Nov 2026)
+# My Plan learner pilot
 
-**Why:** everything so far was tested by code and by the owner. Nobody outside has used My plan end to end, so we do not know whether it is the differentiator we think it is. This check is small on purpose: **5 students or switchers, two weeks, watched closely**. Five people who are watched teach more than fifty who are not.
+**Status:** Researched protocol. No participants recruited or observed.
 
-## 1. Who
-- 3 to 5 students preparing for campus placements (pre-final or final year).
-- 2 to 3 working developers switching to a product company.
-- Prefer people with a real deadline in the next 2 to 4 months. People who "might start someday" tell you little.
-- Not friends who will be polite. Ask them to be harsh.
+**Decision:** Determine whether learners need clearer existing controls, a way to change what the plan covers, or both.
 
-## 2. What to tell them (a message you can send)
-> I built a free interview-prep planner and I want to know where it fails. Please use it for two weeks for your real preparation. I will watch how it goes and ask you a few questions at the end. It is fine if it is confusing or you stop using it: that is exactly what I want to learn. I will only look at counts (tasks done, days active), not your notes.
+**When:** Run on the current product after the [Phase 0 live release check](../../BUILD_CHECKLIST.md#current-execution). Repeat the same core tasks in Phase 10D after making changes. [Master roadmap](../../direction/whole/PREPSTACK_MASTER_ROADMAP.md)
 
-Tell them: what is stored (their plan and progress), that you will look only at counts, and that **they can delete their account at any time** (Profile, Delete account) and everything is removed. Do not ask for passwords. Each person makes their own account.
+## 1. Research basis
 
-## 3. The protocol
-| When | What you do |
-|---|---|
-| **Day 0 (20 minutes, call or in person)** | Share the link. Say nothing else. Watch them go from the home page to a saved plan **without helping**. Write down every hesitation, wrong click and question. Stop at 10 minutes of being stuck and note where. |
-| **Day 1** | A single message: "Did you start?" Do not explain anything. |
-| **Day 3** | A message: "How is it going? What is annoying?" Write the answer down word for word. |
-| **Day 7** | Run the report (section 5). A 10-minute call: what did you do, what did you skip, why. |
-| **Day 14** | Run the report again. A 20-minute interview (section 6). |
+- Moderated testing reveals where people get stuck by watching them attempt realistic tasks. Describe their goal without naming the controls. Ask them to think aloud, observe first, and log any help you give. [GOV.UK moderated usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing)
+- A small round is suitable for finding problems and revising the product. GOV.UK suggests 4–8 participants for a typical qualitative round. Use observed counts and examples to guide decisions. [GOV.UK research planning](https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service)
+- Include people who rely on accessibility features and let them use their usual devices and tools. Report which devices and assistive technologies were covered, and continue separate accessibility checks. [W3C accessibility evaluation with users](https://www.w3.org/WAI/test-evaluate/involving-users/)
+- Obtain consent for the session, notes and any optional follow-up or recording. Tell participants what you will keep, why, who can see it, when it will be deleted and how to withdraw. [GOV.UK informed consent guidance](https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research)
 
-Rules for you: do not explain features, do not fix their plan for them, do not defend the product. If they are confused, that is the result.
+## 2. Set up the baseline
 
-## 4. Decide the success rules **before** you start
-Write your thresholds here now, so you cannot move the goalposts later. Suggested:
-- **Onboarding:** at least 4 of 5 reach a saved plan within 10 minutes with no help.
-- **Use:** at least 3 of 5 complete half of the tasks planned for week 1.
-- **Return:** at least 3 of 5 are active in week 2 (a task done on at least 3 different days).
-- **Recovery:** of those who miss 2 or more days, at least half come back and use pause, rebuild or lighter days, or simply carry on, instead of quitting.
-- **Trust:** at least 3 of 5 say the finish date and daily time felt realistic.
+- Recruit **six people** for the first round, three campus placement students and three working job switchers, with comparable attention given to both groups. Prefer people preparing for a real software role in the next few months. Include phone and laptop users and, where possible, someone who regularly uses keyboard navigation, zoom or a screen reader. Record gaps in coverage.
+- Record the deployed client and server revisions and check live sign-in, preview, save and Today using an authorized test account. Confirm that a restricted-time preview exposes a coverage trade-off and that the account can open the recovery flow. If a core flow fails, record the release blocker before beginning the live pilot.
+- Prepare disposable plans for the edit and recovery scenarios so participants can try changes without touching their real preparation. Keep completed work visible in both. The recovery fixture should have a missed week, outstanding reviews and limited time today. Record the dates, timezone, expected first action and starting state. Reset equivalent fixtures between sessions.
+- For the edit fixture, select an existing DSA task and a relevant topic the preview left out. In the timing case, ask the learner to move the existing task to a day they have room. In the scope case, ask them to include the omitted topic while keeping their deadline and available time. Choose a fixture where the scope trade-off is visible and record whether the current controls can express it.
+- The local product has plan previews, change and recovery previews, per-task skips and DSA substitutes. Use the current live build to check which controls solve each test scenario. Keep that map for the moderator. [Planner routes](../../server/src/modules/plan/plan.routes.js) · [Schedule controls](../../client/src/components/plan/StudySchedule.jsx) · [Recovery controls](../../client/src/components/plan/StudyRecovery.jsx)
+- Run one dry session with a disposable account to check setup and wording. Keep its notes separate from participant results.
 
-## 5. The numbers (a read-only script)
-From `server/` (the script loads your `.env` itself, reads the database and prints counts only, never emails or passwords). It takes the usernames of the participants:
+## 3. Run the session
 
-```bash
-node scripts/student-check-report.js username1 username2 username3
-```
+Allow about 40 minutes including introduction and debrief. Use the same task order and starting conditions across participants while allowing their own realistic role and availability for the first task.
 
-It prints, for each person: when the plan was made, tasks planned and done, tasks done in the last 7 days, number of different days with a task done, reviews done, tasks skipped or moved, paused or finished plans, and the last time a session was active. Save the output for day 7 and day 14 in this folder (`docs/research/student-check/`) so the two can be compared.
+> We’re checking how My Plan works for your preparation. Please say what you expect to happen as you go. You can stop or skip a task at any time. I’ll let you try each task before I step in.
 
-## 6. The day-14 interview (ask these, write the answers word for word)
-1. In your own words, what is PrepStack for?
-2. What did you do the first time you opened it? What was confusing?
-3. Show me what you did yesterday. Was the amount of work for the day right?
-4. Did you ever feel behind? What did you do about it? (Did you find pause, rebuild, lighter days?)
-5. Which part did you use most? Which part did you never open?
-6. What did you use instead of PrepStack for the same job (LeetCode lists, a spreadsheet, ChatGPT, nothing)? Why?
-7. Was anything wrong or untrustworthy (a date, a time estimate, a note)?
-8. If PrepStack disappeared tomorrow, what would you miss? Would you be annoyed or relieved?
-9. Would you tell a friend to use it? What would you say?
-10. What is the one thing you would change first?
+| Task | Read to the participant | What to observe |
+| --- | --- | --- |
+| 1. Preview and save | “Set up preparation for your next role using the time you realistically have. Show me what you would take on and what you would leave out. Save the plan if it fits.” | Can they find the preview, explain what fits and what is omitted, and save? If their real plan has no omissions, use the same constrained preview for everyone after this task. Record a deliberate choice to decline separately from failure to save. |
+| 2. Start | “You have a study session now. Get to the first thing you would actually work on.” | Can they find Today, explain the next task and open its real starting point? Record starting separately from completing. |
+| 3. Change the study plan | “Look at the next week. Pick something you would genuinely change and show me what you would do.” | Ask what they want to change before discussing controls. Then give each participant the same two short cases in alternating order, moving an existing task and adding or replacing a topic while keeping the same study time. On the disposable plan, have them predict what changes and what stays before confirming. |
+| 4. Return after missed days | “You missed a week and have 30 minutes today. Show me how you would get going again. Before applying a change, tell me what would happen to unfinished work and work you already completed.” | Can they find a manageable next task or a recovery option? Can they explain the effect on overdue work, reviews, coverage and completed progress with the preview in front of them? |
 
-## 7. After the two weeks
-- Put the numbers, the answers and your decisions in `docs/research/student-check/RESULTS.md`.
-- For every problem found, write: who hit it, what happened, and a proposed fix. Fix the ones that stopped someone from using it before adding anything new.
-- Decide, using the rules in section 4: **keep going as planned**, **change the product**, or **drop a part**. The owner decides; record the decision and the reason.
+Start with neutral prompts such as “What are you looking for?” and “What do you think will happen?” Set a consistent limit of about seven minutes per core task, adjusting for declared access needs and documenting the change. When somebody is blocked, record the unassisted outcome, then give one neutral prompt. Show an existing control only after logging that attempt and record whether it actually solves the stated goal. An access or environment problem that prevents testing is a separate outcome. After any destructive-looking decision, ask for the participant’s expectation before they act on the disposable plan.
 
-## 8. Limits of this check
-Five people cannot prove anything statistically. They show where the product fails and whether the idea is wanted at all. A good result is a reason to try with more people, not proof.
+## 4. Decide what the evidence supports
+
+Classify the **learner’s intent** separately from the **reason for failure**.
+
+| Observed intent or failure | Decision if repeated |
+| --- | --- |
+| Change when or how much to study. A current control works after it is found. | Improve its label, location or explanation. Retest the task without guidance. |
+| Change which topic, depth or resource is covered. An existing skip, substitution or learning choice achieves the desired result. | Improve discoverability or explain the existing choice and its limits. |
+| Change which topic, depth or resource is covered. Even after finding the available controls, the learner cannot achieve the goal without an unacceptable workaround. | Prototype the smallest supported scope edit. Show its impact on prerequisites, daily time, coverage, reviews and saved progress before confirmation. |
+| Learner finds the feature and mispredicts the outcome, or the actual result contradicts the preview. | Clarify the preview or fix the behavior. Record which outcome differed. |
+| Some cases need clearer actions and others need new scope choices. | Test the clearer controls first for the cases they cover. Prototype a bounded edit for the remaining concrete cases. |
+
+Flag serious data, access or protected-progress failures when one reproducible case is enough. For ordinary wording or scope changes, use two independent observations as an initial triage rule. If only one person asks for a particular edit, capture the exact example and retest it before increasing scope. This is a product decision rule for this pilot. Keep Today limited to the next work and one Start action, and use Plan for scope and recovery. [Module specification](../../direction/module/MY_PLAN_MODULE.md)
+
+## 5. Follow up for two weeks
+
+- **Day 1 or 2:** Ask what they started and what stopped them. Record their answer before giving support.
+- **Day 7:** Ask them to show one actual study session, a change they made and any work they put off. Record actual use separately from moderated tasks.
+- **Day 14:** Ask what brought them back, whether they still needed a spreadsheet or another tool, and what happened after real missed days if they had any. Ask for one concrete example of a study change they tried and what they expected.
+- Log withdrawals, unreachable participants and people who never encountered a particular situation separately. Report natural recovery only among participants who actually missed days and have a recorded outcome. Keep the synthetic missed-week results separate.
+
+Use participant reports and observed sessions first. The optional [read-only report script](../../server/scripts/student-check-report.js) prints usernames, session dates and aggregate counts across saved plans. If the owner is authorized to use it and participants have consented, keep raw output private and transfer only the minimum counts with participant codes. The script's lifetime study-day count cannot show study days in week two, and the aggregate planned/done counts cannot grade one week's completion. Use dated observations or session diaries for those questions. Keep raw notes, identities, credentials and recordings out of the repository. Put only de-identified findings and decisions in the project research record.
+
+## 6. Record findings and repeat in Phase 10D
+
+Use one row per participant and task. Keep observations separate from interpretation and proposed fixes. [GOV.UK research analysis](https://www.gov.uk/service-manual/user-research/analyse-a-research-session)
+
+| Participant code / group / device | Task and fixture | Result | First wrong turn or quote | Expected vs actual | Help given | Intent and likely cause |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | Unassisted / assisted / blocked / declined / not tested | | | | |
+
+Report each task as a count with a denominator, including how many needed help and how many could not be tested. For scope requests, record the exact desired change, the existing controls tried, the outcome after assistance and any workaround. Summarize placements and switchers with their counts and examples. A small pilot can identify concrete problems to fix and retest. Broader adoption, learning outcomes and group differences require additional evidence.
+
+For each proposed fix, keep the observed evidence, priority, decision and a repeatable check. In Phase 10D, use equivalent fixtures, neutral wording and the same result categories. Record the new build, who is returning and who is new, and any setup differences. Look for learners achieving the same goals with less help and accurately explaining what the plan will change.
