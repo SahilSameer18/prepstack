@@ -9,6 +9,7 @@
 | Need | Where to look |
 | --- | --- |
 | Scope and implementation details | [Content upgrade plan](whole/CONTENT_UPGRADE_MASTER_PLAN_V2.md) and [module plans](whole/MODULE_IMPLEMENTATION_PLANS.md) |
+| Plan the Roadmaps module | [Phase 8 research and implementation companion](module/ROADMAP_MODULE.md) |
 | Verify content or protect learner progress | [Coverage matrix](whole/CONTENT_COVERAGE_MATRIX.md), [governance standard](whole/CONTENT_GOVERNANCE_STANDARD.md), and [upgrade protection](whole/UPGRADE_PROTECTION_POLICY.md) |
 | Plan DebugLab | [DebugLab v5](../docs/debug-lab/DEBUGLAB_MASTER_PLAN_V5.md). A standalone prototype can follow Phase 2A with owner approval. Integration also needs the Phase 10D My Plan evidence contract. |
 | Develop the visual direction | [Design research and creative direction](ui/PrepStack_Design_Research_and_Creative_Direction.md) |
