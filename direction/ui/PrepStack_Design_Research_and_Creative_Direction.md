@@ -219,7 +219,7 @@ The earlier recommendation was **generative identity + contemporary editorial de
 Use these exact phrases on Behance, Awwwards, Pinterest, Google Images and relevant inspiration libraries. Search for the visual principle rather than just for your industry.
 
 ### Art direction and creativity
-
+w
 - Award winning digital art direction
 - Concept driven website design
 - Art directed digital experiences
