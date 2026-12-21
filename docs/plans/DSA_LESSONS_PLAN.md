@@ -1,6 +1,6 @@
 # DSA pattern lessons
 
-Written 15 Nov 2026. Status: **optional** (owner, 16 Nov 2026: whether and when is the owner's call); not started. Nothing else in PrepStack depends on it: the planner's "From the basics" DSA level is offered only if the lessons are built. Content plan. The code side of "From the basics" is in `docs/plans/MY_PLAN_DEPTH_LEVELS_PLAN.md`.
+Written 15 Nov 2026. Status: **planned, awaiting approval to start Phase 4** in the [master roadmap](../../direction/whole/PREPSTACK_MASTER_ROADMAP.md). The 34 lessons are the full coverage target. Publish them in verified waves. The planner offers "From the basics" only for the published scope. Content plan. The code side of "From the basics" is in `docs/plans/MY_PLAN_DEPTH_LEVELS_PLAN.md`.
 
 ## 1. Why
 
@@ -32,28 +32,28 @@ The steps are the 13 steps of the DSA roadmap, which are also the `step` of ever
 | 3 | Hash maps and sets | big-o-arrays-hashing | Counting, grouping, the two-sum pattern, how a hash map works and when it is slow | 1 |
 | 4 | Two pointers | two-pointers-sliding-window | Opposite ends, same direction, fast and slow, and why sorting often comes first | 1 |
 | 5 | Sliding window | two-pointers-sliding-window | Fixed and variable windows, what to keep in the window, when it fails | 1 |
-| 6 | Sorting and what it unlocks | sorting-binary-search | Comparison sorts and their costs, stability, custom comparators, sorting as a first step | 2 |
+| 6 | Sorting and what it unlocks | sorting-binary-search | Comparison sorts and their costs, stability, custom comparators, sorting as a first step | 1 |
 | 7 | Binary search | sorting-binary-search | On an index, on a rotated array, on the answer; the off-by-one traps | 1 |
 | 8 | Linked lists | linked-lists-stacks-queues | Reverse, merge, cycle detection, dummy nodes, fast and slow pointers | 1 |
 | 9 | Stacks and the monotonic stack | linked-lists-stacks-queues | Matching, next greater element, evaluating expressions | 1 |
-| 10 | Queues, deques and the monotonic queue | linked-lists-stacks-queues | FIFO, circular queues, sliding window maximum | 2 |
+| 10 | Queues, deques and the monotonic queue | linked-lists-stacks-queues | FIFO, circular queues, sliding window maximum | 1 |
 | 11 | Binary trees and traversals | trees-bst | Pre, in, post order, level order, recursion on trees, iterative versions | 1 |
 | 12 | Binary search trees | trees-bst | The ordering rule, search, insert, delete, validating, balance and why it matters | 1 |
 | 13 | Tree patterns | trees-bst | Depth and height, paths and sums, lowest common ancestor, serialize and rebuild | 2 |
 | 14 | Heaps and priority queues | heaps-tries | Top-k, merge k lists, the two-heap median, how a heap is stored in an array | 2 |
 | 15 | Tries | heaps-tries | Prefix search, autocomplete, word search, memory cost | 2 |
-| 16 | Recursion | recursion-backtracking | Base case and the recursive step, the call stack, turning recursion into a loop | 2 |
-| 17 | Backtracking | recursion-backtracking | Subsets, permutations, combinations, pruning, avoiding duplicates | 2 |
+| 16 | Recursion | recursion-backtracking | Base case and the recursive step, the call stack, turning recursion into a loop | 1 |
+| 17 | Backtracking | recursion-backtracking | Subsets, permutations, combinations, pruning, avoiding duplicates | 1 |
 | 18 | Graph representations | graphs-traversal | Adjacency list and matrix, directed and weighted, grids as graphs | 1 |
 | 19 | BFS and DFS | graphs-traversal | Traversal, connected components, shortest path by edges, flood fill | 1 |
-| 20 | Topological sort and cycles | graphs-traversal | Ordering with dependencies, detecting cycles in directed and undirected graphs | 1 |
+| 20 | Topological sort and cycles | graphs-traversal | Ordering with dependencies, detecting cycles in directed and undirected graphs | 2 |
 | 21 | Union-Find | graphs-traversal | Union by rank, path compression, components and cycles | 2 |
 | 22 | Shortest paths | graphs-shortest-paths-mst | Dijkstra, Bellman-Ford, when each applies, negative edges | 2 |
 | 23 | Minimum spanning trees | graphs-shortest-paths-mst | Kruskal, Prim, the cut and cycle rules | 2 |
 | 24 | Greedy reasoning | greedy-intervals | When greedy works, exchange arguments, classic choices | 2 |
 | 25 | Intervals | greedy-intervals | Merge, insert, overlap counting, meeting rooms, sweep line | 2 |
 | 26 | Dynamic programming basics | dynamic-programming | From recursion to memoization to a table, the state, the transition, the order | 1 |
-| 27 | One-dimensional DP | dynamic-programming | Climbing stairs, house robber, coin change, longest increasing subsequence | 1 |
+| 27 | One-dimensional DP | dynamic-programming | Climbing stairs, house robber, coin change, longest increasing subsequence | 2 |
 | 28 | Two-dimensional DP | dynamic-programming | Grids, longest common subsequence, edit distance | 2 |
 | 29 | Knapsack and partition DP | dynamic-programming | Zero-one and unbounded knapsack, subset sum, space optimization | 2 |
 | 30 | Bit manipulation | bit-manipulation-math | Masks, shifts, XOR tricks, counting bits, subsets by bits | 3 |
@@ -62,8 +62,8 @@ The steps are the 13 steps of the DSA roadmap, which are also the `step` of ever
 | 33 | Choosing the pattern | interview-practice | A signals-to-pattern guide that points to every other lesson, and choosing the data structure | 3 |
 | 34 | Complexity, testing and debugging | interview-practice | Stating and proving complexity, edge-case lists, dry runs, the usual bugs | 3 |
 
-- **Wave 1 (15 lessons):** the patterns asked most, enough for a student to start from the basics: 1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 18, 19, 20, 26, 27. About 2.5 weeks.
-- **Wave 2 (14 lessons):** 6, 10, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 28, 29. About 2.5 weeks.
+- **Wave 1 (17 lessons), in teaching order:** 1–10, 16–17, 11–12, 18–19, 26. Teach sorting before sorted search examples, queues before BFS, and recursion and backtracking before recursive tree work and DP. Lesson numbers are stable IDs. Measure the timeline after the sample lesson.
+- **Wave 2 (12 lessons):** 13–15, 20–25, 27–29. Build on the foundations from Wave 1.
 - **Wave 3 (5 lessons):** 30 to 34, including the "choosing the pattern" guide. About 1 week.
 
 ## 4. Sources
@@ -83,8 +83,8 @@ Every claim about a cost, a rule or a behaviour gets a row in `docs/content/SOUR
 
 - Easy words a non-technical reader can follow; each technical term is kept and explained at first use. No "master/slave".
 - Each example is compiled and run by `docs/content/checks/dsa/<lesson>.java` and its output is saved; the lesson shows only numbers and traces that script produced.
-- Two read-only AI reviewers per wave (accuracy against the source notes, and plain words), writing findings to files and replying with counts; fixes; then the strict draft check. Publish only on the owner's word.
-- Agents write findings to files and report counts only (cost rule); no extra review rounds unless the owner asks.
+- Verify claims against primary sources and run the applicable examples, then obtain qualified independent human review and pass the strict draft check. Record the review and fixes. Publish only on the owner's approval.
+- Reuse the [content governance process](../../direction/whole/CONTENT_GOVERNANCE_STANDARD.md) for each batch.
 
 ## 6. What has to change in the code (phase 1)
 
@@ -117,12 +117,12 @@ Every claim about a cost, a rule or a behaviour gets a row in `docs/content/SOUR
 |---|---|---|---|
 | 0 | Decisions (section 10); read and log the sources of wave 1; record the terms of use | Answers in this file; `docs/content/source-notes/dsa-wave1.md` | 1 day |
 | 1 | Plumbing (section 6) and the `trace` diagram, with one sample lesson end to end (lesson 4, two pointers) | The sample lesson is seeded locally, readable, quiz works, links work | 3 days |
-| 2 | Wave 1 (15 lessons), each with its check script and run output | The owner approves the wave | about 2.5 weeks |
-| 3 | Wave 2 (14 lessons) | The owner approves the wave | about 2.5 weeks |
+| 2 | Wave 1 (17 lessons), each with its check script and run output | Required reviews pass and the owner approves the wave | estimate after the sample |
+| 3 | Wave 2 (12 lessons) | Required reviews pass and the owner approves the wave | estimate after Wave 1 |
 | 4 | Wave 3 (5 lessons) | The owner approves the wave | about 1 week |
 | 5 | Close-out: README, TESTING, PROJECT_STATUS, SOURCES, SEO, seed commands for the owner | The owner seeds and commits | 0.5 day |
 
-About 6 to 7 weeks in all. The planner's "From the basics" level becomes available when wave 1 is published, so its code can be finished in parallel (depth-levels plan, phase 2).
+Estimate the full delivery from measured authoring, execution, and review time after the first verified batch. The planner's "From the basics" level becomes available when wave 1 is published, so its code can be finished in parallel (depth-levels plan, phase 2).
 
 ## 9. Risks
 

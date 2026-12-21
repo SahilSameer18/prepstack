@@ -1,6 +1,6 @@
 # PrepStack project status
 
-Use [Current execution](BUILD_CHECKLIST.md#current-execution) for the next decision and [Direction](direction/README.md) for the long-term roadmap. The entries below identify their verification scope.
+Use [Current execution](BUILD_CHECKLIST.md#current-execution) for the next decision and the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md) for release dependencies. The Phase 0 learner pilot will establish the baseline for My Plan clarity and recovery in Phase 10D. The entries below identify their verification scope.
 
 | Area | Current repository status | Verification |
 | --- | --- | --- |

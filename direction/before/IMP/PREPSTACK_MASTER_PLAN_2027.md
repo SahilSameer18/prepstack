@@ -2,7 +2,7 @@
 
 **Owner:** Sahil Sameer Siddique  
 **Research baseline:** 9 December 2026  
-**Status:** Consolidated working plan; future capabilities are proposals, not claims of implementation.  
+**Status:** Historical strategy and research reference for Phase 0A. Follow the [current master roadmap](../../whole/PREPSTACK_MASTER_ROADMAP.md) for build order and [Current execution](../../../BUILD_CHECKLIST.md#current-execution) for approved work.
 **Product:** [Live PrepStack](https://prepstack-ss.vercel.app) · [GitHub](https://github.com/SahilSameer18/prepstack)
 
 > **Mission:** Help software engineering candidates prepare consistently, demonstrate real skills, and prepare for the jobs they actually want — even when life disrupts their plans.
@@ -13,7 +13,7 @@
 
 ## How to use this document
 
-This is the single master plan consolidating the two research documents supplied by the owner: (1) the five engineering pillars, product strategy and growth roadmap; (2) the competitor research, automation strategy and product differentiation. It preserves their substantive recommendations, removes duplicate sections and reconciles conflicting priorities. It expands the competitive lens to the entire interview-preparation ecosystem, without pretending that every website has been individually researched.
+This historical strategy document consolidates the two research documents supplied by the owner: (1) the five engineering pillars, product strategy and growth roadmap; (2) the competitor research, automation strategy and product differentiation. It preserves their substantive recommendations, removes duplicate sections and reconciles conflicting priorities. It expands the competitive lens to the entire interview-preparation ecosystem, without pretending that every website has been individually researched.
 
 Use **Section 12** as the canonical build order. The other sections explain the requirements and reasoning behind it. Do not implement every feature at once. Mark items complete only when verified and deployed where relevant. Update this document when user evidence changes a decision.
 
@@ -667,7 +667,7 @@ Do not claim complete legal compliance, zero risk, guaranteed AI correctness or 
 
 ## 12. Unified execution roadmap
 
-**This is the only canonical build order.** Dates are illustrative part-time targets, not commitments. Move forward when exit criteria are met, not merely when a calendar month ends. The two source roadmaps are reconciled here: validation first, shared skill foundation next, then focused DebugLab and durable automation, RAG before Coach, institutional expansion last. Introduce background processing in a non-sensitive flow before moving the Role Analyzer. Do not rebuild functioning My Plan or existing revision logic.
+The phases below preserve the original 2027 proposal. The [current master roadmap](../../whole/PREPSTACK_MASTER_ROADMAP.md) controls sequencing. Phase 0A treats My Plan, Knowledge Engine and the existing Redis integration as the baseline. Coach, Campus, Autopilot and background processing remain conditional.
 
 ### Phase 0 — December 2026: validate and stabilize (P0)
 

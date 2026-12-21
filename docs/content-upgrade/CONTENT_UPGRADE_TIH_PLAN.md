@@ -1,7 +1,7 @@
 # Content Upgrade Plan (Benchmarked Against Tech Interview Handbook)
 
 Created: 20 Dec 2026
-Status: **Draft / Ready to execute**
+Status: **Benchmark research and candidate improvements.** Use the [master roadmap](../../direction/whole/PREPSTACK_MASTER_ROADMAP.md) for build order.
 Benchmark reference: [yangshun/tech-interview-handbook](https://github.com/yangshun/tech-interview-handbook) ([techinterviewhandbook.org](https://www.techinterviewhandbook.org/)) + internal [CONTENT_DEPTH_AUDIT.md](../research/CONTENT_DEPTH_AUDIT.md)
 
 ---
@@ -11,8 +11,8 @@ Benchmark reference: [yangshun/tech-interview-handbook](https://github.com/yangs
 This plan upgrades PrepStack's **non-theory interview content** so it matches (and in practical engineering goes beyond) `techinterviewhandbook.org`.
 
 ### Explicitly Out of Scope (Do NOT Touch)
-- **Existing CS Theory Notes (`OS`, `DBMS`, `CN`, `OOP`, `HLD`):** All 64 existing sections (426 topics) stay untouched. They are already well-sourced and deeper than TIH on core CS.
-  - *Only future action for theory notes:* Get 1–2 outside senior engineers to review key sections using [REVIEW_CHECKLIST.md](../content/REVIEW_CHECKLIST.md) so the *"no outside reader"* note can be removed.
+- **Existing CS Theory Notes (`OS`, `DBMS`, `CN`, `OOP`, `HLD`):** This benchmark track focuses on non-theory content. Phase 3 of the master roadmap governs corrections and upgrades to the existing notes. They are already well-sourced and deeper than TIH on core CS.
+  - Arrange qualified outside review for revised material using [REVIEW_CHECKLIST.md](../content/REVIEW_CHECKLIST.md) so the *"no outside reader"* note can be removed.
 - **No new DSA problem sheets:** 5 sheets (`1,276` problems) are already enough.
 - **No aptitude / puzzle content:** Keep PrepStack focused on real software engineering interviews.
 - **No copy-pasting from TIH:** Use TIH only as a **quality bar and checklist**; write every explanation in PrepStack's plain-English style and log public primary sources in [SOURCES.md](../content/SOURCES.md).
@@ -26,13 +26,13 @@ This plan upgrades PrepStack's **non-theory interview content** so it matches (a
 | **Coding Interview Execution** | Pattern cheatsheets (when to use, templates, corner cases, Big-O) + live 45-min interview playbook | 5 problem-link sheets only; **0** pattern guides, **0** live round playbooks | **Track 1:** Live Coding Playbook + Wave 1 Pattern Cheatsheets |
 | **Behavioral Depth** | STAR + interviewer grading rubrics + junior vs. senior bar + company principles + closing questions to ask | 50 fresher-level STAR Qs (`"my notes app"`, `"senior student told me"`) in `behavioralQuestions.js`; no rubrics or senior/switcher Qs | **Track 2:** Add rubrics, 15 switcher Qs (`id: 51–65`), and closing questions |
 | **Resume Guide** | FAANG-style impact bullets (latency, throughput, scale, cost) for experienced/switcher roles | 1 student example (`Rahul Kumar`) in `resumeGuide.js`; no experienced/switcher track | **Track 3:** Add Experienced / Switcher Resume Track + metric bullet rewrites |
-| **Practical & Beyond-TIH** | TIH lacks SQL coding drills, LLD/Machine Coding, and live repo debugging | `dbms-sql.md` has theory only; `36/83` roadmap steps lack `practice` links; `0` LLD case studies; DebugLab planned | **Track 4:** SQL drills + roadmap links + LLD + DebugLab v4.4 |
+| **Practical & Beyond-TIH** | TIH lacks SQL coding drills, LLD/Machine Coding, and live repo debugging | `dbms-sql.md` has theory only; `36/83` roadmap steps lack `practice` links; `0` LLD case studies; DebugLab planned | **Track 4:** SQL drills + roadmap links + LLD + DebugLab v5 |
 
 ---
 
 ## 3. Track 1: Live Coding Playbook & DSA Pattern Cheatsheets
 
-> **Builds on:** [DSA_LESSONS_PLAN.md](../plans/DSA_LESSONS_PLAN.md) (which defines 34 full lessons in `server/src/modules/notes/content/dsa/`). Instead of writing all 34 upfront, ship the highest-ROI subset first.
+> **Builds on:** [DSA lessons plan](../plans/DSA_LESSONS_PLAN.md). Use its prerequisite order and publish reviewed batches.
 
 ### Phase 1A — The 45-Minute Coding Interview Playbook (1 concise guide)
 Create a dedicated guide covering what TIH's *Coding Interview Best Practices* does best:
@@ -43,7 +43,7 @@ Create a dedicated guide covering what TIH's *Coding Interview Best Practices* d
 5. **Communication cheat-sheet:** Exact phrases for when you get stuck, when you spot a bug, and when comparing two trade-offs.
 
 ### Phase 1B — Wave 1 High-ROI Pattern Cheatsheets (8–10 patterns)
-Prioritize the patterns that appear in ~80% of interviews (matching `DSA_LESSONS_PLAN.md` Wave 1 + core DP/Graph):
+Use these patterns as candidates from the benchmark. Teach the [reviewed DSA waves](../plans/DSA_LESSONS_PLAN.md#3-the-lessons-34-in-13-steps) in prerequisite order.
 1. **Arrays, Prefix Sums & Hash Maps** (frequency counting, grouping, two-sum family)
 2. **Two Pointers** (opposite ends, fast/slow, same-direction)
 3. **Sliding Window** (fixed vs. variable window, shrink condition)
@@ -135,7 +135,7 @@ These items cover areas where **neither TIH nor PrepStack currently excels**, gi
    - **Fill Missing Roadmap Practice Links:** Fill the `36 of 83` roadmap steps (Frontend, Android, Data Analytics, ML, DevOps) that currently lack `practice` links.
 2. **Phase 4B — LLD & Machine Coding (`6–8` Case Studies):**
    - New plan/content for **Parking Lot, Splitwise, BookMyShow, LRU/LFU Cache, Rate Limiter, Elevator System, Logging Framework** — covering class design, SOLID, design patterns, concurrency/locking, and runnable Java code.
-3. **Phase 4C — DebugLab (`docs/debug-lab/DEBUGLAB_PLAN2.md` v4.4):**
+3. **Phase 4C — DebugLab ([v5](../debug-lab/DEBUGLAB_MASTER_PLAN_V5.md)):**
    - Execute the existing v4.4 build order (Item schema -> Round-Robin Java item -> Static items + diagnostics -> Express lab -> WebContainers spike -> Student usability check -> Spring Boot lab).
 
 ---

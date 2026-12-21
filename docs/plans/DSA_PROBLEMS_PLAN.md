@@ -1,4 +1,4 @@
-STATUS (2026-11-10): PLANNED, not started. Build it after `IMPROVEMENT_PLAN.md` is finished completely (stages 3 to 5). Written 10 Nov 2026 from measurements of the five sheet seed files; re-measure before starting, because sheets may have been added.
+Status: planned within Phase 4 of the [master roadmap](../../direction/whole/PREPSTACK_MASTER_ROADMAP.md). Start with a read-only catalog pass after the relevant Phase 2 contracts are ready. The November inventory below is historical. Refresh the counts before choosing IDs or estimating the migration.
 
 # DSA problems: one file of problems, many sheets
 
@@ -87,10 +87,10 @@ A sheet:
 ### 3.3 Progress
 
 - New shape: one record per user, `Progress { user, solved: [{ problemId, solvedAt }] }`, unique on `user`.
-- Toggle takes a problem id: `POST /api/sheets/:slug/progress` with `{ problemId }` (checked against the sheet's problems, as the link is checked today). It stays one atomic update with the E11000 retry used today.
+- During rollout, validate both the existing link payload and the new problem ID against the sheet. Preserve the existing endpoint for legacy clients. Apply each toggle once, including on retries.
 - Ticking a problem in one sheet ticks it in every sheet that contains it.
 - Per-sheet counts (`solved / total`, `lastSolvedAt`) are joined from the sheet at read time. The dashboard summary, the streak (`istDayNumber`, `currentStreak`) and `getUserStats` read the same record, so totals match everywhere (the existing "stats equal dashboard" test style).
-- The API sends **problem ids** to the client for solved problems (today it sends links).
+- Add canonical IDs alongside the existing response. The old link response stays available until compatibility has been verified and removal is explicitly approved.
 
 ### 3.4 Notes on problems (B2, from `IMPROVEMENT_PLAN.md`)
 
@@ -127,7 +127,7 @@ One phase at a time; after each, run both test suites and stop for your go-ahead
   2. same link with a different difficulty in different sheets (**pick one**);
   3. repeats inside one sheet (**accidental or on purpose**).
 - No database change, no API change.
-- **Done when:** the generated files load, and the counts match the table in section 1 (1,315 entries become 1,200 problems before any title-based merge).
+- **Done when:** the generated files load and the mapping accounts for every entry in the refreshed baseline. Record sheet entries and distinct identities separately.
 
 ### Phase 2: your review (about 1 day of your time)
 - You go through the three lists; I apply your answers.
@@ -147,17 +147,17 @@ In `server/test/dsa-problems.test.js` (reads the data files; no network, no data
 Break each rule on purpose once (mutation check) and confirm a test fails.
 
 ### Phase 4: server and client switch (about 3 days)
-- New seed (`server/src/modules/sheets/seeds/dsaSeed.js`) validates first and then replaces the sheets (same "validate before wiping" rule as `notesSeed.js`). `masterSeed.js` calls it.
+- Validate the new catalog and add canonical IDs while preserving public URLs, topic IDs and the legacy link representation.
 - New progress model and the changed controllers: `sheets.controller.js` (toggle by id, read progress), `user.controller.js` (dashboard summary, stats), `sheets.validators.js`.
 - `server/scripts/migrate-progress-to-problem-ids.js [--dry-run]`:
   - for each old `Progress` document, map each `link` to a problem id through links and aliases;
   - merge the sheets of one user into one list; if the same problem was solved in several sheets, keep the **earliest** `solvedAt`;
-  - a link that maps to nothing is **listed, never dropped silently**; the script stops before writing if any is unmapped, unless `--allow-unmapped` is given;
-  - the old collection is **renamed, not deleted**, so it can be restored;
+  - report every unmapped entry and block cutover until it is resolved or kept through an explicit compatibility mapping;
+  - keep the old representation available during rollout and preserve both forms as learners continue to make changes;
   - running it twice changes nothing.
 - Client: `SheetsDetail.jsx` (solved list by id, the progress count, the note drawer key), `useProblemNotes.js` (keyed by id), `sheetService.js` (`toggleProblem(slug, problemId)`).
 - Tests: toggle across two sheets ticks both; counts per sheet; dashboard totals equal stats; streak unchanged for old data; migration (old shape in, new shape out, idempotent, merged `solvedAt`, unmapped reported); deleting the account removes the new progress record (the existing cascade picks up the `user` field).
-- **Done when:** a student's old ticks are all still ticked after the migration (checked on a copy of real data), and both suites pass.
+- **Done when:** a student's old ticks are all still ticked after the migration (checked on a copy of real data), and both suites pass. Compare old and new clients, interrupted backfills, and rollback after new progress is recorded.
 
 ### Phase 5: the add-sheet tool and docs (about 1.5 days)
 - `server/scripts/add-sheet.js` as in section 4, with tests using a small made-up list (exact link match, alias match, same title different link, new problem, dry run writes nothing, bad link refused).
@@ -169,22 +169,23 @@ Break each rule on purpose once (mutation check) and confirm a test fails.
 
 **Total:** about 9 to 10 working days, plus your review time.
 
-## 6. Deploy order (the new server cannot read the old progress shape)
+## 6. Compatible rollout and rollback
 
-1. Back up, then run `node scripts/migrate-progress-to-problem-ids.js --dry-run` on the live database and read the output.
-2. Run `npm run seed:all` (new sheets with problem ids) on the live database.
-3. Run the migration for real.
-4. Deploy the server, then the client.
-Until step 4 is done, the old client sends links; the new server rejects them, so do 3 and 4 close together (the same pattern as the dated-progress migration of stage 1).
+Follow the [upgrade protection policy](../../direction/whole/UPGRADE_PROTECTION_POLICY.md) for production approval.
+
+1. Take a backup, rehearse restore in isolation, and dry-run the mapping on anonymized fixtures. Compare solved credit, timestamps, notes, and counts. Resolve or preserve unmapped entries before cutover.
+2. Deploy a compatibility release that accepts legacy links and canonical IDs. Preserve both read paths and keep ongoing writes consistent across the two representations. Exercise toggling and undo from both client versions.
+3. Backfill canonical IDs in safe, repeatable batches and compare both representations as new progress arrives. Switch the new client after the counts and meaning match.
+4. Keep the old reader and link API available during verification. Rehearse switching back without losing progress written since the rollout. Retire legacy fields only after the owner approves it.
 
 ## 7. Risks (stated honestly)
 
 - **A wrong merge** would tick a problem a student did not do. Mitigation: only same-link merges happen automatically; everything else is on a review list you approve.
 - **Sheet counts and percentages change once.** A shared problem is counted once per sheet as before, but a student who did a problem in another sheet now sees it ticked. Say so in the release note.
-- **The migration cannot be undone by users.** The old collection is kept renamed so it can be restored by hand.
+- **Progress can change during rollout.** Verify that rollback preserves newly completed and undone work in addition to the original baseline.
 - **Titles are not reliable ids.** Ids are chosen once and never edited; a test fails if an id disappears (compare with the previous file in review).
 - **Company tags** are only as good as the source you give. No source, no tags.
-- **Time:** this is about two weeks of work in the middle of other stages; do not start it before the improvement plan is finished.
+- **Time:** estimate the compatible rollout after the catalog pilot. The identity migration can ship separately from lesson releases.
 
 ## 8. Open decisions for the first review
 

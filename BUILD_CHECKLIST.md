@@ -4,7 +4,7 @@
 
 - [x] Reconcile planning links and status after the move into `direction/`.
 - [x] Implement Google confirmation, email verification, and session-only retries. See the [auth rollout](docs/HANDOFF.md#auth-rollout).
-- [ ] **Next decision** — Confirm the Phase 0 release check. Record which versions are running, then try previewing, saving, and opening a plan on the live site. Record anything that blocks those steps. See the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md#first-five-working-days-proposed).
+- [ ] **Next decision** — Confirm the Phase 0 release check. Record which versions are running. Verify live sign-in, preview, save, and Today. Once that journey passes, start the two-week My Plan pilot with both placement students and job switchers. See the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md#first-five-working-days-proposed).
 
 The owner approves implementation slices here. For phase dependencies, see the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md). For verification, see [Project status](PROJECT_STATUS.md).
 
@@ -51,11 +51,11 @@ Decided 16 Nov: when a waiting task is bigger than the day, Today shows the smal
 
 - [x] 2.1 A random-walk test through the API: ticks, reviews, skips, moves, pause and resume, report imports, substitutes; no 500 answers and the plan rules hold after every step. Implemented 23 Nov 2026 in the existing `plan-api.test.js`: 314 requests across four seeded personas, with assertions after each action. Caught and fixed completed split parts being skipped along with the unfinished remainder.
 
-## 3. DSA pattern lessons (optional: the owner decides whether and when; `docs/plans/DSA_LESSONS_PLAN.md`)
+## 3. DSA pattern lessons (master roadmap Phase 4, scheduled with owner approval)
 
 - [ ] 3.1 Phase 0: decisions recorded; sources of wave 1 read and logged, terms of use recorded
 - [ ] 3.2 Phase 1: the `dsa` subject in the loader, validator, seed and notes pages; the `trace` diagram; links to sheet topics; the sample lesson (two pointers) end to end
-- [ ] 3.3 Wave 1: 15 lessons (1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 18, 19, 20, 26, 27), each with its check script, reviewed, approved by the owner, seeded
+- [ ] 3.3 Wave 1: 17 lessons in the [DSA teaching order](docs/plans/DSA_LESSONS_PLAN.md#3-the-lessons-34-in-13-steps), with executed examples and independent review before publishing
 
 ## 4. Depth levels, code (`docs/plans/MY_PLAN_DEPTH_LEVELS_PLAN.md`; can run beside section 3)
 
@@ -71,7 +71,7 @@ Decided 16 Nov: when a waiting task is bigger than the day, Today shows the smal
 
 ## 5. More DSA lessons (optional, only if section 3 is done)
 
-- [ ] 5.1 Wave 2: 14 lessons (6, 10, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 28, 29)
+- [ ] 5.1 Wave 2: 12 lessons in the DSA lesson plan, after the first wave passes review
 - [ ] 5.2 Wave 3: 5 lessons (30 to 34, including "choosing the pattern")
 - [ ] 5.3 Close-out: README, TESTING, PROJECT_STATUS, SOURCES, SEO, seed commands
 
@@ -106,7 +106,7 @@ Decided 16 Nov: when a waiting task is bigger than the day, Today shows the smal
 - [ ] 9.1 Phase 1: build the catalog (about 2 days)
 - [ ] 9.2 Phase 2: the owner's review (about 1 day of the owner's time)
 - [ ] 9.3 Phase 3: tests first (about 1 day)
-- [ ] 9.4 Phase 4: server and client switch (about 3 days; deploy order matters: the new server cannot read the old progress shape)
+- [ ] 9.4 Phase 4: [compatible rollout](docs/plans/DSA_PROBLEMS_PLAN.md#6-compatible-rollout-and-rollback), with old and new clients tested and no lost progress after migration or rollback
 - [ ] 9.5 Phase 5: the add-sheet tool and docs (about 1.5 days)
 - [ ] 9.6 Phase 6: link and quality check (about 1 day)
 

@@ -1,3 +1,8 @@
+## Roadmap dependency reconciliation — 21 Dec 2026
+
+- Checked 158 Markdown files, including 213 relative paths and 82 heading links. Verified all 16 phases, 34 distinct DSA lesson IDs, the three wave counts, and that recursion precedes trees in both the lesson plan and current catalog.
+- The server run started before the edits finished and passed 1,217 tests. All 224 client tests, lint, build, and SEO also passed. Application and content files were outside this change. No deployment or learner pilot was run.
+
 ## Account security follow-up — 21 Dec 2026
 
 - Full server suite passed 1,217 tests across 232 suites. All 224 client tests, lint, the production build, and SEO checks passed.
