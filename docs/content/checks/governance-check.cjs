@@ -48,6 +48,39 @@ for (const batch of register.batches) {
   }
 }
 
+// Preparation is a coverage/check plan, kept separate from topic accuracy and release status.
+// Every section belongs to one small work batch; prerequisites must be scheduled earlier.
+if (register.phase3Preparation) {
+  assert.match(register.phase3Preparation.baselineRevision, /^[a-f0-9]{40}$/, 'Missing preparation revision');
+  assert.ok(register.corrections.some(correction => correction.id === register.phase3Preparation.priorityCorrection), 'Unknown priority correction');
+  const sectionById = new Map(register.sections.map(section => [section.sectionId, section]));
+  const work = register.batches.flatMap(parent => {
+    assert.ok(parent.preparation?.workBatches?.length, `Missing work plan: ${parent.id}`);
+    return parent.preparation.workBatches.map(batch => ({ ...batch, subject: parent.subjectSlug }));
+  });
+  unique(work.map(batch => batch.id), 'work batch IDs');
+  const covered = work.flatMap(batch => batch.sectionIds);
+  unique(covered, 'work batch section assignments');
+  assert.deepEqual([...covered].sort(), [...sectionById.keys()].sort(), 'Work batches do not cover every section');
+  const assignment = new Map(work.flatMap((batch, index) => batch.sectionIds.map(id =>
+    [id, { batchId: batch.id, rank: Number(batch.subphase) * 1000 + index }])));
+  for (const [index, batch] of work.entries()) {
+    assert.ok(batch.sectionIds.length >= 1 && batch.sectionIds.length <= 3, `Work batch must contain 1–3 sections: ${batch.id}`);
+    const expectedPhase = batch.subject === 'hld'
+      ? (batch.sectionIds.every(id => id.startsWith('hld-case-')) ? '3.6' : '3.5')
+      : { dbms: '3.1', os: '3.2', cn: '3.3', oops: '3.4' }[batch.subject];
+    assert.equal(batch.subphase, expectedPhase, `Wrong subphase: ${batch.id}`);
+    assert.ok(batch.sectionIds.every(id => sectionById.get(id)?.subjectSlug === batch.subject), 'Work batch crosses subject ownership');
+    assert.ok(batch.checkPlan && batch.sourceNotes.length, `Missing concrete checks/sources: ${batch.id}`);
+    batch.sourceNotes.forEach(exists);
+    unique(batch.prerequisiteSections, 'prerequisite references');
+    for (const prerequisite of batch.prerequisiteSections) {
+      const dependency = assignment.get(prerequisite);
+      assert.ok(dependency && dependency.rank < Number(batch.subphase) * 1000 + index, `Unknown, cyclic or later prerequisite: ${batch.id} -> ${prerequisite}`);
+    }
+  }
+}
+
 for (const subject of baseline.notes) {
   const current = require(path.join(root, 'server/src/modules/notes/content', subject.slug));
   assert.deepEqual(checkNotesSubject(subject.slug, current), [], `Notes schema failed: ${subject.slug}`);

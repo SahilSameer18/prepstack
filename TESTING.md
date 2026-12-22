@@ -1,3 +1,18 @@
+## Phase 3.0 content preparation
+
+22 December 2026. Preparation baseline: `17e41532a9fb58a592e1cdd9a098515f7370bc36`. The prior ordered-subphase plan, checklist and simple-English reminder were already modified when work began; those edits were preserved. No curriculum or application changes were made in this subphase.
+
+- Recounted **64 sections, 426 topics, 320 quiz questions and 127 diagrams**; all 64 sections already carry the legacy `lastChecked` field and pass the existing strict notes shape. These dates are not independent-review sign-off.
+- `node docs/content/checks/governance-check.cjs` passed. It now also checks the 32 planned batches for unique IDs, exactly-once section coverage, subject/subphase ownership, one-to-three-section scope, existing source files and earlier prerequisite references. Source files are leads to re-read, not fresh claim verification.
+- `node --test --test-concurrency=2 --test-force-exit test/notes-markdown.test.js test/content-ids.test.js test/internal-links.test.js test/learning-catalog.test.js` from `server/`: **141 tests passed in 19 suites**, zero failures/cancellations/skips. Covers loader/format, IDs/schema, links and catalog/legacy compatibility. Log: `.tmp/phase30-server.log`.
+- `npm test -- --configLoader native src/components/notes/quizScoring.test.js src/components/notes/diagramLayout.test.js` from `client/`: **21 tests passed in two files**. Log: `.tmp/phase30-client.log`.
+- Eight invalid work plans were rejected: missing/duplicate section, missing source, unknown/later prerequisite, wrong subphase, missing check plan and duplicate batch ID. The nine earlier invalid-register fixtures also remained rejected. Local replay scripts: `.tmp/phase30-negative.cjs` and `.tmp/phase1-verify.cjs`.
+- All **64 parsed-section hashes remain unchanged** against Phase 0. All topic identities and Knowledge aliases pass the existing catalog checks. The checker passed `node --check`. The three existing OS/HLD Python calculation scripts parsed with Python `ast.parse`; their examples were not executed or certified here.
+- Observed runtimes: Node **24.21.0**, Python **3.13.5**, Java/Javac **27**. Planned DBMS execution target: PostgreSQL **18**. `psql`, `mysql` and `docker` were not found on PATH; no alternate database installation was configured or verified. `wsl.exe` exists, but `wsl --list --quiet` returned `E_ACCESSDENIED`. Linux distribution/runtime availability remains unverified; no distro, database, package or service was installed or started.
+- All **77 local documentation links/anchors** across six changed Markdown files and `git diff --check` passed after the documentation update. No full server/client rerun, lint/build or browser sweep was needed for preparation metadata and its read-only checker; the Phase 2/2A application baseline remains below. Tests used their isolated database harness; no provider calls, user/production database, seed command, deployment or publication were used.
+
+Preparation is complete; every technical content batch remains planned with independent review pending and release held. Database-specific examples require the configured actual engine; Linux-specific examples require a verified Linux environment. Arithmetic scripts or another database cannot substitute for those checks. CONTENT-001 stays open for Phase 3.1. Simple English and correct existing explanations must be preserved throughout the later upgrades.
+
 ## Phases 2 and 2A shared foundation
 
 22 December 2026. Learning foundation implemented locally with separate routes, controller, validators, service, constants, model, catalogs and read-only legacy adapter. The full run was followed by a focused regression after the final owner-fence review.

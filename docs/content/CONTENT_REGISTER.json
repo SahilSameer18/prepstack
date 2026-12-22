@@ -36,7 +36,109 @@
       "independentReviewer": null,
       "confirmedReviewHours": null,
       "effortReports": [],
-      "effortNote": "Historical effort was not timed. Record actual stage minutes as curriculum work proceeds; no throughput is claimed."
+      "effortNote": "Historical effort was not timed. Record actual stage minutes as curriculum work proceeds; no throughput is claimed.",
+      "preparation": {
+        "scope": "Planned editorial/verification batches, not learner gating or completed technical review.",
+        "sourcePolicy": "Historical source files are leads. Re-read and record exact primary sections for each current claim.",
+        "workBatches": [
+          {
+            "id": "phase3-os-01",
+            "subphase": "3.2",
+            "sectionIds": [
+              "os-introduction",
+              "os-processes"
+            ],
+            "prerequisiteSections": [],
+            "sourceNotes": [
+              "docs/content/source-notes/os-oops-phase1.md",
+              "docs/content/source-notes/os-drafts.md"
+            ],
+            "checkPlan": "Trace process states and fork/exec/wait examples; compare API semantics with Linux manuals. Run platform-dependent demonstrations only on a verified Linux environment.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-os-02",
+            "subphase": "3.2",
+            "sectionIds": [
+              "os-threads",
+              "os-ipc"
+            ],
+            "prerequisiteSections": [
+              "os-processes"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/os-oops-phase1.md",
+              "docs/content/source-notes/os-drafts.md"
+            ],
+            "checkPlan": "Trace shared versus separate state and IPC message order; run bounded local examples on their named platform. Label nondeterministic thread outcomes and retain failure/counterexample cases.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-os-03",
+            "subphase": "3.2",
+            "sectionIds": [
+              "os-cpu-scheduling",
+              "os-synchronization",
+              "os-deadlocks"
+            ],
+            "prerequisiteSections": [
+              "os-processes",
+              "os-threads"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/os-oops-phase1.md",
+              "docs/content/source-notes/os-drafts.md"
+            ],
+            "checkPlan": "Recompute scheduling, waiting/turnaround, semaphore and deadlock traces with os-check.py and explicit inputs. Check invariants and failing schedules; a successful threaded run alone is not proof of correctness.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-os-04",
+            "subphase": "3.2",
+            "sectionIds": [
+              "os-memory-management",
+              "os-virtual-memory"
+            ],
+            "prerequisiteSections": [
+              "os-processes"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/os-oops-phase1.md",
+              "docs/content/source-notes/os-drafts.md"
+            ],
+            "checkPlan": "Recompute address translation, page counts, TLB examples and replacement traces, checking units and edge cases. Qualify page size and fault behavior by platform.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-os-05",
+            "subphase": "3.2",
+            "sectionIds": [
+              "os-file-systems-disk",
+              "os-linux-security-interview"
+            ],
+            "prerequisiteSections": [
+              "os-memory-management",
+              "os-processes"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/os-oops-phase1.md",
+              "docs/content/source-notes/os-drafts.md"
+            ],
+            "checkPlan": "Recompute disk/file-system arithmetic and trace durability, descriptors and permissions against Linux references. Use only temporary files and a verified Linux runtime for platform-specific demonstrations.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          }
+        ]
+      }
     },
     {
       "id": "cs-dbms",
@@ -53,7 +155,104 @@
       "independentReviewer": null,
       "confirmedReviewHours": null,
       "effortReports": [],
-      "effortNote": "Historical effort was not timed. Record actual stage minutes as curriculum work proceeds; no throughput is claimed."
+      "effortNote": "Historical effort was not timed. Record actual stage minutes as curriculum work proceeds; no throughput is claimed.",
+      "preparation": {
+        "scope": "Planned editorial/verification batches, not learner gating or completed technical review.",
+        "sourcePolicy": "Historical source files are leads. Re-read and record exact primary sections for each current claim.",
+        "workBatches": [
+          {
+            "id": "phase3-dbms-01",
+            "subphase": "3.1",
+            "sectionIds": [
+              "dbms-introduction",
+              "dbms-er-model",
+              "dbms-keys-constraints"
+            ],
+            "prerequisiteSections": [],
+            "sourceNotes": [
+              "docs/content/source-notes/dbms-batch-a.md",
+              "docs/content/source-notes/dbms-batch-d.md"
+            ],
+            "checkPlan": "Check the model/cardinality examples against counterexamples. Run valid and invalid primary/unique/foreign-key cases, including NULL, on PostgreSQL 18; compare expected rows and constraint failures.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-dbms-02",
+            "subphase": "3.1",
+            "sectionIds": [
+              "dbms-functional-dependency",
+              "dbms-normalization"
+            ],
+            "prerequisiteSections": [
+              "dbms-keys-constraints"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/dbms-batch-a.md"
+            ],
+            "checkPlan": "Recompute attribute closures and candidate keys; check each decomposition for its stated normal form, losslessness and dependency preservation using explicit relations and counterexamples.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-dbms-03",
+            "subphase": "3.1",
+            "sectionIds": [
+              "dbms-transactions",
+              "dbms-concurrency-control"
+            ],
+            "prerequisiteSections": [
+              "dbms-keys-constraints"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/dbms-batch-b.md"
+            ],
+            "checkPlan": "Run two-session transaction schedules on PostgreSQL 18. Record isolation level, statement order, observed rows and commit/retry outcomes; qualify other database behavior separately.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-dbms-04",
+            "subphase": "3.1",
+            "sectionIds": [
+              "dbms-indexing-file-organization"
+            ],
+            "prerequisiteSections": [
+              "dbms-keys-constraints"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/dbms-batch-c.md"
+            ],
+            "checkPlan": "Resolve CONTENT-001: seed a reproducible PostgreSQL 18 table, ANALYZE it and capture EXPLAIN for leading/later-column predicates. Separate index eligibility from optimizer choice; reconcile explanation, examples, mistakes and quiz.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-dbms-05",
+            "subphase": "3.1",
+            "sectionIds": [
+              "dbms-sql",
+              "dbms-advanced-concepts"
+            ],
+            "prerequisiteSections": [
+              "dbms-keys-constraints",
+              "dbms-indexing-file-organization"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/dbms-batch-c.md",
+              "docs/content/source-notes/dbms-batch-d.md"
+            ],
+            "checkPlan": "Run SQL with empty tables, NULL, duplicates and ties; check exact rows for joins, grouping and subqueries. Trace optimizer/replication examples against the named implementation; do not generalize one engine to all databases.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          }
+        ]
+      }
     },
     {
       "id": "cs-cn",
@@ -68,7 +267,104 @@
       "independentReviewer": null,
       "confirmedReviewHours": null,
       "effortReports": [],
-      "effortNote": "Historical effort was not timed. Record actual stage minutes as curriculum work proceeds; no throughput is claimed."
+      "effortNote": "Historical effort was not timed. Record actual stage minutes as curriculum work proceeds; no throughput is claimed.",
+      "preparation": {
+        "scope": "Planned editorial/verification batches, not learner gating or completed technical review.",
+        "sourcePolicy": "Historical source files are leads. Re-read and record exact primary sections for each current claim.",
+        "workBatches": [
+          {
+            "id": "phase3-cn-01",
+            "subphase": "3.3",
+            "sectionIds": [
+              "cn-basics",
+              "cn-osi-tcpip-models"
+            ],
+            "prerequisiteSections": [],
+            "sourceNotes": [
+              "docs/content/source-notes/cn-batch-a.md"
+            ],
+            "checkPlan": "Check layer/protocol diagrams and encapsulation order; compare network-delay calculations with explicit assumptions and units.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-cn-02",
+            "subphase": "3.3",
+            "sectionIds": [
+              "cn-ip-addressing",
+              "cn-subnetting"
+            ],
+            "prerequisiteSections": [
+              "cn-basics"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/cn-batch-a.md"
+            ],
+            "checkPlan": "Use Python ipaddress to check network/broadcast/ranges and boundary prefixes, including /31 and /32 qualifications; match claims to the named address family and standard.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-cn-03",
+            "subphase": "3.3",
+            "sectionIds": [
+              "cn-transport-layer",
+              "cn-http-https-tls"
+            ],
+            "prerequisiteSections": [
+              "cn-ip-addressing"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/cn-batch-a.md",
+              "docs/content/source-notes/cn-batch-b.md"
+            ],
+            "checkPlan": "Check protocol diagrams against the relevant RFC sections. Use local TCP/HTTP examples for stream framing, status/header and connection behavior; keep security explanations within established protocol operation.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-cn-04",
+            "subphase": "3.3",
+            "sectionIds": [
+              "cn-dns-email",
+              "cn-devices-routing-security"
+            ],
+            "prerequisiteSections": [
+              "cn-transport-layer"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/cn-batch-b.md"
+            ],
+            "checkPlan": "Trace resolution/cache-expiry and forwarding examples using fixed fixtures and primary references. Verify headers/address rewriting where applicable without relying on changing public DNS responses.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-cn-05",
+            "subphase": "3.3",
+            "sectionIds": [
+              "cn-key-flows",
+              "cn-system-design-concepts"
+            ],
+            "prerequisiteSections": [
+              "cn-transport-layer",
+              "cn-dns-email"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/cn-batch-a.md",
+              "docs/content/source-notes/cn-batch-b.md"
+            ],
+            "checkPlan": "Walk through complete request/failure scenarios; check diagram ordering, units and timeout assumptions. Distinguish protocol requirements from browser, proxy and deployment choices.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          }
+        ]
+      }
     },
     {
       "id": "cs-oops",
@@ -82,7 +378,126 @@
       "independentReviewer": null,
       "confirmedReviewHours": null,
       "effortReports": [],
-      "effortNote": "Historical effort was not timed. Record actual stage minutes as curriculum work proceeds; no throughput is claimed."
+      "effortNote": "Historical effort was not timed. Record actual stage minutes as curriculum work proceeds; no throughput is claimed.",
+      "preparation": {
+        "scope": "Planned editorial/verification batches, not learner gating or completed technical review.",
+        "sourcePolicy": "Historical source files are leads. Re-read and record exact primary sections for each current claim.",
+        "workBatches": [
+          {
+            "id": "phase3-oops-01",
+            "subphase": "3.4",
+            "sectionIds": [
+              "oops-basics",
+              "oops-pillars"
+            ],
+            "prerequisiteSections": [],
+            "sourceNotes": [
+              "docs/content/source-notes/os-oops-phase1.md",
+              "docs/content/source-notes/oops-drafts.md"
+            ],
+            "checkPlan": "Compile/run the corresponding existing Java examples with JDK 27, without preview flags. Check object/reference state, field defaults, encapsulation and intentional access errors against expected output.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-oops-02",
+            "subphase": "3.4",
+            "sectionIds": [
+              "oops-polymorphism",
+              "oops-abstraction"
+            ],
+            "prerequisiteSections": [
+              "oops-pillars"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/os-oops-phase1.md",
+              "docs/content/source-notes/oops-drafts.md"
+            ],
+            "checkPlan": "Run overload/override/dispatch/interface examples and intentional compiler errors under JDK 27; verify explanations against the applicable JLS/API sections.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-oops-03",
+            "subphase": "3.4",
+            "sectionIds": [
+              "oops-constructors",
+              "oops-relationships"
+            ],
+            "prerequisiteSections": [
+              "oops-basics",
+              "oops-pillars"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/os-oops-phase1.md",
+              "docs/content/source-notes/oops-drafts.md"
+            ],
+            "checkPlan": "Run constructor-order, initialization and aliasing/composition examples. Check ownership/lifetime assumptions and distinguish design guidance from Java-enforced behavior.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-oops-04",
+            "subphase": "3.4",
+            "sectionIds": [
+              "oops-java-keywords"
+            ],
+            "prerequisiteSections": [
+              "oops-constructors"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/os-oops-phase1.md",
+              "docs/content/source-notes/oops-drafts.md"
+            ],
+            "checkPlan": "Compile positive and negative static/final/this/super examples with JDK 27; compare exact behavior and scope with the versioned specification.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-oops-05",
+            "subphase": "3.4",
+            "sectionIds": [
+              "oops-solid-principles",
+              "oops-design-patterns"
+            ],
+            "prerequisiteSections": [
+              "oops-abstraction",
+              "oops-relationships"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/os-oops-phase1.md",
+              "docs/content/source-notes/oops-drafts.md"
+            ],
+            "checkPlan": "Run before/after design examples and behavioral tests; state trade-offs and counterexamples. Check that the lesson teaches the principle rather than only naming a pattern.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-oops-06",
+            "subphase": "3.4",
+            "sectionIds": [
+              "oops-interview-questions"
+            ],
+            "prerequisiteSections": [
+              "oops-java-keywords",
+              "oops-solid-principles"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/os-oops-phase1.md",
+              "docs/content/source-notes/oops-drafts.md"
+            ],
+            "checkPlan": "Re-run every executable answer and intended compilation failure. Check equality/hash/order, initialization and dispatch follow-ups against the matching Java version.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          }
+        ]
+      }
     },
     {
       "id": "cs-hld",
@@ -98,7 +513,234 @@
       "independentReviewer": null,
       "confirmedReviewHours": null,
       "effortReports": [],
-      "effortNote": "Historical effort was not timed. Record actual stage minutes as curriculum work proceeds; no throughput is claimed."
+      "effortNote": "Historical effort was not timed. Record actual stage minutes as curriculum work proceeds; no throughput is claimed.",
+      "preparation": {
+        "scope": "Planned editorial/verification batches, not learner gating or completed technical review.",
+        "sourcePolicy": "Historical source files are leads. Re-read and record exact primary sections for each current claim.",
+        "workBatches": [
+          {
+            "id": "phase3-hld-01",
+            "subphase": "3.5",
+            "sectionIds": [
+              "hld-approach-estimation",
+              "hld-scaling-basics"
+            ],
+            "prerequisiteSections": [
+              "cn-system-design-concepts",
+              "dbms-advanced-concepts"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/hld-phase1.md",
+              "docs/content/source-notes/hld-drafts.md"
+            ],
+            "checkPlan": "Recompute workload/storage/bandwidth estimates with hld-check.py, label invented inputs and units, and test sensitivity to changed assumptions.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-hld-02",
+            "subphase": "3.5",
+            "sectionIds": [
+              "hld-caching",
+              "hld-choosing-databases"
+            ],
+            "prerequisiteSections": [
+              "hld-scaling-basics",
+              "dbms-indexing-file-organization"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/hld-phase1.md",
+              "docs/content/source-notes/hld-drafts.md"
+            ],
+            "checkPlan": "Trace cache misses, invalidation and failure cases; check database-choice claims against the named system and constraints, not universal slogans.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-hld-03",
+            "subphase": "3.5",
+            "sectionIds": [
+              "hld-replication-partitioning",
+              "hld-consistency-cap",
+              "hld-consensus-coordination"
+            ],
+            "prerequisiteSections": [
+              "hld-choosing-databases"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/hld-phase1.md",
+              "docs/content/source-notes/hld-drafts.md"
+            ],
+            "checkPlan": "Check quorum arithmetic, failure assumptions and ordering/fencing traces against primary papers. A small simulation demonstrates stated cases, not a proof of every distributed failure.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-hld-04",
+            "subphase": "3.5",
+            "sectionIds": [
+              "hld-messaging-streaming",
+              "hld-api-rate-limiting"
+            ],
+            "prerequisiteSections": [
+              "hld-replication-partitioning",
+              "hld-consistency-cap"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/hld-phase1.md",
+              "docs/content/source-notes/hld-drafts.md"
+            ],
+            "checkPlan": "Trace duplicates, retries, ordering and limiter boundaries using deterministic fixtures; verify scope of delivery and idempotency claims against the named implementation.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-hld-05",
+            "subphase": "3.5",
+            "sectionIds": [
+              "hld-reliability",
+              "hld-storage-indexes"
+            ],
+            "prerequisiteSections": [
+              "hld-consistency-cap",
+              "hld-messaging-streaming"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/hld-phase1.md",
+              "docs/content/source-notes/hld-drafts.md"
+            ],
+            "checkPlan": "Recompute availability/storage estimates and walk through overload, failure and recovery cases. Check RPO/RTO assumptions and data-structure limitations against primary references.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-hld-06",
+            "subphase": "3.6",
+            "sectionIds": [
+              "hld-case-url-shortener",
+              "hld-case-rate-limiter"
+            ],
+            "prerequisiteSections": [
+              "hld-api-rate-limiting",
+              "hld-storage-indexes"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/hld-phase1.md",
+              "docs/content/source-notes/hld-cases.md"
+            ],
+            "checkPlan": "Use hld-case-check.py for estimates/limiter traces; test expiry, abuse, redirect semantics, clock assumptions and a failure/retry walkthrough.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-hld-07",
+            "subphase": "3.6",
+            "sectionIds": [
+              "hld-case-key-value-store",
+              "hld-case-chat"
+            ],
+            "prerequisiteSections": [
+              "hld-replication-partitioning",
+              "hld-consistency-cap",
+              "hld-messaging-streaming"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/hld-phase1.md",
+              "docs/content/source-notes/hld-cases.md"
+            ],
+            "checkPlan": "Check quorum/repair and message-order examples; trace disconnect/reconnect, multiple devices, retries and deletion against explicit guarantees.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-hld-08",
+            "subphase": "3.6",
+            "sectionIds": [
+              "hld-case-notifications",
+              "hld-case-news-feed"
+            ],
+            "prerequisiteSections": [
+              "hld-messaging-streaming",
+              "hld-caching"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/hld-phase1.md",
+              "docs/content/source-notes/hld-cases.md"
+            ],
+            "checkPlan": "Check fanout/retry estimates; trace duplicate external delivery, reconciliation, preferences, stable pagination and privacy/deletion behavior.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-hld-09",
+            "subphase": "3.6",
+            "sectionIds": [
+              "hld-case-file-storage",
+              "hld-case-video-streaming"
+            ],
+            "prerequisiteSections": [
+              "hld-storage-indexes",
+              "hld-reliability"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/hld-phase1.md",
+              "docs/content/source-notes/hld-cases.md"
+            ],
+            "checkPlan": "Recompute file/video capacity and bandwidth; trace concurrent edits, access checks, garbage collection, buffering and delivery failures under named assumptions.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-hld-10",
+            "subphase": "3.6",
+            "sectionIds": [
+              "hld-case-ride-sharing",
+              "hld-case-web-crawler"
+            ],
+            "prerequisiteSections": [
+              "hld-scaling-basics",
+              "hld-messaging-streaming"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/hld-phase1.md",
+              "docs/content/source-notes/hld-cases.md"
+            ],
+            "checkPlan": "Check location/freshness and crawl-budget arithmetic; trace stale locations, matching retries, URL canonicalization, scheduling and robots behavior.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          },
+          {
+            "id": "phase3-hld-11",
+            "subphase": "3.6",
+            "sectionIds": [
+              "hld-case-ticket-booking",
+              "hld-case-top-k-counting"
+            ],
+            "prerequisiteSections": [
+              "hld-consensus-coordination",
+              "hld-storage-indexes"
+            ],
+            "sourceNotes": [
+              "docs/content/source-notes/hld-phase1.md",
+              "docs/content/source-notes/hld-cases.md"
+            ],
+            "checkPlan": "Check booking/counting calculations and deterministic event traces, including concurrent holds, payment retries, late data and stated approximation error.",
+            "status": "planned",
+            "independentReview": "pending",
+            "release": "hold"
+          }
+        ]
+      }
     }
   ],
   "sections": [
@@ -3776,5 +4418,77 @@
       ],
       "resolution": null
     }
-  ]
+  ],
+  "phase3Preparation": {
+    "recordedAt": "2026-12-22",
+    "baselineRevision": "17e41532a9fb58a592e1cdd9a098515f7370bc36",
+    "baselineState": "Only the existing Phase 3 plan/checklist/plain-English reminder were modified before this preparation; curriculum and application files were clean.",
+    "priorityCorrection": "CONTENT-001",
+    "writingRule": "Keep clear, correct simple English. Explain technical terms at first use; add concrete examples, mechanisms, limitations and follow-ups without filler or losing exceptions.",
+    "technicalReview": "pending for all content batches; preparing inventory and checks does not verify every claim.",
+    "runtimePlan": {
+      "node": {
+        "available": "v24.21.0",
+        "use": "Current content/catalog checks and later local protocol examples"
+      },
+      "python": {
+        "available": "3.13.5",
+        "use": "Deterministic calculations and standard-library checks"
+      },
+      "java": {
+        "available": "java 27 / javac 27",
+        "target": "Java 27 without preview features unless a separately labelled lesson requires them"
+      },
+      "postgresql": {
+        "target": "18",
+        "availability": "psql not found on PATH; no alternate PostgreSQL installation was configured or verified",
+        "status": "execution-setup-pending"
+      },
+      "mysql": {
+        "availability": "mysql not found on PATH; no alternate installation was configured or verified",
+        "policy": "Use official versioned sources; configure an actual engine before claiming executed MySQL-specific examples"
+      },
+      "linux": {
+        "availability": "wsl.exe exists; distribution enumeration returned E_ACCESSDENIED in this session",
+        "status": "execution-environment-unverified",
+        "policy": "Do not claim Windows or arithmetic simulations execute Linux-specific behavior"
+      }
+    },
+    "constraints": {
+      "topicFields": [
+        "name",
+        "definition",
+        "why",
+        "example",
+        "failure"
+      ],
+      "topicsPerSection": [
+        4,
+        8
+      ],
+      "interviewQuestions": [
+        3,
+        5
+      ],
+      "commonMistakes": [
+        2,
+        3
+      ],
+      "quizQuestions": 5,
+      "quizOptions": 4,
+      "overviewWords": [
+        60,
+        120
+      ],
+      "maxDiagrams": {
+        "default": 3,
+        "hld": 6
+      },
+      "identityRule": "Preserve section/topic IDs, legacy aliases, URLs and progress. Content hashes change only after an intentional, recorded content edit.",
+      "dateRule": "Historical lastChecked is not independent human sign-off. Keep fresh check evidence and pending review separate in the register.",
+      "structureRule": "Use the supported section format. A renderer/schema expansion needs a separate scoped change and tests, not silent extra fields."
+    },
+    "status": "complete",
+    "verification": "TESTING.md#phase-30-content-preparation"
+  }
 }
