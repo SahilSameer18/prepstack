@@ -6,7 +6,7 @@ next: oops-java-keywords
 roadmapSteps: java-spring:java-language-basics
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (accuracy and plain words); no second person did. Written from docs/content/source-notes/os-oops-phase1.md and oops-drafts.md. Java examples compiled and run with Java 27; files in docs/content/checks/oops/. Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
@@ -34,6 +34,10 @@ Run, this gave `a Car moves`: the `Car` works where a `Vehicle` is expected.
 
 **Failure:** Using "is-a" when the truth is "has-a", such as writing `class Car extends Engine`. A car is not an engine; it has one.
 
+Follow-up question: Can delegation expose a smaller API than inheritance?
+
+Follow-up answer: Yes. A containing object can forward only selected operations. Extending a class exposes its inherited public API and creates substitutability obligations.
+
 ## Topic: Association
 
 **Definition:** An association is a link where one class keeps a reference to another for a longer time, such as a `Doctor` who keeps a current `Patient` (it may be one-way). In UML (a standard set of drawing rules for software designs) it is a solid line.
@@ -53,11 +57,15 @@ After `see(new Patient("Meena"))` the doctor still kept `Meena`.
 
 **Failure:** Calling every link "association". A class that only borrows another for one call is a dependency (next topic).
 
+Follow-up question: Does storing a reference define ownership automatically?
+
+Follow-up answer: No. A field records a relationship, but the contract must say who may mutate, share or close the referenced object.
+
 ## Topic: Dependency
 
 **Definition:** A dependency is a weak link: one class uses another only briefly, for example as a method parameter (a value passed into a method) or a local variable. In UML it is a dashed line with an open arrow.
 
-**Why:** A dependency is the lightest link, so changing the used class breaks the least code.
+**Why:** A short-lived use may avoid storing another object, but the impact of changing its contract depends on the callers. An arrow alone cannot rank change risk.
 
 **Example:** The `treat` method uses a `Patient` and forgets it.
 
@@ -69,11 +77,15 @@ After `treat(new Patient("Ravi"))` the doctor still kept `Meena`: the parameter 
 
 **Failure:** Mixing up dependency (a short use, such as a parameter) with association (a lasting field).
 
+Follow-up question: Does using an object only as a parameter make the dependency harmless?
+
+Follow-up answer: No. Callers still depend on its type and behavior. Short lifetime does not measure how disruptive a contract change will be.
+
 ## Topic: Aggregation
 
 **Definition:** Aggregation is a has-a link where the parts can exist without the whole. A `Team` holds `Player` objects that were made elsewhere and passed in. It is drawn with an empty diamond on the whole.
 
-**Why:** It says "this is a group, but the members are not owned by it", so dropping the group does not drop the members. UML itself gives aggregation no extra rules beyond association, so in Java code the two look the same.
+**Why:** It says "this is a group, but the members are not owned by it", so dropping the group does not drop the members. UML leaves the precise semantics of shared aggregation dependent on the model, so in Java code the two look the same.
 
 **Example:**
 
@@ -92,9 +104,13 @@ Run, this gave `player still here: Asha`.
 
 **Failure:** Treating the diamond as something Java checks. No Java keyword enforces aggregation, and books differ a little on what it means, so state your definition when you answer.
 
+Follow-up question: Does a white UML diamond change Java runtime behavior?
+
+Follow-up answer: No. Shared aggregation communicates a chosen model; its precise meaning needs explanation. Java references and reachability remain ordinary language/runtime mechanisms.
+
 ## Topic: Composition
 
-**Definition:** Composition is a stronger has-a link: the whole controls its parts' lifetime, usually by creating them. A part belongs to one whole, and when the whole is gone, its parts go with it. It is drawn with a filled diamond on the whole.
+**Definition:** Composition is a stronger has-a link: the whole controls its parts' lifetime, usually by creating them. A part belongs to one whole, and the model treats the whole as responsible for their lifecycle. This is not a promise of simultaneous Java garbage collection. It is drawn with a filled diamond on the whole.
 
 **Why:** It keeps the parts private and under one owner, so no outside code can keep a part or change it without the owner knowing.
 
@@ -113,6 +129,10 @@ The `House` makes its rooms and never hands them out. `new House().roomCount()` 
 
 **Failure:** Thinking a keyword makes it composition. It is a design choice: rooms created inside and kept private. Java frees an object only when nothing points to it, so the parts go with the whole only if no outside code still holds one.
 
+Follow-up question: Must Java collect the whole and all parts at one instant?
+
+Follow-up answer: No. Composition models ownership; garbage-collection timing is separate. An escaped part reference can also invalidate a claimed exclusive-ownership design.
+
 ## Topic: One-to-many (multiplicity)
 
 **Definition:** Multiplicity says how many objects sit on each end of a link: `1` exactly one, `0..1` zero or one, `0..*` zero or more, `1..*` one or more. One-to-many in Java is usually a `List` field.
@@ -122,6 +142,10 @@ The `House` makes its rooms and never hands them out. `new House().roomCount()` 
 **Example:** One `Team` has `0..*` players: `List<Player> players`. One `House` has `1..*` rooms in the example above.
 
 **Failure:** Writing a list when the rule is exactly one, or the other way round. Another mistake is forgetting that an empty list is allowed when the number starts at zero.
+
+Follow-up question: Does declaring List<Room> enforce at least one room?
+
+Follow-up answer: No. The constructor and update operations must enforce a non-empty invariant when required. A list type alone permits an empty collection.
 
 ## Topic: Composition over inheritance
 
@@ -151,6 +175,10 @@ For a `Rectangle` the test gave `10`. For a `Square` the height step also set th
 
 **Failure:** Saying inheritance is bad. It fits a true is-a where the child can do everything the parent can. The question to ask is whether the child can always be used in place of the parent.
 
+Follow-up question: When is inheritance still a good fit?
+
+Follow-up answer: When the child genuinely preserves the parent contract and the hierarchy is intended for extension. Composition is guidance, not a ban on language inheritance.
+
 ## Topic: Reading UML arrows in words
 
 **Definition:** In a class diagram (a drawing of classes and their links), a solid line is an association, an empty diamond marks the whole in aggregation, a filled diamond marks the whole in composition, a dashed arrow is a dependency, and a hollow triangle arrow points from a child to its parent in inheritance. A dashed line with a hollow triangle means a class implements an interface.
@@ -161,6 +189,10 @@ For a `Rectangle` the test gave `10`. For a `Square` the height step also set th
 
 **Failure:** Putting the diamond on the part instead of the whole.
 
+Follow-up question: Can this website's simple graph substitute for every UML symbol?
+
+Follow-up answer: No. The graph labels explain roles, but the renderer does not draw every UML diamond or arrowhead. Read the caption and distinguish that simplified picture from a formal UML diagram.
+
 ## Questions
 
 ### What are the relationships between classes?
@@ -169,7 +201,7 @@ Association (one class keeps a reference to another), aggregation (a has-a where
 
 ### What is the difference between aggregation and composition?
 
-Both are has-a. In aggregation the parts can exist without the whole. In composition the whole controls the parts' lifetime and they end with it. Java enforces neither; it is a design choice, and books differ a little on aggregation.
+Both are has-a. In aggregation the parts can exist without the whole. In composition the model gives the whole responsibility for its parts' lifecycle; that is different from promising an exact Java collection time. Java enforces neither; it is a design choice, and books differ a little on aggregation.
 
 ### Why prefer composition over inheritance?
 

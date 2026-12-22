@@ -12,13 +12,13 @@ const {
 const SUBJECTS = ['cn', 'dbms', 'hld', 'oops', 'os'];
 
 describe('Knowledge Phase 0 contracts', () => {
-  it('confirms 64 active CS note sections across 5 subjects', () => {
+  it('confirms 66 active CS note sections across 5 subjects', () => {
     const allIds = new Set();
     for (const s of SUBJECTS) {
       const mod = require(`../src/modules/notes/content/${s}`);
       for (const sec of mod.sections) allIds.add(sec.id);
     }
-    assert.equal(allIds.size, 64);
+    assert.equal(allIds.size, 66);
   });
 
   it('validates knowledge-eval.json split, types, and real goldSectionIds', () => {

@@ -6,7 +6,7 @@ next: none
 roadmapSteps: java-spring:java-language-basics
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (accuracy and plain words); no second person did. Written from docs/content/source-notes/os-oops-phase1.md and oops-drafts.md. Java examples compiled and run with Java 27; files in docs/content/checks/oops/. Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
@@ -16,7 +16,7 @@ After this section you can answer each cluster in under a minute, say what is Ja
 
 ## Topic: Abstract class, interface and concrete class
 
-**Definition:** A concrete class can be instantiated (made into an object with `new`). An abstract class is declared `abstract`, cannot be instantiated, and may mix finished methods with methods that have no body. An interface is a contract of methods a class promises to provide; a class extends one class but can implement many interfaces.
+**Definition:** A concrete class is not abstract; creating it still requires an accessible applicable constructor and any required enclosing instance. An abstract class is declared `abstract`, cannot be instantiated, and may mix finished methods with methods that have no body. An interface is a contract of methods a class promises to provide; a class extends one class but can implement many interfaces.
 
 **Why:** A common rule of thumb: use an abstract class when subclasses share state and code, and an interface when unrelated classes need the same ability. Full rules are in "Abstraction, Abstract Classes and Interfaces".
 
@@ -30,6 +30,10 @@ Shape s = new Shape();
 The compiler says: `Shape is abstract; cannot be instantiated`. A `Duck implements Swims, Flies` compiles, and `d.move() + " " + d.fly()` prints `swim fly`.
 
 **Failure:** Saying "an interface has no code". Since Java 8 an interface can have default methods (methods with a body).
+
+Follow-up question: Does non-abstract mean any caller can construct the class?
+
+Follow-up answer: No. Constructor access, arguments and enclosing-instance requirements can still prevent a particular new expression.
 
 ## Topic: Overloading, overriding and hiding
 
@@ -51,24 +55,32 @@ show("hello")      -> show(String)
 
 **Failure:** Saying methods can be overloaded by return type. A signature is the method name plus its parameter types, and two methods `int size()` and `long size()` fail with `method size() is already defined`.
 
+Follow-up question: What is the order of overload and override decisions?
+
+Follow-up answer: Select the applicable signature using compile-time information, then dispatch an overridable instance method to the receiver implementation at runtime. Fields and static methods do not follow that second rule.
+
 ## Topic: Equality, hashCode and passing values
 
 **Definition:** `==` on objects asks whether both sides are the same object; `equals` asks whether they mean the same thing, and unless a class overrides it, `equals` behaves like `==`. Equal objects must have equal `hashCode` values (a number that a hash collection such as `HashSet` uses to decide where to look for an item), so you override both together.
 
 **Why:** A hash collection uses the hash code to find where to look, then `equals`. Also, Java passes by value: each argument's value is copied into the parameter, and for an object that value is a reference (a handle to the object).
 
-**Example:** A class `P` overrides only `equals`; a subclass `Q` adds `hashCode`.
+**Example:** Compare a deliberately broken equality type with a separate record Key that has a matching equality/hash contract.
 
 ```
 new String("java") == new String("java")        -> false
 new String("java").equals(new String("java"))   -> true
-set.contains(new P(1)) with equals only         -> false
-set.contains(new Q(1)) with hashCode added      -> true
+set.contains(new BrokenKey(1)) with equals only -> not a portable expected result
+set.contains(new Key(1)) with record Key(int id) -> true
 ```
 
 For parameters: `swap(x, y)` left `x.n` and `y.n` at `1 2`, because the method swapped its own copies of the references. `bump(x)` changed the object (`x.n` became 2). `reset(x)`, which assigns a new object to the parameter, left `x.n` at 2.
 
-**Failure:** Saying "objects are passed by reference". If that were true, `swap` would work. The method can change the object it is given, but not which object the caller's variable points to. The `false` for the set is what this run printed; Java does not promise it, since unequal objects may share a hash code, but with `equals` alone the set can miss an equal object.
+**Failure:** Saying "objects are passed by reference". If that were true, `swap` would work. The method can change the object it is given, but not which object the caller's variable points to. A missing hashCode override can make a hash collection miss an equal object; no exact outcome is promised for that broken contract.
+
+Follow-up question: Why should a fixed equality example avoid extending the broken one?
+
+Follow-up answer: A mixed equality family can still compare a broken parent and supposedly fixed child as equal with different hashes. Use independent final types or a consciously designed family-wide contract.
 
 ## Topic: Composition against inheritance
 
@@ -80,6 +92,10 @@ For parameters: `swap(x, y)` left `x.n` and `y.n` at `1 2`, because the method s
 
 **Failure:** Saying "never use inheritance". Use it when the subclass can stand in everywhere the parent is used (the Liskov rule, see "SOLID Principles"); otherwise prefer composition.
 
+Follow-up question: What does a smaller containing API actually protect?
+
+Follow-up answer: It restricts which operations ordinary callers can invoke through that API. Its own methods must still enforce invariants and avoid leaking mutable internal objects.
+
 ## Topic: Static, instance and final
 
 **Definition:** `static` means one copy for the class, `final` means assigned once; the full rules are in "Java Keywords and Object Behaviour".
@@ -90,6 +106,10 @@ For parameters: `swap(x, y)` left `x.n` and `y.n` at `1 2`, because the method s
 
 **Failure:** Saying `final` makes an object unchangeable. It fixes the variable, not the object it points to.
 
+Follow-up question: Can final make an increment atomic?
+
+Follow-up answer: No. A final reference only fixes its binding, and a final field cannot be repeatedly incremented. Shared mutable state needs its own coordination policy.
+
 ## Topic: Other languages and wrong answers
 
 **Definition:** Some questions name C++, or repeat answers that are wrong. Answer with Java's rule.
@@ -98,7 +118,11 @@ For parameters: `swap(x, y)` left `x.n` and `y.n` at `1 2`, because the method s
 
 **Example:** "Does Java support multiple inheritance?" Not of classes (`extends A, B` is a compile error), but of types through interfaces. Another wrong answer: "a class always starts with all fields null". A field that holds an object reference and is never assigned is `null` (a number field starts at 0, a `boolean` at `false`); a local variable never assigned cannot be read: `variable local might not have been initialized`. Running it printed `null` for a `Dog field;`.
 
-**Failure:** Saying "structs live on the stack, classes on the heap" (stack: space for a call's local variables; heap: space for objects). Java has no struct, and where an object lives depends on how it is created, not on `struct` against `class`. Java also has no friend functions.
+**Failure:** Saying "structs live on the stack, classes on the heap" (stack: space for a call's local variables; heap: space for objects). Java has no struct, and the JVM specification describes objects abstractly on the heap while runtime optimizations may avoid a physical allocation. Do not infer a physical address or layout from Java source syntax. Java also has no friend functions.
+
+Follow-up question: Should you answer a Java question using C++ memory-layout rules?
+
+Follow-up answer: No. State the language and version. Java reference semantics and JVM abstractions do not expose a fixed physical object address or make a local variable prove stack allocation.
 
 ## Questions
 

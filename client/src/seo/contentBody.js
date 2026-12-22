@@ -485,7 +485,8 @@ export default {
      "Encapsulation, getters and setters",
      "The this keyword",
      "null and NullPointerException",
-     "Packages"
+     "Packages",
+     "Nested classes and captured values"
     ]
    },
    "oops-pillars": {
@@ -500,7 +501,8 @@ export default {
      "The super keyword",
      "Overriding and @Override",
      "Stopping inheritance with final",
-     "Types of inheritance, multiple inheritance and the diamond problem"
+     "Types of inheritance, multiple inheritance and the diamond problem",
+     "Sealed inheritance hierarchies"
     ]
    },
    "oops-polymorphism": {
@@ -534,7 +536,7 @@ export default {
    },
    "oops-constructors": {
     "overview": [
-     "A constructor is a special method that sets up a new object. Interviewers ask when the compiler (the tool that turns your code into a program) adds one, how this(...) and super(...) (calls to another constructor) link constructors together, in what order an object is set up, and what happens when an object is no longer needed. Java has no destructor (code that runs when an object ends), so the last answer differs from C++, another programming language.",
+     "A constructor is a special declaration that initializes a new class instance; it is not a method and has no return type. Interviewers ask when the compiler (the tool that turns your code into a program) adds one, how this(...) and super(...) (calls to another constructor) link constructors together, in what order an object is set up, and what happens when an object is no longer needed. Java has no destructor (code that runs when an object ends), so the last answer differs from C++, another programming language.",
      "After this section you can write overloaded constructors (several with the same name but different inputs), predict the printed order of a setup, and explain garbage collection in a few sentences."
     ],
     "topics": [
@@ -576,9 +578,33 @@ export default {
      "Records and enums"
     ]
    },
+   "oops-generics": {
+    "overview": [
+     "Generics let a class, interface or method describe the types it works with. A List<String> promises string elements; callers need fewer casts, and many mistakes are caught before the program runs. This section connects that promise to inheritance: even if Integer extends Number, a list of integers is not a list into which every kind of number may be written.",
+     "After this section you can write a small generic class and method, choose a useful bound, explain wildcard reads and writes, and describe what erasure removes. Start with the examples, then defend the restrictions in the follow-ups."
+    ],
+    "topics": [
+     "Generic classes and invariance",
+     "Bounds and generic methods",
+     "Wildcards and producer-consumer contracts",
+     "Erasure, raw types and runtime checks"
+    ]
+   },
+   "oops-exceptions-resources": {
+    "overview": [
+     "An object contract describes failure as well as success. A method might reject an invalid argument, fail while reading data, or need to close a resource after work ends. Java exceptions let a failure move to a caller that can handle it. The type system checks some exception obligations, but it does not decide which recovery is sensible.",
+     "After this section you can separate checked and unchecked exceptions, trace catch and finally, explain try-with-resources and suppressed failures, and design a small exception contract. The examples use fake resources and strings, so they need no files, database or network service."
+    ],
+    "topics": [
+     "Checked and unchecked exceptions",
+     "Catch, finally and failure propagation",
+     "AutoCloseable and suppressed cleanup failures",
+     "Custom failures and overriding contracts"
+    ]
+   },
    "oops-solid-principles": {
     "overview": [
-     "SOLID is a set of five design principles (rules of thumb for how to arrange classes) for object-oriented code: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion. Interviewers ask for them to see whether you can build code that is easy to change. According to Wikipedia, Robert C. Martin introduced the basic principles in a 2000 paper and Michael Feathers coined the name SOLID around 2004. Some ideas are older.",
+     "SOLID is a set of five design principles (rules of thumb for how to arrange classes) for object-oriented code: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion. Interviewers ask for them to see whether you can build code that is easy to change. Use them as questions about a concrete design, not a quiz about names or dates. A compiler can check signatures, but it cannot prove these design goals.",
      "After this section you can state each principle in one sentence, show a bad and a fixed Java example for it, and explain what the Square and Rectangle example breaks."
     ],
     "topics": [

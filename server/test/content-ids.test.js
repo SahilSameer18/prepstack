@@ -31,9 +31,9 @@ describe('the real notes data', () => {
       assert.deepEqual(checkNotesSubject(slug, realData(slug)), []);
     });
   }
-  it('has 64 sections and no id is used twice, even across subjects', () => {
+  it('has 66 sections and no id is used twice, even across subjects', () => {
     const ids = SUBJECTS.flatMap((slug) => realData(slug).sections.map((s) => s.id));
-    assert.equal(ids.length, 64);
+    assert.equal(ids.length, 66);
     assert.equal(new Set(ids).size, ids.length);
     assert.ok(ids.every((id) => ID_PATTERN.test(id)));
   });
@@ -220,7 +220,7 @@ describe('notes numbers worked out from the data', () => {
   });
   it('the real subjects give sensible numbers (the Notes page no longer types them by hand)', () => {
     // Verified subject batches add depth while original identities remain frozen.
-    assert.deepEqual(SUBJECTS.map((slug) => subjectStats(realData(slug).sections).topicCount), [84, 76, 70, 66, 155]);
+    assert.deepEqual(SUBJECTS.map((slug) => subjectStats(realData(slug).sections).topicCount), [84, 76, 70, 76, 155]);
   });
 });
 

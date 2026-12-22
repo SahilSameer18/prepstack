@@ -48,7 +48,7 @@ const ROADMAPS = [
 const link = (path, label) => ({ path, label });
 const HOME = { name: 'Home', path: '/' };
 
-// One page per notes section (64): its own title, description, canonical and structured data, so each can be found on its own.
+// Each notes section gets its own title, description, canonical and structured data.
 const SUBJECT_SHORT = { os: 'OS', dbms: 'DBMS', cn: 'Networks', oops: 'OOP', hld: 'System Design' };
 const sectionTitle = (title, short) => [`${title}: ${short} Interview Notes`, `${title} | ${short} Notes`, `${title} | PrepStack`].find((t) => t.length <= 60) || title.slice(0, 60);
 const SECTION_PAGES = NOTES.flatMap((n) => (SECTIONS[n.slug] || []).map((s, i, list) => ({

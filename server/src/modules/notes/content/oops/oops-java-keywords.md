@@ -2,11 +2,11 @@
 id: oops-java-keywords
 title: Java Keywords and Object Behaviour
 lastChecked: 2026-11-12
-next: oops-solid-principles
+next: oops-generics
 roadmapSteps: java-spring:java-language-basics
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (accuracy and plain words); no second person did. Written from docs/content/source-notes/os-oops-phase1.md and oops-drafts.md. Java examples compiled and run with Java 27; files in docs/content/checks/oops/. Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
@@ -16,9 +16,9 @@ After this section you can explain each of these, predict the output of short co
 
 ## Topic: static
 
-**Definition:** A `static` member (a field or a method) belongs to the class itself, so there is one copy however many objects exist. A non-static member (an instance member) belongs to each object and needs an object to use it.
+**Definition:** A `static` member (a field or a method) belongs to the class itself, so its state is associated with that declaring runtime class, however many instances exist. Different class loaders can define separate classes with the same name. A non-static member (an instance member) belongs to each object and needs an object to use it.
 
-**Why:** Shared data such as a counter, and helper methods that need no object, should not be copied into every object. A `static { ... }` block (a static initializer) runs once, when the class is first used. A static method cannot be overridden (replaced in a subclass so the object's real class decides which runs). A subclass method with the same signature (the name plus the parameter types) only hides it, so the variable's declared type decides which one runs.
+**Why:** Shared data such as a counter, and helper methods that need no object, should not be copied into every object. A `static { ... }` block (a static initializer) runs during class initialization, not every loading or mention of the class. Reading an inlined compile-time constant does not initialize its declaring class. A static method cannot be overridden (replaced in a subclass so the object's real class decides which runs). A subclass method with the same signature (the name plus the parameter types) only hides it, so the variable's declared type decides which one runs.
 
 **Example:**
 
@@ -45,6 +45,10 @@ Output: `start`, then `Counter loaded`, then `2 2`, then `Counter Sub`. The bloc
 
 **Failure:** Using `this` or an instance field inside a static method. It does not compile, because a static method runs with no object.
 
+Follow-up question: Does one static field mean one value for every class loader?
+
+Follow-up answer: No. Distinct defining class loaders can create distinct runtime classes with the same binary name. One field belongs to one declaring runtime class.
+
 ## Topic: final
 
 **Definition:** `final` on a variable means it can be given a value only once; on a method, a subclass cannot override or hide it; on a class, nobody can extend it (make a subclass of it). A final reference (a variable that points to an object) cannot be pointed at a different object, but the object it points to can still change.
@@ -67,7 +71,11 @@ names.add("Asha");
 
 The variable `names` always points to the same list, yet the list grew.
 
-**Failure:** Saying `final` means the object cannot change (is immutable). It only fixes the variable. Also, a `static final` field is one shared constant, while a plain `final` field is set once per object.
+**Failure:** Saying `final` means the object cannot change (is immutable). It only fixes the variable. A static final field is shared and non-reassignable, but only qualifying primitive or String constant expressions are compile-time constants. A plain final instance field is assigned once for each object.
+
+Follow-up question: Is every static final field a compile-time constant?
+
+Follow-up answer: No. A final List or a value obtained from a method is not a constant variable merely because it is static final. Reassignment, mutation and constant-expression rules are different.
 
 ## Topic: Pass by value
 
@@ -91,37 +99,44 @@ Output: `1` then `99`. Reassigning the parameter moved only the method's own lin
 
 **Failure:** Saying "Java passes objects by reference". If it did, `reassign` would have changed `box`. The test: can the method make the caller's variable point somewhere else? In Java it never can.
 
+Follow-up question: Why can mutate affect the caller when reassign cannot?
+
+Follow-up answer: Both parameters receive copied reference values. Field mutation follows the shared reference; parameter reassignment changes only the local copy.
+
 ## Topic: equals() and hashCode()
 
 **Definition:** `equals` says whether two objects count as the same; by default it is true only when both variables point to the very same object. `hashCode` returns a number that `HashSet` and `HashMap` (collections that store items by a number worked out from each item) use to decide where to look.
 
 **Why:** A good `equals` is reflexive (an object equals itself), symmetric (if a equals b then b equals a), transitive (a equals b and b equals c means a equals c), consistent (the same answer each time while nothing changes), and false for `null`. Equal objects must give equal hash codes; unequal objects may give the same or different ones. A `HashSet` first jumps to a spot using the hash code, and only then calls `equals`. If two equal objects give different hash codes, the set will usually look in the wrong spot, and Java gives no guarantee.
 
-**Example:** Class `P` overrides only `equals`. Class `Q` extends `P` and adds `hashCode`.
+**Example:** Use separate final classes so a broken example does not also infect a supposedly fixed subclass.
 
 ```java
-class P {
-    int x;
-    P(int x) { this.x = x; }
-    public boolean equals(Object o) { return o instanceof P p && p.x == x; }
+final class BrokenKey {
+    private final int id;
+    BrokenKey(int id) { this.id = id; }
+    @Override public boolean equals(Object other) {
+        return other instanceof BrokenKey key && id == key.id;
+    }
+    // Deliberately missing hashCode: this breaks its contract.
 }
-class Q extends P {
-    Q(int x) { super(x); }
-    public int hashCode() { return x; }
-}
-// in the starting method:
-System.out.println(new P(1).equals(new P(1)));   // true
-Set<P> s = new HashSet<>(); s.add(new P(1));
-System.out.println(s.contains(new P(1)));        // false
-Set<Q> t = new HashSet<>(); t.add(new Q(1));
-System.out.println(t.contains(new Q(1)));        // true
-String s1 = new String("hi"), s2 = new String("hi");
-System.out.println((s1 == s2) + " " + s1.equals(s2));  // false true
+record Key(int id) {}
+System.out.println(new BrokenKey(1).equals(new BrokenKey(1)));
+Set<Key> keys = new HashSet<>();
+keys.add(new Key(1));
+System.out.println(keys.contains(new Key(1)));
+String left = new String("hi"), right = new String("hi");
+System.out.println((left == right) + " " + left.equals(right));
 ```
 
-In this run the set of `P` objects did not find an object that `equals` called equal, because the default hash codes of two separate objects almost always differ. Java does not promise the answer: once the `hashCode` rule is broken, the result of `contains` is not defined. The last line shows `==` compares links, while `String.equals` compares the characters.
+Output: true, true and false true. No exact HashSet result is promised for BrokenKey: default hashes can collide. The record supplies a consistent value-based equals/hashCode pair.
 
-**Failure:** Overriding `equals` without `hashCode`: it looks fine until the object goes into a hash collection. Use the same fields in both. Also, `equals(Object)` must accept any object; without a type check (`instanceof`, which asks whether an object is of a type) it can throw an error instead of answering false.
+
+**Failure:** Use fields with the same equality meaning in both methods. If a key changes while stored in a map in a way that affects equality, the Map contract leaves behavior unspecified; prefer stable keys or remove before changing and insert again. Extending a value class and adding equality state can break symmetry or transitivity, so composition or a final value type is often clearer. equals must also accept unrelated objects and null without a failed cast.
+
+Follow-up question: Can adding equality state in a subclass break a parent's value contract?
+
+Follow-up answer: Yes. A parent that ignores that extra state and a child that requires it can disagree about equality. Prefer a clear final value type or composition rather than assuming an override fixes the whole family.
 
 ## Topic: Immutability
 
@@ -153,6 +168,10 @@ It prints `[a]`: the copy kept the object safe.
 
 **Failure:** Storing the caller's list directly (`this.notes = notes`). The field is final, yet the caller can still change the list through its own variable. Also, `List.copyOf` copies the list, not the items in it; if the items can change, copy them too.
 
+Follow-up question: Does List.copyOf deeply copy every object?
+
+Follow-up answer: No. It produces an unmodifiable list with the same element references and rejects null elements. Mutable elements require an appropriate copy or a restricted contract.
+
 ## Topic: Records and enums
 
 **Definition:** A record is a short way to write a class that only carries values. An enum is a class with a fixed set of named instances, called constants.
@@ -183,6 +202,10 @@ System.out.println(Arrays.toString(Level.values()));
 Output: `Point[x=1, y=2] 1 true`, then `high 10`, then `[LOW, HIGH]` (`Level.values()` lists every constant). In the same run the two hash codes of equal points were also equal.
 
 **Failure:** Expecting a record to be fully frozen. It has no setters, but a list inside it can still change, so the Immutability limits apply.
+
+Follow-up question: What happens with an array record component?
+
+Follow-up answer: The generated value methods use the component's normal equality behavior; arrays do not automatically gain element-wise equality. Array contents can also change, so define defensive copying and equality deliberately when needed.
 
 ## Questions
 

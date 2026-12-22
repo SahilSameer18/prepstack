@@ -3,9 +3,11 @@ Version 3.1 | Phase 1 governance established 22 December 2026
 
 ## Phase 1 decisions and operating record
 
+New sections must be recorded in sectionAdditions with subject, reason, owner-authorized scope and evidence. The checker requires the exact baseline section set plus these additions; a new lesson cannot replace an original one. New topics use permanent IDs without invented historical aliases. This authorization extends scope only; it never supplies independent review or publication approval.
+
 The owner approved **Java first for DSA** and confirmed that no independent reviewers are available. Continue drafting, source checking, executable checks and self-review across the full curriculum. Record independent review as pending. AI checks, including another agent, do not count as independent human review. No paid service is required.
 
-The [content register](../../docs/content/CONTENT_REGISTER.json) accounts for all 451 current CS Notes topics (426 original plus eight DBMS, eight OS and nine CN approved additions), batches, claim evidence and the active correction queue. [SOURCES.md](../../docs/content/SOURCES.md) retains primary references and historical reading records. Empty claim lists mean extraction is pending. Historical reading notes are leads until their applicability to current text is checked. Check claims in definitions, examples, diagrams, mistakes, follow-ups and quizzes.
+The [content register](../../docs/content/CONTENT_REGISTER.json) accounts for all 461 current CS Notes topics (426 original plus eight DBMS, eight OS, nine CN and ten Java OOP approved additions), batches, claim evidence and the active correction queue. [SOURCES.md](../../docs/content/SOURCES.md) retains primary references and historical reading records. Empty claim lists mean extraction is pending. Historical reading notes are leads until their applicability to current text is checked. Check claims in definitions, examples, diagrams, mistakes, follow-ups and quizzes.
 
 Track source checking, example execution, self-review, independent review and release separately. Passing one stage does not pass another. Existing `lastChecked` dates are preserved as historical metadata; they do not establish independent review. Audit locators use section IDs and topic ordinals plus checksums, not new application IDs. Reconcile moved or changed text explicitly; Phase 2 owns canonical topic/skill IDs and compatibility contracts.
 

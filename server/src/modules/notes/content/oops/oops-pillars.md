@@ -6,7 +6,7 @@ next: oops-polymorphism
 roadmapSteps: java-spring:java-language-basics
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (accuracy and plain words); no second person did. Written from docs/content/source-notes/os-oops-phase1.md and oops-drafts.md. Java examples compiled and run with Java 27; files in docs/content/checks/oops/. Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
@@ -38,6 +38,10 @@ class Dog extends Animal {                    // inheritance
 
 **Failure:** Mixing up encapsulation and abstraction. Encapsulation is about guarding data inside a class. Abstraction is about the simple outline other code sees.
 
+Follow-up question: Does using all four mechanisms guarantee good design?
+
+Follow-up answer: No. They are teaching categories, not a score. A small value object may need no inheritance; choose a contract and representation that fit the problem.
+
 ## Topic: Inheritance with extends, and Object at the top
 
 **Definition:** Inheritance lets a new class, the subclass (child), reuse a class that already exists, the superclass (parent). You write `class Dog extends Animal`; a Java class other than `Object` has exactly one direct superclass. If you write no `extends`, that parent is `Object`, the class at the very top of the family tree, so every class descends from `Object`.
@@ -60,6 +64,10 @@ class Dog extends Animal {
 `instanceof` asks whether an object is of a type. The run printed `Rex barks`, `Object` (the parent of `Animal`) and `true`.
 
 **Failure:** Reversing the direction. A `Dog` is an `Animal`, but not every `Animal` is a `Dog`. Use the is-a test: only write `extends` if "subclass is a superclass" is true in plain speech. "Car is an Engine" is false; a car has an engine, so use a field instead.
+
+Follow-up question: Is a real-world is-a statement enough to choose inheritance?
+
+Follow-up answer: No. The subclass must preserve the behaviors callers rely on. A mutable Square/Rectangle API shows why matching the nouns is insufficient.
 
 ## Topic: What a subclass receives
 
@@ -85,9 +93,13 @@ class Dog extends Animal {
 
 **Failure:** Saying "private members do not exist in the child object". The data is there and `getSecret()` reads it. What is missing is the right to use the name `secret` in the subclass.
 
+Follow-up question: Does private parent state disappear from the child object?
+
+Follow-up answer: No. The object still has that state, but ordinary subclass code cannot directly name it through inheritance. The superclass controls its own state through its operations.
+
 ## Topic: The super keyword
 
-**Definition:** `super` points at the superclass part of the current object. `super.describe()` calls the superclass's version of a method, and `super.name` reaches a field the subclass has re-declared with the same name. `super(args)` calls a superclass constructor (a special method that sets up a new object); a constructor holds at most one such call, either `super(...)` or `this(...)`. Before Java 25 that call had to be the first statement; now code may come before it as long as it does not use the object being built. If the constructor has neither call, Java adds `super()` with no arguments.
+**Definition:** `super` selects accessible superclass members or a superclass constructor; it is not a separate object reference that you can store. `super.describe()` calls the superclass's version of a method, and `super.name` reaches a field the subclass has re-declared with the same name. `super(args)` calls a superclass constructor (a declaration that initializes a new object); a constructor holds at most one such call, either `super(...)` or `this(...)`. In the non-preview Java 21 baseline it must be the first statement. Java 25 permits a restricted prologue before it; earlier preview features had different enablement rules. The prologue cannot generally read or pass the unfinished object. Assignments to permitted own fields without initializers are a specific exception. If the constructor has neither call, Java adds `super()` with no arguments.
 
 **Why:** The superclass knows how to set up its own fields, so the subclass asks it to.
 
@@ -108,6 +120,10 @@ class Dog extends Animal {
 `new Dog("Rex").describe()` gave `dog, and also animal Rex`. A `Dog` constructor that first checks `if (name == null) throw ...` and then calls `super(name.trim())` also compiled and printed `Rex` for `" Rex "`.
 
 **Failure:** A subclass of `Animal` with no constructor fails when `Animal` has only `Animal(String)`. The compiler reports `constructor Animal in class Animal cannot be applied to given types`, then says it required a `String` and found no arguments, because the hidden `super()` finds nothing to call.
+
+Follow-up question: Can super escape as a separate parent object?
+
+Follow-up answer: No. It is syntax for selected superclass member or constructor access on the current object, not an independent reference value.
 
 ## Topic: Overriding and @Override
 
@@ -130,6 +146,10 @@ The output was `woof` and then `...`. With `@Override String sond()` the compile
 
 **Failure:** Thinking overriding is only allowed with `@Override`. The annotation is optional; it is a safety check. The full rules (access, return type, `static`) are in the next section.
 
+Follow-up question: Does @Override make an invalid override legal?
+
+Follow-up answer: No. It asks the compiler to verify the relationship. Access, parameter signatures, return substitutability and checked exceptions must still fit.
+
 ## Topic: Stopping inheritance with final
 
 **Definition:** `final` on a class means no class may extend it. `final` on a method means no subclass may override it. A class cannot be both `final` and `abstract` (abstract means incomplete, meant to be extended).
@@ -147,6 +167,10 @@ class Dog extends Animal { }
 The `Dog` object used the inherited final method and printed `breathes`. Overriding `breathe()` in `Dog` gives `breathe() in Dog cannot override breathe() in Animal` followed by `overridden method is final`. Extending a final class `Dog` gives `cannot inherit from final Dog`.
 
 **Failure:** Thinking `final` on a variable means the same. On a variable it means the value can be set only once; the object it points at can still change.
+
+Follow-up question: Does a final class make its instances deeply immutable?
+
+Follow-up answer: No. It only prevents subclassing. Its own methods or references to mutable components may still change observable state.
 
 ## Topic: Types of inheritance, multiple inheritance and the diamond problem
 
@@ -168,6 +192,38 @@ class Duck implements Walker, Swimmer {
 A default method is a method with a body inside an interface. The run printed `walk and swim`.
 
 **Failure:** Saying Java has no multiple inheritance at all. It has none for classes; it has it for interfaces. Without its own `move()`, `Duck` fails with `class Duck inherits unrelated defaults for move() from types Walker and Swimmer`.
+
+Follow-up question: Does implementing two interfaces duplicate object fields?
+
+Follow-up answer: Interfaces have no per-instance fields to duplicate. Competing defaults or incompatible method contracts can still require explicit resolution or make an implementation impossible.
+
+## Topic: Sealed inheritance hierarchies
+
+**Definition:** A sealed class or interface restricts its direct subtypes. A permitted ordinary class must be final, sealed or non-sealed; a record is implicitly final. Enums have their own implicit final/sealed rules. Use permits when the compiler cannot infer the allowed types from the same source file.
+
+**Why:** An API can allow a known set of variants instead of allowing every caller to extend it. This is a type-hierarchy choice, not a replacement for authorization or input validation.
+
+**Example:**
+
+```java
+sealed interface Result permits Success, Failure {}
+record Success(String value) implements Result {}
+record Failure(String reason) implements Result {}
+static String describe(Result result) {
+    return switch (result) {
+        case Success ok -> ok.value();
+        case Failure bad -> bad.reason();
+    };
+}
+```
+
+Calling describe(new Success("ready")) gives ready. This uses Java 21's non-preview pattern switch. A null selector is not one of these variants and needs a separate policy.
+
+**Failure:** An unlisted direct implementation fails to compile. Permitted subtypes must obey the same-module rule (or the same-package rule in the unnamed module). Adding a permitted variant can require revisiting exhaustive consumers; sealed does not mean immutable.
+
+Follow-up question: Does sealing a hierarchy freeze its state?
+
+Follow-up answer: No. It restricts direct subtypes. Each implementation still decides its own mutability and must preserve the common behavioral contract.
 
 ## Questions
 

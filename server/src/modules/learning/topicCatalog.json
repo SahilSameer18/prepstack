@@ -1614,6 +1614,12 @@
           "name": "Packages",
           "legacyIndex": 6,
           "legacyChunkId": "oops-basics#packages-6"
+        },
+        {
+          "id": "oops-basics/nested-classes-and-captured-values",
+          "name": "Nested classes and captured values",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -1662,6 +1668,12 @@
           "name": "Types of inheritance, multiple inheritance and the diamond problem",
           "legacyIndex": 6,
           "legacyChunkId": "oops-pillars#types-of-inheritance-multiple-inheritance-and-the-diamond-problem-6"
+        },
+        {
+          "id": "oops-pillars/sealed-inheritance-hierarchies",
+          "name": "Sealed inheritance hierarchies",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -3090,6 +3102,66 @@
           "name": "Failures and scaling",
           "legacyIndex": 6,
           "legacyChunkId": "hld-case-top-k-counting#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-generics",
+      "topics": [
+        {
+          "id": "oops-generics/generic-classes-and-invariance",
+          "name": "Generic classes and invariance",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
+          "id": "oops-generics/bounds-and-generic-methods",
+          "name": "Bounds and generic methods",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
+          "id": "oops-generics/wildcards-and-producer-consumer-contracts",
+          "name": "Wildcards and producer-consumer contracts",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
+          "id": "oops-generics/erasure-raw-types-and-runtime-checks",
+          "name": "Erasure, raw types and runtime checks",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-exceptions-resources",
+      "topics": [
+        {
+          "id": "oops-exceptions-resources/checked-and-unchecked-exceptions",
+          "name": "Checked and unchecked exceptions",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
+          "id": "oops-exceptions-resources/catch-finally-and-failure-propagation",
+          "name": "Catch, finally and failure propagation",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
+          "id": "oops-exceptions-resources/autocloseable-and-suppressed-cleanup-failures",
+          "name": "AutoCloseable and suppressed cleanup failures",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
+          "id": "oops-exceptions-resources/custom-failures-and-overriding-contracts",
+          "name": "Custom failures and overriding contracts",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     }

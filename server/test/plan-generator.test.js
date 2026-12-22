@@ -295,21 +295,21 @@ describe('acceptance example: big-tech SDE interview, Monday to Friday 3 hours, 
   const data = loadPlanData();
   const input = { goalType: 'bigtech', style: 'one-topic', startDate: '2026-11-13', hoursByWeekday: [3, 3, 3, 3, 3, 5, 0], restDay: 6, sheetSlug: 'neetcode-150', subjects: ['os', 'dbms', 'cn', 'oops'] };
 
-  // worked out here without the generator: 150 problems by difficulty, and 3 x reading time + 5 for each of the 41 notes sections
+  // worked out here without the generator: 150 problems by difficulty, and 3 x reading time + 5 for each of the 43 notes sections
   const problemsAll = data.sheets['neetcode-150'].topics.flatMap((t) => t.problems);
   const perDifficulty = (d) => problemsAll.filter((p) => p.difficulty === d).length;
   const dsaMinutes = perDifficulty('Easy') * 40 + perDifficulty('Medium') * 70 + perDifficulty('Hard') * 120;
   const notesMinutesAll = ['os', 'dbms', 'cn', 'oops'].flatMap((s) => data.notes[s]).reduce((n, s) => n + 3 * s.readMinutes + 5, 0);
 
-  it('the syllabus is 150 problems and 41 notes sections, worked out by hand', () => {
+  it('the syllabus is 150 problems and 43 notes sections, worked out by hand', () => {
     // 20 Nov 2026: NeetCode's own page counts 28 Easy, 101 Medium and 21 Hard; six labels in our seed were corrected to match it (it was 27, 102, 21).
     // By hand: 28 x 40 + 101 x 70 + 21 x 120 = 1,120 + 7,070 + 2,520 = 10,710 minutes (it was 10,740).
     assert.deepEqual([perDifficulty('Easy'), perDifficulty('Medium'), perDifficulty('Hard')], [28, 101, 21]);
     assert.equal(dsaMinutes, 10710);
-    assert.equal(['os', 'dbms', 'cn', 'oops'].flatMap((s) => data.notes[s]).length, 41);
+    assert.equal(['os', 'dbms', 'cn', 'oops'].flatMap((s) => data.notes[s]).length, 43);
     const plan = generatePlan({ ...input, weeks: 12 }, data);
     assert.equal(plan.coverage.syllabusMinutes, dsaMinutes + notesMinutesAll);
-    assert.equal(plan.coverage.syllabusItems, 191);
+    assert.equal(plan.coverage.syllabusItems, 193);
   });
   it('a normal week is planned to 17 hours (85 percent of 20), and 12 weeks have 168 hours of room for new items (70 percent)', () => {
     const plan = generatePlan({ ...input, weeks: 12 }, data);
@@ -326,9 +326,9 @@ describe('acceptance example: big-tech SDE interview, Monday to Friday 3 hours, 
   // The packing got slightly better (8454, 5653 and 4306 became 8749, 6013 and 4524 planned minutes; 47, 90 and 111 became 42, 84 and 108 items left out); the same checks hold.
   // 20 Nov 2026: after the NeetCode difficulty labels were corrected the 12 and 8 week plans moved from 8749 to 8841 and from 6013 to 6003 planned minutes (42 to 39 and 84 to 83 items left out); the 6 week plan did not change. The checks below still hold: planned + left out = the syllabus, and planned stays between 80 and 100 percent of the room.
   // The last Saturday's mock block is gone from each of the three plans (9, 5 and 3 became 8, 4 and 2): the last days hold only CS notes now, and a mock needs unsolved core problems after it.
-  // Phases 3.1–3.3 add DBMS, OS and Networking depth: the real syllabus is now 12,286 minutes.
+  // Phases 3.1–3.4 add DBMS, OS, Networking and Java OOP depth: the real syllabus is now 12,386 minutes.
   // Refresh these content-dependent examples; retain capacity, fairness and no-loss assertions below.
-  for (const [weeks, mocks, behavioral, planned, leftOut] of [[12, 8, 12, 8857, 42], [8, 4, 12, 6006, 84], [6, 2, 12, 4520, 109]]) {
+  for (const [weeks, mocks, behavioral, planned, leftOut] of [[12, 8, 12, 8887, 44], [8, 4, 12, 6031, 86], [6, 2, 12, 4544, 111]]) {
     it(`${weeks} weeks: fair share, no day above 85 percent, ${mocks} mock blocks, ${behavioral} behavioral questions, nothing silently lost`, () => {
       const plan = generatePlan({ ...input, weeks }, data);
       const c = plan.coverage;

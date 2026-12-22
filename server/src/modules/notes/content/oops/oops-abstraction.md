@@ -6,7 +6,7 @@ next: oops-constructors
 roadmapSteps: java-spring:java-language-basics
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (accuracy and plain words); no second person did. Written from docs/content/source-notes/os-oops-phase1.md and oops-drafts.md. Java examples compiled and run with Java 27; files in docs/content/checks/oops/. Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
@@ -31,11 +31,15 @@ for (Shape s : all) System.out.println(s.area());   // 9.0 then 10.0
 
 **Failure:** Mixing abstraction with encapsulation (hiding fields, the variables kept inside an object, with `private`, which lets only code in the same class use them). Abstraction is about the contract you show; encapsulation is about protecting the data behind it. Also, `abstract` is only one tool; an interface also gives abstraction.
 
+Follow-up question: Can an abstraction include failure behavior?
+
+Follow-up answer: Yes. Callers rely on valid inputs, observable results and documented failures as well as method names. A matching signature alone cannot prove behavioral substitution.
+
 ## Topic: Abstract classes
 
 **Definition:** An abstract class is declared with `abstract`. Using `new` on it is a compile-time error (the compiler, the tool that turns code into a program, refuses to build it). A subclass (a class that extends, meaning builds on, another class) must give a body to every inherited abstract method, or be abstract too.
 
-**Why:** It lets related classes share fields, constructors (special methods that set up a new object) and working code, while forcing each one to supply the missing parts. It may have abstract methods, but it does not have to. A class that is not abstract must not have an abstract method. An anonymous subclass such as `new Shape("x") { ... }` is a different thing and does compile.
+**Why:** It lets related classes inherit common fields and working code, initialize shared state through superclass constructors, and supply the missing behavior. Constructors themselves are not inherited. It may have abstract methods, but it does not have to. A class that is not abstract must not have an abstract method. An anonymous subclass such as `new Shape("x") { ... }` is a different thing and does compile.
 
 **Example:**
 
@@ -58,6 +62,10 @@ class Square extends Shape {
 The constructor of `Shape` still runs when a `Square` is built, through `super("Square")`.
 
 **Failure:** Saying an abstract class cannot have a constructor. It can, and it runs when a subclass object is built. The other error is saying it must have an abstract method; it may have none.
+
+Follow-up question: Can an abstract class have no abstract methods?
+
+Follow-up answer: Yes. Abstract also prevents direct instantiation. Its constructor still runs while initializing a concrete subclass instance.
 
 ## Topic: Interfaces
 
@@ -83,6 +91,10 @@ A class that supplies `name()` gets `greet()` without writing it. `new Ravi().gr
 
 **Failure:** Saying interface methods are "always abstract". Default, static and private methods have bodies. Also, a `default` method needs a body; a `private` method cannot be abstract.
 
+Follow-up question: Are interface static methods inherited as instance operations?
+
+Follow-up answer: No. Call a static helper on its declaring interface. Default methods supply instance behavior, while private helpers remain inside the interface.
+
 ## Topic: One parent class, many interfaces
 
 **Definition:** Every class except `Object` (the built-in class every class comes from) has exactly one direct superclass (the class it extends), which is `Object` for an ordinary class that writes none. It may implement (promise to follow) a comma-separated list of interfaces. So a class can get contracts and default methods from many interfaces, but fields and constructors from only one parent class.
@@ -100,7 +112,11 @@ System.out.println(new Person().greet() + " " + new Person().tag());
 // Hello, Asha [log]
 ```
 
-**Failure:** Writing `class A extends B, C`, which does not compile. C++ (another programming language) does allow several parent classes; its Core Guidelines advise making a base class used as an interface purely abstract, with functions declared `= 0` that a derived class must override.
+**Failure:** Writing `class A extends B, C`, which does not compile. Java allows one direct superclass; use the interface contract rules for multiple capabilities. A rule from another language is not evidence for Java behavior.
+
+Follow-up question: Can two interface contracts be impossible to implement together?
+
+Follow-up answer: Yes. For example, override-equivalent methods with incompatible returns may have no valid implementation. Multiple interfaces are not a promise that every combination is legal.
 
 ## Topic: Abstract class or interface
 
@@ -112,11 +128,15 @@ System.out.println(new Person().greet() + " " + new Person().tag());
 
 **Failure:** Answering "an interface has no code and an abstract class has". The real differences are state (data kept separately in each object), constructors and the one-parent limit.
 
+Follow-up question: Should every class receive a matching interface?
+
+Follow-up answer: No. Introduce a boundary when there is a real substitutable role, API or testing need. A second type that merely repeats one class can add unnecessary maintenance.
+
 ## Topic: When two default methods clash
 
 **Definition:** If a class inherits a default method with the same name and parameters from two interfaces that are not related (neither extends the other), the compiler refuses to build it. The class must write its own version, and `A.super.hi()` inside it calls the version from interface `A`.
 
-**Why:** Without a rule, the program would not know which body to run. This is the diamond problem: the trouble when a class could get the same method by two routes and Java cannot tell which one to use. A method written in a class (or inherited from a parent class) wins over an interface default. If one interface extends the other and overrides the method, the lower one wins and nothing clashes.
+**Why:** Without a rule, the program would not know which body to run. This is the diamond problem: the trouble when a class could get the same method by two routes and Java cannot tell which one to use. An inherited concrete class method takes priority over a compatible interface default. An abstract class method can instead require the concrete subclass to implement it; a default does not automatically satisfy that abstract declaration. If one interface extends the other and overrides the method, the lower one wins and nothing clashes.
 
 **Example:**
 
@@ -136,11 +156,15 @@ Without the method in `Both`, the compiler says: `types A and B are incompatible
 
 **Failure:** Saying Java has no diamond problem at all. It has a version of it with defaults.
 
+Follow-up question: Does an abstract superclass declaration automatically use an interface default?
+
+Follow-up answer: No. A concrete subclass can still need to implement that abstract method. The class-wins shorthand needs the concrete-method qualification.
+
 ## Topic: Functional interface
 
 **Definition:** A functional interface has exactly one abstract method, not counting methods every object already has, such as `equals`. A lambda (a short inline function) can stand in for it.
 
-**Why:** It lets you pass a small piece of behaviour as an argument instead of writing a whole class. It must also not be declared `sealed`.
+**Why:** It lets you pass a small piece of behaviour as an argument instead of writing a whole class. It must also not be declared sealed; the precise rule counts one compatible abstract function contract, so inherited methods with matching signatures can count together.
 
 **Example:**
 
@@ -151,6 +175,10 @@ System.out.println(even.ok(4) + " " + even.ok(5));   // true false
 ```
 
 **Failure:** Thinking a functional interface cannot have default methods. They do not count towards the one abstract method.
+
+Follow-up question: Can a functional interface have several inherited abstract declarations?
+
+Follow-up answer: Yes, when they collapse to one compatible function contract under the language rules. Default, static, private and applicable Object methods do not create additional abstract function contracts.
 
 ## Questions
 
@@ -168,7 +196,7 @@ An abstract class can; it runs when a subclass is built. An interface cannot, be
 
 ### Two interfaces give the same default method. What happens?
 
-If neither interface extends the other, the class does not compile until it writes its own method. It can call one with `A.super.hi()`. A method from a class always beats an interface default.
+If neither interface extends the other, the class does not compile until it writes its own method. It can call one with `A.super.hi()`. An inherited concrete class method takes priority. An inherited abstract class method can still require an implementation in a concrete subclass.
 
 ## Mistakes
 

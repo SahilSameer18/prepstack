@@ -7,10 +7,7 @@ public class Eq {
         P(int x) { this.x = x; }
         @Override public boolean equals(Object o) { return o instanceof P p && p.x == x; }
     }
-    static class Q extends P {
-        Q(int x) { super(x); }
-        @Override public int hashCode() { return x; }
-    }
+    record Q(int x) { }
     public static void main(String[] args) {
         String a = new String("java"), b = new String("java");
         System.out.println(a == b);

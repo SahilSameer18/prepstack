@@ -8,14 +8,14 @@ public class Main {
     static class LazyUnsafe {
         static int created = 0;
         private static LazyUnsafe instance;
-        private LazyUnsafe() { created++; try { Thread.sleep(50); } catch (InterruptedException e) { } }
+        private LazyUnsafe() { created++; try { Thread.sleep(50); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }
         static LazyUnsafe get() { if (instance == null) instance = new LazyUnsafe(); return instance; }
     }
     // safe: double-checked locking
     static class Checked {
         static int created = 0;
         private static volatile Checked instance;
-        private Checked() { created++; try { Thread.sleep(50); } catch (InterruptedException e) { } }
+        private Checked() { created++; try { Thread.sleep(50); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }
         static Checked get() {
             if (instance == null) { synchronized (Checked.class) { if (instance == null) instance = new Checked(); } }
             return instance;

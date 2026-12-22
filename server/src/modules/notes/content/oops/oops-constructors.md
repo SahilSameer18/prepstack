@@ -6,11 +6,11 @@ next: oops-relationships
 roadmapSteps: java-spring:java-language-basics
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (accuracy and plain words); no second person did. Written from docs/content/source-notes/os-oops-phase1.md and oops-drafts.md. Java examples compiled and run with Java 27; files in docs/content/checks/oops/. Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
-A constructor is a special method that sets up a new object. Interviewers ask when the compiler (the tool that turns your code into a program) adds one, how `this(...)` and `super(...)` (calls to another constructor) link constructors together, in what order an object is set up, and what happens when an object is no longer needed. Java has no destructor (code that runs when an object ends), so the last answer differs from C++, another programming language.
+A constructor is a special declaration that initializes a new class instance; it is not a method and has no return type. Interviewers ask when the compiler (the tool that turns your code into a program) adds one, how `this(...)` and `super(...)` (calls to another constructor) link constructors together, in what order an object is set up, and what happens when an object is no longer needed. Java has no destructor (code that runs when an object ends), so the last answer differs from C++, another programming language.
 
 After this section you can write overloaded constructors (several with the same name but different inputs), predict the printed order of a setup, and explain garbage collection in a few sentences.
 
@@ -18,17 +18,21 @@ After this section you can write overloaded constructors (several with the same 
 
 **Definition:** A constructor has the same name as its class and no return type (the type of value a method gives back). `new` runs it to set up the new object's fields (variables stored in each object). If a class declares no constructor, the compiler adds a default constructor: no parameters (inputs), the same access as the class (who may use it), and a body that calls `super()`, the parent's no-argument constructor. The compiler adds nothing once you write any constructor yourself.
 
-**Why:** Every object must be set up by some constructor, so this rule guarantees one always exists. A constructor can also be `private`, so code outside the class cannot call `new`; a class of only `static` helper methods does this.
+**Why:** For ordinary class-instance creation, constructor rules define initialization; an inaccessible or missing required superclass constructor can still make compilation fail. Arrays and exceptional mechanisms such as cloning have different creation rules. A constructor can also be `private`, so unrelated classes cannot call `new`; a class of only `static` helper methods does this.
 
 **Example:** `class Plain { int n; }` has no constructor, yet `new Plain().n` works and printed `0`, the default value of an `int` field. With `class Util { private Util() { } }`, the line `new Util()` in another class is refused: `Util() has private access in Util`.
 
 **Failure:** A class `Child extends Base` (a child built on the parent `Base`), where `Base` has only `Base(int x)`, fails to compile. The default constructor of `Child` calls `super()`, and `Base` has none. The compiler said: `constructor Base in class Base cannot be applied to given types; required: int found: no arguments`. Fix: add `Base()` or write `super(5)`.
 
+Follow-up question: Is a default constructor always usable by callers?
+
+Follow-up answer: No. Class/constructor access and the required superclass constructor still matter. A compiler-generated declaration can itself fail if its implicit superclass call is invalid.
+
 ## Topic: Overloaded constructors and chaining
 
 **Definition:** One constructor can start with `this(...)` to call another constructor in the same class, or `super(...)` to call the parent's. A constructor has at most one such call, and if you write neither, the compiler starts the body with `super();`.
 
-**Why:** Chaining keeps the setup code in one place instead of copying it into every constructor. Before Java 25 the call had to be the first statement; since Java 25 a few statements may come before it, as long as they do not use the object being built (they may assign its own fields).
+**Why:** Chaining keeps the setup code in one place instead of copying it into every constructor. Java 21 requires the call first without preview. Java 25 permits a prologue (code before the call), with early-construction restrictions: no general reads of this, inherited instance-field access or instance-method calls. A permitted simple assignment to an own field without an initializer is an exception.
 
 **Example:**
 
@@ -49,6 +53,10 @@ class Account {
 `new Account()` gave `unknown:0` and `new Account("Ravi")` gave `Ravi:0`.
 
 **Failure:** Two constructors that call each other through `this(...)` form a loop. The compiler said: `recursive constructor invocation`. Code before `super(...)` compiled with Java 27 but failed with `--release 24`: `flexible constructors is not supported in -source 24`.
+
+Follow-up question: Can a constructor choose this or super in separate if branches?
+
+Follow-up answer: No. The explicit constructor invocation occupies a single defined position in the constructor body, not an arbitrary branch. Constructor chains also cannot be recursive.
 
 ## Topic: Setup order for one object
 
@@ -76,7 +84,11 @@ class Dog extends Animal {
 
 The first `new Dog()` printed 1 to 8 in that order. A second `new Dog()` printed only 3 to 8, because the `static` parts run once.
 
-**Failure:** Saying the child constructor body runs first. The body of `Dog()` runs last. Also, expecting the static blocks to run again for every new object; they run once, when the class is first used.
+**Failure:** Saying the child constructor body runs first. In the shown Java 21-style example, the Dog epilogue runs last. Also, expecting the static blocks to run again for every new object; they run once, when the class is initialized. Active uses such as new can trigger initialization; reading an inlined compile-time constant or using a class literal need not do so.
+
+Follow-up question: Does reading a static final constant necessarily run the class initializer?
+
+Follow-up answer: No. A qualifying compile-time constant can be inlined. Other active uses can trigger initialization; loading, linking and initialization are distinct steps.
 
 ## Topic: Constructors are not inherited; a copy constructor
 
@@ -93,7 +105,11 @@ Account(Account other) { this(other.owner, other.balance); }
 // printing a and b gave  Asha:100 Asha:5
 ```
 
-**Failure:** `new Child(5)` does not compile when `Child` has only a no-argument constructor: a parent constructor such as `Base(int)` is not a constructor of `Child`. Also, a shallow copy copies each field as it is; if a field holds a reference, only the address is copied, so both objects point to the same inner object.
+**Failure:** `new Child(5)` does not compile when `Child` has only a no-argument constructor: a parent constructor such as `Base(int)` is not a constructor of `Child`. Also, a shallow copy copies each field as it is; if a field holds a reference, only the reference value is copied, so both objects point to the same inner object.
+
+Follow-up question: Does a copy constructor imply a deep copy?
+
+Follow-up answer: No. Its code decides what is shared or copied. Copying a reference field can share the original mutable object, even though the outer objects are different.
 
 ## Topic: Calling an overridable method inside a constructor
 
@@ -115,15 +131,19 @@ class Child extends Base {
 }
 ```
 
-`@Override` is a tag that makes the compiler check this replaces a parent method. `new Child()` printed `Base sees: label=null` and then `Child sees: label=ready`. With `label` written as `private final String label = "ready";` (a `final` field, set once, with a constant value), it printed `Base sees: label=ready`. With `label = "early";` placed before `super();` in the constructor, it printed `label=early`.
+`@Override` is a tag that makes the compiler check this replaces a parent method. `new Child()` printed `Base sees: label=null` and then `Child sees: label=ready`. With `label` written as `private final String label = "ready";` (a `final` field, set once, with a constant value), it printed `Base sees: label=ready`. A separate Java 25 example declares private String label; with no field initializer, then assigns label = "early"; before super();. Its parent call sees label=early. This exception does not permit arbitrary access to the unfinished object.
 
 **Failure:** Calling `private`, `static` or `final` methods in a constructor does not hit this trap, because a child class cannot replace them.
 
+Follow-up question: Why can the parent see the child field's default?
+
+Follow-up answer: Dispatch already uses the actual object type before the child's normal field initializer has run. Avoid exposing unfinished state or calling overridable methods during initialization.
+
 ## Topic: Object lifetime and garbage collection
 
-**Definition:** An object lives while code can still reach it through a reference (a variable holding its address). When no running code can reach it, the garbage collector (the part of Java that frees memory) may reclaim it, at a time Java does not fix.
+**Definition:** Reachability is traced from live roots, not from whether a local variable name is still in scope. An unreachable cycle can be collected. When an object is no longer reachable, the garbage collector (the part of Java that frees memory) may reclaim it, at a time Java does not fix.
 
-**Why:** You do not free memory yourself, and Java has no destructors. A file or network connection is not released by the garbage collector in time, so you close those yourself. The `finalize` method of `Object` is deprecated (officially discouraged) since Java 9 and marked for removal (to be deleted in a future Java) since Java 18; its API page suggests a `close` method plus `AutoCloseable` (a promise that lets `try` close the object) with `try`-with-resources (a `try` that closes things for you).
+**Why:** You do not free memory yourself, and Java has no destructors. Garbage collection does not provide prompt resource release. Close files and connections according to their ownership contract, normally with try-with-resources. The `finalize` method of `Object` is deprecated (officially discouraged) since Java 9 and marked for removal (subject to deletion in a future release); its API page suggests a `close` method plus `AutoCloseable` (a promise that lets `try` close the object) with `try`-with-resources (a `try` that closes things for you).
 
 **Example:**
 
@@ -140,6 +160,10 @@ try (Door d = new Door("A")) { System.out.println("inside"); }
 One door printed `open A`, `inside`, `close A`. With two doors, the last one opened closed first: `open A`, `open B`, `inside`, `close B`, `close A`.
 
 **Failure:** Saying `System.gc()` or setting a variable to `null` frees an object at a chosen moment. Neither promises when. In C++ a destructor exists; Java has none.
+
+Follow-up question: Who should close a borrowed resource?
+
+Follow-up answer: The agreed owner. A method should not close a caller-owned resource without a contract. Try-with-resources helps implement ownership; it does not decide ownership for you.
 
 ## Questions
 
@@ -176,7 +200,7 @@ No. Unreachable objects are reclaimed by the garbage collector at a time Java do
 
 Explanation: A default constructor is added only when there is none, and it calls the parent's no-argument constructor.
 
-### In `new Dog()`, which of these finishes first?
+### In the shown constructor without a prologue, which of these finishes first?
 
 - [ ] The Dog constructor body
 - [ ] The Dog field initializers
@@ -194,7 +218,7 @@ Explanation: The parent constructor completes before the child's field initializ
 
 Explanation: A static block runs when the class is set up, which happens once. The parent's and the child's each run once.
 
-### `Base()` calls a method that `Child` replaced, and that method reads a normal field of `Child` set on its own line. What does it see?
+### `Base()` calls an override that reads Child's String field, initialized on its declaration with no early assignment. What does it see?
 
 - [ ] The value set in the field line
 - [ ] A compile error

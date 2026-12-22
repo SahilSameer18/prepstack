@@ -28,9 +28,9 @@ describe("pageFor", () => {
     expect(jsonLdFor(section).map((x) => x["@type"])).toEqual(["LearningResource", "BreadcrumbList"]);
     expect(jsonLdFor(section)[0].timeRequired).toMatch(/^PT\d+M$/);
     const sections = indexablePages.filter((p) => /^\/notes\/[^/]+\/[^/]+$/.test(p.path));
-    expect(sections).toHaveLength(64);
-    expect(new Set(sections.map((p) => p.title)).size).toBe(64);
-    expect(new Set(sections.map((p) => p.description)).size).toBe(64);
+    expect(sections).toHaveLength(66);
+    expect(new Set(sections.map((p) => p.title)).size).toBe(66);
+    expect(new Set(sections.map((p) => p.description)).size).toBe(66);
     expect(sections.every((p) => p.title.length <= 60)).toBe(true);
     // the subject page links to each of its sections, so crawlers can reach them
     expect(pageFor("/notes/os").links.map((l) => l.path)).toContain("/notes/os/os-deadlocks");

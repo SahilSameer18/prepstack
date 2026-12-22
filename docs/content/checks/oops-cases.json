@@ -1,0 +1,1249 @@
+[
+  {
+    "id": "oops-basics/Class and object/0",
+    "snippet": "oops-basics/Class and object/0",
+    "sha256": "be12a63b4cb2c97ffab992f72178dd07529faf416737547710c0eab9ae0fadb4",
+    "splitAt": "// in the starting method:",
+    "stdout": "Rex says woof\nMilo says woof\n3 0",
+    "driver": ""
+  },
+  {
+    "id": "oops-basics/Creating objects with new, and reference variables/0",
+    "snippet": "oops-basics/Creating objects with new, and reference variables/0",
+    "sha256": "1195de398fe81541e65b8153b93428d0bfb21ad5a40bd26d4894fac52b2d143e",
+    "splitAt": "// in the starting method:",
+    "stdout": "Max\ntrue\nfalse",
+    "driver": ""
+  },
+  {
+    "id": "oops-basics/Access modifiers/0",
+    "snippet": "oops-basics/Access modifiers/0",
+    "sha256": "89c8b42ce500b1de77bec9c76e3c7ec9a587c49f39b86a5f8488974c5caf542a",
+    "verbatim": true,
+    "filename": "shop/Item.java",
+    "compileOnly": true
+  },
+  {
+    "id": "oops-basics/Encapsulation, getters and setters/0",
+    "snippet": "oops-basics/Encapsulation, getters and setters/0",
+    "sha256": "a6fc8ced9c56632955980c3cedcc6ac330893e4189ccefa4b39eb651a770571b",
+    "stdout": "100\nrejected\n100",
+    "driver": "Account a=new Account();a.deposit(100);System.out.println(a.getBalance());try{a.deposit(-5);}catch(IllegalArgumentException e){System.out.println(\"rejected\");}System.out.println(a.getBalance());"
+  },
+  {
+    "id": "oops-basics/The this keyword/0",
+    "snippet": "oops-basics/The this keyword/0",
+    "sha256": "d9046788153a7744caef68c5f549233231b049263b46539e9e26e0c611326f30",
+    "stdout": "5",
+    "driver": "System.out.println(new Counter().add(2).add(3).count);"
+  },
+  {
+    "id": "oops-basics/null and NullPointerException/0",
+    "snippet": "oops-basics/null and NullPointerException/0",
+    "sha256": "0795f32989c660690b7ae8c7b4b0843da994e85bc848628a257ac2b048d5e058",
+    "placement": "body",
+    "stdout": "true",
+    "driver": "",
+    "runtimeError": "NullPointerException"
+  },
+  {
+    "id": "oops-basics/Packages/0",
+    "snippet": "oops-basics/Packages/0",
+    "sha256": "cee59c38f54942813414b353459a79bff63f44b7d693e33fa4357c29645b9cdb",
+    "prefix": "",
+    "suffix": "\nclass Check {public static void main(String[] a){System.out.println(new Item().name);}}",
+    "filename": "app/Check.java",
+    "main": "app.Check",
+    "files": {
+      "shop/Item.java": {
+        "snippet": "oops-basics/Access modifiers/0"
+      }
+    },
+    "stdout": "pen"
+  },
+  {
+    "id": "oops-basics/Nested classes and captured values/0",
+    "snippet": "oops-basics/Nested classes and captured values/0",
+    "sha256": "d6fe8d1c92e42dd3f8928df89dfa17d4e5bba178da572edd052ecc546db8f22e",
+    "splitAt": "Outer outer =",
+    "stdout": "2\n3\n5",
+    "driver": ""
+  },
+  {
+    "id": "oops-pillars/The four pillars/0",
+    "snippet": "oops-pillars/The four pillars/0",
+    "sha256": "bcb1e84e0f18b679698129f7e4542e79b72a8d40def2783f86d1d77ec457fc8a",
+    "stdout": "woof\n3",
+    "driver": "Animal a=new Dog();System.out.println(a.sound());System.out.println(((Dog)a).getAge());"
+  },
+  {
+    "id": "oops-pillars/Inheritance with extends, and Object at the top/0",
+    "snippet": "oops-pillars/Inheritance with extends, and Object at the top/0",
+    "sha256": "b521cbe6f67b98c0f90d02f37b1157b7e8ba575287346f611b3773507c134fd0",
+    "stdout": "Rex barks\nObject\ntrue",
+    "driver": "Dog d=new Dog();d.bark();System.out.println(Animal.class.getSuperclass().getSimpleName());System.out.println(d instanceof Animal);"
+  },
+  {
+    "id": "oops-pillars/What a subclass receives/0",
+    "snippet": "oops-pillars/What a subclass receives/0",
+    "sha256": "08974ee807557e475a785854d6c5908a5bf0ceb2a92036dec20a52e470334325",
+    "stdout": "bone",
+    "driver": "new Dog().show();"
+  },
+  {
+    "id": "oops-pillars/The super keyword/0",
+    "snippet": "oops-pillars/The super keyword/0",
+    "sha256": "af0bb84218595bb023d0d605bfe9b29d6040ad6dee4d5867829e927d43eabd93",
+    "stdout": "dog, and also animal Rex",
+    "driver": "System.out.println(new Dog(\"Rex\").describe());"
+  },
+  {
+    "id": "oops-pillars/Overriding and @Override/0",
+    "snippet": "oops-pillars/Overriding and @Override/0",
+    "sha256": "bf356c59144b534596ee78787c3e172d118efea08f5c6c8b5489e2940350530e",
+    "stdout": "woof",
+    "driver": "System.out.println(new Dog().sound());"
+  },
+  {
+    "id": "oops-pillars/Stopping inheritance with final/0",
+    "snippet": "oops-pillars/Stopping inheritance with final/0",
+    "sha256": "4a05ce05c870eb1393d4c0992047d921b99506aa3faa2d241ff0ca6687edad98",
+    "stdout": "breathes",
+    "driver": "System.out.println(new Dog().breathe());"
+  },
+  {
+    "id": "oops-pillars/Types of inheritance, multiple inheritance and the diamond problem/0",
+    "snippet": "oops-pillars/Types of inheritance, multiple inheritance and the diamond problem/0",
+    "sha256": "408d138e54a9e1368e3397aa34d8397342142652ed705e14d1c23122fe708463",
+    "stdout": "walk and swim",
+    "driver": "System.out.println(new Duck().move());"
+  },
+  {
+    "id": "oops-pillars/Sealed inheritance hierarchies/0",
+    "snippet": "oops-pillars/Sealed inheritance hierarchies/0",
+    "sha256": "bb48ae7b59b167e71a1cd0ce786e68818621fdc65455efea4573de1e8bf4d5e5",
+    "placement": "members",
+    "stdout": "ready",
+    "driver": "System.out.println(describe(new Success(\"ready\")));"
+  },
+  {
+    "id": "oops-polymorphism/Overloading, chosen at compile time/0",
+    "snippet": "oops-polymorphism/Overloading, chosen at compile time/0",
+    "sha256": "c87409297c88f2c9c5e808d8ca66a55207850c3147f3d110cc96e4cf0aaf5839",
+    "placement": "members",
+    "stdout": "3\n3.5\n6",
+    "driver": "System.out.println(add(1,2));System.out.println(add(1.5,2));System.out.println(add(1,2,3));"
+  },
+  {
+    "id": "oops-polymorphism/Overriding and its rules/0",
+    "snippet": "oops-polymorphism/Overriding and its rules/0",
+    "sha256": "9dc41cd2edff2c168ed3735d7d9e1f84a74d29a73b7d5573047d1957ee63b769",
+    "stdout": "Dog\ndog",
+    "driver": "Animal a=new Dog();System.out.println(a.make().getClass().getSimpleName());System.out.println(a.name());"
+  },
+  {
+    "id": "oops-polymorphism/Dynamic method dispatch and hidden fields/0",
+    "snippet": "oops-polymorphism/Dynamic method dispatch and hidden fields/0",
+    "sha256": "0273693f21469b2d2572e3458ac5c193115c2a7a6aeb65794777e0dac1f940b6",
+    "splitAt": "Animal a =",
+    "stdout": "woof\nanimal\ndog",
+    "driver": ""
+  },
+  {
+    "id": "oops-polymorphism/Static methods are hidden, not overridden/0",
+    "snippet": "oops-polymorphism/Static methods are hidden, not overridden/0",
+    "sha256": "b6317a8a67a7288ce7478795af2c1a8859f2782bef9e20224e8125f7a03c2eac",
+    "splitAt": "Animal a =",
+    "stdout": "animal\ndog",
+    "driver": ""
+  },
+  {
+    "id": "oops-polymorphism/Upcasting, downcasting and ClassCastException/0",
+    "snippet": "oops-polymorphism/Upcasting, downcasting and ClassCastException/0",
+    "sha256": "2e1032549b430c339d748516e865fae3d3283ad4330b6fd3fbe1e9cfb14ac666",
+    "placement": "body",
+    "stdout": "woof\nfalse",
+    "driver": "",
+    "support": "class Animal {} class Dog extends Animal {void bark(){System.out.println(\"woof\");}} class Cat extends Animal {}",
+    "runtimeError": "ClassCastException"
+  },
+  {
+    "id": "oops-polymorphism/Overload resolution surprises/0",
+    "snippet": "oops-polymorphism/Overload resolution surprises/0",
+    "sha256": "0c169978b8fd4657a43bda87df69f4d0f07fccf942f87b437f38cf73a978e2a4",
+    "placement": "members",
+    "stdout": "String\nObject\nlong\nInteger\ngreet Animal\ngreet Dog",
+    "driver": "Animal a=new Dog();show(null);show((Object)\"hi\");num(5);num(Integer.valueOf(5));greet(a);greet(new Dog());",
+    "support": "class Animal {} class Dog extends Animal {void bark(){System.out.println(\"woof\");}} class Cat extends Animal {}"
+  },
+  {
+    "id": "oops-abstraction/Abstraction as a contract/0",
+    "snippet": "oops-abstraction/Abstraction as a contract/0",
+    "sha256": "0c8f6ea5a4e6472d02445e89e69b16f5f3ac6f57022f744f2675f5c69b7b49d8",
+    "splitAt": "Shape[] all =",
+    "stdout": "9.0\n10.0",
+    "driver": "",
+    "support": "class Square implements Shape {private final double side;Square(double side){this.side=side;}public double area(){return side*side;}} class Rect implements Shape{private final double w,h;Rect(double w,double h){this.w=w;this.h=h;}public double area(){return w*h;}}"
+  },
+  {
+    "id": "oops-abstraction/Abstract classes/0",
+    "snippet": "oops-abstraction/Abstract classes/0",
+    "sha256": "49e0f6fbccf4df6287e3519e62ffae07e6027f7a319942c98aeac6bdf8e8576c",
+    "stdout": "Square with area 9.0",
+    "driver": "System.out.println(new Square(3).describe());"
+  },
+  {
+    "id": "oops-abstraction/Interfaces/0",
+    "snippet": "oops-abstraction/Interfaces/0",
+    "sha256": "cf7cc7658792af7194d166951525772144a7a72af290098fd214f6a5c40d4c9b",
+    "stdout": "Hello, Ravi",
+    "driver": "System.out.println(new Ravi().greet());"
+  },
+  {
+    "id": "oops-abstraction/One parent class, many interfaces/0",
+    "snippet": "oops-abstraction/One parent class, many interfaces/0",
+    "sha256": "fcbfb846446e234a88780ea0fe884324c54a914a07c33f3818e7b04cedcc02fc",
+    "splitAt": "System.out.println",
+    "stdout": "Hello, Asha [log]",
+    "driver": "",
+    "support": "interface Greeter {String name();default String greet(){return \"Hello, \"+name();}}"
+  },
+  {
+    "id": "oops-abstraction/When two default methods clash/0",
+    "snippet": "oops-abstraction/When two default methods clash/0",
+    "sha256": "b47551fc3cce4b0cc83e628a20f35c1b374afccf5f5933734a54c07ccd4736ea",
+    "stdout": "AB\nBase\nB2",
+    "driver": "System.out.println(new Both().hi());System.out.println(new Mixed().hi());System.out.println(new Related().hi());"
+  },
+  {
+    "id": "oops-abstraction/Functional interface/0",
+    "snippet": "oops-abstraction/Functional interface/0",
+    "sha256": "bce1ef7c846c6b7adbf635013870ffb55e1decddd79d14cc74d8006f8cd7fb58",
+    "splitAt": "Rule even =",
+    "stdout": "true false",
+    "driver": ""
+  },
+  {
+    "id": "oops-constructors/Overloaded constructors and chaining/0",
+    "snippet": "oops-constructors/Overloaded constructors and chaining/0",
+    "sha256": "359c88d99bf9deaab7ec04ab2f7f58fcbbd1da7b2da6ea6ad6f5235614349e82",
+    "stdout": "unknown:0\nRavi:0",
+    "driver": "System.out.println(new Account());System.out.println(new Account(\"Ravi\"));"
+  },
+  {
+    "id": "oops-constructors/Setup order for one object/0",
+    "snippet": "oops-constructors/Setup order for one object/0",
+    "sha256": "adb254f3a4b7138615234a2a1c1ea7fb2a56b1896d4f8552dc8c593adf195df3",
+    "stdout": "1 Animal static block\n2 Dog static block\n3 Animal field\n4 Animal instance block\n5 Animal constructor\n6 Dog field\n7 Dog instance block\n8 Dog constructor\n3 Animal field\n4 Animal instance block\n5 Animal constructor\n6 Dog field\n7 Dog instance block\n8 Dog constructor",
+    "driver": "new Dog();new Dog();"
+  },
+  {
+    "id": "oops-constructors/Constructors are not inherited; a copy constructor/0",
+    "snippet": "oops-constructors/Constructors are not inherited; a copy constructor/0",
+    "sha256": "1e821b46c0e3421072b2b675d4f4d9231a9f20d7da6b6b60365f5471eddfd1b4",
+    "prefix": "class Account {String owner;int balance;Account(String owner,int balance){this.owner=owner;this.balance=balance;}\n",
+    "suffix": "\n}\nclass Check{public static void main(String[] args){Account a=new Account(\"Asha\",100);Account b=new Account(a);b.balance=5;System.out.println(a.owner+\":\"+a.balance+\" \"+b.owner+\":\"+b.balance);}}",
+    "stdout": "Asha:100 Asha:5"
+  },
+  {
+    "id": "oops-constructors/Calling an overridable method inside a constructor/0",
+    "snippet": "oops-constructors/Calling an overridable method inside a constructor/0",
+    "sha256": "53fa4d7bfaf0b74e44bf1e640223f26eff717b94c33e1ac85e9c8f5500a62246",
+    "stdout": "Base sees: label=null\nChild sees: label=ready",
+    "driver": "new Child();"
+  },
+  {
+    "id": "oops-constructors/Object lifetime and garbage collection/0",
+    "snippet": "oops-constructors/Object lifetime and garbage collection/0",
+    "sha256": "5aff7fe9daf26db8a09be8c44f447f2558dfb62d1b2a1f9e410382d92eb4ec6e",
+    "splitAt": "try (Door d",
+    "stdout": "open A\ninside\nclose A",
+    "driver": ""
+  },
+  {
+    "id": "oops-relationships/Has-a and is-a/0",
+    "snippet": "oops-relationships/Has-a and is-a/0",
+    "sha256": "080d919fbb42b40ca5ca10aac265eb8d8214a14a39e3e9a625ed6c3d3bfbaace",
+    "stdout": "a Car moves",
+    "driver": "Vehicle v=new Car();System.out.println(\"a \"+v.getClass().getSimpleName()+\" \"+v.move());"
+  },
+  {
+    "id": "oops-relationships/Association/0",
+    "snippet": "oops-relationships/Association/0",
+    "sha256": "233b0294cad410af7654370f84124cfc781c5942d24dc11f17ad9712adb1e025",
+    "stdout": "Meena",
+    "driver": "Doctor d=new Doctor();d.see(new Patient(\"Meena\"));System.out.println(d.current.name);",
+    "support": "class Patient {String name;Patient(String name){this.name=name;}}"
+  },
+  {
+    "id": "oops-relationships/Dependency/0",
+    "snippet": "oops-relationships/Dependency/0",
+    "sha256": "6d940b8df21f905cddfe83e0c2790336809076ceae7b0016bf63c60b1c204a97",
+    "placement": "members",
+    "stdout": "treating Ravi",
+    "driver": "treat(new Patient(\"Ravi\"));",
+    "support": "class Patient {String name;Patient(String name){this.name=name;}}"
+  },
+  {
+    "id": "oops-relationships/Aggregation/0",
+    "snippet": "oops-relationships/Aggregation/0",
+    "sha256": "5f969701a57172fc4ebd04c54b2dd9f46c6a8c5b5b077699b7f941b7e7eedfa2",
+    "stdout": "player still here: Asha",
+    "driver": "Player asha=new Player(\"Asha\");Team t=new Team();t.add(asha);t=null;System.out.println(\"player still here: \"+asha.name);"
+  },
+  {
+    "id": "oops-relationships/Composition/0",
+    "snippet": "oops-relationships/Composition/0",
+    "sha256": "5efcb1a546a65a0597ad2e80304973be698dc1e0b5a9332e47261d98cf3d7a55",
+    "stdout": "rooms inside a house: 2",
+    "driver": "System.out.println(\"rooms inside a house: \"+new House().roomCount());"
+  },
+  {
+    "id": "oops-relationships/Composition over inheritance/0",
+    "snippet": "oops-relationships/Composition over inheritance/0",
+    "sha256": "6ad0b6cdb1d51b109f15efe623a4b1bbf230e0f6039232925fbeedf65b4cbbf2",
+    "placement": "members",
+    "stdout": "10\n4",
+    "driver": "System.out.println(test(new Rectangle(1,1)));System.out.println(test(new Square(1)));"
+  },
+  {
+    "id": "oops-java-keywords/static/0",
+    "snippet": "oops-java-keywords/static/0",
+    "sha256": "0f62e8a323223febc0b63827e5440de626365b2ae16e130069b2bdcf9aada2e4",
+    "splitAt": "// in the starting method:",
+    "stdout": "start\nCounter loaded\n2 2\nCounter Sub",
+    "driver": ""
+  },
+  {
+    "id": "oops-java-keywords/final/0",
+    "snippet": "oops-java-keywords/final/0",
+    "sha256": "cd500a45da7cea8a16e4946fbf1c2ba0fe4e4b3f59e42bc79f4b148e99276fa5",
+    "placement": "body",
+    "compileError": "cannot assign a value to final variable"
+  },
+  {
+    "id": "oops-java-keywords/final/1",
+    "snippet": "oops-java-keywords/final/1",
+    "sha256": "847ecb2cafe7daf4e54e95e67c4d58e2505b2fe0f56da4f62bd5967e89bbd93b",
+    "placement": "body",
+    "stdout": "[Asha]",
+    "driver": "System.out.println(names);"
+  },
+  {
+    "id": "oops-java-keywords/Pass by value/0",
+    "snippet": "oops-java-keywords/Pass by value/0",
+    "sha256": "60f14d2db50d3b5738e2cc32d81b6fb15dee665bec8968239c245fe6128c5cd2",
+    "splitAt": "// in the starting method:",
+    "stdout": "1\n99",
+    "driver": "",
+    "placement": "members"
+  },
+  {
+    "id": "oops-java-keywords/equals() and hashCode()/0",
+    "snippet": "oops-java-keywords/equals() and hashCode()/0",
+    "sha256": "d55a2b06629262afa0f5e981c161b3ffa9b27d79e226a4a65e32a9afa4ced7de",
+    "splitAt": "System.out.println(new BrokenKey",
+    "stdout": "true\ntrue\nfalse true",
+    "driver": ""
+  },
+  {
+    "id": "oops-java-keywords/Immutability/0",
+    "snippet": "oops-java-keywords/Immutability/0",
+    "sha256": "80f4e845787cbe148dd5f348dfc4a4c33d4bdd2affbb6b1c64bc433e6559c797",
+    "splitAt": "// in the starting method:",
+    "stdout": "[a]",
+    "driver": ""
+  },
+  {
+    "id": "oops-java-keywords/Records and enums/0",
+    "snippet": "oops-java-keywords/Records and enums/0",
+    "sha256": "914c1dfa1b09678174139c08525d7f786ee050c8aa1f2cd28dddaae73bcc366c",
+    "splitAt": "// in the starting method:",
+    "stdout": "Point[x=1, y=2] 1 true\nhigh 10\n[LOW, HIGH]",
+    "driver": ""
+  },
+  {
+    "id": "oops-generics/Generic classes and invariance/0",
+    "snippet": "oops-generics/Generic classes and invariance/0",
+    "sha256": "967917bcd8225b3980754fd9a4e4cf59bde368c5d532c61d2d69a3cd16794b0c",
+    "verbatim": true,
+    "filename": "GenericBoxExample.java",
+    "main": "GenericBoxExample",
+    "stdout": "hello"
+  },
+  {
+    "id": "oops-generics/Bounds and generic methods/0",
+    "snippet": "oops-generics/Bounds and generic methods/0",
+    "sha256": "6286f525fb5197c6e92d6b688fca875739c6869eafa4490e437ece711a2e7299",
+    "verbatim": true,
+    "filename": "BoundExample.java",
+    "main": "BoundExample",
+    "stdout": "5.0"
+  },
+  {
+    "id": "oops-generics/Wildcards and producer-consumer contracts/0",
+    "snippet": "oops-generics/Wildcards and producer-consumer contracts/0",
+    "sha256": "ad39f46e8b967967b457bd54bb7d6c8824fa58546f45ca5e756c6eefe50ccfcb",
+    "verbatim": true,
+    "filename": "WildcardExample.java",
+    "main": "WildcardExample",
+    "stdout": "[1, 2]"
+  },
+  {
+    "id": "oops-generics/Erasure, raw types and runtime checks/0",
+    "snippet": "oops-generics/Erasure, raw types and runtime checks/0",
+    "sha256": "cba4dc0a5a08085b973b361c60c47f8f068ac99d8934695714e0443e691f951b",
+    "verbatim": true,
+    "filename": "ErasureExample.java",
+    "main": "ErasureExample",
+    "stdout": "true"
+  },
+  {
+    "id": "oops-exceptions-resources/Checked and unchecked exceptions/0",
+    "snippet": "oops-exceptions-resources/Checked and unchecked exceptions/0",
+    "sha256": "15f99c6814a3fa7d54c55a66389eba7b3a674e07d3769bdcd62291d440141194",
+    "verbatim": true,
+    "filename": "CheckedExample.java",
+    "main": "CheckedExample",
+    "stdout": "missing"
+  },
+  {
+    "id": "oops-exceptions-resources/Catch, finally and failure propagation/0",
+    "snippet": "oops-exceptions-resources/Catch, finally and failure propagation/0",
+    "sha256": "886c659dbb818113ecb0c1b6e022519facceb0a2926aca29902f00ba697bad51",
+    "verbatim": true,
+    "filename": "FinallyExample.java",
+    "main": "FinallyExample",
+    "stdout": "cleanup\n1"
+  },
+  {
+    "id": "oops-exceptions-resources/AutoCloseable and suppressed cleanup failures/0",
+    "snippet": "oops-exceptions-resources/AutoCloseable and suppressed cleanup failures/0",
+    "sha256": "94c2f084fbeebda68a9a7fc343e2115f59d060be260b46ad9de35ffe79f029c7",
+    "verbatim": true,
+    "filename": "ResourcesExample.java",
+    "main": "ResourcesExample",
+    "stdout": "open A\nopen B\nclose B\nclose A\nprimary body\nsuppressed B\nsuppressed A"
+  },
+  {
+    "id": "oops-exceptions-resources/Custom failures and overriding contracts/0",
+    "snippet": "oops-exceptions-resources/Custom failures and overriding contracts/0",
+    "sha256": "d9bf3bdbf8558813a000830cbd00bc557f5fa1221d926c6ae960b73c3603f57e",
+    "verbatim": true,
+    "filename": "FailureContractExample.java",
+    "main": "FailureContractExample",
+    "stdout": "load failed\nstorage offline"
+  },
+  {
+    "id": "oops-solid-principles/Single responsibility/0",
+    "snippet": "oops-solid-principles/Single responsibility/0",
+    "sha256": "55bb07938bfc5346ee8e2104941ca0e1b83a37491c0b3fdd4c5dd97096e07d2e",
+    "stdout": "Invoice total: 300.0\nInvoice total: 300.0 | total,300.0",
+    "driver": "System.out.println(new BadInvoice().printText());Invoice i=new Invoice(100,3);System.out.println(new TextPrinter().print(i)+\" | \"+new CsvPrinter().print(i));"
+  },
+  {
+    "id": "oops-solid-principles/Open-closed/0",
+    "snippet": "oops-solid-principles/Open-closed/0",
+    "sha256": "211efd91e28e7fdd4ade3ec569305fc1bcb736aa54fd04e15360126bd99f55d7",
+    "placement": "members",
+    "stdout": "-1.0\n19.14",
+    "driver": "System.out.println(badArea(\"triangle\",4,5));System.out.println(new Rect(2,3).area()+new Circle(1).area()+new Triangle(4,5).area());",
+    "memberSupport": "record Rect(double w,double h) implements Shape{public double area(){return w*h;}} record Circle(double r) implements Shape{public double area(){return 3.14*r*r;}}"
+  },
+  {
+    "id": "oops-solid-principles/Liskov substitution/0",
+    "snippet": "oops-solid-principles/Liskov substitution/0",
+    "sha256": "2d40492abd4c487cd2b14be0919164b7cb46645304899d7e9c2ba465fa84779c",
+    "placement": "members",
+    "stdout": "20\n16",
+    "driver": "System.out.println(resizeTo5by4(new Rectangle()));System.out.println(resizeTo5by4(new Square()));"
+  },
+  {
+    "id": "oops-solid-principles/Interface segregation/0",
+    "snippet": "oops-solid-principles/Interface segregation/0",
+    "sha256": "fe95ed59937db0f8977bf27f557d5e1ac6f80ca167138d298a7cd6ec77653e17",
+    "placement": "members",
+    "stdout": "no scanner",
+    "driver": "try{new OldPrinter().scan();}catch(UnsupportedOperationException e){System.out.println(e.getMessage());}"
+  },
+  {
+    "id": "oops-solid-principles/Dependency inversion/0",
+    "snippet": "oops-solid-principles/Dependency inversion/0",
+    "sha256": "447a6c959a881c75a64d5e71b3761693ee7d73c78239feeb930d519350c9cdc7",
+    "splitAt": "new OrderService",
+    "stdout": "FAKE : Order placed: book\nEMAIL: Order placed: book",
+    "driver": "",
+    "support": "class EmailSender {public void send(String message){System.out.println(\"EMAIL: \"+message);}}"
+  },
+  {
+    "id": "oops-design-patterns/Singleton/0",
+    "snippet": "oops-design-patterns/Singleton/0",
+    "sha256": "15899487f2b230ee1b3e8cef852fbe27ac889e7da086ddfeda55a28466e45873",
+    "placement": "members",
+    "stdout": "true",
+    "driver": "System.out.println(LazyUnsafe.get()==LazyUnsafe.get());"
+  },
+  {
+    "id": "oops-design-patterns/Singleton/1",
+    "snippet": "oops-design-patterns/Singleton/1",
+    "sha256": "15bf210b07ae0b264bbac63a0761f9569c7d756cb0d637b94b0852b46ef7b561",
+    "placement": "members",
+    "stdout": "true",
+    "driver": "System.out.println(Checked.get()==Checked.get());",
+    "container": "Checked"
+  },
+  {
+    "id": "oops-design-patterns/Factory Method/0",
+    "snippet": "oops-design-patterns/Factory Method/0",
+    "sha256": "8d1a7086f66f3ebaac8931eef1569a52c5e44fbe55fe1df73b25dffe4bb13ed9",
+    "stdout": "email: hi | sms: hi",
+    "driver": "System.out.println(new EmailNotifier().notifyUser(\"hi\")+\" | \"+new SmsNotifier().notifyUser(\"hi\"));"
+  },
+  {
+    "id": "oops-design-patterns/Observer/0",
+    "snippet": "oops-design-patterns/Observer/0",
+    "sha256": "d8ae45d814a6837184f80fd2de0ae7007f2b225ac1698d9480faa22a6359d021",
+    "splitAt": "Channel ch =",
+    "stdout": "Ann got: Video 1\nRaj got: Video 1",
+    "driver": ""
+  },
+  {
+    "id": "oops-design-patterns/Strategy/0",
+    "snippet": "oops-design-patterns/Strategy/0",
+    "sha256": "c97b222c9d8494a158d8350ecbf10712a41234d20b87bd1fbd4c2f70ee0f8e36",
+    "splitAt": "Discount tenOff =",
+    "stdout": "135.0 vs 130.0\n[pear, fig, banana]",
+    "driver": "System.out.println(tenOff.apply(150)+\" vs \"+flat20.apply(150));System.out.println(words);"
+  },
+  {
+    "id": "oops-design-patterns/Builder/0",
+    "snippet": "oops-design-patterns/Builder/0",
+    "sha256": "fee83bca35a62bf3c8e9284f9003a291735fdbe6772b1982f33bb12735f6a6ae",
+    "splitAt": "Pizza p =",
+    "stdout": "large pizza, cheese=true, olives=false",
+    "driver": "System.out.println(p);"
+  },
+  {
+    "id": "oops-design-patterns/Decorator/0",
+    "snippet": "oops-design-patterns/Decorator/0",
+    "sha256": "feb6ad171cc45081ab3a999a9ff2290c1dbff95ece38c1ec9acc338a3f24de26",
+    "splitAt": "Coffee c =",
+    "stdout": "coffee + milk + sugar costs 62.0",
+    "driver": "",
+    "support": "class Sugar implements Coffee{private final Coffee inner;Sugar(Coffee inner){this.inner=inner;}public double cost(){return inner.cost()+2;}public String name(){return inner.name()+\" + sugar\";}}"
+  },
+  {
+    "id": "oops-design-patterns/State/0",
+    "snippet": "oops-design-patterns/State/0",
+    "sha256": "b004f9d1b4adecac2a60c7597df24601a68571d30f33c4faeb49c23887453e05",
+    "stdout": "closed\nopen\nclosed",
+    "driver": "Door d=new Door();System.out.println(d.show());d.press();System.out.println(d.show());d.press();System.out.println(d.show());"
+  },
+  {
+    "id": "oops-design-patterns/Adapter/0",
+    "snippet": "oops-design-patterns/Adapter/0",
+    "sha256": "29dfb7e59e94b61642795b0d94313f44477a0c0a8884fd039c01233c01b1e242",
+    "stdout": "Adapter: 37.0 C",
+    "driver": "System.out.printf(Locale.ROOT,\"Adapter: %.1f C%n\",new ThermometerAdapter(new OldThermometer()).celsius());"
+  },
+  {
+    "id": "oops-interview-questions/Abstract class, interface and concrete class/0",
+    "snippet": "oops-interview-questions/Abstract class, interface and concrete class/0",
+    "sha256": "3ec6f48f493d093ced11b1c26034695887bc17941dce0d6cc6acf7ad4dd2d34a",
+    "placement": "members",
+    "splitAt": "Shape s =",
+    "compileError": "abstract; cannot be instantiated"
+  },
+  {
+    "id": "generic-invariance",
+    "code": "List<Integer> integers=new ArrayList<>();List<Number> numbers=integers;",
+    "compileError": "incompatible types",
+    "placement": "body"
+  },
+  {
+    "id": "primitive-type-argument",
+    "code": "List<int> numbers;",
+    "compileError": "unexpected type",
+    "placement": "body"
+  },
+  {
+    "id": "upper-wildcard-write",
+    "code": "List<? extends Number> source=new ArrayList<Integer>();source.add(2.5);",
+    "compileError": "incompatible types|no suitable method",
+    "placement": "body"
+  },
+  {
+    "id": "erased-overload",
+    "code": "static void use(List<String> a){} static void use(List<Integer> a){}",
+    "compileError": "same erasure",
+    "placement": "members"
+  },
+  {
+    "id": "new-type-parameter",
+    "code": "static <T> T make(){return new T();}",
+    "compileError": "unexpected type",
+    "placement": "members"
+  },
+  {
+    "id": "generic-array",
+    "code": "static <T> T[] make(){return new T[3];}",
+    "compileError": "generic array creation",
+    "placement": "members"
+  },
+  {
+    "id": "non-reifiable-test",
+    "code": "Object o=List.of(\"a\");boolean b=o instanceof List<String>;",
+    "compileError": "cannot be safely cast",
+    "placement": "body"
+  },
+  {
+    "id": "checked-missing-contract",
+    "code": "void read(){throw new IOException(\"missing\");}",
+    "compileError": "unreported exception",
+    "placement": "members"
+  },
+  {
+    "id": "broad-checked-override",
+    "code": "interface A{void go() throws IOException;}class B implements A{public void go()throws Exception{}}",
+    "compileError": "overridden method does not throw",
+    "placement": "members"
+  },
+  {
+    "id": "related-multicatch",
+    "code": "try{throw new IOException();}catch(IOException|Exception e){}",
+    "compileError": "cannot be related by subclassing",
+    "placement": "body"
+  },
+  {
+    "id": "sealed-unlisted",
+    "code": "sealed interface A permits B {} final class B implements A{} final class C implements A{}",
+    "compileError": "not allowed to extend sealed",
+    "placement": "members"
+  },
+  {
+    "id": "captured-reassignment",
+    "code": "int x=1;IntSupplier supplier=()->x;x=2;",
+    "compileError": "final or effectively final",
+    "placement": "body"
+  },
+  {
+    "id": "abstract-parent-default",
+    "code": "interface A{default String go(){return \"a\";}}abstract class B{public abstract String go();}class C extends B implements A{}",
+    "compileError": "does not override abstract method",
+    "placement": "members"
+  },
+  {
+    "id": "own-field-initializer-prologue",
+    "code": "class A{} class B extends A{int n=1;B(){n=2;super();}}",
+    "compileError": "assignment to initialized field",
+    "release": 25
+  },
+  {
+    "id": "early-instance-read",
+    "code": "class A{} class B extends A{int n;B(){int x=n;super();}}",
+    "compileError": "reference to n may only appear after an explicit constructor invocation",
+    "release": 25
+  },
+  {
+    "id": "private-interface-java8",
+    "code": "interface A{private int value(){return 1;}default int get(){return value();}}",
+    "compileError": "private interface methods",
+    "release": 8
+  },
+  {
+    "id": "private-interface-java9",
+    "code": "interface A{private int value(){return 1;}default int get(){return value();}}",
+    "release": 9,
+    "compileOnly": true
+  },
+  {
+    "id": "java25-prologue-positive",
+    "code": "class Base{Base(){System.out.println(describe());}String describe(){return \"base\";}}class Child extends Base{private String label;Child(){label=\"early\";super();}String describe(){return label;}}",
+    "release": 25,
+    "driver": "new Child();",
+    "stdout": "early"
+  },
+  {
+    "id": "java21-prologue-rejected",
+    "code": "class Base{Base(){System.out.println(describe());}String describe(){return \"base\";}}class Child extends Base{private String label;Child(){label=\"early\";super();}String describe(){return label;}}",
+    "compileError": "flexible constructors|not supported in -source 21",
+    "release": 21
+  },
+  {
+    "id": "partial-resource-initialization",
+    "placement": "members",
+    "code": "static class R implements AutoCloseable{String name;R(String name){this.name=name;if(name.equals(\"B\"))throw new IllegalStateException(\"construction B\");}public void close(){System.out.println(\"close \"+name);}}",
+    "driver": "try(R a=new R(\"A\");R b=new R(\"B\")){}catch(IllegalStateException e){System.out.println(e.getMessage());}",
+    "stdout": "close A\nconstruction B"
+  },
+  {
+    "id": "raw-pollution-runtime",
+    "placement": "body",
+    "code": "List<String> strings=new ArrayList<>();List raw=strings;raw.add(1);String value=strings.get(0);",
+    "runtimeError": "ClassCastException",
+    "stdout": ""
+  },
+  {
+    "id": "defensive-shallow-copy",
+    "placement": "body",
+    "code": "List<StringBuilder> input=new ArrayList<>();input.add(new StringBuilder(\"a\"));List<StringBuilder> copy=List.copyOf(input);input.clear();copy.get(0).append(\"b\");System.out.println(copy);",
+    "stdout": "[ab]"
+  },
+  {
+    "id": "record-array-reference-equality",
+    "placement": "members",
+    "code": "record Value(int[] numbers){}",
+    "driver": "System.out.println(new Value(new int[]{1}).equals(new Value(new int[]{1})));",
+    "stdout": "false"
+  },
+  {
+    "id": "null-cast-unboxing-static",
+    "placement": "members",
+    "code": "static class Value{static int number(){return 3;}}",
+    "driver": "Object value=null;System.out.println(value instanceof String);System.out.println((String)value);Value empty=null;System.out.println(empty.number());try{Integer boxed=null;int n=boxed;}catch(NullPointerException e){System.out.println(\"unboxing failed\");}",
+    "stdout": "false\nnull\n3\nunboxing failed"
+  },
+  {
+    "id": "stable-key-contracts-300-inputs",
+    "placement": "members",
+    "code": "record Key(int id){}",
+    "driver": "for(int i=-150;i<150;i++){Key a=new Key(i),b=new Key(i),c=new Key(i);if(!a.equals(a)||!a.equals(b)||!b.equals(a)||!b.equals(c)||!a.equals(c)||a.equals(null)||a.equals(\"other\")||a.hashCode()!=b.hashCode())throw new AssertionError(i);Set<Key> keys=new HashSet<>();keys.add(a);if(!keys.contains(b)||keys.size()!=1)throw new AssertionError(i);}System.out.println(\"300 equality/hash cases\");",
+    "stdout": "300 equality/hash cases"
+  },
+  {
+    "id": "retained/oops-abstraction/a/Bad.java",
+    "fixture": "docs/content/checks/oops/oops-abstraction/a/Bad.java",
+    "filename": "Bad.java",
+    "main": "Bad",
+    "compileError": "error:",
+    "files": {
+      "Main.java": {
+        "fixture": "docs/content/checks/oops/oops-abstraction/a/Main.java"
+      }
+    }
+  },
+  {
+    "id": "retained/oops-abstraction/a/Main.java",
+    "fixture": "docs/content/checks/oops/oops-abstraction/a/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-abstraction/b/Bad.java",
+    "fixture": "docs/content/checks/oops/oops-abstraction/b/Bad.java",
+    "filename": "Bad.java",
+    "main": "Bad",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-abstraction/b/Main.java",
+    "fixture": "docs/content/checks/oops/oops-abstraction/b/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-abstraction/c/Bad.java",
+    "fixture": "docs/content/checks/oops/oops-abstraction/c/Bad.java",
+    "filename": "Bad.java",
+    "main": "Bad",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-abstraction/c/Main.java",
+    "fixture": "docs/content/checks/oops/oops-abstraction/c/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-abstraction/d/Main.java",
+    "fixture": "docs/content/checks/oops/oops-abstraction/d/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-abstraction/e/Main.java",
+    "fixture": "docs/content/checks/oops/oops-abstraction/e/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-abstraction/e/Priv.java",
+    "fixture": "docs/content/checks/oops/oops-abstraction/e/Priv.java",
+    "filename": "Priv.java",
+    "main": "Priv",
+    "compileOnly": true
+  },
+  {
+    "id": "retained/oops-abstraction/f/Main.java",
+    "fixture": "docs/content/checks/oops/oops-abstraction/f/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-basics/app/Bad.java",
+    "fixture": "docs/content/checks/oops/oops-basics/app/Bad.java",
+    "filename": "Bad.java",
+    "main": "app.Bad",
+    "compileError": "error:",
+    "files": {
+      "shop/Item.java": {
+        "fixture": "docs/content/checks/oops/oops-basics/shop/Item.java"
+      }
+    }
+  },
+  {
+    "id": "retained/oops-basics/app/Main.java",
+    "fixture": "docs/content/checks/oops/oops-basics/app/Main.java",
+    "filename": "Main.java",
+    "main": "app.Main",
+    "files": {
+      "shop/Item.java": {
+        "fixture": "docs/content/checks/oops/oops-basics/shop/Item.java"
+      }
+    }
+  },
+  {
+    "id": "retained/oops-basics/E5.java",
+    "fixture": "docs/content/checks/oops/oops-basics/E5.java",
+    "filename": "E5.java",
+    "main": "E5",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-basics/shop/Item.java",
+    "fixture": "docs/content/checks/oops/oops-basics/shop/Item.java",
+    "filename": "Item.java",
+    "main": "shop.Item",
+    "compileOnly": true
+  },
+  {
+    "id": "retained/oops-basics/T1.java",
+    "fixture": "docs/content/checks/oops/oops-basics/T1.java",
+    "filename": "T1.java",
+    "main": "T1"
+  },
+  {
+    "id": "retained/oops-basics/T2.java",
+    "fixture": "docs/content/checks/oops/oops-basics/T2.java",
+    "filename": "T2.java",
+    "main": "T2"
+  },
+  {
+    "id": "retained/oops-basics/T4.java",
+    "fixture": "docs/content/checks/oops/oops-basics/T4.java",
+    "filename": "T4.java",
+    "main": "T4"
+  },
+  {
+    "id": "retained/oops-basics/T5.java",
+    "fixture": "docs/content/checks/oops/oops-basics/T5.java",
+    "filename": "T5.java",
+    "main": "T5"
+  },
+  {
+    "id": "retained/oops-basics/T6.java",
+    "fixture": "docs/content/checks/oops/oops-basics/T6.java",
+    "filename": "T6.java",
+    "main": "T6",
+    "runtimeError": "NullPointerException"
+  },
+  {
+    "id": "retained/oops-constructors/a/Main.java",
+    "fixture": "docs/content/checks/oops/oops-constructors/a/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-constructors/b/Main.java",
+    "fixture": "docs/content/checks/oops/oops-constructors/b/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-constructors/c/Bad1.java",
+    "fixture": "docs/content/checks/oops/oops-constructors/c/Bad1.java",
+    "filename": "Bad1.java",
+    "main": "Bad1",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-constructors/c/Bad2.java",
+    "fixture": "docs/content/checks/oops/oops-constructors/c/Bad2.java",
+    "filename": "Bad2.java",
+    "main": "Bad2",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-constructors/c/Bad3.java",
+    "fixture": "docs/content/checks/oops/oops-constructors/c/Bad3.java",
+    "filename": "Bad3.java",
+    "main": "Bad3",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-constructors/c/Bad4.java",
+    "fixture": "docs/content/checks/oops/oops-constructors/c/Bad4.java",
+    "filename": "Bad4.java",
+    "main": "Bad4",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-constructors/d/Main.java",
+    "fixture": "docs/content/checks/oops/oops-constructors/d/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-constructors/e/Main.java",
+    "fixture": "docs/content/checks/oops/oops-constructors/e/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-constructors/f/Main.java",
+    "fixture": "docs/content/checks/oops/oops-constructors/f/Main.java",
+    "filename": "Main.java",
+    "main": "Main",
+    "release": 25
+  },
+  {
+    "id": "retained/oops-constructors/g/Main.java",
+    "fixture": "docs/content/checks/oops/oops-constructors/g/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-design-patterns/Main.java",
+    "fixture": "docs/content/checks/oops/oops-design-patterns/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-interview-questions/BadAbs.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/BadAbs.java",
+    "filename": "BadAbs.java",
+    "main": "BadAbs",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-interview-questions/BadComp.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/BadComp.java",
+    "filename": "BadComp.java",
+    "main": "BadComp",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-interview-questions/BadExtends.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/BadExtends.java",
+    "filename": "BadExtends.java",
+    "main": "BadExtends",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-interview-questions/BadFinal.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/BadFinal.java",
+    "filename": "BadFinal.java",
+    "main": "BadFinal",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-interview-questions/BadOverload.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/BadOverload.java",
+    "filename": "BadOverload.java",
+    "main": "BadOverload",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-interview-questions/Comp.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/Comp.java",
+    "filename": "Comp.java",
+    "main": "Comp"
+  },
+  {
+    "id": "retained/oops-interview-questions/Dispatch.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/Dispatch.java",
+    "filename": "Dispatch.java",
+    "main": "Dispatch"
+  },
+  {
+    "id": "retained/oops-interview-questions/Eq.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/Eq.java",
+    "filename": "Eq.java",
+    "main": "Eq"
+  },
+  {
+    "id": "retained/oops-interview-questions/FieldNull.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/FieldNull.java",
+    "filename": "FieldNull.java",
+    "main": "FieldNull"
+  },
+  {
+    "id": "retained/oops-interview-questions/FinalList.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/FinalList.java",
+    "filename": "FinalList.java",
+    "main": "FinalList"
+  },
+  {
+    "id": "retained/oops-interview-questions/Multi.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/Multi.java",
+    "filename": "Multi.java",
+    "main": "Multi"
+  },
+  {
+    "id": "retained/oops-interview-questions/PassVal.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/PassVal.java",
+    "filename": "PassVal.java",
+    "main": "PassVal"
+  },
+  {
+    "id": "retained/oops-interview-questions/Uninit.java",
+    "fixture": "docs/content/checks/oops/oops-interview-questions/Uninit.java",
+    "filename": "Uninit.java",
+    "main": "Uninit",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-java-keywords/EqDemo.java",
+    "fixture": "docs/content/checks/oops/oops-java-keywords/EqDemo.java",
+    "filename": "EqDemo.java",
+    "main": "EqDemo"
+  },
+  {
+    "id": "retained/oops-java-keywords/FinalDemo.java",
+    "fixture": "docs/content/checks/oops/oops-java-keywords/FinalDemo.java",
+    "filename": "FinalDemo.java",
+    "main": "FinalDemo"
+  },
+  {
+    "id": "retained/oops-java-keywords/FinalError.java",
+    "fixture": "docs/content/checks/oops/oops-java-keywords/FinalError.java",
+    "filename": "FinalError.java",
+    "main": "FinalError",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-java-keywords/PassDemo.java",
+    "fixture": "docs/content/checks/oops/oops-java-keywords/PassDemo.java",
+    "filename": "PassDemo.java",
+    "main": "PassDemo"
+  },
+  {
+    "id": "retained/oops-java-keywords/Shapes.java",
+    "fixture": "docs/content/checks/oops/oops-java-keywords/Shapes.java",
+    "filename": "Shapes.java",
+    "main": "Shapes"
+  },
+  {
+    "id": "retained/oops-java-keywords/StaticDemo.java",
+    "fixture": "docs/content/checks/oops/oops-java-keywords/StaticDemo.java",
+    "filename": "StaticDemo.java",
+    "main": "StaticDemo"
+  },
+  {
+    "id": "retained/oops-pillars/C1.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/C1.java",
+    "filename": "C1.java",
+    "main": "C1",
+    "release": 25
+  },
+  {
+    "id": "retained/oops-pillars/E3.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/E3.java",
+    "filename": "E3.java",
+    "main": "E3",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-pillars/E4.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/E4.java",
+    "filename": "E4.java",
+    "main": "E4",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-pillars/E5.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/E5.java",
+    "filename": "E5.java",
+    "main": "E5",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-pillars/E6a.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/E6a.java",
+    "filename": "E6a.java",
+    "main": "E6a",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-pillars/E6b.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/E6b.java",
+    "filename": "E6b.java",
+    "main": "E6b",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-pillars/E7a.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/E7a.java",
+    "filename": "E7a.java",
+    "main": "E7a",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-pillars/E7b.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/E7b.java",
+    "filename": "E7b.java",
+    "main": "E7b",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-pillars/F1.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/F1.java",
+    "filename": "F1.java",
+    "main": "F1"
+  },
+  {
+    "id": "retained/oops-pillars/P1.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/P1.java",
+    "filename": "P1.java",
+    "main": "P1"
+  },
+  {
+    "id": "retained/oops-pillars/T2.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/T2.java",
+    "filename": "T2.java",
+    "main": "T2"
+  },
+  {
+    "id": "retained/oops-pillars/T3.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/T3.java",
+    "filename": "T3.java",
+    "main": "T3"
+  },
+  {
+    "id": "retained/oops-pillars/T4.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/T4.java",
+    "filename": "T4.java",
+    "main": "T4"
+  },
+  {
+    "id": "retained/oops-pillars/T5.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/T5.java",
+    "filename": "T5.java",
+    "main": "T5"
+  },
+  {
+    "id": "retained/oops-pillars/T7.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/T7.java",
+    "filename": "T7.java",
+    "main": "T7"
+  },
+  {
+    "id": "retained/oops-pillars/T7c.java",
+    "fixture": "docs/content/checks/oops/oops-pillars/T7c.java",
+    "filename": "T7c.java",
+    "main": "T7c"
+  },
+  {
+    "id": "retained/oops-polymorphism/E1.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/E1.java",
+    "filename": "E1.java",
+    "main": "E1",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-polymorphism/E2a.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/E2a.java",
+    "filename": "E2a.java",
+    "main": "E2a",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-polymorphism/E2b.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/E2b.java",
+    "filename": "E2b.java",
+    "main": "E2b",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-polymorphism/E2c.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/E2c.java",
+    "filename": "E2c.java",
+    "main": "E2c",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-polymorphism/E6.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/E6.java",
+    "filename": "E6.java",
+    "main": "E6",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-polymorphism/T1.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/T1.java",
+    "filename": "T1.java",
+    "main": "T1"
+  },
+  {
+    "id": "retained/oops-polymorphism/T2.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/T2.java",
+    "filename": "T2.java",
+    "main": "T2"
+  },
+  {
+    "id": "retained/oops-polymorphism/T3.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/T3.java",
+    "filename": "T3.java",
+    "main": "T3"
+  },
+  {
+    "id": "retained/oops-polymorphism/T4.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/T4.java",
+    "filename": "T4.java",
+    "main": "T4"
+  },
+  {
+    "id": "retained/oops-polymorphism/T5.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/T5.java",
+    "filename": "T5.java",
+    "main": "T5",
+    "runtimeError": "ClassCastException"
+  },
+  {
+    "id": "retained/oops-polymorphism/T6.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/T6.java",
+    "filename": "T6.java",
+    "main": "T6"
+  },
+  {
+    "id": "retained/oops-polymorphism/T7.java",
+    "fixture": "docs/content/checks/oops/oops-polymorphism/T7.java",
+    "filename": "T7.java",
+    "main": "T7"
+  },
+  {
+    "id": "retained/oops-relationships/a/Main.java",
+    "fixture": "docs/content/checks/oops/oops-relationships/a/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-relationships/b/Main.java",
+    "fixture": "docs/content/checks/oops/oops-relationships/b/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  },
+  {
+    "id": "retained/oops-solid-principles/err/Err.java",
+    "fixture": "docs/content/checks/oops/oops-solid-principles/err/Err.java",
+    "filename": "Err.java",
+    "main": "Err",
+    "compileError": "error:"
+  },
+  {
+    "id": "retained/oops-solid-principles/Main.java",
+    "fixture": "docs/content/checks/oops/oops-solid-principles/Main.java",
+    "filename": "Main.java",
+    "main": "Main"
+  }
+]

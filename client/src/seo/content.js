@@ -196,61 +196,73 @@ export default {
   {
    "id": "oops-basics",
    "title": "Classes, Objects and Encapsulation",
-   "readMinutes": 9,
+   "readMinutes": 12,
    "description": "OOP means writing a program as small things that hold data and the actions on that data. In Java, a class is the plan and an object is one thing built from the…"
   },
   {
    "id": "oops-pillars",
    "title": "The Four Pillars and Inheritance",
-   "readMinutes": 10,
+   "readMinutes": 12,
    "description": "This section names the four pillars of OOP and goes deep on inheritance, where a class takes over the fields and methods of another class."
   },
   {
    "id": "oops-polymorphism",
    "title": "Polymorphism",
-   "readMinutes": 9,
+   "readMinutes": 11,
    "description": "Polymorphism means \"many forms\": the same method call can do different work. Java has two kinds. Overloading is settled by the compiler before the program…"
   },
   {
    "id": "oops-abstraction",
    "title": "Abstraction, Abstract Classes and Interfaces",
-   "readMinutes": 10,
+   "readMinutes": 11,
    "description": "Abstraction means showing a simple contract and hiding how it is done. In Java the main tools are the abstract class and the interface."
   },
   {
    "id": "oops-constructors",
    "title": "Constructors and Object Lifetime",
-   "readMinutes": 10,
-   "description": "A constructor is a special method that sets up a new object. Interviewers ask when the compiler adds one, how this and super link constructors together, in…"
+   "readMinutes": 11,
+   "description": "A constructor is a special declaration that initializes a new class instance; it is not a method and has no return type."
   },
   {
    "id": "oops-relationships",
    "title": "Relationships Between Classes",
-   "readMinutes": 9,
+   "readMinutes": 11,
    "description": "Classes work together, and the kind of link says who owns whom. \"Has-a\" means one object holds another: association, aggregation and composition."
   },
   {
    "id": "oops-java-keywords",
    "title": "Java Keywords and Object Behaviour",
-   "readMinutes": 10,
+   "readMinutes": 11,
    "description": "This section covers the Java words and rules that decide how an object behaves: static, final, how the values you hand to a method are passed, equals and…"
+  },
+  {
+   "id": "oops-generics",
+   "title": "Generics and Type-Safe Contracts",
+   "readMinutes": 7,
+   "description": "Generics let a class, interface or method describe the types it works with. A List<String> promises string elements; callers need fewer casts, and many…"
+  },
+  {
+   "id": "oops-exceptions-resources",
+   "title": "Exceptions and Resource Ownership",
+   "readMinutes": 7,
+   "description": "An object contract describes failure as well as success. A method might reject an invalid argument, fail while reading data, or need to close a resource after…"
   },
   {
    "id": "oops-solid-principles",
    "title": "SOLID Principles",
-   "readMinutes": 9,
+   "readMinutes": 10,
    "description": "SOLID is a set of five design principles for object-oriented code: single responsibility, open-closed, Liskov substitution, interface segregation and…"
   },
   {
    "id": "oops-design-patterns",
    "title": "Design Patterns",
-   "readMinutes": 10,
+   "readMinutes": 12,
    "description": "A design pattern is a named, reusable way to arrange classes to solve a problem that keeps coming up. Interviewers ask to see whether you can name the problem…"
   },
   {
    "id": "oops-interview-questions",
    "title": "Interview Questions and Common Mistakes",
-   "readMinutes": 8,
+   "readMinutes": 9,
    "description": "OOP questions come in clusters: abstract class against interface, overloading against overriding, == against equals, and whether Java passes by value."
   }
  ],

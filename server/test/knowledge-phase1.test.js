@@ -50,6 +50,7 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
       ['dbms', 'dbms-transactions', 'savepoints-and-transaction-error-handling'],
       ['os', 'os-virtual-memory', 'memory-mappings-allocation-and-page-fault-types'],
       ['cn', 'cn-transport-layer', 'tcp-message-framing-and-socket-lifecycle'],
+      ['oops', 'oops-generics', 'generic-classes-and-invariance'],
     ]) {
       const section = require(`../src/modules/notes/content/${subject}`).sections.find(s => s.id === sectionId);
       const original = chunkNoteSection(subject, subject, section);
@@ -202,7 +203,7 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
       ]);
     });
 
-    for (const subject of ['dbms', 'os', 'cn']) {
+    for (const subject of ['dbms', 'os', 'cn', 'oops']) {
       it(`re-syncs ${subject} notes and new topics once, then skips unchanged embeddings`, async (t) => {
         // Exercise real ingestion against disposable MongoDB, with no .env, Redis or paid AI calls.
         const embedder = require('../src/modules/knowledge/embedder');

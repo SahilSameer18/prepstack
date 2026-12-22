@@ -16,7 +16,7 @@ describe('generated SEO content', () => {
   });
   it('every notes section has a search description of 110 to 160 characters, and no two are the same', () => {
     const all = Object.values(sections).flat();
-    assert.equal(all.length, 64);
+    assert.equal(all.length, 66);
     for (const s of all) assert.ok(s.description.length >= DESCRIPTION_MIN && s.description.length <= DESCRIPTION_MAX, `${s.id}: ${s.description.length}`);
     assert.equal(new Set(all.map((s) => s.description)).size, all.length);
     assert.equal(new Set(all.map((s) => s.id)).size, all.length);

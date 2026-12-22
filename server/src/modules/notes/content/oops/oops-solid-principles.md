@@ -6,11 +6,11 @@ next: oops-design-patterns
 roadmapSteps: java-spring:java-language-basics, java-spring:spring-core-boot
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (accuracy and plain words); no second person did. Written from docs/content/source-notes/os-oops-phase1.md and oops-drafts.md. Java examples compiled and run with Java 27; files in docs/content/checks/oops/. Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
-SOLID is a set of five design principles (rules of thumb for how to arrange classes) for object-oriented code: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion. Interviewers ask for them to see whether you can build code that is easy to change. According to Wikipedia, Robert C. Martin introduced the basic principles in a 2000 paper and Michael Feathers coined the name SOLID around 2004. Some ideas are older.
+SOLID is a set of five design principles (rules of thumb for how to arrange classes) for object-oriented code: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion. Interviewers ask for them to see whether you can build code that is easy to change. Use them as questions about a concrete design, not a quiz about names or dates. A compiler can check signatures, but it cannot prove these design goals.
 
 After this section you can state each principle in one sentence, show a bad and a fixed Java example for it, and explain what the Square and Rectangle example breaks.
 
@@ -24,7 +24,7 @@ After this section you can state each principle in one sentence, show a bad and 
 
 ```java
 class BadInvoice {
-    double price = 100; int qty = 3;
+    double price = 100; int qty = 3; // Toy arithmetic, not a production money representation.
     double total() { return price * qty; }
     String printText() { return "Invoice total: " + total(); }  // two reasons to change
 }
@@ -41,9 +41,13 @@ Real output: `S bad : Invoice total: 300.0` and `S good: Invoice total: 300.0 | 
 
 **Failure:** Reading "one reason" as "one method per class". The rule counts reasons for change (actors), not methods. Splitting every method into its own class makes code harder to follow without helping.
 
+Follow-up question: Does one responsibility mean one method?
+
+Follow-up answer: No. Group behavior by its reason for change and actor. Splitting each method into another class can make the design harder to maintain.
+
 ## Topic: Open-closed
 
-**Definition:** Code should be open for extension (you can add new behaviour) and closed for modification (you do not edit code that already works). Bertrand Meyer named it in 1988; later it came to mean: depend on an interface (a list of methods a class promises to offer), then add new classes that implement it.
+**Definition:** Code should be open for extension (you can add new behaviour) and closed for modification (you do not edit code that already works). One way to support an expected extension is to depend on an interface and add compatible implementations. This does not forbid editing code to fix bugs or change requirements.
 
 **Why:** Each edit to tested code risks breaking it.
 
@@ -65,9 +69,13 @@ Real output: `O bad : triangle -> -1.0` and `O good: 19.14` (a rectangle 2 by 3,
 
 **Failure:** Thinking you must predict every future change. You cannot, so close the code against the kinds of change that actually happen. Advice: add the interface once a second variant appears.
 
+Follow-up question: Is changing existing code always forbidden?
+
+Follow-up answer: No. Close against a justified axis of extension, and still fix bugs or change requirements. Do not invent plugin abstractions for every imaginable future.
+
 ## Topic: Liskov substitution
 
-**Definition:** Code that works with a base class must keep working when given any subclass, without knowing which one it got. A subclass must behave like its parent, not just match its method names. Barbara Liskov introduced it in 1987.
+**Definition:** Code that works with a base class must keep working when given any subclass, without knowing which one it got. A subclass must behave like its parent, not just match its method names. This is behavioral substitutability: the client-visible promises matter as well as the type declaration.
 
 **Why:** If a subclass breaks the parent's promises, every piece of code that uses the parent must check which child it has. The promises are what a method demands before it runs and what it guarantees afterwards (called preconditions and postconditions); a subclass may not demand more or promise less.
 
@@ -90,6 +98,10 @@ static int resizeTo5by4(Rectangle r) { r.setWidth(5); r.setHeight(4); return r.a
 Real output: `L Rectangle: 20` and `L Square   : 16`. For the square, setting height to 4 also set the width to 4, so 4 times 4 is 16. The code compiles; the behaviour is wrong. A square is a rectangle in maths, but this `Square` does not behave like this `Rectangle`.
 
 **Failure:** Saying "it extends, so it is a subtype". Java checks only that the method shapes fit (names, types, access, exceptions), not that behaviour fits. The fix is a design change, for example both classes implement a read-only `Shape` and neither extends the other.
+
+Follow-up question: Does Java compilation prove the Rectangle/Square behavior is safe?
+
+Follow-up answer: No. The compiler checks types, not that width and height setters preserve the client's independent-dimension expectations. Behavioral tests need to express that promise.
 
 ## Topic: Interface segregation
 
@@ -116,11 +128,15 @@ Real output: calling `scan()` on `OldPrinter` gives `java.lang.UnsupportedOperat
 
 **Failure:** Splitting into one-method interfaces by habit. Split by what each user needs, not by method count (our advice).
 
+Follow-up question: Is every unsupported operation a design violation?
+
+Follow-up answer: Not automatically. A documented optional operation can be part of an honest contract. The problem is forcing clients to depend on capabilities they do not need or promises an implementation cannot honor.
+
 ## Topic: Dependency inversion
 
-**Definition:** The code that holds the main rules (high-level) should not depend on the code that does the detailed work (low-level, such as sending an email); both should depend on an abstraction (an interface). Passing the ready-made helper into a constructor (a special method that sets up a new object) is called constructor injection, one way to apply the principle.
+**Definition:** The code that holds the main rules (high-level) should not depend on the code that does the detailed work (low-level, such as sending an email); both should depend on an abstraction (an interface). Passing the ready-made helper into a constructor (a declaration that initializes a new object) is called constructor injection, one way to apply the principle.
 
-**Why:** If `OrderService` builds its own `EmailSender`, you cannot test it without sending email, and you cannot swap in SMS.
+**Why:** If `OrderService` builds its own `EmailSender`, replacing its sender for a unit test or another delivery method is harder. A construction boundary can supply the collaborator without a framework.
 
 **Example:** No framework is needed. The bad class fixes its helper with `new`; the fixed one receives any `MessageSender`.
 
@@ -142,6 +158,10 @@ new OrderService(new EmailSender()::send).place("book");                 // pass
 Real output: `new BadOrderService().place("book")` always prints `EMAIL: Order placed: book`. The fixed one prints `FAKE : Order placed: book` for the test and `EMAIL: Order placed: book` for the real sender.
 
 **Failure:** Calling any use of `new` a violation. In our view, plain data objects and `String` are fine; the principle is about replaceable collaborators.
+
+Follow-up question: Is constructor injection the same thing as dependency inversion?
+
+Follow-up answer: No. Injection supplies a collaborator. Dependency inversion concerns the direction of policy dependencies and who owns the abstraction; passing a concrete helper alone does not establish it.
 
 ## Questions
 
@@ -168,14 +188,14 @@ Make one interface, give each type its own class, and let the caller use the int
 
 ## Quiz
 
-### According to Wikipedia, who coined the name SOLID, around 2004?
+### A class changes for both billing policy and report formatting. Which is a useful single-responsibility improvement?
 
-- [x] Michael Feathers
-- [ ] Robert Cecil Martin
-- [ ] Bertrand Meyer
-- [ ] Barbara Liskov
+- [x] Separate those responsibilities where their change reasons differ
+- [ ] Put every method into its own class
+- [ ] Make every field public
+- [ ] Replace all classes with static fields
 
-Explanation: Martin introduced the principles in a 2000 paper. Feathers coined the acronym around 2004.
+Explanation: Single responsibility separates reasons for change, not merely method counts.
 
 ### A method sets width 5 and height 4 and expects an area of 20. It gets 20 for a `Rectangle` and 16 for a `Square` that extends it. Which principle does this break?
 

@@ -36,6 +36,20 @@ const claims = byId(register.claims);
 const topics = new Map();
 let topicCount = 0;
 const additions = register.contentAdditions || [];
+// Approved new lessons extend the frozen baseline; they must never replace it.
+const sectionAdditions = register.sectionAdditions || [];
+const baselineSectionIds = new Set(baseline.sectionManifests.map(section => section.id));
+unique(sectionAdditions.map(section => section.sectionId), 'approved section additions');
+for (const addition of sectionAdditions) {
+  assert.ok(!baselineSectionIds.has(addition.sectionId), 'Existing section cannot be recorded as new');
+  const section = register.sections.find(section => section.sectionId === addition.sectionId);
+  assert.ok(section && section.subjectSlug === addition.subjectSlug, 'Invalid added section identity');
+  assert.ok(addition.approval && addition.reason, 'Section addition needs explicit approval and scope');
+  exists(addition.evidence);
+}
+assert.deepEqual(register.sections.map(section => section.sectionId).sort(),
+  [...baselineSectionIds, ...sectionAdditions.map(section => section.sectionId)].sort(),
+  'Original sections must remain and additions must be authorized');
 unique(additions.map(topic => topic.canonicalTopicId), 'approved topic additions');
 unique(topicCatalog.sections.flatMap(section => section.topics.map(topic => topic.id)), 'canonical topic IDs');
 for (const addition of additions) {
@@ -118,7 +132,7 @@ for (const subject of baseline.notes) {
   }
 }
 assert.equal(register.batches.length, baseline.notes.length, 'Unexpected batch count');
-assert.equal(register.sections.length, baseline.notes.reduce((n, subject) => n + subject.sections, 0), 'Unexpected sections');
+assert.equal(register.sections.length, baseline.notes.reduce((n, subject) => n + subject.sections, 0) + sectionAdditions.length, 'Unexpected sections');
 unique([...topics.values()].map(topic => topic.canonicalTopicId), 'registered canonical topic IDs');
 assert.equal(topicCount, baseline.notes.reduce((n, subject) => n + subject.topics, 0) + additions.length, 'Unexpected topic total');
 assert.equal(topicCount, canonicalTopics.size, 'Unregistered canonical topics');

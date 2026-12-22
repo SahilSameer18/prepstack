@@ -24,7 +24,11 @@ describe('Shared content identity and prerequisites', () => {
     assert.equal(catalog.legacyChunks.size, 426);
     const chunkIds = new Set(buildChunks().map(chunk => chunk.chunkId));
     for (const alias of catalog.legacyChunks.keys()) assert.ok(chunkIds.has(alias), `Unknown knowledge alias: ${alias}`);
-    assert.equal(topicCatalog.sections.length, 64);
+    assert.equal(topicCatalog.sections.length, 66);
+    const currentIds = new Set(topicCatalog.sections.map(section => section.id));
+    for (const section of baseline.sectionManifests) assert.ok(currentIds.has(section.id));
+    assert.deepEqual(register.sectionAdditions.map(section => section.sectionId).sort(),
+      ['oops-exceptions-resources', 'oops-generics']);
     assert.equal([...catalog.activities.values()].filter(a => a.kind === 'roadmap-step').length, 83);
     for (const section of topicCatalog.sections) {
       const current = require(`../src/modules/notes/content/${section.subject}`).sections.find(s => s.id === section.id);

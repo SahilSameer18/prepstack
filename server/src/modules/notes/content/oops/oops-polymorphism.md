@@ -6,7 +6,7 @@ next: oops-abstraction
 roadmapSteps: java-spring:java-language-basics
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (accuracy and plain words); no second person did. Written from docs/content/source-notes/os-oops-phase1.md and oops-drafts.md. Java examples compiled and run with Java 27; files in docs/content/checks/oops/. Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
@@ -33,6 +33,10 @@ The three calls printed `3`, `3.5` and `6`.
 
 **Failure:** Probe: can you add `String get(int a)` next to `int get(int a)`? No. The compiler says `method get(int) is already defined in class`, because only the return type differs. Overloading is also not "runtime polymorphism": which overload runs is fixed before the program starts.
 
+Follow-up question: Can runtime dispatch choose a different overload signature?
+
+Follow-up answer: No. The compiler selects a signature first. If that signature denotes an overridable instance method, runtime dispatch then selects its implementation for the receiver.
+
 ## Topic: Overriding and its rules
 
 **Definition:** Overriding means a subclass gives its own body to an inherited instance method (an ordinary method that belongs to each object, not marked `static`). Inside the new body, `super.name()` runs the parent's version.
@@ -40,7 +44,7 @@ The three calls printed `3`, `3.5` and `6`.
 **Why:** Code written for the superclass keeps working when it is given a subclass object, because the rules below keep the override compatible:
 
 - The name and parameter types are the same.
-- A `void` or primitive (`int`, `double`...) return type stays exactly the same. A method that returns a class type may return a subclass of it (a covariant return, meaning a more specific type).
+- A `void` or primitive (`int`, `double`...) return type stays exactly the same. A reference return type may be replaced by a compatible more-specific reference type (covariant return); this includes interfaces and arrays, not only classes. Generic signatures have additional substitutability rules.
 - The access cannot be weaker (`public` is the widest; a `public` method cannot become package-private).
 - It may throw only the same checked exceptions (errors the compiler forces you to handle) or narrower ones, never new or broader ones.
 - A `final` method cannot be overridden, and a `static` method can only be hidden (see the static topic below).
@@ -62,6 +66,10 @@ With `Animal a = new Dog();`, `a.make()` made a `Dog` and `a.name()` printed `do
 
 **Failure:** Probe: `Dog` has `name(String x)` and `Animal` has `name()`. Is that an override? No, it is an overload, and the superclass method stays untouched.
 
+Follow-up question: Can an override return an interface subtype or an array subtype?
+
+Follow-up answer: Reference-return covariance is not limited to ordinary classes. It must satisfy return-type substitutability; primitive and void returns do not use that rule.
+
 ## Topic: Dynamic method dispatch and hidden fields
 
 **Definition:** Dynamic method dispatch (also called virtual method invocation) means that for an instance method that can be overridden (not `private`, not called with `super.`), the version that runs is chosen when the program runs, from the real class of the object, not from the type of the variable. A subclass field with the same name as a superclass field hides it (both exist; you reach one or the other), and a field is looked up by the type of the variable.
@@ -77,14 +85,18 @@ class Dog extends Animal {
     @Override String sound() { return "woof"; }
 }
 Animal a = new Dog();
-a.sound();        // woof
-a.type;           // animal
-((Dog) a).type;   // dog
+System.out.println(a.sound());        // woof
+System.out.println(a.type);           // animal
+System.out.println(((Dog) a).type);   // dog
 ```
 
 The three lines printed `woof`, `animal` and `dog`.
 
 **Failure:** Probe: `a.type` on an `Animal a = new Dog();`: does it give `dog`? No, it gives `animal`. Only instance methods follow the object; fields and `static` methods follow the variable's type.
+
+Follow-up question: Will a getter and a field with the same conceptual value behave alike through a parent reference?
+
+Follow-up answer: Not necessarily. A field access uses the declared qualifying type; an overridable getter can dispatch to the child implementation. Avoid hiding fields merely to change a property.
 
 ## Topic: Static methods are hidden, not overridden
 
@@ -98,17 +110,21 @@ The three lines printed `woof`, `animal` and `dog`.
 class Animal { static String kind() { return "animal"; } }
 class Dog extends Animal { static String kind() { return "dog"; } }
 Animal a = new Dog();
-a.kind();      // animal
-Dog.kind();    // dog
+System.out.println(a.kind());      // animal
+System.out.println(Dog.kind());    // dog
 ```
 
 It printed `animal` and `dog`. Writing `void info()` in `Dog` over an inherited `static void info()` gives `overridden method is static`.
 
 **Failure:** Probe: `a.kind()` is called through an `Animal` variable that holds a `Dog`. Which class's method runs? `Animal`'s. It looks like overriding only until you call it through a parent variable.
 
+Follow-up question: What if the qualifying variable is null?
+
+Follow-up answer: Static selection still uses its compile-time type, so it does not dispatch on or dereference the receiver. Use the declaring class name to make that clear.
+
 ## Topic: Upcasting, downcasting and ClassCastException
 
-**Definition:** Upcasting means treating a subclass object as its superclass type, for example `Animal a = new Dog();`. It needs no cast. Downcasting means going back to the subclass with an explicit cast, `(Dog) a`. The compiler allows it when the types are related (casting `(Dog) "text"` is a compile error). At run time Java checks the real class and throws a ClassCastException (an error for a cast that does not fit) if the object is not that type. `instanceof` answers whether an object is of a type.
+**Definition:** Upcasting means treating a subclass object as its superclass type, for example `Animal a = new Dog();`. It needs no cast. Downcasting means going back to the subclass with an explicit cast, `(Dog) a`. The compiler checks casting compatibility; unrelated final classes such as Dog and String cannot be cast directly to each other. Interfaces and generic types have additional rules. At run time Java checks the real class and throws a ClassCastException (an error for a cast that does not fit) if the object is not that type. `instanceof` answers whether an object is of a type.
 
 **Why:** A superclass variable only offers the superclass's methods. A downcast is how you reach a subclass method, such as `bark()`.
 
@@ -125,7 +141,11 @@ Dog bad = (Dog) c;                      // throws
 
 The run printed `woof` and `false`; the last cast threw `ClassCastException: class Cat cannot be cast to class Dog`.
 
-**Failure:** Probe: after `(Dog) a`, did the object change? No; the cast only changes how the compiler sees the variable. An `instanceof` check before the cast avoids the exception.
+**Failure:** Probe: after `(Dog) a`, did the object change? No; the cast only changes how the compiler sees the variable. An instanceof pattern can test and bind in one step, such as if (a instanceof Dog dog). null does not match instanceof; casting null to a reference type yields null rather than a ClassCastException.
+
+Follow-up question: Does a successful cast copy or transform the object?
+
+Follow-up answer: No. It checks whether an existing reference can be viewed as the requested type. Casting null to a reference type yields null; it does not create an instance.
 
 ## Topic: Overload resolution surprises
 
@@ -157,6 +177,10 @@ With `show(String)` and `show(Integer)` side by side, `show(null)` fails with `r
 
 **Failure:** Probe: `greet(a)` where `a` holds a `Dog`: which method runs? `greet(Animal)`, because overloads are chosen from the variable's type. Overriding looks at the object; overloading does not.
 
+Follow-up question: Why does int choose long before Integer in the shown overloads?
+
+Follow-up answer: The compiler first considers applicable fixed-arity methods without boxing. Widening to long works in that phase; boxing is considered later if needed.
+
 ## Questions
 
 ### What is the difference between overloading and overriding?
@@ -169,7 +193,7 @@ No. The compiler picks an overload from the number and types of the arguments. T
 
 ### What are the main rules for overriding a method?
 
-Same name and parameters; access not weaker; no new checked exceptions. Also, the return type is the same, or a subclass for class types.
+Same name and parameters; access not weaker; no new checked exceptions. A primitive or void return stays the same; reference returns can be compatible more-specific types. Generic declarations need their additional signature rules.
 
 ### Why does `greet(a)` run the `Animal` version even when `a` holds a `Dog`?
 

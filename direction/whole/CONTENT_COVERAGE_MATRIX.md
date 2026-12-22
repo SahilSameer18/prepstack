@@ -1,9 +1,9 @@
 # Content Coverage Matrix
 
 The [Phase 0 inventory](../../docs/research/data/phase-0-baseline.json) records the historical baseline of 64 sections, 426 topics, 320 quiz questions and per-section checksums at revision `ce533ae`. The [baseline report](../../docs/research/PHASE_0_BASELINE.md) explains counts, source spot checks and remaining review work.
-Version 3.4 | Phases 3.1 DBMS, 3.2 OS and 3.3 CN technically self-checked; independent review pending
+Version 3.5 | Phases 3.1 DBMS, 3.2 OS, 3.3 CN and 3.4 Java OOP technically self-checked; independent review pending
 
-Current inventory: 64 sections, 451 topics, 320 quiz questions and 127 diagrams. DBMS has 76 topics (68 + 8 additions), OS 84 (76 + 8), and CN 70 (61 + 9). All 25 additions are authorized and registered. OOP/HLD retain their original content. See [DBMS](../../docs/content/source-notes/dbms-phase31.md), [OS](../../docs/content/source-notes/os-phase32.md) and [CN](../../docs/content/source-notes/cn-phase33.md) source/depth records.
+Current inventory: 66 sections, 461 topics, 330 quiz questions and 127 diagrams. DBMS has 76 topics (68 + 8 additions), OS 84 (76 + 8), CN 70 (61 + 9), and Java OOP 76 (66 + 10). All 35 topic additions and two new OOP sections are authorized and registered; all original topic identities and quiz answer positions remain. HLD retains its original content. See [DBMS](../../docs/content/source-notes/dbms-phase31.md), [OS](../../docs/content/source-notes/os-phase32.md), [CN](../../docs/content/source-notes/cn-phase33.md) and [OOP](../../docs/content/source-notes/oops-phase34.md) source/depth records.
 
 The [content register](../../docs/content/CONTENT_REGISTER.json) tracks every current CS Notes topic, its source snapshot, pending verification and active corrections. This matrix keeps domain scope and upgrade targets. Phase 1 established governance; it did not complete the technical checks or rewrite all 426 topics. Java is the owner-approved first DSA language; independent review remains pending because no reviewers are available.
 
@@ -14,7 +14,7 @@ Status key: E = existing observed; P = proposed/planned; V = verification pendin
 | OS | 11 / 76 baseline; 84 current | precision, Linux internals, practical diagnosis | Technical self-check complete; human review/release pending |
 | DBMS | 10 / 68 baseline; 76 current | isolation, query plans, recovery, practical SQL | Technical self-check complete; human review/release pending |
 | CN | 10 / 61 baseline; 70 current | protocol precision, troubleshooting | Technical self-check complete; human review/release pending |
-| OOP | 10 / 66 | Java semantics, invariants, applied design | E/V |
+| OOP | 10 / 66 baseline; 12 / 76 current | Java semantics, invariants, applied design | Technical self-check complete; human review/release pending |
 | HLD | 23 / 155; 12 cases | failure reasoning, delivery, defense | E/V |
 | DSA | five sheets; 13 roadmap steps | 34 planned lessons, correctness, transfer | E/P/V |
 | SQL | eight topics in DBMS | 14 modules, 25 initial exercises | E/P/V |
@@ -140,7 +140,7 @@ Individual DBMS/CN/OOP/HLD counts in the earlier package were not independently 
 - HLD: Raft current-term commit restriction; majority intersection insufficient alone; scaling can reduce queue latency; Bloom assumptions; hash skew; ISR durability/election; retry counts/budgets examples; request ID not sufficient for idempotency; write-through partial failure; Dynamo availability conditional; consistent hashing assumptions; stateless draining; time-based vs request-based SLO.
 
 ## Required next evidence
-For each current topic (451 after Phase 3.3), maintain stable topic/claim rows with exact location, existing text, source section, severity, proposed correction, execution evidence, reviewer, version and disposition. Current section-level inventory is not a complete claim ledger. Reconcile counts and every question/diagram/quiz with baseline. See governance and module plans for targets.
+For each current topic (461 after Phase 3.4), maintain stable topic/claim rows with exact location, existing text, source section, severity, proposed correction, execution evidence, reviewer, version and disposition. Current section-level inventory is not a complete claim ledger. Reconcile counts and every question/diagram/quiz with baseline. See governance and module plans for targets.
 
 ## Flagship capability inventory (historical, refresh at Phase 0)
 | Area | Existing observed or documented | Upgrade / verification queue |
