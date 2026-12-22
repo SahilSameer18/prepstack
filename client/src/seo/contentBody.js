@@ -19,7 +19,7 @@ export default {
    },
    "os-processes": {
     "overview": [
-     "A process is a program that is running. The OS (operating system, the main software that runs the computer) keeps a record for each process and switches the CPU (the chip that runs instructions) between processes many times a second. Questions cover states, the process control block (PCB, that record), the context switch, fork and exec (make a process, swap its program), zombie and orphan processes (leftover finished children), and copy-on-write (copy memory only when changed). Example numbers are made up.",
+     "A process is a program that is running. The OS (operating system, the main software that runs the computer) keeps a record for each process and switches the CPU (the chip that runs instructions) between processes many times a second. Questions cover states, the process control block (PCB, that record), the context switch, fork and exec (make a process, swap its program), zombies (finished children awaiting collection) and orphans (children whose parent exited), and copy-on-write (copy memory only when changed). Example numbers are made up.",
      "After this section you can explain each of these, draw the state diagram, and work out how many processes a chain of fork calls creates."
     ],
     "topics": [
@@ -34,7 +34,7 @@ export default {
    },
    "os-threads": {
     "overview": [
-     "A thread is one line of execution inside a process (a running program). Threads in one process share its memory, so they cooperate easily but can corrupt shared data. Questions here cover how a thread differs from a process, why threads are cheaper, how user and kernel threads relate (the kernel is the core of the operating system), what a thread pool is, and why shared data needs locks (a lock lets only one thread use a piece of data at a time).",
+     "A thread is one line of execution inside a process (a running program). Threads in one process share its memory, so they cooperate easily but can corrupt shared data. Questions here cover how a thread differs from a process, where thread reuse can reduce overhead, how user and kernel threads relate (the kernel is the core of the operating system), what a thread pool is, and why shared data needs locks (a lock lets only one thread use a piece of data at a time).",
      "After this section you can list what threads share and what they keep private, name the three threading models, state how Linux threads work, and show a lost update with real numbers."
     ],
     "topics": [
@@ -44,6 +44,7 @@ export default {
      "Linux threads",
      "Thread pools",
      "Thread safety and shared data",
+     "False sharing and cache locality",
      "Multithreading against multitasking"
     ]
    },
@@ -58,7 +59,9 @@ export default {
      "Producer-consumer, the standard IPC example",
      "Pipes and named pipes (FIFO)",
      "Sockets and signals",
-     "Direct and indirect communication, blocking and non-blocking"
+     "Direct and indirect communication, blocking and non-blocking",
+     "Non-blocking I/O and partial transfers",
+     "Readiness with select, poll and epoll"
     ]
    },
    "os-cpu-scheduling": {
@@ -71,6 +74,7 @@ export default {
      "Shortest job first (SJF) and shortest remaining time first (SRTF)",
      "Round robin (RR) and the time quantum",
      "Priority scheduling, starvation and aging",
+     "Priority inversion and inheritance",
      "Multilevel queue and multilevel feedback queue",
      "Multiprocessor scheduling and Linux"
     ]
@@ -83,6 +87,7 @@ export default {
      "Race condition",
      "The critical section and its three requirements",
      "Peterson's solution",
+     "Atomics, memory ordering and futexes",
      "Locks, mutex, spinlock and blocking locks",
      "Semaphores",
      "Monitors and condition variables",
@@ -121,13 +126,14 @@ export default {
    },
    "os-virtual-memory": {
     "overview": [
-     "Virtual memory means the memory a program thinks it has is not the same as the real memory (RAM, the computer's fast working memory) in the machine. Only the pages (equal-sized program pieces) in use stay in RAM; the rest stay on disk. Interviewers ask about page faults (using a page that is not in RAM), page replacement (choosing which page to remove), Belady's anomaly (more memory making things worse) and thrashing (spending all the time moving pages).",
+     "Virtual memory means the memory a program thinks it has is not the same as the real memory (RAM, the computer's fast working memory) in the machine. Pages (equal-sized parts of virtual memory) may be resident in RAM, backed by a file or swap, or not yet physically allocated. Interviewers ask about page faults (using a page that is not in RAM), page replacement (choosing which page to remove), Belady's anomaly (more memory making things worse) and thrashing (spending all the time moving pages).",
      "After this section you can explain demand paging, walk through a page fault, count faults for FIFO, LRU and optimal, and explain Belady's anomaly and thrashing. Example numbers are made up unless a source is named."
     ],
     "topics": [
      "Virtual memory and demand paging",
      "Valid bit, page fault steps and their cost",
      "Copy-on-write",
+     "Memory mappings, allocation and page-fault types",
      "FIFO, LRU and optimal replacement",
      "Belady's anomaly",
      "Approximating LRU (second chance and clock)",
@@ -160,6 +166,8 @@ export default {
      "Security: threats and defences",
      "Protection: rings, domains and the access matrix",
      "Virtual machines and hypervisors",
+     "Namespaces, cgroups and containers",
+     "Diagnosing CPU, memory and descriptor pressure",
      "Cross-topic questions: where each answer lives"
     ]
    }

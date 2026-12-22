@@ -46,11 +46,16 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
   });
 
   it('retains legacy topic aliases when a lesson gains topics or changes their order', () => {
-    const section = require('../src/modules/notes/content/dbms').sections.find(s => s.id === 'dbms-transactions');
-    const original = chunkNoteSection('dbms', 'DBMS', section);
-    const reordered = chunkNoteSection('dbms', 'DBMS', { ...section, topics: [...section.topics].reverse() });
-    assert.deepEqual(original.map(c => [c.title, c.chunkId]).sort(), reordered.map(c => [c.title, c.chunkId]).sort());
-    assert.ok(original.some(c => c.chunkId === 'topic:dbms-transactions/savepoints-and-transaction-error-handling'));
+    for (const [subject, sectionId, addition] of [
+      ['dbms', 'dbms-transactions', 'savepoints-and-transaction-error-handling'],
+      ['os', 'os-virtual-memory', 'memory-mappings-allocation-and-page-fault-types'],
+    ]) {
+      const section = require(`../src/modules/notes/content/${subject}`).sections.find(s => s.id === sectionId);
+      const original = chunkNoteSection(subject, subject, section);
+      const reordered = chunkNoteSection(subject, subject, { ...section, topics: [...section.topics].reverse() });
+      assert.deepEqual(original.map(c => [c.title, c.chunkId]).sort(), reordered.map(c => [c.title, c.chunkId]).sort());
+      assert.ok(original.some(c => c.chunkId === `topic:${sectionId}/${addition}`));
+    }
     const synthetic = chunkNoteSection('example', 'Example', { id: 'synthetic', topics: [{ name: 'First topic' }] });
     assert.equal(synthetic[0].chunkId, 'synthetic#first-topic-0');
   });
@@ -196,39 +201,41 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
       ]);
     });
 
-    it('re-syncs revised notes and new topics once, then skips unchanged embeddings', async (t) => {
-      // Exercise real ingestion against disposable MongoDB, with no .env, Redis or paid AI calls.
-      const embedder = require('../src/modules/knowledge/embedder');
-      t.mock.method(require('dotenv'), 'config', () => ({}));
-      t.mock.method(require('../src/shared/config/redis'), 'getRedis', () => null);
-      const embedding = t.mock.method(embedder, 'embedDocument', async () => unitVec(0));
-      const seedPath = require.resolve('../scripts/seedKnowledge');
-      delete require.cache[seedPath];
-      t.after(() => { delete require.cache[seedPath]; });
-      const { seedKnowledge } = require(seedPath);
-      const desired = buildChunks({ embeddingModel: embedder.getModel(), embeddingDims: embedder.getDims() });
-      await KnowledgeChunk.deleteMany({});
-      await KnowledgeChunk.insertMany(desired.map(chunk => ({ ...chunk, embedding: unitVec(0) })));
-      const revised = desired.find(chunk => chunk.subject === 'dbms' && !chunk.chunkId.startsWith('topic:'));
-      const added = desired.find(chunk => chunk.chunkId.startsWith('topic:dbms-'));
-      await KnowledgeChunk.updateOne({ chunkId: revised.chunkId }, { $set: { text: 'Stale DBMS note', embedKey: 'stale' } });
-      await KnowledgeChunk.deleteOne({ chunkId: added.chunkId });
+    for (const subject of ['dbms', 'os']) {
+      it(`re-syncs ${subject} notes and new topics once, then skips unchanged embeddings`, async (t) => {
+        // Exercise real ingestion against disposable MongoDB, with no .env, Redis or paid AI calls.
+        const embedder = require('../src/modules/knowledge/embedder');
+        t.mock.method(require('dotenv'), 'config', () => ({}));
+        t.mock.method(require('../src/shared/config/redis'), 'getRedis', () => null);
+        const embedding = t.mock.method(embedder, 'embedDocument', async () => unitVec(0));
+        const seedPath = require.resolve('../scripts/seedKnowledge');
+        delete require.cache[seedPath];
+        t.after(() => { delete require.cache[seedPath]; });
+        const { seedKnowledge } = require(seedPath);
+        const desired = buildChunks({ embeddingModel: embedder.getModel(), embeddingDims: embedder.getDims() });
+        await KnowledgeChunk.deleteMany({});
+        await KnowledgeChunk.insertMany(desired.map(chunk => ({ ...chunk, embedding: unitVec(0) })));
+        const revised = desired.find(chunk => chunk.subject === subject && !chunk.chunkId.startsWith('topic:'));
+        const added = desired.find(chunk => chunk.chunkId.startsWith(`topic:${subject}-`));
+        await KnowledgeChunk.updateOne({ chunkId: revised.chunkId }, { $set: { text: 'Stale subject note', embedKey: 'stale' } });
+        await KnowledgeChunk.deleteOne({ chunkId: added.chunkId });
 
-      const preview = await seedKnowledge({ dryRun: true });
-      assert.equal(preview.toEmbed, 2);
-      assert.equal(embedding.mock.callCount(), 0);
-      const synced = await seedKnowledge({ dryRun: false, max: 0, paceMs: 0 });
-      assert.equal(synced.embedded, 2);
-      assert.equal(embedding.mock.callCount(), 2);
-      assert.equal((await KnowledgeChunk.findOne({ chunkId: revised.chunkId }).lean()).text, revised.text);
-      assert.equal((await KnowledgeChunk.findOne({ chunkId: added.chunkId }).lean()).text, added.text);
-      assert.equal(await KnowledgeChunk.countDocuments(), desired.length);
-      const meta = await KnowledgeMeta.findOne({ key: 'corpus' }).lean();
-      assert.equal(meta.corpusVersion, computeCorpusVersion(desired.map(chunk => chunk.embedKey)));
-      const replay = await seedKnowledge({ dryRun: false, max: 0, paceMs: 0 });
-      assert.equal(replay.embedded, 0);
-      assert.equal(embedding.mock.callCount(), 2);
-    });
+        const preview = await seedKnowledge({ dryRun: true });
+        assert.equal(preview.toEmbed, 2);
+        assert.equal(embedding.mock.callCount(), 0);
+        const synced = await seedKnowledge({ dryRun: false, max: 0, paceMs: 0 });
+        assert.equal(synced.embedded, 2);
+        assert.equal(embedding.mock.callCount(), 2);
+        assert.equal((await KnowledgeChunk.findOne({ chunkId: revised.chunkId }).lean()).text, revised.text);
+        assert.equal((await KnowledgeChunk.findOne({ chunkId: added.chunkId }).lean()).text, added.text);
+        assert.equal(await KnowledgeChunk.countDocuments(), desired.length);
+        const meta = await KnowledgeMeta.findOne({ key: 'corpus' }).lean();
+        assert.equal(meta.corpusVersion, computeCorpusVersion(desired.map(chunk => chunk.embedKey)));
+        const replay = await seedKnowledge({ dryRun: false, max: 0, paceMs: 0 });
+        assert.equal(replay.embedded, 0);
+        assert.equal(embedding.mock.callCount(), 2);
+      });
+    }
 
     it('matches Atlas (1 + cosine) / 2 scale and filters out mismatched models', async () => {
       const q = unitVec(0);

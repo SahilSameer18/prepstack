@@ -1,0 +1,71 @@
+Runtime: Linux 6.6.87.2-microsoft-standard-WSL2; Python 3.14.11; ('musl', '1')
+Synthetic scratch: /var/tmp/prepstack-os-u9qyfqbf
+PASS [Linux] POSIX/C11 example compiles cleanly: (0, '')
+PASS [Linux] compiled thread example exits successfully: 0
+PASS [C] atomic counter preserves both workers' increments
+PASS [C] threads report the same getpid
+PASS [C] kernel task IDs differ
+PASS [C] errno is per-thread
+PASS [C] another thread can access a live stack object by pointer
+PASS [C] condition predicate publishes the protected payload
+PASS [C] empty semaphore trywait reports EAGAIN
+PASS [C] post then wait consumes one permit
+PASS [C] counting API does not enforce a binary cap
+PASS [C] PI is an explicit mutex protocol
+PASS [C] futex checks the expected value before sleeping
+PASS [C] futex wake with no waiters returns zero
+C_SUMMARY 12
+PASS [Linux] real futex syscall appears in trace: True
+PASS [Linux] complete process example found: 1
+PASS [Linux] fork-exec compiles: (0, '')
+PASS [Linux] fork-exec status: 0
+PASS [Linux] wc receives both input lines: '2'
+PASS [Linux] exec-error compiles: (0, '')
+PASS [Linux] exec-error status: 127
+PASS [Linux] child private write is visible in its own result: b'Carent'
+PASS [Linux] parent private data remains unchanged: b'parent'
+PASS [Linux] child is waitable: 48
+PASS [Linux] unreaped terminated child is a zombie: 'Z'
+PASS [Linux] waitpid returns the child PID: 48
+PASS [Linux] wait status is decoded separately: (True, 7)
+PASS [Linux] reaped child entry disappears: False
+PASS [Linux] exec replaces the image without changing PID: (0, 2, 1)
+OBSERVED pipe capacity=65536; PIPE_BUF=4096
+PASS [Linux] capacity is queried, not assumed: True
+PASS [Linux] read can return fewer bytes than requested: b'abc'
+PASS [Linux] duplicate writer prevents EOF on empty nonblocking pipe: 11
+PASS [Linux] last writer closed produces EOF: b''
+PASS [Linux] large nonblocking write can be partial: True
+PASS [Linux] full nonblocking pipe reports EAGAIN: 11
+PASS [Linux] epoll initial readiness, edge=False: True
+PASS [Linux] consume only one byte: b'a'
+PASS [Linux] undrained readiness, edge=False: True
+PASS [Linux] remaining bytes still exist: b'bc'
+PASS [Linux] drained pipe reports EAGAIN: 11
+PASS [Linux] new input is reported: True
+PASS [Linux] epoll initial readiness, edge=True: True
+PASS [Linux] consume only one byte: b'a'
+PASS [Linux] undrained readiness, edge=True: False
+PASS [Linux] remaining bytes still exist: b'bc'
+PASS [Linux] drained pipe reports EAGAIN: 11
+PASS [Linux] new input is reported: True
+PASS [Linux] UNIX socket pair needs no IP/port: b'local'
+PASS [Linux] hard link shares inode: 5448
+PASS [Linux] first descriptor advances offset: b'ab'
+PASS [Linux] dup shares that offset: b'cd'
+PASS [Linux] symlink to removed name dangles: (True, False)
+PASS [Linux] unlinked open file remains readable: b'ef'
+PASS [Linux] unlinked open file has zero hard links: 0
+PASS [Linux] MAP_PRIVATE write leaves backing file unchanged: b'original'
+PASS [Linux] shared mapping is visible through file read: b'Sriginal'
+PASS [Linux] first anonymous writes can cause minor faults: True
+OBSERVED page size=4096; minor-fault delta=20; not a fixed fault-count or performance guarantee
+PASS [Linux] umask removes group/other permissions: 384
+PASS [Linux] unprivileged child cannot read mode-600 file: True
+PASS [Linux] descriptor exhaustion is EMFILE, not disk-full: 24
+PASS [Linux] owned process status exposes virtual/resident fields: True
+PASS [Linux] owned descriptor directory is readable: True
+PASS [Linux] child UTS namespace can change its hostname: (0, 'prepstack-os-check')
+PASS [Linux] parent hostname remains unchanged: 'ASUSTUF'
+OBSERVED cgroup membership (read-only): 0::/
+SUMMARY {"checks": 64, "passed": 64, "limits": "No storage power-loss, OOM kill, native-hardware benchmark, full container security certification or real-time latency test. Finite executions do not prove concurrency correctness."}

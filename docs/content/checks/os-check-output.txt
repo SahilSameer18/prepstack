@@ -1,0 +1,96 @@
+
+=== CPU scheduling example A: P1 burst 24, P2 burst 3, P3 burst 3, all arrive at 0 (convoy effect) ===
+FCFS order P1,P2,P3 finish {'P1': 24, 'P2': 27, 'P3': 30} waiting {'P1': 0, 'P2': 24, 'P3': 27} avg wait 17.0 turnaround {'P1': 24, 'P2': 27, 'P3': 30} avg turnaround 27.0
+FCFS order P2,P3,P1 finish {'P2': 3, 'P3': 6, 'P1': 30} waiting {'P2': 0, 'P3': 3, 'P1': 6} avg wait 3.0 turnaround {'P2': 3, 'P3': 6, 'P1': 30} avg turnaround 13.0
+SJF finish {'P2': 3, 'P3': 6, 'P1': 30} waiting {'P2': 0, 'P3': 3, 'P1': 6} avg wait 3.0 turnaround {'P2': 3, 'P3': 6, 'P1': 30} avg turnaround 13.0
+RR q=4 finish {'P2': 7, 'P3': 10, 'P1': 30} waiting {'P2': 4, 'P3': 7, 'P1': 6} avg wait 5.67 turnaround {'P2': 7, 'P3': 10, 'P1': 30} avg turnaround 15.67
+RR q=4 timeline [('P1', 0, 4), ('P2', 4, 7), ('P3', 7, 10), ('P1', 10, 14), ('P1', 14, 18), ('P1', 18, 22), ('P1', 22, 26), ('P1', 26, 30)]
+
+=== CPU scheduling example B: P1 0/8, P2 1/4, P3 2/9, P4 3/5 (arrival/burst) ===
+FCFS finish {'P1': 8, 'P2': 12, 'P3': 21, 'P4': 26} waiting {'P1': 0, 'P2': 7, 'P3': 10, 'P4': 18} avg wait 8.75 turnaround {'P1': 8, 'P2': 11, 'P3': 19, 'P4': 23} avg turnaround 15.25
+SJF non-preemptive finish {'P1': 8, 'P2': 12, 'P4': 17, 'P3': 26} waiting {'P1': 0, 'P2': 7, 'P4': 9, 'P3': 15} avg wait 7.75 turnaround {'P1': 8, 'P2': 11, 'P4': 14, 'P3': 24} avg turnaround 14.25
+SRTF finish {'P2': 5, 'P4': 10, 'P1': 17, 'P3': 26} waiting {'P2': 0, 'P4': 2, 'P1': 9, 'P3': 15} avg wait 6.5 turnaround {'P2': 4, 'P4': 7, 'P1': 17, 'P3': 24} avg turnaround 13.0
+SRTF timeline [['P1', 0, 1], ['P2', 1, 5], ['P4', 5, 10], ['P1', 10, 17], ['P3', 17, 26]]
+RR q=4 finish {'P2': 8, 'P1': 20, 'P4': 25, 'P3': 26} waiting {'P2': 3, 'P1': 12, 'P4': 17, 'P3': 15} avg wait 11.75 turnaround {'P2': 7, 'P1': 20, 'P4': 22, 'P3': 24} avg turnaround 18.25
+RR q=4 response times {'P1': 0, 'P2': 3, 'P3': 6, 'P4': 9} avg 4.5
+
+=== Priority (lower number = higher priority, non-preemptive), all arrive 0: P1 b10 p3, P2 b1 p1, P3 b2 p4, P4 b1 p5, P5 b5 p2 ===
+order ['P2', 'P5', 'P1', 'P3', 'P4'] waiting {'P2': 0, 'P5': 1, 'P1': 6, 'P3': 16, 'P4': 18} avg 8.2
+
+=== Ratio check: HRRN response ratio (W+B)/B for a process that waited 6 with burst 3 ===
+3.0
+
+=== fork count: n fork() calls in a row, no conditions ===
+1 fork calls -> total processes 2 children 1
+2 fork calls -> total processes 4 children 3
+3 fork calls -> total processes 8 children 7
+4 fork calls -> total processes 16 children 15
+
+=== Race condition: two threads each do counter = counter + 1 (read, add, write) 1 time, counter starts at 0 ===
+orders allowed 6 possible final values [1, 2]
+how many orders give each final value {1: 4, 2: 2}
+three-step model: orders 20 final values {2: 2, 1: 18}
+
+=== Producer-consumer with semaphores: buffer size 3; empty=3, full=0 ===
+[('P', 'empty', 2, 'full', 1), ('P', 'empty', 1, 'full', 2), ('P', 'empty', 0, 'full', 3), ('C', 'empty', 1, 'full', 2), ('P', 'empty', 0, 'full', 3), ('C', 'empty', 1, 'full', 2), ('C', 'empty', 2, 'full', 1), ('C', 'empty', 3, 'full', 0)]
+
+=== Banker's algorithm: 5 processes, resources A,B,C; Available (3,3,2) ===
+need {'P0': (7, 4, 3), 'P1': (1, 2, 2), 'P2': (6, 0, 0), 'P3': (0, 1, 1), 'P4': (4, 3, 1)}
+safe? (True, ['P1', 'P3', 'P0', 'P2', 'P4'])
+P1 requests (1,0,2): new available (2, 3, 0) safe? (True, ['P1', 'P3', 'P0', 'P2', 'P4'])
+P4 requests (3,3,0): within its need True within available True new available (0, 0, 2) safe? (False, [])
+note: more than one safe sequence can exist; the code picks the first eligible process each round
+P0 requests (0,2,0): new available (3, 1, 2) safe? (True, ['P3', 'P1', 'P0', 'P2', 'P4'])
+
+=== Paging address split: 32-bit addresses, 4 KiB pages ===
+offset bits 12 page number bits 20 pages 1048576
+address 0x403a7c page number 0x403 = 1027 offset 0xa7c = 2684
+page table size with 4-byte entries (bytes) 4194304 = 4.0 MiB
+if page 0x403 maps to frame 0x1F, physical address 0x1fa7c
+
+=== Internal fragmentation: process of 72,766 bytes, page size 2,048 bytes ===
+pages 36 bytes allocated 73728 internal fragmentation 962
+
+=== Segmentation: segment table (base,limit): seg0 (1400,1000) seg1 (6300,400) seg2 (4300,400) ===
+segment 2 offset 53 -> 4353
+segment 1 offset 852 -> trap (offset >= limit)
+segment 0 offset 999 -> 2399
+
+=== Contiguous allocation holes 100,500,200,300,600 and processes 212,417,112,426 (in this order) ===
+first ([(212, 'hole', 500), (417, 'hole', 600), (112, 'hole', 288), (426, 'waits')], [100, 176, 200, 300, 183])
+best ([(212, 'hole', 300), (417, 'hole', 500), (112, 'hole', 200), (426, 'hole', 600)], [100, 83, 88, 88, 174])
+worst ([(212, 'hole', 600), (417, 'hole', 500), (112, 'hole', 388), (426, 'waits')], [100, 83, 200, 300, 276])
+
+=== TLB effective access time: TLB lookup 20 ns, memory access 100 ns, one-level page table ===
+hit ratio 0.8 EAT 140.0 ns
+hit ratio 0.99 EAT 121.0 ns
+
+=== Page faults with 3 frames on 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1 ===
+FIFO 15 LRU 12 OPT 9 references 20
+Belady string [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5] FIFO 3 frames 9 FIFO 4 frames 10 LRU 3 10 LRU 4 8
+
+=== Effective access time with page faults: memory 200 ns, fault service 8 ms, fault rate 1 in 1000 ===
+EAT ns 8199.8 slowdown vs 200 ns 41.0
+fault rate that keeps slowdown under 10 percent (EAT <= 220 ns): 2.500062501562539e-06
+
+=== Disk scheduling: head at 53, tracks 0..199, queue 98 183 37 122 14 124 65 67 ===
+FCFS order [98, 183, 37, 122, 14, 124, 65, 67] movement 640
+SSTF order [65, 67, 37, 14, 98, 122, 124, 183] movement 236
+SCAN (toward 0 first) order [37, 14, 0, 65, 67, 98, 122, 124, 183] movement 236
+SCAN (toward 199 first) order [65, 67, 98, 122, 124, 183, 199, 37, 14] movement 331
+C-SCAN (toward 199, jump to 0) order [65, 67, 98, 122, 124, 183, 199, 0, 14, 37] movement incl. the jump 382
+LOOK (toward 199 first) order [65, 67, 98, 122, 124, 183, 37, 14] movement 299
+C-LOOK order [65, 67, 98, 122, 124, 183, 14, 37] movement incl. the jump 322
+
+=== RAID capacity: 4 disks of 1 TiB each ===
+RAID 0 4 TiB; RAID 1 (two mirrored pairs) 2 TiB; RAID 5 (one disk of parity) 3 TiB; RAID 6 2 TiB
+
+=== Unix-style inode: 12 direct pointers, 1 single, 1 double, 1 triple indirect; block 4 KiB, pointer 4 bytes ===
+pointers per block 1024
+direct bytes 49152 = 48 KiB; single adds 4 MiB; double adds 4 GiB; triple adds 4 TiB
+max file size bytes 4402345721856 ~ 4.0039 TiB
+file of 100 KiB uses direct blocks: 25 (12 direct only if <= 12; else needs indirect)
+
+=== Assumed pipe capacity for arithmetic only: 16 pages x 4096 bytes; query a real pipe ===
+65536
+SUMMARY {"checks": 4828, "passed": 4828, "freshScenarios": 200, "limits": "Finite CPU/page/deadlock models; Linux API checks are separate. No timing probabilities or hardware performance measured."}

@@ -8,6 +8,8 @@ roadmapSteps: devops-cloud:linux-command-line, backend:os-networking-basics
 
 <!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/os-oops-phase1.md and os-drafts.md. Numbers computed by docs/content/checks/os-check.py. Claims: docs/content/SOURCES.md. -->
 
+<!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
+
 ## Overview
 
 An operating system (OS, the main software that runs a computer and shares its parts between programs) sits between programs and the hardware (the physical parts). Questions here cover three ideas every later topic rests on: the kernel (the core of the OS) runs with more power than normal programs, programs ask the kernel for help through system calls (requests to the kernel), and the hardware can interrupt (suddenly stop) whatever is running.
@@ -16,7 +18,7 @@ After this section you can explain user mode and kernel mode, trace a system cal
 
 ## Topic: What an operating system does
 
-**Definition:** An OS is a program that sits between the user's programs and the hardware (CPU, memory, disks and other devices). It shares each resource among many programs and hides messy hardware details behind simple calls. The kernel is the one part of the OS that is always running. Everything else is a system program (ships with the OS but is not in the kernel, such as a shell, the program that reads your typed commands) or an application program (such as a browser).
+**Definition:** An OS is a program that sits between the user's programs and the hardware (CPU, memory, disks and other devices). It shares each resource among many programs and hides messy hardware details behind simple calls. The kernel is the privileged core available while the system runs; it is not executing on a CPU at every instant. Everything else is a system program (ships with the OS but is not in the kernel, such as a shell, the program that reads your typed commands) or an application program (such as a browser).
 
 **Why:** Without an OS, every program would use the disk, screen and memory directly, and one buggy program could damage the others.
 
@@ -24,9 +26,13 @@ After this section you can explain user mode and kernel mode, trace a system cal
 
 **Failure:** Saying "the OS is the kernel" or "the OS is the shell". The kernel is only the core; say what the OS does.
 
+Follow-up question: Is the kernel executing every instant the machine is on?
+
+Answer: No. It remains available as the privileged core, while CPUs can execute user code or be idle.
+
 ## Topic: User mode and kernel mode
 
-**Definition:** The CPU (the chip that runs instructions) has two modes. In user mode a program is restricted: it cannot start input or output on a device (I/O, such as reading a disk) or run other privileged instructions (instructions only the OS may run). In kernel mode all instructions are allowed. The hardware keeps a mode bit (a single on/off flag) that says which mode is active.
+**Definition:** A useful introductory model has user mode for restricted application code and kernel mode for privileged OS code. Real CPUs may provide more privilege levels and separate virtualization modes. Hardware controls these transitions; a normal application cannot simply grant itself kernel privileges.
 
 **Why:** If any program could talk to the disk directly, it could read or overwrite everything, and the OS could not enforce file permissions.
 
@@ -34,15 +40,23 @@ After this section you can explain user mode and kernel mode, trace a system cal
 
 **Failure:** Saying "kernel mode is for administrators and user mode is for users". The modes belong to the code, not to a person: ordinary programs run in user mode and the kernel in kernel mode.
 
+Follow-up question: Does running as root put all your instructions in kernel mode?
+
+Answer: No. Root is a credential; application instructions normally still run in user mode and request kernel services through controlled interfaces.
+
 ## Topic: System calls
 
-**Definition:** A system call is how a program asks the kernel to do something it may not do itself, such as opening a file or creating a process (a running program). The program runs a special trap instruction (an instruction that jumps into the kernel and switches to kernel mode at the same time). The kernel does the work, then runs return-from-trap, which goes back to the program and switches to user mode. The extra details, such as which file to open, are handed over in one of three places: registers (the CPU's tiny fast storage), a block of memory, or the stack (memory set aside for a program's temporary data). Linux uses a block of memory.
+**Definition:** A system call is how a program asks the kernel to do something it may not do itself, such as opening a file or creating a process (a running program). The program runs a special trap instruction (an instruction that jumps into the kernel and switches to kernel mode at the same time). The kernel does the work, then runs return-from-trap, which goes back to the program and switches to user mode. The extra details, such as which file to open, are handed over in one of three places: registers (the CPU's tiny fast storage), a block of memory, or the stack (memory set aside for a program's temporary data). The exact convention depends on the architecture. Linux x86-64 passes the system-call number and initial arguments in specified registers; an argument can itself point to a user-memory buffer.
 
 **Why:** It is the controlled door a program uses to ask the kernel for help, so the kernel can check every request.
 
-**Example:** The hardware first saves the caller's place (the program counter, which marks the next instruction, and some registers). It pushes them onto a kernel stack, a private area of memory the kernel keeps for each process, so return-from-trap can restore them. In the OSTEP textbook (Operating Systems: Three Easy Pieces) model, the kernel fills a trap table (a list of which code handles which event) once at boot, and only kernel mode may set it.
+**Example:** In OSTEP's simplified trap model, hardware and kernel entry code preserve the caller's execution state, use protected kernel state and later restore the caller. Exact register-saving, stack-switching and entry instructions depend on the architecture. The model's kernel installs protected handler entries at boot; Linux x86-64 details are not identical to every step of that model.
 
-**Failure:** Describing a system call as "just calling a function". It is a jump into the kernel with a change of mode, and it costs more than a normal call. The names differ between Windows and POSIX (the standard interface of Unix-like systems).
+**Failure:** Describing a system call as "just calling a function". It is a jump into the kernel with a change of mode, with a different privilege/entry path from an ordinary call. Linux can also answer some library APIs through the vDSO (kernel-provided code callable in user space) without a system-call transition. The names differ between Windows and POSIX (the standard interface of Unix-like systems).
+
+Follow-up question: Does a system call always switch to another process?
+
+Answer: No. It changes execution into the kernel; the same task can return without a task context switch.
 
 ## Topic: System call against library function
 
@@ -50,13 +64,17 @@ After this section you can explain user mode and kernel mode, trace a system cal
 
 **Why:** Wrappers keep the API (application programming interface, the set of functions a program may call) the same while the system calls underneath differ.
 
-**Example:** The C function `printf` is a library function that calls the system call `write`. A function that only adds up numbers needs no kernel.
+**Example:** The C function `printf` may eventually use `write` to send buffered output. One printf does not necessarily cause one system call. A function that only adds up numbers needs no kernel.
 
 **Failure:** Saying "every library function is a system call". A library function may call zero, one or several system calls.
 
+Follow-up question: Can one library call cause no immediate write system call?
+
+Answer: Yes. Output buffering can defer it, and some other library APIs need no kernel entry. Trace the actual operation rather than counting API names.
+
 ## Topic: Interrupts and traps
 
-**Definition:** An interrupt is a signal that makes the CPU stop and run a handler (a piece of OS code for that event). A hardware interrupt comes from a device: a disk saying "I am finished", or the timer saying "your time is up". A trap (also called an exception) is caused by the running program itself: by an error such as dividing by zero, or by a request to the OS, a system call. The CPU finds the handler through an interrupt vector (a table of handler addresses), saves where it was, runs the handler, then resumes.
+**Definition:** An interrupt is a signal that makes the CPU stop and run a handler (a piece of OS code for that event). A hardware interrupt comes from a device: a disk saying "I am finished", or the timer saying "your time is up". Here trap is the textbook name for a synchronous exception or kernel-entry event caused by the running program; architecture terminology can distinguish faults, traps and system-call instructions: by an error such as dividing by zero, or by a request to the OS, a system call. The CPU finds the handler through an interrupt vector (a table of handler addresses), saves where it was, runs the handler, then resumes.
 
 **Why:** Without interrupts the CPU would have to keep checking every device. The timer interrupt also lets the OS take control back from a program that never gives it up, such as one stuck in an infinite loop.
 
@@ -64,9 +82,13 @@ After this section you can explain user mode and kernel mode, trace a system cal
 
 **Failure:** Mixing the two. An interrupt comes from outside the running program (a device or the timer), a trap from the program itself.
 
+Follow-up question: Must an interrupt handler schedule a different task?
+
+Answer: No. It can handle the event and return to the interrupted task. An interrupt, a mode transition and a task switch are different events.
+
 ## Topic: Types of operating systems
 
-**Definition:** Multiprogramming: several jobs are kept in memory, and when one waits for I/O the OS switches to another so the CPU stays busy (the slides group this with batch systems, which run jobs without a user waiting). Multitasking or time sharing: the CPU switches so often that each user can interact with their job; response time (the time from your action to the first reply) should be under 1 second, per the slides. Real-time: fixed time limits must be met for the work to count as correct.
+**Definition:** Multiprogramming: several jobs are kept in memory, and when one waits for I/O the OS switches to another so the CPU stays busy (the slides group this with batch systems, which run jobs without a user waiting). Multitasking or time sharing: the CPU switches so often that each user can interact with their job; response time (the time from your action to the first reply) matters, with acceptable delay depending on the application. Real-time: fixed time limits must be met for the work to count as correct.
 
 **Why:** Each type answers one problem: an idle CPU, slow replies, or a missed deadline.
 
@@ -74,17 +96,25 @@ After this section you can explain user mode and kernel mode, trace a system cal
 
 **Failure:** Saying "multitasking and multiprogramming are the same". Multiprogramming switches when a job waits. Multitasking also switches on the timer interrupt.
 
+Follow-up question: Does real-time mean merely running faster on average?
+
+Answer: No. Correctness includes the specified timing requirements; define the deadline and failure policy.
+
 ## Topic: Kernel designs and booting
 
 **Definition:** A monolithic kernel puts almost all OS services (file system, scheduling, memory management) in one big program in kernel mode. A microkernel keeps only a small core in the kernel and runs the rest as separate programs in user space (where normal programs run) that talk by passing messages. A hybrid kernel mixes ideas.
 
 Booting (starting the computer): at power-up the CPU starts at a fixed place, and a small bootstrap program kept in ROM or similar firmware storage (memory that keeps its content without power) finds the kernel on disk, loads it into memory and starts it. The kernel typically then sets up the trap table.
 
-**Why:** A microkernel is easier to extend and more reliable because less code runs with full power, but passing messages costs speed. A monolithic kernel avoids that message cost, but all of its code runs with full power.
+**Why:** A microkernel places fewer services in the privileged core and can isolate some service failures. Message passing and protection-boundary crossings cost work; actual reliability and speed depend on the design. A monolithic kernel avoids that message cost, but all of its code runs with full power.
 
 **Example:** The slides describe Linux as monolithic plus loadable modules (pieces of code added to the running kernel as needed), and Windows as mostly monolithic plus microkernel ideas.
 
 **Failure:** Saying "Linux is a microkernel" or "microkernels are always better". Say "hybrid kernel" for the mixed design, not "macro kernel".
+
+Follow-up question: Does a smaller privileged core prove the system will be faster?
+
+Answer: No. Isolation, message paths, implementation and workload matter; compare the relevant costs and fault boundaries.
 
 ## Questions
 
@@ -94,7 +124,7 @@ It is the software between programs and hardware. It shares the CPU, memory and 
 
 ### What is a system call, and how is it different from a library function?
 
-A system call is a request into the kernel, made with a trap instruction that switches to kernel mode. A library function is normal user-mode code that may call a system call inside, as `printf` calls `write`.
+A system call is a request into the kernel, made with a trap instruction that switches to kernel mode. A library function is normal user-mode code that may call a system call inside, as buffered printf output may eventually use write.
 
 ### What happens when a program calls write?
 
@@ -106,7 +136,7 @@ An interrupt is raised by hardware, such as a disk or the timer. A trap is raise
 
 ### Compare a monolithic kernel and a microkernel.
 
-A monolithic kernel keeps all services in one program in kernel mode, which avoids message cost. A microkernel keeps a small core there and passes messages to the rest, which is safer and easier to extend but slower.
+A monolithic kernel keeps all services in one program in kernel mode, which avoids message cost. A microkernel keeps a small core there and passes messages to the rest, which can improve fault isolation but adds communication costs. Neither design is automatically faster or safer in every implementation.
 
 ## Mistakes
 
@@ -129,10 +159,10 @@ Explanation: Return-from-trap does the opposite.
 
 - [ ] It runs normally but slowly
 - [ ] The hardware retries it in kernel mode
-- [x] The CPU raises an exception and the OS stops the program
+- [x] The CPU raises an exception; the OS handles or rejects the forbidden operation
 - [ ] The library function runs it instead
 
-Explanation: User mode forbids such instructions. The attempt causes an exception.
+Explanation: The instruction is privileged in this model. Hardware raises an exception; the OS decides how to handle the violation.
 
 ### Which is an example of a library function calling a system call?
 
@@ -141,7 +171,7 @@ Explanation: User mode forbids such instructions. The attempt causes an exceptio
 - [ ] A shell calling the CPU
 - [ ] The timer calling the scheduler
 
-Explanation: The slides show the C library function `printf` calling the system call `write`.
+Explanation: Buffered output can eventually reach write; this does not mean one system call per printf.
 
 ### Which event is a hardware interrupt?
 

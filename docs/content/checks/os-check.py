@@ -1,9 +1,8 @@
-"""Computes every number used in the Operating Systems notes (Phase 2, 12 Nov 2026).
+"""Computes every number used in the Operating Systems notes (Phase 2 examples retained; Phase 3.2 regressions added 22 Dec 2026).
 Run: python docs/content/checks/os-check.py
 The notes may use only numbers printed here (or plain arithmetic shown in the note). Inputs are our own small examples
 (the sizes are chosen to be easy to follow); the algorithms are the standard ones from OSTEP and the os-book slides."""
 from math import ceil
-from itertools import count
 
 
 def hdr(t):
@@ -203,12 +202,12 @@ a3[p] = tuple(x + y for x, y in zip(alloc[p], rq)); n3[p] = tuple(x - y for x, y
 print('P0 requests (0,2,0): new available', nav, 'safe?', safe(nav, a3, n3))
 
 # ---------------------------------------------------------------- memory
-hdr('Paging address split: 32-bit addresses, 4 KB pages')
+hdr('Paging address split: 32-bit addresses, 4 KiB pages')
 off_bits = 12; pg_bits = 32 - off_bits
 print('offset bits', off_bits, 'page number bits', pg_bits, 'pages', 2 ** pg_bits)
 addr = 0x00403A7C
 print('address', hex(addr), 'page number', hex(addr >> off_bits), '=', addr >> off_bits, 'offset', hex(addr & 0xFFF), '=', addr & 0xFFF)
-print('page table size with 4-byte entries (bytes)', 2 ** pg_bits * 4, '=', 2 ** pg_bits * 4 / 2 ** 20, 'MB')
+print('page table size with 4-byte entries (bytes)', 2 ** pg_bits * 4, '=', 2 ** pg_bits * 4 / 2 ** 20, 'MiB')
 frame = 0x1F
 print('if page 0x403 maps to frame 0x1F, physical address', hex((frame << off_bits) | (addr & 0xFFF)))
 
@@ -297,17 +296,137 @@ print('LOOK (toward 199 first) order', hi + lo, 'movement', dist(lk))
 cl = [head] + hi + sorted(lo)
 print('C-LOOK order', hi + sorted(lo), 'movement incl. the jump', dist(cl))
 
-hdr('RAID capacity: 4 disks of 1 TB each')
-print('RAID 0', 4, 'TB; RAID 1 (two mirrored pairs)', 2, 'TB; RAID 5 (one disk of parity)', 3, 'TB; RAID 6', 2, 'TB')
+hdr('RAID capacity: 4 disks of 1 TiB each')
+print('RAID 0', 4, 'TiB; RAID 1 (two mirrored pairs)', 2, 'TiB; RAID 5 (one disk of parity)', 3, 'TiB; RAID 6', 2, 'TiB')
 
-hdr('Unix-style inode: 12 direct pointers, 1 single, 1 double, 1 triple indirect; block 4 KB, pointer 4 bytes')
+hdr('Unix-style inode: 12 direct pointers, 1 single, 1 double, 1 triple indirect; block 4 KiB, pointer 4 bytes')
 bs = 4096; ptr = 4; per = bs // ptr
 print('pointers per block', per)
 direct = 12 * bs; single = per * bs; double = per ** 2 * bs; triple = per ** 3 * bs
-print('direct bytes', direct, '=', direct // 1024, 'KB; single adds', single // 1024 ** 2, 'MB; double adds', double // 1024 ** 3, 'GB; triple adds', triple // 1024 ** 4, 'TB')
+print('direct bytes', direct, '=', direct // 1024, 'KiB; single adds', single // 1024 ** 2, 'MiB; double adds', double // 1024 ** 3, 'GiB; triple adds', triple // 1024 ** 4, 'TiB')
 tot = direct + single + double + triple
-print('max file size bytes', tot, '~', round(tot / 1024 ** 4, 4), 'TB')
-print('file of 100 KB uses direct blocks:', ceil(100 * 1024 / bs), '(12 direct only if <= 12; else needs indirect)')
+print('max file size bytes', tot, '~', round(tot / 1024 ** 4, 4), 'TiB')
+print('file of 100 KiB uses direct blocks:', ceil(100 * 1024 / bs), '(12 direct only if <= 12; else needs indirect)')
 
-hdr('Pipe capacity from man page: 16 pages x 4096 bytes')
+hdr('Assumed pipe capacity for arithmetic only: 16 pages x 4096 bytes; query a real pipe')
 print(16 * 4096)
+
+# Phase 3.2: turn the printed examples into regressions and add small independent oracles.
+# These model checks do not simulate Linux scheduling, hardware caches or storage failures.
+import functools
+import json
+import random
+
+checks_passed = 0
+
+def check(label, actual, expected):
+    global checks_passed
+    assert actual == expected, f'{label}: expected {expected!r}, got {actual!r}'
+    checks_passed += 1
+
+
+def total_wait(jobs, finish):
+    return sum(finish[name] - arrival - burst for name, arrival, burst in jobs)
+
+
+check('FCFS A waiting total', total_wait(A, {name: end for name, (_, end) in fcfs(A).items()}), 51)
+check('SJF A waiting total', total_wait(A, {name: end for name, (_, end) in sjf(A).items()}), 9)
+check('RR A waiting total', total_wait(A, rr(A, 4)[0]), 17)
+check('FCFS B waiting total', total_wait(B, {name: end for name, (_, end) in fcfs(B).items()}), 35)
+check('SJF B waiting total', total_wait(B, {name: end for name, (_, end) in sjf(B).items()}), 31)
+check('SRTF B waiting total', total_wait(B, srtf(B)[0]), 26)
+check('RR B waiting total', total_wait(B, rr(B, 4)[0]), 47)
+check('RR B response total', sum(rr(B, 4)[1][name] - arrival for name, arrival, _ in B), 18)
+check('Three-step model outcomes', dict(Counter(res3)), {1: 18, 2: 2})
+check('FIFO reference faults', fifo(R, 3), 15)
+check('LRU reference faults', lru(R, 3), 12)
+check('OPT reference faults', opt(R, 3), 9)
+check('Belady FIFO', [fifo(Bel, size) for size in [3, 4]], [9, 10])
+check('Belady LRU', [lru(Bel, size) for size in [3, 4]], [10, 8])
+check('Banker original safe', safe(avail, alloc, need)[0], True)
+check('Banker first request safe', safe(newavail, a2, n2)[0], True)
+check('Banker fourth request unsafe', safe(nav4, a4, n4)[0], False)
+check('Page count and waste', (ceil(72766 / 2048), ceil(72766 / 2048) * 2048 - 72766), (36, 962))
+check('Address translation', ((0x00403A7C >> 12), 0x00403A7C & 4095, (0x1F << 12) | 0xA7C), (1027, 2684, 129660))
+check('Flat page-table bytes', (2 ** 20) * 4, 4194304)
+check('TLB model 80 percent', 0.8 * 120 + 0.2 * 220, 140.0)
+check('TLB model 99 percent', 0.99 * 120 + 0.01 * 220, 121.0)
+check('Page-fault EAT model', 0.999 * 200 + 0.001 * 8_000_000, 8199.8)
+check('Disk movements', [dist(fc), dist(path), dist(sc), dist(sc2), dist(cs), dist(lk), dist(cl)], [640, 236, 236, 331, 382, 299, 322])
+check('Inode data capacity', (direct, single, double, triple, tot), (49152, 4194304, 4294967296, 4398046511104, 4402345721856))
+check('Bitmap bytes for assumed TiB/KiB geometry', (2 ** 40 // 4096) // 8, 33554432)
+check('Permission 644 bits', [int(digit) for digit in oct(0o644)[2:]], [6, 4, 4])
+check('Unsafe-copy storage arithmetic only', 300 + 1 - 256, 45)
+
+
+def minimum_flow_time(jobs):
+    """Exhaustive small-state oracle: try every runnable next job for one time unit."""
+    arrivals = tuple(job[1] for job in jobs)
+    @functools.cache
+    def solve(now, remaining):
+        if not any(remaining):
+            return 0
+        runnable = [index for index, amount in enumerate(remaining) if amount and arrivals[index] <= now]
+        if not runnable:
+            return solve(min(arrivals[index] for index, amount in enumerate(remaining) if amount), remaining)
+        flow_cost = len(runnable)
+        choices = []
+        for index in runnable:
+            updated = list(remaining)
+            updated[index] -= 1
+            choices.append(solve(now + 1, tuple(updated)))
+        return flow_cost + min(choices)
+    return solve(min(arrivals), tuple(job[2] for job in jobs))
+
+
+def minimum_faults(trace, capacity):
+    """Independent exhaustive victim-choice oracle for a finite trace."""
+    @functools.cache
+    def solve(index, resident):
+        if index == len(trace):
+            return 0
+        page = trace[index]
+        pages = set(resident)
+        if page in pages:
+            return solve(index + 1, resident)
+        if len(pages) < capacity:
+            return 1 + solve(index + 1, tuple(sorted(pages | {page})))
+        return 1 + min(solve(index + 1, tuple(sorted((pages - {victim}) | {page}))) for victim in pages)
+    return solve(0, ())
+
+
+rng = random.Random(320022)
+for scenario in range(200):
+    jobs = [(str(index), rng.randrange(5), rng.randrange(1, 5)) for index in range(3)]
+    finish, timeline = srtf(jobs)
+    flow = sum(finish[name] - arrival for name, arrival, _ in jobs)
+    check(f'SRTF oracle {scenario}', flow, minimum_flow_time(jobs))
+    quantum = rng.randrange(1, 5)
+    for policy, result in [('RR', rr(jobs, quantum)), ('SRTF', (finish, {}, timeline))]:
+        ends, _, segments = result
+        for name, arrival, burst in jobs:
+            executed = sum(end - start for task, start, end in segments if task == name)
+            check(f'{policy} CPU conservation {scenario}/{name}', executed, burst)
+            check(f'{policy} nonnegative waiting {scenario}/{name}', ends[name] >= arrival + burst, True)
+        check(f'{policy} nonoverlap {scenario}', all(left[2] <= right[1] for left, right in zip(segments, segments[1:])), True)
+    for policy in [fcfs, sjf]:
+        placed = policy(jobs)
+        check(f'{policy.__name__} conservation {scenario}', all(placed[name][0] >= arrival and placed[name][1] - placed[name][0] == burst for name, arrival, burst in jobs), True)
+    trace = [rng.randrange(4) for _ in range(10)]
+    for capacity in [1, 2, 3]:
+        check(f'OPT oracle {scenario}/{capacity}', opt(trace, capacity), minimum_faults(trace, capacity))
+        check(f'LRU monotonic {scenario}/{capacity}', lru(trace, capacity + 1) <= lru(trace, capacity), True)
+    allocations = {str(index): tuple(rng.randrange(3) for _ in range(2)) for index in range(3)}
+    needs = {str(index): tuple(rng.randrange(3) for _ in range(2)) for index in range(3)}
+    available = tuple(rng.randrange(3) for _ in range(2))
+    def completes(order):
+        work = list(available)
+        for task in order:
+            if any(required > free for required, free in zip(needs[task], work)):
+                return False
+            work = [free + held for free, held in zip(work, allocations[task])]
+        return True
+    brute_safe = any(completes(order) for order in itertools.permutations(allocations))
+    check(f'Banker permutation oracle {scenario}', safe(available, allocations, needs)[0], brute_safe)
+
+print('SUMMARY ' + json.dumps({'checks': checks_passed, 'passed': checks_passed, 'freshScenarios': 200, 'limits': 'Finite CPU/page/deadlock models; Linux API checks are separate. No timing probabilities or hardware performance measured.'}))

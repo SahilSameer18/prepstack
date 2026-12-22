@@ -4,67 +4,67 @@ export default {
   {
    "id": "os-introduction",
    "title": "Introduction and System Calls",
-   "readMinutes": 10,
+   "readMinutes": 11,
    "description": "An operating system sits between programs and the hardware. Questions here cover three ideas every later topic rests on: the kernel runs with more power than…"
   },
   {
    "id": "os-processes",
    "title": "Processes",
-   "readMinutes": 10,
+   "readMinutes": 12,
    "description": "A process is a program that is running. The OS keeps a record for each process and switches the CPU between processes many times a second."
   },
   {
    "id": "os-threads",
    "title": "Threads and Multithreading",
-   "readMinutes": 10,
+   "readMinutes": 12,
    "description": "A thread is one line of execution inside a process. Threads in one process share its memory, so they cooperate easily but can corrupt shared data."
   },
   {
    "id": "os-ipc",
    "title": "Inter-Process Communication",
-   "readMinutes": 10,
+   "readMinutes": 13,
    "description": "Inter-process communication, or IPC, is how separate running programs pass information to each other. Each process has its own private memory, so the operating…"
   },
   {
    "id": "os-cpu-scheduling",
    "title": "CPU Scheduling",
-   "readMinutes": 10,
+   "readMinutes": 12,
    "description": "A computer has more programs waiting to run than it has CPU cores. CPU scheduling is the operating system's rule for deciding which waiting program gets the…"
   },
   {
    "id": "os-synchronization",
    "title": "Process Synchronization",
-   "readMinutes": 10,
+   "readMinutes": 13,
    "description": "Synchronization is how programs that share data take turns so the data stays correct. Without it, two threads updating one number can lose an update."
   },
   {
    "id": "os-deadlocks",
    "title": "Deadlocks",
-   "readMinutes": 10,
+   "readMinutes": 11,
    "description": "A deadlock is a standstill: several threads each hold something and each wait for something another one holds, so none can move."
   },
   {
    "id": "os-memory-management",
    "title": "Memory Management",
-   "readMinutes": 10,
+   "readMinutes": 12,
    "description": "Main memory is shared by many programs. Memory management is how the operating system gives each program its own space, keeps programs apart, and wastes as…"
   },
   {
    "id": "os-virtual-memory",
    "title": "Virtual Memory and Page Replacement",
-   "readMinutes": 10,
-   "description": "Virtual memory means the memory a program thinks it has is not the same as the real memory in the machine. Only the pages in use stay in RAM; the rest stay on…"
+   "readMinutes": 12,
+   "description": "Virtual memory means the memory a program thinks it has is not the same as the real memory in the machine. Pages may be resident in RAM, backed by a file or…"
   },
   {
    "id": "os-file-systems-disk",
    "title": "File Systems, I/O and Disk Scheduling",
-   "readMinutes": 12,
+   "readMinutes": 13,
    "description": "A computer keeps files on a disk, and a disk is slow compared with the CPU. This section covers how the operating system talks to devices, how a hard disk…"
   },
   {
    "id": "os-linux-security-interview",
    "title": "Linux Basics, Security, Virtualization and Interview Questions",
-   "readMinutes": 10,
+   "readMinutes": 13,
    "description": "This last section applies the notes to Linux and adds security and virtual machines. It covers how Linux treats files, what the shell does, and the difference…"
   }
  ],

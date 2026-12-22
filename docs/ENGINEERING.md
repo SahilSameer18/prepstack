@@ -36,6 +36,13 @@ No dependencies, AI calls, paid services or background jobs were added. Existing
 
 ## DBMS batch and Knowledge identity — Phase 3.1
 
-The assigned catalog now contains 434 topics: the original 426 plus eight authorized DBMS additions. Original `legacyIndex` and `legacyChunkId` values stay frozen when current lesson positions change. New topics have no legacy aliases. The Knowledge chunker reads the small pure `learning/topicIdentity.js` lookup, preserving existing chunk IDs and using `topic:<canonical ID>` for new topics. This adds a permitted Knowledge → Learning dependency without loading evidence storage or importing Knowledge from Learning. Chunker version is `v2`; the rebuilt manifest contains 631 IDs.
+At Phase 3.1 the assigned catalog contained 434 topics: the original 426 plus eight authorized DBMS additions. Original `legacyIndex` and `legacyChunkId` values stay frozen when current lesson positions change. New topics have no legacy aliases. The Knowledge chunker reads the small pure `learning/topicIdentity.js` lookup, preserving existing chunk IDs and using `topic:<canonical ID>` for new topics. This adds a permitted Knowledge → Learning dependency without loading evidence storage or importing Knowledge from Learning. Chunker version is `v2`; the rebuilt manifest contains 631 IDs.
 
 After every technically verified subject batch, rebuild the manifest and SEO artifacts. Real chunk re-seeding and corpus/cache/retrieval checks accompany approved notes publication; see the [DBMS release procedure](content/source-notes/dbms-phase31.md#knowledge-re-sync-after-each-subject). Disposable re-sync tests use synthetic embeddings and never prove real semantic retrieval quality. [Verification](../TESTING.md#phase-31-dbms) distinguishes local checks from pending independent review and live release.
+
+
+## OS content compatibility — Phase 3.2
+
+The catalog now has 442 topics, including eight authorized OS additions. All 434 pre-batch assigned records and legacy aliases remain unchanged. Added topics use the existing v2 identity lookup; moving them next to prerequisites does not rename old chunks. The manifest contains 639 IDs, retaining all 631 pre-batch IDs. The same ingestion regression now covers both OS and DBMS: stale text and a missing addition refresh once, then replay embeds zero chunks. No new application dependency, module or API was added.
+
+New plans use current computed reading times. Existing saved plans/history were not migrated; real-content acceptance expectations were refreshed while retaining capacity, fairness and no-loss checks. [Full verification](../TESTING.md#phase-32-operating-systems) records the scope. The Linux C/Python fixtures live under docs/content/checks and execute only in an isolated test environment. Independent human review, live embeddings/retrieval checks and approved publication are separate pending steps.

@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-concurrency-basics, backend:os-networking-basics
 
 <!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/os-oops-phase1.md and os-drafts.md. Numbers computed by docs/content/checks/os-check.py. Claims: docs/content/SOURCES.md. -->
 
+<!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
+
 ## Overview
 
 Synchronization is how programs that share data take turns so the data stays correct. Without it, two threads (separate paths of execution inside one program) updating one number can lose an update. Synchronization is a large topic in common OS question lists: the race condition, the critical section (the code that touches shared data) and its three requirements, locks, semaphores (counters that make a process wait), monitors (code that lets one process in at a time), and the classic problems. After this section you can trace a race, state the three requirements and work a semaphore trace by hand.
@@ -18,9 +20,13 @@ Synchronization is how programs that share data take turns so the data stays cor
 
 **Why:** The operating system can stop a thread between any two steps, so shared data can be read while half updated.
 
-**Example:** The counter starts at 0 and two threads each add 1, so the right answer is 2. Thread A reads 0. Thread B reads 0. A writes 1. B writes 1. The final value is 1, one update is lost. If A finishes before B starts, the answer is 2. Counting the 20 possible orders of the three steps (each thread reads, adds, then writes in that order), 18 give 1 and only the 2 one-after-the-other orders give 2.
+**Example:** The counter starts at 0 and two threads each add 1, so the right answer is 2. Thread A reads 0. Thread B reads 0. A writes 1. B writes 1. The final value is 1, one update is lost. If A finishes before B starts, the answer is 2. In this explicit sequentially consistent toy model, counting the 20 possible orders of the three steps (each thread reads, adds, then writes in that order), 18 give 1 and only the 2 one-after-the-other orders give 2.
 
 **Failure:** Saying "the chance is tiny, so ignore it". A bug seen once in a million runs is still a bug, and hard to reproduce.
+
+Follow-up question: Are the 20 interleavings equally likely real executions?
+
+Answer: No. They are enumerated legal orders in one toy model, not measured probabilities or a guarantee about undefined C data races.
 
 ## Topic: The critical section and its three requirements
 
@@ -32,15 +38,37 @@ Synchronization is how programs that share data take turns so the data stays cor
 
 **Failure:** A solution that gives mutual exclusion but not progress. If a process that has no interest in entering still blocks the other (strict taking of turns), the other waits forever.
 
+Follow-up question: Does mutual exclusion imply fairness?
+
+Answer: No. Progress and bounded waiting are separate properties; a correct exclusion mechanism may still allow starvation.
+
 ## Topic: Peterson's solution
 
-**Definition:** A two-process software solution. The processes share a variable turn (whose turn it is) and an array flag with one entry per process (true means "I want in"). To enter, a process sets its own flag, gives the turn to the other, and waits as long as the other's flag is set and it is the other's turn. When done, it clears its flag. It meets all three requirements, assuming reading or writing one memory location happens in a single step.
+**Definition:** A two-process software solution. The processes share a variable turn (whose turn it is) and an array flag with one entry per process (true means "I want in"). To enter, a process sets its own flag, gives the turn to the other, and waits as long as the other's flag is set and it is the other's turn. When done, it clears its flag. It meets all three requirements, assuming atomic reads/writes and sequential consistency (one shared order preserving each process's order). Atomicity alone is insufficient on reordered hardware or under a language memory model.
 
 **Why:** It shows mutual exclusion is possible with plain variables. A version with only turn forces strict alternation: if one process never wants in, the other waits forever.
 
 **Example:** P0 and P1 both want in. P0 sets flag[0] and turn = 1. P1 then sets flag[1] and turn = 0. Now turn is 0, so P1 is the one that waits and P0 enters.
 
-**Failure:** It is not guaranteed to work on modern computer designs, because processors and compilers may reorder operations that look independent. Fixing this needs a memory barrier (an instruction that forces earlier writes to become visible to other processors first). Real code uses locks.
+**Failure:** It is not guaranteed to work on modern computer designs, because processors and compilers may reorder operations that look independent. Adding volatile or an arbitrary barrier is not a portable C fix. Use a correct atomic protocol with the required ordering, or a standard mutex. The textbook algorithm is not safe copy-and-paste C.
+
+Follow-up question: Are atomic reads and writes alone enough for textbook Peterson reasoning?
+
+Answer: No. The argument also relies on sequential consistency. Use the required language-level ordering or a standard primitive.
+
+## Topic: Atomics, memory ordering and futexes
+
+**Definition:** An atomic operation acts indivisibly on its object. Memory ordering also controls when other accesses can be observed. In C, conflicting non-atomic accesses in different threads without the required happens-before relation (the ordering/visibility guarantee defined by the language) are a data race and cause undefined behavior.
+
+**Why:** Making a counter update atomic and safely publishing a related data structure are different requirements.
+
+**Example:** C atomic_fetch_add can safely increment one atomic counter. A release store and matching acquire load can publish earlier initialized data when the acquire observes the release as required by the memory model. A mutex is often clearer for several fields forming one invariant.
+
+**Failure:** volatile is not a substitute for synchronization; relaxed atomic access does not publish unrelated data. Linux futexes provide compare-and-wait/wake support for higher-level locks, often keeping the uncontended path in user space. Prefer standard primitives to an improvised raw-futex protocol.
+
+Follow-up question: Does an atomic counter make a check-then-update across two fields safe?
+
+Answer: No. Individual atomic operations do not automatically make a multi-object invariant atomic. Use a suitable lock or a correctly reasoned protocol.
 
 ## Topic: Locks, mutex, spinlock and blocking locks
 
@@ -50,27 +78,39 @@ Synchronization is how programs that share data take turns so the data stays cor
 
 **Example:** The lock flag starts false. P1 runs test-and-set: it gets back false (the old value) and the flag is now true, so P1 enters. P2 runs test-and-set: it gets back true, so it keeps looping. When P1 exits it sets the flag to false, and P2 enters. A simple spin lock gives mutual exclusion but no fairness: a thread may spin forever when many want the lock.
 
-**Failure:** Spin locks and priority can hang the system (priority inversion). A low-priority thread holds a spin lock and is stopped, and a high-priority thread spins forever waiting for it. Priority inheritance (the waiter lends its priority to the holder) is one fix. A spinlock suits very short waits on several CPUs; a blocking lock suits longer waits.
+**Failure:** Priority inversion can occur when high-priority work waits for a lower-priority lock holder that other runnable work keeps delaying. Priority-inheritance mutexes can help under their documented protocol; they do not make an arbitrary spinlock safe. Spinning wastes CPU if the holder cannot run. Lock choice depends on critical-section length, scheduling and contention; some implementations briefly spin before sleeping.
+
+Follow-up question: When is spinning particularly wasteful?
+
+Answer: When the owner cannot run or the wait is long. Contention and scheduling matter as well as the length of the code protected.
 
 ## Topic: Semaphores
 
-**Definition:** A semaphore is an integer variable changed only by two atomic operations: wait (also written P) and signal (also written V). Wait decreases the value, and if the value was already 0 the caller sleeps until another process signals. Signal increases it and wakes one waiting process. A counting semaphore can take any integer value, so it counts free units (a blocking implementation may show the waiting ones as negative). A binary semaphore holds only 0 or 1 and acts as a mutex lock. The initial value decides the behavior: 1 makes it a lock, 0 makes "A must happen before B" (B waits, A signals).
+**Definition:** A semaphore is an integer variable changed only by two atomic operations: wait (also written P) and signal (also written V). Wait consumes a permit when one is available; otherwise a blocking wait sleeps until it can obtain one. Signal supplies a permit and can wake a waiter. Some textbook internal counters represent waiters with negative values; do not assume a POSIX API exposes that representation. A counting semaphore can take any integer value, so it counts free units (a blocking implementation may show the waiting ones as negative). A binary semaphore uses a 0/1 protocol for exclusion but has no mutex ownership. A counting-semaphore API may not enforce that intended upper bound; extra posts can break the protocol. The initial value decides the behavior: 1 makes it a lock, 0 makes "A must happen before B" (B waits, A signals).
 
-**Why:** A semaphore handles both exclusion and ordering, and the waiting is a sleep, not a spin.
+**Why:** A semaphore handles both exclusion and ordering, and a blocking implementation can sleep rather than repeatedly spinning.
 
 **Example:** Producer-consumer with a buffer of 3 slots. Semaphores: empty = 3 (free slots), full = 0 (filled slots), and a mutex = 1 to protect the buffer. The producer does wait(empty), wait(mutex), adds the item, signal(mutex), signal(full). The consumer does wait(full), wait(mutex), removes an item, signal(mutex), signal(empty). Trace of (empty, full): start (3, 0); produce (2, 1); produce (1, 2); produce (0, 3); consume (1, 2); produce (0, 3); consume (1, 2). A produce at (0, 3) would block until a consume.
 
 **Failure:** Swap the producer's first two waits and the system can deadlock: a producer holds the mutex while it waits for empty, and the consumer needs that mutex to free a slot.
 
+Follow-up question: Can a semaphore signal be issued by a different thread?
+
+Answer: Yes. Unlike an owned mutex, a semaphore supports cross-thread signaling; that also means the program must preserve its counting protocol.
+
 ## Topic: Monitors and condition variables
 
-**Definition:** A monitor is a piece of code and data in which the shared data can be changed only by the monitor's own functions, and only one process can be inside at a time. A condition variable (a waiting line for a condition) has wait (sleep until another process signals) and signal (wake one waiting process, and do nothing if none is waiting). In C, which has no monitors, a condition variable is used together with a mutex: wait releases the mutex while sleeping and takes it back before returning.
+**Definition:** A monitor is a piece of code and data in which the shared data can be changed only by the monitor's own functions, and only one process can be inside at a time. A condition variable (a waiting line for a condition) has wait (sleep until another process signals) and signal (wake one waiting process, and do nothing if none is waiting). With POSIX threads in C, a condition variable is used together with a mutex: wait releases the mutex while sleeping and takes it back before returning.
 
 **Why:** Semaphore code is easy to get wrong. A monitor puts the locking in one place, and a condition variable lets a thread sleep instead of spinning.
 
 **Example:** A consumer needs the buffer to be non-empty, so it writes wait inside a loop: while (count == 0) wait. Consumer C1 sleeps. A producer adds an item and signals. Before C1 runs, consumer C2 takes the item. With if, C1 would read an empty buffer. With while it checks again and sleeps.
 
 **Failure:** Using if instead of while. A signal is only a hint that the state may have changed. Spurious wake-ups (waking with no matching signal) are also possible, so wait is always inside a loop.
+
+Follow-up question: Does signaling a condition store an item for a future waiter?
+
+Answer: No. State lives in the shared predicate protected by the mutex. A signal is a wake-up hint; recheck the predicate in a loop.
 
 ## Topic: The classic problems
 
@@ -81,6 +121,10 @@ Synchronization is how programs that share data take turns so the data stays cor
 **Example:** Each philosopher p picks up chopstick p, then chopstick (p + 1) % 5. If all five pick up their first chopstick at the same moment, everyone holds one and waits for the next forever. That is a deadlock. The fix: make philosopher 4 pick up the right chopstick first, which breaks the cycle of waiting.
 
 **Failure:** Calling the fix complete. Also check for starvation and for concurrency (many eating at once).
+
+Follow-up question: Does breaking the philosophers' wait cycle prove nobody can starve?
+
+Answer: No. It prevents that deadlock pattern; fairness and eventual service need separate reasoning.
 
 ## Questions
 
@@ -107,19 +151,19 @@ If all five take their first chopstick at once, each waits forever. Making one p
 ## Mistakes
 
 - Listing "independent and cooperative process" as types of synchronization. They are kinds of processes, and only cooperating ones (which share data) need synchronization.
-- Saying a binary semaphore can count above 1. It holds only 0 or 1.
+- Treating a counting-semaphore API as if it enforces binary ownership. Respect the chosen protocol; a semaphore is not an owned mutex.
 - Using if where a while is needed, or calling Peterson's solution safe on any modern machine.
 
 ## Quiz
 
-### Two threads each run counter = counter + 1 once, starting at 0. Which final values are possible?
+### In the stated read/add/write toy model, two threads increment 0 once each. Which final values occur?
 
 - [ ] Only 2
 - [x] 1 or 2
 - [ ] 0, 1 or 2
 - [ ] Only 1
 
-Explanation: Of the 20 possible orders of the three steps, 18 give 1 and 2 give 2.
+Explanation: This enumerates a specific sequentially consistent toy model. An unsynchronized conflicting non-atomic C access is a data race with undefined behavior, not a promise of these two results.
 
 ### Which one is not one of the three requirements for a critical-section solution?
 

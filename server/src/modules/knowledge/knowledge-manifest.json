@@ -1,6 +1,6 @@
 {
   "chunkerVersion": "v2",
-  "totalChunks": 631,
+  "totalChunks": 639,
   "chunkIds": [
     "behavioral-1",
     "behavioral-10",
@@ -632,6 +632,14 @@
     "topic:dbms-introduction/relational-algebra-selection-and-projection",
     "topic:dbms-normalization/denormalization-and-deliberate-redundancy",
     "topic:dbms-transactions/savepoints-and-transaction-error-handling",
-    "topic:dbms-transactions/write-ahead-logging-and-crash-recovery"
+    "topic:dbms-transactions/write-ahead-logging-and-crash-recovery",
+    "topic:os-cpu-scheduling/priority-inversion-and-inheritance",
+    "topic:os-ipc/non-blocking-i-o-and-partial-transfers",
+    "topic:os-ipc/readiness-with-select-poll-and-epoll",
+    "topic:os-linux-security-interview/diagnosing-cpu-memory-and-descriptor-pressure",
+    "topic:os-linux-security-interview/namespaces-cgroups-and-containers",
+    "topic:os-synchronization/atomics-memory-ordering-and-futexes",
+    "topic:os-threads/false-sharing-and-cache-locality",
+    "topic:os-virtual-memory/memory-mappings-allocation-and-page-fault-types"
   ]
 }

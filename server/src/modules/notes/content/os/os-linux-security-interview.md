@@ -8,6 +8,8 @@ roadmapSteps: devops-cloud:linux-command-line, devops-cloud:docker-containers
 
 <!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/os-oops-phase1.md and os-drafts.md. Numbers computed by docs/content/checks/os-check.py. Claims: docs/content/SOURCES.md. -->
 
+<!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
+
 ## Overview
 
 This last section applies the notes to Linux and adds security and virtual machines. It covers how Linux treats files, what the shell does, and the difference between kernel space (where the core of the operating system runs, with full power) and user space (where ordinary programs run, with limits). It then covers security, protection, and virtual machines (a whole computer imitated in software). After this section you can read Linux file permissions, say how the shell starts a program, name the main security threats and defences, and compare a virtual machine with a container.
@@ -22,15 +24,23 @@ This last section applies the notes to Linux and adds security and virtual machi
 
 **Failure:** Taking the saying literally. Not every resource is a file; the idea is that many things share the file calls.
 
+Follow-up question: What does execute permission mean on a directory?
+
+Answer: Search/traversal, not running the directory as a program. Creating or removing entries involves directory permissions and further rules.
+
 ## Topic: The shell, kernel space and user space
 
-**Definition:** The shell is an ordinary user-mode program that reads a typed line and asks the kernel to start other programs (the fork and exec steps are in os-processes). The CPU has two modes: kernel mode (all instructions and devices allowed) and user mode (some instructions blocked). A system call is how a program asks the kernel for a service, switching to kernel mode and back. Linux is monolithic (one big kernel, all in kernel mode) plus loadable modules (pieces added to the kernel while it runs).
+**Definition:** The shell is an ordinary user-mode program that reads a typed line and asks the kernel to start other programs (the fork and exec steps are in os-processes). The introductory protection model distinguishes kernel mode (all instructions and devices allowed) and user mode (some instructions blocked). A system call is how a program asks the kernel for a service, switching to kernel mode and back. Linux is monolithic (one big kernel, all in kernel mode) plus loadable modules (pieces added to the kernel while it runs).
 
-**Why:** Keeping user code out of kernel mode stops one bug from damaging everything. All input and output instructions are privileged (kernel mode only), so I/O goes through system calls.
+**Why:** Keeping user code out of kernel mode stops one bug from damaging everything. Applications normally request protected I/O through kernel APIs. Mapped devices and explicitly granted access have specific rules; not every ordinary memory instruction involving I/O is universally privileged.
 
 **Example:** Typing `ls`: the shell asks the kernel for a new process and runs ls in it. A command like `cd` is built into the shell itself, because a separate process could not change the shell's own folder. A C program calling printf() calls the C library, which calls the write() system call. Kernel code and data share one address space (the range of memory addresses a program can use); libraries and tools, including shells like bash, run in user mode. Linux treats threads and processes alike as tasks; clone() lets a new task choose what it shares with its parent.
 
 **Failure:** Saying "the kernel converts the command to machine instructions." The shell reads the command and asks the kernel, through system calls, to start a program. Also, a bug in kernel code can bring a monolithic system down, while a microkernel keeps less in kernel mode but pays for extra messages (os-introduction). On the scheduler (os-cpu-scheduling): Linux used CFS from kernel 2.6.23 and began moving to EEVDF in 6.6; which scheduler a system runs depends on its kernel version, so name the version.
+
+Follow-up question: Why is cd normally a shell built-in?
+
+Answer: A separate child changing its own working directory would not change the parent shell's directory.
 
 ## Topic: Security: threats and defences
 
@@ -38,9 +48,13 @@ This last section applies the notes to Linux and adds security and virtual machi
 
 **Why:** Security is as strong as its weakest link: four levels (physical, application, operating system, network), plus people.
 
-**Example:** The course program copies a command-line argument into a 256-byte array with strcpy (a C function that copies text without checking its length). A 300-character argument needs 301 bytes with the ending zero, so 45 bytes land past the array, over nearby memory, which an attacker can use to run their own code. For passwords the system stores only a hash (a one-way scrambled form) plus salt (random extra text, so equal passwords give different hashes); Unix keeps these in a file only the superuser (the administrator account, root) can read.
+**Example:** The course program copies a command-line argument into a 256-byte array with strcpy (a C function that copies text without checking its length). A 300-character argument needs 301 bytes with the ending zero, so 45 bytes land past the array, over nearby memory, causing undefined behavior and possible memory corruption. The arithmetic shows the requested overflow size, not a guaranteed layout, crash or exploitable outcome. Do not execute this unsafe copy as a demonstration. For passwords the system stores only a hash (a one-way scrambled form) plus salt (random extra text, so equal passwords give different hashes); Linux commonly restricts password records in /etc/shadow to privileged access, with exact access set by system configuration. Salt is not encryption; use established system password-verification facilities.
 
 **Failure:** Treating a firewall or antivirus as complete. Defence in depth (many layers) is the most common approach, together with least privilege (each program gets only the rights its job needs), patches, logging, and multi-factor authentication (two or more proofs of identity).
+
+Follow-up question: Should the unsafe strcpy overflow be run to verify the arithmetic?
+
+Answer: No. Compute the required storage separately; the actual out-of-bounds operation has undefined behavior and is unnecessary for the lesson.
 
 ## Topic: Protection: rings, domains and the access matrix
 
@@ -48,9 +62,13 @@ This last section applies the notes to Linux and adds security and virtual machi
 
 **Why:** Least privilege limits the damage of a bug, because a program can only do what its domain allows.
 
-**Example:** Domains D1, D2; files F1, F2. D1 has F1: read, F2: read and write; D2 has F1: read and write, F2: nothing. A column (one object) is its access control list (ACL); a row (one domain) is its capability list. In UNIX, a domain is a user id; the setuid bit (a flag) makes a program run with its owner's id.
+**Example:** Domains D1, D2; files F1, F2. D1 has F1: read, F2: read and write; D2 has F1: read and write, F2: nothing. A column (one object) is its access control list (ACL); a row (one domain) is its capability list. Effective credentials, groups and other controls affect UNIX access. Setuid can change the effective user ID on an eligible executable; mount options, no_new_privs and other rules can suppress it. Directory execute means search/traversal, while directory write governs entry changes subject to further checks.
 
-**Failure:** Thinking a login is enough. Authentication only proves who you are; without authorization every logged-in user could use every file. Also, DAC (discretionary access control, where owners set rights) can be weaker than MAC (mandatory access control, which even the root user cannot get around), as in SELinux (a Linux security system that enforces mandatory rules).
+**Failure:** Thinking a login is enough. Authentication only proves who you are; without authorization every logged-in user could use every file. Also, DAC (discretionary access control, where owners set rights) can be weaker than MAC (mandatory access control, with policy checks beyond ordinary owner permissions), as in SELinux (a Linux security system that enforces mandatory rules).
+
+Follow-up question: Does successful authentication grant access to every file?
+
+Answer: No. Authorization still checks the applicable credentials and policies for the object and operation.
 
 ## Topic: Virtual machines and hypervisors
 
@@ -58,13 +76,45 @@ This last section applies the notes to Linux and adds security and virtual machi
 
 **Why:** One machine runs several operating systems, each isolated from the others, and a VM can be copied, snapshotted (saved as it is at one moment) or moved.
 
-**Example:** A student runs VirtualBox (Type 2) on a Windows laptop and starts a Linux guest. In the trap-and-emulate method (used at least in part by most products), the guest's privileged instructions trap to the hypervisor, which emulates (imitates in software) them. A Solaris zone is application containment, not virtualization: one kernel, the host's, runs everything, while each zone has its own applications, network settings and users. A VM has its own guest kernel.
+**Example:** A student runs VirtualBox (Type 2) on a Windows laptop and starts a Linux guest. In the trap-and-emulate teaching model, the guest's privileged instructions trap to the hypervisor, which emulates (imitates in software) them. A Solaris zone is operating-system-level isolation: one kernel, the host's, runs everything, while each zone has its own applications, network settings and users. A VM has its own guest kernel.
 
 **Failure:** Calling a container "a small VM". A container shares the host kernel, so it cannot run a different kernel. These notes use Solaris zones and BSD jails as the example; Docker is covered in the DevOps and cloud roadmap.
 
+Follow-up question: Does a container provide a different Linux kernel from its host?
+
+Answer: A normal same-host Linux container shares the kernel. A VM has its own guest kernel; some products combine container interfaces with VM isolation.
+
+## Topic: Namespaces, cgroups and containers
+
+**Definition:** Linux namespaces give processes separate views of selected resources, such as process IDs, mount points or hostnames. Control groups (cgroups) account for and control groups of processes, with controllers for resources such as CPU time and memory.
+
+**Why:** A container needs both isolation policy and resource management; sharing a kernel does not imply unlimited host resources.
+
+**Example:** A child in a separate hostname namespace can see a different hostname without changing its parent's view. In cgroup v2, cpu.max controls a CPU bandwidth quota and memory.max sets a hard memory boundary with documented reclaim/OOM behavior.
+
+**Failure:** Namespaces alone are not a complete security boundary, and a container is not a different guest kernel. Resource limits, capabilities, access policy and configuration matter. A cgroup can face memory pressure even while the host has free memory.
+
+Follow-up question: Does a separate PID namespace limit CPU use?
+
+Answer: No. It changes the process-ID view. CPU accounting and limits are a cgroup/controller concern, alongside the scheduler policy.
+
+## Topic: Diagnosing CPU, memory and descriptor pressure
+
+**Definition:** Diagnosis starts with a symptom and evidence. Distinguish CPU saturation, runnable work waiting for CPU, I/O waits, memory reclaim and exhausted descriptors instead of assuming every slow program needs more threads.
+
+**Why:** The same visible delay can have different causes and different safe fixes.
+
+**Example:** For an owned test process, inspect /proc/PID/status and fd entries, resource limits, CPU/I/O observations and applicable cgroup counters. A high virtual-memory size alone does not prove a leak; EMFILE points to the process descriptor limit, which differs from system-wide file-table pressure.
+
+**Failure:** Use bounded read-only inspection first. A single snapshot is not a trend, and a high load average is not itself a CPU-utilization percentage. Do not kill unrelated processes, clear caches or change host limits as a first diagnostic step.
+
+Follow-up question: Why can open fail while disk space is still available?
+
+Answer: The process may have reached its open-descriptor limit or another resource/permission limit. Inspect the exact error and owned resources before changing storage.
+
 ## Topic: Cross-topic questions: where each answer lives
 
-**Definition:** Six cross-topic questions appear on popular interview pages. Give each a 45 to 60 second answer from its own section.
+**Definition:** These six PrepStack revision prompts connect the existing lessons. Give a short explanation, then a mechanism, example and limitation. A 45-to-60-second answer is a suggested practice format, not an employer rule.
 
 **Why:** They test whether you can compare two close ideas without mixing them.
 
@@ -77,6 +127,10 @@ This last section applies the notes to Linux and adds security and virtual machi
 - FCFS and the convoy effect: os-cpu-scheduling.
 
 **Failure:** Reciting definitions without a number or example. Also over-correcting: a command interpreter may sit inside the kernel on some systems, so say "in UNIX-style systems". Mac OS X is a hybrid (a Mach microkernel plus BSD parts in one kernel), not a pure microkernel.
+
+Follow-up question: What turns a memorized definition into a useful interview explanation?
+
+Answer: State the mechanism, give one accurate example, identify the assumption and explain the relevant failure or trade-off.
 
 ## Questions
 
@@ -113,14 +167,14 @@ Type 0 is in firmware, Type 1 is operating-system-like software on the hardware 
 
 Explanation: Owner rw- = 110 = 6, group r-- = 100 = 4, others r-- = 100 = 4.
 
-### A program copies a 300-character argument into a 256-byte array with strcpy. How many bytes land past the array?
+### A 300-character argument needs a terminating zero. How many extra bytes are needed beyond a 256-byte destination?
 
 - [ ] 44
 - [x] 45
 - [ ] 300
 - [ ] 256
 
-Explanation: The text needs 301 bytes with the ending zero, so 301 - 256 = 45.
+Explanation: The required storage is 301 bytes, so the destination is short by 301 - 256 = 45 bytes. This is storage arithmetic; actually writing out of bounds is undefined behavior.
 
 ### In an access matrix, what does one column hold?
 

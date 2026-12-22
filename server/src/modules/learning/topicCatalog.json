@@ -140,6 +140,12 @@
           "legacyChunkId": "os-threads#thread-safety-and-shared-data-5"
         },
         {
+          "id": "os-threads/false-sharing-and-cache-locality",
+          "name": "False sharing and cache locality",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
           "id": "os-threads/multithreading-against-multitasking",
           "name": "Multithreading against multitasking",
           "legacyIndex": 6,
@@ -186,6 +192,18 @@
           "name": "Direct and indirect communication, blocking and non-blocking",
           "legacyIndex": 5,
           "legacyChunkId": "os-ipc#direct-and-indirect-communication-blocking-and-non-blocking-5"
+        },
+        {
+          "id": "os-ipc/non-blocking-i-o-and-partial-transfers",
+          "name": "Non-blocking I/O and partial transfers",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
+          "id": "os-ipc/readiness-with-select-poll-and-epoll",
+          "name": "Readiness with select, poll and epoll",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -224,6 +242,12 @@
           "legacyChunkId": "os-cpu-scheduling#priority-scheduling-starvation-and-aging-4"
         },
         {
+          "id": "os-cpu-scheduling/priority-inversion-and-inheritance",
+          "name": "Priority inversion and inheritance",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
           "id": "os-cpu-scheduling/multilevel-queue-and-multilevel-feedback-queue",
           "name": "Multilevel queue and multilevel feedback queue",
           "legacyIndex": 5,
@@ -258,6 +282,12 @@
           "name": "Peterson's solution",
           "legacyIndex": 2,
           "legacyChunkId": "os-synchronization#peterson-s-solution-2"
+        },
+        {
+          "id": "os-synchronization/atomics-memory-ordering-and-futexes",
+          "name": "Atomics, memory ordering and futexes",
+          "legacyIndex": null,
+          "legacyChunkId": null
         },
         {
           "id": "os-synchronization/locks-mutex-spinlock-and-blocking-locks",
@@ -404,6 +434,12 @@
           "legacyChunkId": "os-virtual-memory#copy-on-write-2"
         },
         {
+          "id": "os-virtual-memory/memory-mappings-allocation-and-page-fault-types",
+          "name": "Memory mappings, allocation and page-fault types",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
           "id": "os-virtual-memory/fifo-lru-and-optimal-replacement",
           "name": "FIFO, LRU and optimal replacement",
           "legacyIndex": 3,
@@ -516,6 +552,18 @@
           "name": "Virtual machines and hypervisors",
           "legacyIndex": 4,
           "legacyChunkId": "os-linux-security-interview#virtual-machines-and-hypervisors-4"
+        },
+        {
+          "id": "os-linux-security-interview/namespaces-cgroups-and-containers",
+          "name": "Namespaces, cgroups and containers",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
+          "id": "os-linux-security-interview/diagnosing-cpu-memory-and-descriptor-pressure",
+          "name": "Diagnosing CPU, memory and descriptor pressure",
+          "legacyIndex": null,
+          "legacyChunkId": null
         },
         {
           "id": "os-linux-security-interview/cross-topic-questions-where-each-answer-lives",
