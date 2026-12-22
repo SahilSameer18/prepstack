@@ -12,8 +12,7 @@ const register = JSON.parse(read(process.argv[2] || 'docs/content/CONTENT_REGIST
 const baseline = JSON.parse(read('docs/research/data/phase-0-baseline.json'));
 const topicCatalog = JSON.parse(read('server/src/modules/learning/topicCatalog.json'));
 const canonicalTopics = new Map(topicCatalog.sections.flatMap(section =>
-  section.topics.filter(topic => topic.legacyIndex !== null)
-    .map(topic => [`${section.id}#topic-${topic.legacyIndex + 1}`, topic.id])));
+  section.topics.map(topic => [topic.id, { ...topic, sectionId: section.id }])));
 const unique = (items, label) => assert.equal(new Set(items).size, items.length, `Duplicate ${label}`);
 const exists = file => assert.ok(typeof file === 'string' && fs.existsSync(path.resolve(root, file)), `Missing evidence/reference: ${file}`);
 const oneOf = (value, allowed, label) => assert.ok(allowed.includes(value), `Invalid ${label}: ${value}`);
@@ -36,6 +35,16 @@ const batches = byId(register.batches);
 const claims = byId(register.claims);
 const topics = new Map();
 let topicCount = 0;
+const additions = register.contentAdditions || [];
+unique(additions.map(topic => topic.canonicalTopicId), 'approved topic additions');
+unique(topicCatalog.sections.flatMap(section => section.topics.map(topic => topic.id)), 'canonical topic IDs');
+for (const addition of additions) {
+  const identity = canonicalTopics.get(addition.canonicalTopicId);
+  assert.ok(identity && identity.sectionId === addition.sectionId && identity.name === addition.name && identity.legacyIndex === null, 'Invalid added topic identity');
+  assert.ok(addition.approval && addition.reason, 'Topic addition needs explicit approval and scope');
+  exists(addition.evidence);
+}
+assert.deepEqual([...canonicalTopics.values()].filter(topic => topic.legacyIndex === null).map(topic => topic.id).sort(), additions.map(topic => topic.canonicalTopicId).sort(), 'Unapproved topic additions');
 
 for (const batch of register.batches) {
   assert.ok(batch.accountableOwner, `Missing owner: ${batch.id}`);
@@ -96,7 +105,9 @@ for (const subject of baseline.notes) {
     assert.equal(row.topics.length, section.topics.length, `Topic coverage changed: ${section.id}`);
     row.topics.forEach((topic, index) => {
       assert.equal(topic.locator, `${section.id}#topic-${index + 1}`, 'Wrong audit locator');
-      assert.equal(topic.canonicalTopicId, canonicalTopics.get(topic.locator), `Wrong canonical topic ID: ${topic.locator}`);
+      // Audit positions may move; the assigned identity and original aliases must not.
+      const identity = canonicalTopics.get(topic.canonicalTopicId);
+      assert.ok(identity && identity.sectionId === section.id && identity.name === topic.name, `Wrong canonical topic ID: ${topic.locator}`);
       assert.equal(topic.name, section.topics[index].name, `Topic moved: ${topic.locator}`);
       assert.equal(topic.sha256, hash(JSON.stringify(section.topics[index])), `Stale topic snapshot: ${topic.locator}`);
       assert.ok(!topics.has(topic.locator), `Duplicate topic: ${topic.locator}`);
@@ -108,17 +119,30 @@ for (const subject of baseline.notes) {
 }
 assert.equal(register.batches.length, baseline.notes.length, 'Unexpected batch count');
 assert.equal(register.sections.length, baseline.notes.reduce((n, subject) => n + subject.sections, 0), 'Unexpected sections');
-assert.equal(topicCount, baseline.notes.reduce((n, subject) => n + subject.topics, 0), 'Unexpected topic total');
+unique([...topics.values()].map(topic => topic.canonicalTopicId), 'registered canonical topic IDs');
+assert.equal(topicCount, baseline.notes.reduce((n, subject) => n + subject.topics, 0) + additions.length, 'Unexpected topic total');
+assert.equal(topicCount, canonicalTopics.size, 'Unregistered canonical topics');
 
 for (const claim of register.claims) {
-  const topic = topics.get(claim.topicLocator);
-  assert.ok(topic?.claims.includes(claim.id), `Unlinked claim: ${claim.id}`);
-  assert.equal(claim.contentVersion, topic.sha256, `Stale claim: ${claim.id}`);
+  const target = claim.scope === 'section'
+    ? register.sections.find(section => section.sectionId === claim.sectionId)
+    : topics.get(claim.topicLocator);
+  assert.ok(target?.claims.includes(claim.id), `Unlinked claim: ${claim.id}`);
+  assert.equal(claim.contentVersion, target.sha256, `Stale claim: ${claim.id}`);
   assert.ok(claim.text && claim.location && claim.assumptions && claim.checker && claim.checkedAt && claim.method && claim.disposition, `Incomplete claim: ${claim.id}`);
   assert.equal(new URL(claim.source.url).protocol, 'https:', 'Source must use HTTPS');
   assert.ok(claim.source.section && claim.source.version, `Missing source scope: ${claim.id}`);
   oneOf(claim.sourceCheck, ['pending', 'supported', 'contradicted'], 'claim source check');
   oneOf(claim.severity, ['critical', 'high', 'medium', 'low'], 'claim severity');
+  exists(claim.evidence);
+}
+for (const section of register.sections) {
+  unique(section.claims || [], 'section claim references');
+  assert.ok((section.claims || []).every(id => claims.get(id)?.scope === 'section' && claims.get(id)?.sectionId === section.sectionId), 'Wrong section claim reference');
+}
+unique((register.claimHistory || []).map(claim => claim.id), 'historical claim IDs');
+for (const claim of register.claimHistory || []) {
+  assert.ok(!claims.has(claim.id) && claim.contentVersion && claim.text && claim.archiveReason && claim.archivedAt, 'Incomplete or active historical claim');
   exists(claim.evidence);
 }
 for (const correction of register.corrections) {

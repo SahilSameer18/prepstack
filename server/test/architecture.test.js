@@ -9,7 +9,7 @@ const ALLOWED = {
   ai: ['shared'],
   auth: ['shared'],
   notes: ['shared'],
-  knowledge: ['ai', 'auth', 'notes', 'shared'],
+  knowledge: ['ai', 'auth', 'learning', 'notes', 'shared'],
   sheets: ['auth', 'shared'],
   project: ['ai', 'auth', 'shared'],
   'problem-notes': ['auth', 'sheets', 'shared'],

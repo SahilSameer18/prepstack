@@ -554,6 +554,12 @@
           "legacyChunkId": "dbms-introduction#ddl-dml-and-sql-3"
         },
         {
+          "id": "dbms-introduction/relational-algebra-selection-and-projection",
+          "name": "Relational algebra: selection and projection",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
           "id": "dbms-introduction/what-is-inside-a-dbms",
           "name": "What is inside a DBMS",
           "legacyIndex": 4,
@@ -756,6 +762,12 @@
           "name": "Dependency preservation and the BCNF trade-off",
           "legacyIndex": 6,
           "legacyChunkId": "dbms-normalization#dependency-preservation-and-the-bcnf-trade-off-6"
+        },
+        {
+          "id": "dbms-normalization/denormalization-and-deliberate-redundancy",
+          "name": "Denormalization and deliberate redundancy",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -776,6 +788,12 @@
           "legacyChunkId": "dbms-transactions#atomicity-and-durability-1"
         },
         {
+          "id": "dbms-transactions/write-ahead-logging-and-crash-recovery",
+          "name": "Write-ahead logging and crash recovery",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
           "id": "dbms-transactions/consistency-and-isolation",
           "name": "Consistency and isolation",
           "legacyIndex": 2,
@@ -786,6 +804,12 @@
           "name": "Transaction states",
           "legacyIndex": 3,
           "legacyChunkId": "dbms-transactions#transaction-states-3"
+        },
+        {
+          "id": "dbms-transactions/savepoints-and-transaction-error-handling",
+          "name": "Savepoints and transaction error handling",
+          "legacyIndex": null,
+          "legacyChunkId": null
         },
         {
           "id": "dbms-transactions/schedules-and-conflict-serializability",
@@ -842,6 +866,12 @@
           "legacyChunkId": "dbms-concurrency-control#multiversion-concurrency-mvcc-and-snapshot-isolation-5"
         },
         {
+          "id": "dbms-concurrency-control/optimistic-concurrency-and-safe-retries",
+          "name": "Optimistic concurrency and safe retries",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
           "id": "dbms-concurrency-control/phantoms-gap-locks-and-locking-granularity",
           "name": "Phantoms, gap locks and locking granularity",
           "legacyIndex": 6,
@@ -882,6 +912,12 @@
           "name": "Composite (multi-column) indexes",
           "legacyIndex": 4,
           "legacyChunkId": "dbms-indexing-file-organization#composite-multi-column-indexes-4"
+        },
+        {
+          "id": "dbms-indexing-file-organization/covering-partial-and-expression-indexes",
+          "name": "Covering, partial and expression indexes",
+          "legacyIndex": null,
+          "legacyChunkId": null
         },
         {
           "id": "dbms-indexing-file-organization/hash-index-and-hashing",
@@ -972,6 +1008,18 @@
           "name": "Join algorithms",
           "legacyIndex": 2,
           "legacyChunkId": "dbms-advanced-concepts#join-algorithms-2"
+        },
+        {
+          "id": "dbms-advanced-concepts/mvcc-cleanup-and-vacuum",
+          "name": "MVCC cleanup and vacuum",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
+          "id": "dbms-advanced-concepts/connection-pooling-and-transaction-boundaries",
+          "name": "Connection pooling and transaction boundaries",
+          "legacyIndex": null,
+          "legacyChunkId": null
         },
         {
           "id": "dbms-advanced-concepts/replication",

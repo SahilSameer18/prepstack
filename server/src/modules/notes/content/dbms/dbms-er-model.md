@@ -10,6 +10,8 @@ roadmapSteps: backend:database-design
      Written from docs/content/source-notes/dbms-batch-d.md (S1d slides ch6, S4d supplied notes).
      Claims and sources: docs/content/SOURCES.md (rows for dbms-er-model). When an outside reader has gone through it, fill the "Checked by" cells of those rows. -->
 
+<!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
+
 ## Overview
 
 The entity-relationship model is a way to design a database on paper before building it: you draw the things you store, their properties and how they relate. Interviewers ask about it because a good answer needs the vocabulary (entity, relationship, cardinality, weak entity) and the rules for turning a diagram into tables. After this section you can read an ER diagram, state each cardinality (how many on each side) and participation (must every entity take part), explain a weak entity set with an example, and convert a design into relational tables with the right keys.
@@ -24,6 +26,10 @@ The entity-relationship model is a way to design a database on paper before buil
 
 **Failure:** The key attributes must tell the entities of a set apart: no two entities may have the same key values. If they could, add an attribute that tells them apart.
 
+Follow-up question: Does a generated ID stop the same student enrolling twice?
+
+Answer: Not by itself. The row ID and the business uniqueness rule are different; the enrollment design needs an appropriate unique key.
+
 ## Topic: Types of attributes
 
 **Definition:** A simple attribute cannot be split further. A composite attribute is made of parts. A single-valued attribute has one value per entity and a multivalued attribute can have several. A derived attribute can be computed from others (so it need not be stored).
@@ -32,7 +38,11 @@ The entity-relationship model is a way to design a database on paper before buil
 
 **Example:** age is derived from date_of_birth, so it need not be stored. name can be composite (first_name, middle_initial, last_name). phone_numbers is multivalued, because a student can have several. roll_no is simple and single-valued.
 
-**Failure:** A multivalued attribute cannot sit in a single column without breaking first normal form (the rule that every column holds one single value), so it needs its own table in the relational design.
+**Failure:** For a conventional normalized design, store independently searchable phone numbers as rows in a related table. PostgreSQL also supports array values, so a database accepting an array is not itself an SQL error. Choose the representation from the relationships, constraints and queries you need.
+
+Follow-up question: When does a phone-number table help more than a comma-separated string?
+
+Answer: When each phone needs independent search, validation or relationships. A related table lets constraints apply to each stored phone value.
 
 ## Topic: Relationships, degree and roles
 
@@ -42,7 +52,11 @@ The entity-relationship model is a way to design a database on paper before buil
 
 **Example:** enrolls connects Student and Course and has its own attribute grade. A ternary relationship: students work on projects under an instructor, so proj_guide connects instructor, student and project. A role example: Course appears twice in prerequisite, once as the course and once as the prerequisite course. A diamond in the diagram is a relationship set.
 
-**Failure:** Most relationships are binary. Non-binary relationships are rare. Use one only when the three-way fact cannot be expressed as binary ones without losing meaning.
+**Failure:** Do not split a three-way fact into separate pairs unless those pairs preserve its meaning. A teacher approving a particular student for a particular project is a different fact from three independent pairwise links.
+
+Follow-up question: Can three pairwise links always replace a three-way relationship?
+
+Answer: No. They can allow combinations that were never recorded together. Check the meaning of the complete fact before splitting it.
 
 ## Topic: Cardinality and participation
 
@@ -50,9 +64,13 @@ The entity-relationship model is a way to design a database on paper before buil
 
 **Why:** These two constraints (rules on the design) decide where the keys go when the design becomes tables.
 
-**Example:** One department has many students, and each student belongs to exactly one department: one to many from department to student, with total participation of student. A student can take many courses and a course can have many students: many to many. In a diagram a directed arrow means "one" and a plain line means "many", and a double line means total participation. A line can also carry a range l..h: 1..1 means exactly one, 0..* means any number including none.
+**Example:** One department has many students, and each student belongs to exactly one department: one to many from department to student, with total participation of student. A student can take many courses and a course can have many students: many to many. In the textbook notation used here, an arrow marks "one", a plain line marks "many", and a double line marks total participation. Other ER notations use different symbols, so read the diagram legend. A line can also carry a range l..h: 1..1 means exactly one, 0..* means any number including none.
 
 **Failure:** Do not mix cardinality with participation. "Each student has at most one advisor" is a maximum (cardinality); "every student must have an advisor" is a minimum of one (total participation).
+
+Follow-up question: Does a student-side foreign key force every department to have a student?
+
+Answer: No. It validates references from student rows; it does not require a child row for every department. That minimum needs a separate design decision.
 
 ## Topic: Weak entity sets
 
@@ -64,6 +82,10 @@ The entity-relationship model is a way to design a database on paper before buil
 
 **Failure:** A weak entity is identified through its owner and depends on it. An entity set that is not weak is a strong entity set. The relationship between a weak set and its owner needs no table of its own, because the weak entity's table already contains the owner's key.
 
+Follow-up question: Can a weak entity also have a generated row ID in SQL?
+
+Answer: Yes. A surrogate ID is an implementation choice, but keep the owner relationship and the business uniqueness rule that identifies the dependent entity.
+
 ## Topic: Keys of relationship sets
 
 **Definition:** A relationship set has the primary keys of the entity sets that take part, plus its own attributes, as its columns. Its primary key is built from the participants' keys. Which ones are needed depends on the cardinality.
@@ -73,6 +95,10 @@ The entity-relationship model is a way to design a database on paper before buil
 **Example:** For many to many, such as enrolls, the key is both keys together: (roll_no, course_id). For one to many, the key of the "many" side is enough: each student has one department, so roll_no alone identifies the relationship. For one to one, either side's key works.
 
 **Failure:** The key above allows each pair to be related only once. If the same pair can be related again later (a student retaking a course), the design needs something that tells the occurrences apart, such as a semester.
+
+Follow-up question: What changes when a student may retake the same course?
+
+Answer: The original pair of keys no longer identifies an occurrence. Add the relevant attempt or term identity and define the new business uniqueness rule.
 
 ## Topic: From an ER diagram to tables
 
@@ -100,6 +126,10 @@ CREATE TABLE section (course_id INT, sec_id INT, semester VARCHAR(10), year INT,
 
 **Failure:** If participation on the "many" side is partial, the foreign key column must allow NULL for entities with no partner, which is why some designers use a separate table for that relationship. A subgroup of an entity set, such as instructor as a kind of person, can be built in two ways. One way is a table for the general set plus one table per subgroup holding the general key. The other way is one table per entity set with all inherited attributes. In this second way, a person who is in no subgroup then needs a table of their own, and a person in two subgroups is repeated. The first way needs a join (combining rows of two tables) to read one entity. The second can repeat data.
 
+Follow-up question: How would you enforce a one-to-one relationship?
+
+Answer: A foreign key alone allows many children for one parent. Add uniqueness on that reference, and add NOT NULL where participation is required.
+
 ## Questions
 
 ### What is the difference between a strong and a weak entity set?
@@ -120,7 +150,7 @@ Put it in its own table with the entity's primary key and the attribute, one row
 
 ## Mistakes
 
-- Treating a multivalued attribute as a column holding a list. It needs its own table.
+- Using a comma-separated list for values that need their own relationships and constraints. A related table is the normalized design used here; native array types are a separate implementation choice.
 - Mixing up participation and cardinality. One is the minimum (must it take part), the other the maximum (how many).
 - Storing a derived attribute such as age, which goes out of date, instead of computing it from date_of_birth.
 

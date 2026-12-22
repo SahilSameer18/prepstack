@@ -10,9 +10,11 @@ roadmapSteps: backend:database-design
      Written from docs/content/source-notes/dbms-batch-c.md (S1c slides ch3 and ch4, S2c PostgreSQL docs, S8c MySQL manual, S6c supplied SQL notes for coverage and mistakes).
      Claims and sources: docs/content/SOURCES.md (rows for dbms-sql). When an outside reader has gone through it, fill the "Checked by" cells of those rows. -->
 
+<!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
+
 ## Overview
 
-SQL is the language you use to ask a relational database (data kept in tables) for data, and interviewers use it to see whether you think in sets rather than loops. The questions that come up again and again are joins (combining tables), GROUP BY with HAVING (grouping rows and filtering the groups), subqueries (a query inside a query), NULL (a missing value), and window functions (calculations across related rows). After this section you can say in what order a query is evaluated, choose the right join and predict its output, explain why WHERE x = NULL finds nothing, avoid the NOT IN trap, and use a window function to rank rows without collapsing them.
+SQL is the language you use to ask a relational database (data kept in tables) for data, and interviewers use it to see whether you think in sets rather than loops. This section covers joins (combining tables), GROUP BY with HAVING (grouping rows and filtering the groups), subqueries (a query inside a query), NULL (a missing value), and window functions (calculations across related rows). After this section you can say in what order a query is evaluated, choose the right join and predict its output, explain why WHERE x = NULL finds nothing, avoid the NOT IN trap, and use a window function to rank rows without collapsing them.
 
 ## Topic: What order a query runs in
 
@@ -28,6 +30,10 @@ WHERE marks >= 70 GROUP BY city HAVING count(*) >= 2 ORDER BY city;
 
 **Failure:** LIMIT without ORDER BY returns an unpredictable set of rows, so always pair them, with a unique order. A large OFFSET (the number of rows to skip) can be slow, because the skipped rows are still computed.
 
+Follow-up question: Can a SELECT alias always be used in WHERE?
+
+Answer: No. The logical evaluation stages matter. In PostgreSQL, output aliases can be used in supported ORDER BY/GROUP BY contexts but not as a general substitution in WHERE.
+
 ## Topic: NULL and three-valued logic
 
 **Definition:** NULL means an unknown value or no value. This is called three-valued logic, because a condition can be true, false or unknown. Any ordinary comparison with NULL gives unknown, not true or false, and a WHERE condition that comes out unknown is treated as false.
@@ -42,6 +48,10 @@ SELECT 1 WHERE NULL IS NULL;    -- one row
 
 **Failure:** Never write expression = NULL. If you need NULL-safe equality, in PostgreSQL IS NOT DISTINCT FROM treats two NULLs as equal. Remember this also when filtering: WHERE x <> 5 does not return rows where x is NULL.
 
+Follow-up question: How do you keep NULL rows when excluding a known value?
+
+Answer: State the missing-value rule explicitly, for example WHERE x <> 5 OR x IS NULL. Ordinary inequality alone does not retain unknown values.
+
 ## Topic: Joins
 
 **Definition:** A join combines rows of two tables using a condition. INNER JOIN keeps only matching pairs. LEFT JOIN also keeps every left row, with NULLs for the right columns when nothing matches. RIGHT JOIN is the mirror image. FULL JOIN keeps unmatched rows from both sides. CROSS JOIN pairs every row with every row. A self join joins a table to itself using two aliases (two different names for the same table).
@@ -53,12 +63,16 @@ SELECT 1 WHERE NULL IS NULL;    -- one row
 INNER JOIN:  Alice Laptop | Alice Phone | Bob Headphones
 LEFT JOIN:   Alice Laptop | Alice Phone | Bob Headphones | Carol NULL
 RIGHT JOIN:  Alice Laptop | Alice Phone | Bob Headphones | NULL Keyboard
-FULL JOIN:   the four matches above plus Carol NULL and NULL Keyboard
+FULL JOIN:   three matching pairs plus Carol NULL and NULL Keyboard = 5 rows
 CROSS JOIN:  3 customers x 4 orders = 12 rows
 ```
 The customers who have no orders: LEFT JOIN orders o ON c.id = o.customer_id WHERE o.order_id IS NULL gives Carol.
 
-**Failure:** With an outer join (a join that keeps unmatched rows), where you put a condition matters. A condition in ON is applied before the unmatched rows are added back. A condition in WHERE is applied after. LEFT JOIN orders o ON c.id = o.customer_id AND o.product = 'Phone' still lists Bob and Carol with NULL, but putting o.product = 'Phone' in WHERE leaves only Alice, because Bob's and Carol's NULL fails the test. Also, MySQL's JOIN syntax lists inner, cross, left, right and natural joins and no FULL JOIN. A workaround is a LEFT JOIN UNION a RIGHT JOIN, and UNION also removes duplicate rows. NATURAL JOIN matches on every column with the same name, so an unrelated column with the same name (like dept_name in two tables) silently changes the result. Use ON or USING instead.
+**Failure:** With an outer join (a join that keeps unmatched rows), where you put a condition matters. A condition in ON is applied before the unmatched rows are added back. A condition in WHERE is applied after. LEFT JOIN orders o ON c.id = o.customer_id AND o.product = 'Phone' still lists Bob and Carol with NULL, but putting o.product = 'Phone' in WHERE leaves only Alice, because Bob's and Carol's NULL fails the test. Also, MySQL's JOIN syntax lists inner, cross, left, right and natural joins and no FULL JOIN. To emulate a full join while preserving duplicate matches, combine a LEFT JOIN with only the unmatched right rows using UNION ALL. Plain UNION removes duplicate result rows and is not a general bag-preserving replacement. NATURAL JOIN matches on every column with the same name, so an unrelated column with the same name (like dept_name in two tables) silently changes the result. Use ON or USING instead.
+
+Follow-up question: How do you preserve unmatched left rows while filtering right-side matches?
+
+Answer: Put the match condition in ON when that is the required meaning. A later WHERE test on the right side can remove the NULL-extended rows.
 
 ## Topic: GROUP BY and HAVING
 
@@ -76,6 +90,10 @@ GROUP BY city HAVING max(marks) >= 92:     Mumbai 2
 
 **Failure:** A column in the select list that is not in GROUP BY must be inside an aggregate, otherwise the query is wrong. PostgreSQL and MySQL also accept a non-grouped column that is functionally dependent on the grouped columns (its value is fixed by them), for example when the grouped column is the primary key. MySQL 8.4 (ONLY_FULL_GROUP_BY, on by default) rejects a query whose non-aggregated column is neither grouped nor dependent on grouped columns, with an error. ANY_VALUE() is its workaround. HAVING is how you filter groups on the aggregate values of the same query; WHERE cannot use that query's own aggregates.
 
+Follow-up question: Why can COUNT(*) differ from COUNT(right_table.id) after a LEFT JOIN?
+
+Answer: COUNT(*) counts the NULL-extended row, while COUNT(expression) ignores NULL. Choose the count that matches the business question.
+
 ## Topic: Subqueries
 
 **Definition:** A subquery is a query inside another query. It can return one value (a scalar subquery), a list of values (for IN), or just whether any row exists (EXISTS). A correlated subquery refers to the outer row (logically, it is evaluated once for each outer row).
@@ -90,6 +108,10 @@ WHERE marks > (SELECT avg(marks) FROM student);   -- ids 1, 3, 4
 EXISTS is true when the subquery returns at least one row, whatever the columns are: WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id).
 
 **Failure:** NOT IN with a NULL in the subquery returns no rows at all. If table a has 1, 2, 3 and table b has 2 and NULL, a.v NOT IN (SELECT v FROM b) returns nothing, because the comparison with NULL is unknown, not true. NOT EXISTS (SELECT 1 FROM b WHERE b.v = a.v) returns 1 and 3 as expected. Prefer NOT EXISTS when the subquery column can be NULL.
+
+Follow-up question: Does a correlated subquery force the same physical evaluation strategy every time?
+
+Answer: No. It describes a logical dependence on the outer row; the optimizer may transform a suitable query. Use the actual plan to discuss performance.
 
 ## Topic: UNION, INTERSECT and EXCEPT
 
@@ -107,6 +129,10 @@ EXCEPT:     Alice
 
 **Failure:** UNION ALL is usually cheaper than UNION because it skips removing duplicates, so use it when duplicates are impossible or wanted. In PostgreSQL, INTERSECT (worked out first) binds tighter than UNION and EXCEPT, so a UNION b INTERSECT c means a UNION (b INTERSECT c). Also in PostgreSQL, a LIMIT written after the last query applies to the whole combined result, not to the last query.
 
+Follow-up question: When would replacing UNION ALL with UNION change correctness?
+
+Answer: When duplicate result rows carry meaning. UNION removes duplicates, so a performance rewrite must preserve the intended multiplicity.
+
 ## Topic: Window functions
 
 **Definition:** A window function computes a value for each row from a set of related rows (its window) but keeps every row in the result. It is written as a function followed by OVER (PARTITION BY ... ORDER BY ...), where PARTITION BY splits the rows into groups. An ordinary aggregate with GROUP BY would collapse the rows into one per group.
@@ -117,12 +143,17 @@ EXCEPT:     Alice
 ```sql
 SELECT name, dept, salary,
        row_number() OVER (PARTITION BY dept ORDER BY salary DESC) AS pos
-FROM emps;
+FROM emps
+ORDER BY dept, pos;
 -- Meena dev 1, Asha dev 2, Ravi dev 3, Zoya ops 1, Kiran ops 2
 ```
 avg(salary) OVER (PARTITION BY dept) puts 5000 on every dev row and 3250 on every ops row. sum(salary) OVER (ORDER BY salary) gives a running total (a sum that grows row by row): 3000, 6500, 10500, 15500, 21500.
 
 **Failure:** Window functions are allowed only in SELECT and ORDER BY, not in WHERE, GROUP BY or HAVING. To keep only the top 2 per department, wrap the query as a subquery and filter on pos < 3. With ORDER BY inside OVER, the default window runs from the first row of the partition to the current row and its ties. Without it, the window is the whole partition. Rows that tie on the ORDER BY value (have the same value) get row_number values in no guaranteed order.
+
+Follow-up question: How do you make a per-group top-N result deterministic?
+
+Answer: Specify an appropriate tie-breaker in the window ordering, then filter the rank in an outer query. Choose row_number, rank or dense_rank according to the tie rule.
 
 ## Topic: Views and CTEs
 
@@ -132,7 +163,11 @@ avg(salary) OVER (PARTITION BY dept) puts 5000 on every dev row and 3250 on ever
 
 **Example:** CREATE VIEW faculty AS SELECT id, name, dept_name FROM instructor hides the salary column. A query on faculty is the saved query substituted into it. WITH regional_sales AS (SELECT ...) SELECT ... FROM regional_sales names an intermediate result.
 
-**Failure:** An ordinary view stores the query, not the rows, so it always shows current data. In PostgreSQL a CTE can wrap SELECT, INSERT, UPDATE, DELETE or MERGE.
+**Failure:** An ordinary view stores the query, not the rows, so its result follows the query's transaction snapshot rather than storing a separate copy of the result. In PostgreSQL a CTE can contain SELECT or a supported data-modifying statement. A CTE is not a promise of materialization: eligible side-effect-free queries can be folded into the parent query; MATERIALIZED/NOT MATERIALIZED control applicable cases. A materialized view is different from an ordinary view and needs refresh.
+
+Follow-up question: Is a CTE a guaranteed performance barrier in PostgreSQL?
+
+Answer: No. Eligible queries can be folded into the parent plan. Read the materialization rules and inspect the plan before using WITH as a tuning claim.
 
 ## Questions
 
@@ -212,5 +247,5 @@ Explanation: UNION ALL keeps every row: Alice, Bob, Bob, Bob, Dev. UNION would r
 ## Diagram
 
 ```json
-{ "kind": "flow", "caption": "The order in which the parts of a query are applied.", "steps": [{ "label": "FROM and joins" }, { "label": "WHERE filters rows" }, { "label": "GROUP BY makes groups" }, { "label": "HAVING filters groups" }, { "label": "SELECT list" }, { "label": "ORDER BY, then LIMIT" }] }
+{ "kind": "flow", "caption": "Logical SQL stages. A physical plan can reorder equivalent work without changing the required result.", "steps": [{ "label": "FROM and joins" }, { "label": "WHERE filters rows" }, { "label": "GROUP BY makes groups" }, { "label": "HAVING filters groups" }, { "label": "SELECT list" }, { "label": "ORDER BY, then LIMIT" }] }
 ```

@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const { buildCatalog, getCatalog, resolveActivity, contentVersion } = require('../src/modules/learning/learningCatalog');
 const topicCatalog = require('../src/modules/learning/topicCatalog.json');
 const baseline = require('../../docs/research/data/phase-0-baseline.json');
+const register = require('../../docs/content/CONTENT_REGISTER.json');
 const { previewPlannerEvidence, legacyKey } = require('../src/modules/learning/plannerEvidence');
 const { baseId } = require('../src/modules/plan/planGenerator');
 const { buildChunks } = require('../src/modules/knowledge/chunker');
@@ -27,11 +28,17 @@ describe('Shared content identity and prerequisites', () => {
     assert.equal([...catalog.activities.values()].filter(a => a.kind === 'roadmap-step').length, 83);
     for (const section of topicCatalog.sections) {
       const current = require(`../src/modules/notes/content/${section.subject}`).sections.find(s => s.id === section.id);
-      assert.equal(contentVersion(current), baseline.sectionManifests.find(s => s.id === section.id).sha256);
+      const registered = register.sections.find(s => s.sectionId === section.id);
+      assert.equal(contentVersion(current), registered.contentVersion || baseline.sectionManifests.find(s => s.id === section.id).sha256);
       assert.ok(resolveActivity({ kind: 'notes-section', id: `${section.subject}:${section.id}` }));
-      section.topics.forEach((topic, index) => {
-        assert.equal(topic.legacyIndex, index);
-        assert.equal(catalog.legacyTopics.get(`${section.id}#topic-${index + 1}`).id, topic.id);
+      section.topics.forEach(topic => {
+        if (topic.legacyIndex === null) {
+          assert.equal(topic.legacyChunkId, null);
+          assert.ok(register.contentAdditions.some(addition => addition.canonicalTopicId === topic.id));
+          assert.ok(chunkIds.has(`topic:${topic.id}`));
+        } else {
+          assert.equal(catalog.legacyTopics.get(`${section.id}#topic-${topic.legacyIndex + 1}`).id, topic.id);
+        }
       });
     }
   });

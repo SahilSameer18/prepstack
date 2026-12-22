@@ -21,6 +21,7 @@ Owner decision, 22 December 2026: Java first for DSA; no independent reviewers a
 - [ ] Every topic has a definition, why it matters, a concrete example and how it is probed.
 
 **Accuracy**
+- [ ] Before authoring, research interview topic/depth/follow-up themes for the batch. Record attributed source URLs, dates, roles/levels where known, a topic/depth map and evidence gaps in the existing source notes. Distinguish official guidance and candidate anecdotes; use primary technical references to check original follow-up answers. Keep simple English and prerequisites even when interview reports are sparse.
 - [ ] Extract claims from diagrams, follow-ups, mistakes and quizzes too. Record exact text/location, source version/section, assumptions, checker/date, result and current content checksum. Empty claim lists mean pending extraction.
 - [ ] Every disputable claim is in the current register with a source.
 - [ ] No claim depends on one product's behaviour unless the product is named (for example "in PostgreSQL" or "in MySQL InnoDB").
@@ -45,6 +46,7 @@ Owner decision, 22 December 2026: Java first for DSA; no independent reviewers a
 - [ ] Record actual minutes per stage in the batch's `effortReports`; unknown past effort stays unreported. Reforecast from completed work, not illustrative estimates.
 - [ ] Resolve release-blocking corrections with evidence, preserving all affected section IDs and learner history. A changed checksum requires rechecking affected claims and examples.
 - [ ] Assign a named human reviewer with relevant expertise and accepted scope/version. Record findings and resolution below. Keep unavailable review pending.
+- [ ] Re-sync Ask PrepStack after each verified subject batch: rebuild the Knowledge manifest and generated SEO content, verify stable chunk IDs and test ingestion against disposable data. For an approved release, run Knowledge dry-run, full incremental re-seed and retrieval checks after the notes seed; verify corpus version/cache invalidation. Record local rebuild, test ingestion and live re-seed as separate results; never claim live sync from a manifest alone.
 - [ ] Before release, run relevant example, content/link/catalog and rendering tests plus the roadmap's regression/build/lint gates. Record results and owner approval. Do not use a seed as a validation step.
 
 ## Review record

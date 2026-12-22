@@ -1,0 +1,112 @@
+Runtime: PostgreSQL 18.7; synthetic loopback database; libpq + Python standard library
+PASS [dbms-er-model] missing referenced department: '23503'
+PASS [dbms-er-model] required participation: '23502'
+PASS [dbms-er-model] duplicate enrollment: '23505'
+PASS [dbms-er-model] weak identity: '23505'
+PASS [dbms-er-model] phone multiplicity: [['2']]
+PASS [dbms-er-model] one-to-one uniqueness: '23505'
+PASS [dbms-keys-constraints] primary-key sample: None
+PASS [dbms-keys-constraints] primary-key sample: '23505'
+PASS [dbms-keys-constraints] primary-key sample: '23502'
+PASS [dbms-keys-constraints] nullable unique: [['2']]
+PASS [dbms-keys-constraints] NULLS NOT DISTINCT: '23505'
+PASS [dbms-keys-constraints] orphan foreign key: '23503'
+PASS [dbms-keys-constraints] CHECK rejects negative: '23514'
+PASS [dbms-keys-constraints] CHECK accepts NULL: None
+PASS [dbms-keys-constraints] CHECK rejects zero: '23514'
+PASS [dbms-keys-constraints] MATCH FULL rejects partly NULL key: '23503'
+PASS [dbms-keys-constraints] cascade removes child: [['0']]
+PASS [dbms-keys-constraints] deferred NO ACTION check: [['1']]
+PASS [dbms-introduction] actual SELECT example: [['Asha']]
+PASS [dbms-introduction] SQL projection keeps duplicates: [['Asha'], ['Asha']]
+PASS [dbms-introduction] set projection removes duplicates: [['Asha']]
+PASS [dbms-sql] actual grouping example: [['Delhi', '2'], ['Mumbai', '2']]
+PASS [dbms-sql] NULL equality: []
+PASS [dbms-sql] IS NULL: [['1']]
+PASS [dbms-sql] NULL logic: [[None, 'f', 't', None]]
+PASS [dbms-sql] actual average query: [['1', '90'], ['3', '95'], ['4', '92']]
+PASS [dbms-sql] average arithmetic: [['81.4']]
+PASS [dbms-sql] INNER join: [['3']]
+PASS [dbms-sql] LEFT join: [['4']]
+PASS [dbms-sql] RIGHT join: [['4']]
+PASS [dbms-sql] FULL join: [['5']]
+PASS [dbms-sql] cross join: [['12']]
+PASS [dbms-sql] anti join: [['Carol']]
+PASS [dbms-sql] ON preserves unmatched: [['3']]
+PASS [dbms-sql] WHERE removes unmatched: [['1']]
+PASS [dbms-sql] COUNT distinction: [['1', '0']]
+PASS [dbms-sql] NOT IN with NULL: []
+PASS [dbms-sql] NOT EXISTS: [['1'], ['3']]
+PASS [dbms-sql] empty aggregate: [['0', None]]
+PASS [dbms-sql] UNION ALL multiplicity: [['5']]
+PASS [dbms-sql] UNION deduplication: [['3']]
+PASS [dbms-sql] actual window example: [['Meena', 'dev', '6000', '1'], ['Asha', 'dev', '5000', '2'], ['Ravi', 'dev', '4000', '3'], ['Zoya', 'ops', '3500', '1'], ['Kiran', 'ops', '3000', '2']]
+PASS [dbms-sql] running total: [['3000'], ['6500'], ['10500'], ['15500'], ['21500']]
+PASS [dbms-sql] peer frame: [['2'], ['2'], ['4']]
+PASS [dbms-sql] rank tie rules: [['1', '1', '1'], ['2', '1', '1'], ['3', '3', '2']]
+PASS [dbms-sql] explicit ROWS frame: [['1'], ['2'], ['4']]
+PASS [dbms-sql] window in WHERE rejected: '42P20'
+PASS [dbms-sql] CTE result: [['3']]
+PASS [dbms-sql] ordinary view projects columns: [['1', 'Asha', 'CS']]
+PASS [dbms-sql] ordinary view follows visible base data: [['Ravi']]
+PASS [dbms-indexing-file-organization] actual range example: [['1', '90']]
+OBSERVED default later-column plan: {"Alias": "person", "Async Capable": false, "Disabled": false, "Index Cond": "(first_name = 'name4242'::text)", "Index Name": "idx_name", "Node Type": "Index Only Scan", "Parallel Aware": false, "Plan Rows": 1, "Plan Width": 9, "Relation Name": "person", "Scan Direction": "Forward", "Startup Cost": 0.41, "Total Cost": 26.12}
+PASS [dbms-indexing-file-organization] later-column result: [['1']]
+PASS [dbms-indexing-file-organization] later-column index eligibility: 'idx_name'
+PASS [dbms-indexing-file-organization] expression-index query: [['1']]
+PASS [dbms-indexing-file-organization] partial-index predicate: [['1']]
+PASS [dbms-indexing-file-organization] covering-query result: [['city2']]
+PASS [dbms-indexing-file-organization] CLUSTER remembers chosen index: [['1']]
+PASS [dbms-indexing-file-organization] toy five-level minimum: 12500000
+PASS [dbms-transactions] durable fixture fsync: [['on']]
+PASS [dbms-transactions] durable fixture commit setting: [['on']]
+PASS [dbms-transactions] actual transfer: [['50'], ['150']]
+PASS [dbms-transactions] rollback transfer: [['50']]
+PASS [dbms-transactions] savepoint statement error: '23505'
+PASS [dbms-transactions] failed transaction cannot continue: '25P02'
+PASS [dbms-transactions] savepoint keeps earlier work: [['1']]
+PASS [dbms-transactions] other connection is not same transaction: [['50']]
+PASS [dbms-concurrency-control] stale read-modify-write loses update: [['150']]
+PASS [dbms-concurrency-control] atomic increment: [['200']]
+PASS [dbms-concurrency-control] Read Committed re-read: [['201']]
+PASS [dbms-concurrency-control] Repeatable Read keeps snapshot: [['201']]
+PASS [dbms-concurrency-control] Repeatable Read conflicting write: '40001'
+PASS [dbms-concurrency-control] REPEATABLE READ write-skew commit outcomes: [None, None]
+PASS [dbms-concurrency-control] write skew total: [['-60']]
+PASS [dbms-concurrency-control] SERIALIZABLE write-skew commit outcomes: [None, '40001']
+PASS [dbms-concurrency-control] ordinary read with row lock: [['1']]
+PASS [dbms-concurrency-control] conflicting writer waits: '55P03'
+PASS [dbms-concurrency-control] optimistic update winner: [['2']]
+PASS [dbms-concurrency-control] optimistic stale update: []
+PASS [dbms-concurrency-control] deadlock victim: [None, '40P01']
+PASS [dbms-normalization] lossy name split invents rows: [['4']]
+PASS [dbms-normalization] lossless ID split: [['2']]
+PASS [dbms-normalization] materialized result before refresh: [['1']]
+PASS [dbms-normalization] materialized result after refresh: [['2']]
+PASS [dbms-advanced-concepts] EXPLAIN returns a plan: True
+PASS [dbms-advanced-concepts] EXPLAIN ANALYZE executes writes: [['1']]
+PASS [dbms-advanced-concepts] vacuum preserves current rows: [['10000', '30000']]
+PASS [dbms-advanced-concepts] cost illustration arithmetic: 445.0
+PASS [dbms-advanced-concepts] nested-loop block arithmetic: 2000100
+PASS [dbms-advanced-concepts] outer-fits block arithmetic: 500
+PASS [dbms-advanced-concepts] hash routing example: [1, 0]
+PASS [dbms-advanced-concepts] range routing example: [0, 1, 2]
+PASS [dbms-functional-dependency] AD closure: 'ABCDE'
+PASS [dbms-functional-dependency] A closure: 'ABC'
+PASS [dbms-functional-dependency] D closure: 'D'
+PASS [dbms-functional-dependency] AB does not imply A: ['A']
+PASS [dbms-functional-dependency] canonical-cover equivalence : []
+PASS [dbms-functional-dependency] canonical-cover equivalence A: ['A', 'B', 'C']
+PASS [dbms-functional-dependency] canonical-cover equivalence B: ['B', 'C']
+PASS [dbms-functional-dependency] canonical-cover equivalence C: ['C']
+PASS [dbms-functional-dependency] canonical-cover equivalence AB: ['A', 'B', 'C']
+PASS [dbms-functional-dependency] canonical-cover equivalence AC: ['A', 'B', 'C']
+PASS [dbms-functional-dependency] canonical-cover equivalence BC: ['B', 'C']
+PASS [dbms-functional-dependency] canonical-cover equivalence ABC: ['A', 'B', 'C']
+PASS [dbms-normalization] advising candidate keys: ['ST', 'SU']
+PASS [dbms-normalization] BCNF violation: False
+PASS [dbms-normalization] 3NF prime RHS: True
+PASS [dbms-transactions] acyclic schedule: True
+PASS [dbms-transactions] cyclic schedule: False
+PASS [dbms-transactions] process recovery keeps commit, removes uncommitted row: [['1']]
+SUMMARY {"checks": 109, "passed": 109, "limits": "No MySQL, replication-cluster or power-loss test; conceptual source checks are separate."}

@@ -167,13 +167,14 @@ export default {
   "dbms": {
    "dbms-introduction": {
     "overview": [
-     "A database management system, or DBMS, is the software that stores data and lets many programs read and change it safely. Interviewers open with this topic to see whether you know why we use a DBMS instead of plain files, and whether you can name its parts. After this section you can list the problems of file-based storage with an example for each. You can also explain schema (the structure), instance (the data at one moment) and data independence, say what DDL and DML are, and describe what happens inside the system when a query (a request for data) arrives."
+     "A database management system, or DBMS, is the software that stores data and lets many programs read and change it safely. This section explains why applications use a DBMS instead of managing every storage rule in their own files. After this section you can list the problems of file-based storage with an example for each. You can also explain schema (the structure), instance (the data at one moment) and data independence, say what DDL and DML are, and describe what happens inside the system when a query (a request for data) arrives."
     ],
     "topics": [
      "Why a DBMS and not files",
      "Data models and the relational model",
      "Schema, instance and data independence",
      "DDL, DML and SQL",
+     "Relational algebra: selection and projection",
      "What is inside a DBMS",
      "Tiers, users and the administrator"
     ]
@@ -222,7 +223,7 @@ export default {
    },
    "dbms-normalization": {
     "overview": [
-     "Normalization is splitting a table so that each fact is stored once. Interviewers ask about it because it shows whether you understand why a bad design causes insert, update and delete problems, and whether you can name the rule a table breaks. After this section you can spot the anomalies (these problems) in a table, state 1NF, 2NF, 3NF and BCNF (the levels of good design) with the dependency each one forbids, split a table without losing information, and explain why BCNF and dependency preservation sometimes conflict."
+     "Normalization organizes and splits tables to reduce unwanted repetition and update problems. Interviewers ask about it because it shows whether you understand why a bad design causes insert, update and delete problems, and whether you can name the rule a table breaks. After this section you can spot the anomalies (these problems) in a table, state 1NF, 2NF, 3NF and BCNF (the levels of good design) with the dependency each one forbids, split a table without losing information, and explain why BCNF and dependency preservation sometimes conflict."
     ],
     "topics": [
      "Why normalize: the three anomalies",
@@ -231,7 +232,8 @@ export default {
      "Third normal form (3NF)",
      "Boyce-Codd normal form (BCNF)",
      "A split must be lossless",
-     "Dependency preservation and the BCNF trade-off"
+     "Dependency preservation and the BCNF trade-off",
+     "Denormalization and deliberate redundancy"
     ]
    },
    "dbms-transactions": {
@@ -241,8 +243,10 @@ export default {
     "topics": [
      "What a transaction is",
      "Atomicity and durability",
+     "Write-ahead logging and crash recovery",
      "Consistency and isolation",
      "Transaction states",
+     "Savepoints and transaction error handling",
      "Schedules and conflict serializability",
      "Recoverable and cascadeless schedules"
     ]
@@ -258,12 +262,13 @@ export default {
      "Deadlock",
      "Isolation levels and read problems",
      "Multiversion concurrency (MVCC) and snapshot isolation",
+     "Optimistic concurrency and safe retries",
      "Phantoms, gap locks and locking granularity"
     ]
    },
    "dbms-indexing-file-organization": {
     "overview": [
-     "An index is a separate structure, usually sorted, that lets the database find rows without reading the whole table. Interviewers ask about it because the B+ tree (a balanced, many-branched search tree), clustered versus secondary indexes, and the order of columns in a multi-column index decide whether a query takes milliseconds or minutes. After this section you can explain how a B+ tree lookup works and why it stays shallow, say what an index costs, choose the column order of a composite index, and compare B+ tree and hash indexes."
+     "An index is an access structure that can help the database find rows without reading the whole table. Interviewers ask about it because the B+ tree (a balanced, many-branched search tree), clustered versus secondary indexes, and the order of columns in a multi-column index decide whether a query takes milliseconds or minutes. After this section you can explain how a B+ tree lookup works and why it stays shallow, say what an index costs, choose the column order of a composite index, and compare B+ tree and hash indexes."
     ],
     "topics": [
      "What an index is and what it costs",
@@ -271,13 +276,14 @@ export default {
      "Range queries and which searches an index helps",
      "Clustered and secondary indexes",
      "Composite (multi-column) indexes",
+     "Covering, partial and expression indexes",
      "Hash index and hashing",
      "How rows are stored: file organization"
     ]
    },
    "dbms-sql": {
     "overview": [
-     "SQL is the language you use to ask a relational database (data kept in tables) for data, and interviewers use it to see whether you think in sets rather than loops. The questions that come up again and again are joins (combining tables), GROUP BY with HAVING (grouping rows and filtering the groups), subqueries (a query inside a query), NULL (a missing value), and window functions (calculations across related rows). After this section you can say in what order a query is evaluated, choose the right join and predict its output, explain why WHERE x = NULL finds nothing, avoid the NOT IN trap, and use a window function to rank rows without collapsing them."
+     "SQL is the language you use to ask a relational database (data kept in tables) for data, and interviewers use it to see whether you think in sets rather than loops. This section covers joins (combining tables), GROUP BY with HAVING (grouping rows and filtering the groups), subqueries (a query inside a query), NULL (a missing value), and window functions (calculations across related rows). After this section you can say in what order a query is evaluated, choose the right join and predict its output, explain why WHERE x = NULL finds nothing, avoid the NOT IN trap, and use a window function to rank rows without collapsing them."
     ],
     "topics": [
      "What order a query runs in",
@@ -298,6 +304,8 @@ export default {
      "How a query is optimized",
      "Reading a query plan with EXPLAIN",
      "Join algorithms",
+     "MVCC cleanup and vacuum",
+     "Connection pooling and transaction boundaries",
      "Replication",
      "Partitioning and sharding",
      "The CAP theorem"

@@ -10,6 +10,8 @@ roadmapSteps: backend:database-design
      Written from docs/content/source-notes/dbms-batch-a.md (S1 slides ch2, S2 PostgreSQL docs, S8 MySQL manual, S4/S7/S9 for alternate and composite key).
      Claims and sources: docs/content/SOURCES.md (rows for dbms-keys-constraints). When an outside reader has gone through it, fill the "Checked by" cells of those rows. -->
 
+<!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
+
 ## Overview
 
 A key is the rule that says which rows are different, and a constraint is a rule the database enforces so bad data never gets in. Interviewers ask about keys to see whether you can tell a super key from a candidate key, explain primary versus unique, and say what happens to child rows when a parent row is deleted. After this section you can define each key in one sentence, show it on a small table, and name the points where MySQL and PostgreSQL behave differently.
@@ -20,9 +22,13 @@ A key is the rule that says which rows are different, and a constraint is a rule
 
 **Why:** Without keys, a table cannot say which row an update or a reference points at, because two rows could look exactly the same.
 
-**Example:** Take student(roll_no, email, name, phone), where roll_no and email are each unique. {roll_no}, {email}, {roll_no, name} and {email, phone} are all super keys. Only {roll_no} and {email} are candidate keys: take name out of {roll_no, name} and what is left, {roll_no}, still works, so {roll_no, name} had a column to spare.
+**Example:** Take student(roll_no, email, name, phone), where roll_no and email are each required to be unique and non-NULL. {roll_no}, {email}, {roll_no, name} and {email, phone} are all super keys. Only {roll_no} and {email} are candidate keys: take name out of {roll_no, name} and what is left, {roll_no}, still works, so {roll_no, name} had a column to spare.
 
 **Failure:** A key is a rule about every possible row, not about the rows you can see. If every name in today's five rows is different, that does not make name a key, because tomorrow two students can share one. Never decide a key from a sample.
+
+Follow-up question: Does minimal mean the candidate key with the fewest columns overall?
+
+Answer: No. It means no proper subset of that key still works. Different candidate keys can have different numbers of columns.
 
 ## Topic: Primary key
 
@@ -39,15 +45,23 @@ INSERT INTO student (roll_no, email, name) VALUES (NULL, 'c@x.com', 'Meena'); --
 
 **Failure:** A primary key can have several columns. In PostgreSQL a table may exist with no primary key at all, even though its documentation recommends one for every table. Do not say "every table must have one" as if it were a database rule.
 
+Follow-up question: Does a surrogate primary key replace all business constraints?
+
+Answer: No. It supplies row identity; a separate UNIQUE constraint may still be needed for a business identifier.
+
 ## Topic: Unique key and NULL
 
 **Definition:** A UNIQUE constraint (a rule the database enforces) stops two rows from sharing the same value in a column or group of columns. Unlike a primary key, a table can have many of them, and a UNIQUE column can allow NULL.
 
-**Why:** It protects a second candidate key, such as email, without making it the primary key.
+**Why:** It prevents duplicate known values, such as an email address. To model an alternate candidate key in SQL, also require its columns to be NOT NULL.
 
 **Example:** With email UNIQUE, two rows with email 'a@x.com' are rejected. Two rows with email NULL are accepted in PostgreSQL and in MySQL. This is because two NULLs are not treated as equal to each other.
 
 **Failure:** The common wrong answer is "a unique column can hold only one NULL". PostgreSQL and MySQL allow many. The PostgreSQL documentation says the SQL standard leaves this to the implementation (each database decides for itself), so other databases can differ. PostgreSQL has an option, NULLS NOT DISTINCT, to change it. Say which database you mean.
+
+Follow-up question: Is a nullable UNIQUE email automatically a classical candidate key?
+
+Answer: No. The relational key must identify every row; SQL nullable uniqueness can permit several rows with unknown email. Add NOT NULL for that key role.
 
 ## Topic: Alternate key and composite key
 
@@ -59,9 +73,13 @@ INSERT INTO student (roll_no, email, name) VALUES (NULL, 'c@x.com', 'Meena'); --
 
 **Failure:** A composite key is not automatically the primary key, and a primary key is not automatically composite: the words describe the size of a key and its role separately. The textbook slides we read do not use these two names, so say what you mean by them when you use them.
 
+Follow-up question: Can an alternate key itself be composite?
+
+Answer: Yes. Alternate describes a candidate key not chosen as primary; composite describes a key with several columns. These properties are independent.
+
 ## Topic: Foreign key and referential integrity
 
-**Definition:** A foreign key is a column, or group of columns, whose values must match a value of a key in another table, or be NULL. The table that holds it is the referencing table and the other is the referenced table. Keeping this true is called referential integrity (every reference that is not NULL points at a row that exists).
+**Definition:** A foreign key is a column, or group of columns, whose non-NULL values must match an eligible referenced key in the same table or another table. The table that holds it is the referencing table and the other is the referenced table. Keeping this true is called referential integrity (every reference that is not NULL points at a row that exists).
 
 **Why:** It stops orphan rows (rows that point at something that does not exist), such as an enrollment for a student who does not exist.
 
@@ -74,17 +92,25 @@ CREATE TABLE enrollment (
 );
 ```
 
-**Failure:** The referenced columns should be the primary key or another unique key. PostgreSQL refuses anything else. MySQL InnoDB (MySQL's default storage engine) does not force it, but its manual advises against it. Also, PostgreSQL does not create an index (a lookup structure that speeds up searches) on the referencing column. So add one yourself, as the PostgreSQL documentation advises, or joins and parent deletes can get slow. MySQL creates one for you if it is missing.
+**Failure:** Use a primary key or an eligible unique target. PostgreSQL accepts a primary/unique constraint or suitable non-partial unique index. MySQL 8.4 deprecates the older InnoDB extension that referenced non-unique or partial keys; it requires an explicit compatibility setting, so do not depend on that extension in a new design. A foreign key does not automatically create a child-side index in PostgreSQL; evaluate one for joins and parent updates/deletes. InnoDB creates a required child-side index when needed. For a multicolumn foreign key, PostgreSQL's default MATCH SIMPLE skips the match check if any key column is NULL; MATCH FULL requires either all key columns to be NULL or a complete matching key.
+
+Follow-up question: Why can a parent delete be slow even with a foreign key?
+
+Answer: The database may need to find referencing rows. In PostgreSQL, consider a child-side index for that access pattern; declaring the foreign key alone does not create it.
 
 ## Topic: What happens on delete
 
-**Definition:** ON DELETE and ON UPDATE say what the database does to child rows (the rows that refer to the parent) when the parent row is deleted or changed. CASCADE follows the change. SET NULL blanks the link. RESTRICT refuses it at once. NO ACTION refuses it unless the rule holds again at the end of the statement. SET DEFAULT puts a default value in.
+**Definition:** ON DELETE and ON UPDATE say what the database does to child rows (the rows that refer to the parent) when the parent row is deleted or changed. CASCADE follows the change. SET NULL blanks the link. RESTRICT refuses it at once. NO ACTION checks at the constraint check time; in PostgreSQL a DEFERRABLE constraint can postpone that check. SET DEFAULT puts a default value in.
 
 **Why:** The right choice depends on the relationship: order items should disappear with their order, but a product that has orders should not be deletable.
 
 **Example:** order_item(order_id) REFERENCES orders ON DELETE CASCADE. Deleting order 5 also deletes its items. With ON DELETE RESTRICT the same delete fails while any item of order 5 exists.
 
-**Failure:** The default is NO ACTION. In PostgreSQL, NO ACTION can be postponed to the end of the transaction (one unit of work that succeeds or fails as a whole) while RESTRICT cannot. In MySQL InnoDB, NO ACTION behaves exactly like RESTRICT. SET NULL needs a column that allows NULL, and InnoDB rejects SET DEFAULT.
+**Failure:** The default is NO ACTION. In PostgreSQL, NO ACTION can be postponed to the end of the transaction only when the constraint is DEFERRABLE and the check is deferred; RESTRICT cannot be deferred. In MySQL InnoDB, NO ACTION behaves exactly like RESTRICT. SET NULL needs a column that allows NULL, and InnoDB rejects SET DEFAULT.
+
+Follow-up question: When can NO ACTION be checked at transaction end in PostgreSQL?
+
+Answer: When the foreign key is declared DEFERRABLE and its check is deferred. RESTRICT does not provide that deferral.
 
 ## Topic: NOT NULL and CHECK
 
@@ -99,7 +125,11 @@ INSERT INTO product VALUES (1, -5);   -- rejected
 INSERT INTO product VALUES (2, NULL); -- accepted
 ```
 
-**Failure:** A CHECK passes when its condition comes out as NULL, and most comparisons with NULL come out as NULL. So CHECK (price > 0) does not stop price being NULL; add NOT NULL for that. PostgreSQL's CHECK also cannot look at other rows or other tables.
+**Failure:** A CHECK passes when its condition comes out as NULL, and most comparisons with NULL come out as NULL. So CHECK (price > 0) does not stop price being NULL; add NOT NULL for that. PostgreSQL does not support CHECK as a reliable cross-row or cross-table constraint. Use an appropriate unique/foreign-key constraint or a carefully designed transactional mechanism instead.
+
+Follow-up question: Does CHECK (price > 0) also require a price?
+
+Answer: No. NULL makes the comparison unknown, which passes CHECK. Add NOT NULL when a missing price must be rejected.
 
 ## Questions
 
@@ -127,7 +157,7 @@ It depends on the ON DELETE rule: CASCADE deletes the children, SET NULL blanks 
 
 ## Quiz
 
-### In student(roll_no, email, name), roll_no and email are each unique. Which set is a super key but not a candidate key?
+### In student(roll_no, email, name), roll_no and email are each unique and non-NULL. Which set is a super key but not a candidate key?
 
 - [ ] {roll_no}
 - [ ] {email}
@@ -170,7 +200,7 @@ Explanation: A CHECK rejects a row only when its condition is false. With NULL t
 - [x] It does not differ: InnoDB treats them the same
 - [ ] RESTRICT cascades the delete
 
-Explanation: In InnoDB, NO ACTION is equivalent to RESTRICT and refuses the change at once. In PostgreSQL they differ: NO ACTION can be deferred and RESTRICT cannot.
+Explanation: In InnoDB, NO ACTION is equivalent to RESTRICT and refuses the change at once. In PostgreSQL they differ: a DEFERRABLE NO ACTION check can be deferred, while RESTRICT cannot.
 
 ## Diagram
 

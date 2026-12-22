@@ -2,6 +2,8 @@
 
 ## Current audit tracking
 
+Phase 3.1 DBMS, 22 December 2026: [fresh interview-depth and primary-source record](source-notes/dbms-phase31.md) supersedes the historical DBMS claim tables below for the current edited versions. It maps all 76 topics and distinguishes official preparation guidance, candidate anecdotes, documentary engine comparisons and 109 executed checks. The active register records 354 field/section checks, with independent human review pending. CONTENT-001 is technically corrected and awaiting review. Other subjects retain their prior pending status.
+
 Phase 1, 22 December 2026: [CONTENT_REGISTER.json](CONTENT_REGISTER.json) is the active topic inventory, claim ledger and correction queue. Historical claim tables and reading notes below remain source leads and prior evidence; they do not certify current content or independent review. Record exact applicability to each current claim before passing it. The [governance standard](../../direction/whole/CONTENT_GOVERNANCE_STANDARD.md) defines release gates and stage effort; the [checklist](REVIEW_CHECKLIST.md) defines the batch checks. Java is the owner-approved first DSA language.
 
 Phase 0 source spot checks, 22 December 2026, are recorded with their exact references and dispositions in the [baseline report](../research/PHASE_0_BASELINE.md#source-spot-checks-and-correction-queue). They include Linux open, PostgreSQL 18 composite-index exceptions, TCP stream semantics, Java default field values and caller-token idempotency. The Java example was executed. These checks leave independent human review pending and flag the composite-index blanket claims for correction.

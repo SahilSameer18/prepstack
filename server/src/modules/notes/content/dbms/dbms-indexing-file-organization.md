@@ -10,13 +10,15 @@ roadmapSteps: backend:database-design
      Written from docs/content/source-notes/dbms-batch-c.md (S1c slides ch13 and ch14, S2c PostgreSQL index types and EXPLAIN, S8c MySQL clustered indexes, S7c Use The Index Luke and Wikipedia B+ tree).
      Claims and sources: docs/content/SOURCES.md (rows for dbms-indexing-file-organization). When an outside reader has gone through it, fill the "Checked by" cells of those rows. -->
 
+<!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
+
 ## Overview
 
-An index is a separate structure, usually sorted, that lets the database find rows without reading the whole table. Interviewers ask about it because the B+ tree (a balanced, many-branched search tree), clustered versus secondary indexes, and the order of columns in a multi-column index decide whether a query takes milliseconds or minutes. After this section you can explain how a B+ tree lookup works and why it stays shallow, say what an index costs, choose the column order of a composite index, and compare B+ tree and hash indexes.
+An index is an access structure that can help the database find rows without reading the whole table. Interviewers ask about it because the B+ tree (a balanced, many-branched search tree), clustered versus secondary indexes, and the order of columns in a multi-column index decide whether a query takes milliseconds or minutes. After this section you can explain how a B+ tree lookup works and why it stays shallow, say what an index costs, choose the column order of a composite index, and compare B+ tree and hash indexes.
 
 ## Topic: What an index is and what it costs
 
-**Definition:** An index is a structure that stores search-key values in a form that is fast to search, each with a pointer (a stored reference that says where the row is) to the row. It is a redundant (extra) copy of part of the data, kept separate from the table.
+**Definition:** An index is an access structure that organizes search keys with references to the matching records. A secondary index is extra data maintained alongside the table; in a clustered organization the table records themselves live in the index leaves. Not every index is sorted.
 
 **Why:** Without an index, finding one row may mean reading every row. With one, the database goes straight to the row's location.
 
@@ -25,17 +27,25 @@ An index is a separate structure, usually sorted, that lets the database find ro
 CREATE INDEX idx_student_roll ON student (roll_no);
 ```
 
-**Failure:** An index is not free. It takes space, and every insert, update or delete that touches an indexed column must update the index as well, keeping it in order. Too many indexes slow down writes. Also, when a query needs a large part of the table anyway, a full scan (reading every row) can be the cheapest plan.
+**Failure:** An index is not free. It takes space and adds maintenance work when data changes. The exact work depends on the index type and database implementation. Too many indexes slow down writes. Also, when a query needs a large part of the table anyway, a full scan (reading every row) can be the cheapest plan.
+
+Follow-up question: Why might the optimizer ignore a usable index?
+
+Answer: The query may need many rows, and scattered row fetches can cost more than a scan. Compare the real plan and statistics before forcing an access path.
 
 ## Topic: B+ tree
 
 **Definition:** A B+ tree is a balanced tree where all leaves (the bottom nodes) are at the same depth. Internal nodes (the nodes above the leaves) only route the search by key ranges. The leaves hold the keys with pointers to the rows (in a B+ tree file organization they hold the rows themselves), and each leaf points to the next leaf in key order.
 
-**Why:** It is shallow even for millions of keys, because each node is about one disk block and holds around a hundred entries.
+**Why:** A B+ tree can stay shallow because one node holds many keys or child references. The actual capacity depends on page size, key size, entry format and occupancy.
 
-**Example:** To find 45 in a tree whose root (the top node) has keys 30 and 60: 45 is at least 30 and below 60, so go to the middle child, a leaf holding 30, 40, 50. Look inside the leaf for 45. It is not there, so there is no such row. With 1,000,000 keys and about 100 entries per node, a lookup touches at most about 4 nodes. A balanced binary tree over the same keys needs about 20.
+**Example:** To find 45 in a tree whose root (the top node) has keys 30 and 60: 45 is at least 30 and below 60, so go to the middle child, a leaf holding 30, 40, 50. Look inside the leaf for 45. It is not there, so there is no such row. For a toy height estimate, assume every non-root internal node has at least 50 children, every leaf has at least 50 entries, and an internal root has at least 2 children. A five-level tree would then need at least 2 × 50 × 50 × 50 × 50 = 12,500,000 entries, so 1,000,000 entries need no more than four levels under these assumptions. This is a model, not a measured PostgreSQL tree height.
 
-**Failure:** Each node access can be a disk read, which is why 4 versus 20 matters. Inserting into a full leaf splits it and pushes a key up to the parent. Splits can reach the root and make the tree one level taller. Deleting from a node that gets too empty merges it with a neighbour or borrows entries from it. A B+ tree is not a binary tree, and it differs from a plain B-tree, where keys can also sit in internal nodes and the leaves are not linked.
+**Failure:** Each node access can be a disk read, which is why 4 versus 20 matters. Inserting into a full leaf splits it and pushes a key up to the parent. Splits can reach the root and make the tree one level taller. Deleting from a node that gets too empty merges it with a neighbour or borrows entries from it. A B+ tree is not a binary tree, and it differs from the textbook B-tree organization, where data entries may also be stored in internal nodes. B+ internal separator keys route searches; the data entries remain in the leaves.
+
+Follow-up question: Does the toy height estimate tell you the actual PostgreSQL page reads?
+
+Answer: No. Capacity, occupancy, cached pages and the need for table-row visits all matter. Treat the model as an explanation, then measure the actual workload.
 
 ## Topic: Range queries and which searches an index helps
 
@@ -48,7 +58,11 @@ CREATE INDEX idx_student_roll ON student (roll_no);
 SELECT * FROM student WHERE marks BETWEEN 80 AND 90;
 ```
 
-**Failure:** In PostgreSQL, a B-tree can serve a LIKE pattern only when it starts with fixed text, such as 'Ra%'. A pattern like '%rao' cannot use the sort order, because any name could end that way.
+**Failure:** In PostgreSQL, a B-tree can serve a LIKE pattern only when it starts with fixed text, such as 'Ra%'. A pattern like '%rao' has no fixed prefix to narrow a normal B-tree range. Prefix LIKE searches also depend on collation: PostgreSQL may need a pattern operator class outside the C locale. This is different from saying no index scan of any kind is possible.
+
+Follow-up question: Why might a prefix LIKE query need a different operator class?
+
+Answer: Text ordering depends on collation. PostgreSQL documents pattern operator classes for applicable prefix searches outside the C locale.
 
 ## Topic: Clustered and secondary indexes
 
@@ -58,20 +72,43 @@ SELECT * FROM student WHERE marks BETWEEN 80 AND 90;
 
 **Example:** In InnoDB, a secondary index on email stores each email together with the row's primary key. Finding a student by email searches the email index to get the primary key, then searches the clustered index with that key to get the full row. Without a declared primary key, InnoDB uses the first UNIQUE index whose columns are all NOT NULL, and if there is none it creates a hidden row id.
 
-**Failure:** Because every secondary index entry carries the primary key, a long primary key makes all secondary indexes bigger. The PostgreSQL index documentation does not describe clustered indexes, so do not assume PostgreSQL behaves like InnoDB here. Also, a secondary index must have an entry for every row (it is dense), while an index that only has entries for some key values (sparse) works only on a file sorted by that key.
+**Failure:** InnoDB secondary entries contain the primary key, so a wide primary key can increase secondary-index storage. A covering secondary index can answer some queries without fetching the full clustered row. PostgreSQL normally stores table rows separately from indexes; its CLUSTER command can reorder a table once but does not continuously maintain that order. Dense versus sparse describes the textbook organization; a partial index intentionally indexes only rows matching its predicate.
+
+Follow-up question: Does PostgreSQL CLUSTER behave like an always-maintained InnoDB primary-key layout?
+
+Answer: No. CLUSTER physically reorders a PostgreSQL table as an operation; later writes are not kept in that order automatically.
 
 ## Topic: Composite (multi-column) indexes
 
-**Definition:** A composite index is one B+ tree sorted by the first column, then by the second column among rows with the same first value, and so on.
+**Definition:** A composite index indexes more than one column. For a B-tree on (last_name, first_name), entries are ordered by last_name and then by first_name within equal last names. Other index methods have different rules.
 
-**Why:** One index can serve several queries, but only the ones that use its leading columns.
+**Why:** Leading equality conditions often narrow a B-tree scan efficiently, but a missing leading condition does not make every later-column query unable to use the index.
 
-**Example:** An index on person(last_name, first_name). WHERE last_name = 'Rao' can use it, and so can WHERE last_name = 'Rao' AND first_name = 'Asha'. WHERE first_name = 'Asha' alone cannot, because the rows with first_name 'Asha' are scattered across all last names, so the database scans the table. A filter on first_name alone cannot use the index order, so the database usually scans the table (some systems have skip-scan tricks, a way to jump over the first column's values).
+**Example:** On person(last_name, first_name), WHERE last_name = 'Rao' fixes the leading key, and adding first_name can narrow the search further. PostgreSQL 18 can also use later-column conditions. When few distinct leading values exist, skip scan can repeat smaller searches for those values. When many exist, a table scan may be cheaper.
 ```sql
 CREATE INDEX idx_name ON person (last_name, first_name);
 ```
+Compare EXPLAIN output for the actual data and query; index eligibility is different from the plan the optimizer chooses.
 
-**Failure:** Think of a phone book sorted by surname, then first name. It does not help you find everyone called Asha. When you create a composite index, put first the column your queries filter on most often, because only leading columns can be used. Check the order against your real queries, since queries that filter on the second column alone need an index of their own.
+**Failure:** Choose column order from equality/range filters, ordering, selectivity and the wider query workload. Do not use a universal "most selective first" or "later columns can never be used" rule. Check write/storage cost and measured plans before adding another index.
+
+Follow-up question: When is a later-column condition worth checking with an existing composite B-tree?
+
+Answer: Check the real PostgreSQL 18 plan, especially with few distinct leading values where skip scan may help. Do not assume either automatic benefit or automatic ineligibility.
+
+## Topic: Covering, partial and expression indexes
+
+**Definition:** A covering index contains the columns a query needs. A partial index includes only rows matching a predicate (its condition). An expression index stores a derived key, such as lower(name), rather than only the original column.
+
+**Why:** An index should match the actual query and workload rather than simply exist on a related column.
+
+**Example:** In PostgreSQL, INCLUDE can add payload columns to an index, a WHERE clause can restrict indexed rows, and an index on lower(name) can support a matching expression search. Inspect EXPLAIN for the corresponding query.
+
+**Failure:** A covering index does not guarantee zero heap visits: PostgreSQL also checks row visibility, often using the visibility map (which records pages whose rows are visible to all relevant transactions). A partial index needs a query predicate the planner can establish implies the index predicate. Expressions and extra columns add maintenance cost.
+
+Follow-up question: Can a query use a partial index just because the table has one?
+
+Answer: No. Its condition must make the relevant rows eligible for that partial index, in a form the planner can recognize.
 
 ## Topic: Hash index and hashing
 
@@ -83,33 +120,41 @@ CREATE INDEX idx_name ON person (last_name, first_name);
 
 **Failure:** Static hashing has a fixed number of buckets. With too few, buckets overflow into chains, and with too many, space is wasted. Dynamic schemes (linear and extendable hashing) change the number of buckets as the table grows. If range queries are common, use an ordered index. The current PostgreSQL manual lists Hash as an equality-only index type.
 
+Follow-up question: Why is a B-tree still useful for exact equality if a hash index exists?
+
+Answer: One B-tree can also serve ranges and ordering. Compare workload, write/storage cost and measured plans rather than declaring one structure always faster.
+
 ## Topic: How rows are stored: file organization
 
 **Definition:** A file organization is the way records are placed in a file. In a heap file (an unordered pile) a record goes anywhere there is room. In a sequential file records are ordered by a key. A hash file puts a record in the block chosen by hashing its key. In a B+ tree file organization the leaves hold the records themselves.
 
-**Why:** The layout decides which accesses are cheap. A heap is cheap to insert into but needs an index to search. A sorted file is cheap to scan in order.
+**Why:** The layout decides which accesses are cheap. A heap can be searched by scanning it; an index may make selective searches cheaper. A sorted file is cheap to scan in order.
 
 **Example:** A heap table with 1,000 blocks and no index may have to read up to all 1,000 blocks for a single lookup. Table partitioning (splitting a big table into smaller parts) is a related idea: a transactions table split into one table per year lets a query with year = 2019 read only that year's partition.
 
 **Failure:** Inserts into a sequential file that do not fit in the right block go to an overflow block, and the file is reorganized from time to time. The system catalog (data dictionary) stores metadata (data about the data) about all of this: relation and column definitions, views, constraints, statistics such as row counts, and which indexes exist.
 
+Follow-up question: Does partitioning eliminate the need for indexes?
+
+Answer: No. Pruning can remove unrelated partitions, while each remaining partition may still need an efficient access path. Verify both pruning and row access in the plan.
+
 ## Questions
 
 ### What is an index and what does it cost?
 
-A separate sorted structure that maps search-key values to rows, so lookups avoid a full scan. It costs space and slows writes, because every insert, update or delete on indexed columns must update the index.
+An access structure that can help find rows without a full table scan. Ordered indexes can also support ranges and ordering. Indexes cost space and maintenance work; the optimizer may still prefer a table scan.
 
 ### How does a B+ tree lookup work, and why is it fast?
 
-Start at the root, follow the child whose key range contains the value, repeat down to a leaf, then look in the leaf. Because each node holds about a hundred entries, the tree is only about four levels deep for a million keys.
+Start at the root, follow the child whose key range contains the value, repeat down to a leaf, then look in the leaf. Each node holds many entries, so relatively few levels can address many rows. A height estimate needs explicit assumptions about page capacity and occupancy; it is not a fixed fact about every engine.
 
 ### What is the difference between a B-tree and a B+ tree?
 
-In a B+ tree all keys are in the leaves and the leaves are linked in order, which makes range scans easy. In a B-tree keys can also appear in internal nodes and there is no leaf list.
+In the textbook B+ organization, data entries are in linked leaves and internal separator keys route searches. A textbook B-tree can also store data entries in internal nodes. Focus on this data-placement distinction rather than claiming every implementation has an identical layout.
 
 ### How do you choose the column order of a composite index?
 
-The index is sorted by the first column, then the second, so it helps queries that use its leading columns. Put the column you most often filter by equality first.
+Start from the query workload: equality filters, range filters, sort order and selectivity. Leading equality predicates often narrow a B-tree scan well, while PostgreSQL 18 can also use later-column conditions, including skip scan when worthwhile. Compare actual EXPLAIN plans and write/storage cost.
 
 ### When would you use a hash index instead of a B+ tree?
 
@@ -118,28 +163,28 @@ When your queries are exact-match lookups, hashing is generally good for them. A
 ## Mistakes
 
 - Saying an index always makes a query faster. It slows writes and costs space, and a full scan can be the best plan when much of the table is needed.
-- Saying an index on (a, b) also helps a query that filters only on b. It helps only through the leading column a.
+- Saying an index on (a, b) can never serve a filter on b alone. PostgreSQL 18 can consider it; efficiency and plan choice depend on the data and available alternatives.
 - Saying a B-tree is a binary tree. It is a balanced tree where each node holds many entries.
 
 ## Quiz
 
-### About how many nodes does a B+ tree lookup touch for 1,000,000 keys with about 100 entries per node?
+### Under the stated toy assumptions (at least 50 children per non-root internal node and 50 entries per leaf), what is the tightest listed upper bound on levels with 1,000,000 entries?
 
 - [ ] About 1
 - [x] About 4
 - [ ] About 20
 - [ ] About 1,000
 
-Explanation: The height is at most about log base 50 of a million, which is about 3.5, so at most 4 levels. A balanced binary tree over the same keys needs about 20 node accesses.
+Explanation: A five-level tree would require at least 2 × 50 × 50 × 50 × 50 = 12,500,000 entries. One million cannot require that height under these assumptions, so four levels is the upper bound in this model, not a universal database measurement.
 
-### A composite index exists on person(last_name, first_name). Which query can use it for a direct search?
+### A composite index exists on person(last_name, first_name). Which filter directly constrains its leading sort column by equality?
 
 - [ ] WHERE first_name = 'Asha'
 - [x] WHERE last_name = 'Rao'
 - [ ] WHERE last_name LIKE '%rao'
 - [ ] WHERE city = 'Pune'
 
-Explanation: The index is sorted by last_name first, so a filter on last_name can use it. A filter on first_name alone, a pattern with a leading wildcard, or an unrelated column cannot.
+Explanation: The index is sorted by last_name first, so a filter on last_name can use it. The other options do not impose that leading equality condition. This does not mean every other option is ineligible for all index access: PostgreSQL 18 can consider later-column predicates too.
 
 ### Why are the leaf nodes of a B+ tree linked to each other?
 

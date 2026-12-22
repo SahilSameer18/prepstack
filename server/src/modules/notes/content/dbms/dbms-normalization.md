@@ -10,9 +10,11 @@ roadmapSteps: backend:database-design
      Written from docs/content/source-notes/dbms-batch-a.md (S1 slides ch7: 7.4 to 7.35, 7.55 to 7.73, 7.100 to 7.101; S7 for 2NF and the anomalies; S9 and S4 for the mistakes).
      Claims and sources: docs/content/SOURCES.md (rows for dbms-normalization). When an outside reader has gone through it, fill the "Checked by" cells of those rows. -->
 
+<!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
+
 ## Overview
 
-Normalization is splitting a table so that each fact is stored once. Interviewers ask about it because it shows whether you understand why a bad design causes insert, update and delete problems, and whether you can name the rule a table breaks. After this section you can spot the anomalies (these problems) in a table, state 1NF, 2NF, 3NF and BCNF (the levels of good design) with the dependency each one forbids, split a table without losing information, and explain why BCNF and dependency preservation sometimes conflict.
+Normalization organizes and splits tables to reduce unwanted repetition and update problems. Interviewers ask about it because it shows whether you understand why a bad design causes insert, update and delete problems, and whether you can name the rule a table breaks. After this section you can spot the anomalies (these problems) in a table, state 1NF, 2NF, 3NF and BCNF (the levels of good design) with the dependency each one forbids, split a table without losing information, and explain why BCNF and dependency preservation sometimes conflict.
 
 ## Topic: Why normalize: the three anomalies
 
@@ -24,6 +26,10 @@ Normalization is splitting a table so that each fact is stored once. Interviewer
 
 **Failure:** Normalization removes repetition but can add joins (combining rows of two tables), so it is not automatically faster. It also does not by itself guarantee data integrity: constraints such as keys and foreign keys do that.
 
+Follow-up question: Can normalization slow a particular read?
+
+Answer: Yes. A read may need more joins. First protect the facts and constraints, then use workload evidence to justify any deliberate duplication.
+
 ## Topic: First normal form (1NF)
 
 **Definition:** A table is in 1NF when every column holds one indivisible (atomic) value: no lists, sets or repeating groups in a cell.
@@ -32,17 +38,25 @@ Normalization is splitting a table so that each fact is stored once. Interviewer
 
 **Example:** student(roll_no, phones) with the cell "98100, 98200" breaks 1NF. The fix is one row per phone: student_phone(roll_no, phone), with {roll_no, phone} as the key.
 
-**Failure:** "Indivisible" depends on how you use the value. A roll number like CS0012 is fine as one value, but if your code takes the first two letters to find the department, you are using it as two values, and the department should be its own column.
+**Failure:** Atomic means one value in the chosen relational domain. Being able to split a string into characters does not automatically violate 1NF. If the application treats several phone numbers as separate facts, model those facts explicitly. SQL products may offer arrays or JSON; their availability does not remove the need to reason about constraints and queries.
+
+Follow-up question: Does a SQL product accepting an array settle the modelling question?
+
+Answer: No. Decide whether the elements are independent facts with their own keys and relationships. Valid SQL storage and a useful normalized design are different questions.
 
 ## Topic: Second normal form (2NF)
 
-**Definition:** A table is in 2NF when it is in 1NF and has no partial dependency. A partial dependency is a column that is in no candidate key (a smallest set of columns that identifies a row) but depends on only part of a candidate key.
+**Definition:** A table is in 2NF when it is in 1NF and has no partial dependency. A partial dependency exists when a non-prime attribute (a column in no candidate key) depends on a proper subset of a candidate key. A candidate key is a smallest set of columns that identifies a row.
 
 **Why:** A partial dependency repeats the same fact on every row that shares that part of the key.
 
 **Example:** enrollment(student_id, course_id, student_name, grade) has the key {student_id, course_id}. student_name depends on student_id alone, so it repeats on every course a student takes. Fix: student(student_id, student_name) and enrollment(student_id, course_id, grade).
 
 **Failure:** A partial dependency needs a key with more than one column, so a table whose candidate keys are all single columns cannot break 2NF.
+
+Follow-up question: Does choosing a one-column surrogate primary key automatically establish 2NF?
+
+Answer: No. Normal forms consider all candidate keys and the stated dependencies, not only the chosen primary key.
 
 ## Topic: Third normal form (3NF)
 
@@ -54,6 +68,10 @@ Normalization is splitting a table so that each fact is stored once. Interviewer
 
 **Failure:** Some sources shorten 3NF to "no transitive dependency" (a chain where A determines B and B determines C). This is only safe if it means a non-key column depending on another non-key column. Use the exact test above. Its second option, where the right side is part of a key, is what lets a table be in 3NF but not in BCNF.
 
+Follow-up question: Must the right-side attribute belong to the same candidate key as another right-side attribute?
+
+Answer: No. Apply the exact 3NF test to each non-trivial X → A. A may belong to any candidate key; X being a super key is the other route.
+
 ## Topic: Boyce-Codd normal form (BCNF)
 
 **Definition:** A table is in BCNF when, for every non-trivial dependency X → Y, X is a super key. It is 3NF without the second option.
@@ -63,6 +81,10 @@ Normalization is splitting a table so that each fact is stored once. Interviewer
 **Example:** advising(student, teacher, subject) where each teacher teaches one subject (teacher → subject) and a student has one teacher per subject ((student, subject) → teacher). The candidate keys are {student, subject} and {student, teacher}. The table is in 3NF, because subject is part of a candidate key, but not in BCNF, because teacher is not a super key. The subject is repeated for every student of a teacher.
 
 **Failure:** BCNF (Boyce-Codd normal form) is stricter than 3NF, but it can still leave repetition when a row holds two unrelated lists, such as an instructor's phones and children in one table with no dependencies at all. That needs 4NF (the next level, which handles such lists). And it can lose a dependency, as the next topics show.
+
+Follow-up question: Does BCNF remove every possible repeated fact?
+
+Answer: No. BCNF addresses functional dependencies. Independent multivalued facts can require further analysis, such as the conditions handled by 4NF.
 
 ## Topic: A split must be lossless
 
@@ -74,6 +96,10 @@ Normalization is splitting a table so that each fact is stored once. Interviewer
 
 **Failure:** The word "lossy" is confusing: nothing is deleted, rows are added. What is lost is the ability to know which rows were the original ones.
 
+Follow-up question: Can a split retain every column and still lose information?
+
+Answer: Yes. Joining on a non-key such as a repeated name can invent row combinations. Check the lossless-join condition, not just the list of columns.
+
 ## Topic: Dependency preservation and the BCNF trade-off
 
 **Definition:** A split preserves dependencies when the dependencies that can be checked inside single tables together imply all the original ones. Then no join is needed to enforce them. If not, enforcing a lost rule after an update needs a join.
@@ -84,15 +110,33 @@ Normalization is splitting a table so that each fact is stored once. Interviewer
 
 **Failure:** A lossless, dependency-preserving split into 3NF always exists. A lossless split into BCNF always exists too, but it may not preserve dependencies. So when the two goals conflict (a trade-off), you have to accept either some 3NF repetition or losing the cheap check of one rule.
 
+Follow-up question: How can you choose 3NF over BCNF without ignoring correctness?
+
+Answer: State the redundancy trade-off, retain a lossless design and explain how the required dependencies will be enforced. BCNF and dependency preservation are separate goals.
+
+## Topic: Denormalization and deliberate redundancy
+
+**Definition:** Denormalization deliberately repeats or precomputes data to serve an access pattern. It trades some write, storage and consistency work for a potentially simpler or faster read.
+
+**Why:** A well-normalized design is a starting point; a measured workload may justify a separate read representation.
+
+**Example:** A materialized view stores department totals computed from a base table. In PostgreSQL its stored result can remain unchanged after the base data changes until the view is refreshed. Define how fresh the total must be and how it can be rebuilt.
+
+**Failure:** Do not duplicate data merely because joins exist. Identify the source of truth, update/refresh policy, failure handling and repair path. Measure the actual read and write cost.
+
+Follow-up question: What makes a cached total safe to use?
+
+Answer: The application must accept its stated freshness and have a reliable update or refresh path. The presence of a stored total alone does not keep it correct.
+
 ## Questions
 
 ### What is normalization and why do we do it?
 
-Splitting a table so each fact is stored once. It avoids the insertion, update and deletion anomalies that repeated facts cause.
+Organizing and splitting tables to reduce unwanted repetition and its insertion, update and deletion anomalies. The chosen normal form and constraints determine which problems are addressed.
 
 ### What is the difference between 2NF and 3NF?
 
-2NF removes partial dependencies: a non-key column depending on part of a composite key. 3NF removes dependencies of a column that is in no key on another column that is not a key.
+2NF rules out a non-prime attribute depending on part of a candidate key. For the exact 3NF test, split the right side of a dependency into individual attributes: each non-trivial X → A needs X to be a super key or A to belong to some candidate key.
 
 ### What is the difference between 3NF and BCNF?
 
@@ -153,12 +197,12 @@ Explanation: If the shared columns determine a whole piece, each shared value ma
 - [ ] The ability to join the pieces back into the original rows
 - [ ] Foreign keys
 
-Explanation: A decomposition (split) into BCNF is always lossless but may split the columns of a dependency across tables, so that rule can no longer be checked inside one table.
+Explanation: The standard lossless BCNF decomposition procedure keeps reconstruction possible but may split a dependency across tables. Merely finding that every piece is in BCNF is not enough: an arbitrary split still needs a losslessness check.
 
 ## Diagram
 
 ```json
-{ "kind": "layers", "caption": "Each normal form is stricter than the one above it, so a table in BCNF is also in 3NF, 2NF and 1NF.", "layers": [{ "label": "Any table" }, { "label": "1NF: every value is atomic" }, { "label": "2NF: no partial dependency on a key" }, { "label": "3NF: a dependency X → Y needs X a super key or Y inside a key" }, { "label": "BCNF: every dependency X → Y has X a super key" }] }
+{ "kind": "layers", "caption": "Each normal form is stricter than the one above it, so a table in BCNF is also in 3NF, 2NF and 1NF.", "layers": [{ "label": "Any table" }, { "label": "1NF: every value is atomic" }, { "label": "2NF: no non-prime attribute depends on part of a candidate key" }, { "label": "3NF: non-trivial X → A needs X a super key or A in some candidate key" }, { "label": "BCNF: every non-trivial X → Y has X a super key" }] }
 ```
 
 ## Diagram

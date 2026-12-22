@@ -10,13 +10,15 @@ roadmapSteps: backend:database-design
      Written from docs/content/source-notes/dbms-batch-d.md (S1d slides ch1, S4d supplied notes for the definitions of database and DBMS).
      Claims and sources: docs/content/SOURCES.md (rows for dbms-introduction). When an outside reader has gone through it, fill the "Checked by" cells of those rows. -->
 
+<!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
+
 ## Overview
 
-A database management system, or DBMS, is the software that stores data and lets many programs read and change it safely. Interviewers open with this topic to see whether you know why we use a DBMS instead of plain files, and whether you can name its parts. After this section you can list the problems of file-based storage with an example for each. You can also explain schema (the structure), instance (the data at one moment) and data independence, say what DDL and DML are, and describe what happens inside the system when a query (a request for data) arrives.
+A database management system, or DBMS, is the software that stores data and lets many programs read and change it safely. This section explains why applications use a DBMS instead of managing every storage rule in their own files. After this section you can list the problems of file-based storage with an example for each. You can also explain schema (the structure), instance (the data at one moment) and data independence, say what DDL and DML are, and describe what happens inside the system when a query (a request for data) arrives.
 
 ## Topic: Why a DBMS and not files
 
-**Definition:** Early applications kept data directly in files. That caused redundancy (the same data stored in many places) and inconsistency (those copies disagreeing), difficulty accessing data, and data isolation (data scattered in separate files and formats). It also caused integrity problems (rules about valid data are not enforced), lost atomicity (an operation is not all-or-nothing), trouble with concurrent users (many people using the data at once), and security problems. A DBMS offers solutions to all of these.
+**Definition:** Early applications kept data directly in files. That caused redundancy (the same data stored in many places) and inconsistency (those copies disagreeing), difficulty accessing data, and data isolation (data scattered in separate files and formats). It also caused integrity problems (rules about valid data are not enforced), lost atomicity (an operation is not all-or-nothing), trouble with concurrent users (many people using the data at once), and security problems. A DBMS provides mechanisms for these problems, but the schema, constraints and application logic still have to be designed correctly.
 
 **Why:** Each problem is something you would otherwise have to rebuild inside every program.
 
@@ -24,15 +26,23 @@ A database management system, or DBMS, is the software that stores data and lets
 
 **Failure:** A DBMS is the software and a database is the data; keep the two words apart.
 
+Follow-up question: Does using a DBMS automatically stop duplicate customers?
+
+Answer: No. A generated row ID distinguishes rows, but a business rule such as unique verified email still needs an appropriate constraint and application policy.
+
 ## Topic: Data models and the relational model
 
 **Definition:** A data model is a set of tools for describing data, the relationships between data, their meaning and their constraints (the rules the data must follow). The relational model stores all data in tables with rows and columns.
 
 **Why:** The model decides how you think about the data and which queries are easy.
 
-**Example:** A student table has columns roll_no, name and dept, and one row per student. Other models exist: the entity-relationship model (mainly for design), object-based models, semi-structured models such as XML, and the older network and hierarchical models. The relational model came from Ted Codd, who received the Turing Award (a major prize in computing) in 1981.
+**Example:** A student table has columns roll_no, name and dept, and one row per student. Other models exist: the entity-relationship model (mainly for design), object-based models, semi-structured models such as XML, and the older network and hierarchical models. Relational tables describe the data logically; they do not prescribe one physical file layout.
 
-**Failure:** The entity-relationship model is mostly a design tool: you draw a design in it and then turn it into relational tables. NoSQL systems (non-relational databases, which do not use the table model) appeared in the 2000s for big-data storage.
+**Failure:** The entity-relationship model is mostly a design tool: you draw a design in it and then turn it into relational tables. NoSQL is an umbrella label for several approaches, including document, key-value and graph databases. Choose a model from the relationships, queries and guarantees you need; the label alone does not tell you whether a system supports transactions or a SQL-like language.
+
+Follow-up question: Should every service use a document database because it avoids joins?
+
+Answer: No. Start from the relationships, access patterns and consistency needs. A document layout can make one read simpler while duplicating facts that updates must keep in sync.
 
 ## Topic: Schema, instance and data independence
 
@@ -43,6 +53,10 @@ A database management system, or DBMS, is the software that stores data and lets
 **Example:** The schema student(roll_no, name, dept) stays the same while rows come and go; the set of rows at 10 a.m. is an instance. Adding an index (a lookup structure that speeds up searches) or moving a table to faster storage is a physical change, and the queries written against student keep working.
 
 **Failure:** A useful comparison for programmers: the schema is like a type and the instance is like the value of a variable of that type.
+
+Follow-up question: Is adding a column the same kind of independence as adding an index?
+
+Answer: No. A column changes the logical structure and may affect clients; an index usually changes the access path without changing the query result.
 
 ## Topic: DDL, DML and SQL
 
@@ -55,17 +69,39 @@ A database management system, or DBMS, is the software that stores data and lets
 SELECT name FROM instructor WHERE dept_name = 'Comp. Sci.';
 ```
 
-**Failure:** SQL is not a general-purpose language: it does not handle user input, screen output or network communication. Applications are written in a language such as Java or Python and send SQL to the database, through embedded SQL (SQL written inside the program) or an interface such as JDBC or ODBC (standard connection tools between programs and databases).
+**Failure:** SQL is not a general-purpose language: it does not handle user input, screen output or network communication. Applications usually send SQL through a database driver or an interface such as JDBC or ODBC. Send untrusted values as parameters rather than joining them into SQL text; identifiers such as table names need a separate trusted selection policy.
+
+Follow-up question: Who chooses the scan or join algorithm for a declarative query?
+
+Answer: The optimizer chooses a plan. You describe the required result and provide useful schema, indexes and statistics rather than assuming SQL text is a fixed physical execution order.
+
+## Topic: Relational algebra: selection and projection
+
+**Definition:** Relational algebra describes queries as operations on relations. Selection keeps rows satisfying a condition; projection keeps chosen attributes. A join combines related rows. These logical operations help explain a query without choosing a physical execution algorithm.
+
+**Why:** It connects a SQL request to the transformations an optimizer can consider.
+
+**Example:** For student(roll_no, name, dept), selecting dept = Computer Science keeps the matching students. Projecting name keeps their names. Classical relational algebra uses sets, so duplicates are removed; SQL SELECT normally keeps duplicate result rows unless DISTINCT is requested.
+
+**Failure:** Do not confuse selection with the SQL SELECT keyword: relational selection filters rows, while projection chooses attributes. Rewriting an outer join or moving a filter can change NULL-preserving behavior.
+
+Follow-up question: Does moving a filter always preserve the result?
+
+Answer: No. Check the operator and the columns involved. A filter after a LEFT JOIN can remove unmatched rows that an ON condition would preserve.
 
 ## Topic: What is inside a DBMS
 
-**Definition:** A DBMS has three main parts: the storage manager, the query processor and the transaction manager.
+**Definition:** A useful conceptual breakdown is storage management, query processing and transaction management. Actual products divide these responsibilities differently.
 
 **Why:** Naming the parts shows you understand a query does not just "run".
 
-**Example:** The storage manager talks to the operating system's files and holds the data files, the data dictionary and the indexes. It includes the buffer manager, which keeps copies of disk blocks in memory. The query processor has a DDL interpreter, a DML compiler that turns a query into a plan and picks the cheapest one, and an evaluation engine that executes the plan. The steps are parsing and translation (reading the query and converting it to an internal form), optimization (choosing the cheapest plan), then evaluation (running the plan). The transaction management component keeps the database consistent despite crashes. A transaction is one unit of work that must happen completely or not at all. Its concurrency-control manager controls how concurrent transactions interact.
+**Example:** The storage manager talks to the operating system's files and holds the data files, the data dictionary and the indexes. It includes the buffer manager, which keeps copies of disk blocks in memory. The query processor has a DDL interpreter, a DML compiler that turns a query into a plan and chooses a considered plan with a low estimated cost, and an evaluation engine that executes the plan. The steps are parsing and translation (reading the query and converting it to an internal form), optimization (choosing the cheapest plan), then evaluation (running the plan). The transaction management component keeps the database consistent despite crashes. A transaction is one unit of work that must happen completely or not at all. Its concurrency-control manager controls how concurrent transactions interact.
 
 **Failure:** The optimizer chooses among several plans using estimated costs. A query can therefore be fast or slow depending on the plan and on the indexes available, not only on how it is written.
+
+Follow-up question: Can the optimizer pick a slow plan even when an index exists?
+
+Answer: Yes. Estimates can be wrong, and an index can be more expensive when much of the table is needed. Compare estimates with actual work on safe test data.
 
 ## Topic: Tiers, users and the administrator
 
@@ -77,11 +113,15 @@ SELECT name FROM instructor WHERE dept_name = 'Comp. Sci.';
 
 **Failure:** Do not confuse the DBA's job with the programmer's: the DBA manages the system, the programmer writes the application.
 
+Follow-up question: Should a browser receive a database administrator password?
+
+Answer: No. Put access control and application operations behind an appropriate server interface, with limited database privileges. Having three tiers alone does not make authorization correct.
+
 ## Questions
 
 ### What are the advantages of a DBMS over a file system?
 
-It avoids redundancy and inconsistency, makes new queries easy, lets integrity rules be declared once in the database, makes updates atomic (all-or-nothing), controls concurrent access and lets access be granted to part of the data.
+It provides queries, constraints, transactions, access controls and shared storage management. These tools reduce repeated application work; a poor schema or incorrect transaction can still create duplicate or inconsistent facts.
 
 ### What is the difference between a schema and an instance?
 
@@ -93,7 +133,7 @@ The ability to change how data is stored, such as adding an index, without chang
 
 ### What happens inside the DBMS when you run a query?
 
-The query is parsed and translated, the optimizer picks the cheapest plan, and the evaluation engine executes it against the data.
+The query is parsed and translated, the optimizer chooses a plan using estimated costs, and the evaluation engine executes it against the data.
 
 ## Mistakes
 
@@ -157,5 +197,5 @@ Explanation: The client is a front end with no direct database calls (it never a
 ## Diagram
 
 ```json
-{ "kind": "flow", "caption": "The three steps of query processing.", "steps": [{ "label": "Parse and translate" }, { "label": "Optimize: choose the cheapest plan" }, { "label": "Evaluate the plan" }] }
+{ "kind": "flow", "caption": "The three steps of query processing.", "steps": [{ "label": "Parse and translate" }, { "label": "Optimize using estimated costs" }, { "label": "Evaluate the plan" }] }
 ```

@@ -1,10 +1,11 @@
-// Pure chunker: turns PrepStack's 64 CS notes, 9 roadmaps, and 50 behavioral Qs into ~623 self-contained chunks.
+// Pure chunker: turns CS notes, roadmaps and behavioral questions into self-contained chunks.
 // Keeping Definition, Why, Example, and Failure together per topic preserves context and avoids broken code blocks.
 const crypto = require('node:crypto');
 const roadmapCatalog = require('../../shared/content/roadmapCatalog.json');
 const behavioralQuestions = require('../../shared/content/behavioralQuestions.json');
+const { findTopicIdentity } = require('../learning/topicIdentity');
 
-const CHUNKER_VERSION = 'v1';
+const CHUNKER_VERSION = 'v2';
 // Static literal requires so server/test/architecture.test.js can verify module boundaries.
 const NOTE_MODULES = {
   cn: require('../notes/content/cn'),
@@ -82,8 +83,13 @@ function chunkNoteSection(subjectSlug, subjectTitle, section, opts = {}) {
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '') || `topic-${idx}`;
+      const identity = findTopicIdentity(section.id, topic.name);
+      const chunkId = identity
+        ? identity.legacyChunkId || `topic:${identity.id}`
+        : `${section.id}#${slug}-${idx}`;
       chunks.push(makeChunk({
-        chunkId: `${section.id}#${slug}-${idx}`,
+        // Existing topic aliases survive insertions/reordering; new topics use their assigned ID.
+        chunkId,
         sourceType: 'notes',
         subject: subjectSlug,
         sectionId: section.id,

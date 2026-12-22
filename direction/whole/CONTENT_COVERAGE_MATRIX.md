@@ -1,7 +1,9 @@
 # Content Coverage Matrix
 
-The [Phase 0 inventory](../../docs/research/data/phase-0-baseline.json) records the current 64 sections, 426 topics, 320 quiz questions and per-section checksums at revision `ce533ae`. The [baseline report](../../docs/research/PHASE_0_BASELINE.md) explains counts, source spot checks and remaining review work.
-Version 3.1 | Phase 0 inventory reconciled; Phase 1 tracking established
+The [Phase 0 inventory](../../docs/research/data/phase-0-baseline.json) records the historical baseline of 64 sections, 426 topics, 320 quiz questions and per-section checksums at revision `ce533ae`. The [baseline report](../../docs/research/PHASE_0_BASELINE.md) explains counts, source spot checks and remaining review work.
+Version 3.2 | Phase 3.1 DBMS technically self-checked; independent review pending
+
+Current inventory: 64 sections, 434 topics, 320 quiz questions and 127 diagrams. DBMS now has 76 topics, retaining all 68 originals. Eight additions are authorized and recorded in the content register. Other subjects retain their original content. See [DBMS sources and scope](../../docs/content/source-notes/dbms-phase31.md).
 
 The [content register](../../docs/content/CONTENT_REGISTER.json) tracks every current CS Notes topic, its source snapshot, pending verification and active corrections. This matrix keeps domain scope and upgrade targets. Phase 1 established governance; it did not complete the technical checks or rewrite all 426 topics. Java is the owner-approved first DSA language; independent review remains pending because no reviewers are available.
 
@@ -10,7 +12,7 @@ Status key: E = existing observed; P = proposed/planned; V = verification pendin
 | Domain | Existing baseline | Upgrade target | Status |
 |---|---|---|---|
 | OS | 11 sections / 76 topics | precision, Linux internals, practical diagnosis | E/V |
-| DBMS | 10 / 68 | isolation, query plans, recovery, practical SQL | E/V |
+| DBMS | 10 / 68 baseline; 76 current | isolation, query plans, recovery, practical SQL | Technical self-check complete; human review/release pending |
 | CN | 10 / 61 | protocol precision, troubleshooting | E/V |
 | OOP | 10 / 66 | Java semantics, invariants, applied design | E/V |
 | HLD | 23 / 155; 12 cases | failure reasoning, delivery, defense | E/V |
@@ -138,7 +140,7 @@ Individual DBMS/CN/OOP/HLD counts in the earlier package were not independently 
 - HLD: Raft current-term commit restriction; majority intersection insufficient alone; scaling can reduce queue latency; Bloom assumptions; hash skew; ISR durability/election; retry counts/budgets examples; request ID not sufficient for idempotency; write-through partial failure; Dynamo availability conditional; consistent hashing assumptions; stateless draining; time-based vs request-based SLO.
 
 ## Required next evidence
-For each of 426 topics create stable topic/claim rows with exact location, existing text, source section, severity, proposed correction, execution evidence, reviewer, version and disposition. Current section-level inventory is not a complete claim ledger. Reconcile counts and every question/diagram/quiz with baseline. See governance and module plans for targets.
+For each current topic (434 after Phase 3.1), maintain stable topic/claim rows with exact location, existing text, source section, severity, proposed correction, execution evidence, reviewer, version and disposition. Current section-level inventory is not a complete claim ledger. Reconcile counts and every question/diagram/quiz with baseline. See governance and module plans for targets.
 
 ## Flagship capability inventory (historical, refresh at Phase 0)
 | Area | Existing observed or documented | Upgrade / verification queue |

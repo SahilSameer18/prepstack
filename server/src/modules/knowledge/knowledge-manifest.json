@@ -1,6 +1,6 @@
 {
-  "chunkerVersion": "v1",
-  "totalChunks": 623,
+  "chunkerVersion": "v2",
+  "totalChunks": 631,
   "chunkIds": [
     "behavioral-1",
     "behavioral-10",
@@ -624,6 +624,14 @@
     "roadmap-machine-learning#ml-algorithms",
     "roadmap-machine-learning#model-evaluation",
     "roadmap-machine-learning#monitoring-optimization",
-    "roadmap-machine-learning#python-basics"
+    "roadmap-machine-learning#python-basics",
+    "topic:dbms-advanced-concepts/connection-pooling-and-transaction-boundaries",
+    "topic:dbms-advanced-concepts/mvcc-cleanup-and-vacuum",
+    "topic:dbms-concurrency-control/optimistic-concurrency-and-safe-retries",
+    "topic:dbms-indexing-file-organization/covering-partial-and-expression-indexes",
+    "topic:dbms-introduction/relational-algebra-selection-and-projection",
+    "topic:dbms-normalization/denormalization-and-deliberate-redundancy",
+    "topic:dbms-transactions/savepoints-and-transaction-error-handling",
+    "topic:dbms-transactions/write-ahead-logging-and-crash-recovery"
   ]
 }

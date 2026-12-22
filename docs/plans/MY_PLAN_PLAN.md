@@ -1,5 +1,7 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**DBMS compatibility, 22 December 2026:** Phase 3.1 retains every original notes destination and topic alias while adding eight DBMS topics. New plans use the updated computed reading times; saved learner records were not migrated. The three real-content acceptance snapshots were refreshed with capacity/fairness/no-loss assertions retained. [Verification](../../TESTING.md#phase-31-dbms) records the full run and passing affected-file rerun. No planner algorithm or Today UI changed.
+
 **Dropdown reliability, 1 Dec 2026:** fixed the scrolled Notes subject menu and mobile drawer interaction. Shared SelectField portals into its containing native dialog when present; scroll locking preserves the body's normal overflow so sticky sidebars keep their viewport anchor. Desktop and phone subject controls now have unique IDs. Verified: three targeted dropdown regressions and the full 28-flow browser suite, including synthesized Chrome touch taps, selection, second-tap close, keyboard/Escape/focus return, scrolled menu bounds, saved-plan dialogs and existing recovery flows; 1,190 server/218 client tests, lint, build and SEO passed. Visual recheck covered desktop scrolled Notes and mobile Notes/My Plan. Local verification only; production deployment and physical-device/Safari/Firefox checks were not performed. Details are in TESTING.md.
 
 

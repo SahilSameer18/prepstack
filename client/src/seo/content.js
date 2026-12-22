@@ -72,61 +72,61 @@ export default {
   {
    "id": "dbms-introduction",
    "title": "Introduction",
-   "readMinutes": 9,
+   "readMinutes": 11,
    "description": "A database management system, or DBMS, is the software that stores data and lets many programs read and change it safely."
   },
   {
    "id": "dbms-er-model",
    "title": "ER Model",
-   "readMinutes": 10,
+   "readMinutes": 11,
    "description": "The entity-relationship model is a way to design a database on paper before building it: you draw the things you store, their properties and how they relate."
   },
   {
    "id": "dbms-keys-constraints",
    "title": "Keys & Constraints",
-   "readMinutes": 10,
+   "readMinutes": 11,
    "description": "A key is the rule that says which rows are different, and a constraint is a rule the database enforces so bad data never gets in."
   },
   {
    "id": "dbms-functional-dependency",
    "title": "Functional Dependency",
-   "readMinutes": 9,
+   "readMinutes": 10,
    "description": "A functional dependency says that if two rows agree on some columns, they must agree on certain others. It is the tool behind keys and normalization, so…"
   },
   {
    "id": "dbms-normalization",
    "title": "Normalization",
-   "readMinutes": 9,
-   "description": "Normalization is splitting a table so that each fact is stored once. Interviewers ask about it because it shows whether you understand why a bad design causes…"
+   "readMinutes": 11,
+   "description": "Normalization organizes and splits tables to reduce unwanted repetition and update problems. Interviewers ask about it because it shows whether you understand…"
   },
   {
    "id": "dbms-transactions",
    "title": "Transactions",
-   "readMinutes": 9,
+   "readMinutes": 12,
    "description": "A transaction is a group of operations that the database treats as one unit: all of it happens or none of it does."
   },
   {
    "id": "dbms-concurrency-control",
    "title": "Concurrency Control",
-   "readMinutes": 11,
+   "readMinutes": 14,
    "description": "Concurrency control is how a database lets many transactions run at once without them corrupting each other's data."
   },
   {
    "id": "dbms-indexing-file-organization",
    "title": "Indexing & File Organization",
-   "readMinutes": 11,
-   "description": "An index is a separate structure, usually sorted, that lets the database find rows without reading the whole table."
+   "readMinutes": 14,
+   "description": "An index is an access structure that can help the database find rows without reading the whole table. Interviewers ask about it because the B+ tree, clustered…"
   },
   {
    "id": "dbms-sql",
    "title": "SQL",
-   "readMinutes": 12,
+   "readMinutes": 14,
    "description": "SQL is the language you use to ask a relational database for data, and interviewers use it to see whether you think in sets rather than loops."
   },
   {
    "id": "dbms-advanced-concepts",
    "title": "Advanced Concepts",
-   "readMinutes": 10,
+   "readMinutes": 14,
    "description": "This section covers what a database does behind the scenes and what happens when one machine is not enough. Interviewers ask about query optimization to see…"
   }
  ],

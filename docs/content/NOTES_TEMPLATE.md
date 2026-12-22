@@ -6,7 +6,7 @@ This file describes the **data format that exists since stage 2**. The rules are
 
 ## Where the data lives
 
-Five subject loaders live in `server/src/modules/notes/content/`: `os.js`, `dbms.js`, `cn.js`, `oops.js` and `hld.js`, each returning `{ subject, sections: [...] }`. Section Markdown lives in the corresponding subject directory. The current inventory is 64 sections and 426 topics. Preserve section IDs and progress links while upgrading content.
+Five subject loaders live in `server/src/modules/notes/content/`: `os.js`, `dbms.js`, `cn.js`, `oops.js` and `hld.js`, each returning `{ subject, sections: [...] }`. Section Markdown lives in the corresponding subject directory. After Phase 3.1, the current inventory is 64 sections and 434 topics: all 426 original topics plus eight approved DBMS additions. Preserve section IDs and progress links while upgrading content.
 
 Each section is one Markdown file named after its section ID, for example `dbms/dbms-normalization.md`. The shared loader is `server/src/modules/notes/content/markdownSections.js`; subject modules order sections using their `next` links. Files starting with `_` are ignored. Do not follow historical instructions to merge or delete a `dbms.legacy.js` file; that migration is complete.
 
