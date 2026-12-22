@@ -15,7 +15,7 @@
 
 This historical strategy document consolidates the two research documents supplied by the owner: (1) the five engineering pillars, product strategy and growth roadmap; (2) the competitor research, automation strategy and product differentiation. It preserves their substantive recommendations, removes duplicate sections and reconciles conflicting priorities. It expands the competitive lens to the entire interview-preparation ecosystem, without pretending that every website has been individually researched.
 
-Use **Section 12** as the canonical build order. The other sections explain the requirements and reasoning behind it. Do not implement every feature at once. Mark items complete only when verified and deployed where relevant. Update this document when user evidence changes a decision.
+Section 12 records the former build order for historical context. Use the current master roadmap and execution checklist linked above for phase order, scope and approval.
 
 - **Current:** documented in the existing PrepStack README; not independently audited or necessarily deployed at the latest commit.
 - **Planned:** proposed product capability, not yet established as implemented.
@@ -35,7 +35,7 @@ Use **Section 12** as the canonical build order. The other sections explain the 
 9. [Acquisition and retention](#9-acquisition-and-retention)
 10. [Product metrics and evaluation](#10-product-metrics-and-evaluation)
 11. [Security, privacy and sustainable operations](#11-security-privacy-and-sustainable-operations)
-12. [Unified execution roadmap](#12-unified-execution-roadmap)
+12. [Historical execution roadmap](#12-historical-execution-roadmap)
 13. [Engineering learning and professional identity](#13-engineering-learning-and-professional-identity)
 14. [Research references and limitations](#14-research-references-and-limitations)
 
@@ -665,7 +665,7 @@ The current free-tier deployment is a useful starting point, not an uptime guara
 
 Do not claim complete legal compliance, zero risk, guaranteed AI correctness or exactly-once external actions merely because controls exist. Investigate applicable privacy/legal duties and provider terms when real usage grows; this is an engineering plan, not a legal assessment.
 
-## 12. Unified execution roadmap
+## 12. Historical execution roadmap
 
 The phases below preserve the original 2027 proposal. The [current master roadmap](../../whole/PREPSTACK_MASTER_ROADMAP.md) controls sequencing. Phase 0A treats My Plan, Knowledge Engine and the existing Redis integration as the baseline. Coach, Campus, Autopilot and background processing remain conditional.
 

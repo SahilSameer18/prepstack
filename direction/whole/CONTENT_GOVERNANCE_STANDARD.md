@@ -12,6 +12,10 @@ Inventory → source-check → execute applicable examples → adversarial count
 
 Claim record: claimId, contentId, exact location/text, source URL/section/version, assumptions, severity, verification method, result, test artifact, checked date, reviewer, content version, disposition. States: draft, source-checked, execution-checked, independent-review-pending, independently-reviewed, review-due, correction-required. Not applicable requires reason. Critical security/data-loss errors corrected or suppressed promptly; high wrong algorithms/protocols/answers before expansion; medium qualifications next batch; low presentation maintenance.
 
+## Reviewer capacity and batch throughput
+
+Record confirmed reviewer availability by subject, eligible scope and hours in the [source register](../../docs/content/SOURCES.md#outside-readers-people-who-know-the-subject). Leave availability unconfirmed until someone accepts. Use the existing claim and review records to track topics completed and actual hours spent on source checking, writing, running examples, and independent review for each batch. Reforecast from measured throughput and review capacity. Continue work across the full curriculum and release each batch after its required checks pass.
+
 ## Executable checks
 OS scheduling/memory calculations and local demos; DBMS transactions/normalization/queries; CN subnet/protocol examples; Java compile/run and negative compile; HLD estimates/invariants; DSA brute-force oracle and randomized edge cases; SQL seeded expected results incl NULL/duplicates/ties/empty; LLD JUnit and state/concurrency invariants; DebugLab failing baseline and verified fix. Passing tests do not prove concurrency correctness. Pin runtime/database versions; store reproducible commands and outputs. Validate diagrams, units, quiz distractors, source links, internal links, IDs, schema, graph cycles, catalog sync and regression tests. Check external destination, not just hostname.
 

@@ -143,7 +143,7 @@ export default function AskPrepStack({ subject = null, heading = "Ask PrepStack"
             <>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full border border-ok/30 bg-ok/10 px-2.5 py-0.5 font-code text-[11px] font-semibold text-ok">
-                  Verified from notes
+                  Selected excerpts
                 </span>
                 {result.cached && (
                   <span className="rounded-full border border-ink/[0.12] px-2.5 py-0.5 font-code text-[11px] text-muted">
@@ -157,14 +157,14 @@ export default function AskPrepStack({ subject = null, heading = "Ask PrepStack"
 
           {result.mode === "extractive" && (
             <p className="text-sm text-muted">
-              Showing related note sections right now instead of a generated answer.
+              Showing related sections from PrepStack’s notes.
             </p>
           )}
 
           {Array.isArray(result.citations) && result.citations.length > 0 && (
             <div className="space-y-2">
               <p className="font-code text-[11px] uppercase tracking-wider text-muted">
-                {result.mode === "llm" ? "Sources checked in code" : "Related sections"}
+                {result.mode === "llm" ? "Sources for the selected excerpts" : "Related sections"}
               </p>
               <ul className="space-y-2">
                 {result.citations.map((c) => (
@@ -179,7 +179,7 @@ export default function AskPrepStack({ subject = null, heading = "Ask PrepStack"
                       {c.title}
                       <ArrowRight aria-hidden="true" className="text-brand transition-transform group-hover:translate-x-0.5" />
                     </Link>
-                    {(c.quote || c.snippet) && (
+                    {result.mode !== "llm" && (c.quote || c.snippet) && (
                       <p className="mt-1.5 text-xs leading-relaxed text-muted">
                         &ldquo;{c.quote || c.snippet}&rdquo;
                       </p>

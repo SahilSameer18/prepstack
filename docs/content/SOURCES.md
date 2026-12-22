@@ -468,12 +468,13 @@ Fill this in while writing each section, before it is reviewed. The DBMS rows ar
 
 Needed to review notes before they are published. Start asking in stage 0; people take weeks to answer. A reader is one person who has agreed to read specific sections and report mistakes. Fill this table yourself.
 
-| Subject | Name | Role / why they know it | Asked on | Agreed? | Sections they will read |
-|---|---|---|---|---|---|
-| OS | | | | | |
-| DBMS | | | | | |
-| Networks | | | | | |
-| Java / OOP | | | | | |
+| Subject | Name | Relevant experience | Confirmed availability and hours | Assigned sections |
+|---|---|---|---|---|
+| OS | | | Unconfirmed | |
+| DBMS | | | Unconfirmed | |
+| Networks | | | Unconfirmed | |
+| Java / OOP | | | Unconfirmed | |
+| System Design | | | Unconfirmed | |
 
 ## Students and job switchers for the stage 5 gate
 

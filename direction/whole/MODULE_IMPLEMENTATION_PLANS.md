@@ -4,6 +4,22 @@ Version 3.0 | Proposed scope; all quantities are coverage targets, not quotas
 ## Common contract
 For each module: inventory exact files and IDs at baseline; reconcile prior plan; write original content; implement additive changes; verify claims/examples; test compatibility, accessibility and cost; record review and rollback. Do not infer missing content from headings alone. Use existing renderer, catalog and planner wherever possible. File paths below are previously inspected or proposed, not a current exhaustive repository map.
 
+### Shared evidence contract (Phase 2A)
+
+Use one versioned observation per activity attempt and evaluated criterion. Producers can keep their own rubrics and scoring scales. Consumers use this shared meaning and retain the original rubric version for interpretation.
+
+| Fields | Meaning |
+| --- | --- |
+| `schemaVersion`, `ownerId`, `source`, `sourceEventId` | Server-derived ownership and producer identity. The tuple `(ownerId, source, sourceEventId)` identifies one recorded observation. |
+| `attemptId`, `activityId`, `activityVersion`, `skillId` | Identify the actual attempt, versioned activity and canonical skill. Unmapped legacy observations remain in the source module until those references can be resolved. |
+| `dimension`, `criterionId`, `rubricVersion` | Say what was assessed. Use recall, reasoning, implementation, transfer or defense as the dimension. Criteria and rubric versions belong to the producer. |
+| `method`, `assistance`, `outcome` | Method is self-reported, test-checked, human-reviewed or AI-advised. Assistance is independent, hinted, solution-seen, AI-assisted or unknown. Outcome is demonstrated, partial, not demonstrated or unevaluated. A missing or invalid check is unevaluated. |
+| `occurredAt`, `recordedAt`, `supersedesId` | Keep the attempt time and write time. An optional correction points to the prior observation for the same owner, attempt and criterion. |
+
+Identical delivery retries return the existing observation. Conflicting payloads for the same event are rejected. A fresh learner attempt gets a new attempt ID. A correction appends a new event and supersedes the old observation without crediting both. Require ownership and reject stale or competing corrections. Split-part completion only records evidence for the criterion actually assessed. Completion, exposure and confidence stay separate from demonstrated skill.
+
+Use the bounded [planner attempt log](../../server/src/modules/plan/planLearning.js) as a compatibility input. Map self-reports as self-reported, retain unknown assistance, and leave unsupported criteria unevaluated. A historical `tested` flag alone cannot become runner-verified evidence. Validate the adapter and replay, correction and ownership behavior before other modules consume shared observations. Decide persistence during Phase 2A using the existing storage conventions.
+
 ## Core notes (Phase 3)
 Source: server/src/modules/notes/content/{os,dbms,cn,oops,hld}/; preserve all 64 sections and 426 topics, diagrams, questions and quizzes. Use coverage matrix correction queue. Process one subject at a time with manifest diff and independent review. Add quick answers, internals, progressive follow-ups, practical scenarios only where justified.
 - OS: fork/exec/wait, scheduling/inversion, atomics/CAS/memory ordering/false sharing, futex, TLB/mmap/minor-major faults, epoll/fd/signals, fsync/journaling/SSD, namespaces/cgroups, NUMA, diagnostics. Example ladder: thread vs process → shared state → race → atomics vs locks → contention → diagnosis.

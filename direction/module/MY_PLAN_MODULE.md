@@ -207,7 +207,7 @@ The individual features above are not unique. Planly already advertises recovery
 
 Use existing route conventions; names below describe logical sections, not a forced new URL hierarchy.
 
-- **Today (default)** — available study commitment, planned minutes/buffer, next meaningful action, 1–3 additional priority items, due-review count, optional work. Start, skip/defer, log outcome. No bloated dashboard, no decorative leaderboard.
+- **Today (default)** — today's scheduled items, the time needed, and one Start button. Put queue counts in Reviews, scheduling controls in Plan, and task actions inside the opened activity.
 - **Plan** — weekly milestones, day list/calendar toggle, upcoming deadlines, scope, coverage and adjustments. Calendar is a view of the existing plan, never own scheduling state.
 - **Reviews** — due, overdue, planned later and completed; sort/filter; study what fits. Backlog is visible even if not scheduled today.
 - **Evidence** — goal-relevant skill states, proof types, freshness and recommended next check. Skill groups with drill-down; no 0–100 readiness number.
@@ -281,27 +281,16 @@ Numbers are deliberately illustrative and rounded; the backend must calculate ex
 ### 6.3 Today: a startable session
 
 ```text
-TODAY                                       Adjust day
-Tuesday · 90 min available
-75 min planned · 15 min unscheduled
-
-Next
-  Explain and solve: sliding-window task       35 min
-  Why now: previous attempt needed a hint; relevant this week
-  [Start practice]
-
-Upcoming
-  SQL joins — retrieval                         15 min
-  Backend roadmap milestone                    25 min
-
-Reviews: 3 due · 1 scheduled today             See queue
-
-When plans change: [I have less time today]
+TODAY · 3 tasks · 75 min
+[Start]
+Sliding-window practice                       35 min
+SQL joins — scheduled retrieval               15 min
+Backend roadmap milestone                     25 min
 ```
 
-Illustrative time uses a 75-minute plan for 90-minute day; real totals come from existing allocator. Limit by capacity and do not treat all three due reviews as compulsory today.
+Show only work scheduled for today, including any scheduled review. The Reviews tab shows the full queue and Plan handles changes to availability.
 
-Start behavior opens the exact activity (question, notes retrieval, project milestone, etc.). On return, report outcome using 2–4 taps and an optional note. If auto-sync has authoritative evidence, don't duplicate it. If only self-reported, mark it. Avoid alerts disguised as emergencies. Completion shows next task or end-of-day summary.
+Start opens the exact activity. Record outcomes inside that activity or its result dialog. Reuse authoritative synced evidence when available and label self-reports.
 
 For incomplete work: record partial progress where supported, remaining estimate, and optional reason. Learner may leave it unfinished without artificially failing a skill. Only final split segment can mark canonical activity complete as in current contract. On skip, keep an explicit record; "not studied" differs from "not understood."
 
@@ -573,27 +562,9 @@ Future modules are conditional on their own implementation and quality gates. Do
 
 ### 9.2 Conceptual data contract
 
-This is a mapping specification, not an instruction to create nine new collections. Inspect current schemas and extend only missing fields, using centralized validation and existing persistent model conventions.
+Use the [Phase 2A shared evidence contract](../whole/MODULE_IMPLEMENTATION_PLANS.md#shared-evidence-contract-phase-2a) for cross-module records. The types below describe planner-facing completion, candidate and preview data. Keep the existing bounded planner log and map it conservatively when building an adapter.
 
 ```ts
-type EvidenceRecord = {
-  id: string;
-  ownerId: string;              // server derived, never client asserted
-  skillId: string;              // registry canonical ID
-  activityId: string;
-  activityVersion: string;
-  outcomeType: "recall" | "implementation" | "transfer" | "defense";
-  outcome: "demonstrated" | "partial" | "not_demonstrated" | "not_evaluated";
-  support: "independent" | "hint" | "solution" | "unknown";
-  method: "test" | "rubric" | "external_record" | "self_report";
-  promptExposure: "seen" | "fresh" | "unknown";
-  rubricVersion?: string;
-  provenanceRef?: string;       // authorized private reference; no raw resume
-  occurredAt: string;
-  recordedAt: string;
-  sourceEventId: string;        // unique/idempotent in ownership scope
-  supersedesId?: string;        // corrections append, not silently rewrite
-};
 type ActivityCompletion = {
   ownerId: string; activityId: string; version: string;
   state: "not_started" | "partial" | "complete";
@@ -878,7 +849,7 @@ This follow-up adds targeted searches for Planly, study-plan workload, Anki back
 |---|---|---|---|
 | R8: RemNote “Exam scheduling”, Sept 2026, https://www.reddit.com/r/remNote/comments/1wo3iop/ | Direct scheduler user feedback: repeated selected topics while other topics remained unseen, desired breadth and capped workload, confusing/extreme daily estimate | The thread includes a responder describing investigation, clarification of the displayed daily maximum and support interaction; poster later says changed settings improved things but topic-distribution concern remained. Identity not independently verified. Current fix status unknown | Test topic starvation and actual daily caps separately. Explain maximum/forecast versus today's actual commitment. Show unintroduced core topics and why postponed. Don't generalize thread to every RemNote user |
 | R9: RemNote “Set Exam Time?”, Dec 13–14 2026, https://www.reddit.com/r/remNote/comments/1yjxaua/ | Direct scheduler feedback: two exams on the same day at different times, review workload front-loaded; asks to remove completed exam from Today | A responder explains date-only exams and day-before scheduling, relays suggestion and gives Remove Exam Date workaround. Thread retrieved in search; full open unsuccessful. Current feature status and responder identity not independently verified | If actual interview times are supported, respect date+time+zone. If only dates supported, state cutoff assumption explicitly. Completed/cancelled events must stop driving sprint urgency |
-| R10: Anki “I'm healing…catching-up method”, Sept 15 2026, https://www.reddit.com/r/Anki/comments/1whc79h/ | First-person positive report: backlog was overwhelming and documented catch-up method helped restart | Flashcard context, individual outcome, no causal evaluation or coding-performance test; full open unsuccessful, search text available | Recovery must be discoverable in Today, keep backlog visible and permit a manageable daily chunk |
+| R10: Anki “I'm healing…catching-up method”, Sept 15 2026, https://www.reddit.com/r/Anki/comments/1whc79h/ | First-person positive report: backlog was overwhelming and documented catch-up method helped restart | Flashcard context, individual outcome, no causal evaluation or coding-performance test; full open unsuccessful, search text available | Make recovery discoverable in Plan and keep the full backlog visible in Reviews. Today shows the scheduled portion. |
 | R11: Anki “tips on how to get back”, Mar 2026 search snapshot, https://www.reddit.com/r/Anki/comments/1rld04r/ | Individual describes large due count discouraging return | Search excerpt, not a controlled finding; do not infer a product-wide churn rate | Usability-test re-entry after long absence; avoid forcing all overdue work into the first day |
 | R12: Grind75 recommendation in “Your idea of best 3–4 month LC study plan”, Dec 12 2022, https://www.reddit.com/r/leetcode/comments/zk2hgo/ | Positive public recommendation values weekly important questions based on time available | Older individual comment, not direct proof of estimator accuracy or current feature behavior | Preserve simple time/scope setup and verify how learners interpret estimates |
 | R13: “Any tips for not forgetting problems?”, Jan 25 2023, https://www.reddit.com/r/leetcode/comments/10l4rnb/ | Mixed discussion recommends spaced review, notes on intuition rather than code, challenge beyond memorized solution | Advice/experience rather than efficacy data. Some comments conflict; no universal intervals established | Support short approach recall AND fresh implementation variants, distinguish them in evidence |
@@ -910,7 +881,7 @@ Priority is a proposed engineering order based on user harm and centrality, not 
 | P0: existing sprint and resume | Preserve saved plans and existing date and review adjustments | Resume a paused main plan after an active sprint and verify its progress and review dates |
 | P1: understandable adaptation | Explanation, preview diff and user control | Learner can explain why recommended task changed, what moved and what happens if declined |
 | P1: appropriate effort | Existing pace classes vs real duration by activity | After multiple legitimate duration observations, optional calibrated preview shows measured impact and fallback; never rewrites plan without confirm |
-| P1: easy re-entry | Today queue and recovery discoverability | Returning participant finds a manageable first task and recovery action without help; backlog count alone doesn't block them |
+| P1: easy re-entry | Today's first task and the Plan tab's recovery controls | Returning participant starts manageable work in Today and finds recovery in Plan without help |
 
 P0 means “must verify before claiming a trustworthy central planning experience.” It does not mean every capability needs new implementation. Existing features that pass are retained and exposed clearly.
 

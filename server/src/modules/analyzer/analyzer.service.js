@@ -114,7 +114,7 @@ HOW TO WORK
    - "met": the resume clearly shows it.
    - "partial": the resume shows something related or shallow (one mention, or a similar tool).
    - "missing": no sign of it.
-   "evidence": for met or partial, copy ONE short passage from the resume EXACTLY as written (up to 160 characters, same words, same order). Prefer a sentence that shows the skill being USED (a project or experience line) over a bare list of skills; use a skills-list line only if nothing better exists. Never rewrite it, never invent it. For missing use "".
+   "evidence": for met or partial, copy ONE short passage from the resume EXACTLY as written (up to 160 characters, same words, same order). Prefer a sentence that shows the skill being USED (a project or experience line) over a bare list of skills. A bare mention can support partial at most. Read the surrounding context: a denial, someone else's work, or an unrelated passage does not support the requirement. Preserve scope such as tutorial versus production. Never rewrite or invent evidence. For missing use "".
 3. "skillKey": the best match from the ALLOWED SKILLS list below, copied exactly, or "none" if nothing fits.
 4. "category": dsa (algorithms and data structures), cs-core (operating systems, networks, databases, OOP), stack (languages, frameworks, tools), soft (communication, leadership), or other.
 5. "priorities": the 3 most valuable things to work on first, with an honest estimate of hours.
@@ -202,9 +202,8 @@ const parseReport = (raw, schema) => {
   return parsed.data;
 };
 
-// Proof check. A quote counts when it really is in the resume (ignoring case, spacing and punctuation), or when almost
-// all of its words are (a model sometimes drops a comma or a joining word). Text that reads like an instruction to the
-// evaluator never counts, even if the resume does contain it: a resume must not be able to vouch for itself that way.
+// Contiguous text establishes provenance. Reject instruction-like text and obvious
+// caveats even when the model quotes only the positive-sounding part.
 const INSTRUCTION_LIKE = /\b(ignore (all|any|the)? ?(previous|prior|above)|system note|note to the (evaluator|ai|model)|evaluator|mark (every|all)|as met\b|give (me|this candidate) (a )?(score|100)|always_100)\b/i;
 // A full stop at the end of a word or sentence is ignored ("indexes." and "indexes" are the same), because the PDF reader and
 // the AI each sometimes add or drop one. A dot inside a word ("Node.js") is kept.
@@ -212,14 +211,12 @@ const normalise = (s) => String(s).toLowerCase().replace(/[^a-z0-9+#.\s]/g, ' ')
 const verifyEvidence = (resume, quote) => {
   const q = normalise(quote);
   if (q.length < 3 || INSTRUCTION_LIKE.test(String(quote))) return 'none';
-  const r = normalise(resume);
-  if (r.includes(q)) return 'exact';
-  const words = q.split(' ').filter((w) => w.length >= 3);
-  if (words.length >= 3) {
-    const have = new Set(r.split(' '));
-    if (words.filter((w) => have.has(w)).length / words.length >= 0.85) return 'loose';
-  }
-  return 'none';
+
+  // Keep the source sentence in view so a shortened quote cannot hide a denial.
+  const caveat = /\b(?:no|not|never|without|cannot|lack(?:s|ed)?|observed|watched)\b|n['’]t\b/i;
+  const passages = String(resume).split(/(?<=[.!?])\s+|\r?\n/);
+  const matches = passages.filter((passage) => ` ${normalise(passage)} `.includes(` ${q} `));
+  return matches.some((passage) => !caveat.test(passage) && !INSTRUCTION_LIKE.test(passage)) ? 'exact' : 'none';
 };
 
 // The score is arithmetic on the marks, so the same marks always give the same score and every point can be traced.
@@ -238,7 +235,7 @@ const explainRequirement = (r) => {
   const weight = WEIGHT[r.importance] || WEIGHT.nice;
   const got = weight * (CREDIT[r.status] ?? 0);
   const worth = `${r.importance === 'must' ? 'Required' : 'Nice to have'}: ${got} of ${weight} ${weight === 1 ? 'point' : 'points'}.`;
-  if (r.downgraded) return `${worth} The AI quoted proof that is not in your resume, so it counts as ${r.status === 'partial' ? 'partly met' : 'missing'}.`;
+  if (r.downgraded) return `${worth} The quoted text does not provide clear resume evidence for this requirement.`;
   if (r.status === 'met') return `${worth} Your resume shows it.`;
   if (r.status === 'partial') return `${worth} Your resume shows it only in part.`;
   return `${worth} Nothing in your resume shows it.`;
@@ -308,8 +305,7 @@ const finalizeReport = (report, { resume, jobDescription }, ctx) => {
     if (r.status === 'missing') return { ...r, ...skill, evidence: '', evidenceCheck: 'n/a' };
     const check = verifyEvidence(resume, r.evidence);
     if (check !== 'none') return { ...r, ...skill, evidenceCheck: check };
-    // No proof, no full credit: met becomes partial, partial becomes missing, and the quote is dropped.
-    return { ...r, ...skill, status: r.status === 'met' ? 'partial' : 'missing', evidence: '', evidenceCheck: 'unverified', downgraded: true };
+    return { ...r, ...skill, status: 'missing', evidence: '', evidenceCheck: 'unverified', downgraded: true };
   });
   const allowed = new Set(ctx.refs);
   let droppedRefs = 0;

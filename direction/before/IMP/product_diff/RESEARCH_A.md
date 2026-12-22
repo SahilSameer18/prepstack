@@ -1,5 +1,7 @@
 # PrepStack — Product Identity, Market Gap & Public Reviews Research
 
+**Status:** Historical positioning research. Follow the [current master roadmap](../../../whole/PREPSTACK_MASTER_ROADMAP.md) and [execution checklist](../../../../BUILD_CHECKLIST.md#current-execution). Market exclusivity, percentages and promotional examples in this file are unverified hypotheses. Product copy needs its own evidence before publication.
+
 **Date:** 14 December 2026  
 **Goal:** Position **PrepStack** as a distinct product and founder identity (**PrepStack = Sahil Sameer Siddique**), grounded in the current codebase, market gaps, and public user reviews.
 
@@ -41,9 +43,9 @@ Right now, PrepStack is a very well-engineered generalist toolkit (DSA sheets, 6
 
 From researching Indian fresher/SDE discussions (`r/developersIndia`, startup hiring loops, TUF+/CodeHelp reviews):
 
-### Gap #1: Real-World Debugging, Machine Coding & LLD (Nobody owns this for students)
+### Gap #1: Hypothesis about debugging, machine coding and LLD for students
 - Indian product companies & startups (Flipkart, PhonePe, Swiggy, Razorpay, Rippling, Meesho, SaaS startups) heavily test **Debugging**, **Machine Coding**, and **LLD**—and even MNCs are adjusting because AI solves standard LeetCode boilerplate.
-- TUF+, CodeHelp, LeetCode, and Codolio are still **90% DSA-centric**. Nobody is famous in India as *"the platform where you practice fixing real React, Node, Express, SQL, and Auth bugs."*
+- Test whether placement learners need more guided debugging and repair practice alongside DSA, and whether the tools they already use meet that need.
 
 ### Gap #2: Content Fatigue & Expensive Bundles
 - Students complain CodeHelp courses are **too long** (hundreds of hours of video when placements are 4–8 weeks away) and TUF+ bundles everything behind **expensive paywalls**.
@@ -83,7 +85,7 @@ Own the gap TUF and CodeHelp ignore:
 ### Phase C — Build *Your* Name Alongside PrepStack *(Ongoing)*
 - **Distribution = Identity.** Striver didn't become TUF by coding silently in VS Code—he published every day. To make **PrepStack = Sahil Sameer Siddique**:
   - Post **2–3 times a week** on LinkedIn / X / GitHub with interactive takeaways:
-    - *"90% of React devs miss this stale-closure bug — try fixing it in 2 minutes on PrepStack."*
+    - *"Can you spot what causes this stale-closure bug?"*
     - *"Why I built a deterministic study planner without an LLM (and tested 5,000 schedules)."*
     - *"What 10 real students broke when testing PrepStack."*
   - Every post should either **teach a sharp engineering concept** or **link directly to a free, no-login PrepStack tool** (a DebugLab bug, a CS Note, or `My Plan` preview).

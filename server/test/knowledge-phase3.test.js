@@ -180,7 +180,8 @@ describe('Knowledge Phase 3A: Ask PrepStack backend & safety rules', () => {
     const verified = verifyCitations([
       { sectionId: 'fake-id', quote: 'four Coffman conditions hold together' },
       { sectionId: 'os-deadlocks', quote: 'completely invented sentence not in note' },
-      { sectionId: 'os-deadlocks', quote: '**four Coffman conditions** hold together' },
+      { sectionId: 'os-deadlocks', quote: 'four Coffman conditions' },
+      { sectionId: 'os-deadlocks', quote: chunks[0].text },
     ], chunks);
     assert.equal(verified.length, 1);
     assert.equal(verified[0].sectionId, 'os-deadlocks');
@@ -233,22 +234,24 @@ describe('Knowledge Phase 3A: Ask PrepStack backend & safety rules', () => {
     assert.equal(llmCalls, 2);
   });
 
-  it('caches verified LLM answers (0 LLM calls & 0 extra usage on repeat) and returns 429 at daily cap', async () => {
+  it('serves and caches verified source excerpts only, then returns 429 at daily cap', async () => {
     let llmCalls = 0;
     const first = await askPrepStack({
       userId: user._id,
       question: 'Explain Coffman conditions',
       embedFn: async () => unitVec(0),
-      generateFn: async () => {
+      generateFn: async ({ chunks }) => {
         llmCalls += 1;
         return {
-          answer: 'A deadlock occurs when four Coffman conditions hold at the same time.',
-          citations: [{ sectionId: 'os-deadlocks', quote: 'four Coffman conditions hold together' }],
+          answer: 'A deadlock occurs when four Coffman conditions hold. It always restarts the computer.',
+          citations: [{ sectionId: 'os-deadlocks', quote: chunks[0].text }],
           insufficientContext: false,
         };
       },
     });
     assert.equal(first.mode, 'llm');
+    assert.equal(first.answer, first.citations[0].quote);
+    assert.doesNotMatch(first.answer, /restarts the computer/);
     assert.equal(first.cached, false);
     assert.equal(llmCalls, 1);
     assert.equal(await KnowledgeAskUsage.countDocuments({ user: user._id }), 1);

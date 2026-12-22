@@ -1,3 +1,9 @@
+## Analyzer and Ask evidence
+
+- All 130 targeted server tests passed across the Analyzer service, Analyzer API and Knowledge Ask suites. Coverage includes reconstructed and negated resume quotes, score and saved report behavior, unsupported generated prose, source excerpt validation, caching, quota and fallback.
+- Targeted ESLint passed for Ask. The client production build, prerender and SEO checks passed using Vite's native config loader after the default bundler hit a workspace read restriction. The existing large-chunk advisory remained.
+- Checked six new or renamed documentation links. Live model behavior, independent semantic labels, reviewer staffing and deployed behavior remain unverified.
+
 ## Roadmap dependency reconciliation — 21 Dec 2026
 
 - Checked 158 Markdown files, including 213 relative paths and 82 heading links. Verified all 16 phases, 34 distinct DSA lesson IDs, the three wave counts, and that recursion precedes trees in both the lesson plan and current catalog.

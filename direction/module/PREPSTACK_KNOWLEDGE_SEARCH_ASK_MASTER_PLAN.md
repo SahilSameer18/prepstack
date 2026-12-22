@@ -111,7 +111,7 @@ The original research used the supplied README. This revision also checked the l
 | Ingestion | Manifest build, idempotent seed, changed `embedKey`s only, orphan cleanup and cache clearing | Extend version-aware publication and deletion checks |
 | Existing evaluation | Keyword versus vector retrieval benchmark with development, holdout and out-of-scope cases | Build on it; don't call a new paraphrase pack its first benchmark |
 
-The local Ask service already filters retrieval to notes. It checks that a cited section came from retrieval and that the quote matches a retrieved chunk, then resolves the title and URL on the server. If generation fails or no valid citations survive, it can return excerpts. The current answer is a text block with a source list. Phase 10C should improve the association between individual claims and their evidence and make the supporting passage easier to inspect. Evaluate whether a citation actually supports the claim separately from checking its existence. [Ask service](../../server/src/modules/knowledge/knowledge.ask.service.js) · [Ask UI](../../client/src/components/notes/AskPrepStack.jsx)
+The local Ask service filters retrieval to notes. A model selects complete source sentences or standalone lines, and the server checks each against the retrieved section before showing it. If none pass, Ask can show related excerpts or a coverage limitation. Phase 10C should measure whether selected passages answer the question and make the supporting passage easier to inspect. Any future synthesis needs claim-level evaluation before release. [Ask service](../../server/src/modules/knowledge/knowledge.ask.service.js) · [Ask UI](../../client/src/components/notes/AskPrepStack.jsx)
 
 ### 3.2 Existing documented API and scripts
 
