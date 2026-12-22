@@ -1,6 +1,6 @@
 {
   "chunkerVersion": "v2",
-  "totalChunks": 639,
+  "totalChunks": 648,
   "chunkIds": [
     "behavioral-1",
     "behavioral-10",
@@ -625,6 +625,15 @@
     "roadmap-machine-learning#model-evaluation",
     "roadmap-machine-learning#monitoring-optimization",
     "roadmap-machine-learning#python-basics",
+    "topic:cn-basics/latency-bandwidth-and-throughput",
+    "topic:cn-devices-routing-security/vlans-and-broadcast-boundaries",
+    "topic:cn-dns-email/negative-dns-caching-and-lookup-failures",
+    "topic:cn-ip-addressing/ipv6-neighbour-discovery-and-address-configuration",
+    "topic:cn-ip-addressing/mtu-mss-and-path-discovery",
+    "topic:cn-key-flows/diagnosing-a-slow-or-failed-request",
+    "topic:cn-subnetting/vlsm-point-to-point-links-and-host-routes",
+    "topic:cn-transport-layer/deadlines-retries-and-keepalive",
+    "topic:cn-transport-layer/tcp-message-framing-and-socket-lifecycle",
     "topic:dbms-advanced-concepts/connection-pooling-and-transaction-boundaries",
     "topic:dbms-advanced-concepts/mvcc-cleanup-and-vacuum",
     "topic:dbms-concurrency-control/optimistic-concurrency-and-safe-retries",

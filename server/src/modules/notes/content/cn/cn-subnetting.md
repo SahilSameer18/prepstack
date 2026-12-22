@@ -6,7 +6,7 @@ next: cn-transport-layer
 roadmapSteps: backend:os-networking-basics
 ---
 
-<!-- Published 11 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and two AI reviewers read it; no second person did. Written from docs/content/source-notes/cn-batch-a.md (section C). Every number below comes from the script cn-check.js in the scratchpad. Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
@@ -24,9 +24,13 @@ After this section you can compute the network address, broadcast address, first
 
 **Failure:** Remembering classes and ignoring the prefix. Today the prefix length is what counts.
 
+Follow-up question: Why does a /32 beat a /0 route?
+
+Follow-up answer: If both are eligible matches, /32 is more specific and identifies one destination. The /0 route is the default fallback, not a competing claim that all destinations are local.
+
 ## Topic: Mask, network, broadcast and host count
 
-**Definition:** The subnet mask (a 32-bit number that marks which bits are the network part) has ones for the network bits and zeros for the host bits. Network address = the address with the host bits set to 0. Broadcast address (the address that reaches every device in the subnet) = the address with the host bits set to 1. Usable hosts = 2 to the power (32 − x), minus 2 (the network and broadcast addresses are not given to devices). This holds for /30 and shorter prefixes. The special cases /31 and /32 are outside interview level.
+**Definition:** The subnet mask (a 32-bit number that marks which bits are the network part) has ones for the network bits and zeros for the host bits. Network address = the address with the host bits set to 0. Broadcast address (the address that reaches every device in the subnet) = the address with the host bits set to 1. Usable hosts = 2 to the power (32 − x), minus 2 (the network and broadcast addresses are not given to devices). This holds for /30 and shorter prefixes. A /31 point-to-point link uses both addresses as hosts; /32 describes one address. IPv6 has no broadcast-address subtraction.
 
 **Why:** A device compares its own network part to the destination's to decide: same subnet (send directly) or different (send to the gateway, the router that leads out of the subnet).
 
@@ -34,15 +38,23 @@ After this section you can compute the network address, broadcast address, first
 
 **Failure:** Forgetting the "minus 2". A /30 has 4 addresses but only 2 hosts, which is why it is used for links between two routers (a point-to-point link between two routers needs only two addresses).
 
+Follow-up question: When is subtracting two wrong?
+
+Follow-up answer: For a supported IPv4 /31 point-to-point link both addresses are hosts, and /32 represents one address. IPv6 has no broadcast-address reservation of this kind.
+
 ## Topic: Finding the subnet of an address
 
 **Definition:** Find the octet (one of the four numbers in the address) where the prefix ends. The block size is 256 minus the mask value in that octet (for /26 the mask octet is 192, so 64. For /20 it is the third octet, 240, so 16). Then find the block that holds the address.
 
-**Why:** It is the most asked subnet question.
+**Why:** The calculation makes an address plan or route decision concrete.
 
 **Example:** What is the network of 192.168.10.77/26? A /26 block is 64 addresses. Blocks start at .0, .64, .128, .192. 77 is in the block starting at .64. So the network is 192.168.10.64, the broadcast is 192.168.10.127, and hosts run from 192.168.10.65 to 192.168.10.126 (62 hosts). Two hosts, 192.168.10.70 and 192.168.10.100, are in the same /26, so they talk directly.
 
 **Failure:** Doing the arithmetic on the wrong octet. For /26 the changing part is the last octet. For /20 it is the third.
+
+Follow-up question: Does sharing a prefix guarantee communication?
+
+Follow-up answer: No. The calculation only predicts addressing behavior under that mask. Link configuration, VLAN membership, routes, address conflicts and policy can still prevent communication.
 
 ## Topic: Splitting a network
 
@@ -52,7 +64,11 @@ After this section you can compute the network address, broadcast address, first
 
 **Example:** Split 192.168.1.0/24 into four. Add 2 bits to get /26. The subnets are 192.168.1.0/26 (hosts .1 to .62), 192.168.1.64/26 (.65 to .126), 192.168.1.128/26 (.129 to .190) and 192.168.1.192/26 (.193 to .254). Each has 62 hosts, so four subnets give 248 hosts, fewer than the 254 in the whole /24, because every subnet loses 2 addresses.
 
-**Failure:** Expecting no loss. Splitting always costs the network and broadcast address of every subnet.
+**Failure:** Expecting no loss. The subtract-two rule applies to these ordinary IPv4 subnets, not to a /31 point-to-point link or a /32 host route.
+
+Follow-up question: Can the next subnet start at any free-looking address?
+
+Follow-up answer: No. Its start must align to its size and must not overlap an earlier allocation. List complete ranges, not just the chosen first host.
 
 ## Topic: Route aggregation
 
@@ -64,15 +80,37 @@ After this section you can compute the network address, broadcast address, first
 
 **Failure:** If a router has two matching routes, it picks the longest prefix (the most specific one). A /24 route beats a /16 route for an address in both.
 
+Follow-up question: Can any neighbouring blocks be summarized exactly?
+
+Follow-up answer: Only aligned contiguous blocks forming the summary can be represented without covering extra addresses. Policy and topology must also support advertising the summary.
+
 ## Topic: Why subnet at all
 
-**Definition:** Subnets cut broadcast traffic, make it possible to apply security rules between groups, and let the address plan follow the organisation.
+**Definition:** Subnets organise addresses and routed boundaries. Separate VLANs or links contain broadcasts, while routing and firewall rules control traffic between groups. Merely assigning two prefixes on one shared layer-2 segment does not isolate devices.
 
 **Why:** A flat network (one with no subnets) with thousands of devices sends every broadcast to every device.
 
 **Example:** A college has one subnet for students, one for staff and one for servers. A firewall rule can block students from reaching the server subnet.
 
 **Failure:** Treating subnetting (cutting a network into smaller ones) as only a maths trick. In an interview also say what it is for: broadcasts, security, and a tidy address plan.
+
+Follow-up question: Will two IP prefixes on one switch provide isolation?
+
+Follow-up answer: Not by themselves. Layer-2 boundaries and explicit routing/access rules enforce the intended separation. An address plan is not an access-control policy.
+
+## Topic: VLSM, point-to-point links and host routes
+
+**Definition:** VLSM (variable-length subnet masks) allocates differently sized prefixes inside a larger block. A /0 route matches every IPv4 destination; a /32 route matches one address. On a supported /31 point-to-point link, both addresses identify endpoints rather than network and directed-broadcast addresses.
+
+**Why:** Equal-sized allocations can waste space. Correct alignment, no overlap and longest-prefix matching matter more than remembering old address classes.
+
+**Example:** Assume departments need 60 and 20 ordinary IPv4 host addresses inside 192.0.2.0/24. Allocate 192.0.2.0/26 with 62 hosts, then 192.0.2.64/27 with 30. The next free block begins at .96. For a point-to-point 192.0.2.0/31, .0 and .1 are both endpoints; 192.0.2.9/32 describes just .9.
+
+**Failure:** Allocate larger blocks first as a planning technique, but verify every boundary. A /32 route does not create a new multi-host LAN, and a default route is a fallback only when no more-specific eligible route wins.
+
+Follow-up question: Can 192.0.2.32/26 be the next independent /26 after 192.0.2.0/26?
+
+Follow-up answer: No. A /26 starts on a multiple-of-64 boundary; .32 lies inside .0/26. Use the complete address ranges to find overlaps.
 
 ## Questions
 
@@ -94,7 +132,7 @@ CIDR writes an address with a prefix length, like /23, so a block can be any pow
 
 ## Mistakes
 
-- Giving the host count as 2 to the power n without subtracting 2.
+- Using one host-count formula without checking the context: subtract two for ordinary IPv4 subnets, but handle /31 point-to-point and /32 separately.
 - Saying a /30 has 4 hosts. It has 4 addresses and 2 usable hosts.
 - Saying all 172.x.x.x addresses are private. Only 172.16.0.0 to 172.31.255.255 is.
 

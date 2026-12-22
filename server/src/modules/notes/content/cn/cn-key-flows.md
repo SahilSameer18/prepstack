@@ -6,23 +6,27 @@ next: cn-system-design-concepts
 roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 ---
 
-<!-- Published 11 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and two AI reviewers read it; no second person did. Pulls together the other CN drafts; the order of steps follows the owner's PDF (p. 13), with details from batch A and B notes. Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
-"What happens when you type google.com in the browser and press Enter?" is the most asked networking question of all. It is a test of whether you can connect everything: DNS (turning names into addresses), TCP (reliable delivery), TLS (encryption), HTTP, caching and rendering (drawing the page). A good answer is a short story in order, with one sentence per step and the right protocol names.
+"What happens when you type google.com in the browser and press Enter?" is a useful way to connect the networking layers. It is a test of whether you can connect everything: DNS (turning names into addresses), TCP (reliable delivery), TLS (encryption), HTTP, caching and rendering (drawing the page). A good answer is a short story in order, with one sentence per step and the right protocol names.
 
 After this section you can tell that story in about two minutes, go deeper on any step if the interviewer asks, and say where each step can fail or be skipped.
 
 ## Topic: Step 1: the browser checks its caches
 
-**Definition:** Before using the network, the browser looks for a fresh copy of the page in its cache (its store of saved copies). It also looks for the IP address of the host (the server's machine) in its own cache and then in the operating system's cache.
+**Definition:** Navigation starts with the URL and browser policy. A usable HTTP cache entry or service worker may satisfy it; existing connections can avoid setup. Name lookup may use browser, operating-system or resolver caches, depending on configuration. This lesson follows an explicitly assumed cold HTTPS-over-TCP path, not one fixed browser algorithm.
 
 **Why:** The fastest request is the one never sent.
 
-**Example:** A page with `Cache-Control: max-age=3600` fetched ten minutes ago is shown straight from the cache.
+**Example:** Assume a response with max-age=3600 has a current age of 600 seconds, the request allows cache reuse and no extra directive prevents it. It can be served without revalidation. Reload, no-cache and service-worker behavior can change that choice.
 
 **Failure:** Starting the story with DNS and forgetting caches. Interviewers often ask "what if it is cached?".
+
+Follow-up question: Can a cache hit still require a network request?
+
+Follow-up answer: Yes. A stored response may need validation. A service worker, reload policy or request directive can also alter reuse; stored does not mean fresh or eligible.
 
 ## Topic: Step 2: DNS lookup
 
@@ -32,27 +36,39 @@ After this section you can tell that story in about two minutes, go deeper on an
 
 **Example:** `www.example.com` becomes an IP address, for example 203.0.113.10 (a made-up address reserved for examples).
 
-**Failure:** If DNS fails, nothing else happens: the browser shows "server not found".
+**Failure:** If the needed lookup fails and no usable address or connection exists, connection setup cannot proceed. A browser may try another address family or resolver path; a failed AAAA lookup need not defeat a working A answer.
+
+Follow-up question: Why might IPv6 failure not break a dual-stack page?
+
+Follow-up answer: The client can have IPv4 results as well and race or fall back between eligible addresses. The exact strategy depends on the client and configuration.
 
 ## Topic: Step 3: TCP connection (HTTP/1.1 and HTTP/2)
 
-**Definition:** The browser opens a TCP connection to the server's port (80 for HTTP, 443 for HTTPS) with the three-way handshake (three opening messages): SYN, SYN-ACK, ACK. To send the packets (small chunks of data), the computer uses ARP (a way to ask who owns an IP address on the local network) to learn the MAC address (the hardware address of a network card; software can change it) of its default gateway (the router it uses to leave the local network). The packets are then routed hop by hop (passed from one router to the next).
+**Definition:** The browser opens a TCP connection to the server's port (80 for HTTP, 443 for HTTPS) with the three-way handshake (three opening messages): SYN, SYN-ACK, ACK. To send the packets (small chunks of data), the host consults its routes and neighbour cache. For IPv4 over Ethernet it uses ARP if the chosen next hop's MAC is unknown: the destination for an on-link peer, or a gateway for an off-link peer. IPv6 uses Neighbor Discovery instead. The packets are then routed hop by hop (passed from one router to the next).
 
-**Why:** TCP gives a reliable stream (data arrives complete and in order) for HTTP.
+**Why:** TCP provides ordered bytes while the connection works and reports failures it detects. It does not prove the application processed the request.
 
 **Example:** One round trip (one message out and one back) for the handshake, before any HTTP is sent.
 
 **Failure:** A server that is down or a firewall (a filter that blocks traffic by rules) that drops the SYN makes the browser wait and then time out.
 
+Follow-up question: Can neighbour discovery happen before DNS packets leave?
+
+Follow-up answer: Yes. Reaching an off-link resolver may already require finding the local gateway. The teaching story separates roles; it does not prescribe every packet ordering.
+
 ## Topic: Step 4: TLS handshake for HTTPS
 
-**Definition:** For https:// the browser and server run a TLS handshake (the opening exchange that sets up encryption): they agree on a version and keys (secret codes used to lock and unlock data), and the browser checks the server's certificate (a digital ID that proves who the server is). After that, everything is encrypted.
+**Definition:** For https:// the browser and server run a TLS handshake (the opening exchange that sets up encryption): they agree on a version and keys (secret codes used to lock and unlock data), and the browser checks the server's certificate (a digital ID that proves who the server is). HTTP contents then travel inside that TLS connection. IP metadata and some setup information remain observable; a terminating proxy sees the HTTP it handles.
 
 **Why:** It protects the page and any form data from being read or changed on the path.
 
-**Example:** A bad certificate shows the browser a warning page and the connection stops.
+**Example:** Trust, hostname or validity failure prevents a normally verified HTTPS connection. The user-facing error depends on browser policy; bypassing verification is not the repair.
 
 **Failure:** Skipping this step in the story when the URL (the web address) is https.
+
+Follow-up question: Should disabling certificate checks repair a connection?
+
+Follow-up answer: No. Fix identity, trust, time or certificate configuration. Turning verification off removes the endpoint assurance the HTTPS connection needs.
 
 ## Topic: Step 5: HTTP request and response
 
@@ -64,25 +80,47 @@ After this section you can tell that story in about two minutes, go deeper on an
 
 **Failure:** Forgetting redirects. A single typed URL often causes two or three requests.
 
+Follow-up question: Is every redirect another complete cold setup?
+
+Follow-up answer: No. The new target may reuse eligible connections or cached resolution. A changed origin or security context can require new setup; follow policy and redirect limits.
+
 ## Topic: Step 6: rendering
 
 **Definition:** The browser reads the HTML (the page's text and structure), finds more files (CSS for looks, JavaScript for behaviour, images, fonts) and fetches each one, often over the same connection with HTTP/2. If the response allows caching, the browser stores it. Then it builds the page and draws it.
 
 **Why:** One URL means many requests. This is why caching, compression and CDNs (content delivery networks: servers spread around the world that keep copies close to users) matter.
 
-**Example:** A page with 60 files makes 60 small requests, after the first HTML request.
+**Example:** Assume the HTML refers to 60 uncached external resources and each needs one request. That means 60 additional fetches, plus the HTML request. Inline files, cache hits, redirects and conditional requests change the count.
 
 **Failure:** Saying the browser draws the page only after everything arrives. It draws as it goes.
+
+Follow-up question: Does receiving the HTML mean the user can interact?
+
+Follow-up answer: No. Scripts, styles, fonts and layout work can delay useful interaction. Separate network response timing from browser rendering and script execution.
+
+## Topic: Diagnosing a slow or failed request
+
+**Definition:** Troubleshooting separates name resolution, route and neighbour selection, connection setup, TLS validation, HTTP response and rendering. Collect evidence for the failing stage before changing settings.
+
+**Why:** An application can fail while the network is reachable. A successful ping is not a successful HTTPS request, and an absent ping reply can simply reflect filtering.
+
+**Example:** Assume DNS returns an address, TCP connects and verified TLS completes, but the proxy returns 504. Investigate upstream response time and proxy deadlines rather than changing DNS. If TCP connects but certificate hostname validation fails, inspect the URL and certificate configuration. If the response is quick but the screen is slow, inspect browser rendering and script work.
+
+**Failure:** Use browser timing details and owned server logs, and distinguish refused connections, timeouts, resets and HTTP errors. Tests in this batch create only local fixtures; their results do not measure an ISP, CDN or public service.
+
+Follow-up question: What does a fast 403 response tell you?
+
+Follow-up answer: The request reached an HTTP component that refused it. It is not proof of a broken route or an established user identity; inspect the responsible authorization or proxy policy.
 
 ## Questions
 
 ### What happens when you type google.com in your browser?
 
-Check caches, look up the IP with DNS, open a TCP connection with the three-way handshake, do a TLS handshake for HTTPS, send an HTTP request, receive the response, fetch the extra files and render (draw) the page.
+For an assumed cold HTTPS-over-TCP navigation: parse the URL and apply policy, check reusable content and connections, resolve an address, select a route and neighbour, open TCP, verify TLS, exchange HTTP, then fetch dependencies and render progressively. HTTP/3, caches and reused connections can skip or change steps.
 
 ### Where is ARP used in this story?
 
-Before the first packet leaves the machine, the computer needs the MAC address of its default gateway (the router that leads out of the local network). It finds it with ARP on the local network.
+On IPv4 over Ethernet, the host resolves the selected next hop only if its neighbour cache lacks it. That is the gateway for an off-link destination, or the peer for an on-link destination. DNS traffic may already need this step. IPv6 uses Neighbor Discovery.
 
 ### What can make this process slow?
 
@@ -100,7 +138,7 @@ There is no TCP handshake. The browser uses QUIC (a newer transport) over UDP, a
 
 ## Quiz
 
-### What comes first when you type a URL and the page is not cached?
+### For a cold HTTPS-over-TCP navigation with an unknown host address, which listed step must happen before TCP setup?
 
 - [ ] The TCP handshake
 - [x] A DNS lookup
@@ -109,7 +147,7 @@ There is no TCP handshake. The browser uses QUIC (a newer transport) over UDP, a
 
 Explanation: TCP needs an IP address, so the name must be resolved (turned into an address) first.
 
-### Which protocol finds the MAC address of the default gateway?
+### On IPv4 over Ethernet, which protocol resolves an unknown gateway MAC address?
 
 - [ ] DNS
 - [ ] DHCP
@@ -143,10 +181,10 @@ Explanation: A 301 says the page moved permanently, so the browser requests the 
 - [ ] DNS sends a request for every word
 - [ ] Browsers repeat each request three times
 
-Explanation: After the HTML arrives, the browser fetches every file it refers to.
+Explanation: External referenced files can cause more fetches. Cached, inline, unused or deferred resources need not each produce an immediate network request.
 
 ## Diagram
 
 ```json
-{ "kind": "flow", "caption": "Typing a URL, in order: caches, DNS, TCP, TLS, HTTP, then rendering.", "steps": [{ "label": "Check browser and OS caches" }, { "label": "DNS lookup gives the IP" }, { "label": "TCP three-way handshake" }, { "label": "TLS handshake (https)" }, { "label": "HTTP request and response" }, { "label": "Fetch extra files and render" }] }
+{ "kind": "flow", "caption": "Simplified cold HTTPS-over-TCP path; cache hits, reused connections, neighbour discovery and HTTP/3 can change these steps.", "steps": [{ "label": "Check browser and OS caches" }, { "label": "DNS lookup gives the IP" }, { "label": "TCP three-way handshake" }, { "label": "TLS handshake (https)" }, { "label": "HTTP request and response" }, { "label": "Fetch extra files and render" }] }
 ```

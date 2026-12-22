@@ -1,5 +1,7 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**CN compatibility, 22 December 2026:** Phase 3.3 retains all original CN destinations/aliases and adds nine topics. The current real-content example has 12,286 syllabus minutes; 12/8/6-week planned totals are 8,857/6,006/4,520, with 42/84/109 explicitly left-out items. Capacity, fairness, coverage and no-loss assertions pass. No scheduler or stored-plan/history migration changed. [Verification](../../TESTING.md#phase-33-computer-networks).
+
 **OS compatibility, 22 December 2026:** Phase 3.2 retains the original OS destinations/topic aliases and adds eight topics. New plans use updated reading estimates; stored plans/history and Today behavior were not changed. The acceptance examples were refreshed for the 12,211-minute current syllabus, retaining capacity/fairness/no-loss assertions. [Verification](../../TESTING.md#phase-32-operating-systems): the full 1,240-case server run passed. No scheduler algorithm changed.
 
 **DBMS compatibility, 22 December 2026:** Phase 3.1 retains every original notes destination and topic alias while adding eight DBMS topics. New plans use the updated computed reading times; saved learner records were not migrated. The three real-content acceptance snapshots were refreshed with capacity/fairness/no-loss assertions retained. [Verification](../../TESTING.md#phase-31-dbms) records the full run and passing affected-file rerun. No planner algorithm or Today UI changed.

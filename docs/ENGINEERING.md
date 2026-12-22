@@ -43,6 +43,13 @@ After every technically verified subject batch, rebuild the manifest and SEO art
 
 ## OS content compatibility — Phase 3.2
 
-The catalog now has 442 topics, including eight authorized OS additions. All 434 pre-batch assigned records and legacy aliases remain unchanged. Added topics use the existing v2 identity lookup; moving them next to prerequisites does not rename old chunks. The manifest contains 639 IDs, retaining all 631 pre-batch IDs. The same ingestion regression now covers both OS and DBMS: stale text and a missing addition refresh once, then replay embeds zero chunks. No new application dependency, module or API was added.
+At Phase 3.2 the catalog contained 442 topics, including eight authorized OS additions. All 434 pre-batch assigned records and legacy aliases remain unchanged. Added topics use the existing v2 identity lookup; moving them next to prerequisites does not rename old chunks. The manifest contains 639 IDs, retaining all 631 pre-batch IDs. The same ingestion regression now covers both OS and DBMS: stale text and a missing addition refresh once, then replay embeds zero chunks. No new application dependency, module or API was added.
 
 New plans use current computed reading times. Existing saved plans/history were not migrated; real-content acceptance expectations were refreshed while retaining capacity, fairness and no-loss checks. [Full verification](../TESTING.md#phase-32-operating-systems) records the scope. The Linux C/Python fixtures live under docs/content/checks and execute only in an isolated test environment. Independent human review, live embeddings/retrieval checks and approved publication are separate pending steps.
+
+
+## Networking content compatibility — Phase 3.3
+
+The current catalog has 451 topics, including nine authorized CN additions. All 442 pre-batch records/aliases remain unchanged; all 639 prior Knowledge IDs remain in the 648-chunk manifest. No new application module, API or dependency was added. Disposable ingestion now covers DBMS/OS/CN: stale text and a missing addition refresh, keyword search finds the restored topic, corpus version matches and replay embeds zero chunks. Synthetic vectors do not certify semantic search quality.
+
+The CN checker uses fictional address arithmetic and owned loopback listeners; the exact lesson program is executed. The test-only OpenSSL command was added inside the retained Alpine VM. The browser fixture now includes all five subjects, correcting its omission of CN. All saved-plan history and Today behavior remain unchanged; new plans use the current computed reading times. [Verification](../TESTING.md#phase-33-computer-networks) and [release procedure](content/source-notes/cn-phase33.md#knowledge-re-sync-after-the-cn-batch) separate local sync from pending independent review and approved live ingestion.

@@ -49,6 +49,7 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
     for (const [subject, sectionId, addition] of [
       ['dbms', 'dbms-transactions', 'savepoints-and-transaction-error-handling'],
       ['os', 'os-virtual-memory', 'memory-mappings-allocation-and-page-fault-types'],
+      ['cn', 'cn-transport-layer', 'tcp-message-framing-and-socket-lifecycle'],
     ]) {
       const section = require(`../src/modules/notes/content/${subject}`).sections.find(s => s.id === sectionId);
       const original = chunkNoteSection(subject, subject, section);
@@ -201,7 +202,7 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
       ]);
     });
 
-    for (const subject of ['dbms', 'os']) {
+    for (const subject of ['dbms', 'os', 'cn']) {
       it(`re-syncs ${subject} notes and new topics once, then skips unchanged embeddings`, async (t) => {
         // Exercise real ingestion against disposable MongoDB, with no .env, Redis or paid AI calls.
         const embedder = require('../src/modules/knowledge/embedder');
@@ -231,6 +232,8 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
         assert.equal(await KnowledgeChunk.countDocuments(), desired.length);
         const meta = await KnowledgeMeta.findOne({ key: 'corpus' }).lean();
         assert.equal(meta.corpusVersion, computeCorpusVersion(desired.map(chunk => chunk.embedKey)));
+        const found = await keywordSearch({ query: added.title, subject, sourceType: 'notes', limit: 100 });
+        assert.ok(found.some(chunk => chunk.chunkId === added.chunkId), 'new subject topic is searchable after ingestion');
         const replay = await seedKnowledge({ dryRun: false, max: 0, paceMs: 0 });
         assert.equal(replay.embedded, 0);
         assert.equal(embedding.mock.callCount(), 2);

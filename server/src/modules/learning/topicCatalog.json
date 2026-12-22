@@ -1122,6 +1122,12 @@
           "name": "Unicast, broadcast, multicast and anycast",
           "legacyIndex": 4,
           "legacyChunkId": "cn-basics#unicast-broadcast-multicast-and-anycast-4"
+        },
+        {
+          "id": "cn-basics/latency-bandwidth-and-throughput",
+          "name": "Latency, bandwidth and throughput",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -1200,6 +1206,18 @@
           "name": "IPv4 header and fragmentation",
           "legacyIndex": 5,
           "legacyChunkId": "cn-ip-addressing#ipv4-header-and-fragmentation-5"
+        },
+        {
+          "id": "cn-ip-addressing/ipv6-neighbour-discovery-and-address-configuration",
+          "name": "IPv6 neighbour discovery and address configuration",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
+          "id": "cn-ip-addressing/mtu-mss-and-path-discovery",
+          "name": "MTU, MSS and path discovery",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -1242,6 +1260,12 @@
           "name": "Why subnet at all",
           "legacyIndex": 5,
           "legacyChunkId": "cn-subnetting#why-subnet-at-all-5"
+        },
+        {
+          "id": "cn-subnetting/vlsm-point-to-point-links-and-host-routes",
+          "name": "VLSM, point-to-point links and host routes",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -1284,6 +1308,18 @@
           "name": "Flow control and congestion control",
           "legacyIndex": 5,
           "legacyChunkId": "cn-transport-layer#flow-control-and-congestion-control-5"
+        },
+        {
+          "id": "cn-transport-layer/tcp-message-framing-and-socket-lifecycle",
+          "name": "TCP message framing and socket lifecycle",
+          "legacyIndex": null,
+          "legacyChunkId": null
+        },
+        {
+          "id": "cn-transport-layer/deadlines-retries-and-keepalive",
+          "name": "Deadlines, retries and keepalive",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -1386,6 +1422,12 @@
           "name": "FTP and SSH",
           "legacyIndex": 6,
           "legacyChunkId": "cn-dns-email#ftp-and-ssh-6"
+        },
+        {
+          "id": "cn-dns-email/negative-dns-caching-and-lookup-failures",
+          "name": "Negative DNS caching and lookup failures",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -1428,6 +1470,12 @@
           "name": "Common attacks",
           "legacyIndex": 5,
           "legacyChunkId": "cn-devices-routing-security#common-attacks-5"
+        },
+        {
+          "id": "cn-devices-routing-security/vlans-and-broadcast-boundaries",
+          "name": "VLANs and broadcast boundaries",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -1470,6 +1518,12 @@
           "name": "Step 6: rendering",
           "legacyIndex": 5,
           "legacyChunkId": "cn-key-flows#step-6-rendering-5"
+        },
+        {
+          "id": "cn-key-flows/diagnosing-a-slow-or-failed-request",
+          "name": "Diagnosing a slow or failed request",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },

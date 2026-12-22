@@ -6,11 +6,11 @@ next: cn-ip-addressing
 roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 ---
 
-<!-- Published 11 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and two AI reviewers read it; no second person did. Written from docs/content/source-notes/cn-batch-a.md (section B). Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
-The OSI model splits network work into seven layers, and the TCP/IP model that the internet actually uses splits it into four. Interviewers ask "name the seven layers" in almost every networking round, and then follow with "at which layer does a router work?" or "what is a packet and what is a frame?". A layer model matters because each layer does one job and only talks to the layer above and below it.
+The OSI model splits network work into seven layers, and the TCP/IP model that the internet actually uses splits it into four. A useful practice question is "name the seven layers", followed by "at which layer does a router work?" or "what is a packet and what is a frame?". A layer model matters because each layer does one job and only talks to the layer above and below it.
 
 After this section you can list both models in order, say what each layer does, place common protocols and devices on the right layer, and explain encapsulation with the correct names for the data at each step.
 
@@ -24,15 +24,23 @@ After this section you can list both models in order, say what each layer does, 
 
 **Failure:** Treating the layers as a strict rule of real software. The internet's own model is the four-layer TCP/IP one; the seven-layer OSI model is mostly a teaching and reference tool.
 
+Follow-up question: Why can a request fail above a working IP path?
+
+Follow-up answer: A working lower layer does not certify higher ones. A listener may be absent, TLS validation may fail or the application may refuse the request.
+
 ## Topic: The seven OSI layers
 
-**Definition:** The OSI model (Open Systems Interconnection) was published in 1984 as ISO 7498. From the bottom: 1 Physical (raw bits, the 0s and 1s, on cable, light or radio), 2 Data link (frames, which are small packaged pieces of data, between neighbouring devices, with MAC addresses, the hardware address of a network card, and error checking), 3 Network (packets between networks, with IP addresses and routing, which means choosing a path), 4 Transport (end-to-end delivery between programs, with ports, which are numbers that name a program on a machine: TCP and UDP), 5 Session (starting, keeping and ending a conversation), 6 Presentation (data format, compression, encryption), 7 Application (what the user's program uses: HTTP for web pages, DNS for looking up names, SMTP for sending email).
+**Definition:** The OSI model (Open Systems Interconnection) is a seven-layer reference model. From the bottom: 1 Physical (raw bits, the 0s and 1s, on cable, light or radio), 2 Data link (frames, which are small packaged pieces of data, between neighbouring devices, with MAC addresses, the hardware address of a network card, and error checking), 3 Network (packets between networks, with IP addresses and routing, which means choosing a path), 4 Transport (end-to-end delivery between programs, with ports, which are numbers that name a program on a machine: TCP and UDP), 5 Session (starting, keeping and ending a conversation), 6 Presentation (data format, compression, encryption), 7 Application (what the user's program uses: HTTP for web pages, DNS for looking up names, SMTP for sending email).
 
 **Why:** Knowing the layer tells you which tool and which kind of fault to look at. A dead cable is layer 1. A wrong IP is layer 3. A closed port is layer 4.
 
 **Example:** A switch (a box that passes data between the devices plugged into it) reads the MAC address in a frame, so it works at layer 2. A router (a device that passes traffic between networks) reads the IP address in a packet, so it works at layer 3. A hub (a simple box that copies incoming signals to all its ports) just repeats bits, so it works at layer 1. A common memory trick for layers 7 down to 1: "All People Seem To Need Data Processing".
 
 **Failure:** Session and presentation are rarely separate layers in real internet software. Browsers and libraries do that work inside the application. Do not invent separate "session protocols" for the internet in an interview.
+
+Follow-up question: Where does TLS fit?
+
+Follow-up answer: In a reference discussion it provides presentation-like security services; in an HTTPS-over-TCP implementation it sits above TCP and below HTTP. The stack matters more than forcing every library into one box.
 
 ## Topic: The four TCP/IP layers
 
@@ -44,15 +52,23 @@ After this section you can list both models in order, say what each layer does, 
 
 **Failure:** Saying "the network layer converts a logical address into a physical address". That job belongs to ARP (Address Resolution Protocol, which finds the MAC address for an IP address). The network layer's job is routing: choosing the path for a packet across networks.
 
+Follow-up question: Is a five-layer textbook model necessarily wrong?
+
+Follow-up answer: No. Some teaching models split the link functions into data-link and physical layers. Name the convention and explain the same actual protocols.
+
 ## Topic: Encapsulation
 
 **Definition:** Encapsulation means wrapping data in layers. As data moves down the layers, each layer adds its own header (extra control information at the front) around the data it received, and the link layer also adds a trailer (extra information at the end). On the receiving side each layer removes its header on the way up. The data unit has a name at each level: application data, then a TCP segment (or UDP datagram), then an IP packet, then a link-layer frame, then bits on the wire.
 
 **Why:** The headers carry the information each layer needs: ports for the transport layer, IP addresses for the network layer, MAC addresses for the link layer.
 
-**Example:** A request goes browser → HTTP message → TCP segment (adds ports) → IP packet (adds source and destination IP) → Ethernet frame (adds source and destination MAC). At every router the frame is thrown away and rebuilt for the next link. The IP packet inside stays the same, apart from its time-to-live (a counter that goes down by one at each router).
+**Example:** A request goes browser → HTTP message → TCP segment (adds ports) → IP packet (adds source and destination IP) → Ethernet frame (adds source and destination MAC). On a routed Ethernet path, a router removes the incoming link frame and builds a new one for the next link. IPv4 TTL decreases and its header checksum changes; NAT, options or fragmentation can change other fields. IPv6 uses Hop Limit. Not every kind of link uses Ethernet MAC addresses.
 
-**Failure:** Saying the MAC address stays the same all the way to the server. MAC addresses only matter on one link; they change at every router. The IP addresses stay the same end to end (unless NAT (network address translation) rewrites them).
+**Failure:** Saying the MAC address stays the same all the way to the server. Ethernet MAC addresses identify the next hop on a local link; a router builds a new link header when forwarding. The IP addresses stay the same end to end (unless NAT (network address translation) rewrites them).
+
+Follow-up question: Must every IPv4 field remain unchanged at a router?
+
+Follow-up answer: No. TTL and the header checksum change; fragmentation, options or translation can change more. Frame boundaries and headers are local to each link.
 
 ## Topic: Where devices and protocols sit
 
@@ -63,6 +79,10 @@ After this section you can list both models in order, say what each layer does, 
 **Example:** A layer 4 load balancer chooses a server using IP address and port. A layer 7 load balancer can read the URL or a cookie (a small piece of data a website stores in your browser) to choose.
 
 **Failure:** Calling ARP "layer 3" or "layer 2" without explanation. It is usually described as sitting between them: it uses IP addresses to find MAC addresses.
+
+Follow-up question: Can the same device switch and route?
+
+Follow-up answer: Yes. A multilayer switch can forward within a VLAN using MAC addresses and route between networks using IP. Identify the operation being discussed.
 
 ## Questions
 
@@ -80,11 +100,11 @@ Each layer wraps the data from the layer above with its own header on the sendin
 
 ### Which address changes at each router, MAC or IP?
 
-The MAC address changes at every hop (each step from one device to the next) because it only identifies a device on one link. The IP addresses stay the same from source to destination unless NAT changes them.
+On a routed Ethernet path, each router builds a new frame with link-local MAC addresses. A layer-2 switch does not replace them simply by forwarding a frame. The IP addresses stay the same from source to destination unless NAT changes them.
 
 ## Mistakes
 
-- Saying a router works at layer 2 or a switch at layer 3. A plain switch uses MAC addresses (layer 2). A router uses IP addresses (layer 3). Layer 3 switches exist, but they are a separate device.
+- Saying a router works at layer 2 or a switch at layer 3. A plain switch uses MAC addresses (layer 2). A router uses IP addresses (layer 3). A multilayer switch can also route; classify the operation, not only the product name.
 - Believing the TCP/IP model is just the OSI model with fewer layers. It was designed first for the real internet protocols (the rules the internet uses), and the layers do not map one to one.
 - Using "packet", "frame" and "segment" as the same word. Each belongs to a different layer.
 
@@ -99,14 +119,14 @@ The MAC address changes at every hop (each step from one device to the next) bec
 
 Explanation: A switch (a box that connects devices on one network) learns MAC addresses and forwards frames, which is layer 2 work. A hub is layer 1 and a router is layer 3.
 
-### Which address changes at every router along the path?
+### On a routed Ethernet path, which addresses are rewritten in the outgoing link header?
 
 - [ ] The destination IP address
 - [ ] The source IP address
 - [x] The MAC addresses on the link
 - [ ] The destination port
 
-Explanation: MAC addresses identify devices on one link, so the frame is rebuilt at each hop. The IP packet inside keeps the same IP addresses.
+Explanation: MAC addresses identify devices on one link, so the frame is rebuilt at each hop. The IP addresses normally remain end to end unless translation or another explicit mechanism changes them.
 
 ### How many layers does the TCP/IP model have?
 

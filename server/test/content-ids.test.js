@@ -219,8 +219,8 @@ describe('notes numbers worked out from the data', () => {
     assert.equal(subjectStats([{ id: 'os-a', title: 'A', topics: [] }]).lastChecked, null);
   });
   it('the real subjects give sensible numbers (the Notes page no longer types them by hand)', () => {
-    // DBMS and OS each include eight approved additions; original identities remain frozen.
-    assert.deepEqual(SUBJECTS.map((slug) => subjectStats(realData(slug).sections).topicCount), [84, 76, 61, 66, 155]);
+    // Verified subject batches add depth while original identities remain frozen.
+    assert.deepEqual(SUBJECTS.map((slug) => subjectStats(realData(slug).sections).topicCount), [84, 76, 70, 66, 155]);
   });
 });
 

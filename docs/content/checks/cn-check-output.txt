@@ -1,0 +1,9 @@
+Runtime: Python 3.14.11, Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-musl1, OpenSSL 3.5.10 1 Dec 2026
+Scope: fictional inputs, finite models, owned loopback listeners on OS-assigned ports.
+PASS: 300 seeded IPv4 cases and retained arithmetic examples (seed 330022).
+PASS: loopback TCP/UDP and persistent HTTP conditional-GET fixtures.
+PASS: local DNS UDP and length-prefixed TCP wire examples; no public DNS calls.
+PASS: established TLS library verifies local trust/hostname and exchanges TLS 1.3 data.
+PASS: 1340 assertions; exit 0.
+Limits: no WAN benchmark, packet capture, public DNS, mail delivery, router reconfiguration,
+HTTP/2/3 stack, full DNS resolver, physical MTU loss or production seed was tested.

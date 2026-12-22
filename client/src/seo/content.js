@@ -134,61 +134,61 @@ export default {
   {
    "id": "cn-basics",
    "title": "Network Basics",
-   "readMinutes": 8,
+   "readMinutes": 10,
    "description": "A computer network is a group of devices joined by links so they can share data. Interviewers start here because it checks that you know the plain words: node…"
   },
   {
    "id": "cn-osi-tcpip-models",
    "title": "OSI and TCP/IP Models",
-   "readMinutes": 8,
+   "readMinutes": 9,
    "description": "The OSI model splits network work into seven layers, and the TCP/IP model that the internet actually uses splits it into four."
   },
   {
    "id": "cn-ip-addressing",
    "title": "IP Addressing, NAT, DHCP and ARP",
-   "readMinutes": 9,
+   "readMinutes": 13,
    "description": "An IP address tells the network where a device sits, like a postal address. Interviews ask about IPv4 against IPv6, private against public addresses, how NAT…"
   },
   {
    "id": "cn-subnetting",
    "title": "Subnetting and CIDR",
-   "readMinutes": 7,
+   "readMinutes": 9,
    "description": "Subnetting means cutting one big network into smaller ones. A prefix like /26 says how many of the 32 bits name the network; the rest name the host."
   },
   {
    "id": "cn-transport-layer",
    "title": "Transport Layer: TCP and UDP",
-   "readMinutes": 9,
+   "readMinutes": 14,
    "description": "The transport layer carries data between two programs, not just two machines. It uses ports to tell programs apart, and it offers two main choices: TCP, which…"
   },
   {
    "id": "cn-http-https-tls",
    "title": "HTTP, HTTPS and TLS",
-   "readMinutes": 10,
-   "description": "HTTP is the language browsers and servers speak. Backend and full-stack interviews ask about it every time: GET against POST, which status code means what, why…"
+   "readMinutes": 12,
+   "description": "HTTP is the language browsers and servers speak. Practical preparation includes GET against POST, which status code means what, why HTTP is called stateless…"
   },
   {
    "id": "cn-dns-email",
    "title": "DNS, Email and File Transfer",
-   "readMinutes": 8,
-   "description": "Computers find each other by number, but people use names. DNS is the system that turns a name like example.com into an IP address, and it is marked…"
+   "readMinutes": 11,
+   "description": "Computers find each other by number, but people use names. DNS is the system that turns a name like example.com into an IP address, and applications rely on…"
   },
   {
    "id": "cn-devices-routing-security",
    "title": "Devices, Routing and Network Security",
-   "readMinutes": 9,
+   "readMinutes": 11,
    "description": "Networks are built from a few devices: hubs, switches, routers, firewalls, proxies. Interviewers ask what each one does, at which layer, and how they differ."
   },
   {
    "id": "cn-key-flows",
    "title": "What Happens When You Type a URL",
-   "readMinutes": 6,
-   "description": "\"What happens when you type google.com in the browser and press Enter?\" is the most asked networking question of all."
+   "readMinutes": 9,
+   "description": "\"What happens when you type google.com in the browser and press Enter?\" is a useful way to connect the networking layers."
   },
   {
    "id": "cn-system-design-concepts",
    "title": "Load Balancers, Proxies and CDN",
-   "readMinutes": 8,
+   "readMinutes": 9,
    "description": "When one server cannot handle all the traffic, networks add helpers in front of it: a load balancer to spread requests, a reverse proxy to hide and protect the…"
   }
  ],

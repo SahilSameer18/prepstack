@@ -9,8 +9,8 @@ async function start() {
   const app = await t.start();
   const { DSASheet, Notes } = t.getModels();
   await DSASheet.insertMany(sheets);
-  // Two subjects exercise the real subject switcher, including inside a drawer.
-  for (const slug of ['os', 'dbms', 'oops', 'hld']) {
+  // Include every subject so section rendering and the subject switcher use real notes.
+  for (const slug of ['os', 'dbms', 'cn', 'oops', 'hld']) {
     const data = require('../../src/modules/notes/content/' + slug);
     await Notes.create({ subject: data.subject, subjectSlug: slug, sections: data.sections });
   }

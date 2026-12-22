@@ -323,7 +323,7 @@ export default {
   "cn": {
    "cn-basics": {
     "overview": [
-     "A computer network is a group of devices joined by links so they can share data. Interviewers start here because it checks that you know the plain words: node, link, topology, LAN, WAN, VPN, and the four ways a message can be sent (unicast, broadcast, multicast, anycast). These are small topics, but a wrong answer on them makes the rest of your answers look weak.",
+     "A computer network is a group of devices joined by links so they can share data. Interviewers start here because it checks that you know the plain words: node, link, topology, LAN, WAN, VPN, and the four ways a message can be sent (unicast, broadcast, multicast, anycast). They give you the words needed to explain a real request and diagnose a failure.",
      "After this section you can draw the common topologies and say what happens when one cable or one device fails. You can also say which kind of network covers a room, a campus or a country, and explain a VPN in two sentences."
     ],
     "topics": [
@@ -331,12 +331,13 @@ export default {
      "Topologies",
      "Types of networks by size",
      "Intranet, extranet and VPN",
-     "Unicast, broadcast, multicast and anycast"
+     "Unicast, broadcast, multicast and anycast",
+     "Latency, bandwidth and throughput"
     ]
    },
    "cn-osi-tcpip-models": {
     "overview": [
-     "The OSI model splits network work into seven layers, and the TCP/IP model that the internet actually uses splits it into four. Interviewers ask \"name the seven layers\" in almost every networking round, and then follow with \"at which layer does a router work?\" or \"what is a packet and what is a frame?\". A layer model matters because each layer does one job and only talks to the layer above and below it.",
+     "The OSI model splits network work into seven layers, and the TCP/IP model that the internet actually uses splits it into four. A useful practice question is \"name the seven layers\", followed by \"at which layer does a router work?\" or \"what is a packet and what is a frame?\". A layer model matters because each layer does one job and only talks to the layer above and below it.",
      "After this section you can list both models in order, say what each layer does, place common protocols and devices on the right layer, and explain encapsulation with the correct names for the data at each step."
     ],
     "topics": [
@@ -358,7 +359,9 @@ export default {
      "NAT",
      "DHCP",
      "ARP and ICMP",
-     "IPv4 header and fragmentation"
+     "IPv4 header and fragmentation",
+     "IPv6 neighbour discovery and address configuration",
+     "MTU, MSS and path discovery"
     ]
    },
    "cn-subnetting": {
@@ -372,12 +375,13 @@ export default {
      "Finding the subnet of an address",
      "Splitting a network",
      "Route aggregation",
-     "Why subnet at all"
+     "Why subnet at all",
+     "VLSM, point-to-point links and host routes"
     ]
    },
    "cn-transport-layer": {
     "overview": [
-     "The transport layer carries data between two programs, not just two machines. It uses ports to tell programs apart, and it offers two main choices: TCP, which is reliable and ordered, and UDP, which is light and fast but promises nothing. This is the most asked part of networking: TCP against UDP, the three-way handshake, how a connection closes, and how TCP slows down when the network is crowded.",
+     "The transport layer carries data between two programs, not just two machines. It uses ports to tell programs apart, and it offers two main choices: TCP, which is reliable and ordered, and UDP, which carries individual messages without built-in delivery or ordering guarantees. Useful practice includes TCP against UDP, the three-way handshake, how a connection closes, and how TCP slows down when the network is crowded.",
      "After this section you can compare TCP and UDP, trace the handshake with real sequence numbers, explain flow control against congestion control, and give the common port numbers."
     ],
     "topics": [
@@ -386,12 +390,14 @@ export default {
      "Three-way handshake",
      "Closing a connection",
      "Reliability, timeout and fast retransmit",
-     "Flow control and congestion control"
+     "Flow control and congestion control",
+     "TCP message framing and socket lifecycle",
+     "Deadlines, retries and keepalive"
     ]
    },
    "cn-http-https-tls": {
     "overview": [
-     "HTTP (HyperText Transfer Protocol) is the language browsers and servers speak. Backend and full-stack interviews ask about it every time: GET against POST, which status code means what, why HTTP is called stateless, how cookies and caching work, what HTTPS adds, and how HTTP/2 and HTTP/3 differ from HTTP/1.1. These are practical questions: you will meet them in every API you build.",
+     "HTTP (HyperText Transfer Protocol) is the language browsers and servers speak. Practical preparation includes GET against POST, which status code means what, why HTTP is called stateless, how cookies and caching work, what HTTPS adds, and how HTTP/2 and HTTP/3 differ from HTTP/1.1. These are practical questions: you will meet them in every API you build.",
      "After this section you can pick the right method and status code, explain statelessness and cookies, describe cache headers, explain what TLS gives you, and say in one line what changed in each HTTP version."
     ],
     "topics": [
@@ -407,7 +413,7 @@ export default {
    },
    "cn-dns-email": {
     "overview": [
-     "Computers find each other by number, but people use names. DNS (Domain Name System) is the system that turns a name like example.com into an IP address (the number a computer is found by), and it is marked \"important\" in most interview lists. Email protocols (SMTP, POP3, IMAP) and file transfer (FTP, SSH) come right after it. They are the classic application protocols (the rules programs use to talk), and interviewers use them to check ports and the difference between sending and reading mail.",
+     "Computers find each other by number, but people use names. DNS (Domain Name System) is the system that turns a name like example.com into an IP address (the number a computer is found by), and applications rely on its records and caches to reach services. Email protocols (SMTP, POP3, IMAP) and file transfer (FTP, SSH) come right after it. They are the classic application protocols (the rules programs use to talk), and interviewers use them to check ports and the difference between sending and reading mail.",
      "After this section you can walk through a DNS lookup, name the common record types, explain caching and TTL, and say which email protocol sends mail and which one reads it."
     ],
     "topics": [
@@ -417,7 +423,8 @@ export default {
      "Caching and TTL",
      "DNS transport",
      "Email: SMTP, POP3 and IMAP",
-     "FTP and SSH"
+     "FTP and SSH",
+     "Negative DNS caching and lookup failures"
     ]
    },
    "cn-devices-routing-security": {
@@ -431,12 +438,13 @@ export default {
      "Routing protocols",
      "Firewalls",
      "Proxies",
-     "Common attacks"
+     "Common attacks",
+     "VLANs and broadcast boundaries"
     ]
    },
    "cn-key-flows": {
     "overview": [
-     "\"What happens when you type google.com in the browser and press Enter?\" is the most asked networking question of all. It is a test of whether you can connect everything: DNS (turning names into addresses), TCP (reliable delivery), TLS (encryption), HTTP, caching and rendering (drawing the page). A good answer is a short story in order, with one sentence per step and the right protocol names.",
+     "\"What happens when you type google.com in the browser and press Enter?\" is a useful way to connect the networking layers. It is a test of whether you can connect everything: DNS (turning names into addresses), TCP (reliable delivery), TLS (encryption), HTTP, caching and rendering (drawing the page). A good answer is a short story in order, with one sentence per step and the right protocol names.",
      "After this section you can tell that story in about two minutes, go deeper on any step if the interviewer asks, and say where each step can fail or be skipped."
     ],
     "topics": [
@@ -445,7 +453,8 @@ export default {
      "Step 3: TCP connection (HTTP/1.1 and HTTP/2)",
      "Step 4: TLS handshake for HTTPS",
      "Step 5: HTTP request and response",
-     "Step 6: rendering"
+     "Step 6: rendering",
+     "Diagnosing a slow or failed request"
     ]
    },
    "cn-system-design-concepts": {

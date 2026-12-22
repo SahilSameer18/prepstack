@@ -6,11 +6,11 @@ next: cn-osi-tcpip-models
 roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 ---
 
-<!-- Published 11 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and two AI reviewers read it; no second person did. Written from docs/content/source-notes/cn-batch-a.md (section A). Claims: docs/content/SOURCES.md. -->
+<!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
 ## Overview
 
-A computer network is a group of devices joined by links so they can share data. Interviewers start here because it checks that you know the plain words: node, link, topology, LAN, WAN, VPN, and the four ways a message can be sent (unicast, broadcast, multicast, anycast). These are small topics, but a wrong answer on them makes the rest of your answers look weak.
+A computer network is a group of devices joined by links so they can share data. Interviewers start here because it checks that you know the plain words: node, link, topology, LAN, WAN, VPN, and the four ways a message can be sent (unicast, broadcast, multicast, anycast). They give you the words needed to explain a real request and diagnose a failure.
 
 After this section you can draw the common topologies and say what happens when one cable or one device fails. You can also say which kind of network covers a room, a campus or a country, and explain a VPN in two sentences.
 
@@ -24,9 +24,13 @@ After this section you can draw the common topologies and say what happens when 
 
 **Failure:** Interviewers ask "what is a protocol?" and many students answer only "a set of rules". Add the three parts and you stand out.
 
+Follow-up question: Can correct bytes still be rejected?
+
+Follow-up answer: Yes. Both sides must agree on the message format, meaning and state. Reaching a port is only one step toward a valid application exchange.
+
 ## Topic: Topologies
 
-**Definition:** A topology is the layout, or shape, of how devices and links are joined. Star: every node connects to one central device. Bus: every node shares one cable. Ring: each node connects to two neighbours in a closed loop. Mesh: nodes connect to many other nodes (full mesh means every pair). Tree: several stars joined together by a bus (one shared cable) or a parent device. Hybrid: a mix of the above.
+**Definition:** A topology is the layout, or shape, of how devices and links are joined. Star: every node connects to one central device. Bus: every node shares one cable. Ring: each node connects to two neighbours in a closed loop. Mesh: nodes connect to many other nodes (full mesh means every pair). Tree: links form a branching hierarchy without a loop in the simplified drawing. Hybrid: a mix of the above.
 
 **Why:** The layout decides the cost, how easy it is to add a device, and what breaks when one part fails.
 
@@ -34,35 +38,65 @@ After this section you can draw the common topologies and say what happens when 
 
 **Failure:** Saying "star is the best" without the cost. A star needs more cable than a bus, and its centre is a single point of failure. Homes and offices still use it because it is easy to manage.
 
+Follow-up question: Does a star drawing prove the service is redundant?
+
+Follow-up answer: No. Trace the physical and logical paths and check whether the central switch, power supply or uplink is shared. A drawing alone is not a failure test.
+
 ## Topic: Types of networks by size
 
 **Definition:** PAN (personal area network) covers a few metres around one person. LAN (local area network) covers a room, a building or a campus. MAN (metropolitan area network) covers a city. WAN (wide area network) covers cities and countries. The internet is the biggest example.
 
-**Why:** The size changes the technology and the speed. A LAN is fast and cheap. A WAN depends on leased lines (cables rented from a telecom company) and service providers (the companies that sell you internet access).
+**Why:** The size changes the technology and the speed. A LAN is often managed locally. A WAN may use provider links, private circuits or tunnels. Neither name guarantees a speed or a price.
 
 **Example:** Your phone and earbuds are a PAN. The Wi-Fi in your college is a LAN. The company that connects all its city offices over leased lines runs a WAN.
 
 **Failure:** Giving hard numbers like "a PAN is exactly 10 metres". The number is a rule of thumb, not a standard. Say "a few metres".
 
+Follow-up question: Can a WAN link be faster than a LAN link?
+
+Follow-up answer: Yes. The names describe scope and administration, not an invariant rate. Compare actual capacity, delay and failure behavior.
+
 ## Topic: Intranet, extranet and VPN
 
-**Definition:** An intranet is a private network of one organisation. An extranet lets chosen outsiders (partners, suppliers) reach part of it. A VPN (virtual private network) sends private traffic across the public internet inside an encrypted (scrambled so outsiders cannot read it) tunnel, so it behaves like a private link.
+**Definition:** An intranet is a private network of one organisation. An extranet lets chosen outsiders (partners, suppliers) reach part of it. A VPN (virtual private network) connects a selected group over shared infrastructure. A secure remote-access VPN uses an authenticated, encrypted tunnel over the internet. Provider VPNs can separate traffic without encrypting it, so name the kind of VPN.
 
-**Why:** A company would pay a lot to run its own cables between cities. A VPN gives a secure link over the existing internet at a lower cost.
+**Why:** An organisation can connect remote users without building its own long-distance cables. Its choice still needs access controls and a clear trust boundary.
 
 **Example:** A person working from home connects through a VPN client (a program on their computer). The company network sees them as if they were inside the office. A site-to-site VPN does the same for a whole branch office through its router (the device that passes traffic between networks).
 
 **Failure:** Thinking a VPN makes you anonymous or safe from everything. It protects the path between you and the VPN end, not what the website does with your data.
 
+Follow-up question: Does joining the VPN grant access to every service?
+
+Follow-up answer: No. Network reachability and application permission are separate. A split-tunnel policy can also send only selected destinations through the VPN.
+
 ## Topic: Unicast, broadcast, multicast and anycast
 
-**Definition:** Unicast sends to one receiver. Broadcast sends to every device on the local network. Multicast sends to a chosen group. Anycast sends to the nearest one of several machines that share the same address.
+**Definition:** Unicast sends to one receiver. Broadcast sends to every device on the local network. Multicast sends to a chosen group. Anycast sends to one of several locations sharing an address, selected by routing policy and network topology, not necessarily by physical distance or lowest delay.
 
 **Why:** The right choice saves bandwidth (the amount of data a link can carry). Sending a video stream once to a group is cheaper than sending a separate copy to each viewer.
 
-**Example:** Opening a web page is unicast. When a laptop joins Wi-Fi, its first DHCP (Dynamic Host Configuration Protocol, the service that hands out addresses) request is broadcast because it does not know the server yet. IPv4 multicast uses addresses 224.0.0.0/4, and the "limited broadcast" address is 255.255.255.255. Content delivery networks (CDNs, groups of servers placed around the world) often use anycast so a user reaches the closest server.
+**Example:** Opening a web page is unicast. When a laptop joins Wi-Fi, its first DHCP (Dynamic Host Configuration Protocol, the service that hands out addresses) request is broadcast because it does not know the server yet. IPv4 multicast uses addresses 224.0.0.0/4, and the "limited broadcast" address is 255.255.255.255. Content delivery networks (CDNs, servers spread across locations) can use anycast to reach a routing-selected location. IPv6 uses multicast rather than broadcast.
 
 **Failure:** Mixing up multicast and broadcast. Broadcast reaches everyone on the segment (the local part of the network), multicast reaches only those who joined the group.
+
+Follow-up question: Does anycast guarantee the geographically closest server?
+
+Follow-up answer: No. Routing selects a reachable instance according to topology and policy. A route change can move traffic to another instance, which matters for stateful sessions.
+
+## Topic: Latency, bandwidth and throughput
+
+**Definition:** Latency is delay; round-trip time (RTT) is the time to send something and receive a reply. Bandwidth is a link's capacity. Throughput is the rate actually delivered, and goodput counts useful application data without protocol overhead or repeated bytes.
+
+**Why:** A large download and an interactive search can have different bottlenecks. More capacity cannot remove distance, server work or every extra round trip.
+
+**Example:** Assume a 1,000-byte packet and a 1,000,000-bit/s link. Putting its bits onto the link takes 1,000 × 8 / 1,000,000 = 0.008 seconds. A 2,000,000-metre path at an assumed 200,000,000 metres/s adds 0.01 seconds of propagation. Queuing and processing add more. At 1,000,000 bits/s and 0.1-second RTT, the bandwidth-delay product is 100,000 bits = 12,500 bytes: roughly this much in flight is needed to fill the idealized path.
+
+**Failure:** Do not confuse megabits with megabytes, or a link rating with measured download speed. An assumed 2,000,000-byte file at 1,000,000 bits/s needs at least 16 seconds of serialization, before overhead and stalls.
+
+Follow-up question: Will doubling bandwidth halve a small API request's latency?
+
+Follow-up answer: Not if DNS, round trips, server work or queuing dominate. Measure each part before choosing a capacity upgrade.
 
 ## Questions
 
@@ -72,11 +106,11 @@ A LAN covers a small place such as a home, office or campus and is usually owned
 
 ### What is a topology and which one is common in offices?
 
-A topology is the layout of nodes and links. Most offices use a star: every computer connects to a switch (a box that passes data between the devices plugged into it). It is easy to add or remove a machine, and one bad cable only cuts off one machine. The weak point is the central switch.
+A topology is the layout of nodes and links. Most offices use a star: every computer connects to a switch (a box that passes data between the devices plugged into it). It is easy to add or remove a machine, and one bad cable only cuts off one machine. In the single-switch example, the central switch is the shared failure point.
 
 ### What is a VPN and why would a company use one?
 
-A VPN builds an encrypted tunnel over the public internet between a user or office and the company network. The company gets a private link without paying for its own cables. Remote staff and branch offices use it to reach internal systems safely.
+A secure remote-access VPN builds an authenticated, encrypted tunnel between a user and the company network. The company gets a private link without paying for its own cables. Remote staff and branch offices use it to reach internal systems safely.
 
 ### What are the three parts of a protocol?
 
@@ -126,14 +160,14 @@ Explanation: A metropolitan area network covers a city. A PAN is personal, a LAN
 
 Explanation: The laptop does not know the DHCP server (the machine that hands out addresses), so it sends the request to everyone on the local network.
 
-### What does a VPN do?
+### What does a secure remote-access VPN do?
 
 - [ ] Makes the internet faster
 - [ ] Stops every website from tracking you
 - [x] Carries private traffic over the public internet inside an encrypted tunnel
 - [ ] Replaces the need for a firewall
 
-Explanation: A VPN is an encrypted tunnel over a public network. It does not speed up the connection or replace other security tools.
+Explanation: This kind of VPN uses an encrypted tunnel over a public network; not every provider VPN promises encryption. It does not speed up the connection or replace other security tools.
 
 ## Diagram
 
