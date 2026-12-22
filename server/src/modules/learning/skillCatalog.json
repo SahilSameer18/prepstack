@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "status": "Initial connected mapping; technical content review remains pending. These prerequisites are curriculum choices, not a mastery assessment.",
+  "skills": [
+    {
+      "id": "dbms.relational-model",
+      "title": "Relational data model",
+      "prerequisites": [],
+      "resources": [
+        { "kind": "notes-topic", "id": "dbms-introduction/data-models-and-the-relational-model" },
+        { "kind": "notes-section", "id": "dbms:dbms-introduction" }
+      ]
+    },
+    {
+      "id": "dbms.btree-indexes",
+      "title": "B+ tree indexes",
+      "prerequisites": ["dbms.relational-model"],
+      "resources": [
+        { "kind": "notes-topic", "id": "dbms-indexing-file-organization/b-tree" }
+      ]
+    },
+    {
+      "id": "dbms.composite-indexes",
+      "title": "Composite indexes",
+      "prerequisites": ["dbms.btree-indexes"],
+      "resources": [
+        { "kind": "notes-topic", "id": "dbms-indexing-file-organization/composite-multi-column-indexes" },
+        { "kind": "notes-section", "id": "dbms:dbms-indexing-file-organization" },
+        { "kind": "roadmap-step", "id": "backend:database-design" }
+      ]
+    }
+  ]
+}

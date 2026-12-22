@@ -1,6 +1,9 @@
 const t = require('./helpers/setup');
 const { describe, it, before, after } = require('node:test');
 const assert = require('node:assert/strict');
+const { Evidence } = require('../src/modules/learning/evidence.model');
+const { recordEvidence } = require('../src/modules/learning/evidence.service');
+const { resolveActivity } = require('../src/modules/learning/learningCatalog');
 
 let User, Project, Progress, DSASheet, ExtraOwned, NotOurs, ProblemNote, Report;
 const mid = (id) => new t.mongoose.Types.ObjectId(id);
@@ -266,6 +269,12 @@ describe('User: stats, dashboard, profile, password, account deletion', () => {
       await NotOurs.create({ user: acct.id, v: 'x' });
       await ProblemNote.create({ user: acct.id, problemLink: t.L('two-sum'), approach: 'x' });
       await Report.create({ user: acct.id, title: 'r', jobDescription: 'x'.repeat(40), days: 3, score: 50 });
+      await Evidence.create({
+        schemaVersion: 1, user: acct.id, source: 'notes', sourceEventId: 'deletion-fixture', attemptId: 'fixture',
+        activityId: 'notes-section:dbms:dbms-introduction', activityVersion: 'fixture-v1', skillId: 'dbms.relational-model',
+        dimension: 'recall', criterionId: 'fixture', rubricVersion: 'fixture-v1', method: 'self-reported',
+        assistance: 'unknown', outcome: 'unevaluated', occurredAt: new Date(), payloadHash: 'fixture',
+      });
     };
 
     it('asks for the password (400) and rejects a wrong one (401), deleting nothing', async () => {
@@ -290,6 +299,8 @@ describe('User: stats, dashboard, profile, password, account deletion', () => {
       assert.equal(await ProblemNote.countDocuments({ user: bystander.id }), 1);
       assert.equal(await Report.countDocuments({ user: bystander.id }), 1);
       assert.equal(await ExtraOwned.countDocuments({ user: victim.id }), 0, 'a NEW model with a user ref must be cascaded without editing the delete code');
+      assert.equal(await Evidence.countDocuments({ user: victim.id }), 0, 'shared evidence must be erased with its owner');
+      assert.equal(await Evidence.countDocuments({ user: bystander.id }), 1, 'another account keeps its evidence');
       assert.equal(await NotOurs.countDocuments({ user: victim.id }), 1, 'a model whose "user" points somewhere else must NOT be touched');
       assert.ok(await User.exists({ _id: bystander.id }));
       assert.equal(await Progress.countDocuments({ user: bystander.id }), 1);
@@ -315,6 +326,21 @@ describe('User: stats, dashboard, profile, password, account deletion', () => {
       assert.equal((await t.api.get('/api/sheets/blind-75/progress', { cookies: acct.cookies })).status, 401);
       assert.equal((await toggle(acct, t.L('two-sum'))).status, 401);
       assert.equal(await Progress.countDocuments({ user: acct.id }), 0);
+      assert.equal((await t.api.get('/api/learning/evidence', { cookies: acct.cookies })).status, 401);
+      assert.equal((await t.api.post('/api/learning/evidence', { cookies: acct.cookies, body: {} })).status, 401);
+      assert.equal(await Evidence.countDocuments({ user: acct.id }), 0);
+    });
+
+    it('refuses evidence writes on standalone MongoDB without leaving a partial record', async () => {
+      const account = await t.register();
+      const activity = { kind: 'notes-topic', id: 'dbms-introduction/data-models-and-the-relational-model' };
+      await assert.rejects(recordEvidence({ userId: account.id, source: 'notes' }, {
+        sourceEventId: 'standalone', attemptId: 'standalone', activity, activityVersion: resolveActivity(activity).version,
+        skillId: 'dbms.relational-model', dimension: 'recall', criterionId: 'fixture', rubricVersion: 'v1',
+        method: 'self-reported', assistance: 'unknown', outcome: 'unevaluated', occurredAt: '2026-01-01T00:00:00Z',
+      }), error => error.statusCode === 503);
+      assert.equal(await Evidence.countDocuments({ user: account.id }), 0);
+      assert.ok(await User.exists({ _id: account.id }));
     });
 
     it('the email can be registered again afterwards', async () => {

@@ -17,6 +17,7 @@ const ALLOWED = {
   usage: ['analyzer', 'auth', 'knowledge', 'project', 'shared'],
   analyzer: ['ai', 'auth', 'notes', 'sheets', 'shared'],
   plan: ['analyzer', 'auth', 'notes', 'sheets', 'shared'],
+  learning: ['auth', 'notes', 'sheets', 'shared'],
 };
 
 function sourceFiles(directory) {

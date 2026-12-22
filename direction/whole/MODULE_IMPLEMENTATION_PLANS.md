@@ -1,5 +1,5 @@
 # Module Implementation Plans
-Version 3.0 | Proposed scope; all quantities are coverage targets, not quotas
+Version 3.1 | Shared foundation implemented locally; later quantities remain coverage targets
 
 ## Common contract
 For each module: inventory exact files and IDs at baseline; reconcile prior plan; write original content; implement additive changes; verify claims/examples; test compatibility, accessibility and cost; record review and rollback. Do not infer missing content from headings alone. Use existing renderer, catalog and planner wherever possible. File paths below are previously inspected or proposed, not a current exhaustive repository map.
@@ -19,6 +19,10 @@ Use one versioned observation per activity attempt and evaluated criterion. Prod
 Identical delivery retries return the existing observation. Conflicting payloads for the same event are rejected. A fresh learner attempt gets a new attempt ID. A correction appends a new event and supersedes the old observation without crediting both. Require ownership and reject stale or competing corrections. Split-part completion only records evidence for the criterion actually assessed. Completion, exposure and confidence stay separate from demonstrated skill.
 
 Use the bounded [planner attempt log](../../server/src/modules/plan/planLearning.js) as a compatibility input. Map self-reports as self-reported, retain unknown assistance, and leave unsupported criteria unevaluated. A historical `tested` flag alone cannot become runner-verified evidence. Validate the adapter and replay, correction and ownership behavior before other modules consume shared observations. Decide persistence during Phase 2A using the existing storage conventions.
+
+### Phase 2 and 2A implementation
+
+The [engineering contract](../../docs/ENGINEERING.md#shared-learning-foundation--phases-2-and-2a) documents `modules/learning`, 426 assigned topic IDs/legacy aliases, typed references, three connected initial skills, transactional evidence storage, corrections, owned reads, account deletion and rollback. `CONTENT_REGISTER.json` now links canonical topic IDs. The legacy adapter is a read-only preview; full curriculum mapping and live producer/scheduler integrations remain in their later phases. No existing content or learner records were migrated. Independent review remains pending. See [verification](../../TESTING.md#phases-2-and-2a-shared-foundation) for local results and limits.
 
 ## Core notes (Phase 3)
 Source: server/src/modules/notes/content/{os,dbms,cn,oops,hld}/; preserve all 64 sections and 426 topics, diagrams, questions and quizzes. Use coverage matrix correction queue. Process one subject at a time with manifest diff and independent review. Add quick answers, internals, progressive follow-ups, practical scenarios only where justified.

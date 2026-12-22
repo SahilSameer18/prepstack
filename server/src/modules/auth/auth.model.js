@@ -2,6 +2,9 @@ const mongoose = require('mongoose');
 const { USERNAME_COLLATION } = require('./usernameHelper');
 
 const userSchema = new mongoose.Schema({
+  // Private transaction fence for evidence recording versus account deletion.
+  // Keep it separate from Mongoose's version key and normal profile/session updates.
+  evidenceWriteVersion: { type: Number, default: 0, select: false },
   // Defaults preserve existing users' India-midnight calendar.
   studyTimeZone: { type: String, default: 'Asia/Kolkata' },
   studyDayStart: { type: Number, default: 0, min: 0, max: 6 },

@@ -114,43 +114,50 @@
           "locator": "os-introduction#topic-1",
           "name": "What an operating system does",
           "sha256": "0c90de8db69ed240c646ebc4669ea55d9383d6e945f024122b711e9b6896afc8",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-introduction/what-an-operating-system-does"
         },
         {
           "locator": "os-introduction#topic-2",
           "name": "User mode and kernel mode",
           "sha256": "9929da839bc1cd30c1d79287b78fef8fa6c992fd36cc72e66ebb18ca5a2f2b70",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-introduction/user-mode-and-kernel-mode"
         },
         {
           "locator": "os-introduction#topic-3",
           "name": "System calls",
           "sha256": "79466c75cf3db967f0aaf014891f339d03de4e91b5ce88c0669758f4b1b7d252",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-introduction/system-calls"
         },
         {
           "locator": "os-introduction#topic-4",
           "name": "System call against library function",
           "sha256": "c7e28e8321203a92bf1164a02f3109aabcfcc52c8c4a7b58c77ee4560ae800a6",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-introduction/system-call-against-library-function"
         },
         {
           "locator": "os-introduction#topic-5",
           "name": "Interrupts and traps",
           "sha256": "3d892c881ada97507d5abc8a9a9beaaf79243d0541215e10bc784d7976ac2159",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-introduction/interrupts-and-traps"
         },
         {
           "locator": "os-introduction#topic-6",
           "name": "Types of operating systems",
           "sha256": "8aa2be1f1911b470c144055fb3cc71cb81baa551428c4e3d4bce54569daa1466",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-introduction/types-of-operating-systems"
         },
         {
           "locator": "os-introduction#topic-7",
           "name": "Kernel designs and booting",
           "sha256": "6bcf21bf1df0291b38e6e99d51944ec2e2e69c8ce7a0dd107cba9b027accf593",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-introduction/kernel-designs-and-booting"
         }
       ]
     },
@@ -166,43 +173,50 @@
           "locator": "os-processes#topic-1",
           "name": "Program against process",
           "sha256": "6a4799c89597a7ff7c53851ff1557d2110ded93c2a10036f5c40d8afac446805",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-processes/program-against-process"
         },
         {
           "locator": "os-processes#topic-2",
           "name": "Process states",
           "sha256": "ff6962afdb0c55b6b4803223cf419dda48d18d1e027cd2810c882b31fbf24947",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-processes/process-states"
         },
         {
           "locator": "os-processes#topic-3",
           "name": "Process control block",
           "sha256": "e93f06e22cc213ca5ce0212f8ca401cd413e4ad47dd50b4729f02f882d0c781b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-processes/process-control-block"
         },
         {
           "locator": "os-processes#topic-4",
           "name": "Context switch",
           "sha256": "7ff8839622c3cfd77ac59e1d61b4bf96197e43c1b88334402def097c9ecf7258",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-processes/context-switch"
         },
         {
           "locator": "os-processes#topic-5",
           "name": "Creating processes with fork, exec and wait",
           "sha256": "bc17adbeae7972b54550501f154fcf56d80d3002b10365b485369936f06edc6a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-processes/creating-processes-with-fork-exec-and-wait"
         },
         {
           "locator": "os-processes#topic-6",
           "name": "Zombie and orphan processes",
           "sha256": "f97550bd1b62a3015ca1e4b7dd8864c66809a49b7284231c7991a05ec7bdc975",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-processes/zombie-and-orphan-processes"
         },
         {
           "locator": "os-processes#topic-7",
           "name": "Copy-on-write",
           "sha256": "fb1d4f89d23370544435db8ad8ff7412698e13a6147e7705352b2f4eadb305d1",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-processes/copy-on-write"
         }
       ]
     },
@@ -218,43 +232,50 @@
           "locator": "os-threads#topic-1",
           "name": "Thread against process",
           "sha256": "6e4c9f5c483f4bc2fb97384f83ce14caaf7825a48aeff59f0d4eae4dfa00b916",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-threads/thread-against-process"
         },
         {
           "locator": "os-threads#topic-2",
           "name": "Why use threads",
           "sha256": "2fd76ba18efedd33e9bbb55ce80e96b91bfa4bc57860726e3b1590fa3c0d524d",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-threads/why-use-threads"
         },
         {
           "locator": "os-threads#topic-3",
           "name": "User threads, kernel threads and the models",
           "sha256": "7b5fe4f68ddc51030bbc05a8b524852fb168b71f8ac87d3ca12eee15075c3b96",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-threads/user-threads-kernel-threads-and-the-models"
         },
         {
           "locator": "os-threads#topic-4",
           "name": "Linux threads",
           "sha256": "65db2070957d079d0deaf7946e2e030c24e177eea334c42f70e853213bc423a0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-threads/linux-threads"
         },
         {
           "locator": "os-threads#topic-5",
           "name": "Thread pools",
           "sha256": "eb9e7fb379d18e63e3ae4390628841d5278cc19c54475de2772a5ee8845f2236",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-threads/thread-pools"
         },
         {
           "locator": "os-threads#topic-6",
           "name": "Thread safety and shared data",
           "sha256": "29664139e90b2519a47524022bc0d63f0028eb7d34e2388ce8ed66cd661e3abe",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-threads/thread-safety-and-shared-data"
         },
         {
           "locator": "os-threads#topic-7",
           "name": "Multithreading against multitasking",
           "sha256": "174fa3b535c95fd29d6e895a9db9a47bb2d038ecef8140a4444d902d4cfb2afc",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-threads/multithreading-against-multitasking"
         }
       ]
     },
@@ -270,37 +291,43 @@
           "locator": "os-ipc#topic-1",
           "name": "Why processes need IPC, and the two models",
           "sha256": "b4746f1cc810f73ce7af31355214d3766f12ffd6762a2dc661ef005531e2e1fa",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-ipc/why-processes-need-ipc-and-the-two-models"
         },
         {
           "locator": "os-ipc#topic-2",
           "name": "Shared memory against message passing",
           "sha256": "f75e3903f929dc81c83e2da8a7005132775be9332ff1eb1a44646852cc8bfb3a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-ipc/shared-memory-against-message-passing"
         },
         {
           "locator": "os-ipc#topic-3",
           "name": "Producer-consumer, the standard IPC example",
           "sha256": "501213d61824093fba399de64b6d7e5ad4cda3d54101b4113a0304d4724eb456",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-ipc/producer-consumer-the-standard-ipc-example"
         },
         {
           "locator": "os-ipc#topic-4",
           "name": "Pipes and named pipes (FIFO)",
           "sha256": "0be3e5228ce09e0f42e05455de873b9548783f7c31e3fccf097deede7248ac8b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-ipc/pipes-and-named-pipes-fifo"
         },
         {
           "locator": "os-ipc#topic-5",
           "name": "Sockets and signals",
           "sha256": "dafcfe360a164d1f431d7400119bb9b2b72f2aa20fcc2465be34c4f494ff7d41",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-ipc/sockets-and-signals"
         },
         {
           "locator": "os-ipc#topic-6",
           "name": "Direct and indirect communication, blocking and non-blocking",
           "sha256": "0c37765c5a7ce697d09afa9b88dbab3d4f1120a170e3ecb8f21cabd96f48581e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-ipc/direct-and-indirect-communication-blocking-and-non-blocking"
         }
       ]
     },
@@ -316,43 +343,50 @@
           "locator": "os-cpu-scheduling#topic-1",
           "name": "Criteria, preemption and the dispatcher",
           "sha256": "2f5a7cb04817229e573c0be9dfefe0ad86906da2272717d062c941022c2bb780",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-cpu-scheduling/criteria-preemption-and-the-dispatcher"
         },
         {
           "locator": "os-cpu-scheduling#topic-2",
           "name": "First come, first served (FCFS) and the convoy effect",
           "sha256": "e838407a7bfb0c1a2a6f98e0710a239344bc19e489875e0517e34ca1276b501a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-cpu-scheduling/first-come-first-served-fcfs-and-the-convoy-effect"
         },
         {
           "locator": "os-cpu-scheduling#topic-3",
           "name": "Shortest job first (SJF) and shortest remaining time first (SRTF)",
           "sha256": "93c6d4610fa3816e6b8e88dd2ca4c9625e598bd368a4e2d443f971e10c32874f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-cpu-scheduling/shortest-job-first-sjf-and-shortest-remaining-time-first-srtf"
         },
         {
           "locator": "os-cpu-scheduling#topic-4",
           "name": "Round robin (RR) and the time quantum",
           "sha256": "d7b581d5d414b03512b9388e6312ebea357747e71b91a1b90d2480246617f72a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-cpu-scheduling/round-robin-rr-and-the-time-quantum"
         },
         {
           "locator": "os-cpu-scheduling#topic-5",
           "name": "Priority scheduling, starvation and aging",
           "sha256": "3ca09a5dfde0d066602db347e5b3ddf7e9a4d7ecfd03c87bf073eec2d21e2912",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-cpu-scheduling/priority-scheduling-starvation-and-aging"
         },
         {
           "locator": "os-cpu-scheduling#topic-6",
           "name": "Multilevel queue and multilevel feedback queue",
           "sha256": "09a050c23f5bf411f3e82f734e53002bf6b419feae2711cf62b478b0ff1fbc07",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-cpu-scheduling/multilevel-queue-and-multilevel-feedback-queue"
         },
         {
           "locator": "os-cpu-scheduling#topic-7",
           "name": "Multiprocessor scheduling and Linux",
           "sha256": "6a3dd2c3c4de18150ec3ea3b46e9a1579a80af8d29f31f06ef38653db240ea6c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-cpu-scheduling/multiprocessor-scheduling-and-linux"
         }
       ]
     },
@@ -368,43 +402,50 @@
           "locator": "os-synchronization#topic-1",
           "name": "Race condition",
           "sha256": "d70d90b3c8faae56a8683a13143ba6022a140e3346bc4b4d241931e778c3a87b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-synchronization/race-condition"
         },
         {
           "locator": "os-synchronization#topic-2",
           "name": "The critical section and its three requirements",
           "sha256": "de7752abee33981cc02540af7f98990bde7edd30f5f4404cf5fba5c6ed3aac66",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-synchronization/the-critical-section-and-its-three-requirements"
         },
         {
           "locator": "os-synchronization#topic-3",
           "name": "Peterson's solution",
           "sha256": "a308b49cb41e909a69cd69e594bbc6bf1f51f6e4076176910b7a4e49a73db247",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-synchronization/peterson-s-solution"
         },
         {
           "locator": "os-synchronization#topic-4",
           "name": "Locks, mutex, spinlock and blocking locks",
           "sha256": "18468b1781218980c4057c81f25d72aa38d3fc6d43a6e5e0b934eb3857fa5ad2",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-synchronization/locks-mutex-spinlock-and-blocking-locks"
         },
         {
           "locator": "os-synchronization#topic-5",
           "name": "Semaphores",
           "sha256": "755746e1dfd2d0841024b3d2297969704e2500fbe56db2214e39e3d41a7758e4",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-synchronization/semaphores"
         },
         {
           "locator": "os-synchronization#topic-6",
           "name": "Monitors and condition variables",
           "sha256": "112434390c4287ddd7d1ac691352236736fcef7ca8f10e3ca84a4dce875d59eb",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-synchronization/monitors-and-condition-variables"
         },
         {
           "locator": "os-synchronization#topic-7",
           "name": "The classic problems",
           "sha256": "bdc1d209858a54325f976f1de4f22c545f06cc1f05ae257f3b8bde3fc09c37ea",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-synchronization/the-classic-problems"
         }
       ]
     },
@@ -420,37 +461,43 @@
           "locator": "os-deadlocks#topic-1",
           "name": "Deadlock and its four conditions",
           "sha256": "a165dcc7f85eb8c9d879ec3eb023bee38694b9231e0e95c4769b5309b8e5b814",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-deadlocks/deadlock-and-its-four-conditions"
         },
         {
           "locator": "os-deadlocks#topic-2",
           "name": "Resource-allocation graph",
           "sha256": "355b07db89e997a785e8dd78ed5507f784168f210545385d352f49daa56acfc0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-deadlocks/resource-allocation-graph"
         },
         {
           "locator": "os-deadlocks#topic-3",
           "name": "Prevention (break one condition)",
           "sha256": "47468e64392e356894d362d2f83f44f4f54f37cece84db904a604ca4a5f68eae",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-deadlocks/prevention-break-one-condition"
         },
         {
           "locator": "os-deadlocks#topic-4",
           "name": "Avoidance and the Banker's algorithm",
           "sha256": "51c7418ec42dca9c1cca53d67374ec113db78d4531e5df371cc0a3621d51bd04",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-deadlocks/avoidance-and-the-banker-s-algorithm"
         },
         {
           "locator": "os-deadlocks#topic-5",
           "name": "Detection, recovery and ignoring the problem",
           "sha256": "952cbc7985d188aa92d6cddb9cc7fda0ee4d80056dcce0e90baab7496e8d34f4",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-deadlocks/detection-recovery-and-ignoring-the-problem"
         },
         {
           "locator": "os-deadlocks#topic-6",
           "name": "Deadlock, starvation and livelock",
           "sha256": "784eee6073715aae07088ee416d9e1ea3c9ce584afe9e9704d8c9555cd0164c9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-deadlocks/deadlock-starvation-and-livelock"
         }
       ]
     },
@@ -466,49 +513,57 @@
           "locator": "os-memory-management#topic-1",
           "name": "Logical and physical addresses, and the MMU",
           "sha256": "f2786a6f7b7d1a9659f348f1e929eb020710ab968f26bcae988d30347b0ced53",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-memory-management/logical-and-physical-addresses-and-the-mmu"
         },
         {
           "locator": "os-memory-management#topic-2",
           "name": "Contiguous allocation (first, best and worst fit)",
           "sha256": "04582e9b67359796b8690a9f56ebfec8a38968cb3cc5d77e37f1d5a524163e43",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-memory-management/contiguous-allocation-first-best-and-worst-fit"
         },
         {
           "locator": "os-memory-management#topic-3",
           "name": "Fragmentation and compaction",
           "sha256": "ee34bb9b8c621a92616e798ef5a7cac6894781db68f563b7127801295bf34279",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-memory-management/fragmentation-and-compaction"
         },
         {
           "locator": "os-memory-management#topic-4",
           "name": "Paging",
           "sha256": "4d6dbdcf7b158f9d9e742409df3669a529e3c0d2342281150696097afdd5eb47",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-memory-management/paging"
         },
         {
           "locator": "os-memory-management#topic-5",
           "name": "The TLB and effective access time",
           "sha256": "b5405e3697d9f561d7b6876105a3c96c691f597c41925f6a190e98f5c6e4e519",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-memory-management/the-tlb-and-effective-access-time"
         },
         {
           "locator": "os-memory-management#topic-6",
           "name": "Multilevel page tables",
           "sha256": "bb4113f767d161cd8ee44c4082425d4ea14e59cb5d83a694781ab620ee0bdfdb",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-memory-management/multilevel-page-tables"
         },
         {
           "locator": "os-memory-management#topic-7",
           "name": "Segmentation, and how it compares with paging",
           "sha256": "04155734a870c74575d94f9fd060598b41cb1685ad22fd3752fb2737bebd7c21",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-memory-management/segmentation-and-how-it-compares-with-paging"
         },
         {
           "locator": "os-memory-management#topic-8",
           "name": "Swapping",
           "sha256": "b426bb157c861603951ebbf33b2bbf8460de794fc5785187a5ce16daa43de59a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-memory-management/swapping"
         }
       ]
     },
@@ -524,43 +579,50 @@
           "locator": "os-virtual-memory#topic-1",
           "name": "Virtual memory and demand paging",
           "sha256": "20f8db93a411ba41c1c57933f112a6f5d1099a41fc51dfd7e5f8a4f078ca96bd",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-virtual-memory/virtual-memory-and-demand-paging"
         },
         {
           "locator": "os-virtual-memory#topic-2",
           "name": "Valid bit, page fault steps and their cost",
           "sha256": "cd18ede369bd2a170c2cf35af318218a9ba4705f00e28ed33dc26742120d057a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-virtual-memory/valid-bit-page-fault-steps-and-their-cost"
         },
         {
           "locator": "os-virtual-memory#topic-3",
           "name": "Copy-on-write",
           "sha256": "3ab355d5a6e3cefdddfb56de27ac6d41d67694ff664c58993edc9de65db92c76",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-virtual-memory/copy-on-write"
         },
         {
           "locator": "os-virtual-memory#topic-4",
           "name": "FIFO, LRU and optimal replacement",
           "sha256": "f419bcede7e6b1432929167394f1b3dad150f470654893eac75500af24a4f888",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-virtual-memory/fifo-lru-and-optimal-replacement"
         },
         {
           "locator": "os-virtual-memory#topic-5",
           "name": "Belady's anomaly",
           "sha256": "403c2cde8b4db72b1c19e6f4754133779b919fae8f193494d6124012f54efb27",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-virtual-memory/belady-s-anomaly"
         },
         {
           "locator": "os-virtual-memory#topic-6",
           "name": "Approximating LRU (second chance and clock)",
           "sha256": "ba778c053dce3fc4e2ca640e5daafeb36e93fd2a6c42cfa8ce7cc0cce2f4ce19",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-virtual-memory/approximating-lru-second-chance-and-clock"
         },
         {
           "locator": "os-virtual-memory#topic-7",
           "name": "Thrashing and the working set",
           "sha256": "2583df1245bd4cb87f6dea4b0536567fdf6639ec04f72aa56cd4babceddc04d6",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-virtual-memory/thrashing-and-the-working-set"
         }
       ]
     },
@@ -576,49 +638,57 @@
           "locator": "os-file-systems-disk#topic-1",
           "name": "Talking to devices: polling, interrupts and DMA",
           "sha256": "a70cb0d9879ff201206c11adb7d8da0cb3396bd87cad3ab14a3c39d7846d620d",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-file-systems-disk/talking-to-devices-polling-interrupts-and-dma"
         },
         {
           "locator": "os-file-systems-disk#topic-2",
           "name": "A hard disk and its access time",
           "sha256": "20f95f4781e205b445654166b406fdccb3cd8430f64e97e6374b924746d557a9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-file-systems-disk/a-hard-disk-and-its-access-time"
         },
         {
           "locator": "os-file-systems-disk#topic-3",
           "name": "Disk scheduling",
           "sha256": "5396b6135df58a90fcd190907f70a2175bda818c1c7590269b631dd0551fa978",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-file-systems-disk/disk-scheduling"
         },
         {
           "locator": "os-file-systems-disk#topic-4",
           "name": "RAID",
           "sha256": "ec6e8f71ad50458cb886955deed4ed9260441e5f45cfe482acf16324fbf05fb6",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-file-systems-disk/raid"
         },
         {
           "locator": "os-file-systems-disk#topic-5",
           "name": "Files, directories and links",
           "sha256": "8ce23c73e4724a47baf5ca0fc59008c77650d555e86359b099faf9a9c3f9b922",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-file-systems-disk/files-directories-and-links"
         },
         {
           "locator": "os-file-systems-disk#topic-6",
           "name": "Allocation methods and inodes",
           "sha256": "37d485ccbd5360b00c8faf245d141f49e466e262f2c5e8be0fb142dd22fc4886",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-file-systems-disk/allocation-methods-and-inodes"
         },
         {
           "locator": "os-file-systems-disk#topic-7",
           "name": "Free space and caching",
           "sha256": "638986598e596a643036d89d1465812538da60cd7c61234c3142cac257a19f74",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-file-systems-disk/free-space-and-caching"
         },
         {
           "locator": "os-file-systems-disk#topic-8",
           "name": "Crash consistency and journaling",
           "sha256": "89519cc3ad11fd7dc9a183f4c0309a8a23aebf10233c79934141be0aeaa30ce5",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-file-systems-disk/crash-consistency-and-journaling"
         }
       ]
     },
@@ -634,37 +704,43 @@
           "locator": "os-linux-security-interview#topic-1",
           "name": "Linux files and permissions",
           "sha256": "212e498e4b97816b96c45015031bbd6d3f6d6736f22dfc5620ad216e05daff4c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-linux-security-interview/linux-files-and-permissions"
         },
         {
           "locator": "os-linux-security-interview#topic-2",
           "name": "The shell, kernel space and user space",
           "sha256": "80e0e0a03040fa21aec6853c93a3ce7299284671e91029c154e9df22c915ba6f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-linux-security-interview/the-shell-kernel-space-and-user-space"
         },
         {
           "locator": "os-linux-security-interview#topic-3",
           "name": "Security: threats and defences",
           "sha256": "7e96e9331e54abfba7cb067f2d2389a67381323291d9a2d5747f0baa2a9b9794",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-linux-security-interview/security-threats-and-defences"
         },
         {
           "locator": "os-linux-security-interview#topic-4",
           "name": "Protection: rings, domains and the access matrix",
           "sha256": "a5ecc9b7635fba0c45ae5e4c78f8f9a8b06c66c069df85793a5d6c85a7b11559",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-linux-security-interview/protection-rings-domains-and-the-access-matrix"
         },
         {
           "locator": "os-linux-security-interview#topic-5",
           "name": "Virtual machines and hypervisors",
           "sha256": "d0803ba065eef3a925ee4f59b42b3fea78c7f46b1ce7cc48e8f4ab9d7e25e0ba",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-linux-security-interview/virtual-machines-and-hypervisors"
         },
         {
           "locator": "os-linux-security-interview#topic-6",
           "name": "Cross-topic questions: where each answer lives",
           "sha256": "956be983d283c0758bcf9cae2fd834983d91a56820857915f8577157d9d26fa9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "os-linux-security-interview/cross-topic-questions-where-each-answer-lives"
         }
       ]
     },
@@ -680,37 +756,43 @@
           "locator": "dbms-introduction#topic-1",
           "name": "Why a DBMS and not files",
           "sha256": "4a91593f40f79321f767226da6f69fdeec0f9c2a19657f83b5a103e1d065fb5a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-introduction/why-a-dbms-and-not-files"
         },
         {
           "locator": "dbms-introduction#topic-2",
           "name": "Data models and the relational model",
           "sha256": "4d513ec846cc8ade282c4739a484ebb81df8de545afd1c1d33f3de9b7df67e54",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-introduction/data-models-and-the-relational-model"
         },
         {
           "locator": "dbms-introduction#topic-3",
           "name": "Schema, instance and data independence",
           "sha256": "315cd65af73d48cd6a738f34a521e5e492ce16d45471e62695637f75b3a12458",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-introduction/schema-instance-and-data-independence"
         },
         {
           "locator": "dbms-introduction#topic-4",
           "name": "DDL, DML and SQL",
           "sha256": "7618bc2a5695507b56fda0c049dcb9773c2f0638aab623979520bcfd8e810f39",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-introduction/ddl-dml-and-sql"
         },
         {
           "locator": "dbms-introduction#topic-5",
           "name": "What is inside a DBMS",
           "sha256": "ac33af3d7339068d36fe9820fe37ea77371e11c0289e88bf3c1f63cc2d81ada5",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-introduction/what-is-inside-a-dbms"
         },
         {
           "locator": "dbms-introduction#topic-6",
           "name": "Tiers, users and the administrator",
           "sha256": "c967b6a4248351cadc5e42a62414d9934e61400f62faeebdf8894dce2c52e47c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-introduction/tiers-users-and-the-administrator"
         }
       ]
     },
@@ -726,43 +808,50 @@
           "locator": "dbms-er-model#topic-1",
           "name": "Entities and attributes",
           "sha256": "ddd21ba54118be88f0afe2244af136b1feebe2ab9421ab04f3fc388a5fd88ea8",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-er-model/entities-and-attributes"
         },
         {
           "locator": "dbms-er-model#topic-2",
           "name": "Types of attributes",
           "sha256": "25bccb5dc71141b4f60b78992f1633302524b0c5ed3aeb15b3ed6d225932e9f1",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-er-model/types-of-attributes"
         },
         {
           "locator": "dbms-er-model#topic-3",
           "name": "Relationships, degree and roles",
           "sha256": "356756fe1289267c912b6278f09beb4baea1fe39ec747cc5496d616d8ce9f231",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-er-model/relationships-degree-and-roles"
         },
         {
           "locator": "dbms-er-model#topic-4",
           "name": "Cardinality and participation",
           "sha256": "46e266ed5fbe3d91ecaba463d2798741628aab03c085a4ed261487a4b1734f24",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-er-model/cardinality-and-participation"
         },
         {
           "locator": "dbms-er-model#topic-5",
           "name": "Weak entity sets",
           "sha256": "18bd8e4a6ad487ea12071563605946f5619e7f325913b871ff375d3c74b5e206",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-er-model/weak-entity-sets"
         },
         {
           "locator": "dbms-er-model#topic-6",
           "name": "Keys of relationship sets",
           "sha256": "cf2a950349f67b5c7cebbf766aba74d9706ac15a4e7c39c4f806ba276fbbb7d8",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-er-model/keys-of-relationship-sets"
         },
         {
           "locator": "dbms-er-model#topic-7",
           "name": "From an ER diagram to tables",
           "sha256": "d36e0a0f0fc358af585e105d565116c8caf2a3248dafb66329354a8f5dc5b0af",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-er-model/from-an-er-diagram-to-tables"
         }
       ]
     },
@@ -778,43 +867,50 @@
           "locator": "dbms-keys-constraints#topic-1",
           "name": "Super key and candidate key",
           "sha256": "076bd4919100075ac4494032acb3014ef94cf8b51c15cd70b9e964fb0e873142",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-keys-constraints/super-key-and-candidate-key"
         },
         {
           "locator": "dbms-keys-constraints#topic-2",
           "name": "Primary key",
           "sha256": "a3f077ee8cd77f842c5389b65f2ef45063b6130739d4e6c0d740528ef8ac1f76",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-keys-constraints/primary-key"
         },
         {
           "locator": "dbms-keys-constraints#topic-3",
           "name": "Unique key and NULL",
           "sha256": "846fb69a2dbc9bdb5540097e3c43e665da9d85407024ed3e188048eb460d807a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-keys-constraints/unique-key-and-null"
         },
         {
           "locator": "dbms-keys-constraints#topic-4",
           "name": "Alternate key and composite key",
           "sha256": "e320fdcb8f2fb4dfad7b606830ebd3c1b3461c32940c10e820de523edddffb3b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-keys-constraints/alternate-key-and-composite-key"
         },
         {
           "locator": "dbms-keys-constraints#topic-5",
           "name": "Foreign key and referential integrity",
           "sha256": "1802afd5ef2d4778fffded28f7c9b6a34ed00a762288fb84d02ecb6605389efd",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-keys-constraints/foreign-key-and-referential-integrity"
         },
         {
           "locator": "dbms-keys-constraints#topic-6",
           "name": "What happens on delete",
           "sha256": "9f676749009241420091d0f65fed5539cd935c9ab7cd24aa32f324ee79465ce9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-keys-constraints/what-happens-on-delete"
         },
         {
           "locator": "dbms-keys-constraints#topic-7",
           "name": "NOT NULL and CHECK",
           "sha256": "b2951aa3e928c60a22893f4d773113afbecb8096c831271f7e5d55ec09dfd1d1",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-keys-constraints/not-null-and-check"
         }
       ]
     },
@@ -830,43 +926,50 @@
           "locator": "dbms-functional-dependency#topic-1",
           "name": "What a functional dependency is",
           "sha256": "c2bbb5e7ccbf8aec61fda6f5b33c726cdc7e904ff2c90285ceb3f039a2a0f907",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-functional-dependency/what-a-functional-dependency-is"
         },
         {
           "locator": "dbms-functional-dependency#topic-2",
           "name": "Trivial and non-trivial dependencies",
           "sha256": "9b9ff7960cc25d13cbd97861ddb044371ceed80bba6bcd188cf6672ede4d303d",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-functional-dependency/trivial-and-non-trivial-dependencies"
         },
         {
           "locator": "dbms-functional-dependency#topic-3",
           "name": "A dependency is a rule, not a pattern in the data",
           "sha256": "589ee1097131c0b3858daeaf6f3b6fddd615ac32020e230534d0e7c82b7d3e7b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-functional-dependency/a-dependency-is-a-rule-not-a-pattern-in-the-data"
         },
         {
           "locator": "dbms-functional-dependency#topic-4",
           "name": "Keys written as dependencies",
           "sha256": "c2b68e9ad576a23056de57bb1688592a6ff7df96cc702a9464c9e6e9c3c3d80e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-functional-dependency/keys-written-as-dependencies"
         },
         {
           "locator": "dbms-functional-dependency#topic-5",
           "name": "Armstrong's axioms",
           "sha256": "2280cdf1047aafed5eb77b186de796c886ddaf93d59138f2acf422c20f890acb",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-functional-dependency/armstrong-s-axioms"
         },
         {
           "locator": "dbms-functional-dependency#topic-6",
           "name": "Attribute closure",
           "sha256": "ba9b5c3077cd07700c6fbaa8956bb6a190435661042c9d2ff9825f7b8f59cf50",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-functional-dependency/attribute-closure"
         },
         {
           "locator": "dbms-functional-dependency#topic-7",
           "name": "Canonical cover",
           "sha256": "76c7c395fbc311d4245056f574e46e62aa05d06770d2c65e61d78572f41ede87",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-functional-dependency/canonical-cover"
         }
       ]
     },
@@ -882,43 +985,50 @@
           "locator": "dbms-normalization#topic-1",
           "name": "Why normalize: the three anomalies",
           "sha256": "55c461890e7e7ab37b3133e3ec4cceb34207d577569941cac90e768de0fb60a7",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-normalization/why-normalize-the-three-anomalies"
         },
         {
           "locator": "dbms-normalization#topic-2",
           "name": "First normal form (1NF)",
           "sha256": "d918a23ce4e852f4b21f515784114ea0bf9ffa75eb2dc2cee7994c4ed85783ed",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-normalization/first-normal-form-1nf"
         },
         {
           "locator": "dbms-normalization#topic-3",
           "name": "Second normal form (2NF)",
           "sha256": "5e4f4b12243c22ad4587d218aa88ecb8820a83aaaa6c0f5ab57d895be006343c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-normalization/second-normal-form-2nf"
         },
         {
           "locator": "dbms-normalization#topic-4",
           "name": "Third normal form (3NF)",
           "sha256": "a7c0737537424d290a6b7658614892f40d80d51bd817895c25cbd79ce671a63c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-normalization/third-normal-form-3nf"
         },
         {
           "locator": "dbms-normalization#topic-5",
           "name": "Boyce-Codd normal form (BCNF)",
           "sha256": "cdc0dcb1379fff5c4aa0e39fe2b490ed08e37bd31877f4cd9357691cf6c7d780",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-normalization/boyce-codd-normal-form-bcnf"
         },
         {
           "locator": "dbms-normalization#topic-6",
           "name": "A split must be lossless",
           "sha256": "0a74e040d2b69767daeb643ef0efda2d9d2cba8f2dd021cda4d65dd3c4a108eb",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-normalization/a-split-must-be-lossless"
         },
         {
           "locator": "dbms-normalization#topic-7",
           "name": "Dependency preservation and the BCNF trade-off",
           "sha256": "72e20cb37b14615a0c3aca4310d017014d005020ca321a95fb1ec0aa01fd0b56",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-normalization/dependency-preservation-and-the-bcnf-trade-off"
         }
       ]
     },
@@ -934,37 +1044,43 @@
           "locator": "dbms-transactions#topic-1",
           "name": "What a transaction is",
           "sha256": "5814780266735bad18a5b2f09642e74c75ef31a3c853f0391969c850e6d32ba1",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-transactions/what-a-transaction-is"
         },
         {
           "locator": "dbms-transactions#topic-2",
           "name": "Atomicity and durability",
           "sha256": "ddbafaa60ed7e57ff3c6f4e1a68d0eae62a120c093d02eaf54eecaa548a7fb30",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-transactions/atomicity-and-durability"
         },
         {
           "locator": "dbms-transactions#topic-3",
           "name": "Consistency and isolation",
           "sha256": "8c9591af87c07c4a4d6c252b0184c5cf5be75c22729ce5478b1483d580d5be0a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-transactions/consistency-and-isolation"
         },
         {
           "locator": "dbms-transactions#topic-4",
           "name": "Transaction states",
           "sha256": "ffa9ee4b0bf90a01416cf5d26a37401973826c257524a6249e328dfa61464bcb",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-transactions/transaction-states"
         },
         {
           "locator": "dbms-transactions#topic-5",
           "name": "Schedules and conflict serializability",
           "sha256": "b9310f09debdc8a27dfb78baa6728c6d0886ad79c68f3042dba3b4b00eac28c3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-transactions/schedules-and-conflict-serializability"
         },
         {
           "locator": "dbms-transactions#topic-6",
           "name": "Recoverable and cascadeless schedules",
           "sha256": "50fc7199820729c32331f93678e1d28ebeffdcf2127576dfbaeb83a4d91407d6",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-transactions/recoverable-and-cascadeless-schedules"
         }
       ]
     },
@@ -980,43 +1096,50 @@
           "locator": "dbms-concurrency-control#topic-1",
           "name": "The problem: lost updates",
           "sha256": "956cd3330dd343bab6eaff63d69a4a7ee803dbc18b1eda2b6b1aa674c629c954",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-concurrency-control/the-problem-lost-updates"
         },
         {
           "locator": "dbms-concurrency-control#topic-2",
           "name": "Locks: shared and exclusive",
           "sha256": "46f01a9b9b529b9a0af79b5ecc68f00d233eea08b7314aba40cae167aa4cd5f2",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-concurrency-control/locks-shared-and-exclusive"
         },
         {
           "locator": "dbms-concurrency-control#topic-3",
           "name": "Two-phase locking (2PL)",
           "sha256": "db3829fbb418a9b0f97b074b65a1f3b69e33a44e4b967c5393b6a8a00f1ae08e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-concurrency-control/two-phase-locking-2pl"
         },
         {
           "locator": "dbms-concurrency-control#topic-4",
           "name": "Deadlock",
           "sha256": "4eae94aeac9b5242e58600d1f3597b0c01cd4261ed925f8863e3cf13a5c5da78",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-concurrency-control/deadlock"
         },
         {
           "locator": "dbms-concurrency-control#topic-5",
           "name": "Isolation levels and read problems",
           "sha256": "9a4507a0cf02f4a21d80ff008920ebd7137be2ea70479c58dd73530fb5f227b7",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-concurrency-control/isolation-levels-and-read-problems"
         },
         {
           "locator": "dbms-concurrency-control#topic-6",
           "name": "Multiversion concurrency (MVCC) and snapshot isolation",
           "sha256": "f8f10f4b1d00267f63618fa0d7495f6998bf3bb4c163af78e2e9f3e085386c60",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-concurrency-control/multiversion-concurrency-mvcc-and-snapshot-isolation"
         },
         {
           "locator": "dbms-concurrency-control#topic-7",
           "name": "Phantoms, gap locks and locking granularity",
           "sha256": "a8fc84c9cd2c813eb102886c51005897c274368c710dd5be5867f8ea1ff43a9f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-concurrency-control/phantoms-gap-locks-and-locking-granularity"
         }
       ]
     },
@@ -1032,25 +1155,29 @@
           "locator": "dbms-indexing-file-organization#topic-1",
           "name": "What an index is and what it costs",
           "sha256": "eb4f1ceb75cbe5e273a25b56dee34559032e1da7259397ba7a8f5e7cafa623ac",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-indexing-file-organization/what-an-index-is-and-what-it-costs"
         },
         {
           "locator": "dbms-indexing-file-organization#topic-2",
           "name": "B+ tree",
           "sha256": "d2c5942fbc1033bb62081503e19fdaee5e75448e4896a867e3c1efecf7ef8cc1",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-indexing-file-organization/b-tree"
         },
         {
           "locator": "dbms-indexing-file-organization#topic-3",
           "name": "Range queries and which searches an index helps",
           "sha256": "fcd19771faae8c9819f9c4f3de27be946a291fcbfe8a6fe36b30ec03c320c853",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-indexing-file-organization/range-queries-and-which-searches-an-index-helps"
         },
         {
           "locator": "dbms-indexing-file-organization#topic-4",
           "name": "Clustered and secondary indexes",
           "sha256": "4c27755d4a32688c619f4fcd43df7711497b5fa7befff819724d6decea646bdf",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-indexing-file-organization/clustered-and-secondary-indexes"
         },
         {
           "locator": "dbms-indexing-file-organization#topic-5",
@@ -1058,19 +1185,22 @@
           "sha256": "dc9e43d8867f60a8dcf4e8b356b6c95b5aaa746caea679c6f754642cd7e5a02d",
           "claims": [
             "DBMS-INDEX-001"
-          ]
+          ],
+          "canonicalTopicId": "dbms-indexing-file-organization/composite-multi-column-indexes"
         },
         {
           "locator": "dbms-indexing-file-organization#topic-6",
           "name": "Hash index and hashing",
           "sha256": "ce6cc64ee99159e83b8a0549db302c94f211f4d2df8e952a2c149bf6be5a131d",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-indexing-file-organization/hash-index-and-hashing"
         },
         {
           "locator": "dbms-indexing-file-organization#topic-7",
           "name": "How rows are stored: file organization",
           "sha256": "4c360159144b5e7b1f85264a8e4f8ccbd85947d5bf0e999236696285a84a4343",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-indexing-file-organization/how-rows-are-stored-file-organization"
         }
       ]
     },
@@ -1086,49 +1216,57 @@
           "locator": "dbms-sql#topic-1",
           "name": "What order a query runs in",
           "sha256": "83a0db6486c643f92be3c4c0e05b9814713aceae3c6e9ba2483d948421ca0c86",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-sql/what-order-a-query-runs-in"
         },
         {
           "locator": "dbms-sql#topic-2",
           "name": "NULL and three-valued logic",
           "sha256": "e163d94721c5c56da3e3f0f85b7644d61cdb843b0dbea0f7212ca4c3bebf2493",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-sql/null-and-three-valued-logic"
         },
         {
           "locator": "dbms-sql#topic-3",
           "name": "Joins",
           "sha256": "54d17558915c355b16ef5c400689b1dfb3ab7727aa4bf3490b30ab747d21c5b1",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-sql/joins"
         },
         {
           "locator": "dbms-sql#topic-4",
           "name": "GROUP BY and HAVING",
           "sha256": "d95a89cf4415581d404649ecd886be1c88619e5b84d29e1f78239a403e65c16c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-sql/group-by-and-having"
         },
         {
           "locator": "dbms-sql#topic-5",
           "name": "Subqueries",
           "sha256": "9afb59a59a02f481206ed72c363854cd420dddf6ec14a6bda6cee824e4ecaba3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-sql/subqueries"
         },
         {
           "locator": "dbms-sql#topic-6",
           "name": "UNION, INTERSECT and EXCEPT",
           "sha256": "786c9399aa906065da689b048f5f508998a6435325d2f410037addb227ae8d15",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-sql/union-intersect-and-except"
         },
         {
           "locator": "dbms-sql#topic-7",
           "name": "Window functions",
           "sha256": "937fa7237f2a4dcf24e81279b9a8242bbfda3a6d36380e533c95b08769998b43",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-sql/window-functions"
         },
         {
           "locator": "dbms-sql#topic-8",
           "name": "Views and CTEs",
           "sha256": "56c228ba38baf97245af955ee0bc6125c133d94c3c461dfa4c7a94abc5c5ddaf",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-sql/views-and-ctes"
         }
       ]
     },
@@ -1144,37 +1282,43 @@
           "locator": "dbms-advanced-concepts#topic-1",
           "name": "How a query is optimized",
           "sha256": "e5bc3f925d337329dd55fed530161ebf6d90373b39508b7bfb5fe4779f3d1ed3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-advanced-concepts/how-a-query-is-optimized"
         },
         {
           "locator": "dbms-advanced-concepts#topic-2",
           "name": "Reading a query plan with EXPLAIN",
           "sha256": "edda4c0fd2231f3f182ed110dcd83dbdadb8a5c5825c7588ccb1b7f3d69f3635",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-advanced-concepts/reading-a-query-plan-with-explain"
         },
         {
           "locator": "dbms-advanced-concepts#topic-3",
           "name": "Join algorithms",
           "sha256": "6c9b0d315cc58f3babf0376b395e4e5412eb7d2a245c47d706a92ea3e9f3a7c3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-advanced-concepts/join-algorithms"
         },
         {
           "locator": "dbms-advanced-concepts#topic-4",
           "name": "Replication",
           "sha256": "b6194ac67deb69ff153935349928e620f3204341c60bbda7fc11e041e68be3f3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-advanced-concepts/replication"
         },
         {
           "locator": "dbms-advanced-concepts#topic-5",
           "name": "Partitioning and sharding",
           "sha256": "1ce6a6be81a90b5880a14dee26ed8db643d7d9df6f4565c85eeeb0bb1ad5aff0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-advanced-concepts/partitioning-and-sharding"
         },
         {
           "locator": "dbms-advanced-concepts#topic-6",
           "name": "The CAP theorem",
           "sha256": "ee0f7bcc37b9401f7a16e99db577048232bf8425b69458ac8d9a71d94dab7a23",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "dbms-advanced-concepts/the-cap-theorem"
         }
       ]
     },
@@ -1190,31 +1334,36 @@
           "locator": "cn-basics#topic-1",
           "name": "Node, link and protocol",
           "sha256": "0f0f264ca2007402bc14c93d8090fcda3fbc119155fa3ef9995ff55c3944c6c7",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-basics/node-link-and-protocol"
         },
         {
           "locator": "cn-basics#topic-2",
           "name": "Topologies",
           "sha256": "dc707955b8ece53848ddbbc1eb97413630517ab74e18000189ee5b003f6d3748",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-basics/topologies"
         },
         {
           "locator": "cn-basics#topic-3",
           "name": "Types of networks by size",
           "sha256": "d50bfbc3e177907a440962b0b87934accde70954897173905207865e0866d750",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-basics/types-of-networks-by-size"
         },
         {
           "locator": "cn-basics#topic-4",
           "name": "Intranet, extranet and VPN",
           "sha256": "33839faf9fd5ee0161a056017ff32bb5b82b54a9b771bf2614ecad5fb133d3e8",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-basics/intranet-extranet-and-vpn"
         },
         {
           "locator": "cn-basics#topic-5",
           "name": "Unicast, broadcast, multicast and anycast",
           "sha256": "8ed052b15e46a065b7175bc5c7d81ab361a277d2f4ce7599aad6b7b389342cf1",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-basics/unicast-broadcast-multicast-and-anycast"
         }
       ]
     },
@@ -1230,31 +1379,36 @@
           "locator": "cn-osi-tcpip-models#topic-1",
           "name": "Why layers",
           "sha256": "87ad2f354a4d2a9305c52bfe35786a8f89baf92e9f77372839be03b535fb120d",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-osi-tcpip-models/why-layers"
         },
         {
           "locator": "cn-osi-tcpip-models#topic-2",
           "name": "The seven OSI layers",
           "sha256": "324d6f875428d0cf36d9ed5c8069c516e15feb4cf68c1293aded80a639c688cb",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-osi-tcpip-models/the-seven-osi-layers"
         },
         {
           "locator": "cn-osi-tcpip-models#topic-3",
           "name": "The four TCP/IP layers",
           "sha256": "ea55ef7779345a0943a4278ebac76b1addd50cd1ef145b3ba22fd224e3713a1b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-osi-tcpip-models/the-four-tcp-ip-layers"
         },
         {
           "locator": "cn-osi-tcpip-models#topic-4",
           "name": "Encapsulation",
           "sha256": "5bf4af4b7495f14b09f9b49ac9131ab59dd984d2d62109b8e627e156e4bf25d8",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-osi-tcpip-models/encapsulation"
         },
         {
           "locator": "cn-osi-tcpip-models#topic-5",
           "name": "Where devices and protocols sit",
           "sha256": "5dff2fe473eb31c1da62b8c81ae2126ac240613c2217fa3194c286538872e781",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-osi-tcpip-models/where-devices-and-protocols-sit"
         }
       ]
     },
@@ -1270,37 +1424,43 @@
           "locator": "cn-ip-addressing#topic-1",
           "name": "IPv4 and IPv6",
           "sha256": "a7c09b80e63003a35dcb766e336003a64d528064c5df4e4ddf7465f3b7fc5ba0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-ip-addressing/ipv4-and-ipv6"
         },
         {
           "locator": "cn-ip-addressing#topic-2",
           "name": "Private, public and special addresses",
           "sha256": "9a3ade0682d603957098e4601139eec60f18293ae116fb7210d338e08efbcd14",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-ip-addressing/private-public-and-special-addresses"
         },
         {
           "locator": "cn-ip-addressing#topic-3",
           "name": "NAT",
           "sha256": "b99f2f364f3b7f574083d154e6bb92a61fdfddadbb383a931584a4c2fd08b31f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-ip-addressing/nat"
         },
         {
           "locator": "cn-ip-addressing#topic-4",
           "name": "DHCP",
           "sha256": "539d83750a07afb54d6af83d167187714a454e7d8872964017e01625557bcb69",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-ip-addressing/dhcp"
         },
         {
           "locator": "cn-ip-addressing#topic-5",
           "name": "ARP and ICMP",
           "sha256": "5c8fbae7a9555be5565de84f32b0bc10b2938c5b20f790bbd1be1f6ffc109efc",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-ip-addressing/arp-and-icmp"
         },
         {
           "locator": "cn-ip-addressing#topic-6",
           "name": "IPv4 header and fragmentation",
           "sha256": "80065b14b9f2247749261cc410ba436aeaeaf50d2e927e248e9ecad52cb477df",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-ip-addressing/ipv4-header-and-fragmentation"
         }
       ]
     },
@@ -1316,37 +1476,43 @@
           "locator": "cn-subnetting#topic-1",
           "name": "What a prefix means",
           "sha256": "01a271f190e6dee5a85f73923dcd47e5dbaef162e0b2600f4ccbb5f8fc6e4fd3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-subnetting/what-a-prefix-means"
         },
         {
           "locator": "cn-subnetting#topic-2",
           "name": "Mask, network, broadcast and host count",
           "sha256": "521bb4faf52db9e58253da67dbf99f1ee28d1594d545e49853c587219f46c60a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-subnetting/mask-network-broadcast-and-host-count"
         },
         {
           "locator": "cn-subnetting#topic-3",
           "name": "Finding the subnet of an address",
           "sha256": "1e8741f96dfcd418a0fc6115ed294e6d60111cb75fc7eb1861bb7a58d3eb049e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-subnetting/finding-the-subnet-of-an-address"
         },
         {
           "locator": "cn-subnetting#topic-4",
           "name": "Splitting a network",
           "sha256": "5c8789c4eb19ef3676047ffa26c0a084706b0729af94fc7bcc08f23d6d9fdf45",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-subnetting/splitting-a-network"
         },
         {
           "locator": "cn-subnetting#topic-5",
           "name": "Route aggregation",
           "sha256": "f242565cb5b99debd91ec0e83fdd8773183b413b03e05bde4edd55683bd185e1",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-subnetting/route-aggregation"
         },
         {
           "locator": "cn-subnetting#topic-6",
           "name": "Why subnet at all",
           "sha256": "a7537cd8a413e542b3d734f06fc534ded7ce5c54035b0962dc0c37e0154749d7",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-subnetting/why-subnet-at-all"
         }
       ]
     },
@@ -1362,37 +1528,43 @@
           "locator": "cn-transport-layer#topic-1",
           "name": "Ports and sockets",
           "sha256": "fcfd809ce611728253e5f5e05028c7ff52ab5d428d2c5501c54232e0441e3b80",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-transport-layer/ports-and-sockets"
         },
         {
           "locator": "cn-transport-layer#topic-2",
           "name": "TCP against UDP",
           "sha256": "070e036a71baf0ad6968c58f490ba8e87bad152ff30b2a8b8d6ffb3cef84fdf4",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-transport-layer/tcp-against-udp"
         },
         {
           "locator": "cn-transport-layer#topic-3",
           "name": "Three-way handshake",
           "sha256": "d7414952b38305d9f38efc1ac394517261345af3e57e9145cc18a1c91904bdeb",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-transport-layer/three-way-handshake"
         },
         {
           "locator": "cn-transport-layer#topic-4",
           "name": "Closing a connection",
           "sha256": "9c1e6dcfaca1a2c3876233430664675ca635e7e6f0d0fdd41167de0cf83c30c0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-transport-layer/closing-a-connection"
         },
         {
           "locator": "cn-transport-layer#topic-5",
           "name": "Reliability, timeout and fast retransmit",
           "sha256": "4cd3dd6c9ff9ea4401c3461ae0d3916dcbde6d441d198c9d857bd43ce4257507",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-transport-layer/reliability-timeout-and-fast-retransmit"
         },
         {
           "locator": "cn-transport-layer#topic-6",
           "name": "Flow control and congestion control",
           "sha256": "6585a24b2ec6ceb5c4370b2f0d90f7ce7270c5e93b04f00212ed625d8213e872",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-transport-layer/flow-control-and-congestion-control"
         }
       ]
     },
@@ -1408,49 +1580,57 @@
           "locator": "cn-http-https-tls#topic-1",
           "name": "Request, response and statelessness",
           "sha256": "0e5f0f6d6e0e77df2b8007422d7f544355fc72aef6a0ed0987591e94f924099d",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-http-https-tls/request-response-and-statelessness"
         },
         {
           "locator": "cn-http-https-tls#topic-2",
           "name": "Methods: safe and idempotent",
           "sha256": "d1c10c5550e771c1be96c96fe5474b215e0cc7f93ce8fe0de48284597cac0408",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-http-https-tls/methods-safe-and-idempotent"
         },
         {
           "locator": "cn-http-https-tls#topic-3",
           "name": "Status codes",
           "sha256": "5c0f51d5e62f62973a083f863604bf238e72fb9b3a2b4a5cf0f4ab291781227b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-http-https-tls/status-codes"
         },
         {
           "locator": "cn-http-https-tls#topic-4",
           "name": "Cookies and sessions",
           "sha256": "aa329126c7e896ad832d2c8a1dfdb9ff18470425f2ce7b8a249d93097d729a40",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-http-https-tls/cookies-and-sessions"
         },
         {
           "locator": "cn-http-https-tls#topic-5",
           "name": "Caching",
           "sha256": "fec75dd6a703f276cc8a483191b559f2b7d21e1fc932b60392d30a8d5cd5843f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-http-https-tls/caching"
         },
         {
           "locator": "cn-http-https-tls#topic-6",
           "name": "HTTPS and TLS",
           "sha256": "6bed286f268ca2f11e6555a4be04554e80bfaffed3c0ddd6db1be50b2accd371",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-http-https-tls/https-and-tls"
         },
         {
           "locator": "cn-http-https-tls#topic-7",
           "name": "HTTP/1.1, HTTP/2 and HTTP/3",
           "sha256": "08c026af09bbc10a8a089db4146d8ff57de4ee26c8fb0218db188715e7f0c3b8",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-http-https-tls/http-1-1-http-2-and-http-3"
         },
         {
           "locator": "cn-http-https-tls#topic-8",
           "name": "WebSocket",
           "sha256": "71691a31349404cceca4ae21929adc48820fbb8631a1b2eecc855593a836cab6",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-http-https-tls/websocket"
         }
       ]
     },
@@ -1466,43 +1646,50 @@
           "locator": "cn-dns-email#topic-1",
           "name": "What DNS is",
           "sha256": "1bf3b5f55f847ee235a597e8ac90fffaabf3700ca7d65dad6abedc998a98428e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-dns-email/what-dns-is"
         },
         {
           "locator": "cn-dns-email#topic-2",
           "name": "How a lookup works",
           "sha256": "f8e0f4de7b5d9686ca09ed1482e46be47bd2726afe97abebdc9ff2421cffdd10",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-dns-email/how-a-lookup-works"
         },
         {
           "locator": "cn-dns-email#topic-3",
           "name": "Record types",
           "sha256": "606ef6981c822533a030bfc482b445c678373922091fb3881656fbfc4f6cfba5",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-dns-email/record-types"
         },
         {
           "locator": "cn-dns-email#topic-4",
           "name": "Caching and TTL",
           "sha256": "2c76c42da3c3aead863e97fd93fd14a3eed35406866017fec96a7393953f918d",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-dns-email/caching-and-ttl"
         },
         {
           "locator": "cn-dns-email#topic-5",
           "name": "DNS transport",
           "sha256": "032d911156c21eef5f83a7152c29359ed6ce6b765d7c58a2ed0551685d62ea43",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-dns-email/dns-transport"
         },
         {
           "locator": "cn-dns-email#topic-6",
           "name": "Email: SMTP, POP3 and IMAP",
           "sha256": "dbb19881e49916ebd8cf12daf90cf5f1a4aa18a498bf994a88393fc3e2540487",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-dns-email/email-smtp-pop3-and-imap"
         },
         {
           "locator": "cn-dns-email#topic-7",
           "name": "FTP and SSH",
           "sha256": "0ebe9530d10005de3b0087bb3ac0b689b8d6698de8516bc63a5a4cfd3be782a3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-dns-email/ftp-and-ssh"
         }
       ]
     },
@@ -1518,37 +1705,43 @@
           "locator": "cn-devices-routing-security#topic-1",
           "name": "Hub, switch and router",
           "sha256": "d3d53125c3711f5937976b2d888c125f79edce313c2553c143a4a47cb95b0029",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-devices-routing-security/hub-switch-and-router"
         },
         {
           "locator": "cn-devices-routing-security#topic-2",
           "name": "Router against gateway",
           "sha256": "cc21bcf404e498b01302e3771f78c25fd4f03c30472848fee9f00f260c18d463",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-devices-routing-security/router-against-gateway"
         },
         {
           "locator": "cn-devices-routing-security#topic-3",
           "name": "Routing protocols",
           "sha256": "1904e41825fccaa1869283e67ebdccfa53d5958e00c82eeb6f681104323f2494",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-devices-routing-security/routing-protocols"
         },
         {
           "locator": "cn-devices-routing-security#topic-4",
           "name": "Firewalls",
           "sha256": "e01ed4c4cb8194d441aaca21c931d487b395f316fe3b92b8380f6039917c6a6d",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-devices-routing-security/firewalls"
         },
         {
           "locator": "cn-devices-routing-security#topic-5",
           "name": "Proxies",
           "sha256": "bc21629128f14e87bba313605fe21fdb7693bf39438913ed7c30966575025fe8",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-devices-routing-security/proxies"
         },
         {
           "locator": "cn-devices-routing-security#topic-6",
           "name": "Common attacks",
           "sha256": "bc99fd976132d68b4a7244cfb994121325459d122a5a0b06c5446826345cd26f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-devices-routing-security/common-attacks"
         }
       ]
     },
@@ -1564,37 +1757,43 @@
           "locator": "cn-key-flows#topic-1",
           "name": "Step 1: the browser checks its caches",
           "sha256": "dde2f897c36df6793c80c98ebc2a8af47652fa3452010b48855add29c526d183",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-key-flows/step-1-the-browser-checks-its-caches"
         },
         {
           "locator": "cn-key-flows#topic-2",
           "name": "Step 2: DNS lookup",
           "sha256": "1c17c12371b6422fcc7660cc8c1ca2ecb8e8f4f47c874f92d292fcadd8aaa0c7",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-key-flows/step-2-dns-lookup"
         },
         {
           "locator": "cn-key-flows#topic-3",
           "name": "Step 3: TCP connection (HTTP/1.1 and HTTP/2)",
           "sha256": "5e596efbc1d33f1ded18cd856eff6c53e3d9506b24b4460da95f584604c72bfc",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-key-flows/step-3-tcp-connection-http-1-1-and-http-2"
         },
         {
           "locator": "cn-key-flows#topic-4",
           "name": "Step 4: TLS handshake for HTTPS",
           "sha256": "079db95d16a09149748a2b7eec3c910a931f17eebdb8205bc4dd65893035cb60",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-key-flows/step-4-tls-handshake-for-https"
         },
         {
           "locator": "cn-key-flows#topic-5",
           "name": "Step 5: HTTP request and response",
           "sha256": "f0c193b965b7b70db2b92279021dfc90dda87c5805aab335b1dcb3b0833b9d79",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-key-flows/step-5-http-request-and-response"
         },
         {
           "locator": "cn-key-flows#topic-6",
           "name": "Step 6: rendering",
           "sha256": "fc65c6d66048bc05ea9aa349ef3d64e1230672190b836d992f3dbbc820d7498c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-key-flows/step-6-rendering"
         }
       ]
     },
@@ -1610,37 +1809,43 @@
           "locator": "cn-system-design-concepts#topic-1",
           "name": "Load balancer",
           "sha256": "cde6b7abc385c53627d0bcaaa4355b002695ae29245f8e07a3a380bf4877cdb4",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-system-design-concepts/load-balancer"
         },
         {
           "locator": "cn-system-design-concepts#topic-2",
           "name": "Layer 4 and layer 7 balancing",
           "sha256": "7ad6c7cde1ab3b2305ce0be93861cbec62a85ff39dd89a03bf82f6fc4c9311a9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-system-design-concepts/layer-4-and-layer-7-balancing"
         },
         {
           "locator": "cn-system-design-concepts#topic-3",
           "name": "Reverse proxy",
           "sha256": "799655845553f788097849848c4b485f7a7aa6c49f9597b95bef7419a04822e9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-system-design-concepts/reverse-proxy"
         },
         {
           "locator": "cn-system-design-concepts#topic-4",
           "name": "CDN",
           "sha256": "59ff75768f50f995ae4abe6708be5b8f1644ed0570a32366f1fcb39770be2b82",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-system-design-concepts/cdn"
         },
         {
           "locator": "cn-system-design-concepts#topic-5",
           "name": "Caching layers",
           "sha256": "ba5b5197c2e02b41f8e4e86b0591a70d0171c7d006cc656f31f9109c34cf5cdd",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-system-design-concepts/caching-layers"
         },
         {
           "locator": "cn-system-design-concepts#topic-6",
           "name": "Putting it together",
           "sha256": "e936cbde498c6abb38b14bb5ec7250afff271fa5bdae953363c0a8c5f18b6d4a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "cn-system-design-concepts/putting-it-together"
         }
       ]
     },
@@ -1656,43 +1861,50 @@
           "locator": "oops-basics#topic-1",
           "name": "Class and object",
           "sha256": "151aef74a4fca2dc921eef95a1c46253374def13427b2255c004dc2b631459e0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-basics/class-and-object"
         },
         {
           "locator": "oops-basics#topic-2",
           "name": "Creating objects with new, and reference variables",
           "sha256": "af72504cf4c4a30bc089e72e0573181ee9b1a9daee8781ce6bc37c315bc26694",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-basics/creating-objects-with-new-and-reference-variables"
         },
         {
           "locator": "oops-basics#topic-3",
           "name": "Access modifiers",
           "sha256": "14af8a4743bc7afe835e7134d518c9e5e6fa8a29278d9eb3c93e345fd638f098",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-basics/access-modifiers"
         },
         {
           "locator": "oops-basics#topic-4",
           "name": "Encapsulation, getters and setters",
           "sha256": "b7330e724242b4f9b25205197d693903ce534de75eba8f4567318698bbbdecfc",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-basics/encapsulation-getters-and-setters"
         },
         {
           "locator": "oops-basics#topic-5",
           "name": "The this keyword",
           "sha256": "0102d1a870ba34310f7a7d4d81d442d277ee0ba34f13ef2ea9fe63e0486abfcb",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-basics/the-this-keyword"
         },
         {
           "locator": "oops-basics#topic-6",
           "name": "null and NullPointerException",
           "sha256": "1613c8beb012b09eaacde1812081263b5666b4bebc1300c0a09678140de321c2",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-basics/null-and-nullpointerexception"
         },
         {
           "locator": "oops-basics#topic-7",
           "name": "Packages",
           "sha256": "f82822e78acea7626c8e4019930fd4d6c395118385714fe33fd857f7d74982c0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-basics/packages"
         }
       ]
     },
@@ -1708,43 +1920,50 @@
           "locator": "oops-pillars#topic-1",
           "name": "The four pillars",
           "sha256": "5af5b774f3719e0183bae552ba5f06125d514ecfaaf8ad26b47f1be000c5c85e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-pillars/the-four-pillars"
         },
         {
           "locator": "oops-pillars#topic-2",
           "name": "Inheritance with extends, and Object at the top",
           "sha256": "45caf7e9c6ea8b15fd4c0b913b44eed420a11c455734721ad06962cd99831c85",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-pillars/inheritance-with-extends-and-object-at-the-top"
         },
         {
           "locator": "oops-pillars#topic-3",
           "name": "What a subclass receives",
           "sha256": "4f7af4b2720af718fffc2b66da3ce064c03836205e8d57dca8a5c9ffc11902ec",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-pillars/what-a-subclass-receives"
         },
         {
           "locator": "oops-pillars#topic-4",
           "name": "The super keyword",
           "sha256": "9b1fe7ec2b0bf5926566d7eb082029773581db5b716520ca2bdfdb98c262bb78",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-pillars/the-super-keyword"
         },
         {
           "locator": "oops-pillars#topic-5",
           "name": "Overriding and @Override",
           "sha256": "61223b00dcb9e8c60c2e5b5a65d1414a66dfa05f1ff9b7dbbd5949ddcd5e3ce3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-pillars/overriding-and-override"
         },
         {
           "locator": "oops-pillars#topic-6",
           "name": "Stopping inheritance with final",
           "sha256": "cf7b982ad84f6c12f0c35214e30d056ffdfde52b0b317691121af6b922ca5922",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-pillars/stopping-inheritance-with-final"
         },
         {
           "locator": "oops-pillars#topic-7",
           "name": "Types of inheritance, multiple inheritance and the diamond problem",
           "sha256": "8d1ef288b07670fb478d66e4f29aa5f678d16eef3d7a1cec635a4d10fff7cb70",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-pillars/types-of-inheritance-multiple-inheritance-and-the-diamond-problem"
         }
       ]
     },
@@ -1760,37 +1979,43 @@
           "locator": "oops-polymorphism#topic-1",
           "name": "Overloading, chosen at compile time",
           "sha256": "f78d0d2852af8b984b3f55a53668bf2a798142a0b8c776fb7507535c4ee4883b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-polymorphism/overloading-chosen-at-compile-time"
         },
         {
           "locator": "oops-polymorphism#topic-2",
           "name": "Overriding and its rules",
           "sha256": "89219c54d05dcddbe1662c2eee688369d1e3b435297880bba94ef899945a68ed",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-polymorphism/overriding-and-its-rules"
         },
         {
           "locator": "oops-polymorphism#topic-3",
           "name": "Dynamic method dispatch and hidden fields",
           "sha256": "2149f5d9da3caf6c52f9e45bc45e185e2d0aa61b22e9d04f10407e47e68a8b55",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-polymorphism/dynamic-method-dispatch-and-hidden-fields"
         },
         {
           "locator": "oops-polymorphism#topic-4",
           "name": "Static methods are hidden, not overridden",
           "sha256": "cd16ba5befcf4c62f98a6701feab6fe258abfce19bc926bd6733bd3c1b0d0737",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-polymorphism/static-methods-are-hidden-not-overridden"
         },
         {
           "locator": "oops-polymorphism#topic-5",
           "name": "Upcasting, downcasting and ClassCastException",
           "sha256": "217f2a386f0a1c739c6e23867b790c241cb83da98517536ef6846cd67eb10cc0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-polymorphism/upcasting-downcasting-and-classcastexception"
         },
         {
           "locator": "oops-polymorphism#topic-6",
           "name": "Overload resolution surprises",
           "sha256": "403e21e2d980c47d4870ee026b28a7f516862fee12daa4a22fa33426b003e69c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-polymorphism/overload-resolution-surprises"
         }
       ]
     },
@@ -1806,43 +2031,50 @@
           "locator": "oops-abstraction#topic-1",
           "name": "Abstraction as a contract",
           "sha256": "747209634c8b746ca3e1e3c66792d062e49382424e6efbfa22bed9714e540a26",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-abstraction/abstraction-as-a-contract"
         },
         {
           "locator": "oops-abstraction#topic-2",
           "name": "Abstract classes",
           "sha256": "6a4875f9a688e436b02698c2f0404d6a65721399e21b37ccc2422c528ef9c28c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-abstraction/abstract-classes"
         },
         {
           "locator": "oops-abstraction#topic-3",
           "name": "Interfaces",
           "sha256": "8622a4729a94b2b2cad4a0b70aec6db256690ca8c6b1300de6debfd3e9d53f6b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-abstraction/interfaces"
         },
         {
           "locator": "oops-abstraction#topic-4",
           "name": "One parent class, many interfaces",
           "sha256": "857748bd185f4337896d71af1c99cb7eb20f88fd37a419b7ca38c50b8a2ea290",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-abstraction/one-parent-class-many-interfaces"
         },
         {
           "locator": "oops-abstraction#topic-5",
           "name": "Abstract class or interface",
           "sha256": "660f62c2adf1c1a63676a23aea6a2e51811a6f1653df597331e97868a7e2e862",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-abstraction/abstract-class-or-interface"
         },
         {
           "locator": "oops-abstraction#topic-6",
           "name": "When two default methods clash",
           "sha256": "645c424ab3c990fa2316f738d363c139ab7a0349bb3c539ba057629c2007f771",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-abstraction/when-two-default-methods-clash"
         },
         {
           "locator": "oops-abstraction#topic-7",
           "name": "Functional interface",
           "sha256": "3c38e37ed1144df181783485ead4757e7aa41abccbef6c211346fe87c4bc48ad",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-abstraction/functional-interface"
         }
       ]
     },
@@ -1858,37 +2090,43 @@
           "locator": "oops-constructors#topic-1",
           "name": "What a constructor is, and the default constructor",
           "sha256": "a2972c01eade0a6849d0c2f3a28658f079cfd41ee525dd878ffc00e5f251db30",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-constructors/what-a-constructor-is-and-the-default-constructor"
         },
         {
           "locator": "oops-constructors#topic-2",
           "name": "Overloaded constructors and chaining",
           "sha256": "08cdf831e42aab893cc162873e118c613796ee69f86337aa59479b6541d5c52e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-constructors/overloaded-constructors-and-chaining"
         },
         {
           "locator": "oops-constructors#topic-3",
           "name": "Setup order for one object",
           "sha256": "1268433f7b3ad77deac42e89ea789513f62553caebd0330338968f5c28865b7c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-constructors/setup-order-for-one-object"
         },
         {
           "locator": "oops-constructors#topic-4",
           "name": "Constructors are not inherited; a copy constructor",
           "sha256": "5e81ebba2613d8d18f4a1c8b49a6f848cffe6c8aec1c0e9c971acba6d3e12650",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-constructors/constructors-are-not-inherited-a-copy-constructor"
         },
         {
           "locator": "oops-constructors#topic-5",
           "name": "Calling an overridable method inside a constructor",
           "sha256": "7487d5032be609ffd07805a16d426135fce8b6d9145408ad168bab80dce283ed",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-constructors/calling-an-overridable-method-inside-a-constructor"
         },
         {
           "locator": "oops-constructors#topic-6",
           "name": "Object lifetime and garbage collection",
           "sha256": "1732f87f2c565b67c2d38045cf1b7af4cb98063ae90b12f8c6953f0599e7ef67",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-constructors/object-lifetime-and-garbage-collection"
         }
       ]
     },
@@ -1904,49 +2142,57 @@
           "locator": "oops-relationships#topic-1",
           "name": "Has-a and is-a",
           "sha256": "0704e2d76b0c33d3b2272050e24a7dec6e2e9593b6ccaa6ae7251b319f9fe21f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-relationships/has-a-and-is-a"
         },
         {
           "locator": "oops-relationships#topic-2",
           "name": "Association",
           "sha256": "1dc66bf4b03e8ffa623a3469095607739762e30afb259f6ea2572968c265af0b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-relationships/association"
         },
         {
           "locator": "oops-relationships#topic-3",
           "name": "Dependency",
           "sha256": "c36753f015413b1269e2a51e5affa5d941a0637d1f3ef41e70e2076e44f1b9eb",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-relationships/dependency"
         },
         {
           "locator": "oops-relationships#topic-4",
           "name": "Aggregation",
           "sha256": "4911990f94fa0289941b1134e86c6ca6823e1bced22596da351fc1b0afff90a5",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-relationships/aggregation"
         },
         {
           "locator": "oops-relationships#topic-5",
           "name": "Composition",
           "sha256": "f755614153360356015141b1610843b34ae2bdbe87a3a53016a9455210ab8dc4",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-relationships/composition"
         },
         {
           "locator": "oops-relationships#topic-6",
           "name": "One-to-many (multiplicity)",
           "sha256": "7a54227b485047fb62b56414f8460943a9b01a3eb4e1a1248d63fc6bbbc7485a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-relationships/one-to-many-multiplicity"
         },
         {
           "locator": "oops-relationships#topic-7",
           "name": "Composition over inheritance",
           "sha256": "b78d3d243062ef8227ceec700ad7be08b2d34d9dcdd4a262155b5ccca6ec08c2",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-relationships/composition-over-inheritance"
         },
         {
           "locator": "oops-relationships#topic-8",
           "name": "Reading UML arrows in words",
           "sha256": "3ddddd592c5e02e84da705ff133780aa99fd9be540aa0f6956d9f42585d02d24",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-relationships/reading-uml-arrows-in-words"
         }
       ]
     },
@@ -1962,37 +2208,43 @@
           "locator": "oops-java-keywords#topic-1",
           "name": "static",
           "sha256": "f245aaa68f32e064368e892a2df0d3e9a98e42e24cf6bc4f469b6100dab5d20c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-java-keywords/static"
         },
         {
           "locator": "oops-java-keywords#topic-2",
           "name": "final",
           "sha256": "84b9889152f6d18d4f95ae5fdf77fa7485eb8990f2ce59b05b523ac1b4b3f049",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-java-keywords/final"
         },
         {
           "locator": "oops-java-keywords#topic-3",
           "name": "Pass by value",
           "sha256": "22272597036112d09ce6cb939181894418b8961b628e3873db4f69c26cecca9b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-java-keywords/pass-by-value"
         },
         {
           "locator": "oops-java-keywords#topic-4",
           "name": "equals() and hashCode()",
           "sha256": "4b62e1daef9829a4b4885c978ddda9e65731f66ae82d1185f4843f644ce86ce6",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-java-keywords/equals-and-hashcode"
         },
         {
           "locator": "oops-java-keywords#topic-5",
           "name": "Immutability",
           "sha256": "f8d5bf3c5e9b4f3be63c577f5c17db43d6a2d9fa070b0923a975a3f67bdbce60",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-java-keywords/immutability"
         },
         {
           "locator": "oops-java-keywords#topic-6",
           "name": "Records and enums",
           "sha256": "cb1724d421e8f428b7c187dc79420cf92c99cab6cf5b95781f5ce8884452d537",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-java-keywords/records-and-enums"
         }
       ]
     },
@@ -2008,31 +2260,36 @@
           "locator": "oops-solid-principles#topic-1",
           "name": "Single responsibility",
           "sha256": "dd59c9ed4b3d30c32733ea332659d57ac6411eb8222bff9916bd0a8d955075e3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-solid-principles/single-responsibility"
         },
         {
           "locator": "oops-solid-principles#topic-2",
           "name": "Open-closed",
           "sha256": "4dd80486abee0da8a46f6cf56bab26323d67b9569d88ca654238321b3be32b9e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-solid-principles/open-closed"
         },
         {
           "locator": "oops-solid-principles#topic-3",
           "name": "Liskov substitution",
           "sha256": "986a1acb0bd75da8daf4bb2abe8b2dcbfb8f84a642b541e842c5549e4d451a49",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-solid-principles/liskov-substitution"
         },
         {
           "locator": "oops-solid-principles#topic-4",
           "name": "Interface segregation",
           "sha256": "ba272bdb154d944d8b88ded141e20344ed7754bd52538270617e990606370d93",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-solid-principles/interface-segregation"
         },
         {
           "locator": "oops-solid-principles#topic-5",
           "name": "Dependency inversion",
           "sha256": "dbf76c1f2ecf5214fba7542225744991cfeb67d015e81918376f2708671ef852",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-solid-principles/dependency-inversion"
         }
       ]
     },
@@ -2048,49 +2305,57 @@
           "locator": "oops-design-patterns#topic-1",
           "name": "Singleton",
           "sha256": "92a98c87c1247f8fc1c38a93cc8b281b2654e4effd6c0d3448958c140299aac2",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-design-patterns/singleton"
         },
         {
           "locator": "oops-design-patterns#topic-2",
           "name": "Factory Method",
           "sha256": "ef961dcb7fb145943e3ae72ba62c01d6b82e983b6fcb950fac0959d068f9425e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-design-patterns/factory-method"
         },
         {
           "locator": "oops-design-patterns#topic-3",
           "name": "Observer",
           "sha256": "359eed40c7b1e9b91f59670fd3d31c96a03f53ea1e10c1d8aecf34a5598ae243",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-design-patterns/observer"
         },
         {
           "locator": "oops-design-patterns#topic-4",
           "name": "Strategy",
           "sha256": "27e5c113594ead4a81893eed7d355031f95e31feb07b8ead67c8bce127247566",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-design-patterns/strategy"
         },
         {
           "locator": "oops-design-patterns#topic-5",
           "name": "Builder",
           "sha256": "1f8bf0fc3a05eb3420424bea6d5c9ff5dd140962c017dea9bbdfab7837d0282c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-design-patterns/builder"
         },
         {
           "locator": "oops-design-patterns#topic-6",
           "name": "Decorator",
           "sha256": "464d5d9d82c06aa3a9ddb0c08f8ef3a1fa73370a913f03d85c8275fd4acc4fb7",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-design-patterns/decorator"
         },
         {
           "locator": "oops-design-patterns#topic-7",
           "name": "State",
           "sha256": "ba69b60f71135c397799f872981f1d1abf4b84f7a67e75bc1f38e50b76395b6a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-design-patterns/state"
         },
         {
           "locator": "oops-design-patterns#topic-8",
           "name": "Adapter",
           "sha256": "089c2ebf0a7624cf5cd4ade6f5009abbad06fbac66f973db6146743de64a654a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-design-patterns/adapter"
         }
       ]
     },
@@ -2106,37 +2371,43 @@
           "locator": "oops-interview-questions#topic-1",
           "name": "Abstract class, interface and concrete class",
           "sha256": "ba12d11624dddbea71053d57b1191ad8ccf754702e19db4d575b10c08c5dcae7",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-interview-questions/abstract-class-interface-and-concrete-class"
         },
         {
           "locator": "oops-interview-questions#topic-2",
           "name": "Overloading, overriding and hiding",
           "sha256": "16b684d72ffefac35993feb8480f71db07e4573d153004c67fad0eecc1bee46f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-interview-questions/overloading-overriding-and-hiding"
         },
         {
           "locator": "oops-interview-questions#topic-3",
           "name": "Equality, hashCode and passing values",
           "sha256": "75b5b9f7da256d7d378dfae8a823ee460f41f2970157fd727c189f470430a1dd",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-interview-questions/equality-hashcode-and-passing-values"
         },
         {
           "locator": "oops-interview-questions#topic-4",
           "name": "Composition against inheritance",
           "sha256": "0e0fa81cb1e835b38482b8f91ea0cc054fa4f58b71d7a878d7d1b84601dfd985",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-interview-questions/composition-against-inheritance"
         },
         {
           "locator": "oops-interview-questions#topic-5",
           "name": "Static, instance and final",
           "sha256": "c12b2764c96a9d535c9cc417d9667501dbe926477b6dbd90502a79331fd7a68c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-interview-questions/static-instance-and-final"
         },
         {
           "locator": "oops-interview-questions#topic-6",
           "name": "Other languages and wrong answers",
           "sha256": "9f341f81d945256282dc71d45fab4311bd3e78c59b781aeb4185b57a6ff539c9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "oops-interview-questions/other-languages-and-wrong-answers"
         }
       ]
     },
@@ -2152,37 +2423,43 @@
           "locator": "hld-approach-estimation#topic-1",
           "name": "How to organise a 45-minute answer",
           "sha256": "03a4c9afb098383637d6c6d6d30b2b0b21fa4311d1ce2ebdfabfbc1ce431fe6f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-approach-estimation/how-to-organise-a-45-minute-answer"
         },
         {
           "locator": "hld-approach-estimation#topic-2",
           "name": "Functional and non-functional requirements",
           "sha256": "1dce389198964a81ef3ad43468ff9646319022d503a379384f9b6d51d9f6fc4b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-approach-estimation/functional-and-non-functional-requirements"
         },
         {
           "locator": "hld-approach-estimation#topic-3",
           "name": "Estimating traffic and storage",
           "sha256": "836edc2f15ea61be8d3d79096ae1b9f90524776d854931ff880164daf14a570b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-approach-estimation/estimating-traffic-and-storage"
         },
         {
           "locator": "hld-approach-estimation#topic-4",
           "name": "The latency ladder",
           "sha256": "a6002d5e2b43a43c37bc56d0e75f143ee373c16c11cea7e46e20bf23beba4349",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-approach-estimation/the-latency-ladder"
         },
         {
           "locator": "hld-approach-estimation#topic-5",
           "name": "Availability and the nines",
           "sha256": "41895128710a1efedb07b32521c0a18ecc74a90e031199aa01d26fb16a421a6a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-approach-estimation/availability-and-the-nines"
         },
         {
           "locator": "hld-approach-estimation#topic-6",
           "name": "SLI, SLO, SLA and the error budget",
           "sha256": "4c9e6309b2f39d9ef9571453a2b7f221ea609caacecf973454670da455a51302",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-approach-estimation/sli-slo-sla-and-the-error-budget"
         }
       ]
     },
@@ -2198,37 +2475,43 @@
           "locator": "hld-scaling-basics#topic-1",
           "name": "Scalability, performance, latency and throughput",
           "sha256": "afab78ee5c81ab4edc4c4cf50d0f0b959a7548a07cb99c0f551b0ace4269acf6",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-scaling-basics/scalability-performance-latency-and-throughput"
         },
         {
           "locator": "hld-scaling-basics#topic-2",
           "name": "Vertical and horizontal scaling, and stateless servers",
           "sha256": "b056586bd42122e6579a7279acbad089ec9af2a0b72920ed1f6dee4afa4eb811",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-scaling-basics/vertical-and-horizontal-scaling-and-stateless-servers"
         },
         {
           "locator": "hld-scaling-basics#topic-3",
           "name": "How requests are spread",
           "sha256": "73541ef5d32f3b15e990b254d0f8b6ff1cfa5fb293f5f68a9eb71d12b87c706c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-scaling-basics/how-requests-are-spread"
         },
         {
           "locator": "hld-scaling-basics#topic-4",
           "name": "Health checks, lame duck and subsets",
           "sha256": "ae251c10989bc2b6c4347003ec1b14a28144df69a1a648659f2b9c8d4ed20bc3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-scaling-basics/health-checks-lame-duck-and-subsets"
         },
         {
           "locator": "hld-scaling-basics#topic-5",
           "name": "Why `hash(key) mod N` breaks",
           "sha256": "bb7d1bf34ac76d535af3d150ffd1725e37367cdfe14db51f9643427f67d81bcf",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-scaling-basics/why-hash-key-mod-n-breaks"
         },
         {
           "locator": "hld-scaling-basics#topic-6",
           "name": "Capacity planning with headroom",
           "sha256": "7606b11d05628324f5c64037642a015e0d04278ec93981de7559ad7198daa489",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-scaling-basics/capacity-planning-with-headroom"
         }
       ]
     },
@@ -2244,37 +2527,43 @@
           "locator": "hld-caching#topic-1",
           "name": "Why cache, and when not to",
           "sha256": "9ccedcc4953cf5c3756b87957179610d178e79ae16381a07c25782ef9c0b1c42",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-caching/why-cache-and-when-not-to"
         },
         {
           "locator": "hld-caching#topic-2",
           "name": "Cache-aside and read-through",
           "sha256": "fc822f0bce0cbec5a395f9c14d5270ab0600fc0ea3c4b2a7e8630467d9951f73",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-caching/cache-aside-and-read-through"
         },
         {
           "locator": "hld-caching#topic-3",
           "name": "Write-through, write-behind and refresh-ahead",
           "sha256": "80c04cb8d8ae7d712fbd390c745c395137d0d4f0e48964c869f8338f3a7feea0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-caching/write-through-write-behind-and-refresh-ahead"
         },
         {
           "locator": "hld-caching#topic-4",
           "name": "Eviction: LRU and LFU",
           "sha256": "712d7d4e7a631b5e5f049aa1e37470e660f677086493427eb7330115e121e599",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-caching/eviction-lru-and-lfu"
         },
         {
           "locator": "hld-caching#topic-5",
           "name": "Expiry and stale data",
           "sha256": "0dfd943cf3de3cbc2a62de00b2870f2e5e61936c0acda0be7a39697a2c17acc0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-caching/expiry-and-stale-data"
         },
         {
           "locator": "hld-caching#topic-6",
           "name": "Stampede, cold caches and cache addiction",
           "sha256": "19d8d7d00b006a6136c680fe8739f186bf5b075164dfd2b7e54caada8ad9c4e9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-caching/stampede-cold-caches-and-cache-addiction"
         }
       ]
     },
@@ -2290,43 +2579,50 @@
           "locator": "hld-choosing-databases#topic-1",
           "name": "Start from the questions, not the product",
           "sha256": "a40384a2d199adca7f988669b77319b9e4789d46f37b4032823dc914f9c760f5",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-choosing-databases/start-from-the-questions-not-the-product"
         },
         {
           "locator": "hld-choosing-databases#topic-2",
           "name": "Relational tables, SQL and transactions",
           "sha256": "be9a424f931e2229be678f1e1cd7996c789338b5615eb023ccdd511dcfe1724a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-choosing-databases/relational-tables-sql-and-transactions"
         },
         {
           "locator": "hld-choosing-databases#topic-3",
           "name": "Key-value stores (Dynamo)",
           "sha256": "d3f20d465a5cb2ba410f131434fb86da5f3fb4d039270675cf54457ed397466e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-choosing-databases/key-value-stores-dynamo"
         },
         {
           "locator": "hld-choosing-databases#topic-4",
           "name": "Wide-column stores (Bigtable and Cassandra)",
           "sha256": "5e43829590b2f93a88f12fdf3e840c43dc7669b3a19a21f354ed821784c360e9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-choosing-databases/wide-column-stores-bigtable-and-cassandra"
         },
         {
           "locator": "hld-choosing-databases#topic-5",
           "name": "Document and graph stores",
           "sha256": "569d75bcaad6111b9111ccb957c3534d616854aef3d3f8367089d1a5ad7dab94",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-choosing-databases/document-and-graph-stores"
         },
         {
           "locator": "hld-choosing-databases#topic-6",
           "name": "A globally consistent relational database (Spanner)",
           "sha256": "cd75572ba3c4a5636c18a0d8c1317cdc10a458c7bb9b945e0dd09839ce28fd03",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-choosing-databases/a-globally-consistent-relational-database-spanner"
         },
         {
           "locator": "hld-choosing-databases#topic-7",
           "name": "Design the tables for the queries",
           "sha256": "6dda9b96354679a013518fb5a7367082e7c640903edbf906f0efb18816a8fbd1",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-choosing-databases/design-the-tables-for-the-queries"
         }
       ]
     },
@@ -2342,31 +2638,36 @@
           "locator": "hld-replication-partitioning#topic-1",
           "name": "Why replicate, and leader-follower replication",
           "sha256": "ef2b8c4ee124935addcfd2a4ca3a5b177e64a9007eac671b1281516f5f939101",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-replication-partitioning/why-replicate-and-leader-follower-replication"
         },
         {
           "locator": "hld-replication-partitioning#topic-2",
           "name": "Synchronous or asynchronous, and the acknowledged write that is lost",
           "sha256": "ca0862c3e260e2b68be8d5ac7685aa42983d74fa1ef654c2a9d53f1ec7198234",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-replication-partitioning/synchronous-or-asynchronous-and-the-acknowledged-write-that-is-lost"
         },
         {
           "locator": "hld-replication-partitioning#topic-3",
           "name": "Leaderless replication and quorums",
           "sha256": "24a878cb04e85df69075f96ccc93626ea1a5f6059300d43837df8e3a3aefad90",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-replication-partitioning/leaderless-replication-and-quorums"
         },
         {
           "locator": "hld-replication-partitioning#topic-4",
           "name": "Sharding by range or by hash, and the hot partition",
           "sha256": "f536a9fd635ea1d06fb8cb04443a7998124b898f80bdce627c1c2d17b0303f1e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-replication-partitioning/sharding-by-range-or-by-hash-and-the-hot-partition"
         },
         {
           "locator": "hld-replication-partitioning#topic-5",
           "name": "Why hash mod N fails, and consistent hashing",
           "sha256": "baa04e6db3c2d72d57031d0c9624ec1ca74bcc555b1d3beedd9a349368e6eefc",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-replication-partitioning/why-hash-mod-n-fails-and-consistent-hashing"
         }
       ]
     },
@@ -2382,43 +2683,50 @@
           "locator": "hld-consistency-cap#topic-1",
           "name": "What \"consistent\" means",
           "sha256": "d7cea7fc4d2a20276916a11a46b6c207cd556561b475331132133a91dc8d408b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consistency-cap/what-consistent-means"
         },
         {
           "locator": "hld-consistency-cap#topic-2",
           "name": "CAP stated exactly",
           "sha256": "1736a1a1ce71b17e72a1e244fafb88d08314ae2a3742cb44a6d891c58455e9f9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consistency-cap/cap-stated-exactly"
         },
         {
           "locator": "hld-consistency-cap#topic-3",
           "name": "What CAP does not say",
           "sha256": "4dac1c3e8c803b9602cfc398308bbb3413acc0de1ac6a2d5c8b9db7086194e27",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consistency-cap/what-cap-does-not-say"
         },
         {
           "locator": "hld-consistency-cap#topic-4",
           "name": "PACELC",
           "sha256": "7007a6e6c7eca31db01c65edb3744674ab3f5677fe0a2932ecea52b12921b27c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consistency-cap/pacelc"
         },
         {
           "locator": "hld-consistency-cap#topic-5",
           "name": "Quorums, R + W > N, and why it is not \"strong\"",
           "sha256": "549f3321236272d71365bd94bb25174979b034bcdb5d4b9781949c18bc22b963",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consistency-cap/quorums-r-w-n-and-why-it-is-not-strong"
         },
         {
           "locator": "hld-consistency-cap#topic-6",
           "name": "Conflicts: last write wins or vector clocks",
           "sha256": "21bc477a52b59212dba3bb682bbe238a03e283b85ad08e89d55ab344a7a5550c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consistency-cap/conflicts-last-write-wins-or-vector-clocks"
         },
         {
           "locator": "hld-consistency-cap#topic-7",
           "name": "What the product shows the user",
           "sha256": "b356ed671f0d327162f18cfb79a860b94f7a0715d74e44dfb25b20592cc90767",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consistency-cap/what-the-product-shows-the-user"
         }
       ]
     },
@@ -2434,37 +2742,43 @@
           "locator": "hld-consensus-coordination#topic-1",
           "name": "The problem and split brain",
           "sha256": "787001e07e24758ee6cc96aea63dc79a6f0adbad26e31c7c032618bcffeba559",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consensus-coordination/the-problem-and-split-brain"
         },
         {
           "locator": "hld-consensus-coordination#topic-2",
           "name": "Majority quorums and the 2f + 1 rule",
           "sha256": "aae4128ce784d3938acaf0f6f086388a5056391463ba025b14e08978f659690e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consensus-coordination/majority-quorums-and-the-2f-1-rule"
         },
         {
           "locator": "hld-consensus-coordination#topic-3",
           "name": "Raft in plain words",
           "sha256": "47dfa0f98fae5ceaaab515a4501fd1a208ba904516f507bf5912ba141e2a6afe",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consensus-coordination/raft-in-plain-words"
         },
         {
           "locator": "hld-consensus-coordination#topic-4",
           "name": "Paxos and Multi-Paxos",
           "sha256": "c1a8ff7473b1d25da687f54952fa0d67fd1fb426e8ea3677e61eabd0b718e0a9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consensus-coordination/paxos-and-multi-paxos"
         },
         {
           "locator": "hld-consensus-coordination#topic-5",
           "name": "Distributed locks, leases and fencing tokens",
           "sha256": "603696a14ce5df71e3aead606824eb0e575c71e88cb5cac4720a6ade4b0d6334",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consensus-coordination/distributed-locks-leases-and-fencing-tokens"
         },
         {
           "locator": "hld-consensus-coordination#topic-6",
           "name": "Coordination services",
           "sha256": "a9d531ad3347c2a96b20292ee77695e35a833f09a0d796760e2f8a6aa7ba8d32",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-consensus-coordination/coordination-services"
         }
       ]
     },
@@ -2480,43 +2794,50 @@
           "locator": "hld-messaging-streaming#topic-1",
           "name": "Why put a queue between services",
           "sha256": "1a353cb359e60361d6b134127fe963593f56f9fbd6beb7953b484ddb4309bd8c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-messaging-streaming/why-put-a-queue-between-services"
         },
         {
           "locator": "hld-messaging-streaming#topic-2",
           "name": "Queue against log",
           "sha256": "803b1f1a5030fdce53adb23d3e3eead3841b2f70e86328df9e476203ab558142",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-messaging-streaming/queue-against-log"
         },
         {
           "locator": "hld-messaging-streaming#topic-3",
           "name": "Partitions, keys and ordering",
           "sha256": "67eb2dbf9e31ee45c4a980b4639fd8ea8662194ad62b8458789dbf3e24154c4f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-messaging-streaming/partitions-keys-and-ordering"
         },
         {
           "locator": "hld-messaging-streaming#topic-4",
           "name": "Delivery semantics",
           "sha256": "f016578de5af9a40b37a6b8be292237c68efb5f18ecca6a9c2b19f94bb0ad943",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-messaging-streaming/delivery-semantics"
         },
         {
           "locator": "hld-messaging-streaming#topic-5",
           "name": "Idempotent consumers",
           "sha256": "c799b6a7a794ba3bc1847392fe0190199966c227ad7e7b73f4cbf3660ce3a7fe",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-messaging-streaming/idempotent-consumers"
         },
         {
           "locator": "hld-messaging-streaming#topic-6",
           "name": "Backlog and back pressure",
           "sha256": "5d74e66b0d0e17a401b80cd50ab12e19da1cea407b9d67e7d335c7df29be567f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-messaging-streaming/backlog-and-back-pressure"
         },
         {
           "locator": "hld-messaging-streaming#topic-7",
           "name": "Retention and replay",
           "sha256": "89a7f1566abf6ed831f0104eccbc641c81aac0bd7fb469bb8e8ff5b4e00812c5",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-messaging-streaming/retention-and-replay"
         }
       ]
     },
@@ -2532,43 +2853,50 @@
           "locator": "hld-api-rate-limiting#topic-1",
           "name": "Designing the API surface",
           "sha256": "82def7d6f128a318ddade44fcce7732181614aef5c2916bef47a9c6b433927f8",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-api-rate-limiting/designing-the-api-surface"
         },
         {
           "locator": "hld-api-rate-limiting#topic-2",
           "name": "Pagination",
           "sha256": "c9a00ff9fcef0734f74da5765c3fa0845d8b5d453b6e49ecbe6a8a28ee845fd6",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-api-rate-limiting/pagination"
         },
         {
           "locator": "hld-api-rate-limiting#topic-3",
           "name": "Idempotency keys for safe retries",
           "sha256": "0be1e77ec85bd432d0eb8b9b03256f9515cd53d0ec61b0ed50d7498e1dfa8e87",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-api-rate-limiting/idempotency-keys-for-safe-retries"
         },
         {
           "locator": "hld-api-rate-limiting#topic-4",
           "name": "API gateway",
           "sha256": "32248cfc5270ff21ce1bfb8e14b7165d0d18e62b78a547f29863dfa69fa4d875",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-api-rate-limiting/api-gateway"
         },
         {
           "locator": "hld-api-rate-limiting#topic-5",
           "name": "Rate limiting algorithms",
           "sha256": "78a4255f5ec7d3cdbd0b59cbf9867368211aaea9d8603e1acea80139b2dc5600",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-api-rate-limiting/rate-limiting-algorithms"
         },
         {
           "locator": "hld-api-rate-limiting#topic-6",
           "name": "HTTP 429 and Retry-After",
           "sha256": "eac48885d924a70e0ff3a9f6feadb97d6ebaf903388cb3c4497521f7b2e305ac",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-api-rate-limiting/http-429-and-retry-after"
         },
         {
           "locator": "hld-api-rate-limiting#topic-7",
           "name": "Distributed counting, client throttling and priorities",
           "sha256": "9a05e5cd9f8f8b9186b314b7a12cdf55a46674934c0ba036939b2e6e24eb4238",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-api-rate-limiting/distributed-counting-client-throttling-and-priorities"
         }
       ]
     },
@@ -2584,43 +2912,50 @@
           "locator": "hld-reliability#topic-1",
           "name": "Timeouts and deadlines",
           "sha256": "d5e2a19d4ed0081e36eae9b1249ecac9b4bfd969359adc974204b0f17c26f265",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-reliability/timeouts-and-deadlines"
         },
         {
           "locator": "hld-reliability#topic-2",
           "name": "Safe retries: idempotency, backoff, jitter and a budget",
           "sha256": "5b7fdffa1abd262ba8688c87f12e97623d041e46f468e4e7367a3b11e8658732",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-reliability/safe-retries-idempotency-backoff-jitter-and-a-budget"
         },
         {
           "locator": "hld-reliability#topic-3",
           "name": "Circuit breaker and bulkhead",
           "sha256": "265e7cbd8abcb0f362b9ceefa6ded4fa73f5d966094ac05ed1f8041bda9730bb",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-reliability/circuit-breaker-and-bulkhead"
         },
         {
           "locator": "hld-reliability#topic-4",
           "name": "Load shedding, queue limits and fallback",
           "sha256": "b92d9a84729f7d83a9927b9437410e4e5074857dee072e4be4d24de85dd1f272",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-reliability/load-shedding-queue-limits-and-fallback"
         },
         {
           "locator": "hld-reliability#topic-5",
           "name": "Cascading failure and bimodal latency",
           "sha256": "9f64f29d68e773c44835249e37cbd6ef5a7b35bd49dc2e6f142e0fa65b3cf3c4",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-reliability/cascading-failure-and-bimodal-latency"
         },
         {
           "locator": "hld-reliability#topic-6",
           "name": "Hedged requests and the tail",
           "sha256": "2132da4fbdaefda39794baf65c9efb846190dce6a20eec8b26691a800e334b4c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-reliability/hedged-requests-and-the-tail"
         },
         {
           "locator": "hld-reliability#topic-7",
           "name": "SLIs, SLOs, error budgets and golden signals",
           "sha256": "eda4ff60a7a7a6cf9dcde0ac5730b019db590555993ffb013b471299a9c238e3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-reliability/slis-slos-error-budgets-and-golden-signals"
         }
       ]
     },
@@ -2636,43 +2971,50 @@
           "locator": "hld-storage-indexes#topic-1",
           "name": "Object, block and file storage",
           "sha256": "1756f758740956140cc37c83e07c4f7ea47625b2b477e0b11c59f314d873f4d9",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-storage-indexes/object-block-and-file-storage"
         },
         {
           "locator": "hld-storage-indexes#topic-2",
           "name": "How a big file system stores a file (GFS)",
           "sha256": "4b483ea6bb4f8fb1176f9e6bbfa588801a74865306159600c678a4a59605eaf7",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-storage-indexes/how-a-big-file-system-stores-a-file-gfs"
         },
         {
           "locator": "hld-storage-indexes#topic-3",
           "name": "Replication against erasure coding",
           "sha256": "70db1a478e7fbfc2de02b81be043f2790cfce031ccf1bea9fb1499159c248ec5",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-storage-indexes/replication-against-erasure-coding"
         },
         {
           "locator": "hld-storage-indexes#topic-4",
           "name": "LSM tree: memtable and SSTable",
           "sha256": "1167f09b9d96ea6445b1a7a46c44ec12f0875ca4d173caad9f6b67b008f49374",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-storage-indexes/lsm-tree-memtable-and-sstable"
         },
         {
           "locator": "hld-storage-indexes#topic-5",
           "name": "Bloom filters",
           "sha256": "a87f6aeeec4f9e8612c876c6e51ad3c538112d0f2589b3f63ee0b00c009853bb",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-storage-indexes/bloom-filters"
         },
         {
           "locator": "hld-storage-indexes#topic-6",
           "name": "Inverted index for text search",
           "sha256": "539dd445b924a13380aa66d0c55913fb047f480d6787758de075574930379e21",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-storage-indexes/inverted-index-for-text-search"
         },
         {
           "locator": "hld-storage-indexes#topic-7",
           "name": "Geospatial indexes: geohash",
           "sha256": "75471f487db6b6dae160bda2cc581e8a12d04f9ed44ccac7da1c00cfd61c4d73",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-storage-indexes/geospatial-indexes-geohash"
         }
       ]
     },
@@ -2688,43 +3030,50 @@
           "locator": "hld-case-url-shortener#topic-1",
           "name": "Requirements and scope",
           "sha256": "9086794782259dbdb12e6530cb6de34451232ac7aa9404ecf2bbe02cea126af1",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-url-shortener/requirements-and-scope"
         },
         {
           "locator": "hld-case-url-shortener#topic-2",
           "name": "Numbers",
           "sha256": "96fee09f4a666e6ea4375e369c8caa49c51acd4bc3e74ff9f3f9cb516c9c3a52",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-url-shortener/numbers"
         },
         {
           "locator": "hld-case-url-shortener#topic-3",
           "name": "API and data",
           "sha256": "5daf080990e08d1acbba3c044a38f9e4f013a82e412a890dbd019ec014ef1c66",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-url-shortener/api-and-data"
         },
         {
           "locator": "hld-case-url-shortener#topic-4",
           "name": "The first design",
           "sha256": "2468fcb9973066786e7b1be1b79736535f145d48c31245eb72e31c7ce9895fcc",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-url-shortener/the-first-design"
         },
         {
           "locator": "hld-case-url-shortener#topic-5",
           "name": "Making short codes",
           "sha256": "4dabad4074a35576131464051d84824dbf00300fbdc4312c318c1074302d562d",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-url-shortener/making-short-codes"
         },
         {
           "locator": "hld-case-url-shortener#topic-6",
           "name": "Fast redirects",
           "sha256": "44f4b001b9bf8f4a3349a046fd672e903304cc2d81f2432325ec739291b9f287",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-url-shortener/fast-redirects"
         },
         {
           "locator": "hld-case-url-shortener#topic-7",
           "name": "Failures and scaling",
           "sha256": "3699a2f1a963e98ddc976b90d6477b2e7626d9771a1eb025c135d92891f74b76",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-url-shortener/failures-and-scaling"
         }
       ]
     },
@@ -2740,43 +3089,50 @@
           "locator": "hld-case-rate-limiter#topic-1",
           "name": "Requirements and scope",
           "sha256": "bb6e38403ae07fa9cf2d1fef823769c1f46d5c34682c38914a1e7ffd5626c8c2",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-rate-limiter/requirements-and-scope"
         },
         {
           "locator": "hld-case-rate-limiter#topic-2",
           "name": "Numbers",
           "sha256": "6f4985d2ddc74779c7e4071f6798c254e9f666c3a1108536878106da294e4c87",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-rate-limiter/numbers"
         },
         {
           "locator": "hld-case-rate-limiter#topic-3",
           "name": "API and data",
           "sha256": "b6aa0284265986b2be15463a642af7ca4e8dfc04f4d0980b7ad63dc020d888fe",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-rate-limiter/api-and-data"
         },
         {
           "locator": "hld-case-rate-limiter#topic-4",
           "name": "The first design",
           "sha256": "b3adcf68f984d718bda924530bc0c4986a532add48f42b77e9588a4c85e288f5",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-rate-limiter/the-first-design"
         },
         {
           "locator": "hld-case-rate-limiter#topic-5",
           "name": "Where it runs and which algorithm",
           "sha256": "569a248f9f58ae6952f0a107a727b2c6a365dc0c620683ed6333d2baf555ae23",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-rate-limiter/where-it-runs-and-which-algorithm"
         },
         {
           "locator": "hld-case-rate-limiter#topic-6",
           "name": "Counting across many servers",
           "sha256": "c4d95afd38a0b43d36bcd9f098f26aacfd04a3e02a824f876b64927264741018",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-rate-limiter/counting-across-many-servers"
         },
         {
           "locator": "hld-case-rate-limiter#topic-7",
           "name": "Failures and scaling",
           "sha256": "4b46840ff13d914c81f2790724d4f6465335de43978d8ec6c40d205051d4ff6a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-rate-limiter/failures-and-scaling"
         }
       ]
     },
@@ -2792,43 +3148,50 @@
           "locator": "hld-case-key-value-store#topic-1",
           "name": "Requirements and scope",
           "sha256": "e9522fd29484d5d60a26841ebb7e4209f6f3d0445084db0d9ae9cb35c852a65b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-key-value-store/requirements-and-scope"
         },
         {
           "locator": "hld-case-key-value-store#topic-2",
           "name": "Numbers",
           "sha256": "d93dae0d08bd5c0d7838d9bf402ebe7c30e3ee678f1670440c8b17996d8d0652",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-key-value-store/numbers"
         },
         {
           "locator": "hld-case-key-value-store#topic-3",
           "name": "API and data",
           "sha256": "ad9fcfd142b501743cf16ca8308bf48bc16a399aea1aa2a54933f75dea762f16",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-key-value-store/api-and-data"
         },
         {
           "locator": "hld-case-key-value-store#topic-4",
           "name": "The first design",
           "sha256": "1c8419590c4333a7741b689d8ad2af8e0facc54234bdfd632864c0856ef289ab",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-key-value-store/the-first-design"
         },
         {
           "locator": "hld-case-key-value-store#topic-5",
           "name": "Spreading and copying the data",
           "sha256": "c15a1efdd9c12c7e5361c257d110deb15374fbb7b0b513962d5608f917c925c0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-key-value-store/spreading-and-copying-the-data"
         },
         {
           "locator": "hld-case-key-value-store#topic-6",
           "name": "Staying correct after failures",
           "sha256": "01c0827afb9b39dda0f073062263f8aaa3df9a23f68f39bb12ea0ab0c3eeec2f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-key-value-store/staying-correct-after-failures"
         },
         {
           "locator": "hld-case-key-value-store#topic-7",
           "name": "Failures and scaling",
           "sha256": "80f27df2c316ea1ed94a8d127ca740601975291523e7760909997605c90670a3",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-key-value-store/failures-and-scaling"
         }
       ]
     },
@@ -2844,43 +3207,50 @@
           "locator": "hld-case-chat#topic-1",
           "name": "Requirements and scope",
           "sha256": "02d23ae2faa23e46035cd12c6e1318b8de5db0e6683490160161ea22152db5a2",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-chat/requirements-and-scope"
         },
         {
           "locator": "hld-case-chat#topic-2",
           "name": "Numbers",
           "sha256": "084bac0000b727c85b1819a511beaf7bc3da40e544d2cf3db77d5f60748e30b0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-chat/numbers"
         },
         {
           "locator": "hld-case-chat#topic-3",
           "name": "API and data",
           "sha256": "207f0cbbec51d8f97052e4ce1397edddcf4052dda5ab94a0ecf991b62542a0bd",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-chat/api-and-data"
         },
         {
           "locator": "hld-case-chat#topic-4",
           "name": "The first design",
           "sha256": "5e2c23a9446033a9fffc030d9ca7add2ee5a3ddc041278591777f2cc3b4f7be0",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-chat/the-first-design"
         },
         {
           "locator": "hld-case-chat#topic-5",
           "name": "Keeping millions of connections open",
           "sha256": "61d64d46c422864f7358fced97de5b8ff122ed9c4e335456c29f2881413280f4",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-chat/keeping-millions-of-connections-open"
         },
         {
           "locator": "hld-case-chat#topic-6",
           "name": "Delivering messages in order, once, to everyone",
           "sha256": "1d5c3796aeb21a6561c395fb87d647f40b0e241efe82f606cf137d855105a53c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-chat/delivering-messages-in-order-once-to-everyone"
         },
         {
           "locator": "hld-case-chat#topic-7",
           "name": "Failures and scaling",
           "sha256": "451334cc0da49c3f88bbf3d397c3ad55daedbfe175ee2fac25c228c82721bd4a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-chat/failures-and-scaling"
         }
       ]
     },
@@ -2896,43 +3266,50 @@
           "locator": "hld-case-notifications#topic-1",
           "name": "Requirements and scope",
           "sha256": "bb9a8fcd770ec5acbe640b80d2f5fb33c2ed28c8bb3c1bb418015ab808d643e2",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-notifications/requirements-and-scope"
         },
         {
           "locator": "hld-case-notifications#topic-2",
           "name": "Numbers",
           "sha256": "34d7a944b063c366ccf29ae7aefe4b8bc4e9fdc46cbcb2c363c825fdaac40942",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-notifications/numbers"
         },
         {
           "locator": "hld-case-notifications#topic-3",
           "name": "API and data",
           "sha256": "bad435a7c59e2ea797aff225d3f0ef9faa109c1778cda691b588936a16fc181f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-notifications/api-and-data"
         },
         {
           "locator": "hld-case-notifications#topic-4",
           "name": "The first design",
           "sha256": "bcb099d36d564b036f8c7811c77731f7ce63932e6d51ccd6b06c5ac2e014f530",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-notifications/the-first-design"
         },
         {
           "locator": "hld-case-notifications#topic-5",
           "name": "Bursts and priorities",
           "sha256": "72e74f3709cdea57f5f6363c2d115fc4d689dc8d331e23bfe6b97fadc5594621",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-notifications/bursts-and-priorities"
         },
         {
           "locator": "hld-case-notifications#topic-6",
           "name": "Not losing and not repeating",
           "sha256": "470ac24eda37f79e2e17e446ad150a4aa891c60b7824b9317f1b271eb62bf3fd",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-notifications/not-losing-and-not-repeating"
         },
         {
           "locator": "hld-case-notifications#topic-7",
           "name": "Failures and scaling",
           "sha256": "8c2c9d5667c301c85037b4d9cac471acf84209ee0defadd89379d59ae2809a7b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-notifications/failures-and-scaling"
         }
       ]
     },
@@ -2948,43 +3325,50 @@
           "locator": "hld-case-news-feed#topic-1",
           "name": "Requirements and scope",
           "sha256": "3a962880d099e81688cbe1bd02a883a82722a3ff99490f89cb5b227f219f8551",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-news-feed/requirements-and-scope"
         },
         {
           "locator": "hld-case-news-feed#topic-2",
           "name": "Numbers",
           "sha256": "8d5d8ef81001353da7c90b07cb2d86f84cd464893a1def0588c6b0befdc8fb3a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-news-feed/numbers"
         },
         {
           "locator": "hld-case-news-feed#topic-3",
           "name": "API and data",
           "sha256": "524b820b65ccf71e497a560e0af0c177cd28f9500c7fc083a92dcbcedfa2a4e2",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-news-feed/api-and-data"
         },
         {
           "locator": "hld-case-news-feed#topic-4",
           "name": "The first design",
           "sha256": "32ecd3d0ee61afd448cd387adc7fb8b9f880fa148e437ee50fc21854b763b128",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-news-feed/the-first-design"
         },
         {
           "locator": "hld-case-news-feed#topic-5",
           "name": "Fan-out on write, on read, or both",
           "sha256": "c5e24f1961a62970c53a91bf6043ed842af98b51e5611de88a608b53c6c56945",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-news-feed/fan-out-on-write-on-read-or-both"
         },
         {
           "locator": "hld-case-news-feed#topic-6",
           "name": "Building and ranking one feed",
           "sha256": "9cac2e3add271aafadddf25ab09d272a62450554c5a1577f8cb2c7e673783867",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-news-feed/building-and-ranking-one-feed"
         },
         {
           "locator": "hld-case-news-feed#topic-7",
           "name": "Failures and scaling",
           "sha256": "7b0da8c1c0b289fed00d6a999fcf80680714f9187b0174a649f141c70bcd3015",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-news-feed/failures-and-scaling"
         }
       ]
     },
@@ -3000,43 +3384,50 @@
           "locator": "hld-case-file-storage#topic-1",
           "name": "Requirements and scope",
           "sha256": "2e36c4defee84d1aa265e301a2824478b9cbef543947fa9c297c047c585e764e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-file-storage/requirements-and-scope"
         },
         {
           "locator": "hld-case-file-storage#topic-2",
           "name": "Numbers",
           "sha256": "2f271eab2c9fbc81334cfea77741cbf9187df9a103af00c41d01dd06c4f49d5f",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-file-storage/numbers"
         },
         {
           "locator": "hld-case-file-storage#topic-3",
           "name": "API and data",
           "sha256": "1cf0b8b33d18b99fe1356bc815dd840ad8de74f94fae81c15c7c05721c6ddff6",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-file-storage/api-and-data"
         },
         {
           "locator": "hld-case-file-storage#topic-4",
           "name": "The first design",
           "sha256": "afee367e7a9b661603ef07f2834061047186ee83a875dadb0ebdf10a0da5e3f7",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-file-storage/the-first-design"
         },
         {
           "locator": "hld-case-file-storage#topic-5",
           "name": "Splitting files into blocks",
           "sha256": "729f65686257189e0503b6d2057171f48e8e00490109a79e513bad54bf0b5dae",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-file-storage/splitting-files-into-blocks"
         },
         {
           "locator": "hld-case-file-storage#topic-6",
           "name": "Metadata and syncing devices",
           "sha256": "d019e4b308e0cbe9b0453405fe0c94ddc53e01420791b3735d5a8afa279c06a4",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-file-storage/metadata-and-syncing-devices"
         },
         {
           "locator": "hld-case-file-storage#topic-7",
           "name": "Failures and scaling",
           "sha256": "e84ca8c08caec74e3c56178c33e02de33358704ba1efbf27fa2bb3fcd007c64c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-file-storage/failures-and-scaling"
         }
       ]
     },
@@ -3052,43 +3443,50 @@
           "locator": "hld-case-video-streaming#topic-1",
           "name": "Requirements and scope",
           "sha256": "623d739a25c42654b4b7b6af9930b5cf825f480182c3d961f0dbf9db43102150",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-video-streaming/requirements-and-scope"
         },
         {
           "locator": "hld-case-video-streaming#topic-2",
           "name": "Numbers",
           "sha256": "3d4b997d808dd9e2a0c6a75ea83568829af60162d4e1052ce1992eb5fb679037",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-video-streaming/numbers"
         },
         {
           "locator": "hld-case-video-streaming#topic-3",
           "name": "API and data",
           "sha256": "5d4ed51a125c45c0cd71bdff3c06c749df918ecf80fbd64d57adb71b07a6ff60",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-video-streaming/api-and-data"
         },
         {
           "locator": "hld-case-video-streaming#topic-4",
           "name": "The first design",
           "sha256": "07e0e36958aea1b327ed7ca293e3ef4a958415f94994f64b5d36f5b266b7a376",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-video-streaming/the-first-design"
         },
         {
           "locator": "hld-case-video-streaming#topic-5",
           "name": "Preparing the video",
           "sha256": "3793e9036a1d97a3acb23f186dfd3f1c8b34a8757d6fe8032b9552c8c8843cdd",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-video-streaming/preparing-the-video"
         },
         {
           "locator": "hld-case-video-streaming#topic-6",
           "name": "Playing it smoothly",
           "sha256": "2d0963cac029a494b5ab61108ede928ceb5e3d0eef4d974f33a554d6ab07d545",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-video-streaming/playing-it-smoothly"
         },
         {
           "locator": "hld-case-video-streaming#topic-7",
           "name": "Failures and scaling",
           "sha256": "ad4912f3226c3473c0207b412ae3614a9dac5103489c6181e4ebc5ca67bce33a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-video-streaming/failures-and-scaling"
         }
       ]
     },
@@ -3104,43 +3502,50 @@
           "locator": "hld-case-ride-sharing#topic-1",
           "name": "Requirements and scope",
           "sha256": "0a4e23570baa8a40ff86484737b77169dd3f9efadce77dfa91e6a301bdd4388d",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ride-sharing/requirements-and-scope"
         },
         {
           "locator": "hld-case-ride-sharing#topic-2",
           "name": "Numbers",
           "sha256": "da71e74b5cea51fee3b3a87fa45dbbc8e06ce5f6b94c7616dfa66b126e5296c1",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ride-sharing/numbers"
         },
         {
           "locator": "hld-case-ride-sharing#topic-3",
           "name": "API and data",
           "sha256": "caf475acf99924e16948c23b86977015d2e43bf78b1363556587d48eae65bda8",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ride-sharing/api-and-data"
         },
         {
           "locator": "hld-case-ride-sharing#topic-4",
           "name": "The first design",
           "sha256": "38e8a169d58529c82e638f4d8543187e3064d43e6ecab47181972a24feaf9f6a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ride-sharing/the-first-design"
         },
         {
           "locator": "hld-case-ride-sharing#topic-5",
           "name": "Finding nearby drivers",
           "sha256": "3fedf97f536abc166c46534d95a783557be1d6c3a567bfb23213ea8a4b715e7e",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ride-sharing/finding-nearby-drivers"
         },
         {
           "locator": "hld-case-ride-sharing#topic-6",
           "name": "Matching one driver to one rider",
           "sha256": "eae9c17a14160f12049f7bbaf072a0ded2825f3693491325cf79d02093c64e0a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ride-sharing/matching-one-driver-to-one-rider"
         },
         {
           "locator": "hld-case-ride-sharing#topic-7",
           "name": "Failures and scaling",
           "sha256": "a537cffb00a1cf44fc5ff97adb7b79e939ff12add3bea4719efd7fcbe562755c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ride-sharing/failures-and-scaling"
         }
       ]
     },
@@ -3156,43 +3561,50 @@
           "locator": "hld-case-web-crawler#topic-1",
           "name": "Requirements and scope",
           "sha256": "979d4a6afda1160101fc98321fd99a86fa35b5fb00d96ef6442c9dfed8731354",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-web-crawler/requirements-and-scope"
         },
         {
           "locator": "hld-case-web-crawler#topic-2",
           "name": "Numbers",
           "sha256": "24f3d164c3f92c4354c6bf2a876cdc89c0954e48466d4c250b89397cdc7123e5",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-web-crawler/numbers"
         },
         {
           "locator": "hld-case-web-crawler#topic-3",
           "name": "API and data",
           "sha256": "603cfabdedcacb4a5512c4fb3587a8415efafe30cb44a16081d21e937a3750ea",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-web-crawler/api-and-data"
         },
         {
           "locator": "hld-case-web-crawler#topic-4",
           "name": "The first design",
           "sha256": "74c91557c88252760fa8f1cbdacf42e47e91012c0a0260b8ca275e6e2af8ea00",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-web-crawler/the-first-design"
         },
         {
           "locator": "hld-case-web-crawler#topic-5",
           "name": "Choosing the next page politely",
           "sha256": "e91c573fa1a2a0a5468fcd08b9972c43037cd3783ed0a5a8aceb51c04b8391dc",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-web-crawler/choosing-the-next-page-politely"
         },
         {
           "locator": "hld-case-web-crawler#topic-6",
           "name": "Not fetching the same thing twice",
           "sha256": "6a63e5cca0b578b3ebc9a361feeb4dd2916f9dc1341f8a3a18504932bc62b9fa",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-web-crawler/not-fetching-the-same-thing-twice"
         },
         {
           "locator": "hld-case-web-crawler#topic-7",
           "name": "Failures and scaling",
           "sha256": "3a2bc7395c00a8c9cd4a2f01b04b4e4ae2f6848915b26ac36d46f7c5b1148575",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-web-crawler/failures-and-scaling"
         }
       ]
     },
@@ -3208,43 +3620,50 @@
           "locator": "hld-case-ticket-booking#topic-1",
           "name": "Requirements and scope",
           "sha256": "d2c6b46726efe58455e2e61a42178680733c6627904302a7b1803de9dac4b043",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ticket-booking/requirements-and-scope"
         },
         {
           "locator": "hld-case-ticket-booking#topic-2",
           "name": "Numbers",
           "sha256": "c34469e7d528a8ffc8cdaf7580830037e75c23b085f3b81d3d9118026aa4144a",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ticket-booking/numbers"
         },
         {
           "locator": "hld-case-ticket-booking#topic-3",
           "name": "API and data",
           "sha256": "fb4e4677cd6d1df55c460438c30523bd9443e7f7f2c07a4683523fb9b9fe2020",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ticket-booking/api-and-data"
         },
         {
           "locator": "hld-case-ticket-booking#topic-4",
           "name": "The first design",
           "sha256": "b0ee3393c664d2d79ea4ed37de615a5a4d5630c280fd6cb3a2d9b6f1cff08932",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ticket-booking/the-first-design"
         },
         {
           "locator": "hld-case-ticket-booking#topic-5",
           "name": "Never selling a seat twice",
           "sha256": "07d1960cc32375afd17bce7f730a7250fae982daa5d5245c2211dd7dd4d07bf5",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ticket-booking/never-selling-a-seat-twice"
         },
         {
           "locator": "hld-case-ticket-booking#topic-6",
           "name": "Holds, waiting rooms and payment",
           "sha256": "35f88792225b124f154c6cb3fc3442ae1eed8f64e7c94de4a9d9bffbcc65c0ac",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ticket-booking/holds-waiting-rooms-and-payment"
         },
         {
           "locator": "hld-case-ticket-booking#topic-7",
           "name": "Failures and scaling",
           "sha256": "060ba118c4fa3a1cb7487f2914502aeff3c465e8092b853b2b10d3344b108a78",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-ticket-booking/failures-and-scaling"
         }
       ]
     },
@@ -3260,43 +3679,50 @@
           "locator": "hld-case-top-k-counting#topic-1",
           "name": "Requirements and scope",
           "sha256": "bf9ecfef2a03d6f9ac602c07447e97d3298a179bc3f9e0212b2b687f82c2bebe",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-top-k-counting/requirements-and-scope"
         },
         {
           "locator": "hld-case-top-k-counting#topic-2",
           "name": "Numbers",
           "sha256": "cbf78e3b009ddc72d19c6a6afbebffbe1ece1f2a9a8f7af37ed86799b42c8610",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-top-k-counting/numbers"
         },
         {
           "locator": "hld-case-top-k-counting#topic-3",
           "name": "API and data",
           "sha256": "ec78f475bb7bf9f52d11de3ef9efbdd4465a4162ea4636dd761e497fa18f592c",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-top-k-counting/api-and-data"
         },
         {
           "locator": "hld-case-top-k-counting#topic-4",
           "name": "The first design",
           "sha256": "229b4d92a61f4064de51f68bf6553f4e64aa63c775a2f382483e2a3c4f4fe52d",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-top-k-counting/the-first-design"
         },
         {
           "locator": "hld-case-top-k-counting#topic-5",
           "name": "Counting without storing everything",
           "sha256": "c800644dde6c96da444d1f1e59b4f05b4fd7cacce46a0646b922bee409610942",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-top-k-counting/counting-without-storing-everything"
         },
         {
           "locator": "hld-case-top-k-counting#topic-6",
           "name": "Windows and late events",
           "sha256": "26d236ad80efddb7e6117932eb9c892cc55dc35ec8aa2d843689d4dad62bc74b",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-top-k-counting/windows-and-late-events"
         },
         {
           "locator": "hld-case-top-k-counting#topic-7",
           "name": "Failures and scaling",
           "sha256": "5aed898b0e01cbb9ae48cac4fb61b273f5506014146ea1acc590054cd3121a36",
-          "claims": []
+          "claims": [],
+          "canonicalTopicId": "hld-case-top-k-counting/failures-and-scaling"
         }
       ]
     }

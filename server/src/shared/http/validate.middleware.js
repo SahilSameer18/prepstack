@@ -22,7 +22,12 @@ const validate = (schema, target = 'body') => (req, res, next) => {
     });
   }
 
-  req[target] = result.data;
+  if (target === 'query') {
+    // Express 5 has a getter-only query property; shadow it with the parsed values.
+    Object.defineProperty(req, 'query', { value: result.data, writable: true, configurable: true });
+  } else {
+    req[target] = result.data;
+  }
   next();
 };
 

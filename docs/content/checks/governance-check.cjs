@@ -10,6 +10,10 @@ const read = file => fs.readFileSync(path.resolve(root, file));
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const register = JSON.parse(read(process.argv[2] || 'docs/content/CONTENT_REGISTER.json'));
 const baseline = JSON.parse(read('docs/research/data/phase-0-baseline.json'));
+const topicCatalog = JSON.parse(read('server/src/modules/learning/topicCatalog.json'));
+const canonicalTopics = new Map(topicCatalog.sections.flatMap(section =>
+  section.topics.filter(topic => topic.legacyIndex !== null)
+    .map(topic => [`${section.id}#topic-${topic.legacyIndex + 1}`, topic.id])));
 const unique = (items, label) => assert.equal(new Set(items).size, items.length, `Duplicate ${label}`);
 const exists = file => assert.ok(typeof file === 'string' && fs.existsSync(path.resolve(root, file)), `Missing evidence/reference: ${file}`);
 const oneOf = (value, allowed, label) => assert.ok(allowed.includes(value), `Invalid ${label}: ${value}`);
@@ -59,6 +63,7 @@ for (const subject of baseline.notes) {
     assert.equal(row.topics.length, section.topics.length, `Topic coverage changed: ${section.id}`);
     row.topics.forEach((topic, index) => {
       assert.equal(topic.locator, `${section.id}#topic-${index + 1}`, 'Wrong audit locator');
+      assert.equal(topic.canonicalTopicId, canonicalTopics.get(topic.locator), `Wrong canonical topic ID: ${topic.locator}`);
       assert.equal(topic.name, section.topics[index].name, `Topic moved: ${topic.locator}`);
       assert.equal(topic.sha256, hash(JSON.stringify(section.topics[index])), `Stale topic snapshot: ${topic.locator}`);
       assert.ok(!topics.has(topic.locator), `Duplicate topic: ${topic.locator}`);

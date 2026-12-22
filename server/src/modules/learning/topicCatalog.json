@@ -1,0 +1,2947 @@
+{
+  "schemaVersion": 1,
+  "baselineRevision": "ce533ae13978372b8a35f4955df9b06222ce9f8b",
+  "maintenance": "Assigned IDs and legacyIndex are permanent. Update names explicitly on rename; never regenerate IDs from new titles or reorder legacy indices. New topics get a new ID and legacyIndex: null. Keep legacyChunkId frozen too; old knowledge chunks resolve through this alias after a rename or reorder.",
+  "sections": [
+    {
+      "subject": "os",
+      "id": "os-introduction",
+      "topics": [
+        {
+          "id": "os-introduction/what-an-operating-system-does",
+          "name": "What an operating system does",
+          "legacyIndex": 0,
+          "legacyChunkId": "os-introduction#what-an-operating-system-does-0"
+        },
+        {
+          "id": "os-introduction/user-mode-and-kernel-mode",
+          "name": "User mode and kernel mode",
+          "legacyIndex": 1,
+          "legacyChunkId": "os-introduction#user-mode-and-kernel-mode-1"
+        },
+        {
+          "id": "os-introduction/system-calls",
+          "name": "System calls",
+          "legacyIndex": 2,
+          "legacyChunkId": "os-introduction#system-calls-2"
+        },
+        {
+          "id": "os-introduction/system-call-against-library-function",
+          "name": "System call against library function",
+          "legacyIndex": 3,
+          "legacyChunkId": "os-introduction#system-call-against-library-function-3"
+        },
+        {
+          "id": "os-introduction/interrupts-and-traps",
+          "name": "Interrupts and traps",
+          "legacyIndex": 4,
+          "legacyChunkId": "os-introduction#interrupts-and-traps-4"
+        },
+        {
+          "id": "os-introduction/types-of-operating-systems",
+          "name": "Types of operating systems",
+          "legacyIndex": 5,
+          "legacyChunkId": "os-introduction#types-of-operating-systems-5"
+        },
+        {
+          "id": "os-introduction/kernel-designs-and-booting",
+          "name": "Kernel designs and booting",
+          "legacyIndex": 6,
+          "legacyChunkId": "os-introduction#kernel-designs-and-booting-6"
+        }
+      ]
+    },
+    {
+      "subject": "os",
+      "id": "os-processes",
+      "topics": [
+        {
+          "id": "os-processes/program-against-process",
+          "name": "Program against process",
+          "legacyIndex": 0,
+          "legacyChunkId": "os-processes#program-against-process-0"
+        },
+        {
+          "id": "os-processes/process-states",
+          "name": "Process states",
+          "legacyIndex": 1,
+          "legacyChunkId": "os-processes#process-states-1"
+        },
+        {
+          "id": "os-processes/process-control-block",
+          "name": "Process control block",
+          "legacyIndex": 2,
+          "legacyChunkId": "os-processes#process-control-block-2"
+        },
+        {
+          "id": "os-processes/context-switch",
+          "name": "Context switch",
+          "legacyIndex": 3,
+          "legacyChunkId": "os-processes#context-switch-3"
+        },
+        {
+          "id": "os-processes/creating-processes-with-fork-exec-and-wait",
+          "name": "Creating processes with fork, exec and wait",
+          "legacyIndex": 4,
+          "legacyChunkId": "os-processes#creating-processes-with-fork-exec-and-wait-4"
+        },
+        {
+          "id": "os-processes/zombie-and-orphan-processes",
+          "name": "Zombie and orphan processes",
+          "legacyIndex": 5,
+          "legacyChunkId": "os-processes#zombie-and-orphan-processes-5"
+        },
+        {
+          "id": "os-processes/copy-on-write",
+          "name": "Copy-on-write",
+          "legacyIndex": 6,
+          "legacyChunkId": "os-processes#copy-on-write-6"
+        }
+      ]
+    },
+    {
+      "subject": "os",
+      "id": "os-threads",
+      "topics": [
+        {
+          "id": "os-threads/thread-against-process",
+          "name": "Thread against process",
+          "legacyIndex": 0,
+          "legacyChunkId": "os-threads#thread-against-process-0"
+        },
+        {
+          "id": "os-threads/why-use-threads",
+          "name": "Why use threads",
+          "legacyIndex": 1,
+          "legacyChunkId": "os-threads#why-use-threads-1"
+        },
+        {
+          "id": "os-threads/user-threads-kernel-threads-and-the-models",
+          "name": "User threads, kernel threads and the models",
+          "legacyIndex": 2,
+          "legacyChunkId": "os-threads#user-threads-kernel-threads-and-the-models-2"
+        },
+        {
+          "id": "os-threads/linux-threads",
+          "name": "Linux threads",
+          "legacyIndex": 3,
+          "legacyChunkId": "os-threads#linux-threads-3"
+        },
+        {
+          "id": "os-threads/thread-pools",
+          "name": "Thread pools",
+          "legacyIndex": 4,
+          "legacyChunkId": "os-threads#thread-pools-4"
+        },
+        {
+          "id": "os-threads/thread-safety-and-shared-data",
+          "name": "Thread safety and shared data",
+          "legacyIndex": 5,
+          "legacyChunkId": "os-threads#thread-safety-and-shared-data-5"
+        },
+        {
+          "id": "os-threads/multithreading-against-multitasking",
+          "name": "Multithreading against multitasking",
+          "legacyIndex": 6,
+          "legacyChunkId": "os-threads#multithreading-against-multitasking-6"
+        }
+      ]
+    },
+    {
+      "subject": "os",
+      "id": "os-ipc",
+      "topics": [
+        {
+          "id": "os-ipc/why-processes-need-ipc-and-the-two-models",
+          "name": "Why processes need IPC, and the two models",
+          "legacyIndex": 0,
+          "legacyChunkId": "os-ipc#why-processes-need-ipc-and-the-two-models-0"
+        },
+        {
+          "id": "os-ipc/shared-memory-against-message-passing",
+          "name": "Shared memory against message passing",
+          "legacyIndex": 1,
+          "legacyChunkId": "os-ipc#shared-memory-against-message-passing-1"
+        },
+        {
+          "id": "os-ipc/producer-consumer-the-standard-ipc-example",
+          "name": "Producer-consumer, the standard IPC example",
+          "legacyIndex": 2,
+          "legacyChunkId": "os-ipc#producer-consumer-the-standard-ipc-example-2"
+        },
+        {
+          "id": "os-ipc/pipes-and-named-pipes-fifo",
+          "name": "Pipes and named pipes (FIFO)",
+          "legacyIndex": 3,
+          "legacyChunkId": "os-ipc#pipes-and-named-pipes-fifo-3"
+        },
+        {
+          "id": "os-ipc/sockets-and-signals",
+          "name": "Sockets and signals",
+          "legacyIndex": 4,
+          "legacyChunkId": "os-ipc#sockets-and-signals-4"
+        },
+        {
+          "id": "os-ipc/direct-and-indirect-communication-blocking-and-non-blocking",
+          "name": "Direct and indirect communication, blocking and non-blocking",
+          "legacyIndex": 5,
+          "legacyChunkId": "os-ipc#direct-and-indirect-communication-blocking-and-non-blocking-5"
+        }
+      ]
+    },
+    {
+      "subject": "os",
+      "id": "os-cpu-scheduling",
+      "topics": [
+        {
+          "id": "os-cpu-scheduling/criteria-preemption-and-the-dispatcher",
+          "name": "Criteria, preemption and the dispatcher",
+          "legacyIndex": 0,
+          "legacyChunkId": "os-cpu-scheduling#criteria-preemption-and-the-dispatcher-0"
+        },
+        {
+          "id": "os-cpu-scheduling/first-come-first-served-fcfs-and-the-convoy-effect",
+          "name": "First come, first served (FCFS) and the convoy effect",
+          "legacyIndex": 1,
+          "legacyChunkId": "os-cpu-scheduling#first-come-first-served-fcfs-and-the-convoy-effect-1"
+        },
+        {
+          "id": "os-cpu-scheduling/shortest-job-first-sjf-and-shortest-remaining-time-first-srtf",
+          "name": "Shortest job first (SJF) and shortest remaining time first (SRTF)",
+          "legacyIndex": 2,
+          "legacyChunkId": "os-cpu-scheduling#shortest-job-first-sjf-and-shortest-remaining-time-first-srtf-2"
+        },
+        {
+          "id": "os-cpu-scheduling/round-robin-rr-and-the-time-quantum",
+          "name": "Round robin (RR) and the time quantum",
+          "legacyIndex": 3,
+          "legacyChunkId": "os-cpu-scheduling#round-robin-rr-and-the-time-quantum-3"
+        },
+        {
+          "id": "os-cpu-scheduling/priority-scheduling-starvation-and-aging",
+          "name": "Priority scheduling, starvation and aging",
+          "legacyIndex": 4,
+          "legacyChunkId": "os-cpu-scheduling#priority-scheduling-starvation-and-aging-4"
+        },
+        {
+          "id": "os-cpu-scheduling/multilevel-queue-and-multilevel-feedback-queue",
+          "name": "Multilevel queue and multilevel feedback queue",
+          "legacyIndex": 5,
+          "legacyChunkId": "os-cpu-scheduling#multilevel-queue-and-multilevel-feedback-queue-5"
+        },
+        {
+          "id": "os-cpu-scheduling/multiprocessor-scheduling-and-linux",
+          "name": "Multiprocessor scheduling and Linux",
+          "legacyIndex": 6,
+          "legacyChunkId": "os-cpu-scheduling#multiprocessor-scheduling-and-linux-6"
+        }
+      ]
+    },
+    {
+      "subject": "os",
+      "id": "os-synchronization",
+      "topics": [
+        {
+          "id": "os-synchronization/race-condition",
+          "name": "Race condition",
+          "legacyIndex": 0,
+          "legacyChunkId": "os-synchronization#race-condition-0"
+        },
+        {
+          "id": "os-synchronization/the-critical-section-and-its-three-requirements",
+          "name": "The critical section and its three requirements",
+          "legacyIndex": 1,
+          "legacyChunkId": "os-synchronization#the-critical-section-and-its-three-requirements-1"
+        },
+        {
+          "id": "os-synchronization/peterson-s-solution",
+          "name": "Peterson's solution",
+          "legacyIndex": 2,
+          "legacyChunkId": "os-synchronization#peterson-s-solution-2"
+        },
+        {
+          "id": "os-synchronization/locks-mutex-spinlock-and-blocking-locks",
+          "name": "Locks, mutex, spinlock and blocking locks",
+          "legacyIndex": 3,
+          "legacyChunkId": "os-synchronization#locks-mutex-spinlock-and-blocking-locks-3"
+        },
+        {
+          "id": "os-synchronization/semaphores",
+          "name": "Semaphores",
+          "legacyIndex": 4,
+          "legacyChunkId": "os-synchronization#semaphores-4"
+        },
+        {
+          "id": "os-synchronization/monitors-and-condition-variables",
+          "name": "Monitors and condition variables",
+          "legacyIndex": 5,
+          "legacyChunkId": "os-synchronization#monitors-and-condition-variables-5"
+        },
+        {
+          "id": "os-synchronization/the-classic-problems",
+          "name": "The classic problems",
+          "legacyIndex": 6,
+          "legacyChunkId": "os-synchronization#the-classic-problems-6"
+        }
+      ]
+    },
+    {
+      "subject": "os",
+      "id": "os-deadlocks",
+      "topics": [
+        {
+          "id": "os-deadlocks/deadlock-and-its-four-conditions",
+          "name": "Deadlock and its four conditions",
+          "legacyIndex": 0,
+          "legacyChunkId": "os-deadlocks#deadlock-and-its-four-conditions-0"
+        },
+        {
+          "id": "os-deadlocks/resource-allocation-graph",
+          "name": "Resource-allocation graph",
+          "legacyIndex": 1,
+          "legacyChunkId": "os-deadlocks#resource-allocation-graph-1"
+        },
+        {
+          "id": "os-deadlocks/prevention-break-one-condition",
+          "name": "Prevention (break one condition)",
+          "legacyIndex": 2,
+          "legacyChunkId": "os-deadlocks#prevention-break-one-condition-2"
+        },
+        {
+          "id": "os-deadlocks/avoidance-and-the-banker-s-algorithm",
+          "name": "Avoidance and the Banker's algorithm",
+          "legacyIndex": 3,
+          "legacyChunkId": "os-deadlocks#avoidance-and-the-banker-s-algorithm-3"
+        },
+        {
+          "id": "os-deadlocks/detection-recovery-and-ignoring-the-problem",
+          "name": "Detection, recovery and ignoring the problem",
+          "legacyIndex": 4,
+          "legacyChunkId": "os-deadlocks#detection-recovery-and-ignoring-the-problem-4"
+        },
+        {
+          "id": "os-deadlocks/deadlock-starvation-and-livelock",
+          "name": "Deadlock, starvation and livelock",
+          "legacyIndex": 5,
+          "legacyChunkId": "os-deadlocks#deadlock-starvation-and-livelock-5"
+        }
+      ]
+    },
+    {
+      "subject": "os",
+      "id": "os-memory-management",
+      "topics": [
+        {
+          "id": "os-memory-management/logical-and-physical-addresses-and-the-mmu",
+          "name": "Logical and physical addresses, and the MMU",
+          "legacyIndex": 0,
+          "legacyChunkId": "os-memory-management#logical-and-physical-addresses-and-the-mmu-0"
+        },
+        {
+          "id": "os-memory-management/contiguous-allocation-first-best-and-worst-fit",
+          "name": "Contiguous allocation (first, best and worst fit)",
+          "legacyIndex": 1,
+          "legacyChunkId": "os-memory-management#contiguous-allocation-first-best-and-worst-fit-1"
+        },
+        {
+          "id": "os-memory-management/fragmentation-and-compaction",
+          "name": "Fragmentation and compaction",
+          "legacyIndex": 2,
+          "legacyChunkId": "os-memory-management#fragmentation-and-compaction-2"
+        },
+        {
+          "id": "os-memory-management/paging",
+          "name": "Paging",
+          "legacyIndex": 3,
+          "legacyChunkId": "os-memory-management#paging-3"
+        },
+        {
+          "id": "os-memory-management/the-tlb-and-effective-access-time",
+          "name": "The TLB and effective access time",
+          "legacyIndex": 4,
+          "legacyChunkId": "os-memory-management#the-tlb-and-effective-access-time-4"
+        },
+        {
+          "id": "os-memory-management/multilevel-page-tables",
+          "name": "Multilevel page tables",
+          "legacyIndex": 5,
+          "legacyChunkId": "os-memory-management#multilevel-page-tables-5"
+        },
+        {
+          "id": "os-memory-management/segmentation-and-how-it-compares-with-paging",
+          "name": "Segmentation, and how it compares with paging",
+          "legacyIndex": 6,
+          "legacyChunkId": "os-memory-management#segmentation-and-how-it-compares-with-paging-6"
+        },
+        {
+          "id": "os-memory-management/swapping",
+          "name": "Swapping",
+          "legacyIndex": 7,
+          "legacyChunkId": "os-memory-management#swapping-7"
+        }
+      ]
+    },
+    {
+      "subject": "os",
+      "id": "os-virtual-memory",
+      "topics": [
+        {
+          "id": "os-virtual-memory/virtual-memory-and-demand-paging",
+          "name": "Virtual memory and demand paging",
+          "legacyIndex": 0,
+          "legacyChunkId": "os-virtual-memory#virtual-memory-and-demand-paging-0"
+        },
+        {
+          "id": "os-virtual-memory/valid-bit-page-fault-steps-and-their-cost",
+          "name": "Valid bit, page fault steps and their cost",
+          "legacyIndex": 1,
+          "legacyChunkId": "os-virtual-memory#valid-bit-page-fault-steps-and-their-cost-1"
+        },
+        {
+          "id": "os-virtual-memory/copy-on-write",
+          "name": "Copy-on-write",
+          "legacyIndex": 2,
+          "legacyChunkId": "os-virtual-memory#copy-on-write-2"
+        },
+        {
+          "id": "os-virtual-memory/fifo-lru-and-optimal-replacement",
+          "name": "FIFO, LRU and optimal replacement",
+          "legacyIndex": 3,
+          "legacyChunkId": "os-virtual-memory#fifo-lru-and-optimal-replacement-3"
+        },
+        {
+          "id": "os-virtual-memory/belady-s-anomaly",
+          "name": "Belady's anomaly",
+          "legacyIndex": 4,
+          "legacyChunkId": "os-virtual-memory#belady-s-anomaly-4"
+        },
+        {
+          "id": "os-virtual-memory/approximating-lru-second-chance-and-clock",
+          "name": "Approximating LRU (second chance and clock)",
+          "legacyIndex": 5,
+          "legacyChunkId": "os-virtual-memory#approximating-lru-second-chance-and-clock-5"
+        },
+        {
+          "id": "os-virtual-memory/thrashing-and-the-working-set",
+          "name": "Thrashing and the working set",
+          "legacyIndex": 6,
+          "legacyChunkId": "os-virtual-memory#thrashing-and-the-working-set-6"
+        }
+      ]
+    },
+    {
+      "subject": "os",
+      "id": "os-file-systems-disk",
+      "topics": [
+        {
+          "id": "os-file-systems-disk/talking-to-devices-polling-interrupts-and-dma",
+          "name": "Talking to devices: polling, interrupts and DMA",
+          "legacyIndex": 0,
+          "legacyChunkId": "os-file-systems-disk#talking-to-devices-polling-interrupts-and-dma-0"
+        },
+        {
+          "id": "os-file-systems-disk/a-hard-disk-and-its-access-time",
+          "name": "A hard disk and its access time",
+          "legacyIndex": 1,
+          "legacyChunkId": "os-file-systems-disk#a-hard-disk-and-its-access-time-1"
+        },
+        {
+          "id": "os-file-systems-disk/disk-scheduling",
+          "name": "Disk scheduling",
+          "legacyIndex": 2,
+          "legacyChunkId": "os-file-systems-disk#disk-scheduling-2"
+        },
+        {
+          "id": "os-file-systems-disk/raid",
+          "name": "RAID",
+          "legacyIndex": 3,
+          "legacyChunkId": "os-file-systems-disk#raid-3"
+        },
+        {
+          "id": "os-file-systems-disk/files-directories-and-links",
+          "name": "Files, directories and links",
+          "legacyIndex": 4,
+          "legacyChunkId": "os-file-systems-disk#files-directories-and-links-4"
+        },
+        {
+          "id": "os-file-systems-disk/allocation-methods-and-inodes",
+          "name": "Allocation methods and inodes",
+          "legacyIndex": 5,
+          "legacyChunkId": "os-file-systems-disk#allocation-methods-and-inodes-5"
+        },
+        {
+          "id": "os-file-systems-disk/free-space-and-caching",
+          "name": "Free space and caching",
+          "legacyIndex": 6,
+          "legacyChunkId": "os-file-systems-disk#free-space-and-caching-6"
+        },
+        {
+          "id": "os-file-systems-disk/crash-consistency-and-journaling",
+          "name": "Crash consistency and journaling",
+          "legacyIndex": 7,
+          "legacyChunkId": "os-file-systems-disk#crash-consistency-and-journaling-7"
+        }
+      ]
+    },
+    {
+      "subject": "os",
+      "id": "os-linux-security-interview",
+      "topics": [
+        {
+          "id": "os-linux-security-interview/linux-files-and-permissions",
+          "name": "Linux files and permissions",
+          "legacyIndex": 0,
+          "legacyChunkId": "os-linux-security-interview#linux-files-and-permissions-0"
+        },
+        {
+          "id": "os-linux-security-interview/the-shell-kernel-space-and-user-space",
+          "name": "The shell, kernel space and user space",
+          "legacyIndex": 1,
+          "legacyChunkId": "os-linux-security-interview#the-shell-kernel-space-and-user-space-1"
+        },
+        {
+          "id": "os-linux-security-interview/security-threats-and-defences",
+          "name": "Security: threats and defences",
+          "legacyIndex": 2,
+          "legacyChunkId": "os-linux-security-interview#security-threats-and-defences-2"
+        },
+        {
+          "id": "os-linux-security-interview/protection-rings-domains-and-the-access-matrix",
+          "name": "Protection: rings, domains and the access matrix",
+          "legacyIndex": 3,
+          "legacyChunkId": "os-linux-security-interview#protection-rings-domains-and-the-access-matrix-3"
+        },
+        {
+          "id": "os-linux-security-interview/virtual-machines-and-hypervisors",
+          "name": "Virtual machines and hypervisors",
+          "legacyIndex": 4,
+          "legacyChunkId": "os-linux-security-interview#virtual-machines-and-hypervisors-4"
+        },
+        {
+          "id": "os-linux-security-interview/cross-topic-questions-where-each-answer-lives",
+          "name": "Cross-topic questions: where each answer lives",
+          "legacyIndex": 5,
+          "legacyChunkId": "os-linux-security-interview#cross-topic-questions-where-each-answer-lives-5"
+        }
+      ]
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-introduction",
+      "topics": [
+        {
+          "id": "dbms-introduction/why-a-dbms-and-not-files",
+          "name": "Why a DBMS and not files",
+          "legacyIndex": 0,
+          "legacyChunkId": "dbms-introduction#why-a-dbms-and-not-files-0"
+        },
+        {
+          "id": "dbms-introduction/data-models-and-the-relational-model",
+          "name": "Data models and the relational model",
+          "legacyIndex": 1,
+          "legacyChunkId": "dbms-introduction#data-models-and-the-relational-model-1"
+        },
+        {
+          "id": "dbms-introduction/schema-instance-and-data-independence",
+          "name": "Schema, instance and data independence",
+          "legacyIndex": 2,
+          "legacyChunkId": "dbms-introduction#schema-instance-and-data-independence-2"
+        },
+        {
+          "id": "dbms-introduction/ddl-dml-and-sql",
+          "name": "DDL, DML and SQL",
+          "legacyIndex": 3,
+          "legacyChunkId": "dbms-introduction#ddl-dml-and-sql-3"
+        },
+        {
+          "id": "dbms-introduction/what-is-inside-a-dbms",
+          "name": "What is inside a DBMS",
+          "legacyIndex": 4,
+          "legacyChunkId": "dbms-introduction#what-is-inside-a-dbms-4"
+        },
+        {
+          "id": "dbms-introduction/tiers-users-and-the-administrator",
+          "name": "Tiers, users and the administrator",
+          "legacyIndex": 5,
+          "legacyChunkId": "dbms-introduction#tiers-users-and-the-administrator-5"
+        }
+      ]
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-er-model",
+      "topics": [
+        {
+          "id": "dbms-er-model/entities-and-attributes",
+          "name": "Entities and attributes",
+          "legacyIndex": 0,
+          "legacyChunkId": "dbms-er-model#entities-and-attributes-0"
+        },
+        {
+          "id": "dbms-er-model/types-of-attributes",
+          "name": "Types of attributes",
+          "legacyIndex": 1,
+          "legacyChunkId": "dbms-er-model#types-of-attributes-1"
+        },
+        {
+          "id": "dbms-er-model/relationships-degree-and-roles",
+          "name": "Relationships, degree and roles",
+          "legacyIndex": 2,
+          "legacyChunkId": "dbms-er-model#relationships-degree-and-roles-2"
+        },
+        {
+          "id": "dbms-er-model/cardinality-and-participation",
+          "name": "Cardinality and participation",
+          "legacyIndex": 3,
+          "legacyChunkId": "dbms-er-model#cardinality-and-participation-3"
+        },
+        {
+          "id": "dbms-er-model/weak-entity-sets",
+          "name": "Weak entity sets",
+          "legacyIndex": 4,
+          "legacyChunkId": "dbms-er-model#weak-entity-sets-4"
+        },
+        {
+          "id": "dbms-er-model/keys-of-relationship-sets",
+          "name": "Keys of relationship sets",
+          "legacyIndex": 5,
+          "legacyChunkId": "dbms-er-model#keys-of-relationship-sets-5"
+        },
+        {
+          "id": "dbms-er-model/from-an-er-diagram-to-tables",
+          "name": "From an ER diagram to tables",
+          "legacyIndex": 6,
+          "legacyChunkId": "dbms-er-model#from-an-er-diagram-to-tables-6"
+        }
+      ]
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-keys-constraints",
+      "topics": [
+        {
+          "id": "dbms-keys-constraints/super-key-and-candidate-key",
+          "name": "Super key and candidate key",
+          "legacyIndex": 0,
+          "legacyChunkId": "dbms-keys-constraints#super-key-and-candidate-key-0"
+        },
+        {
+          "id": "dbms-keys-constraints/primary-key",
+          "name": "Primary key",
+          "legacyIndex": 1,
+          "legacyChunkId": "dbms-keys-constraints#primary-key-1"
+        },
+        {
+          "id": "dbms-keys-constraints/unique-key-and-null",
+          "name": "Unique key and NULL",
+          "legacyIndex": 2,
+          "legacyChunkId": "dbms-keys-constraints#unique-key-and-null-2"
+        },
+        {
+          "id": "dbms-keys-constraints/alternate-key-and-composite-key",
+          "name": "Alternate key and composite key",
+          "legacyIndex": 3,
+          "legacyChunkId": "dbms-keys-constraints#alternate-key-and-composite-key-3"
+        },
+        {
+          "id": "dbms-keys-constraints/foreign-key-and-referential-integrity",
+          "name": "Foreign key and referential integrity",
+          "legacyIndex": 4,
+          "legacyChunkId": "dbms-keys-constraints#foreign-key-and-referential-integrity-4"
+        },
+        {
+          "id": "dbms-keys-constraints/what-happens-on-delete",
+          "name": "What happens on delete",
+          "legacyIndex": 5,
+          "legacyChunkId": "dbms-keys-constraints#what-happens-on-delete-5"
+        },
+        {
+          "id": "dbms-keys-constraints/not-null-and-check",
+          "name": "NOT NULL and CHECK",
+          "legacyIndex": 6,
+          "legacyChunkId": "dbms-keys-constraints#not-null-and-check-6"
+        }
+      ]
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-functional-dependency",
+      "topics": [
+        {
+          "id": "dbms-functional-dependency/what-a-functional-dependency-is",
+          "name": "What a functional dependency is",
+          "legacyIndex": 0,
+          "legacyChunkId": "dbms-functional-dependency#what-a-functional-dependency-is-0"
+        },
+        {
+          "id": "dbms-functional-dependency/trivial-and-non-trivial-dependencies",
+          "name": "Trivial and non-trivial dependencies",
+          "legacyIndex": 1,
+          "legacyChunkId": "dbms-functional-dependency#trivial-and-non-trivial-dependencies-1"
+        },
+        {
+          "id": "dbms-functional-dependency/a-dependency-is-a-rule-not-a-pattern-in-the-data",
+          "name": "A dependency is a rule, not a pattern in the data",
+          "legacyIndex": 2,
+          "legacyChunkId": "dbms-functional-dependency#a-dependency-is-a-rule-not-a-pattern-in-the-data-2"
+        },
+        {
+          "id": "dbms-functional-dependency/keys-written-as-dependencies",
+          "name": "Keys written as dependencies",
+          "legacyIndex": 3,
+          "legacyChunkId": "dbms-functional-dependency#keys-written-as-dependencies-3"
+        },
+        {
+          "id": "dbms-functional-dependency/armstrong-s-axioms",
+          "name": "Armstrong's axioms",
+          "legacyIndex": 4,
+          "legacyChunkId": "dbms-functional-dependency#armstrong-s-axioms-4"
+        },
+        {
+          "id": "dbms-functional-dependency/attribute-closure",
+          "name": "Attribute closure",
+          "legacyIndex": 5,
+          "legacyChunkId": "dbms-functional-dependency#attribute-closure-5"
+        },
+        {
+          "id": "dbms-functional-dependency/canonical-cover",
+          "name": "Canonical cover",
+          "legacyIndex": 6,
+          "legacyChunkId": "dbms-functional-dependency#canonical-cover-6"
+        }
+      ]
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-normalization",
+      "topics": [
+        {
+          "id": "dbms-normalization/why-normalize-the-three-anomalies",
+          "name": "Why normalize: the three anomalies",
+          "legacyIndex": 0,
+          "legacyChunkId": "dbms-normalization#why-normalize-the-three-anomalies-0"
+        },
+        {
+          "id": "dbms-normalization/first-normal-form-1nf",
+          "name": "First normal form (1NF)",
+          "legacyIndex": 1,
+          "legacyChunkId": "dbms-normalization#first-normal-form-1nf-1"
+        },
+        {
+          "id": "dbms-normalization/second-normal-form-2nf",
+          "name": "Second normal form (2NF)",
+          "legacyIndex": 2,
+          "legacyChunkId": "dbms-normalization#second-normal-form-2nf-2"
+        },
+        {
+          "id": "dbms-normalization/third-normal-form-3nf",
+          "name": "Third normal form (3NF)",
+          "legacyIndex": 3,
+          "legacyChunkId": "dbms-normalization#third-normal-form-3nf-3"
+        },
+        {
+          "id": "dbms-normalization/boyce-codd-normal-form-bcnf",
+          "name": "Boyce-Codd normal form (BCNF)",
+          "legacyIndex": 4,
+          "legacyChunkId": "dbms-normalization#boyce-codd-normal-form-bcnf-4"
+        },
+        {
+          "id": "dbms-normalization/a-split-must-be-lossless",
+          "name": "A split must be lossless",
+          "legacyIndex": 5,
+          "legacyChunkId": "dbms-normalization#a-split-must-be-lossless-5"
+        },
+        {
+          "id": "dbms-normalization/dependency-preservation-and-the-bcnf-trade-off",
+          "name": "Dependency preservation and the BCNF trade-off",
+          "legacyIndex": 6,
+          "legacyChunkId": "dbms-normalization#dependency-preservation-and-the-bcnf-trade-off-6"
+        }
+      ]
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-transactions",
+      "topics": [
+        {
+          "id": "dbms-transactions/what-a-transaction-is",
+          "name": "What a transaction is",
+          "legacyIndex": 0,
+          "legacyChunkId": "dbms-transactions#what-a-transaction-is-0"
+        },
+        {
+          "id": "dbms-transactions/atomicity-and-durability",
+          "name": "Atomicity and durability",
+          "legacyIndex": 1,
+          "legacyChunkId": "dbms-transactions#atomicity-and-durability-1"
+        },
+        {
+          "id": "dbms-transactions/consistency-and-isolation",
+          "name": "Consistency and isolation",
+          "legacyIndex": 2,
+          "legacyChunkId": "dbms-transactions#consistency-and-isolation-2"
+        },
+        {
+          "id": "dbms-transactions/transaction-states",
+          "name": "Transaction states",
+          "legacyIndex": 3,
+          "legacyChunkId": "dbms-transactions#transaction-states-3"
+        },
+        {
+          "id": "dbms-transactions/schedules-and-conflict-serializability",
+          "name": "Schedules and conflict serializability",
+          "legacyIndex": 4,
+          "legacyChunkId": "dbms-transactions#schedules-and-conflict-serializability-4"
+        },
+        {
+          "id": "dbms-transactions/recoverable-and-cascadeless-schedules",
+          "name": "Recoverable and cascadeless schedules",
+          "legacyIndex": 5,
+          "legacyChunkId": "dbms-transactions#recoverable-and-cascadeless-schedules-5"
+        }
+      ]
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-concurrency-control",
+      "topics": [
+        {
+          "id": "dbms-concurrency-control/the-problem-lost-updates",
+          "name": "The problem: lost updates",
+          "legacyIndex": 0,
+          "legacyChunkId": "dbms-concurrency-control#the-problem-lost-updates-0"
+        },
+        {
+          "id": "dbms-concurrency-control/locks-shared-and-exclusive",
+          "name": "Locks: shared and exclusive",
+          "legacyIndex": 1,
+          "legacyChunkId": "dbms-concurrency-control#locks-shared-and-exclusive-1"
+        },
+        {
+          "id": "dbms-concurrency-control/two-phase-locking-2pl",
+          "name": "Two-phase locking (2PL)",
+          "legacyIndex": 2,
+          "legacyChunkId": "dbms-concurrency-control#two-phase-locking-2pl-2"
+        },
+        {
+          "id": "dbms-concurrency-control/deadlock",
+          "name": "Deadlock",
+          "legacyIndex": 3,
+          "legacyChunkId": "dbms-concurrency-control#deadlock-3"
+        },
+        {
+          "id": "dbms-concurrency-control/isolation-levels-and-read-problems",
+          "name": "Isolation levels and read problems",
+          "legacyIndex": 4,
+          "legacyChunkId": "dbms-concurrency-control#isolation-levels-and-read-problems-4"
+        },
+        {
+          "id": "dbms-concurrency-control/multiversion-concurrency-mvcc-and-snapshot-isolation",
+          "name": "Multiversion concurrency (MVCC) and snapshot isolation",
+          "legacyIndex": 5,
+          "legacyChunkId": "dbms-concurrency-control#multiversion-concurrency-mvcc-and-snapshot-isolation-5"
+        },
+        {
+          "id": "dbms-concurrency-control/phantoms-gap-locks-and-locking-granularity",
+          "name": "Phantoms, gap locks and locking granularity",
+          "legacyIndex": 6,
+          "legacyChunkId": "dbms-concurrency-control#phantoms-gap-locks-and-locking-granularity-6"
+        }
+      ]
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-indexing-file-organization",
+      "topics": [
+        {
+          "id": "dbms-indexing-file-organization/what-an-index-is-and-what-it-costs",
+          "name": "What an index is and what it costs",
+          "legacyIndex": 0,
+          "legacyChunkId": "dbms-indexing-file-organization#what-an-index-is-and-what-it-costs-0"
+        },
+        {
+          "id": "dbms-indexing-file-organization/b-tree",
+          "name": "B+ tree",
+          "legacyIndex": 1,
+          "legacyChunkId": "dbms-indexing-file-organization#b-tree-1"
+        },
+        {
+          "id": "dbms-indexing-file-organization/range-queries-and-which-searches-an-index-helps",
+          "name": "Range queries and which searches an index helps",
+          "legacyIndex": 2,
+          "legacyChunkId": "dbms-indexing-file-organization#range-queries-and-which-searches-an-index-helps-2"
+        },
+        {
+          "id": "dbms-indexing-file-organization/clustered-and-secondary-indexes",
+          "name": "Clustered and secondary indexes",
+          "legacyIndex": 3,
+          "legacyChunkId": "dbms-indexing-file-organization#clustered-and-secondary-indexes-3"
+        },
+        {
+          "id": "dbms-indexing-file-organization/composite-multi-column-indexes",
+          "name": "Composite (multi-column) indexes",
+          "legacyIndex": 4,
+          "legacyChunkId": "dbms-indexing-file-organization#composite-multi-column-indexes-4"
+        },
+        {
+          "id": "dbms-indexing-file-organization/hash-index-and-hashing",
+          "name": "Hash index and hashing",
+          "legacyIndex": 5,
+          "legacyChunkId": "dbms-indexing-file-organization#hash-index-and-hashing-5"
+        },
+        {
+          "id": "dbms-indexing-file-organization/how-rows-are-stored-file-organization",
+          "name": "How rows are stored: file organization",
+          "legacyIndex": 6,
+          "legacyChunkId": "dbms-indexing-file-organization#how-rows-are-stored-file-organization-6"
+        }
+      ]
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-sql",
+      "topics": [
+        {
+          "id": "dbms-sql/what-order-a-query-runs-in",
+          "name": "What order a query runs in",
+          "legacyIndex": 0,
+          "legacyChunkId": "dbms-sql#what-order-a-query-runs-in-0"
+        },
+        {
+          "id": "dbms-sql/null-and-three-valued-logic",
+          "name": "NULL and three-valued logic",
+          "legacyIndex": 1,
+          "legacyChunkId": "dbms-sql#null-and-three-valued-logic-1"
+        },
+        {
+          "id": "dbms-sql/joins",
+          "name": "Joins",
+          "legacyIndex": 2,
+          "legacyChunkId": "dbms-sql#joins-2"
+        },
+        {
+          "id": "dbms-sql/group-by-and-having",
+          "name": "GROUP BY and HAVING",
+          "legacyIndex": 3,
+          "legacyChunkId": "dbms-sql#group-by-and-having-3"
+        },
+        {
+          "id": "dbms-sql/subqueries",
+          "name": "Subqueries",
+          "legacyIndex": 4,
+          "legacyChunkId": "dbms-sql#subqueries-4"
+        },
+        {
+          "id": "dbms-sql/union-intersect-and-except",
+          "name": "UNION, INTERSECT and EXCEPT",
+          "legacyIndex": 5,
+          "legacyChunkId": "dbms-sql#union-intersect-and-except-5"
+        },
+        {
+          "id": "dbms-sql/window-functions",
+          "name": "Window functions",
+          "legacyIndex": 6,
+          "legacyChunkId": "dbms-sql#window-functions-6"
+        },
+        {
+          "id": "dbms-sql/views-and-ctes",
+          "name": "Views and CTEs",
+          "legacyIndex": 7,
+          "legacyChunkId": "dbms-sql#views-and-ctes-7"
+        }
+      ]
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-advanced-concepts",
+      "topics": [
+        {
+          "id": "dbms-advanced-concepts/how-a-query-is-optimized",
+          "name": "How a query is optimized",
+          "legacyIndex": 0,
+          "legacyChunkId": "dbms-advanced-concepts#how-a-query-is-optimized-0"
+        },
+        {
+          "id": "dbms-advanced-concepts/reading-a-query-plan-with-explain",
+          "name": "Reading a query plan with EXPLAIN",
+          "legacyIndex": 1,
+          "legacyChunkId": "dbms-advanced-concepts#reading-a-query-plan-with-explain-1"
+        },
+        {
+          "id": "dbms-advanced-concepts/join-algorithms",
+          "name": "Join algorithms",
+          "legacyIndex": 2,
+          "legacyChunkId": "dbms-advanced-concepts#join-algorithms-2"
+        },
+        {
+          "id": "dbms-advanced-concepts/replication",
+          "name": "Replication",
+          "legacyIndex": 3,
+          "legacyChunkId": "dbms-advanced-concepts#replication-3"
+        },
+        {
+          "id": "dbms-advanced-concepts/partitioning-and-sharding",
+          "name": "Partitioning and sharding",
+          "legacyIndex": 4,
+          "legacyChunkId": "dbms-advanced-concepts#partitioning-and-sharding-4"
+        },
+        {
+          "id": "dbms-advanced-concepts/the-cap-theorem",
+          "name": "The CAP theorem",
+          "legacyIndex": 5,
+          "legacyChunkId": "dbms-advanced-concepts#the-cap-theorem-5"
+        }
+      ]
+    },
+    {
+      "subject": "cn",
+      "id": "cn-basics",
+      "topics": [
+        {
+          "id": "cn-basics/node-link-and-protocol",
+          "name": "Node, link and protocol",
+          "legacyIndex": 0,
+          "legacyChunkId": "cn-basics#node-link-and-protocol-0"
+        },
+        {
+          "id": "cn-basics/topologies",
+          "name": "Topologies",
+          "legacyIndex": 1,
+          "legacyChunkId": "cn-basics#topologies-1"
+        },
+        {
+          "id": "cn-basics/types-of-networks-by-size",
+          "name": "Types of networks by size",
+          "legacyIndex": 2,
+          "legacyChunkId": "cn-basics#types-of-networks-by-size-2"
+        },
+        {
+          "id": "cn-basics/intranet-extranet-and-vpn",
+          "name": "Intranet, extranet and VPN",
+          "legacyIndex": 3,
+          "legacyChunkId": "cn-basics#intranet-extranet-and-vpn-3"
+        },
+        {
+          "id": "cn-basics/unicast-broadcast-multicast-and-anycast",
+          "name": "Unicast, broadcast, multicast and anycast",
+          "legacyIndex": 4,
+          "legacyChunkId": "cn-basics#unicast-broadcast-multicast-and-anycast-4"
+        }
+      ]
+    },
+    {
+      "subject": "cn",
+      "id": "cn-osi-tcpip-models",
+      "topics": [
+        {
+          "id": "cn-osi-tcpip-models/why-layers",
+          "name": "Why layers",
+          "legacyIndex": 0,
+          "legacyChunkId": "cn-osi-tcpip-models#why-layers-0"
+        },
+        {
+          "id": "cn-osi-tcpip-models/the-seven-osi-layers",
+          "name": "The seven OSI layers",
+          "legacyIndex": 1,
+          "legacyChunkId": "cn-osi-tcpip-models#the-seven-osi-layers-1"
+        },
+        {
+          "id": "cn-osi-tcpip-models/the-four-tcp-ip-layers",
+          "name": "The four TCP/IP layers",
+          "legacyIndex": 2,
+          "legacyChunkId": "cn-osi-tcpip-models#the-four-tcp-ip-layers-2"
+        },
+        {
+          "id": "cn-osi-tcpip-models/encapsulation",
+          "name": "Encapsulation",
+          "legacyIndex": 3,
+          "legacyChunkId": "cn-osi-tcpip-models#encapsulation-3"
+        },
+        {
+          "id": "cn-osi-tcpip-models/where-devices-and-protocols-sit",
+          "name": "Where devices and protocols sit",
+          "legacyIndex": 4,
+          "legacyChunkId": "cn-osi-tcpip-models#where-devices-and-protocols-sit-4"
+        }
+      ]
+    },
+    {
+      "subject": "cn",
+      "id": "cn-ip-addressing",
+      "topics": [
+        {
+          "id": "cn-ip-addressing/ipv4-and-ipv6",
+          "name": "IPv4 and IPv6",
+          "legacyIndex": 0,
+          "legacyChunkId": "cn-ip-addressing#ipv4-and-ipv6-0"
+        },
+        {
+          "id": "cn-ip-addressing/private-public-and-special-addresses",
+          "name": "Private, public and special addresses",
+          "legacyIndex": 1,
+          "legacyChunkId": "cn-ip-addressing#private-public-and-special-addresses-1"
+        },
+        {
+          "id": "cn-ip-addressing/nat",
+          "name": "NAT",
+          "legacyIndex": 2,
+          "legacyChunkId": "cn-ip-addressing#nat-2"
+        },
+        {
+          "id": "cn-ip-addressing/dhcp",
+          "name": "DHCP",
+          "legacyIndex": 3,
+          "legacyChunkId": "cn-ip-addressing#dhcp-3"
+        },
+        {
+          "id": "cn-ip-addressing/arp-and-icmp",
+          "name": "ARP and ICMP",
+          "legacyIndex": 4,
+          "legacyChunkId": "cn-ip-addressing#arp-and-icmp-4"
+        },
+        {
+          "id": "cn-ip-addressing/ipv4-header-and-fragmentation",
+          "name": "IPv4 header and fragmentation",
+          "legacyIndex": 5,
+          "legacyChunkId": "cn-ip-addressing#ipv4-header-and-fragmentation-5"
+        }
+      ]
+    },
+    {
+      "subject": "cn",
+      "id": "cn-subnetting",
+      "topics": [
+        {
+          "id": "cn-subnetting/what-a-prefix-means",
+          "name": "What a prefix means",
+          "legacyIndex": 0,
+          "legacyChunkId": "cn-subnetting#what-a-prefix-means-0"
+        },
+        {
+          "id": "cn-subnetting/mask-network-broadcast-and-host-count",
+          "name": "Mask, network, broadcast and host count",
+          "legacyIndex": 1,
+          "legacyChunkId": "cn-subnetting#mask-network-broadcast-and-host-count-1"
+        },
+        {
+          "id": "cn-subnetting/finding-the-subnet-of-an-address",
+          "name": "Finding the subnet of an address",
+          "legacyIndex": 2,
+          "legacyChunkId": "cn-subnetting#finding-the-subnet-of-an-address-2"
+        },
+        {
+          "id": "cn-subnetting/splitting-a-network",
+          "name": "Splitting a network",
+          "legacyIndex": 3,
+          "legacyChunkId": "cn-subnetting#splitting-a-network-3"
+        },
+        {
+          "id": "cn-subnetting/route-aggregation",
+          "name": "Route aggregation",
+          "legacyIndex": 4,
+          "legacyChunkId": "cn-subnetting#route-aggregation-4"
+        },
+        {
+          "id": "cn-subnetting/why-subnet-at-all",
+          "name": "Why subnet at all",
+          "legacyIndex": 5,
+          "legacyChunkId": "cn-subnetting#why-subnet-at-all-5"
+        }
+      ]
+    },
+    {
+      "subject": "cn",
+      "id": "cn-transport-layer",
+      "topics": [
+        {
+          "id": "cn-transport-layer/ports-and-sockets",
+          "name": "Ports and sockets",
+          "legacyIndex": 0,
+          "legacyChunkId": "cn-transport-layer#ports-and-sockets-0"
+        },
+        {
+          "id": "cn-transport-layer/tcp-against-udp",
+          "name": "TCP against UDP",
+          "legacyIndex": 1,
+          "legacyChunkId": "cn-transport-layer#tcp-against-udp-1"
+        },
+        {
+          "id": "cn-transport-layer/three-way-handshake",
+          "name": "Three-way handshake",
+          "legacyIndex": 2,
+          "legacyChunkId": "cn-transport-layer#three-way-handshake-2"
+        },
+        {
+          "id": "cn-transport-layer/closing-a-connection",
+          "name": "Closing a connection",
+          "legacyIndex": 3,
+          "legacyChunkId": "cn-transport-layer#closing-a-connection-3"
+        },
+        {
+          "id": "cn-transport-layer/reliability-timeout-and-fast-retransmit",
+          "name": "Reliability, timeout and fast retransmit",
+          "legacyIndex": 4,
+          "legacyChunkId": "cn-transport-layer#reliability-timeout-and-fast-retransmit-4"
+        },
+        {
+          "id": "cn-transport-layer/flow-control-and-congestion-control",
+          "name": "Flow control and congestion control",
+          "legacyIndex": 5,
+          "legacyChunkId": "cn-transport-layer#flow-control-and-congestion-control-5"
+        }
+      ]
+    },
+    {
+      "subject": "cn",
+      "id": "cn-http-https-tls",
+      "topics": [
+        {
+          "id": "cn-http-https-tls/request-response-and-statelessness",
+          "name": "Request, response and statelessness",
+          "legacyIndex": 0,
+          "legacyChunkId": "cn-http-https-tls#request-response-and-statelessness-0"
+        },
+        {
+          "id": "cn-http-https-tls/methods-safe-and-idempotent",
+          "name": "Methods: safe and idempotent",
+          "legacyIndex": 1,
+          "legacyChunkId": "cn-http-https-tls#methods-safe-and-idempotent-1"
+        },
+        {
+          "id": "cn-http-https-tls/status-codes",
+          "name": "Status codes",
+          "legacyIndex": 2,
+          "legacyChunkId": "cn-http-https-tls#status-codes-2"
+        },
+        {
+          "id": "cn-http-https-tls/cookies-and-sessions",
+          "name": "Cookies and sessions",
+          "legacyIndex": 3,
+          "legacyChunkId": "cn-http-https-tls#cookies-and-sessions-3"
+        },
+        {
+          "id": "cn-http-https-tls/caching",
+          "name": "Caching",
+          "legacyIndex": 4,
+          "legacyChunkId": "cn-http-https-tls#caching-4"
+        },
+        {
+          "id": "cn-http-https-tls/https-and-tls",
+          "name": "HTTPS and TLS",
+          "legacyIndex": 5,
+          "legacyChunkId": "cn-http-https-tls#https-and-tls-5"
+        },
+        {
+          "id": "cn-http-https-tls/http-1-1-http-2-and-http-3",
+          "name": "HTTP/1.1, HTTP/2 and HTTP/3",
+          "legacyIndex": 6,
+          "legacyChunkId": "cn-http-https-tls#http-1-1-http-2-and-http-3-6"
+        },
+        {
+          "id": "cn-http-https-tls/websocket",
+          "name": "WebSocket",
+          "legacyIndex": 7,
+          "legacyChunkId": "cn-http-https-tls#websocket-7"
+        }
+      ]
+    },
+    {
+      "subject": "cn",
+      "id": "cn-dns-email",
+      "topics": [
+        {
+          "id": "cn-dns-email/what-dns-is",
+          "name": "What DNS is",
+          "legacyIndex": 0,
+          "legacyChunkId": "cn-dns-email#what-dns-is-0"
+        },
+        {
+          "id": "cn-dns-email/how-a-lookup-works",
+          "name": "How a lookup works",
+          "legacyIndex": 1,
+          "legacyChunkId": "cn-dns-email#how-a-lookup-works-1"
+        },
+        {
+          "id": "cn-dns-email/record-types",
+          "name": "Record types",
+          "legacyIndex": 2,
+          "legacyChunkId": "cn-dns-email#record-types-2"
+        },
+        {
+          "id": "cn-dns-email/caching-and-ttl",
+          "name": "Caching and TTL",
+          "legacyIndex": 3,
+          "legacyChunkId": "cn-dns-email#caching-and-ttl-3"
+        },
+        {
+          "id": "cn-dns-email/dns-transport",
+          "name": "DNS transport",
+          "legacyIndex": 4,
+          "legacyChunkId": "cn-dns-email#dns-transport-4"
+        },
+        {
+          "id": "cn-dns-email/email-smtp-pop3-and-imap",
+          "name": "Email: SMTP, POP3 and IMAP",
+          "legacyIndex": 5,
+          "legacyChunkId": "cn-dns-email#email-smtp-pop3-and-imap-5"
+        },
+        {
+          "id": "cn-dns-email/ftp-and-ssh",
+          "name": "FTP and SSH",
+          "legacyIndex": 6,
+          "legacyChunkId": "cn-dns-email#ftp-and-ssh-6"
+        }
+      ]
+    },
+    {
+      "subject": "cn",
+      "id": "cn-devices-routing-security",
+      "topics": [
+        {
+          "id": "cn-devices-routing-security/hub-switch-and-router",
+          "name": "Hub, switch and router",
+          "legacyIndex": 0,
+          "legacyChunkId": "cn-devices-routing-security#hub-switch-and-router-0"
+        },
+        {
+          "id": "cn-devices-routing-security/router-against-gateway",
+          "name": "Router against gateway",
+          "legacyIndex": 1,
+          "legacyChunkId": "cn-devices-routing-security#router-against-gateway-1"
+        },
+        {
+          "id": "cn-devices-routing-security/routing-protocols",
+          "name": "Routing protocols",
+          "legacyIndex": 2,
+          "legacyChunkId": "cn-devices-routing-security#routing-protocols-2"
+        },
+        {
+          "id": "cn-devices-routing-security/firewalls",
+          "name": "Firewalls",
+          "legacyIndex": 3,
+          "legacyChunkId": "cn-devices-routing-security#firewalls-3"
+        },
+        {
+          "id": "cn-devices-routing-security/proxies",
+          "name": "Proxies",
+          "legacyIndex": 4,
+          "legacyChunkId": "cn-devices-routing-security#proxies-4"
+        },
+        {
+          "id": "cn-devices-routing-security/common-attacks",
+          "name": "Common attacks",
+          "legacyIndex": 5,
+          "legacyChunkId": "cn-devices-routing-security#common-attacks-5"
+        }
+      ]
+    },
+    {
+      "subject": "cn",
+      "id": "cn-key-flows",
+      "topics": [
+        {
+          "id": "cn-key-flows/step-1-the-browser-checks-its-caches",
+          "name": "Step 1: the browser checks its caches",
+          "legacyIndex": 0,
+          "legacyChunkId": "cn-key-flows#step-1-the-browser-checks-its-caches-0"
+        },
+        {
+          "id": "cn-key-flows/step-2-dns-lookup",
+          "name": "Step 2: DNS lookup",
+          "legacyIndex": 1,
+          "legacyChunkId": "cn-key-flows#step-2-dns-lookup-1"
+        },
+        {
+          "id": "cn-key-flows/step-3-tcp-connection-http-1-1-and-http-2",
+          "name": "Step 3: TCP connection (HTTP/1.1 and HTTP/2)",
+          "legacyIndex": 2,
+          "legacyChunkId": "cn-key-flows#step-3-tcp-connection-http-1-1-and-http-2-2"
+        },
+        {
+          "id": "cn-key-flows/step-4-tls-handshake-for-https",
+          "name": "Step 4: TLS handshake for HTTPS",
+          "legacyIndex": 3,
+          "legacyChunkId": "cn-key-flows#step-4-tls-handshake-for-https-3"
+        },
+        {
+          "id": "cn-key-flows/step-5-http-request-and-response",
+          "name": "Step 5: HTTP request and response",
+          "legacyIndex": 4,
+          "legacyChunkId": "cn-key-flows#step-5-http-request-and-response-4"
+        },
+        {
+          "id": "cn-key-flows/step-6-rendering",
+          "name": "Step 6: rendering",
+          "legacyIndex": 5,
+          "legacyChunkId": "cn-key-flows#step-6-rendering-5"
+        }
+      ]
+    },
+    {
+      "subject": "cn",
+      "id": "cn-system-design-concepts",
+      "topics": [
+        {
+          "id": "cn-system-design-concepts/load-balancer",
+          "name": "Load balancer",
+          "legacyIndex": 0,
+          "legacyChunkId": "cn-system-design-concepts#load-balancer-0"
+        },
+        {
+          "id": "cn-system-design-concepts/layer-4-and-layer-7-balancing",
+          "name": "Layer 4 and layer 7 balancing",
+          "legacyIndex": 1,
+          "legacyChunkId": "cn-system-design-concepts#layer-4-and-layer-7-balancing-1"
+        },
+        {
+          "id": "cn-system-design-concepts/reverse-proxy",
+          "name": "Reverse proxy",
+          "legacyIndex": 2,
+          "legacyChunkId": "cn-system-design-concepts#reverse-proxy-2"
+        },
+        {
+          "id": "cn-system-design-concepts/cdn",
+          "name": "CDN",
+          "legacyIndex": 3,
+          "legacyChunkId": "cn-system-design-concepts#cdn-3"
+        },
+        {
+          "id": "cn-system-design-concepts/caching-layers",
+          "name": "Caching layers",
+          "legacyIndex": 4,
+          "legacyChunkId": "cn-system-design-concepts#caching-layers-4"
+        },
+        {
+          "id": "cn-system-design-concepts/putting-it-together",
+          "name": "Putting it together",
+          "legacyIndex": 5,
+          "legacyChunkId": "cn-system-design-concepts#putting-it-together-5"
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-basics",
+      "topics": [
+        {
+          "id": "oops-basics/class-and-object",
+          "name": "Class and object",
+          "legacyIndex": 0,
+          "legacyChunkId": "oops-basics#class-and-object-0"
+        },
+        {
+          "id": "oops-basics/creating-objects-with-new-and-reference-variables",
+          "name": "Creating objects with new, and reference variables",
+          "legacyIndex": 1,
+          "legacyChunkId": "oops-basics#creating-objects-with-new-and-reference-variables-1"
+        },
+        {
+          "id": "oops-basics/access-modifiers",
+          "name": "Access modifiers",
+          "legacyIndex": 2,
+          "legacyChunkId": "oops-basics#access-modifiers-2"
+        },
+        {
+          "id": "oops-basics/encapsulation-getters-and-setters",
+          "name": "Encapsulation, getters and setters",
+          "legacyIndex": 3,
+          "legacyChunkId": "oops-basics#encapsulation-getters-and-setters-3"
+        },
+        {
+          "id": "oops-basics/the-this-keyword",
+          "name": "The this keyword",
+          "legacyIndex": 4,
+          "legacyChunkId": "oops-basics#the-this-keyword-4"
+        },
+        {
+          "id": "oops-basics/null-and-nullpointerexception",
+          "name": "null and NullPointerException",
+          "legacyIndex": 5,
+          "legacyChunkId": "oops-basics#null-and-nullpointerexception-5"
+        },
+        {
+          "id": "oops-basics/packages",
+          "name": "Packages",
+          "legacyIndex": 6,
+          "legacyChunkId": "oops-basics#packages-6"
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-pillars",
+      "topics": [
+        {
+          "id": "oops-pillars/the-four-pillars",
+          "name": "The four pillars",
+          "legacyIndex": 0,
+          "legacyChunkId": "oops-pillars#the-four-pillars-0"
+        },
+        {
+          "id": "oops-pillars/inheritance-with-extends-and-object-at-the-top",
+          "name": "Inheritance with extends, and Object at the top",
+          "legacyIndex": 1,
+          "legacyChunkId": "oops-pillars#inheritance-with-extends-and-object-at-the-top-1"
+        },
+        {
+          "id": "oops-pillars/what-a-subclass-receives",
+          "name": "What a subclass receives",
+          "legacyIndex": 2,
+          "legacyChunkId": "oops-pillars#what-a-subclass-receives-2"
+        },
+        {
+          "id": "oops-pillars/the-super-keyword",
+          "name": "The super keyword",
+          "legacyIndex": 3,
+          "legacyChunkId": "oops-pillars#the-super-keyword-3"
+        },
+        {
+          "id": "oops-pillars/overriding-and-override",
+          "name": "Overriding and @Override",
+          "legacyIndex": 4,
+          "legacyChunkId": "oops-pillars#overriding-and-override-4"
+        },
+        {
+          "id": "oops-pillars/stopping-inheritance-with-final",
+          "name": "Stopping inheritance with final",
+          "legacyIndex": 5,
+          "legacyChunkId": "oops-pillars#stopping-inheritance-with-final-5"
+        },
+        {
+          "id": "oops-pillars/types-of-inheritance-multiple-inheritance-and-the-diamond-problem",
+          "name": "Types of inheritance, multiple inheritance and the diamond problem",
+          "legacyIndex": 6,
+          "legacyChunkId": "oops-pillars#types-of-inheritance-multiple-inheritance-and-the-diamond-problem-6"
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-polymorphism",
+      "topics": [
+        {
+          "id": "oops-polymorphism/overloading-chosen-at-compile-time",
+          "name": "Overloading, chosen at compile time",
+          "legacyIndex": 0,
+          "legacyChunkId": "oops-polymorphism#overloading-chosen-at-compile-time-0"
+        },
+        {
+          "id": "oops-polymorphism/overriding-and-its-rules",
+          "name": "Overriding and its rules",
+          "legacyIndex": 1,
+          "legacyChunkId": "oops-polymorphism#overriding-and-its-rules-1"
+        },
+        {
+          "id": "oops-polymorphism/dynamic-method-dispatch-and-hidden-fields",
+          "name": "Dynamic method dispatch and hidden fields",
+          "legacyIndex": 2,
+          "legacyChunkId": "oops-polymorphism#dynamic-method-dispatch-and-hidden-fields-2"
+        },
+        {
+          "id": "oops-polymorphism/static-methods-are-hidden-not-overridden",
+          "name": "Static methods are hidden, not overridden",
+          "legacyIndex": 3,
+          "legacyChunkId": "oops-polymorphism#static-methods-are-hidden-not-overridden-3"
+        },
+        {
+          "id": "oops-polymorphism/upcasting-downcasting-and-classcastexception",
+          "name": "Upcasting, downcasting and ClassCastException",
+          "legacyIndex": 4,
+          "legacyChunkId": "oops-polymorphism#upcasting-downcasting-and-classcastexception-4"
+        },
+        {
+          "id": "oops-polymorphism/overload-resolution-surprises",
+          "name": "Overload resolution surprises",
+          "legacyIndex": 5,
+          "legacyChunkId": "oops-polymorphism#overload-resolution-surprises-5"
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-abstraction",
+      "topics": [
+        {
+          "id": "oops-abstraction/abstraction-as-a-contract",
+          "name": "Abstraction as a contract",
+          "legacyIndex": 0,
+          "legacyChunkId": "oops-abstraction#abstraction-as-a-contract-0"
+        },
+        {
+          "id": "oops-abstraction/abstract-classes",
+          "name": "Abstract classes",
+          "legacyIndex": 1,
+          "legacyChunkId": "oops-abstraction#abstract-classes-1"
+        },
+        {
+          "id": "oops-abstraction/interfaces",
+          "name": "Interfaces",
+          "legacyIndex": 2,
+          "legacyChunkId": "oops-abstraction#interfaces-2"
+        },
+        {
+          "id": "oops-abstraction/one-parent-class-many-interfaces",
+          "name": "One parent class, many interfaces",
+          "legacyIndex": 3,
+          "legacyChunkId": "oops-abstraction#one-parent-class-many-interfaces-3"
+        },
+        {
+          "id": "oops-abstraction/abstract-class-or-interface",
+          "name": "Abstract class or interface",
+          "legacyIndex": 4,
+          "legacyChunkId": "oops-abstraction#abstract-class-or-interface-4"
+        },
+        {
+          "id": "oops-abstraction/when-two-default-methods-clash",
+          "name": "When two default methods clash",
+          "legacyIndex": 5,
+          "legacyChunkId": "oops-abstraction#when-two-default-methods-clash-5"
+        },
+        {
+          "id": "oops-abstraction/functional-interface",
+          "name": "Functional interface",
+          "legacyIndex": 6,
+          "legacyChunkId": "oops-abstraction#functional-interface-6"
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-constructors",
+      "topics": [
+        {
+          "id": "oops-constructors/what-a-constructor-is-and-the-default-constructor",
+          "name": "What a constructor is, and the default constructor",
+          "legacyIndex": 0,
+          "legacyChunkId": "oops-constructors#what-a-constructor-is-and-the-default-constructor-0"
+        },
+        {
+          "id": "oops-constructors/overloaded-constructors-and-chaining",
+          "name": "Overloaded constructors and chaining",
+          "legacyIndex": 1,
+          "legacyChunkId": "oops-constructors#overloaded-constructors-and-chaining-1"
+        },
+        {
+          "id": "oops-constructors/setup-order-for-one-object",
+          "name": "Setup order for one object",
+          "legacyIndex": 2,
+          "legacyChunkId": "oops-constructors#setup-order-for-one-object-2"
+        },
+        {
+          "id": "oops-constructors/constructors-are-not-inherited-a-copy-constructor",
+          "name": "Constructors are not inherited; a copy constructor",
+          "legacyIndex": 3,
+          "legacyChunkId": "oops-constructors#constructors-are-not-inherited-a-copy-constructor-3"
+        },
+        {
+          "id": "oops-constructors/calling-an-overridable-method-inside-a-constructor",
+          "name": "Calling an overridable method inside a constructor",
+          "legacyIndex": 4,
+          "legacyChunkId": "oops-constructors#calling-an-overridable-method-inside-a-constructor-4"
+        },
+        {
+          "id": "oops-constructors/object-lifetime-and-garbage-collection",
+          "name": "Object lifetime and garbage collection",
+          "legacyIndex": 5,
+          "legacyChunkId": "oops-constructors#object-lifetime-and-garbage-collection-5"
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-relationships",
+      "topics": [
+        {
+          "id": "oops-relationships/has-a-and-is-a",
+          "name": "Has-a and is-a",
+          "legacyIndex": 0,
+          "legacyChunkId": "oops-relationships#has-a-and-is-a-0"
+        },
+        {
+          "id": "oops-relationships/association",
+          "name": "Association",
+          "legacyIndex": 1,
+          "legacyChunkId": "oops-relationships#association-1"
+        },
+        {
+          "id": "oops-relationships/dependency",
+          "name": "Dependency",
+          "legacyIndex": 2,
+          "legacyChunkId": "oops-relationships#dependency-2"
+        },
+        {
+          "id": "oops-relationships/aggregation",
+          "name": "Aggregation",
+          "legacyIndex": 3,
+          "legacyChunkId": "oops-relationships#aggregation-3"
+        },
+        {
+          "id": "oops-relationships/composition",
+          "name": "Composition",
+          "legacyIndex": 4,
+          "legacyChunkId": "oops-relationships#composition-4"
+        },
+        {
+          "id": "oops-relationships/one-to-many-multiplicity",
+          "name": "One-to-many (multiplicity)",
+          "legacyIndex": 5,
+          "legacyChunkId": "oops-relationships#one-to-many-multiplicity-5"
+        },
+        {
+          "id": "oops-relationships/composition-over-inheritance",
+          "name": "Composition over inheritance",
+          "legacyIndex": 6,
+          "legacyChunkId": "oops-relationships#composition-over-inheritance-6"
+        },
+        {
+          "id": "oops-relationships/reading-uml-arrows-in-words",
+          "name": "Reading UML arrows in words",
+          "legacyIndex": 7,
+          "legacyChunkId": "oops-relationships#reading-uml-arrows-in-words-7"
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-java-keywords",
+      "topics": [
+        {
+          "id": "oops-java-keywords/static",
+          "name": "static",
+          "legacyIndex": 0,
+          "legacyChunkId": "oops-java-keywords#static-0"
+        },
+        {
+          "id": "oops-java-keywords/final",
+          "name": "final",
+          "legacyIndex": 1,
+          "legacyChunkId": "oops-java-keywords#final-1"
+        },
+        {
+          "id": "oops-java-keywords/pass-by-value",
+          "name": "Pass by value",
+          "legacyIndex": 2,
+          "legacyChunkId": "oops-java-keywords#pass-by-value-2"
+        },
+        {
+          "id": "oops-java-keywords/equals-and-hashcode",
+          "name": "equals() and hashCode()",
+          "legacyIndex": 3,
+          "legacyChunkId": "oops-java-keywords#equals-and-hashcode-3"
+        },
+        {
+          "id": "oops-java-keywords/immutability",
+          "name": "Immutability",
+          "legacyIndex": 4,
+          "legacyChunkId": "oops-java-keywords#immutability-4"
+        },
+        {
+          "id": "oops-java-keywords/records-and-enums",
+          "name": "Records and enums",
+          "legacyIndex": 5,
+          "legacyChunkId": "oops-java-keywords#records-and-enums-5"
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-solid-principles",
+      "topics": [
+        {
+          "id": "oops-solid-principles/single-responsibility",
+          "name": "Single responsibility",
+          "legacyIndex": 0,
+          "legacyChunkId": "oops-solid-principles#single-responsibility-0"
+        },
+        {
+          "id": "oops-solid-principles/open-closed",
+          "name": "Open-closed",
+          "legacyIndex": 1,
+          "legacyChunkId": "oops-solid-principles#open-closed-1"
+        },
+        {
+          "id": "oops-solid-principles/liskov-substitution",
+          "name": "Liskov substitution",
+          "legacyIndex": 2,
+          "legacyChunkId": "oops-solid-principles#liskov-substitution-2"
+        },
+        {
+          "id": "oops-solid-principles/interface-segregation",
+          "name": "Interface segregation",
+          "legacyIndex": 3,
+          "legacyChunkId": "oops-solid-principles#interface-segregation-3"
+        },
+        {
+          "id": "oops-solid-principles/dependency-inversion",
+          "name": "Dependency inversion",
+          "legacyIndex": 4,
+          "legacyChunkId": "oops-solid-principles#dependency-inversion-4"
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-design-patterns",
+      "topics": [
+        {
+          "id": "oops-design-patterns/singleton",
+          "name": "Singleton",
+          "legacyIndex": 0,
+          "legacyChunkId": "oops-design-patterns#singleton-0"
+        },
+        {
+          "id": "oops-design-patterns/factory-method",
+          "name": "Factory Method",
+          "legacyIndex": 1,
+          "legacyChunkId": "oops-design-patterns#factory-method-1"
+        },
+        {
+          "id": "oops-design-patterns/observer",
+          "name": "Observer",
+          "legacyIndex": 2,
+          "legacyChunkId": "oops-design-patterns#observer-2"
+        },
+        {
+          "id": "oops-design-patterns/strategy",
+          "name": "Strategy",
+          "legacyIndex": 3,
+          "legacyChunkId": "oops-design-patterns#strategy-3"
+        },
+        {
+          "id": "oops-design-patterns/builder",
+          "name": "Builder",
+          "legacyIndex": 4,
+          "legacyChunkId": "oops-design-patterns#builder-4"
+        },
+        {
+          "id": "oops-design-patterns/decorator",
+          "name": "Decorator",
+          "legacyIndex": 5,
+          "legacyChunkId": "oops-design-patterns#decorator-5"
+        },
+        {
+          "id": "oops-design-patterns/state",
+          "name": "State",
+          "legacyIndex": 6,
+          "legacyChunkId": "oops-design-patterns#state-6"
+        },
+        {
+          "id": "oops-design-patterns/adapter",
+          "name": "Adapter",
+          "legacyIndex": 7,
+          "legacyChunkId": "oops-design-patterns#adapter-7"
+        }
+      ]
+    },
+    {
+      "subject": "oops",
+      "id": "oops-interview-questions",
+      "topics": [
+        {
+          "id": "oops-interview-questions/abstract-class-interface-and-concrete-class",
+          "name": "Abstract class, interface and concrete class",
+          "legacyIndex": 0,
+          "legacyChunkId": "oops-interview-questions#abstract-class-interface-and-concrete-class-0"
+        },
+        {
+          "id": "oops-interview-questions/overloading-overriding-and-hiding",
+          "name": "Overloading, overriding and hiding",
+          "legacyIndex": 1,
+          "legacyChunkId": "oops-interview-questions#overloading-overriding-and-hiding-1"
+        },
+        {
+          "id": "oops-interview-questions/equality-hashcode-and-passing-values",
+          "name": "Equality, hashCode and passing values",
+          "legacyIndex": 2,
+          "legacyChunkId": "oops-interview-questions#equality-hashcode-and-passing-values-2"
+        },
+        {
+          "id": "oops-interview-questions/composition-against-inheritance",
+          "name": "Composition against inheritance",
+          "legacyIndex": 3,
+          "legacyChunkId": "oops-interview-questions#composition-against-inheritance-3"
+        },
+        {
+          "id": "oops-interview-questions/static-instance-and-final",
+          "name": "Static, instance and final",
+          "legacyIndex": 4,
+          "legacyChunkId": "oops-interview-questions#static-instance-and-final-4"
+        },
+        {
+          "id": "oops-interview-questions/other-languages-and-wrong-answers",
+          "name": "Other languages and wrong answers",
+          "legacyIndex": 5,
+          "legacyChunkId": "oops-interview-questions#other-languages-and-wrong-answers-5"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-approach-estimation",
+      "topics": [
+        {
+          "id": "hld-approach-estimation/how-to-organise-a-45-minute-answer",
+          "name": "How to organise a 45-minute answer",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-approach-estimation#how-to-organise-a-45-minute-answer-0"
+        },
+        {
+          "id": "hld-approach-estimation/functional-and-non-functional-requirements",
+          "name": "Functional and non-functional requirements",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-approach-estimation#functional-and-non-functional-requirements-1"
+        },
+        {
+          "id": "hld-approach-estimation/estimating-traffic-and-storage",
+          "name": "Estimating traffic and storage",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-approach-estimation#estimating-traffic-and-storage-2"
+        },
+        {
+          "id": "hld-approach-estimation/the-latency-ladder",
+          "name": "The latency ladder",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-approach-estimation#the-latency-ladder-3"
+        },
+        {
+          "id": "hld-approach-estimation/availability-and-the-nines",
+          "name": "Availability and the nines",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-approach-estimation#availability-and-the-nines-4"
+        },
+        {
+          "id": "hld-approach-estimation/sli-slo-sla-and-the-error-budget",
+          "name": "SLI, SLO, SLA and the error budget",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-approach-estimation#sli-slo-sla-and-the-error-budget-5"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-scaling-basics",
+      "topics": [
+        {
+          "id": "hld-scaling-basics/scalability-performance-latency-and-throughput",
+          "name": "Scalability, performance, latency and throughput",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-scaling-basics#scalability-performance-latency-and-throughput-0"
+        },
+        {
+          "id": "hld-scaling-basics/vertical-and-horizontal-scaling-and-stateless-servers",
+          "name": "Vertical and horizontal scaling, and stateless servers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-scaling-basics#vertical-and-horizontal-scaling-and-stateless-servers-1"
+        },
+        {
+          "id": "hld-scaling-basics/how-requests-are-spread",
+          "name": "How requests are spread",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-scaling-basics#how-requests-are-spread-2"
+        },
+        {
+          "id": "hld-scaling-basics/health-checks-lame-duck-and-subsets",
+          "name": "Health checks, lame duck and subsets",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-scaling-basics#health-checks-lame-duck-and-subsets-3"
+        },
+        {
+          "id": "hld-scaling-basics/why-hash-key-mod-n-breaks",
+          "name": "Why `hash(key) mod N` breaks",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-scaling-basics#why-hash-key-mod-n-breaks-4"
+        },
+        {
+          "id": "hld-scaling-basics/capacity-planning-with-headroom",
+          "name": "Capacity planning with headroom",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-scaling-basics#capacity-planning-with-headroom-5"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-caching",
+      "topics": [
+        {
+          "id": "hld-caching/why-cache-and-when-not-to",
+          "name": "Why cache, and when not to",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-caching#why-cache-and-when-not-to-0"
+        },
+        {
+          "id": "hld-caching/cache-aside-and-read-through",
+          "name": "Cache-aside and read-through",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-caching#cache-aside-and-read-through-1"
+        },
+        {
+          "id": "hld-caching/write-through-write-behind-and-refresh-ahead",
+          "name": "Write-through, write-behind and refresh-ahead",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-caching#write-through-write-behind-and-refresh-ahead-2"
+        },
+        {
+          "id": "hld-caching/eviction-lru-and-lfu",
+          "name": "Eviction: LRU and LFU",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-caching#eviction-lru-and-lfu-3"
+        },
+        {
+          "id": "hld-caching/expiry-and-stale-data",
+          "name": "Expiry and stale data",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-caching#expiry-and-stale-data-4"
+        },
+        {
+          "id": "hld-caching/stampede-cold-caches-and-cache-addiction",
+          "name": "Stampede, cold caches and cache addiction",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-caching#stampede-cold-caches-and-cache-addiction-5"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-choosing-databases",
+      "topics": [
+        {
+          "id": "hld-choosing-databases/start-from-the-questions-not-the-product",
+          "name": "Start from the questions, not the product",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-choosing-databases#start-from-the-questions-not-the-product-0"
+        },
+        {
+          "id": "hld-choosing-databases/relational-tables-sql-and-transactions",
+          "name": "Relational tables, SQL and transactions",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-choosing-databases#relational-tables-sql-and-transactions-1"
+        },
+        {
+          "id": "hld-choosing-databases/key-value-stores-dynamo",
+          "name": "Key-value stores (Dynamo)",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-choosing-databases#key-value-stores-dynamo-2"
+        },
+        {
+          "id": "hld-choosing-databases/wide-column-stores-bigtable-and-cassandra",
+          "name": "Wide-column stores (Bigtable and Cassandra)",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-choosing-databases#wide-column-stores-bigtable-and-cassandra-3"
+        },
+        {
+          "id": "hld-choosing-databases/document-and-graph-stores",
+          "name": "Document and graph stores",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-choosing-databases#document-and-graph-stores-4"
+        },
+        {
+          "id": "hld-choosing-databases/a-globally-consistent-relational-database-spanner",
+          "name": "A globally consistent relational database (Spanner)",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-choosing-databases#a-globally-consistent-relational-database-spanner-5"
+        },
+        {
+          "id": "hld-choosing-databases/design-the-tables-for-the-queries",
+          "name": "Design the tables for the queries",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-choosing-databases#design-the-tables-for-the-queries-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-replication-partitioning",
+      "topics": [
+        {
+          "id": "hld-replication-partitioning/why-replicate-and-leader-follower-replication",
+          "name": "Why replicate, and leader-follower replication",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-replication-partitioning#why-replicate-and-leader-follower-replication-0"
+        },
+        {
+          "id": "hld-replication-partitioning/synchronous-or-asynchronous-and-the-acknowledged-write-that-is-lost",
+          "name": "Synchronous or asynchronous, and the acknowledged write that is lost",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-replication-partitioning#synchronous-or-asynchronous-and-the-acknowledged-write-that-is-lost-1"
+        },
+        {
+          "id": "hld-replication-partitioning/leaderless-replication-and-quorums",
+          "name": "Leaderless replication and quorums",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-replication-partitioning#leaderless-replication-and-quorums-2"
+        },
+        {
+          "id": "hld-replication-partitioning/sharding-by-range-or-by-hash-and-the-hot-partition",
+          "name": "Sharding by range or by hash, and the hot partition",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-replication-partitioning#sharding-by-range-or-by-hash-and-the-hot-partition-3"
+        },
+        {
+          "id": "hld-replication-partitioning/why-hash-mod-n-fails-and-consistent-hashing",
+          "name": "Why hash mod N fails, and consistent hashing",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-replication-partitioning#why-hash-mod-n-fails-and-consistent-hashing-4"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-consistency-cap",
+      "topics": [
+        {
+          "id": "hld-consistency-cap/what-consistent-means",
+          "name": "What \"consistent\" means",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-consistency-cap#what-consistent-means-0"
+        },
+        {
+          "id": "hld-consistency-cap/cap-stated-exactly",
+          "name": "CAP stated exactly",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-consistency-cap#cap-stated-exactly-1"
+        },
+        {
+          "id": "hld-consistency-cap/what-cap-does-not-say",
+          "name": "What CAP does not say",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-consistency-cap#what-cap-does-not-say-2"
+        },
+        {
+          "id": "hld-consistency-cap/pacelc",
+          "name": "PACELC",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-consistency-cap#pacelc-3"
+        },
+        {
+          "id": "hld-consistency-cap/quorums-r-w-n-and-why-it-is-not-strong",
+          "name": "Quorums, R + W > N, and why it is not \"strong\"",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-consistency-cap#quorums-r-w-n-and-why-it-is-not-strong-4"
+        },
+        {
+          "id": "hld-consistency-cap/conflicts-last-write-wins-or-vector-clocks",
+          "name": "Conflicts: last write wins or vector clocks",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-consistency-cap#conflicts-last-write-wins-or-vector-clocks-5"
+        },
+        {
+          "id": "hld-consistency-cap/what-the-product-shows-the-user",
+          "name": "What the product shows the user",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-consistency-cap#what-the-product-shows-the-user-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-consensus-coordination",
+      "topics": [
+        {
+          "id": "hld-consensus-coordination/the-problem-and-split-brain",
+          "name": "The problem and split brain",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-consensus-coordination#the-problem-and-split-brain-0"
+        },
+        {
+          "id": "hld-consensus-coordination/majority-quorums-and-the-2f-1-rule",
+          "name": "Majority quorums and the 2f + 1 rule",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-consensus-coordination#majority-quorums-and-the-2f-1-rule-1"
+        },
+        {
+          "id": "hld-consensus-coordination/raft-in-plain-words",
+          "name": "Raft in plain words",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-consensus-coordination#raft-in-plain-words-2"
+        },
+        {
+          "id": "hld-consensus-coordination/paxos-and-multi-paxos",
+          "name": "Paxos and Multi-Paxos",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-consensus-coordination#paxos-and-multi-paxos-3"
+        },
+        {
+          "id": "hld-consensus-coordination/distributed-locks-leases-and-fencing-tokens",
+          "name": "Distributed locks, leases and fencing tokens",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-consensus-coordination#distributed-locks-leases-and-fencing-tokens-4"
+        },
+        {
+          "id": "hld-consensus-coordination/coordination-services",
+          "name": "Coordination services",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-consensus-coordination#coordination-services-5"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-messaging-streaming",
+      "topics": [
+        {
+          "id": "hld-messaging-streaming/why-put-a-queue-between-services",
+          "name": "Why put a queue between services",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-messaging-streaming#why-put-a-queue-between-services-0"
+        },
+        {
+          "id": "hld-messaging-streaming/queue-against-log",
+          "name": "Queue against log",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-messaging-streaming#queue-against-log-1"
+        },
+        {
+          "id": "hld-messaging-streaming/partitions-keys-and-ordering",
+          "name": "Partitions, keys and ordering",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-messaging-streaming#partitions-keys-and-ordering-2"
+        },
+        {
+          "id": "hld-messaging-streaming/delivery-semantics",
+          "name": "Delivery semantics",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-messaging-streaming#delivery-semantics-3"
+        },
+        {
+          "id": "hld-messaging-streaming/idempotent-consumers",
+          "name": "Idempotent consumers",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-messaging-streaming#idempotent-consumers-4"
+        },
+        {
+          "id": "hld-messaging-streaming/backlog-and-back-pressure",
+          "name": "Backlog and back pressure",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-messaging-streaming#backlog-and-back-pressure-5"
+        },
+        {
+          "id": "hld-messaging-streaming/retention-and-replay",
+          "name": "Retention and replay",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-messaging-streaming#retention-and-replay-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-api-rate-limiting",
+      "topics": [
+        {
+          "id": "hld-api-rate-limiting/designing-the-api-surface",
+          "name": "Designing the API surface",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-api-rate-limiting#designing-the-api-surface-0"
+        },
+        {
+          "id": "hld-api-rate-limiting/pagination",
+          "name": "Pagination",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-api-rate-limiting#pagination-1"
+        },
+        {
+          "id": "hld-api-rate-limiting/idempotency-keys-for-safe-retries",
+          "name": "Idempotency keys for safe retries",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-api-rate-limiting#idempotency-keys-for-safe-retries-2"
+        },
+        {
+          "id": "hld-api-rate-limiting/api-gateway",
+          "name": "API gateway",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-api-rate-limiting#api-gateway-3"
+        },
+        {
+          "id": "hld-api-rate-limiting/rate-limiting-algorithms",
+          "name": "Rate limiting algorithms",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-api-rate-limiting#rate-limiting-algorithms-4"
+        },
+        {
+          "id": "hld-api-rate-limiting/http-429-and-retry-after",
+          "name": "HTTP 429 and Retry-After",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-api-rate-limiting#http-429-and-retry-after-5"
+        },
+        {
+          "id": "hld-api-rate-limiting/distributed-counting-client-throttling-and-priorities",
+          "name": "Distributed counting, client throttling and priorities",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-api-rate-limiting#distributed-counting-client-throttling-and-priorities-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-reliability",
+      "topics": [
+        {
+          "id": "hld-reliability/timeouts-and-deadlines",
+          "name": "Timeouts and deadlines",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-reliability#timeouts-and-deadlines-0"
+        },
+        {
+          "id": "hld-reliability/safe-retries-idempotency-backoff-jitter-and-a-budget",
+          "name": "Safe retries: idempotency, backoff, jitter and a budget",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-reliability#safe-retries-idempotency-backoff-jitter-and-a-budget-1"
+        },
+        {
+          "id": "hld-reliability/circuit-breaker-and-bulkhead",
+          "name": "Circuit breaker and bulkhead",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-reliability#circuit-breaker-and-bulkhead-2"
+        },
+        {
+          "id": "hld-reliability/load-shedding-queue-limits-and-fallback",
+          "name": "Load shedding, queue limits and fallback",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-reliability#load-shedding-queue-limits-and-fallback-3"
+        },
+        {
+          "id": "hld-reliability/cascading-failure-and-bimodal-latency",
+          "name": "Cascading failure and bimodal latency",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-reliability#cascading-failure-and-bimodal-latency-4"
+        },
+        {
+          "id": "hld-reliability/hedged-requests-and-the-tail",
+          "name": "Hedged requests and the tail",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-reliability#hedged-requests-and-the-tail-5"
+        },
+        {
+          "id": "hld-reliability/slis-slos-error-budgets-and-golden-signals",
+          "name": "SLIs, SLOs, error budgets and golden signals",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-reliability#slis-slos-error-budgets-and-golden-signals-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-storage-indexes",
+      "topics": [
+        {
+          "id": "hld-storage-indexes/object-block-and-file-storage",
+          "name": "Object, block and file storage",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-storage-indexes#object-block-and-file-storage-0"
+        },
+        {
+          "id": "hld-storage-indexes/how-a-big-file-system-stores-a-file-gfs",
+          "name": "How a big file system stores a file (GFS)",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-storage-indexes#how-a-big-file-system-stores-a-file-gfs-1"
+        },
+        {
+          "id": "hld-storage-indexes/replication-against-erasure-coding",
+          "name": "Replication against erasure coding",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-storage-indexes#replication-against-erasure-coding-2"
+        },
+        {
+          "id": "hld-storage-indexes/lsm-tree-memtable-and-sstable",
+          "name": "LSM tree: memtable and SSTable",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-storage-indexes#lsm-tree-memtable-and-sstable-3"
+        },
+        {
+          "id": "hld-storage-indexes/bloom-filters",
+          "name": "Bloom filters",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-storage-indexes#bloom-filters-4"
+        },
+        {
+          "id": "hld-storage-indexes/inverted-index-for-text-search",
+          "name": "Inverted index for text search",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-storage-indexes#inverted-index-for-text-search-5"
+        },
+        {
+          "id": "hld-storage-indexes/geospatial-indexes-geohash",
+          "name": "Geospatial indexes: geohash",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-storage-indexes#geospatial-indexes-geohash-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-url-shortener",
+      "topics": [
+        {
+          "id": "hld-case-url-shortener/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-url-shortener#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-url-shortener/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-url-shortener#numbers-1"
+        },
+        {
+          "id": "hld-case-url-shortener/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-url-shortener#api-and-data-2"
+        },
+        {
+          "id": "hld-case-url-shortener/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-url-shortener#the-first-design-3"
+        },
+        {
+          "id": "hld-case-url-shortener/making-short-codes",
+          "name": "Making short codes",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-url-shortener#making-short-codes-4"
+        },
+        {
+          "id": "hld-case-url-shortener/fast-redirects",
+          "name": "Fast redirects",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-url-shortener#fast-redirects-5"
+        },
+        {
+          "id": "hld-case-url-shortener/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-url-shortener#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-rate-limiter",
+      "topics": [
+        {
+          "id": "hld-case-rate-limiter/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-rate-limiter#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-rate-limiter/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-rate-limiter#numbers-1"
+        },
+        {
+          "id": "hld-case-rate-limiter/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-rate-limiter#api-and-data-2"
+        },
+        {
+          "id": "hld-case-rate-limiter/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-rate-limiter#the-first-design-3"
+        },
+        {
+          "id": "hld-case-rate-limiter/where-it-runs-and-which-algorithm",
+          "name": "Where it runs and which algorithm",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-rate-limiter#where-it-runs-and-which-algorithm-4"
+        },
+        {
+          "id": "hld-case-rate-limiter/counting-across-many-servers",
+          "name": "Counting across many servers",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-rate-limiter#counting-across-many-servers-5"
+        },
+        {
+          "id": "hld-case-rate-limiter/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-rate-limiter#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-key-value-store",
+      "topics": [
+        {
+          "id": "hld-case-key-value-store/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-key-value-store#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-key-value-store/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-key-value-store#numbers-1"
+        },
+        {
+          "id": "hld-case-key-value-store/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-key-value-store#api-and-data-2"
+        },
+        {
+          "id": "hld-case-key-value-store/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-key-value-store#the-first-design-3"
+        },
+        {
+          "id": "hld-case-key-value-store/spreading-and-copying-the-data",
+          "name": "Spreading and copying the data",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-key-value-store#spreading-and-copying-the-data-4"
+        },
+        {
+          "id": "hld-case-key-value-store/staying-correct-after-failures",
+          "name": "Staying correct after failures",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-key-value-store#staying-correct-after-failures-5"
+        },
+        {
+          "id": "hld-case-key-value-store/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-key-value-store#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-chat",
+      "topics": [
+        {
+          "id": "hld-case-chat/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-chat#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-chat/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-chat#numbers-1"
+        },
+        {
+          "id": "hld-case-chat/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-chat#api-and-data-2"
+        },
+        {
+          "id": "hld-case-chat/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-chat#the-first-design-3"
+        },
+        {
+          "id": "hld-case-chat/keeping-millions-of-connections-open",
+          "name": "Keeping millions of connections open",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-chat#keeping-millions-of-connections-open-4"
+        },
+        {
+          "id": "hld-case-chat/delivering-messages-in-order-once-to-everyone",
+          "name": "Delivering messages in order, once, to everyone",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-chat#delivering-messages-in-order-once-to-everyone-5"
+        },
+        {
+          "id": "hld-case-chat/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-chat#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-notifications",
+      "topics": [
+        {
+          "id": "hld-case-notifications/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-notifications#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-notifications/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-notifications#numbers-1"
+        },
+        {
+          "id": "hld-case-notifications/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-notifications#api-and-data-2"
+        },
+        {
+          "id": "hld-case-notifications/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-notifications#the-first-design-3"
+        },
+        {
+          "id": "hld-case-notifications/bursts-and-priorities",
+          "name": "Bursts and priorities",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-notifications#bursts-and-priorities-4"
+        },
+        {
+          "id": "hld-case-notifications/not-losing-and-not-repeating",
+          "name": "Not losing and not repeating",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-notifications#not-losing-and-not-repeating-5"
+        },
+        {
+          "id": "hld-case-notifications/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-notifications#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-news-feed",
+      "topics": [
+        {
+          "id": "hld-case-news-feed/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-news-feed#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-news-feed/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-news-feed#numbers-1"
+        },
+        {
+          "id": "hld-case-news-feed/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-news-feed#api-and-data-2"
+        },
+        {
+          "id": "hld-case-news-feed/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-news-feed#the-first-design-3"
+        },
+        {
+          "id": "hld-case-news-feed/fan-out-on-write-on-read-or-both",
+          "name": "Fan-out on write, on read, or both",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-news-feed#fan-out-on-write-on-read-or-both-4"
+        },
+        {
+          "id": "hld-case-news-feed/building-and-ranking-one-feed",
+          "name": "Building and ranking one feed",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-news-feed#building-and-ranking-one-feed-5"
+        },
+        {
+          "id": "hld-case-news-feed/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-news-feed#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-file-storage",
+      "topics": [
+        {
+          "id": "hld-case-file-storage/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-file-storage#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-file-storage/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-file-storage#numbers-1"
+        },
+        {
+          "id": "hld-case-file-storage/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-file-storage#api-and-data-2"
+        },
+        {
+          "id": "hld-case-file-storage/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-file-storage#the-first-design-3"
+        },
+        {
+          "id": "hld-case-file-storage/splitting-files-into-blocks",
+          "name": "Splitting files into blocks",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-file-storage#splitting-files-into-blocks-4"
+        },
+        {
+          "id": "hld-case-file-storage/metadata-and-syncing-devices",
+          "name": "Metadata and syncing devices",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-file-storage#metadata-and-syncing-devices-5"
+        },
+        {
+          "id": "hld-case-file-storage/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-file-storage#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-video-streaming",
+      "topics": [
+        {
+          "id": "hld-case-video-streaming/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-video-streaming#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-video-streaming/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-video-streaming#numbers-1"
+        },
+        {
+          "id": "hld-case-video-streaming/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-video-streaming#api-and-data-2"
+        },
+        {
+          "id": "hld-case-video-streaming/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-video-streaming#the-first-design-3"
+        },
+        {
+          "id": "hld-case-video-streaming/preparing-the-video",
+          "name": "Preparing the video",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-video-streaming#preparing-the-video-4"
+        },
+        {
+          "id": "hld-case-video-streaming/playing-it-smoothly",
+          "name": "Playing it smoothly",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-video-streaming#playing-it-smoothly-5"
+        },
+        {
+          "id": "hld-case-video-streaming/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-video-streaming#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-ride-sharing",
+      "topics": [
+        {
+          "id": "hld-case-ride-sharing/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-ride-sharing#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-ride-sharing/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-ride-sharing#numbers-1"
+        },
+        {
+          "id": "hld-case-ride-sharing/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-ride-sharing#api-and-data-2"
+        },
+        {
+          "id": "hld-case-ride-sharing/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-ride-sharing#the-first-design-3"
+        },
+        {
+          "id": "hld-case-ride-sharing/finding-nearby-drivers",
+          "name": "Finding nearby drivers",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-ride-sharing#finding-nearby-drivers-4"
+        },
+        {
+          "id": "hld-case-ride-sharing/matching-one-driver-to-one-rider",
+          "name": "Matching one driver to one rider",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-ride-sharing#matching-one-driver-to-one-rider-5"
+        },
+        {
+          "id": "hld-case-ride-sharing/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-ride-sharing#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-web-crawler",
+      "topics": [
+        {
+          "id": "hld-case-web-crawler/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-web-crawler#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-web-crawler/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-web-crawler#numbers-1"
+        },
+        {
+          "id": "hld-case-web-crawler/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-web-crawler#api-and-data-2"
+        },
+        {
+          "id": "hld-case-web-crawler/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-web-crawler#the-first-design-3"
+        },
+        {
+          "id": "hld-case-web-crawler/choosing-the-next-page-politely",
+          "name": "Choosing the next page politely",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-web-crawler#choosing-the-next-page-politely-4"
+        },
+        {
+          "id": "hld-case-web-crawler/not-fetching-the-same-thing-twice",
+          "name": "Not fetching the same thing twice",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-web-crawler#not-fetching-the-same-thing-twice-5"
+        },
+        {
+          "id": "hld-case-web-crawler/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-web-crawler#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-ticket-booking",
+      "topics": [
+        {
+          "id": "hld-case-ticket-booking/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-ticket-booking#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-ticket-booking/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-ticket-booking#numbers-1"
+        },
+        {
+          "id": "hld-case-ticket-booking/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-ticket-booking#api-and-data-2"
+        },
+        {
+          "id": "hld-case-ticket-booking/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-ticket-booking#the-first-design-3"
+        },
+        {
+          "id": "hld-case-ticket-booking/never-selling-a-seat-twice",
+          "name": "Never selling a seat twice",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-ticket-booking#never-selling-a-seat-twice-4"
+        },
+        {
+          "id": "hld-case-ticket-booking/holds-waiting-rooms-and-payment",
+          "name": "Holds, waiting rooms and payment",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-ticket-booking#holds-waiting-rooms-and-payment-5"
+        },
+        {
+          "id": "hld-case-ticket-booking/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-ticket-booking#failures-and-scaling-6"
+        }
+      ]
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-top-k-counting",
+      "topics": [
+        {
+          "id": "hld-case-top-k-counting/requirements-and-scope",
+          "name": "Requirements and scope",
+          "legacyIndex": 0,
+          "legacyChunkId": "hld-case-top-k-counting#requirements-and-scope-0"
+        },
+        {
+          "id": "hld-case-top-k-counting/numbers",
+          "name": "Numbers",
+          "legacyIndex": 1,
+          "legacyChunkId": "hld-case-top-k-counting#numbers-1"
+        },
+        {
+          "id": "hld-case-top-k-counting/api-and-data",
+          "name": "API and data",
+          "legacyIndex": 2,
+          "legacyChunkId": "hld-case-top-k-counting#api-and-data-2"
+        },
+        {
+          "id": "hld-case-top-k-counting/the-first-design",
+          "name": "The first design",
+          "legacyIndex": 3,
+          "legacyChunkId": "hld-case-top-k-counting#the-first-design-3"
+        },
+        {
+          "id": "hld-case-top-k-counting/counting-without-storing-everything",
+          "name": "Counting without storing everything",
+          "legacyIndex": 4,
+          "legacyChunkId": "hld-case-top-k-counting#counting-without-storing-everything-4"
+        },
+        {
+          "id": "hld-case-top-k-counting/windows-and-late-events",
+          "name": "Windows and late events",
+          "legacyIndex": 5,
+          "legacyChunkId": "hld-case-top-k-counting#windows-and-late-events-5"
+        },
+        {
+          "id": "hld-case-top-k-counting/failures-and-scaling",
+          "name": "Failures and scaling",
+          "legacyIndex": 6,
+          "legacyChunkId": "hld-case-top-k-counting#failures-and-scaling-6"
+        }
+      ]
+    }
+  ]
+}

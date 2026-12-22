@@ -9,6 +9,8 @@ The [content register](../../docs/content/CONTENT_REGISTER.json) accounts for al
 
 Track source checking, example execution, self-review, independent review and release separately. Passing one stage does not pass another. Existing `lastChecked` dates are preserved as historical metadata; they do not establish independent review. Audit locators use section IDs and topic ordinals plus checksums, not new application IDs. Reconcile moved or changed text explicitly; Phase 2 owns canonical topic/skill IDs and compatibility contracts.
 
+Phase 2 now links each register topic through `canonicalTopicId` to the assigned catalog identity. Keep this ID stable on rename/reorder; the original audit locator and Knowledge aliases remain compatibility records. See the [implemented identity contract](../../docs/ENGINEERING.md#shared-learning-foundation--phases-2-and-2a).
+
 **Phase 1 completion means the tracking and process work.** It does not mean the Phase 3 content audit is complete. Reviewer availability recorded as unavailable satisfies the governance setup; independent review and explicit owner approval remain gates for publishing new or materially changed technical curriculum. No content is seeded or published in Phase 1. Existing published material retains its historical status with unresolved review visible in the register. New curriculum batches enter the register in their assigned phases.
 
 ## Corrections and release batches
