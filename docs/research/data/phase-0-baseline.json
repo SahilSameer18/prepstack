@@ -1,0 +1,1119 @@
+{
+  "baselineCommit": "ce533ae13978372b8a35f4955df9b06222ce9f8b",
+  "notes": [
+    {
+      "slug": "os",
+      "sections": 11,
+      "topics": 76,
+      "quizQuestions": 55,
+      "sectionIds": [
+        "os-introduction",
+        "os-processes",
+        "os-threads",
+        "os-ipc",
+        "os-cpu-scheduling",
+        "os-synchronization",
+        "os-deadlocks",
+        "os-memory-management",
+        "os-virtual-memory",
+        "os-file-systems-disk",
+        "os-linux-security-interview"
+      ]
+    },
+    {
+      "slug": "dbms",
+      "sections": 10,
+      "topics": 68,
+      "quizQuestions": 50,
+      "sectionIds": [
+        "dbms-introduction",
+        "dbms-er-model",
+        "dbms-keys-constraints",
+        "dbms-functional-dependency",
+        "dbms-normalization",
+        "dbms-transactions",
+        "dbms-concurrency-control",
+        "dbms-indexing-file-organization",
+        "dbms-sql",
+        "dbms-advanced-concepts"
+      ]
+    },
+    {
+      "slug": "cn",
+      "sections": 10,
+      "topics": 61,
+      "quizQuestions": 50,
+      "sectionIds": [
+        "cn-basics",
+        "cn-osi-tcpip-models",
+        "cn-ip-addressing",
+        "cn-subnetting",
+        "cn-transport-layer",
+        "cn-http-https-tls",
+        "cn-dns-email",
+        "cn-devices-routing-security",
+        "cn-key-flows",
+        "cn-system-design-concepts"
+      ]
+    },
+    {
+      "slug": "oops",
+      "sections": 10,
+      "topics": 66,
+      "quizQuestions": 50,
+      "sectionIds": [
+        "oops-basics",
+        "oops-pillars",
+        "oops-polymorphism",
+        "oops-abstraction",
+        "oops-constructors",
+        "oops-relationships",
+        "oops-java-keywords",
+        "oops-solid-principles",
+        "oops-design-patterns",
+        "oops-interview-questions"
+      ]
+    },
+    {
+      "slug": "hld",
+      "sections": 23,
+      "topics": 155,
+      "quizQuestions": 115,
+      "sectionIds": [
+        "hld-approach-estimation",
+        "hld-scaling-basics",
+        "hld-caching",
+        "hld-choosing-databases",
+        "hld-replication-partitioning",
+        "hld-consistency-cap",
+        "hld-consensus-coordination",
+        "hld-messaging-streaming",
+        "hld-api-rate-limiting",
+        "hld-reliability",
+        "hld-storage-indexes",
+        "hld-case-url-shortener",
+        "hld-case-rate-limiter",
+        "hld-case-key-value-store",
+        "hld-case-chat",
+        "hld-case-notifications",
+        "hld-case-news-feed",
+        "hld-case-file-storage",
+        "hld-case-video-streaming",
+        "hld-case-ride-sharing",
+        "hld-case-web-crawler",
+        "hld-case-ticket-booking",
+        "hld-case-top-k-counting"
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "slug": "blind-75",
+      "topics": 17,
+      "problemEntries": 75
+    },
+    {
+      "slug": "neetcode-150",
+      "topics": 18,
+      "problemEntries": 150
+    },
+    {
+      "slug": "striver-sde",
+      "topics": 17,
+      "problemEntries": 179
+    },
+    {
+      "slug": "striver-a2z",
+      "topics": 20,
+      "problemEntries": 453
+    },
+    {
+      "slug": "love-babbar",
+      "topics": 15,
+      "problemEntries": 445
+    }
+  ],
+  "roadmaps": [
+    {
+      "slug": "frontend",
+      "steps": 9,
+      "linkedSteps": 3,
+      "stepIds": [
+        "internet-web-fundamentals",
+        "html-basics",
+        "css-advanced",
+        "javascript-core",
+        "react-basics",
+        "react-advanced",
+        "css-frameworks",
+        "nextjs",
+        "production-deployment"
+      ]
+    },
+    {
+      "slug": "backend",
+      "steps": 8,
+      "linkedSteps": 8,
+      "stepIds": [
+        "os-networking-basics",
+        "nodejs-fundamentals",
+        "expressjs-routing",
+        "database-design",
+        "authentication-security",
+        "testing-debugging",
+        "docker-containers",
+        "deployment-cloud"
+      ]
+    },
+    {
+      "slug": "fullstack",
+      "steps": 9,
+      "linkedSteps": 7,
+      "stepIds": [
+        "frontend-development",
+        "backend-api",
+        "database-layer",
+        "full-stack-authentication",
+        "state-management",
+        "file-storage-media",
+        "testing-debugging",
+        "security-performance",
+        "deployment-scaling"
+      ]
+    },
+    {
+      "slug": "android",
+      "steps": 8,
+      "linkedSteps": 3,
+      "stepIds": [
+        "kotlin-basics",
+        "android-fundamentals",
+        "modern-ui-with-compose",
+        "data-storage",
+        "networking-api-calls",
+        "firebase-services",
+        "testing-debugging",
+        "publishing"
+      ]
+    },
+    {
+      "slug": "data-analytics",
+      "steps": 9,
+      "linkedSteps": 2,
+      "stepIds": [
+        "data-fundamentals",
+        "spreadsheet-skills-excel",
+        "python-for-data-analytics",
+        "data-cleaning-preprocessing",
+        "statistics-probability",
+        "data-visualization",
+        "sql-databases",
+        "business-analytics",
+        "capstone-portfolio"
+      ]
+    },
+    {
+      "slug": "machine-learning",
+      "steps": 9,
+      "linkedSteps": 2,
+      "stepIds": [
+        "python-basics",
+        "data-handling",
+        "eda-visualization",
+        "ml-algorithms",
+        "model-evaluation",
+        "deep-learning",
+        "deployment",
+        "monitoring-optimization",
+        "capstone-project"
+      ]
+    },
+    {
+      "slug": "dsa",
+      "steps": 13,
+      "linkedSteps": 13,
+      "stepIds": [
+        "big-o-arrays-hashing",
+        "two-pointers-sliding-window",
+        "sorting-binary-search",
+        "linked-lists-stacks-queues",
+        "recursion-backtracking",
+        "trees-bst",
+        "heaps-tries",
+        "graphs-traversal",
+        "graphs-shortest-paths-mst",
+        "greedy-intervals",
+        "dynamic-programming",
+        "bit-manipulation-math",
+        "interview-practice"
+      ]
+    },
+    {
+      "slug": "java-spring",
+      "steps": 9,
+      "linkedSteps": 6,
+      "stepIds": [
+        "java-language-basics",
+        "java-collections-generics-exceptions",
+        "java-concurrency-basics",
+        "build-tools-junit",
+        "spring-core-boot",
+        "spring-rest-api",
+        "spring-data-jpa",
+        "spring-security",
+        "spring-testing-docker"
+      ]
+    },
+    {
+      "slug": "devops-cloud",
+      "steps": 9,
+      "linkedSteps": 3,
+      "stepIds": [
+        "git-github",
+        "linux-command-line",
+        "networking-for-devops",
+        "docker-containers",
+        "ci-cd-github-actions",
+        "cloud-aws-basics",
+        "kubernetes-terraform",
+        "monitoring-reliability",
+        "devops-capstone"
+      ]
+    }
+  ],
+  "behavioralQuestions": 50,
+  "knowledgeChunks": 623,
+  "models": [
+    "server/src/modules/analyzer/interviewReport.model.js",
+    "server/src/modules/auth/auth.model.js",
+    "server/src/modules/auth/passwordReset.model.js",
+    "server/src/modules/knowledge/knowledgeAskUsage.model.js",
+    "server/src/modules/knowledge/knowledgeChunk.model.js",
+    "server/src/modules/notes/notes.model.js",
+    "server/src/modules/plan/plan.model.js",
+    "server/src/modules/problem-notes/problemNote.model.js",
+    "server/src/modules/project/project.model.js",
+    "server/src/modules/sheets/progress.model.js",
+    "server/src/modules/sheets/sheets.model.js"
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "source": "server/src/app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/forgot-password",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/reset-password",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/resend-verification",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/verify-email",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout-all",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/current-user",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/google",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/link-google",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/google-confirmation",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/auth/set-password",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/sessions",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/auth/sessions/:sessionId",
+      "source": "server/src/modules/auth/auth.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sheets",
+      "source": "server/src/modules/sheets/sheets.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sheets/:slug",
+      "source": "server/src/modules/sheets/sheets.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sheets/:slug/progress",
+      "source": "server/src/modules/sheets/sheets.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sheets/:slug/progress",
+      "source": "server/src/modules/sheets/sheets.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/project/generate",
+      "source": "server/src/modules/project/project.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/project",
+      "source": "server/src/modules/project/project.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/project/:projectId",
+      "source": "server/src/modules/project/project.routes.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/project/:projectId",
+      "source": "server/src/modules/project/project.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notes",
+      "source": "server/src/modules/notes/notes.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notes/:subject",
+      "source": "server/src/modules/notes/notes.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/knowledge/search",
+      "source": "server/src/modules/knowledge/knowledge.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/knowledge/ask",
+      "source": "server/src/modules/knowledge/knowledge.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/stats",
+      "source": "server/src/modules/user/user.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/dashboard-summary",
+      "source": "server/src/modules/user/user.routes.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/user/profile",
+      "source": "server/src/modules/user/user.routes.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/user/change-password",
+      "source": "server/src/modules/user/user.routes.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/user/account",
+      "source": "server/src/modules/user/user.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/analyzer",
+      "source": "server/src/modules/analyzer/analyzer.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analyzer",
+      "source": "server/src/modules/analyzer/analyzer.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analyzer/today",
+      "source": "server/src/modules/analyzer/analyzer.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analyzer/:id",
+      "source": "server/src/modules/analyzer/analyzer.routes.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/analyzer/:id/plan",
+      "source": "server/src/modules/analyzer/analyzer.routes.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/analyzer/:id",
+      "source": "server/src/modules/analyzer/analyzer.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/usage",
+      "source": "server/src/modules/usage/usage.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/problem-notes",
+      "source": "server/src/modules/problem-notes/problemNotes.routes.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/problem-notes",
+      "source": "server/src/modules/problem-notes/problemNotes.routes.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/problem-notes",
+      "source": "server/src/modules/problem-notes/problemNotes.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/problem-notes/import",
+      "source": "server/src/modules/problem-notes/problemNotes.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/plan/options",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/preview",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/preview/personal",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/plan",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/lifecycle/preview",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/lifecycle/apply",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/plan/paused/:id",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/plan",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/plan/history",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/plan/history",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/plan/history/:id",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/changes/preview",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/changes/apply",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/reports/:reportId/preview",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/reports/:reportId/apply",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/plan/learning",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/learning/check",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/learning/preview",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/learning/apply",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/items/:id/practice",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/plan/review",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/items",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/plan/items/:id/substitutes",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/items/:id/substitute",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/plan/items/:id",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/plan/items/:id",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/plan/items/:id/star",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/items/:id/result",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/items/:id/review",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/items/:id/skip",
+      "source": "server/src/modules/plan/plan.routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plan/items/:id/unskip",
+      "source": "server/src/modules/plan/plan.routes.js"
+    }
+  ],
+  "inventoryMethod": "Local source loaders and literal mounted route declarations; test harness prevents external services.",
+  "capturedAt": "2026-12-22T07:41:43.863Z",
+  "homeFacts": {
+    "sheets": 5,
+    "problems": 1276,
+    "perSheet": {
+      "blind-75": 75,
+      "neetcode-150": 150,
+      "striver-sde": 179,
+      "striver-a2z": 453,
+      "love-babbar": 419
+    }
+  },
+  "sectionManifests": [
+    {
+      "subject": "os",
+      "id": "os-introduction",
+      "sha256": "907068483a5bfc26fffdf2a9c15fa93408d090738b32b4f6139641124ab06ba0",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "os",
+      "id": "os-processes",
+      "sha256": "2b3085c67b66dd4b4135e399246cce3b444bcac69644961100bd9f735e3a8d88",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "os",
+      "id": "os-threads",
+      "sha256": "8db11249d04168de782b39c07296cfd46f97654eb9a67e6a4bc8e90093292c0a",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "os",
+      "id": "os-ipc",
+      "sha256": "b851943cb23cf4d6ae6211d0879396fa116af5ab6e3f10042df3d26e870c6119",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "os",
+      "id": "os-cpu-scheduling",
+      "sha256": "39b7815c7282b0930abc7fd599e7403b57649424e125119c0198488accf58e59",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "os",
+      "id": "os-synchronization",
+      "sha256": "939b15d05583c58161b0b19638e113a7236b501caaae64de3fe232b8f0896af2",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "os",
+      "id": "os-deadlocks",
+      "sha256": "5ada99a30502dec0c9dfec21f7b52e22a9a760f1397b497c509030dbe593a0df",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "os",
+      "id": "os-memory-management",
+      "sha256": "e3f158d3632b8d2cd195362983ba747b29524ce33494564e16e19c490083e696",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "os",
+      "id": "os-virtual-memory",
+      "sha256": "0de2bac99ed65c031476cd6ab6729980f79afcdcae25ecf8b4b70449958fd71a",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "os",
+      "id": "os-file-systems-disk",
+      "sha256": "20d3df992ba2577a9e5fb1801af8879b23a8d784b9a66fd6c99272cea3964f7b",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "os",
+      "id": "os-linux-security-interview",
+      "sha256": "6f1d2320c8fd9a4f6965baacda4029adead2fc3f1d941e0eb061f2788774eef3",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-introduction",
+      "sha256": "50693392a55730bbbfe088cb3d1d0160028b49fd342881793d33d2dc59e7b087",
+      "lastChecked": "2026-11-10"
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-er-model",
+      "sha256": "1d312941993ad3ce5afe19742adfa229ea5c18a592dbf9f76f328cd2b9275ac8",
+      "lastChecked": "2026-11-10"
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-keys-constraints",
+      "sha256": "b0a7376d5df7b8197bb8c2355cc481baaa81c0a1a7fab79780de46013771d4c2",
+      "lastChecked": "2026-11-10"
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-functional-dependency",
+      "sha256": "e5c55a0cd772af0228d214392b7afe77b2d818018c399a18534fe25b171192df",
+      "lastChecked": "2026-11-10"
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-normalization",
+      "sha256": "08f04ff2bb028b786684ebfe73538e3788b9fc9d241de485c0f001b7da40440c",
+      "lastChecked": "2026-11-10"
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-transactions",
+      "sha256": "92fd261e258de9ad7a6a6ae23c46f640a471c0501882f840a15c015323e3676f",
+      "lastChecked": "2026-11-10"
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-concurrency-control",
+      "sha256": "f5c1b4845b1f1103d9228c4d4a37b67e76e210fbcfd3d994552507c8b2a0d905",
+      "lastChecked": "2026-11-10"
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-indexing-file-organization",
+      "sha256": "57e86d470ce49278abfa438de07ddffca6ec11786e3803db77c738ff88a44d36",
+      "lastChecked": "2026-11-10"
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-sql",
+      "sha256": "037ed1f0e368496613b22ac7f1d923e3104efda982b62c8a6d6d8477be7ec314",
+      "lastChecked": "2026-11-10"
+    },
+    {
+      "subject": "dbms",
+      "id": "dbms-advanced-concepts",
+      "sha256": "097011e4052442251b015b3e3aceddec8507bf29b6f03259116a0a21b55f821d",
+      "lastChecked": "2026-11-10"
+    },
+    {
+      "subject": "cn",
+      "id": "cn-basics",
+      "sha256": "8324e260a16c2bffd4a1f6a48fbae35b63ae96fe26a26f55f3e8ab37767ccb35",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "subject": "cn",
+      "id": "cn-osi-tcpip-models",
+      "sha256": "906b3d0aab8ede4efd96604b4d716e046df6214f4fd7f91b29bb2bd8b1b0808b",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "subject": "cn",
+      "id": "cn-ip-addressing",
+      "sha256": "cfb10823304a0cad5a8a22e27b74f16931f75b5ed81201678aeebaf017027e5b",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "subject": "cn",
+      "id": "cn-subnetting",
+      "sha256": "481d70c50a7ce5d7cff5f72d7c5b560df1f55e2c9f7d582f739b3d87bf7ee993",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "subject": "cn",
+      "id": "cn-transport-layer",
+      "sha256": "d425f93ff244fdcff9032211847823c12bc90aa2f98f4db2d041d99ce60a0bec",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "subject": "cn",
+      "id": "cn-http-https-tls",
+      "sha256": "3dbd1f07cf442bf81780d3b05d4624756fbfa68deba59765ff0ac7e6989ee1af",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "subject": "cn",
+      "id": "cn-dns-email",
+      "sha256": "fb15e8cb78f590d7f902ef3098d194d58fb3658f31fc6b3f4d3588213d7250aa",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "subject": "cn",
+      "id": "cn-devices-routing-security",
+      "sha256": "be9afa558b15dfc5441a80aa221104e359a366e99d8ee6645b0f10d30d80fb7b",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "subject": "cn",
+      "id": "cn-key-flows",
+      "sha256": "661781814bfcdfe884925eda3a4c28ea0fce0227c9094f94c907a3eec79f6d98",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "subject": "cn",
+      "id": "cn-system-design-concepts",
+      "sha256": "9f44416249e522b269163cc53a0372c31f67211494667a4855bfe711bdfdace2",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "subject": "oops",
+      "id": "oops-basics",
+      "sha256": "d780d990cee5dab40d798de133ec74c37e17cb10b058c505436bf9388bd8e30d",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "oops",
+      "id": "oops-pillars",
+      "sha256": "32cfd586efc9ff762cda9f5b1d74dc39297a5ea057d460b80504ee34909deed2",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "oops",
+      "id": "oops-polymorphism",
+      "sha256": "a29e127481bf1ce90842c12d8fd91cace4fadb007c13eb3f2c58b38b91c87da8",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "oops",
+      "id": "oops-abstraction",
+      "sha256": "12f2edd3093e80942e908b5676a16f538bb7f332f2e38ff95051866ab02ee03c",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "oops",
+      "id": "oops-constructors",
+      "sha256": "ab579acd23647d0f7089c6af0eee188caca0fa20d0f442c38ddfbacc914723bc",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "oops",
+      "id": "oops-relationships",
+      "sha256": "580d82c7b0fdbb7eb795eaaf28afa6c13570cdfcec6f2923216620a214f49c0d",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "oops",
+      "id": "oops-java-keywords",
+      "sha256": "4a2da7d9e00a544c5fa67619174e8fae0fdd2bcc626d1cc6907954d1b321bf54",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "oops",
+      "id": "oops-solid-principles",
+      "sha256": "54fae46414fbbd73675b01a7139ae17531d848cb36f7cd46aa0b39e2c9034414",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "oops",
+      "id": "oops-design-patterns",
+      "sha256": "3b531a91d71f8500f6d48f9d0f6edf32a711aedb0bf89fa64c4c4dc01c5d6534",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "oops",
+      "id": "oops-interview-questions",
+      "sha256": "1a801b901bf2de291b080cb8b73b5cb495258e7dabe059267733f76915969f2f",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-approach-estimation",
+      "sha256": "9fa61065c98e1197ae5963ff81874f1818482353cde9f56aff3f6a65f9a20615",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-scaling-basics",
+      "sha256": "06557278ab0957d5fa13b61d9e5e725c416bb0b8f8ff6401afdb2e95844118d9",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-caching",
+      "sha256": "44bad155f61e89481fafd6fe77c5eb665f9ef2052e9b8887e676f8ec18936b77",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-choosing-databases",
+      "sha256": "60bccdffef7b6812ac9b06c884eb965f1b595c84554a0489bccbc37452dd7b36",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-replication-partitioning",
+      "sha256": "392f427792d939642f0247ce38df227c7e33712cac92aedb2e3c8358de14e97f",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-consistency-cap",
+      "sha256": "1c8737f40bfa31ffbf204874a9e862641c1ad468129812fd2caa5d7d06e4d9f8",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-consensus-coordination",
+      "sha256": "d3ea4cf91a35114842bb60f788ee24831e6b767593978e1a29cb123423fd6974",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-messaging-streaming",
+      "sha256": "11f89bcef205c71f83f213db1cc8a2d49c13ec2344dacdf3efae1a68b76b4582",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-api-rate-limiting",
+      "sha256": "ccc7d8e03d45dd370a2a5177dff8ba0c027aed81485b5142583fc8986cf3e766",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-reliability",
+      "sha256": "dca292b6eb71c8aadc773139e611c2f850057391afde17b957692d9894a58510",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-storage-indexes",
+      "sha256": "09a8ec76eba157ad3d6d3c721ba8d0dc26b01e82ceb4256d30ca3f995efd567e",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-url-shortener",
+      "sha256": "0f0080e501a15b405c801f1edd68496545b036117fd447935551bab4ee2f70b4",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-rate-limiter",
+      "sha256": "a2ac9d86da1b7ffa71649325281dfe290aefacde573e7424c4e69db2fe84dbbe",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-key-value-store",
+      "sha256": "a8f32325f8ffedf87ede94f721f7937337dc1a2ddbbf720e093a379e31633e05",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-chat",
+      "sha256": "1c291fd869902aeff87f1667e9734f0b1c89c24c0b6565f0aacc30a5cb4d26dd",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-notifications",
+      "sha256": "afcc8270be7123a0007df921b3878dd6f6dac3d7d6b05d4f992cb2dc9b9eb63a",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-news-feed",
+      "sha256": "6d281423fce3dd879389a35f4581db75dcd907c8af84ce9e8112b275d3ca4aa8",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-file-storage",
+      "sha256": "a3d7695cf34857d3725914b3edb7bf662713636a5ca9188e9ea4b7eb9869e79c",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-video-streaming",
+      "sha256": "5ce44579bcb40708703c9baac314181eece9e0db3320861aa0577d7c4312f11f",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-ride-sharing",
+      "sha256": "6578b9cb1744cd5d0bcc3da42b18280dd5c59899a7b87cadc0a10723ed624b39",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-web-crawler",
+      "sha256": "484f6a53f687d068c16bbf1354473997fcbaa9720cdd44d54ba47528d8fcf9fd",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-ticket-booking",
+      "sha256": "6eae5c42e6c2f5ceeb455fa039f1945eb6298c01869f16ee60d625c9fd9a4829",
+      "lastChecked": "2026-11-13"
+    },
+    {
+      "subject": "hld",
+      "id": "hld-case-top-k-counting",
+      "sha256": "945dc73720357ab8c0814102c83e40eb2482e4d74fc8455d1801a0c96631b9cb",
+      "lastChecked": "2026-11-13"
+    }
+  ],
+  "roadmapCatalogSha256": "66a36002ad28b60868c0975705194ef1b5a3cdeb1be5de9317aa77a3a52f8f3f",
+  "planCatalogSha256": "5f7ae01fc159ffc872faaaf42698a608cd828693d0edd28336f6d47949906bea",
+  "behavioralSha256": "50cf4ed0889276f82cedff99cf5e6b1f1057409fe3d1f82876a6f21815bd7272",
+  "analyzerSkills": 120,
+  "verification": {
+    "serverSuite": "passed",
+    "clientTests": 224,
+    "browserJourneys": 59,
+    "mainBrowserPasses": 52,
+    "freshFixturePasses": 7,
+    "lint": "passed",
+    "build": "passed with native Vite config loader",
+    "prerenderPages": 101,
+    "indexablePages": 91,
+    "restore": {
+      "method": "BSON Extended JSON logical snapshot with index recreation",
+      "syntheticOnly": true,
+      "sourceCollections": 12,
+      "documents": 9,
+      "planItems": 68,
+      "checks": [
+        "documents round trip",
+        "BSON IDs and dates",
+        "index names and recreation",
+        "hydrated Plan validation",
+        "one-active-plan unique index enforcement",
+        "login against restored database",
+        "owned plan API read after restore"
+      ],
+      "productionBackupVerified": false
+    },
+    "liveBackend": "503 Service Suspended; owner deferred",
+    "learnerPilot": "ready; not started"
+  }
+}

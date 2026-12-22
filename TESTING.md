@@ -1,3 +1,16 @@
+## Phase 0 baseline
+
+Captured on 22 December 2026 at `ce533ae`. The [report](docs/research/PHASE_0_BASELINE.md) and [inventory](docs/research/data/phase-0-baseline.json) record the source and verification boundaries.
+
+- Full server suite passed with concurrency 2 and forced exit. The dot reporter omitted the final test count.
+- All 224 client tests across 18 files, full ESLint, the native-loader production build, 101-page prerender and SEO checks passed. The existing bundle-size advisory remains.
+- All 59 distinct Chrome journeys passed, with 52 passes in the main run and 7 in a fresh-fixture rerun. All seven initial failures were HTTP 429 from the fixture's shared 30-signup limit. Production limits stayed enabled. The first invalid run was stopped after working-directory screenshot failures; the valid run used the client directory and the corrected quiz-specific notice locator.
+- The sandbox left test servers running after browser tests finished. Stopping the identified disposable servers finalized the main report. The seven-case rerun used normal cleanup permissions and exited successfully.
+- Visually checked captured desktop Plan, phone Today and phone Analyzer layouts. Physical devices, Safari and screen-reader certification remain unverified.
+- Synthetic restore passed for 12 collections, 9 documents and a 68-item plan, including indexes, BSON types, model validation, uniqueness, login and the owned plan API after reconnecting to the restored database.
+- Java 27 reproduced the OOP field-default example. Source spot checks and the DBMS correction candidate are in the report.
+- Live backend checks are deferred by owner direction until the suspended Render service resumes. Real email, Google, production backup settings, exact deployed revisions and the actual learner pilot remain open. Provider calls during automated tests were mocked.
+
 ## Analyzer and Ask evidence
 
 - All 130 targeted server tests passed across the Analyzer service, Analyzer API and Knowledge Ask suites. Coverage includes reconstructed and negated resume quotes, score and saved report behavior, unsupported generated prose, source excerpt validation, caching, quota and fallback.

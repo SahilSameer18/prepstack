@@ -2,6 +2,8 @@
 
 Use [Current execution](BUILD_CHECKLIST.md#current-execution) for the next decision and the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md) for release dependencies. The Phase 0 learner pilot will establish the baseline for My Plan clarity and recovery in Phase 10D. The entries below identify their verification scope.
 
+**Phase 0 local baseline complete, 22 December 2026.** The [baseline report](docs/research/PHASE_0_BASELINE.md) and [inventory](docs/research/data/phase-0-baseline.json) record source revision `ce533ae`, content IDs and checksums, routes, model files, local test results and an isolated logical restore. Full server tests, 224 client tests and all 59 distinct browser journeys passed. The Render backend is owner-suspended. The owner accepted deferring live checks and the learner pilot until service resumes. Production backup settings, exact deployed revisions and real provider delivery remain unverified. The [charter](direction/whole/PREPSTACK_PRODUCT_CHARTER.md#founder-and-quality-ambition) records the owner's brand and quality ambition.
+
 | Area | Current repository status | Verification |
 | --- | --- | --- |
 | My Plan and contextual help | Builder, daily workspace, recovery, and task-dialog help are implemented. | [Related help](client/src/components/plan/RelatedHelp.jsx) and [lookup tests](client/src/utils/studyHelp.test.js). Current deployment parity remains unverified. |

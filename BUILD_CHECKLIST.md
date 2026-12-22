@@ -4,12 +4,15 @@
 
 - [x] Reconcile planning links and status after the move into `direction/`.
 - [x] Implement Google confirmation, email verification, and session-only retries. See the [auth rollout](docs/HANDOFF.md#auth-rollout).
-- [ ] **Next decision** — Confirm the Phase 0 release check. Record which versions are running. Verify live sign-in, preview, save, and Today. Once that journey passes, start the two-week My Plan pilot with both placement students and job switchers. See the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md#first-five-working-days-proposed).
+- [x] Start Phase 0 on revision `ce533ae`. Record the [local baseline](docs/research/PHASE_0_BASELINE.md), content and route inventory, automated checks, isolated restore and cost controls.
+- [x] Complete all 59 distinct local Chrome journeys across the main run and the seven-case fresh-fixture rerun. See [verification](TESTING.md#phase-0-baseline).
+- [ ] **Next local work** — Phase 1 governance, starting with the source correction queue, reviewer availability and measured batch effort. Use the Phase 0 inventory as the preservation baseline.
+- [ ] **Deferred by owner** — Resume live auth and My Plan checks when the Render backend is available, expected 1 January 2027. Confirm deployed revisions, production backup readiness and provider allowances, then start the two-week learner pilot. See the [deferred checks](docs/research/PHASE_0_BASELINE.md#deferred-operational-checks).
 
 The owner approves implementation slices here. For phase dependencies, see the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md). For verification, see [Project status](PROJECT_STATUS.md).
 
 - [x] Include all twelve selected product ideas in the [approved feature allocation](direction/whole/PREPSTACK_MASTER_ROADMAP.md#approved-feature-allocation), covering shared skills and evidence, calibration, visual roadmaps, evidence summaries, core Autopilot, contextual help, calendar export, summaries and reminders, AI Coach, Browser Companion and Campus.
-- [ ] Implement those features in their assigned phases and extensions. Phase 0 remains the next execution step.
+- [ ] Implement those features in their assigned phases and extensions using the recorded Phase 0 baseline.
 
 <details>
 <summary>Earlier checklist and backlog</summary>

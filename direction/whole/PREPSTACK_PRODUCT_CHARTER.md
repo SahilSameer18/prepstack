@@ -4,6 +4,14 @@ Version 3.0 | 2026-12-21 | Revision 3 | Proposed planning baseline
 ## Mission
 Build the trusted first-choice interview preparation platform: learn, understand, recall, apply, transfer, defend and adapt. Serve freshers through experienced engineers without pretending that one syllabus guarantees MAANG hiring. Positioning: Prepare smarter. Engineer better.
 
+## Founder and quality ambition
+
+PrepStack is Sahil Sameer Siddique's founder-led startup and personal brand. The intended association is **PrepStack means Sahil Sameer Siddique**. Build toward becoming the world's first-choice, complete software engineering preparation platform, capable of replacing the scattered tools learners currently need.
+
+The owner's quality goal is preparation that meets and exceeds the depth of demanding MAANG interviews, with accurate fundamentals, independent practice, engineering trade-offs and technical defense. Apply this ambition to the complete curriculum and the product experience. Keep explanations accessible to students and add depth as their skills grow. Content accuracy, originality, reliability and learner progress take priority over launch dates and feature counts.
+
+Measure progress with reviewed technical content, executed examples, fresh task performance, learner comprehension and repeatable competitor comparisons. Record world leadership and competitive replacement as ambitions. Publish comparative claims only when supporting evidence exists.
+
 ## Non-negotiables
 - Content: Accurate, original, current and interview-relevant.
 - Depth: Fresher to experienced engineer.
@@ -27,7 +35,7 @@ My Plan is the central daily preparation experience, not a competing AI schedule
 
 Competitive positioning: TUF Planly already offers personalized planning and recovery; AlgoMonster offers submission-informed feedback; Educative offers adaptive learning paths; Grind 75 offers simple prioritization. Do not claim uniqueness for scheduling alone. Compete on coherent, explainable preparation, sustainable workload, independent evidence and free core access. Preserve all seven non-negotiables. No mandatory paid infrastructure; free-tier capacity is finite and must be measured. AI outages must not disable core learning.
 
-The [2027 strategy](../before/IMP/PREPSTACK_MASTER_PLAN_2027.md) remains a reference for Phase 0A reconciliation. The [current checklist](../../BUILD_CHECKLIST.md#current-execution) records approved work. Coach, Campus, event-driven backend, skill graph and RAG are accounted for, not automatically approved for implementation. Autopilot remains conditional. No new brand name or replacement navigation is approved by this document.
+The [2027 strategy](../before/IMP/PREPSTACK_MASTER_PLAN_2027.md) remains a historical reference. The [current checklist](../../BUILD_CHECKLIST.md#current-execution) records the active work. All twelve selected features, including Coach, Campus, the Skill Graph and core Autopilot, are included through the [approved feature allocation](PREPSTACK_MASTER_ROADMAP.md#approved-feature-allocation). Follow its scope and dependencies for implementation.
 
 ## Companion documents
 - [UPGRADE_PROTECTION_POLICY.md](UPGRADE_PROTECTION_POLICY.md)

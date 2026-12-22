@@ -1,4 +1,6 @@
 # Content Coverage Matrix
+
+The [Phase 0 inventory](../../docs/research/data/phase-0-baseline.json) records the current 64 sections, 426 topics, 320 quiz questions and per-section checksums at revision `ce533ae`. The [baseline report](../../docs/research/PHASE_0_BASELINE.md) explains counts, source spot checks and remaining review work.
 Version 3.0 | Historical audit baseline; refresh at Phase 0
 
 Status key: E = existing observed; P = proposed/planned; V = verification pending. A target is not a confirmed omission. No percentages of mastery or completeness inferred from counts.
@@ -125,6 +127,7 @@ Individual DBMS/CN/OOP/HLD counts in the earlier package were not independently 
 | hld-case-top-k-counting.md | pending | E/V |
 
 ## Correction candidates (reopen exact text before editing)
+- Phase 0 confirmed DBMS correction candidate — composite-index definitions, examples, pitfalls and quiz explanations overstate the leading-column restriction. Qualify by database and query conditions, including PostgreSQL 18 skip scan. Preserve existing source IDs and review the whole affected section together.
 - OS: page faults need not read disk; demand-zero/minor/major; pipe capacity not fixed; blocking send not necessarily rendezvous; unlink lifetime includes open descriptors; wait can return immediately/error; pools may resize; atomics versus locks; microkernel performance conditional; fragmentation model scope; printf buffering; journaling modes; inode pointer examples model-specific; Banker safe-state nuance.
 - DBMS: synchronous replication durability assumptions; index not always sorted; B+ internal separator keys and boundary diagram; M:N identifying attributes; controlled redundancy; normalization heuristic; isolation-level scope; optimizer limited search; deadlock recovery implementation; concurrency not monotonically reduced by isolation.
 - SQL: scalar NOT IN NULL qualification; CTE materialization; view snapshot visibility; FULL JOIN emulation duplicate multiplicity; QUALIFY dialect; LIMIT determinism; correlated subquery optimizer transformation.

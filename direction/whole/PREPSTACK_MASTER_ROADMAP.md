@@ -35,6 +35,9 @@ Phase numbers identify workstreams. Ship a reviewed batch once its own prerequis
 426 topics × illustrative 35 minutes = 248.5 hours before rewrites, new content and independent review. Six topics/day = 71 working days (~14.2 five-day weeks). Account for the full CS Notes curriculum. Measure source, execution and review effort as work progresses and update the estimate with contingency. A standalone single-lesson pilot is optional. Release reviewed batches as they meet the content gates.
 
 ## First five working days (proposed)
+
+The [Phase 0 baseline record](../../docs/research/PHASE_0_BASELINE.md) captures the local work on 22 December 2026. The owner accepted deferring live checks and real-user observation while the deployed backend is suspended. Use the [checklist](../../BUILD_CHECKLIST.md#current-execution) for the current completion state.
+
 1. Record the repository SHA and live frontend/backend revisions. Verify sign-in, preview, save, and opening Today on the live site. Log release blockers.
 2. Inventory content, routes, contracts, and anonymized progress fixtures. Rehearse restore in an isolated environment.
 3. Capture test and cost baselines. Once the live journey works, start the [two-week My Plan pilot](../../docs/research/STUDENT_CHECK.md) with both placement students and job switchers. Review follow-up results during later phases.

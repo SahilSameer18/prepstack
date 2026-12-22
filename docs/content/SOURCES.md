@@ -1,5 +1,7 @@
 # Sources
 
+Phase 0 source spot checks, 22 December 2026, are recorded with their exact references and dispositions in the [baseline report](../research/PHASE_0_BASELINE.md#source-spot-checks-and-correction-queue). They include Linux open, PostgreSQL 18 composite-index exceptions, TCP stream semantics, Java default field values and caller-token idempotency. The Java example was executed. These checks leave independent human review pending and flag the composite-index blanket claims for correction.
+
 DebugLab plan revision (23 Nov 2026): primary references read are [Stripe engineering hiring](https://stripe.com/guides/atlas/scaling-eng), [Mongoose 9 migration](https://mongoosejs.com/docs/migrating_to_9.html), [MDN worker IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/WorkerGlobalScope/indexedDB) and [MDN iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe). These support the limited claims in DEBUGLAB_PLAN.md, not a certified sandbox or universal interview format. Competitor descriptions remain attributed to the supplied audit; Amazon retrieval failed. No curriculum was published.
 
 

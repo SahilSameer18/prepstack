@@ -85,9 +85,10 @@ test("a signed-out visitor reads a notes section, and the quiz says its score is
     await page.getByRole("button", { name: question.options[question.answer], exact: false }).first().click();
   }
   await expect(page.getByText(`You got ${section.quiz.length} of ${section.quiz.length} right.`)).toBeVisible();
-  await expect(page.getByTestId("sign-in-notice")).toContainText("This score is not saved. Sign in to keep track of your progress in My plan.");
+  const quizNotice = page.getByTestId("sign-in-notice").filter({ hasText: "This score is not saved." });
+  await expect(quizNotice).toContainText("This score is not saved. Sign in to keep track of your progress in My plan.");
   await page.getByRole("button", { name: "Try again" }).click();
-  await expect(page.getByTestId("sign-in-notice")).toHaveCount(0);
+  await expect(quizNotice).toHaveCount(0);
   expect(calls).toEqual([]);
 });
 
