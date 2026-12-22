@@ -8,6 +8,9 @@
 
 The owner approves implementation slices here. For phase dependencies, see the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md). For verification, see [Project status](PROJECT_STATUS.md).
 
+- [x] Include all twelve selected product ideas in the [approved feature allocation](direction/whole/PREPSTACK_MASTER_ROADMAP.md#approved-feature-allocation), covering shared skills and evidence, calibration, visual roadmaps, evidence summaries, core Autopilot, contextual help, calendar export, summaries and reminders, AI Coach, Browser Companion and Campus.
+- [ ] Implement those features in their assigned phases and extensions. Phase 0 remains the next execution step.
+
 <details>
 <summary>Earlier checklist and backlog</summary>
 

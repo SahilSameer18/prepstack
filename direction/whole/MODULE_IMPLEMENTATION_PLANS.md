@@ -91,6 +91,20 @@ Inspect ai.service.js, aiBudget.js, the Redis plan, auth rollout in HANDOFF.md, 
 ## F09 Competitive validation and learner pilot (Phases 0, 10, 15)
 Scenario suite: first placement, experienced switcher, seven-day interview, missed three days, temporary workload, revision backlog, known topic, hint-assisted solve, role gap, project milestone, provider outage. Compare current PrepStack with accessible competitor flows using same inputs; record date, access tier, evidence and unknowns. Paid hands-on testing not mandatory; do not claim absent features. Start the existing two-week learner pilot in Phase 0 after the live check. Include placement students and job switchers. Compare a later Phase 10D cohort against that baseline and expand to the proposed 30 learners only if the study can support it. Measure governance metrics and interview feedback. Prioritize actual pain, not feature parity. Preserve original research and decision records.
 
+## Approved product extensions
+
+The [approved feature allocation](PREPSTACK_MASTER_ROADMAP.md#approved-feature-allocation) includes the twelve owner-selected ideas. Use its placement and scope when reconciling earlier conditional wording.
+
+- Build the Skill Graph and evidence conventions in 2A. Apply the shared record to each verified activity batch in Phases 3–6 and later modules.
+- Phase 10D owns time calibration, the skill evidence summary and core Autopilot. Use the existing scheduler for progress, reviews and recovery. Put explanations and controls in the relevant Plan, Reviews or evidence views.
+- Phase 10C owns task-grounded help. Retain stage-specific hint and solution eligibility.
+- After stable 10D scheduling, ship calendar export and an in-app weekly summary. Treat the exported calendar as a snapshot and test timezone handling and repeat imports. Add reminder delivery with explicit opt-in, quiet hours, unsubscribe and safe retries.
+- After 10C and 10D pass their checks, add AI Coach with one validated next-action preview, accurate evidence language and existing quota controls. Record which private context the learner authorizes.
+- After the Phase 15 core release, implement Browser Companion with user-triggered logging, narrow permissions and the shared progress API. A manually reported solve remains self-reported.
+- Run Campus as a later product extension with one consenting cohort and mentor. Verify membership, learner-selected sharing, revocation, isolation and deletion before expansion.
+
+Each extension uses the existing phase entry, acceptance and verification process. The master roadmap remains the place to change placement and dependencies.
+
 ## Companion documents
 - [PREPSTACK_PRODUCT_CHARTER.md](PREPSTACK_PRODUCT_CHARTER.md)
 - [UPGRADE_PROTECTION_POLICY.md](UPGRADE_PROTECTION_POLICY.md)

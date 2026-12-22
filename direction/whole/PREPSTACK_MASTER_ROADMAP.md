@@ -1,5 +1,5 @@
 # PrepStack Master Roadmap
-Version 3.2 | Proposed dependency-driven execution
+Version 3.3 | Dependency-driven execution and approved feature scope
 
 ## Execution rules
 [Current execution](../../BUILD_CHECKLIST.md#current-execution) records the next decision and approved work. This roadmap defines phase dependencies and release gates.
@@ -52,7 +52,7 @@ Phase numbers above remain stable; these subphases are required scope additions,
 
 | Slice | Dependency | Exit evidence | Plans and evidence |
 |---|---|---|---|
-| 0A Product reconciliation | Phase 0 inventory | historical proposals mapped to existing capabilities and active phases. Coach, Campus, Autopilot and background jobs stay conditional. | [Product charter](PREPSTACK_PRODUCT_CHARTER.md), [older plans](../before/README.md), [product status](../../PROJECT_STATUS.md) |
+| 0A Product reconciliation | Phase 0 inventory | historical proposals mapped to existing capabilities and active phases. Use the approved feature allocation below for Coach, Campus and core Autopilot. | [Product charter](PREPSTACK_PRODUCT_CHARTER.md), [older plans](../before/README.md), [product status](../../PROJECT_STATUS.md) |
 | 0B Benchmark baseline | Phase 0 verification and inventory | planner tests, current Analyzer and Knowledge evidence, project benchmark design and competitor scenario evidence | [Analyzer benchmark](../../docs/research/ANALYZER_BENCHMARK.md), [Knowledge retrieval benchmark](../../docs/research/KNOWLEDGE_BENCHMARK.md), [competitor scenarios](../../docs/research/COMPETITOR_PLANNERS.md) |
 | 2A Shared contracts | 2 | skill/evidence IDs, compatibility, AI budgets, privacy and rollback | [Shared evidence contract](MODULE_IMPLEMENTATION_PLANS.md#shared-evidence-contract-phase-2a), [infrastructure contracts](MODULE_IMPLEMENTATION_PLANS.md#f08-shared-infrastructure-and-dashboard-phases-2-10d), [upgrade protection](UPGRADE_PROTECTION_POLICY.md) |
 | 8A Visual roadmap | 8 | graph/list parity, mobile/keyboard, exact links, no progress loss | [Roadmaps UX research](../module/ROADMAP_MODULE.md#7-ux-information-architecture-and-screens) |
@@ -68,7 +68,28 @@ Phase 8 links to verified material available at release. Add DebugLab and simula
 
 Before expanding Analyzer integrations in 10A, evaluate evidence on negation, personal ownership, scope and quote entailment using independent labels. Before expanding Ask in 10C, verify claim-level support and source coverage separately from retrieval. Keep source excerpts as the conservative delivery path until a synthesis mode passes those checks.
 
-The Phase 0 My Plan pilot records where learners get confused about their next task, coverage, curriculum changes or missed days. Phase 10D addresses the problems found and repeats those journeys without coaching. Keep Today focused on the scheduled work, time and one Start button. Deeper adaptive changes require shared evidence and verified activities. Existing planner contracts support early previews from 10A and 10B. Knowledge indexes incrementally after each verified release. JS/TS and backend remain the final curriculum expansions (13–14). Coach, Campus, Autopilot and event-driven work require explicit scope decisions.
+The Phase 0 My Plan pilot records where learners get confused about their next task, coverage, curriculum changes or missed days. Phase 10D addresses the problems found and repeats those journeys without coaching. Keep Today focused on the scheduled work, time and one Start button. Deeper adaptive changes require shared evidence and verified activities. Existing planner contracts support early previews from 10A and 10B. Knowledge indexes incrementally after each verified release. JS/TS and backend remain the final curriculum expansions (13–14). All twelve features below are included by owner direction. Broader event-driven infrastructure is considered when measured demand requires it.
+
+## Approved feature allocation
+
+This allocation incorporates all twelve ideas into the product scope. The first seven build on the existing phases. Sequence the remaining extensions after their dependencies pass. Phase 15 validates the selected core release; extensions delivered later receive the same release checks. This allocation supersedes older statements that these twelve features still await inclusion. Cost, consent, content and verification gates apply when each feature is built.
+
+| Feature | Placement and dependencies | Smallest complete scope | Reference |
+| --- | --- | --- | --- |
+| 1. Skill Graph foundation | Phase 2 and 2A | Canonical skill IDs, prerequisite edges, resource mappings and shared evidence. Validate one connected topic group, then map each released batch. | [Shared contracts](MODULE_IMPLEMENTATION_PLANS.md#shared-evidence-contract-phase-2a), [coverage matrix](CONTENT_COVERAGE_MATRIX.md) |
+| 2. Consistent evidence capture | Phases 3–6 onward, using 2A | Record activity version, completion, assistance, evaluated criteria and method. Handle retries and corrections under the shared contract. | [Assessment companion](../module/PREPSTACK_PRACTICE_SKILL_ASSESSMENT_MASTER_PLAN.md) |
+| 3. Time calibration | Observe in Phase 0; implement in 10D | Optional actual effort reports. Exclude idle or interrupted measurements from automatic assumptions. Preview bounded estimate changes and preserve completed history. | [My Plan estimates](../module/MY_PLAN_MODULE.md#74-estimation-and-uncertainty), [learner pilot](../../docs/research/STUDENT_CHECK.md) |
+| 4. Visual roadmap | Phase 8 and 8A | Graph and accessible list share prerequisites, available activities and exact destinations. Preserve saved progress. | [Roadmaps UX](../module/ROADMAP_MODULE.md#7-ux-information-architecture-and-screens) |
+| 5. Skill evidence summary | Phase 10D, after 2A evidence adapters | Show the observed skill, assistance, method, date, supporting attempts, unevaluated aspects and a next action. | [My Plan evidence](../module/MY_PLAN_MODULE.md#8-evidence-and-adaptive-practice) |
+| 6. Core Autopilot | Phase 10D | Duplicate-safe progress updates, eligible review scheduling and recovery previews through the existing planner. Scope, deadline and availability changes require confirmation. | [My Plan](../module/MY_PLAN_MODULE.md), [implementation scope](MODULE_IMPLEMENTATION_PLANS.md#f01f03-my-plan-flagship-upgrade-phase-10-baseline-work-in-02) |
+| 7. Explain my block | Phase 10C, followed by task adapters | Use the selected task and approved material to show relevant help. Respect assessment stage, source permissions and assistance records. | [Knowledge companion](../module/PREPSTACK_KNOWLEDGE_SEARCH_ASK_MASTER_PLAN.md) |
+| 8. Calendar export | Extension after stable 10D scheduling | User-requested .ics snapshot with correct timezone and study-day dates. Explain that the downloaded file needs re-export after plan changes. Test duplicate imports and avoid sensitive descriptions by default. | [Extension implementation scope](MODULE_IMPLEMENTATION_PLANS.md#approved-product-extensions) |
+| 9. Weekly summary and reminders | Extension after 10D | Factual in-app summary of scheduled, completed and deferred work. Add opted-in reminders with timezone, quiet hours, unsubscribe and duplicate-delivery protection after delivery and budget checks. | [Extension implementation scope](MODULE_IMPLEMENTATION_PLANS.md#approved-product-extensions) |
+| 10. AI Coach | Extension after 10C and 10D checks pass | Explain selected progress and offer one validated action preview. Use existing AI budgets, minimal authorized context and a useful source-based fallback. | [Extension implementation scope](MODULE_IMPLEMENTATION_PLANS.md#approved-product-extensions) |
+| 11. Browser Companion | Extension after Phase 15 and stable evidence/progress APIs | Explicitly log the selected problem and learner-reported outcome. Use minimal site permissions, authenticated account linking and duplicate-safe events. | [Historical extension proposal](../before/EXTENSION.md), [current extension scope](MODULE_IMPLEMENTATION_PLANS.md#approved-product-extensions) |
+| 12. Campus | Separate product extension after Phase 15 and individual-user validation | One consenting cohort and mentor with learner-controlled sharing. Define cohort membership, access revocation and deletion. Keep private work outside shared views unless explicitly selected. | [Current extension scope](MODULE_IMPLEMENTATION_PLANS.md#approved-product-extensions), [historical Campus idea](../before/IMP/PREPSTACK_MASTER_PLAN_2027.md#52-pillar-2--prepstack-campus-business-saas) |
+
+Pilot findings set priorities and design details for these features. Start with calendar export and the in-app summary after 10D, then Coach after 10C and 10D. Browser Companion and Campus follow the integrated core release. Reuse existing services and permission models, and record each extension's scoped implementation and checks in the build checklist.
 
 ## Explicit common gates (12)
 1. Approved requirements and traceability. 2. Existing content/functionality/progress preserved. 3. Claim/source review. 4. Applicable examples/tests executed. 5. Existing regression suite. 6. New acceptance/adversarial tests. 7. Migration and idempotency. 8. Link/reference integrity. 9. Mobile/accessibility/performance. 10. Security/privacy. 11. Cost and graceful degradation. 12. Documentation, rollback and owner approval. Mark nonapplicable with reason; no silent waiver.
@@ -81,4 +102,4 @@ The Phase 0 My Plan pilot records where learners get confused about their next t
 - [MODULE_IMPLEMENTATION_PLANS.md](MODULE_IMPLEMENTATION_PLANS.md)
 - [CONTENT_UPGRADE_MASTER_PLAN_V2.md](CONTENT_UPGRADE_MASTER_PLAN_V2.md)
 
-Revision 3.2 adds direct phase references to the governing plans, research and benchmark fixtures. Record completed implementation and verification in the checklist, status and testing documents linked above.
+Revision 3.3 includes the twelve approved product features with phase placement, bounded scope and release dependencies. Record completed implementation and verification in the checklist, status and testing documents linked above.
