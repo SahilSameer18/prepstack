@@ -1,15 +1,17 @@
 # Review checklist for notes
 
-Used before any notes section is published, and again when it is updated. Wrong notes are worse than no notes, so nothing is published without every box ticked.
+Use before publication and material updates. The [governance standard](../../direction/whole/CONTENT_GOVERNANCE_STANDARD.md) governs this checklist. Track scope, versions, claims, corrections and stage effort in [CONTENT_REGISTER.json](CONTENT_REGISTER.json); retain primary references in [SOURCES.md](SOURCES.md).
+
+Owner decision, 22 December 2026: Java first for DSA; no independent reviewers are available. Continue technical checking and drafting across the full curriculum. Keep human review pending. Phase 1 setup can finish, while publication of new or materially changed technical content remains on hold until required review and owner approval. AI self-review never fills the outside-reader box.
 
 ## The accuracy process (6 steps, every section)
 
 1. **Write from the sources.** Draft the section using the books and docs for its subject in `SOURCES.md`.
-2. **List the claims.** Write down every fact someone could dispute: numbers, defaults, version-specific behaviour, "always" and "never" statements. Put them in the claim table in `SOURCES.md` with the source and page or section.
+2. **List the claims.** Write down every fact someone could dispute: numbers, defaults, version-specific behaviour, "always" and "never" statements. Record current claims in `CONTENT_REGISTER.json` with the source and page or section; keep references and historical reading records in `SOURCES.md`.
 3. **Check each claim** against that source. If two sources disagree, say so in the notes or leave the claim out.
 4. **Run what can be run.** Every code sample, SQL query and command is executed once and the output compared with what the notes say.
 5. **Outside reader.** A person who knows the subject (a senior student, a working engineer, a teacher) reads the section and writes down every mistake or unclear sentence. Fix them. Record who read it below.
-6. **Publish with a date.** Set `lastChecked` to today. Add the "report a mistake" link. Add the review record row below.
+6. **Publish with approval.** Obtain explicit owner approval after required checks and independent review. Record the exact content version, backup/rollback and progress-compatibility evidence. Use the transactional seed only for an approved release, then verify rendered pages, catalogs, search/cache and saved progress. `lastChecked` is legacy validation/display metadata, not proof of independent sign-off.
 
 ## Checklist (tick every line)
 
@@ -19,25 +21,37 @@ Used before any notes section is published, and again when it is updated. Wrong 
 - [ ] Every topic has a definition, why it matters, a concrete example and how it is probed.
 
 **Accuracy**
-- [ ] Every disputable claim is in the claim table with a source.
+- [ ] Extract claims from diagrams, follow-ups, mistakes and quizzes too. Record exact text/location, source version/section, assumptions, checker/date, result and current content checksum. Empty claim lists mean pending extraction.
+- [ ] Every disputable claim is in the current register with a source.
 - [ ] No claim depends on one product's behaviour unless the product is named (for example "in PostgreSQL" or "in MySQL InnoDB").
 - [ ] Code samples and queries were run and the output matches.
+- [ ] Save exact commands, runtime/platform, fixtures, expected and actual outputs, exit status and limitations under `checks/`. Include edge cases and an independent oracle where applicable. Explain non-executable checks explicitly.
 - [ ] Quiz answers re-checked by someone other than the author, and each explanation is correct.
 - [ ] An outside reader read it (record below).
 
 **Writing**
+- [ ] Major concepts explain mechanism, limitations, application and follow-ups as well as the short answer. Match depth to relevance without filler. Java is the first DSA teaching language.
 - [ ] Plain words; no unexplained jargon.
 - [ ] No text copied from a book or site.
 - [ ] Every diagram has a text caption.
+- [ ] Separate measured facts, fictional example inputs and product choices. Remove unsupported frequency or hiring-success promises.
 
 **Links**
 - [ ] Sheet topic, roadmap step ids and next section all exist (the link-check script from stage 2 passes).
 - [ ] If the section changes what the analyzer can advise on, `skillCatalog.json` (client and server copies) is updated and the sync test passes.
 
+**Tracking and release**
+- [ ] Run `node docs/content/checks/governance-check.cjs` from the repository root. It validates the register and current strict notes shape without a database; it does not verify every technical claim.
+- [ ] Record actual minutes per stage in the batch's `effortReports`; unknown past effort stays unreported. Reforecast from completed work, not illustrative estimates.
+- [ ] Resolve release-blocking corrections with evidence, preserving all affected section IDs and learner history. A changed checksum requires rechecking affected claims and examples.
+- [ ] Assign a named human reviewer with relevant expertise and accepted scope/version. Record findings and resolution below. Keep unavailable review pending.
+- [ ] Before release, run relevant example, content/link/catalog and rendering tests plus the roadmap's regression/build/lint gates. Record results and owner approval. Do not use a seed as a validation step.
+
 ## Review record
 
 One row per section per review. Keep old rows.
 
-| Date | Section id | Author | Outside reader (name / role) | Mistakes found | All fixed |
-|---|---|---|---|---|---|
-| | | | | | |
+No independent reviews are recorded for the Phase 1 audit baseline yet. Append actual reviews; retain earlier and rejected versions.
+
+| Date | Batch / section | Content version | Author / self-checker | Human reviewer / expertise | Findings and resolution | Sign-off evidence |
+| --- | --- | --- | --- | --- | --- | --- |

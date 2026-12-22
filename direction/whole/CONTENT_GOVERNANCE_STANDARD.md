@@ -1,5 +1,27 @@
 # Content Governance Standard
-Version 3.0 | Quality, question format, verification and freshness
+Version 3.1 | Phase 1 governance established 22 December 2026
+
+## Phase 1 decisions and operating record
+
+The owner approved **Java first for DSA** and confirmed that no independent reviewers are available. Continue drafting, source checking, executable checks and self-review across the full curriculum. Record independent review as pending. AI checks, including another agent, do not count as independent human review. No paid service is required.
+
+The [content register](../../docs/content/CONTENT_REGISTER.json) accounts for all 426 current CS Notes topics, batches, claim evidence and the active correction queue. [SOURCES.md](../../docs/content/SOURCES.md) retains primary references and historical reading records. Empty claim lists mean extraction is pending. Historical reading notes are leads until their applicability to current text is checked. Check claims in definitions, examples, diagrams, mistakes, follow-ups and quizzes.
+
+Track source checking, example execution, self-review, independent review and release separately. Passing one stage does not pass another. Existing `lastChecked` dates are preserved as historical metadata; they do not establish independent review. Audit locators use section IDs and topic ordinals plus checksums, not new application IDs. Reconcile moved or changed text explicitly; Phase 2 owns canonical topic/skill IDs and compatibility contracts.
+
+**Phase 1 completion means the tracking and process work.** It does not mean the Phase 3 content audit is complete. Reviewer availability recorded as unavailable satisfies the governance setup; independent review and explicit owner approval remain gates for publishing new or materially changed technical curriculum. No content is seeded or published in Phase 1. Existing published material retains its historical status with unresolved review visible in the register. New curriculum batches enter the register in their assigned phases.
+
+## Corrections and release batches
+
+Use the register's `corrections` as the single active queue. Record affected text/quiz, severity, evidence, expected change, acceptance checks and resolution. Reports start unconfirmed unless evidence establishes them. Fix the explanation, examples and quiz together; close a correction only after acceptance and required review. Critical unsafe security/data-loss advice needs prompt correction or suppression; high incorrect algorithms/answers/protocol rules block dependent expansion; medium qualifications follow; low presentation issues enter maintenance.
+
+1. Select explicit topics, owner, source notes, revision and checksums. Preserve IDs, URLs and learner progress under the [upgrade policy](UPGRADE_PROTECTION_POLICY.md).
+2. Extract claims, read sources, execute examples and adversarial cases, then self-review with the [checklist](../../docs/content/REVIEW_CHECKLIST.md). Record actual minutes per stage in `effortReports`; unknown effort is unreported, not zero. Reforecast from completed comparable topics and available capacity.
+3. When available, a named qualified human accepts the exact version, checks sources and reruns examples. Record expertise, findings, resolution and sign-off. Until then, keep release on hold and continue work on other batches.
+4. After required checks, obtain explicit owner publication approval. Record the before/after manifest, backup, compatibility and rollback checks. Run relevant tests, publish through the supported transactional seed and verify rendered pages, catalogs, search/cache and saved progress.
+5. If a release is wrong, triage severity, stop dependent expansion and withdraw unsafe material or restore approved content. Preserve audit history and progress; obtain permission for destructive recovery. Recheck dependencies before rerelease.
+
+Run `node docs/content/checks/governance-check.cjs` from the repository root. This checks tracking integrity, source-file snapshots and existing notes schemas. It does not prove technical correctness. Store each executable check's topic/claim IDs, checker/date, content version, runtime/platform, setup, exact command, inputs, expected/actual output, exit status and limitations under `docs/content/checks/`. Conceptual claims need an explicit verification method; mark execution not applicable only with a reason.
 
 ## Depth and format
 Major concepts: L1 definition, L2 why/how, L3 internals, L4 limitations/trade-offs, L5 engineering application, L6 technical defense. Proportion depth to relevance; do not pad minor definitions. Start with standalone interview-ready answer in simple natural English; add explanation, mechanism, useful diagram, verified example, real scenario, edge cases, common misconceptions, alternatives, progressive cross-questions with answers, assessment/rubric, related concepts, source and version. Use original examples. Separate conceptual recall, implementation, engineering and defense. Role/level tags are guidance, not employer guarantees.
@@ -44,4 +66,4 @@ AI budget: verify 20s provider/55s total/5-call historical defaults, invalid/mis
 - [CONTENT_UPGRADE_MASTER_PLAN_V2.md](CONTENT_UPGRADE_MASTER_PLAN_V2.md)
 - [PREPSTACK_MASTER_ROADMAP.md](PREPSTACK_MASTER_ROADMAP.md)
 
-Revision 3 preserves the prior planning text (except explicitly corrected unsupported counts) and incorporates subsequent flagship and competitor research from the conversation. No fresh repository/source audit, test execution or live benchmark was performed during packaging. Proposed targets require approval and baseline reconciliation.
+Revision 3.1 adds the operational register and owner decisions. Reference lists remain research targets, not proof of a full curriculum audit. See [Phase 1 verification](../../TESTING.md#phase-1-content-governance) for checks actually run. Independent review and live deployment remain pending.

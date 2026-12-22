@@ -134,7 +134,7 @@ Estimate the full delivery from measured authoring, execution, and review time a
 ## 10. Decisions for the owner (recommended answers first)
 
 1. The 34-lesson list and its three waves as written? **Recommended: yes; the owner can add or drop lessons before wave 1 starts.**
-2. Java for the code, like the OOP notes? **Recommended: yes for version 1. C++ and Python tabs are a later addition and would double the check scripts.**
+2. Java for the code, like the OOP notes? **Owner approved Java first on 22 December 2026. C++ and Python tabs remain later scope with their own verification.** See the [governance decisions](../../direction/whole/CONTENT_GOVERNANCE_STANDARD.md#phase-1-decisions-and-operating-record).
 3. A new `dsa` subject on the notes pages ("DSA lessons")? **Recommended: yes.**
 4. The `trace` diagram kind (array cells with pointers) as part of phase 1? **Recommended: yes; without it the pointer patterns cannot be drawn.**
 5. Start with the sample lesson (two pointers) to approve the format before wave 1? **Recommended: yes.**

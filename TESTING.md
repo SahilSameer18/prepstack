@@ -1,3 +1,16 @@
+## Phase 1 content governance
+
+22 December 2026. Documentation, a topic/claim register and a read-only governance checker; no application or curriculum changes.
+
+- `node docs/content/checks/governance-check.cjs` passed: five batches, 64 sections, 426 topics, existing strict notes schemas, unique references and current source/topic checksums. One confirmed claim contradiction and one open correction are tracked; this is not a 426-topic accuracy pass.
+- `node --check docs/content/checks/governance-check.cjs` passed.
+- Nine deliberately invalid register fixtures were rejected: missing topic, stale section, stale claim, dangling claim, missing source notes, unsupported human-review pass, unapproved release, premature correction closure and inherited fake pass. Fixtures and replay script are local under `.tmp/phase1-*`; they are not curriculum or release artifacts.
+- All 64 parsed-section checksums match the Phase 0 manifest. The first comparison incorrectly treated those parsed-object hashes as raw Markdown hashes; rerunning with the manifest's parsed-section method passed. The new register separately snapshots Markdown with normalized line endings and parsed topics for Windows/Linux compatibility.
+- All 194 local links and anchors across the 12 changed Markdown files passed, as did register references and `git diff --check`.
+- Full server/client suites, build and UI browser tests were not rerun for governance-only changes. Their Phase 0 results below remain the application baseline. No seed, database, provider call, paid service, publication or deployment was used.
+
+Independent human review remains pending by owner decision. All topics default to pending checks and release hold; historical `lastChecked` metadata was preserved. Actual per-topic source checking, executable verification and rewrites remain Phase 3 work. Past effort is unreported rather than invented; future batch reports record actual stage minutes.
+
 ## Phase 0 baseline
 
 Captured on 22 December 2026 at `ce533ae`. The [report](docs/research/PHASE_0_BASELINE.md) and [inventory](docs/research/data/phase-0-baseline.json) record the source and verification boundaries.

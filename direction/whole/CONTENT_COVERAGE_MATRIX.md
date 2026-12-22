@@ -1,7 +1,9 @@
 # Content Coverage Matrix
 
 The [Phase 0 inventory](../../docs/research/data/phase-0-baseline.json) records the current 64 sections, 426 topics, 320 quiz questions and per-section checksums at revision `ce533ae`. The [baseline report](../../docs/research/PHASE_0_BASELINE.md) explains counts, source spot checks and remaining review work.
-Version 3.0 | Historical audit baseline; refresh at Phase 0
+Version 3.1 | Phase 0 inventory reconciled; Phase 1 tracking established
+
+The [content register](../../docs/content/CONTENT_REGISTER.json) tracks every current CS Notes topic, its source snapshot, pending verification and active corrections. This matrix keeps domain scope and upgrade targets. Phase 1 established governance; it did not complete the technical checks or rewrite all 426 topics. Java is the owner-approved first DSA language; independent review remains pending because no reviewers are available.
 
 Status key: E = existing observed; P = proposed/planned; V = verification pending. A target is not a confirmed omission. No percentages of mastery or completeness inferred from counts.
 

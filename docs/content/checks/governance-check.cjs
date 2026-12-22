@@ -1,0 +1,120 @@
+// Read-only governance check. Loading notes uses local Markdown, never seed configuration or a database.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { checkNotesSubject } = require('../../../server/src/modules/notes/notes.validators');
+
+const root = path.resolve(__dirname, '../../..');
+const read = file => fs.readFileSync(path.resolve(root, file));
+const hash = value => crypto.createHash('sha256').update(value).digest('hex');
+const register = JSON.parse(read(process.argv[2] || 'docs/content/CONTENT_REGISTER.json'));
+const baseline = JSON.parse(read('docs/research/data/phase-0-baseline.json'));
+const unique = (items, label) => assert.equal(new Set(items).size, items.length, `Duplicate ${label}`);
+const exists = file => assert.ok(typeof file === 'string' && fs.existsSync(path.resolve(root, file)), `Missing evidence/reference: ${file}`);
+const oneOf = (value, allowed, label) => assert.ok(allowed.includes(value), `Invalid ${label}: ${value}`);
+const byId = items => new Map(items.map(item => [item.id, item]));
+
+assert.equal(register.schemaVersion, 1, 'Unsupported register version');
+assert.equal(register.baselineRevision, baseline.baselineCommit, 'Baseline revision changed');
+assert.equal(register.decisions.dsaFirstLanguage, 'Java', 'Owner approved Java first');
+assert.equal(register.decisions.independentReviewers, 'none available', 'Update the owner decision explicitly when reviewer availability changes');
+assert.deepEqual(register.inheritedStatus, {
+  claimAudit: 'pending', execution: 'pending', selfReview: 'pending', independentReview: 'pending', release: 'hold',
+}, 'Unchecked topics must default to pending / release hold');
+exists(register.sourceRegister);
+exists(register.policy);
+unique(register.batches.map(batch => batch.id), 'batch IDs');
+unique(register.sections.map(section => section.sectionId), 'section IDs');
+unique(register.claims.map(claim => claim.id), 'claim IDs');
+unique(register.corrections.map(correction => correction.id), 'correction IDs');
+const batches = byId(register.batches);
+const claims = byId(register.claims);
+const topics = new Map();
+let topicCount = 0;
+
+for (const batch of register.batches) {
+  assert.ok(batch.accountableOwner, `Missing owner: ${batch.id}`);
+  assert.ok(batch.sourceNotes.length, `Missing source leads: ${batch.id}`);
+  batch.sourceNotes.forEach(exists);
+  // No measured throughput is inferred from an empty report list.
+  for (const report of batch.effortReports) {
+    oneOf(report.stage, ['source', 'writing', 'execution', 'self-review', 'independent-review'], 'effort stage');
+    assert.ok(Number.isFinite(report.minutes) && report.minutes > 0 && report.checker && report.date && report.scope, `Incomplete effort report: ${batch.id}`);
+  }
+}
+
+for (const subject of baseline.notes) {
+  const current = require(path.join(root, 'server/src/modules/notes/content', subject.slug));
+  assert.deepEqual(checkNotesSubject(subject.slug, current), [], `Notes schema failed: ${subject.slug}`);
+  const rows = register.sections.filter(section => section.subjectSlug === subject.slug);
+  assert.deepEqual(rows.map(row => row.sectionId), current.sections.map(section => section.id), `Section coverage/order changed: ${subject.slug}`);
+  for (const section of current.sections) {
+    const row = rows.find(item => item.sectionId === section.id);
+    assert.equal(batches.get(row.batchId)?.subjectSlug, subject.slug, `Invalid batch: ${section.id}`);
+    assert.equal(row.sourceFile, `server/src/modules/notes/content/${subject.slug}/${section.id}.md`, 'Wrong section source');
+    // Git may change line endings between Windows and Linux without changing the lesson.
+    assert.equal(row.sha256, hash(read(row.sourceFile).toString('utf8').replace(/\r\n/g, '\n')), `Stale section snapshot: ${section.id}`);
+    assert.equal(row.historicalLastChecked, section.lastChecked || null, 'Historical review date changed');
+    assert.equal(row.topics.length, section.topics.length, `Topic coverage changed: ${section.id}`);
+    row.topics.forEach((topic, index) => {
+      assert.equal(topic.locator, `${section.id}#topic-${index + 1}`, 'Wrong audit locator');
+      assert.equal(topic.name, section.topics[index].name, `Topic moved: ${topic.locator}`);
+      assert.equal(topic.sha256, hash(JSON.stringify(section.topics[index])), `Stale topic snapshot: ${topic.locator}`);
+      assert.ok(!topics.has(topic.locator), `Duplicate topic: ${topic.locator}`);
+      unique(topic.claims, 'topic claim references');
+      topics.set(topic.locator, topic);
+      topicCount++;
+    });
+  }
+}
+assert.equal(register.batches.length, baseline.notes.length, 'Unexpected batch count');
+assert.equal(register.sections.length, baseline.notes.reduce((n, subject) => n + subject.sections, 0), 'Unexpected sections');
+assert.equal(topicCount, baseline.notes.reduce((n, subject) => n + subject.topics, 0), 'Unexpected topic total');
+
+for (const claim of register.claims) {
+  const topic = topics.get(claim.topicLocator);
+  assert.ok(topic?.claims.includes(claim.id), `Unlinked claim: ${claim.id}`);
+  assert.equal(claim.contentVersion, topic.sha256, `Stale claim: ${claim.id}`);
+  assert.ok(claim.text && claim.location && claim.assumptions && claim.checker && claim.checkedAt && claim.method && claim.disposition, `Incomplete claim: ${claim.id}`);
+  assert.equal(new URL(claim.source.url).protocol, 'https:', 'Source must use HTTPS');
+  assert.ok(claim.source.section && claim.source.version, `Missing source scope: ${claim.id}`);
+  oneOf(claim.sourceCheck, ['pending', 'supported', 'contradicted'], 'claim source check');
+  oneOf(claim.severity, ['critical', 'high', 'medium', 'low'], 'claim severity');
+  exists(claim.evidence);
+}
+for (const correction of register.corrections) {
+  assert.ok(register.sections.some(section => section.sectionId === correction.affectedSection), 'Unknown correction section');
+  assert.ok(correction.affectedTopicLocators.length && correction.affectedTopicLocators.every(locator => topics.has(locator)), 'Unknown correction topic');
+  assert.ok(correction.claimIds.length && correction.claimIds.every(id => claims.has(id)), 'Unknown correction claim');
+  assert.ok(correction.owner && correction.expectedChange && correction.acceptanceChecks.length, 'Incomplete correction');
+  oneOf(correction.severity, ['critical', 'high', 'medium', 'low'], 'correction severity');
+  oneOf(correction.status, ['open', 'in-progress', 'awaiting-review', 'resolved'], 'correction status');
+  if (correction.status === 'resolved') {
+    assert.ok(correction.resolution?.evidence && correction.resolution?.reviewer && correction.resolution?.ownerApproval, 'Correction closed without acceptance and review');
+    exists(correction.resolution.evidence);
+  }
+}
+
+for (const topic of topics.values()) {
+  assert.ok(topic.claims.every(id => claims.get(id)?.topicLocator === topic.locator), `Wrong topic claim reference: ${topic.locator}`);
+  const checks = { ...register.inheritedStatus, ...topic.checks };
+  oneOf(checks.claimAudit, ['pending', 'complete'], 'claim audit');
+  oneOf(checks.execution, ['pending', 'passed', 'failed', 'not-applicable'], 'execution');
+  oneOf(checks.selfReview, ['pending', 'passed', 'failed'], 'self review');
+  oneOf(checks.independentReview, ['pending', 'passed', 'failed'], 'independent review');
+  oneOf(checks.release, ['hold', 'released'], 'release');
+  if (topic.checks) assert.equal(checks.contentVersion, topic.sha256, 'Checks do not cover current content');
+  if (checks.claimAudit === 'complete') assert.ok(topic.claims.length && topic.claims.every(id => claims.get(id)?.sourceCheck === 'supported'), 'Claim audit incomplete or contradicted');
+  if (checks.execution === 'passed' || checks.selfReview === 'passed') exists(checks.evidence);
+  if (checks.execution === 'not-applicable') assert.ok(checks.executionReason, 'Missing non-executable reason');
+  if (checks.independentReview === 'passed') {
+    assert.ok(checks.humanReview?.name && checks.humanReview?.expertise && checks.humanReview?.date, 'Missing qualified human review');
+    exists(checks.humanReview.evidence);
+  }
+  if (checks.release === 'released') {
+    assert.ok(checks.claimAudit === 'complete' && ['passed', 'not-applicable'].includes(checks.execution) && checks.selfReview === 'passed' && checks.independentReview === 'passed' && checks.ownerApproval, 'Release gates unmet');
+    assert.ok(!register.corrections.some(c => c.affectedTopicLocators.includes(topic.locator) && c.status !== 'resolved'), 'Release has unresolved corrections');
+  }
+}
+console.log(`Governance OK: ${register.batches.length} batches, ${register.sections.length} sections, ${topicCount} topics, ${register.claims.length} claims, ${register.corrections.filter(c => c.status !== 'resolved').length} open corrections. Tracking check only; independent review remains pending.`);

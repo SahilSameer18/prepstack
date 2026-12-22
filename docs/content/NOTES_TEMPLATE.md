@@ -6,9 +6,11 @@ This file describes the **data format that exists since stage 2**. The rules are
 
 ## Where the data lives
 
-One file per subject in `server/src/modules/notes/content/` (`os.js`, `dbms.js`, `cn.js`, `oops.js`), each `{ subject, sections: [...] }`. All four subjects are now Markdown loaders (DBMS, CN, OS and OOP: the section files are in `dbms/`, `cn/`, `os/` and `oops/`). After changing one, run `npm run seed:notes` (it wipes and re-inserts the notes collection).
+Five subject loaders live in `server/src/modules/notes/content/`: `os.js`, `dbms.js`, `cn.js`, `oops.js` and `hld.js`, each returning `{ subject, sections: [...] }`. Section Markdown lives in the corresponding subject directory. The current inventory is 64 sections and 426 topics. Preserve section IDs and progress links while upgrading content.
 
-**Sections written as Markdown (DBMS first).** A rewritten section is one Markdown file in `server/src/modules/notes/content/dbms/`, named after the section id (`dbms-normalization.md`). `dbms.js` loads the sections that are not rewritten yet from `dbms.legacy.js` and replaces any of them with the Markdown file of the same id (same place in the list); a Markdown file with a new id is added at the end. When a section is published, delete its old version from `dbms.legacy.js`. The loader is `server/src/modules/notes/content/markdownSections.js`; a starter file is `server/src/modules/notes/content/dbms/_example.md` (files starting with `_` are ignored). The result is exactly the data described below, so the validator, the seed and the API do not change.
+Each section is one Markdown file named after its section ID, for example `dbms/dbms-normalization.md`. The shared loader is `server/src/modules/notes/content/markdownSections.js`; subject modules order sections using their `next` links. Files starting with `_` are ignored. Do not follow historical instructions to merge or delete a `dbms.legacy.js` file; that migration is complete.
+
+Validate without a database using `node docs/content/checks/governance-check.cjs` from the repository root. Publishing is a separate owner-approved action after the [review checklist](REVIEW_CHECKLIST.md). `npm run seed:notes` from `server/` validates first, then replaces notes inside a MongoDB transaction. It requires a replica set or Atlas and refuses a destructive standalone fallback. It changes the database; never run it merely to check a draft.
 
 ```markdown
 ---
@@ -83,9 +85,9 @@ How many diagrams: **at most 3 per section, except the System Design (`hld`) not
 
 ## Writing rules
 
-- **Interview utility over academic depth**: Explain concepts so a student can state them aloud to an interviewer in 45–60 seconds. Do not write a textbook chapter when a crisp definition, diagram, and code snippet do the job better.
-- **High-frequency topics first**: Focus depth on the concepts asked in 80% of interviews (e.g., in DBMS: B+ Trees, Isolation Levels, Normalization, Joins). Keep niche/obscure topics concise.
-- **We are not writing a book, we are targeting interviews**
+- Begin with a concise answer the learner can explain aloud, then provide the mechanism, limitations, application and follow-ups appropriate to the concept. The short answer does not replace technical depth.
+- Prioritize prerequisites and engineering relevance. Do not attach interview-frequency percentages without applicable evidence. Keep minor concepts proportionate without omitting required understanding.
+- Java is the first DSA teaching language, approved by the owner on 22 December 2026. Pin the actual Java version and compilation flags for each executable batch; other languages can follow later.
 - Plain words. A sentence a second-year student can read once and understand.
 - Every claim that someone could dispute (a number, a default value, a version, "always" or "never") has a source in `SOURCES.md` before it is published.
 - No filler ("In today's world...", "It is important to note...").
@@ -116,4 +118,4 @@ A step is linkable as `/roadmaps/<slug>#<stepId>`.
 
 ## Before publishing a rewritten section
 
-Follow `REVIEW_CHECKLIST.md` (claims table in `SOURCES.md`, run the code, outside reader), then set `lastChecked`, re-seed, and run both test suites.
+Follow [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) and the [governance standard](../../direction/whole/CONTENT_GOVERNANCE_STANDARD.md). Record claims, checksums and corrections in [CONTENT_REGISTER.json](CONTENT_REGISTER.json), with sources in `SOURCES.md`. Independent human review is currently pending by owner decision; continue drafting and self-checking, keeping new or materially changed technical content on release hold. After required checks, review and explicit owner approval, publish with backup/rollback and progress checks, then verify the rendered release. Existing `lastChecked` values do not certify independent review.

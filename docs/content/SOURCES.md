@@ -1,5 +1,9 @@
 # Sources
 
+## Current audit tracking
+
+Phase 1, 22 December 2026: [CONTENT_REGISTER.json](CONTENT_REGISTER.json) is the active topic inventory, claim ledger and correction queue. Historical claim tables and reading notes below remain source leads and prior evidence; they do not certify current content or independent review. Record exact applicability to each current claim before passing it. The [governance standard](../../direction/whole/CONTENT_GOVERNANCE_STANDARD.md) defines release gates and stage effort; the [checklist](REVIEW_CHECKLIST.md) defines the batch checks. Java is the owner-approved first DSA language.
+
 Phase 0 source spot checks, 22 December 2026, are recorded with their exact references and dispositions in the [baseline report](../research/PHASE_0_BASELINE.md#source-spot-checks-and-correction-queue). They include Linux open, PostgreSQL 18 composite-index exceptions, TCP stream semantics, Java default field values and caller-token idempotency. The Java example was executed. These checks leave independent human review pending and flag the composite-index blanket claims for correction.
 
 DebugLab plan revision (23 Nov 2026): primary references read are [Stripe engineering hiring](https://stripe.com/guides/atlas/scaling-eng), [Mongoose 9 migration](https://mongoosejs.com/docs/migrating_to_9.html), [MDN worker IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/WorkerGlobalScope/indexedDB) and [MDN iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe). These support the limited claims in DEBUGLAB_PLAN.md, not a certified sandbox or universal interview format. Competitor descriptions remain attributed to the supplied audit; Amazon retrieval failed. No curriculum was published.
@@ -468,19 +472,19 @@ Fill this in while writing each section, before it is reviewed. The DBMS rows ar
 
 ## Outside readers (people who know the subject)
 
-Needed to review notes before they are published. Start asking in stage 0; people take weeks to answer. A reader is one person who has agreed to read specific sections and report mistakes. Fill this table yourself.
+The owner confirmed on 22 December 2026 that no reviewers are available. Continue drafting and technical self-checks; keep independent review pending. A human reviewer must accept a specific version/scope and have relevant expertise. Record actual acceptance and capacity here; no paid service is assumed. AI checks do not count as human review.
 
 | Subject | Name | Relevant experience | Confirmed availability and hours | Assigned sections |
 |---|---|---|---|---|
-| OS | | | Unconfirmed | |
-| DBMS | | | Unconfirmed | |
-| Networks | | | Unconfirmed | |
-| Java / OOP | | | Unconfirmed | |
-| System Design | | | Unconfirmed | |
+| OS | Unassigned | Pending | None confirmed | Pending |
+| DBMS | Unassigned | Pending | None confirmed | Pending |
+| Networks | Unassigned | Pending | None confirmed | Pending |
+| Java / OOP / DSA | Unassigned | Pending | None confirmed | Pending |
+| System Design | Unassigned | Pending | None confirmed | Pending |
 
 ## Students and job switchers for the stage 5 gate
 
-Before the planner (B5) is built, the checklist and notes are shown to 3 to 5 students and 2 to 3 job switchers. If they say no, the project stops at the checklist (B4). Fill this table yourself.
+Historical gate, superseded by the [current learner pilot](../research/STUDENT_CHECK.md). The planner is already implemented. Usability feedback is separate from qualified technical content review; neither substitutes for the other. Live observation is deferred while the backend is suspended. This old table records no completed observation and imposes no current B4/B5 stop rule.
 
 | Who | Student or job switcher | Contact | Asked on | Agreed? | Seen the checklist on | What they said |
 |---|---|---|---|---|---|---|

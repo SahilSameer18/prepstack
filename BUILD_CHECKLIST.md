@@ -6,7 +6,8 @@
 - [x] Implement Google confirmation, email verification, and session-only retries. See the [auth rollout](docs/HANDOFF.md#auth-rollout).
 - [x] Start Phase 0 on revision `ce533ae`. Record the [local baseline](docs/research/PHASE_0_BASELINE.md), content and route inventory, automated checks, isolated restore and cost controls.
 - [x] Complete all 59 distinct local Chrome journeys across the main run and the seven-case fresh-fixture rerun. See [verification](TESTING.md#phase-0-baseline).
-- [ ] **Next local work** — Phase 1 governance, starting with the source correction queue, reviewer availability and measured batch effort. Use the Phase 0 inventory as the preservation baseline.
+- [x] Complete Phase 1 governance: [426-topic register](docs/content/CONTENT_REGISTER.json), active correction queue, source/check/review/release rules, batch effort fields and read-only integrity checker. Owner approved Java first for DSA; no independent reviewers are available, so review stays pending. See [verification](TESTING.md#phase-1-content-governance).
+- [ ] **Next local work** — Plan Phase 2 shared foundation: stable IDs, typed references and compatibility/migration checks. Preserve existing IDs, saved progress and the Phase 0 baseline. Full content verification and rewrites remain Phase 3 work; no content was published in Phase 1.
 - [ ] **Deferred by owner** — Resume live auth and My Plan checks when the Render backend is available, expected 1 January 2027. Confirm deployed revisions, production backup readiness and provider allowances, then start the two-week learner pilot. See the [deferred checks](docs/research/PHASE_0_BASELINE.md#deferred-operational-checks).
 
 The owner approves implementation slices here. For phase dependencies, see the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md). For verification, see [Project status](PROJECT_STATUS.md).
