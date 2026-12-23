@@ -12,6 +12,8 @@ roadmapSteps: backend:database-design
 
 <!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Concurrency control is how a database lets many transactions run at once without them corrupting each other's data. Interviewers ask about it because locks, deadlocks (transactions stuck waiting for each other), isolation levels (how much transactions are kept apart) and versions are where real systems differ most, and a safe-sounding answer is often wrong for a particular database. After this section you can explain two-phase locking, handle a deadlock, name the three read problems and which isolation level stops each, say what the default is in PostgreSQL and MySQL, and describe snapshot isolation and its write skew.
@@ -125,6 +127,19 @@ Answer: Each may decide from the same earlier snapshot without seeing the other 
 
 **Example:** Read an item and its version. Update it with WHERE id = the_item AND version = the_version_you_read, incrementing the version in the same statement. If no row is returned, the old assumption no longer holds; re-read and decide whether to retry or report a conflict.
 
+Worked case — sell the last item without a stale read/write pair.
+Assume one inventory row with quantity 1 and a CHECK that quantity is non-negative. In PostgreSQL Read Committed, each buyer runs this statement inside its own transaction:
+
+```sql
+UPDATE depth_inventory SET quantity = quantity - 1
+WHERE sku = 'book' AND quantity > 0
+RETURNING quantity;
+```
+
+Trace: buyer A updates the row and holds its write lock. Buyer B reaches the same row and waits. If A commits, B rechecks the condition on the updated row and returns no row. A has quantity 0; B reports unavailable. If A rolls back instead, B can take the item. A prior SELECT followed by writing a stale constant does not provide this decision boundary.
+Check before claiming success: exactly one buyer may reserve the initial unit, quantity must never become negative, and an empty RETURNING result is a normal unavailable outcome. The local checker runs two actual sessions and observes the blocked session before release.
+Experienced follow-up: this protects the stated single-row stock rule. It does not deduplicate the same buyer's repeated order or atomically charge an external payment service. Put related database changes in the same transaction; define operation identity and external-effect handling separately.
+
 **Failure:** A version check on one row does not by itself protect a rule across several rows. Handle serialization failures by retrying the complete transaction, including its decision logic, with bounded retries and safe external effects.
 
 Follow-up question: Should a version conflict always trigger an automatic retry?
@@ -138,6 +153,11 @@ Answer: No. Re-applying a stale user edit may be wrong. Re-evaluate the business
 **Why:** Without it, a transaction that counts rows or finds a maximum can be made wrong by an insert it never saw.
 
 **Example:** Do not generate identifiers by reading MAX(id) and adding one: concurrent transactions can choose the same value. Use an identity/sequence or a unique constraint with a suitable retry strategy. InnoDB locking range reads can use next-key locks, but the locks depend on the isolation level, index and access path; do not treat a generic MAX query as a portable locking recipe.
+
+Practice ladder — try before checking.
+Prompt: Two transactions each see enough combined balance and withdraw from different rows. Why can row-version conflict checks miss this?
+Check: The writes do not conflict on one row, but the decisions depend on a shared invariant. A snapshot can let both proceed from the same earlier state.
+Change the requirement: Explain a suitable serializable transaction/retry or shared locking design, and re-run the whole decision after a retry rather than only the final write.
 
 **Failure:** Locks can be taken at different sizes (database, table, row), called locking granularity. Fine locks give more concurrency but cost more to manage. Coarse locks are the opposite. Intention locks (IS, IX, SIX; markers placed on a table to say which row locks exist below it) let a transaction lock a table without checking every row lock below it. InnoDB generally disables search/index-scan gap locking at READ COMMITTED, but retains it for foreign-key and duplicate-key checks. PostgreSQL uses different mechanisms; a row lock alone is not a portable lock on absent rows.
 

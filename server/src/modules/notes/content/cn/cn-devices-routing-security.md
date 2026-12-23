@@ -8,6 +8,8 @@ roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 
 <!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Networks are built from a few devices: hubs, switches, routers, firewalls, proxies. Interviewers ask what each one does, at which layer, and how they differ. They also ask how routers (devices that send data between networks) learn routes (RIP, OSPF, BGP at a simple level) and about common attacks such as SYN flood, ARP spoofing and denial of service.
@@ -105,6 +107,11 @@ Follow-up answer: No. Protecting a connection and handling capacity are differen
 **Why:** One physical switch can serve several logical networks. VLAN boundaries and IP subnet numbers are related design choices, but they are not the same mechanism.
 
 **Example:** Assume students use VLAN 10 and staff use VLAN 20. A student broadcast stays inside VLAN 10. A router or a routing switch can connect the two; an access-control rule must then decide whether student traffic may reach staff services.
+
+Practice ladder — try before checking.
+Prompt: Two devices have different IP subnets. Does that alone enforce a security boundary?
+Check: No. Routes and filtering policy determine permitted traffic; subnet labels alone do not install firewall rules. VLANs create link-layer boundaries with their own routing/policy needs.
+Change the requirement: For a reachable service, a fast HTTP refusal can be an authorization result rather than a routing failure. Identify the component generating the response.
 
 **Failure:** A VLAN tag is not encryption. Creating VLANs alone does not prove a secure policy, and a trunk or access-port mismatch can break reachability. Product-specific native-VLAN and tagging behavior needs the actual switch configuration.
 

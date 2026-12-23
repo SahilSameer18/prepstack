@@ -65,6 +65,8 @@ A mistake in the format (an unknown heading, two right answers, broken diagram J
 
 ### One topic inside a section
 
+Worked cases and short practice ladders can extend the existing example field without changing topic IDs or adding parser fields. Put the key case reasoning there so the current Knowledge chunker retrieves it; interview Q&A is not currently chunked. Label fictional inputs, chosen contracts, measured output and limits. Give a prompt, expected reasoning and a changed requirement; keep complete LLD/machine-coding work in its module. The [applied-depth record](source-notes/phase3-applied-depth.md) is the current example.
+
 1. **definition:** one or two sentences. No jargon that is not explained in the same section.
 2. **why:** what goes wrong, or gets slow, without it.
 3. **example:** a small concrete one: numbers, a table, a few lines of code, or a step-by-step trace. Never only a description.

@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics
 
 <!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 This section covers the Java words and rules that decide how an object behaves: `static` (belongs to the class, not to one object), `final` (cannot be changed after it is set), how the values you hand to a method are passed, `equals()` and `hashCode()` (how two objects are compared, and how a number helps collections find them), immutability (an object that never changes after creation), records (short classes that only carry values) and enums (a fixed set of named choices). The details here are the rules of Java; other languages differ.
@@ -200,6 +202,11 @@ System.out.println(Arrays.toString(Level.values()));
 ```
 
 Output: `Point[x=1, y=2] 1 true`, then `high 10`, then `[LOW, HIGH]` (`Level.values()` lists every constant). In the same run the two hash codes of equal points were also equal.
+
+Practice ladder — try before checking.
+Prompt: A record contains a List of mutable objects. Is the complete object graph immutable?
+Check: No. Generated final component references do not freeze the list or its elements. Decide copying, access and equality behavior from the domain contract.
+Change the requirement: List.copyOf prevents list-structure updates but shares element references. Stable keys need stable equality-relevant state, not just a final field declaration.
 
 **Failure:** Expecting a record to be fully frozen. It has no setters, but a list inside it can still change, so the Immutability limits apply.
 

@@ -10,6 +10,8 @@ roadmapSteps: java-spring:java-concurrency-basics, backend:os-networking-basics
 
 <!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Synchronization is how programs that share data take turns so the data stays correct. Without it, two threads (separate paths of execution inside one program) updating one number can lose an update. Synchronization is a large topic in common OS question lists: the race condition, the critical section (the code that touches shared data) and its three requirements, locks, semaphores (counters that make a process wait), monitors (code that lets one process in at a time), and the classic problems. After this section you can trace a race, state the three requirements and work a semaphore trace by hand.
@@ -106,6 +108,82 @@ Answer: Yes. Unlike an owned mutex, a semaphore supports cross-thread signaling;
 
 **Example:** A consumer needs the buffer to be non-empty, so it writes wait inside a loop: while (count == 0) wait. Consumer C1 sleeps. A producer adds an item and signals. Before C1 runs, consumer C2 takes the item. With if, C1 would read an empty buffer. With while it checks again and sleeps.
 
+Worked case — a bounded queue that drains on shutdown.
+Contract: put waits while full; get waits while empty; close rejects new items, wakes all waiters and lets existing items drain. None means end-of-stream and cannot be submitted. Queue length stays between zero and capacity under one lock. Read and explain the two while predicates before running this Python 3 library model; it demonstrates synchronization, not CPU speed or a kernel implementation.
+
+```python
+from collections import deque
+from threading import Condition, Lock, Thread
+
+
+class WorkQueue:
+    def __init__(self, capacity):
+        if type(capacity) is not int or capacity <= 0:
+            raise ValueError("capacity must be a positive integer")
+        self.capacity = capacity
+        self.items = deque()
+        self.closed = False
+        self.changed = Condition()
+
+    def put(self, item):
+        if item is None:
+            raise ValueError("None is reserved for end-of-stream")
+        with self.changed:
+            while len(self.items) == self.capacity and not self.closed:
+                self.changed.wait()
+            if self.closed:
+                raise RuntimeError("queue closed")
+            self.items.append(item)
+            self.changed.notify_all()
+
+    def get(self):
+        with self.changed:
+            while not self.items and not self.closed:
+                self.changed.wait()
+            if not self.items:
+                return None
+            item = self.items.popleft()
+            self.changed.notify_all()
+            return item
+
+    def close(self):
+        with self.changed:
+            self.closed = True
+            self.changed.notify_all()
+
+
+def run_example():
+    queue = WorkQueue(2)
+    completed = []
+    output_lock = Lock()
+
+    def worker():
+        while True:
+            item = queue.get()
+            if item is None:
+                return
+            with output_lock:
+                completed.append(item)
+
+    workers = [Thread(target=worker) for _ in range(2)]
+    for worker_thread in workers:
+        worker_thread.start()
+    for item in range(6):
+        queue.put(item)
+    queue.close()
+    for worker_thread in workers:
+        worker_thread.join()
+    print("processed:", sorted(completed))
+
+
+if __name__ == "__main__":
+    run_example()
+```
+
+Output: processed: [0, 1, 2, 3, 4, 5]. Sorting is only for a stable display: completion order across workers is not promised.
+Trace a full queue, a blocked producer, then close. close changes the shared predicate and wakes the producer, which must reject rather than append. Trace an empty queue and two waiting consumers: close must release both. A notification without a state change must not let a consumer invent an item.
+Experienced follow-up: this bounds queued item count, not total item bytes or in-flight work. It has no put/get timeout, worker-failure recovery or exactly-once business effect. Design those as explicit additions; production Python code can normally use the standard queue module instead of maintaining this teaching implementation.
+
 **Failure:** Using if instead of while. A signal is only a hint that the state may have changed. Spurious wake-ups (waking with no matching signal) are also possible, so wait is always inside a loop.
 
 Follow-up question: Does signaling a condition store an item for a future waiter?
@@ -119,6 +197,11 @@ Answer: No. State lives in the shared predicate protected by the mutex. A signal
 **Why:** They are common practice exercises for deadlock and starvation.
 
 **Example:** Each philosopher p picks up chopstick p, then chopstick (p + 1) % 5. If all five pick up their first chopstick at the same moment, everyone holds one and waits for the next forever. That is a deadlock. The fix: make philosopher 4 pick up the right chopstick first, which breaks the cycle of waiting.
+
+Practice ladder — try before checking.
+Prompt: A consumer wakes, but another consumer already took the item. Is the wake-up proof the buffer is non-empty?
+Check: No. Re-acquire the mutex and recheck the predicate in a while loop. Notification is not a reserved item or a stored future token.
+Change the requirement: During shutdown, change a shared closed predicate and wake all affected waiters. Decide whether existing items drain before get reports end-of-stream.
 
 **Failure:** Calling the fix complete. Also check for starvation and for concurrency (many eating at once).
 

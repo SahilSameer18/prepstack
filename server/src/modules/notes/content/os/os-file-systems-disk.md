@@ -10,6 +10,8 @@ roadmapSteps: devops-cloud:linux-command-line
 
 <!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A computer keeps files on a disk, and a disk is slow compared with the CPU (the processor). This section covers how the operating system (the main software of the computer) talks to devices, how a hard disk spends its time, the order of disk requests, RAID (using several disks together), and how files, inodes (the record that describes one file) and a journal (a log of changes written before the real change) are organised. Example numbers are made up unless a source is named.
@@ -127,6 +129,17 @@ Answer: Not necessarily on Linux. A durability protocol can also require syncing
 **Why:** Appending one block needs three writes: the inode, the bitmap and the data. If only the bitmap is written, the block is marked used but no file owns it (a leak). If only the inode is written, it points to a block the bitmap calls free. The older repair tool, fsck, scans the whole disk after a crash, which is slow.
 
 **Example:** Journal steps: (1) write the transaction (one group of changes treated as a single unit: begin mark, new inode, new bitmap, data) to the journal; (2) write the end mark (commit); (3) copy the changes to their real places (checkpoint). After a crash, committed transactions are replayed (redo logging); uncommitted ones are skipped. Metadata-only journaling records structures such as inodes and bitmaps rather than all file data. Guarantees depend on filesystem/mode: ordered data-before-metadata and writeback modes differ. A journal does not universally preserve the latest file contents.
+
+Worked case — replace a saved configuration without confusing atomicity and durability.
+Assume Linux, an existing destination and a temporary file in the same directory/filesystem. Write the complete new contents, checking for short writes and errors. Synchronize the temporary file; if that fails, do not report success. Rename it over the destination, then synchronize the containing directory and check that result too. File contents and the directory's name update are separate persistence concerns. Exact guarantees still depend on filesystem, storage and failure behavior.
+Trace the boundaries: before rename, new opens of the destination see the old name's file. After a successful replacement, new opens resolve to the new file; a reader holding the old descriptor can still read the old object. A crash before successful persistence steps does not justify promising the new version survived. A failure after rename may require reporting an uncertain durability outcome even though the visible name already changed.
+Check your reasoning: a journal alone is not proof of latest-content durability, and file fsync alone does not establish directory-entry persistence. Never implement replacement as deleting the only old copy first.
+Experienced follow-up: state whether existing readers must switch versions, how errors are surfaced and how startup validates a recovered configuration. A process-crash demonstration or an ordering model is not a power-loss test.
+
+Practice ladder — try before checking.
+Prompt: A program writes a replacement file and renames it. Has it proved crash durability?
+Check: No. Separate an atomic name change from persistence. Check writes, flush results, file and directory synchronization and filesystem/storage guarantees.
+Change the requirement: A journal can preserve metadata consistency while recent application data is lost. Tests of process termination do not establish power-loss safety.
 
 **Failure:** "A journal prevents data loss." It keeps the file system consistent; the last few seconds of writes can still be lost. The end mark must come last, or a half-written transaction would look complete.
 

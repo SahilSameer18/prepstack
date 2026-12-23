@@ -10,6 +10,8 @@ roadmapSteps: backend:os-networking-basics, devops-cloud:linux-command-line
 
 <!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Inter-process communication, or IPC, is how separate running programs (processes) pass information to each other. Each process has its own private memory, so the operating system (the main software of the computer) has to provide a way to talk. Questions here cover the two models, shared memory and message passing, then pipes (one-way channels between two programs) and the producer-consumer example (one program makes items, another uses them). Examples use made-up numbers.
@@ -132,6 +134,11 @@ Answer: Continue from the untransferred suffix under the protocol and readiness 
 **Why:** An event loop can manage many mostly idle connections without assigning one blocking thread to each.
 
 **Example:** With level-triggered epoll, a pipe can remain readable while bytes remain. With edge-triggered epoll, use non-blocking I/O and normally drain until EAGAIN before waiting again; reading only part and waiting can strand remaining bytes.
+
+Practice ladder — try before checking.
+Prompt: A receiver asks for a complete message but read returns only its first bytes. What should it do?
+Check: Use the framing contract and keep track of bytes still needed. Distinguish end-of-stream, temporary unavailability and errors; impose size and time limits.
+Change the requirement: Readiness is not a complete-message promise. With edge-triggered non-blocking I/O, account for draining to the documented would-block condition and preserving parser state.
 
 **Failure:** Readiness can change before the operation runs. Keep partial-I/O state, EOF/error handling and fairness. epoll is not an automatic parallelism tool or a guarantee that every workload is constant time.
 

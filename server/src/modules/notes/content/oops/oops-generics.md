@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics
 
 <!-- New Phase 3.4 section, technically self-checked, not independently reviewed or approved for publication. lastChecked enables the existing strict format/display; it is not human sign-off. Sources: docs/content/source-notes/oops-phase34.md. Examples compile with --release 21, without preview, and run on the observed JDK 27. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Generics let a class, interface or method describe the types it works with. A List<String> promises string elements; callers need fewer casts, and many mistakes are caught before the program runs. This section connects that promise to inheritance: even if Integer extends Number, a list of integers is not a list into which every kind of number may be written.
@@ -117,6 +119,11 @@ public class ErasureExample {
     }
 }
 ```
+
+Practice ladder — try before checking.
+Prompt: Design a copy operation that reads one element type from a source and writes it into a compatible destination.
+Check: Relate the positions with a named type parameter: source uses ? extends T and destination uses ? super T. Do not remove checks with raw casts.
+Change the requirement: A wildcard type does not promise a mutable destination or thread-safe iteration. Runtime operation support and concurrent mutation are separate contracts.
 
 **Failure:** new T(), new T[3], and overloads differing only as List<String> versus List<Integer> are invalid. With an Object-typed value, instanceof List<String> is not allowed, while instanceof List<?> is allowed. Some parameterized tests are legal when the existing static type already supplies the element-type guarantee; a test never inspects every stored element. Some generic signature metadata remains available to reflection; erasure does not mean every declaration loses all metadata.
 

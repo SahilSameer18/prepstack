@@ -44,6 +44,8 @@ Status key: E = existing observed; P = proposed/planned; V = verification pendin
 | Total | 83 | 47 | 36 |
 
 ## Section inventory and targeted review queue
+
+Applied-depth follow-up, 23 December 2026: 12 connected worked cases and 43 section practice ladders strengthen DBMS/OS/CN/OOP application and change/failure reasoning. The [source/case record](../../docs/content/source-notes/phase3-applied-depth.md) distinguishes runnable fixtures from fictional diagnostics and design policies. This is not a measured mastery percentage or an official employer endorsement.
 Individual DBMS/CN/OOP/HLD counts in the earlier package were not independently established; removed rather than treating inferred allocations as facts. Aggregate historical counts retained.
 
 ### OS

@@ -1,0 +1,26 @@
+Runtime: 18.7
+PASS fixed disposable database: 'prepstack_phase31'
+PASS both exact lesson plans executed: 2
+PASS initial fixture scans without a secondary index: True
+PASS initial fixture sorts: True
+PASS indexed fixture uses the new index: True
+PASS indexed fixture supplies ordering: False
+PASS query result agrees with independent integer filtering: [['99042'], ['96042'], ['93042'], ['90042'], ['87042']]
+PASS published expected order: [['99042'], ['96042'], ['93042'], ['90042'], ['87042']]
+OBSERVED before: nodes/rows/loops=[('Limit', 5.0, 1), ('Sort', 5.0, 1), ('Seq Scan', 34.0, 1)]; execution_ms=20.721; local_hits=0; local_reads=1984
+OBSERVED after: nodes/rows/loops=[('Limit', 5.0, 1), ('Index Only Scan', 5.0, 1)]; execution_ms=0.173; local_hits=5; local_reads=3
+PASS exact top-two rows: [['1'], ['2'], ['5'], ['6']]
+PASS top-two distinct salary levels: [['1'], ['2'], ['3'], ['5'], ['6']]
+PASS fresh tie and one-person department: exact rows: [['1'], ['2'], ['5'], ['6'], ['8']]
+PASS fresh tie and one-person department: salary levels: [['1'], ['2'], ['3'], ['7'], ['5'], ['6'], ['8']]
+PASS rank leaves a gap after the first tie: [['1'], ['2'], ['5'], ['6'], ['8']]
+PASS first buyer reserves: [['0']]
+PASS second owned session is actually blocked: True
+PASS waiting buyer outcome: []
+PASS stock never oversold: [['0']]
+PASS first buyer reserves: [['0']]
+PASS second owned session is actually blocked: True
+PASS waiting buyer outcome: [['0']]
+PASS stock never oversold: [['0']]
+Synthetic schema retained: depth_3577698033df4042ad8be633a12f0b81
+PASS: 21 DBMS applied-depth checks; no timing threshold, production connection or power-loss claim.

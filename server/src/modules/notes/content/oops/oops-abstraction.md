@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics
 
 <!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Abstraction means showing a simple contract (a promise of what something does) and hiding how it is done. In Java the main tools are the abstract class (a class, which is a blueprint for objects, that cannot be created directly) and the interface (a list of things a class promises to do). Interviewers ask when to use which, whether an interface can hold code, and what happens when two default methods (methods with a ready-made body inside an interface) clash.
@@ -173,6 +175,11 @@ interface Rule { boolean ok(int n); }
 Rule even = n -> n % 2 == 0;   // % gives the remainder, so true when n is even
 System.out.println(even.ok(4) + " " + even.ok(5));   // true false
 ```
+
+Practice ladder — try before checking.
+Prompt: Two unrelated implementations share a capability but not state. What is a reasonable starting contract?
+Check: A small interface can express that capability without forcing one shared stateful base class. Define failure meaning and caller expectations as well as method names.
+Change the requirement: An inherited abstract superclass method and interface defaults have specific resolution rules. Compile the exact hierarchy instead of assuming any default always wins.
 
 **Failure:** Thinking a functional interface cannot have default methods. They do not count towards the one abstract method.
 

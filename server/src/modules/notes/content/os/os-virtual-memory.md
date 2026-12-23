@@ -10,6 +10,8 @@ roadmapSteps: backend:os-networking-basics
 
 <!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Virtual memory means the memory a program thinks it has is not the same as the real memory (RAM, the computer's fast working memory) in the machine. Pages (equal-sized parts of virtual memory) may be resident in RAM, backed by a file or swap, or not yet physically allocated. Interviewers ask about page faults (using a page that is not in RAM), page replacement (choosing which page to remove), Belady's anomaly (more memory making things worse) and thrashing (spending all the time moving pages).
@@ -66,6 +68,12 @@ Answer: No. Distinguish ordinary private mappings from mappings deliberately sha
 
 **Example:** An anonymous mapping can reserve an address range before each private page is written. First writes may allocate zero-filled pages and raise minor faults. MAP_PRIVATE file writes are private changes; MAP_SHARED changes can be visible through the shared mapping, with separate persistence requirements.
 
+Worked case — investigate memory growth without guessing from one counter.
+Given fictional observations for one owned process: a large address range is mapped; resident memory rises only after pages are touched; unmapping releases the range. During a separate request load, resident memory and the number of retained application objects keep rising after completed requests. These are two different hypotheses, not proof of one shared cause.
+First explain the mapping: reserving virtual addresses is not the same as touching private resident pages. Next ask whether the request objects are still reachable, whether allocator caches retain freed space, and whether shared/file-backed pages explain resident changes. Compare a time series at the same workload, mappings, minor/major faults and applicable limits. A single virtual-size snapshot cannot distinguish these.
+Check your reasoning: saying “large virtual memory proves a leak” fails the first observation. Saying “free must immediately lower RSS” ignores allocator and mapping policy. Calling every page fault a storage read ignores minor faults.
+Experienced follow-up: if memory pressure occurs only inside a container, compare its resource boundary and counters with the host. Choose one hypothesis and a bounded observation that could disprove it. Do not clear caches, kill unrelated processes or increase a limit before identifying the responsible resource.
+
 **Failure:** An allocation or mapping succeeding does not guarantee all later accesses can be satisfied. Do not equate every fault with disk I/O or assume free always immediately reduces resident memory. Check actual page size, allocator, backing and memory limits.
 
 Follow-up question: Can a process have a large virtual size and modest resident memory?
@@ -121,6 +129,11 @@ Answer: No. It only records use since the relevant clearing; clock is an approxi
 **Why:** Thrashing feeds itself. CPU use drops, the OS thinks it should run more programs, adds one, and the faults grow. Demand paging works because of locality (a program stays inside a small set of pages for a while); thrashing appears when these sets do not all fit.
 
 **Example:** 100 frames and 3 processes, each with a working set of 40 pages. If these are distinct simultaneously needed working sets, 120 pages cannot fit in 100 frames. That creates pressure and can lead to thrashing; shared pages and timing affect the real result. Suspend one process: D = 80, which fits. This is admission control (deciding how many programs to let in).
+
+Practice ladder — try before checking.
+Prompt: An owned process has large virtual memory but modest resident memory. Does that prove a leak?
+Check: No. Reserved, untouched, shared and file-backed mappings can explain the difference. Compare mappings and trends with the workload and memory limits.
+Change the requirement: A successful allocation is not a promise every later access will succeed. Inspect actual faults/reclaim and limits rather than treating every fault as disk I/O.
 
 **Failure:** Answering "buy more RAM" only. Asked how to detect thrashing, inspect sustained fault/reclaim activity, storage I/O, memory pressure and stalled work. Low CPU use alone is not a diagnosis; a cgroup limit can cause pressure while host memory remains free.
 

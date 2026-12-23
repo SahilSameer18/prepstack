@@ -1,0 +1,96 @@
+Runtime: 3.13.5 Windows-11-10.0.26100-SP0
+PASS exact published output
+PASS owned worker terminates
+PASS no worker errors
+PASS no loss/duplicate cap=1 workers=1 tasks=0
+PASS capacity invariant
+PASS no loss/duplicate cap=1 workers=1 tasks=1
+PASS no loss/duplicate cap=1 workers=1 tasks=2
+PASS no loss/duplicate cap=1 workers=1 tasks=7
+PASS no loss/duplicate cap=1 workers=1 tasks=17
+PASS no loss/duplicate cap=1 workers=2 tasks=0
+PASS no loss/duplicate cap=1 workers=2 tasks=1
+PASS no loss/duplicate cap=1 workers=2 tasks=2
+PASS no loss/duplicate cap=1 workers=2 tasks=7
+PASS no loss/duplicate cap=1 workers=2 tasks=17
+PASS no loss/duplicate cap=1 workers=3 tasks=0
+PASS no loss/duplicate cap=1 workers=3 tasks=1
+PASS no loss/duplicate cap=1 workers=3 tasks=2
+PASS no loss/duplicate cap=1 workers=3 tasks=7
+PASS no loss/duplicate cap=1 workers=3 tasks=17
+PASS no loss/duplicate cap=1 workers=4 tasks=0
+PASS no loss/duplicate cap=1 workers=4 tasks=1
+PASS no loss/duplicate cap=1 workers=4 tasks=2
+PASS no loss/duplicate cap=1 workers=4 tasks=7
+PASS no loss/duplicate cap=1 workers=4 tasks=17
+PASS no loss/duplicate cap=2 workers=1 tasks=0
+PASS no loss/duplicate cap=2 workers=1 tasks=1
+PASS no loss/duplicate cap=2 workers=1 tasks=2
+PASS no loss/duplicate cap=2 workers=1 tasks=7
+PASS no loss/duplicate cap=2 workers=1 tasks=17
+PASS no loss/duplicate cap=2 workers=2 tasks=0
+PASS no loss/duplicate cap=2 workers=2 tasks=1
+PASS no loss/duplicate cap=2 workers=2 tasks=2
+PASS no loss/duplicate cap=2 workers=2 tasks=7
+PASS no loss/duplicate cap=2 workers=2 tasks=17
+PASS no loss/duplicate cap=2 workers=3 tasks=0
+PASS no loss/duplicate cap=2 workers=3 tasks=1
+PASS no loss/duplicate cap=2 workers=3 tasks=2
+PASS no loss/duplicate cap=2 workers=3 tasks=7
+PASS no loss/duplicate cap=2 workers=3 tasks=17
+PASS no loss/duplicate cap=2 workers=4 tasks=0
+PASS no loss/duplicate cap=2 workers=4 tasks=1
+PASS no loss/duplicate cap=2 workers=4 tasks=2
+PASS no loss/duplicate cap=2 workers=4 tasks=7
+PASS no loss/duplicate cap=2 workers=4 tasks=17
+PASS no loss/duplicate cap=3 workers=1 tasks=0
+PASS no loss/duplicate cap=3 workers=1 tasks=1
+PASS no loss/duplicate cap=3 workers=1 tasks=2
+PASS no loss/duplicate cap=3 workers=1 tasks=7
+PASS no loss/duplicate cap=3 workers=1 tasks=17
+PASS no loss/duplicate cap=3 workers=2 tasks=0
+PASS no loss/duplicate cap=3 workers=2 tasks=1
+PASS no loss/duplicate cap=3 workers=2 tasks=2
+PASS no loss/duplicate cap=3 workers=2 tasks=7
+PASS no loss/duplicate cap=3 workers=2 tasks=17
+PASS no loss/duplicate cap=3 workers=3 tasks=0
+PASS no loss/duplicate cap=3 workers=3 tasks=1
+PASS no loss/duplicate cap=3 workers=3 tasks=2
+PASS no loss/duplicate cap=3 workers=3 tasks=7
+PASS no loss/duplicate cap=3 workers=3 tasks=17
+PASS no loss/duplicate cap=3 workers=4 tasks=0
+PASS no loss/duplicate cap=3 workers=4 tasks=1
+PASS no loss/duplicate cap=3 workers=4 tasks=2
+PASS no loss/duplicate cap=3 workers=4 tasks=7
+PASS no loss/duplicate cap=3 workers=4 tasks=17
+PASS no loss/duplicate cap=4 workers=1 tasks=0
+PASS no loss/duplicate cap=4 workers=1 tasks=1
+PASS no loss/duplicate cap=4 workers=1 tasks=2
+PASS no loss/duplicate cap=4 workers=1 tasks=7
+PASS no loss/duplicate cap=4 workers=1 tasks=17
+PASS no loss/duplicate cap=4 workers=2 tasks=0
+PASS no loss/duplicate cap=4 workers=2 tasks=1
+PASS no loss/duplicate cap=4 workers=2 tasks=2
+PASS no loss/duplicate cap=4 workers=2 tasks=7
+PASS no loss/duplicate cap=4 workers=2 tasks=17
+PASS no loss/duplicate cap=4 workers=3 tasks=0
+PASS no loss/duplicate cap=4 workers=3 tasks=1
+PASS no loss/duplicate cap=4 workers=3 tasks=2
+PASS no loss/duplicate cap=4 workers=3 tasks=7
+PASS no loss/duplicate cap=4 workers=3 tasks=17
+PASS no loss/duplicate cap=4 workers=4 tasks=0
+PASS no loss/duplicate cap=4 workers=4 tasks=1
+PASS no loss/duplicate cap=4 workers=4 tasks=2
+PASS no loss/duplicate cap=4 workers=4 tasks=7
+PASS no loss/duplicate cap=4 workers=4 tasks=17
+SCENARIOS: 80 capacity/worker/workload combinations
+PASS invalid capacity rejected
+PASS end marker cannot be submitted
+PASS consumer reaches wait
+PASS consumer checks predicate again
+PASS false wake does not invent an item
+PASS producer reaches wait
+PASS blocked producer rejected after close
+PASS already queued item drains
+PASS closed empty queue ends
+PASS: 807 assertions; finite library-level checks, no fairness/performance/kernel or power-loss proof.

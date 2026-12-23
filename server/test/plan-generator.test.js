@@ -326,9 +326,9 @@ describe('acceptance example: big-tech SDE interview, Monday to Friday 3 hours, 
   // The packing got slightly better (8454, 5653 and 4306 became 8749, 6013 and 4524 planned minutes; 47, 90 and 111 became 42, 84 and 108 items left out); the same checks hold.
   // 20 Nov 2026: after the NeetCode difficulty labels were corrected the 12 and 8 week plans moved from 8749 to 8841 and from 6013 to 6003 planned minutes (42 to 39 and 84 to 83 items left out); the 6 week plan did not change. The checks below still hold: planned + left out = the syllabus, and planned stays between 80 and 100 percent of the room.
   // The last Saturday's mock block is gone from each of the three plans (9, 5 and 3 became 8, 4 and 2): the last days hold only CS notes now, and a mock needs unsolved core problems after it.
-  // Phases 3.1–3.4 add DBMS, OS, Networking and Java OOP depth: the real syllabus is now 12,386 minutes.
+  // Phases 3.1–3.4 add DBMS, OS, Networking and Java OOP depth: the real syllabus is now 12,488 minutes after the applied-depth follow-up.
   // Refresh these content-dependent examples; retain capacity, fairness and no-loss assertions below.
-  for (const [weeks, mocks, behavioral, planned, leftOut] of [[12, 8, 12, 8887, 44], [8, 4, 12, 6031, 86], [6, 2, 12, 4544, 111]]) {
+  for (const [weeks, mocks, behavioral, planned, leftOut] of [[12, 8, 12, 8777, 45], [8, 4, 12, 6061, 86], [6, 2, 12, 4559, 111]]) {
     it(`${weeks} weeks: fair share, no day above 85 percent, ${mocks} mock blocks, ${behavioral} behavioral questions, nothing silently lost`, () => {
       const plan = generatePlan({ ...input, weeks }, data);
       const c = plan.coverage;

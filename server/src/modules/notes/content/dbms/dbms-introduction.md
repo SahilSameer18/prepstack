@@ -12,6 +12,8 @@ roadmapSteps: backend:database-design
 
 <!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A database management system, or DBMS, is the software that stores data and lets many programs read and change it safely. This section explains why applications use a DBMS instead of managing every storage rule in their own files. After this section you can list the problems of file-based storage with an example for each. You can also explain schema (the structure), instance (the data at one moment) and data independence, say what DDL and DML are, and describe what happens inside the system when a query (a request for data) arrives.
@@ -110,6 +112,11 @@ Answer: Yes. Estimates can be wrong, and an index can be more expensive when muc
 **Why:** Web applications are typically built three-tier: the browser talks to an application server, not to the database.
 
 **Example:** The DBA defines the schema and storage structures, grants access, does routine maintenance and backups, keeps enough disk space, and watches for jobs that slow the system down. Users include naive users who use ready-made applications, application programmers, sophisticated users who write queries or use analysis tools, and specialized users with CAD (computer-aided design) or multimedia data.
+
+Practice ladder — try before checking.
+Prompt: A spreadsheet imports the same customer twice. What would moving it into a DBMS fix automatically?
+Check: Nothing about business identity automatically. Define the customer rule, a suitable unique constraint and error handling; a generated row ID alone permits both rows.
+Change the requirement: If two imports run together, the database constraint must still decide the conflict; a prior application lookup is not enough.
 
 **Failure:** Do not confuse the DBA's job with the programmer's: the DBA manages the system, the programmer writes the application.
 

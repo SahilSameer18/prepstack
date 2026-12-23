@@ -1,0 +1,81 @@
+Runtime: 3.13.5 Windows-11-10.0.26100-SP0
+PASS connection closed without a reply: True
+PASS operation was recorded before losing reply: 1
+PASS same operation replays: (200, {'order': 1})
+PASS same key/different body conflicts: 409
+PASS conflict has no new record: 1
+PASS new key describes another operation: 201
+PASS new key creates a second record: 2
+PASS invalid quantity rejected: 422
+PASS invalid request has no effect: 2
+PASS first selected representation: (200, b'profile-A')
+PASS matching representation validates without body: (304, b'')
+PASS another user's tag is not a match: (200, b'profile-B')
+PASS validator belongs to selected representation: '"A-v1"'
+PASS private validation policy: 'private, no-cache'
+PASS validator belongs to selected representation: '"A-v1"'
+PASS private validation policy: 'private, no-cache'
+PASS validator belongs to selected representation: '"B-v1"'
+PASS private validation policy: 'private, no-cache'
+PASS queue wait: 180
+PASS database work: 80
+PASS upstream budget: 200
+PASS full upstream work: 260
+PASS write can complete after timeout response: True
+PASS retry multiplication: 27
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: False
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: True
+PASS fresh trace deadline classification: True
+PASS: 79 checks; loopback fixtures and 55 fresh trace models; no production/durable-store/full-cache claim.

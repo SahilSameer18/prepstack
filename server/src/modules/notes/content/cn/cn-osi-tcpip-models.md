@@ -8,6 +8,8 @@ roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 
 <!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 The OSI model splits network work into seven layers, and the TCP/IP model that the internet actually uses splits it into four. A useful practice question is "name the seven layers", followed by "at which layer does a router work?" or "what is a packet and what is a frame?". A layer model matters because each layer does one job and only talks to the layer above and below it.
@@ -77,6 +79,11 @@ Follow-up answer: No. TTL and the header checksum change; fragmentation, options
 **Why:** Interviewers use "at which layer does X work" as a quick test of whether you understand what X reads in a packet.
 
 **Example:** A layer 4 load balancer chooses a server using IP address and port. A layer 7 load balancer can read the URL or a cookie (a small piece of data a website stores in your browser) to choose.
+
+Practice ladder — try before checking.
+Prompt: An HTTPS request fails hostname validation after TCP connects. Which boundary has succeeded?
+Check: TCP connection setup succeeded; that does not prove the TLS peer identity or HTTP operation succeeded. Use layers to narrow the failure rather than call the network entirely up or down.
+Change the requirement: A proxy may terminate one connection and open another. Identify each leg before assuming one observed success describes the entire path.
 
 **Failure:** Calling ARP "layer 3" or "layer 2" without explanation. It is usually described as sitting between them: it uses IP addresses to find MAC addresses.
 

@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics
 
 <!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Classes (blueprints for objects) work together, and the kind of link says who owns whom. "Has-a" means one object holds another: association (a lasting link), aggregation (a group whose members can live without it) and composition (a whole that owns its parts). "Is-a" is inheritance: a class building on another class. Interviewers ask the differences and also ask why "composition over inheritance" is common advice.
@@ -186,6 +188,11 @@ Follow-up answer: When the child genuinely preserves the parent contract and the
 **Why:** Each mark has one meaning, so a small drawing can be read aloud as a sentence.
 
 **Example:** A line from `Team` to `Player` with an empty diamond at `Team` and `0..*` at `Player` reads: a team has zero or more players, and the players can live without it.
+
+Practice ladder — try before checking.
+Prompt: A library object stores Book objects. Does that field prove UML composition?
+Check: No. State the modeled ownership and lifecycle; a reference alone can express association or another intended relationship. Java reachability is not UML lifecycle enforcement.
+Change the requirement: If objects are shared outside the library, revisit the ownership claim. Garbage collection does not automatically implement business deletion.
 
 **Failure:** Putting the diamond on the part instead of the whole.
 

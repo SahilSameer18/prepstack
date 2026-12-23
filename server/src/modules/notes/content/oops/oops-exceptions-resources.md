@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics
 
 <!-- New Phase 3.4 section, technically self-checked, not independently reviewed or approved for publication. lastChecked enables the existing strict format/display; it is not human sign-off. Sources: docs/content/source-notes/oops-phase34.md. Examples compile with --release 21, without preview, and run on the observed JDK 27. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 An object contract describes failure as well as success. A method might reject an invalid argument, fail while reading data, or need to close a resource after work ends. Java exceptions let a failure move to a caller that can handle it. The type system checks some exception obligations, but it does not decide which recovery is sensible.
@@ -152,6 +154,11 @@ public class FailureContractExample {
     }
 }
 ```
+
+Practice ladder — try before checking.
+Prompt: Work fails and cleanup fails too. Which failure should the caller inspect?
+Check: With normal try-with-resources suppression, inspect the primary work failure and its suppressed cleanup failures. Close successful resources in reverse initialization order.
+Change the requirement: If a later resource fails to initialize, previously initialized resources still close. The failed constructor/factory owns any partially acquired state.
 
 **Failure:** Throwing an unchecked exception is legal at the type level but can still violate the documented behavior. Checked versus unchecked is an API design choice; do not wrap everything merely to avoid writing throws, lose the cause, or expose secrets in an error message.
 

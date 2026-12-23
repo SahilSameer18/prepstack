@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics, java-spring:spring-core-boot
 
 <!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 SOLID is a set of five design principles (rules of thumb for how to arrange classes) for object-oriented code: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion. Interviewers ask for them to see whether you can build code that is easy to change. Use them as questions about a concrete design, not a quiz about names or dates. A compiler can check signatures, but it cannot prove these design goals.
@@ -156,6 +158,16 @@ new OrderService(new EmailSender()::send).place("book");                 // pass
 ```
 
 Real output: `new BadOrderService().place("book")` always prints `EMAIL: Order placed: book`. The fixed one prints `FAKE : Order placed: book` for the test and `EMAIL: Order placed: book` for the real sender.
+
+Worked case — order state and notification outcome are different results.
+Connect the order and publisher exercises in this subject. First confirm the valid order. Then publish an order-confirmed message through an injected notification boundary. Assume one listener throws. Under the documented publisher policy, later listeners still run and the caller receives the failure list; the order remains confirmed. Catching that error must not silently relabel the already confirmed order as an uncreated one.
+Try first: write the state/result table for successful confirmation, rejected empty confirmation and successful confirmation with failed delivery. Expected states are confirmed, draft and confirmed respectively. In the rejection case, send no confirmation event. A fake notifier lets tests assert those calls without sending real messages.
+Experienced follow-up: if process termination between confirmation and notification must be recoverable, an in-memory callback list cannot supply that guarantee. Specify a durable boundary and retry identity in the later system-design work rather than pretending constructor injection creates a transaction. Keep business state, delivery status and reporting responsibility explicit.
+
+Practice ladder — try before checking.
+Prompt: An order service directly constructs its mail sender. How would you make the notification replaceable in a test?
+Check: Inject a collaborator through a deliberate contract and pass a fake. Explain who owns the abstraction; injection alone does not prove dependency inversion.
+Change the requirement: If notification fails after the order is confirmed, do not silently pretend the order rolled back. Specify the state and delivery policy separately.
 
 **Failure:** Calling any use of `new` a violation. In our view, plain data objects and `String` are fine; the principle is about replaceable collaborators.
 

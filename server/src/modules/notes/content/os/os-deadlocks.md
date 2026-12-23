@@ -10,6 +10,8 @@ roadmapSteps: java-spring:java-concurrency-basics
 
 <!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A deadlock is a standstill: several threads (separate lines of work inside one program) each hold something and each wait for something another one holds, so none can move. Interviewers ask you to name the four conditions, tell the ways to handle it apart, and run the Banker's algorithm (a method that checks, before granting a request, that everyone can still finish) on a small table. The examples use made-up numbers unless a source is named.
@@ -113,6 +115,11 @@ Answer: Other tasks may observe half-updated state. Recovery needs a safe abort,
 **Why:** The fixes differ: prevention, avoidance or detection for deadlock; fair rules for starvation; a way to break the repeating pattern for livelock.
 
 **Example:** Starvation: with priority scheduling (highest priority first), a low-priority process may never run while higher ones keep arriving. The fix is aging (slowly raising a process's priority the longer it waits). Livelock: OSTEP's trylock code (trylock tries a lock and returns at once if it is taken) takes L1, tries L2, and if that fails releases L1 and starts over. Two threads doing this together can repeat forever. Randomized backoff can reduce repeated collisions; it is not itself proof of fairness or eventual progress.
+
+Practice ladder — try before checking.
+Prompt: Two threads lock A then B and B then A. Suggest a prevention rule and one limit of your answer.
+Check: A consistent global lock order removes this particular cycle. Every participating path must follow it, including error and callback paths.
+Change the requirement: A timeout can break a wait, but does not undo half-completed business work. Explain cleanup, state recovery and bounded retries instead of calling timeout prevention.
 
 **Failure:** Calling every stuck program a deadlock. Ask: all blocked (deadlock), running but useless (livelock), or only one thread left out (starvation)?
 

@@ -8,6 +8,8 @@ roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 
 <!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 The transport layer carries data between two programs, not just two machines. It uses ports to tell programs apart, and it offers two main choices: TCP, which is reliable and ordered, and UDP, which carries individual messages without built-in delivery or ordering guarantees. Useful practice includes TCP against UDP, the three-way handshake, how a connection closes, and how TCP slows down when the network is crowded.
@@ -145,6 +147,17 @@ Follow-up answer: The sender controls the length. Reject an unreasonable size be
 **Why:** A network timeout does not prove the server did nothing. Retrying an order creation can duplicate an order unless the application defines and stores a deduplication rule.
 
 **Example:** Assume a client has two seconds for a complete lookup and request. DNS, connection setup and response reading must share that budget; giving each retry another two seconds can exceed it. For a supported create-order API, reuse the same idempotency key and request body on a retry, with bounded attempts and backoff with jitter (a randomized wait). This is a design example, not a timing guarantee.
+
+Worked case — the order exists, but its reply disappears.
+Assume this API's chosen contract: a stable operation key identifies one create-order request; reusing it with the same body returns the same result, while a different body conflicts. The server records the result before replying. These are application choices, not automatic POST or TCP guarantees.
+Trace: POST /orders with key purchase-A and body {"sku":"book","quantity":1} commits order 1; the connection closes before its response arrives. The client has an unknown outcome. It retries the same key/body and receives order 1. With a new key, it describes a new operation and may create another order. With the original key but a different quantity, this API returns 409 rather than silently reusing a mismatched result.
+Check: one recorded operation for the first key, identical result on replay, conflict without mutation for changed input. The loopback checker reproduces an actual lost reply after the fixture records its result; it does not use a timing race to decide whether the write occurred.
+Experienced follow-up: the in-memory fixture loses its records on restart. A real service needs atomic durable result storage, key ownership/scope, a request-comparison policy, retention and in-progress behavior. Share one overall retry budget; three layers each making three attempts can cause 3 x 3 x 3 = 27 downstream attempts. Retrying validation failures or changing the key is not recovery of the original operation.
+
+Practice ladder — try before checking.
+Prompt: A TCP send succeeds and the client later times out. Can it safely claim the order failed?
+Check: No. Local send acceptance and transport acknowledgements are not a durable business receipt. The server may have committed before the reply was lost.
+Change the requirement: A safe retry needs the application operation contract, an overall deadline and duplicate handling. Giving each layer unlimited fresh retries can multiply work.
 
 **Failure:** Do not retry permanent validation errors, retry at every service layer or treat a TCP ACK as an order receipt. A socket read timeout may restart on each read; a slowly arriving message can therefore outlive the intended overall deadline. A load balancer retry needs the same semantic care.
 

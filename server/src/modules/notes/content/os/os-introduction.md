@@ -10,6 +10,8 @@ roadmapSteps: devops-cloud:linux-command-line, backend:os-networking-basics
 
 <!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 An operating system (OS, the main software that runs a computer and shares its parts between programs) sits between programs and the hardware (the physical parts). Questions here cover three ideas every later topic rests on: the kernel (the core of the OS) runs with more power than normal programs, programs ask the kernel for help through system calls (requests to the kernel), and the hardware can interrupt (suddenly stop) whatever is running.
@@ -109,6 +111,11 @@ Booting (starting the computer): at power-up the CPU starts at a fixed place, an
 **Why:** A microkernel places fewer services in the privileged core and can isolate some service failures. Message passing and protection-boundary crossings cost work; actual reliability and speed depend on the design. A monolithic kernel avoids that message cost, but all of its code runs with full power.
 
 **Example:** The slides describe Linux as monolithic plus loadable modules (pieces of code added to the running kernel as needed), and Windows as mostly monolithic plus microkernel ideas.
+
+Practice ladder — try before checking.
+Prompt: Reading a file fails. Which part is application policy and which part needs OS enforcement?
+Check: The application chooses what it wants to read. The OS checks access and manages the resource through a system-call boundary; a library may buffer or wrap those calls.
+Change the requirement: Calling a library function does not prove a kernel transition happened on every call. Explain the particular operation instead of classifying by function name alone.
 
 **Failure:** Saying "Linux is a microkernel" or "microkernels are always better". Say "hybrid kernel" for the mixed design, not "macro kernel".
 

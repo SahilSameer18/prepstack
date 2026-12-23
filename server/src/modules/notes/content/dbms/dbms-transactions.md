@@ -12,6 +12,8 @@ roadmapSteps: backend:database-design
 
 <!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A transaction is a group of operations that the database treats as one unit: all of it happens or none of it does. Interviewers ask about transactions because ACID (four safety guarantees), schedules (the order in which operations run) and serializability (the result matches running them one by one) test whether you understand what can go wrong when programs fail or run at the same time. After this section you can explain ACID with a bank transfer, draw the states a transaction passes through, check whether a schedule is conflict serializable using a precedence graph, and say what recoverable and cascadeless mean.
@@ -127,6 +129,11 @@ Answer: No. It establishes an equivalent serial order for that schedule. Each tr
 **Why:** If a reader commits on the strength of data that is later rolled back, the commit cannot be undone, and the database is left inconsistent.
 
 **Example:** T8 writes A. T9 reads A and commits. Then T8 aborts. T9 has committed using a value that never officially existed, so the schedule is not recoverable. If T9 had not committed yet, the schedule would be recoverable. But T9 would still have to be rolled back with T8, which is called a cascading rollback (one abort forces other transactions to abort).
+
+Practice ladder — try before checking.
+Prompt: An order commit succeeds, but the client loses the reply. Should it create a new order?
+Check: The outcome is uncertain to the client, not necessarily rolled back. Reconcile by a stable operation identity and retry under an explicit duplicate-handling contract.
+Change the requirement: If sending an email is outside the transaction, rolling back the database cannot unsend it. Separate durable business work from retryable delivery.
 
 **Failure:** Every cascadeless schedule is recoverable, but not every recoverable schedule is cascadeless. Cascading rollbacks can undo a lot of work, so systems prefer cascadeless schedules.
 

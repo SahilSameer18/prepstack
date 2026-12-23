@@ -8,6 +8,8 @@ roadmapSteps: backend:os-networking-basics
 
 <!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Subnetting means cutting one big network into smaller ones. A prefix like /26 says how many of the 32 bits name the network; the rest name the host. Interviewers like this topic because it has exact answers: "how many hosts in a /26?", "what is the network address of 192.168.10.77/26?", "split 192.168.1.0/24 into four". There is nothing to guess; you follow the same steps every time.
@@ -105,6 +107,11 @@ Follow-up answer: Not by themselves. Layer-2 boundaries and explicit routing/acc
 **Why:** Equal-sized allocations can waste space. Correct alignment, no overlap and longest-prefix matching matter more than remembering old address classes.
 
 **Example:** Assume departments need 60 and 20 ordinary IPv4 host addresses inside 192.0.2.0/24. Allocate 192.0.2.0/26 with 62 hosts, then 192.0.2.64/27 with 30. The next free block begins at .96. For a point-to-point 192.0.2.0/31, .0 and .1 are both endpoints; 192.0.2.9/32 describes just .9.
+
+Practice ladder — try before checking.
+Prompt: Allocate an ordinary IPv4 subnet for 50 hosts. Is /26 enough?
+Check: Yes under the stated ordinary LAN convention: 64 addresses minus network and broadcast gives 62 host addresses. Check alignment and avoid overlap with other allocations.
+Change the requirement: For 70 hosts, /26 is too small; /25 gives 128 - 2 = 126. Point-to-point /31 and host-route /32 require their separate rules.
 
 **Failure:** Allocate larger blocks first as a planning technique, but verify every boundary. A /32 route does not create a new multi-host LAN, and a default route is a fallback only when no more-specific eligible route wins.
 

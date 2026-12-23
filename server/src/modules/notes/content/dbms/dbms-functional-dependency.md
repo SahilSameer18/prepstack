@@ -12,6 +12,8 @@ roadmapSteps: backend:database-design
 
 <!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A functional dependency says that if two rows agree on some columns, they must agree on certain others. It is the tool behind keys and normalization, so interviewers use it to check that you can reason about a schema without looking at any data. After this section you can read a dependency, tell a trivial one from a non-trivial one, use Armstrong's rules (the basic inference rules), compute the closure of a set of columns (all columns they determine) step by step, and use that closure to prove that a set of columns is a key.
@@ -107,6 +109,11 @@ Answer: A later rule may add an attribute needed by a rule already visited. Repe
 **Why:** A smaller equivalent set makes schema reasoning and dependency-preserving decomposition easier. A DBMS does not automatically enforce every written dependency; the design still needs suitable constraints or transactional checks.
 
 **Example:** From {A → B, B → C, A → C}, the dependency A → C is already implied by A → B and B → C, so it can go. The canonical cover is {A → B, B → C}.
+
+Practice ladder — try before checking.
+Prompt: For R(A,B,C), assume A determines B and B determines C. Find a candidate key and justify minimality.
+Check: A determines A, B and C by closure, so A is a key. Its only proper subset is empty, which does not determine them under these assumptions.
+Change the requirement: Seeing unique A values in a sample does not prove the dependency is a business rule. New legal data must also obey it.
 
 **Failure:** Know the idea; it is a smaller topic than closure. Be careful about direction when removing a column from a dependency. Removing one from the left side can make the rule stronger, and removing one from the right can make it weaker.
 

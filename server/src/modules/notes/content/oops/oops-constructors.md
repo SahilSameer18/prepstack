@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics
 
 <!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A constructor is a special declaration that initializes a new class instance; it is not a method and has no return type. Interviewers ask when the compiler (the tool that turns your code into a program) adds one, how `this(...)` and `super(...)` (calls to another constructor) link constructors together, in what order an object is set up, and what happens when an object is no longer needed. Java has no destructor (code that runs when an object ends), so the last answer differs from C++, another programming language.
@@ -158,6 +160,11 @@ try (Door d = new Door("A")) { System.out.println("inside"); }
 ```
 
 One door printed `open A`, `inside`, `close A`. With two doors, the last one opened closed first: `open A`, `open B`, `inside`, `close B`, `close A`.
+
+Practice ladder — try before checking.
+Prompt: A base constructor calls an override that reads a child field. Why can it see the default?
+Check: Runtime dispatch can reach child behavior before ordinary child field initializers run. Avoid calling overridable behavior on an unfinished object.
+Change the requirement: Java 25 early assignments have narrow restrictions; they do not make publishing this or arbitrary instance access safe. Name the source version.
 
 **Failure:** Saying `System.gc()` or setting a variable to `null` frees an object at a chosen moment. Neither promises when. In C++ a destructor exists; Java has none.
 

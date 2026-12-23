@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics
 
 <!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Polymorphism means "many forms": the same method call can do different work. Java has two kinds. Overloading (several methods with one name and different parameters) is settled by the compiler before the program runs. Overriding (a subclass replacing a method it inherited from its parent class) is settled while the program runs, by the real type of the object. This section covers the rules of each, casting, and code-output puzzles.
@@ -174,6 +176,11 @@ With `Animal a = new Dog();`, the calls and their results:
 - `greet(new Dog())` printed `greet Dog`
 
 With `show(String)` and `show(Integer)` side by side, `show(null)` fails with `reference to show is ambiguous`, since `null` fits both.
+
+Practice ladder — try before checking.
+Prompt: An Object variable holds a String and two overloads accept Object and String. Which signature is selected?
+Check: The Object overload is selected from compile-time information. An overridable instance method for that selected signature can then dispatch on the receiver at runtime.
+Change the requirement: Adding another overload can change source resolution without changing runtime types. Check ambiguity, boxing and varargs rather than explaining every choice as dynamic dispatch.
 
 **Failure:** Probe: `greet(a)` where `a` holds a `Dog`: which method runs? `greet(Animal)`, because overloads are chosen from the variable's type. Overriding looks at the object; overloading does not.
 

@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics
 
 <!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 OOP (object-oriented programming, building programs from objects that hold data and the code that works on it) questions come in clusters: abstract class against interface, overloading against overriding, `==` against `equals`, and whether Java passes by value (Java hands a copy of each value to a method). This section gives a spoken answer for each cluster and points to the section that explains the idea in full. It also corrects a few wrong answers.
@@ -90,6 +92,76 @@ Follow-up answer: A mixed equality family can still compare a broken parent and 
 
 **Example:** `Bag extends ArrayList<String>` lets any caller use `bag.clear()`; after `add` then `clear`, `bag.size()` printed `0`. `Basket` holds a private list and offers only `add` and `count`; `basket.count()` printed `1`. Calling `new Basket().clear()` fails with `cannot find symbol`.
 
+Worked case — build one small order model, then defend its contract.
+Assumptions: one currency represented as integer cents, one calling thread, no payment or database. Draft orders accept valid lines; confirming an empty order fails; confirmation freezes edits; only confirmed orders can be cancelled. Repeating confirm/cancel is an error in this deliberately strict contract. Clarify that rule before an interviewer changes it.
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class OrderExercise {
+    enum Status { DRAFT, CONFIRMED, CANCELLED }
+
+    record Line(String sku, long unitCents, int quantity) {
+        Line {
+            Objects.requireNonNull(sku, "sku");
+            if (sku.isBlank() || unitCents < 0 || quantity <= 0) {
+                throw new IllegalArgumentException("invalid line");
+            }
+        }
+    }
+
+    static final class Order {
+        private final List<Line> lines = new ArrayList<>();
+        private Status status = Status.DRAFT;
+        private long totalCents;
+
+        void add(Line line) {
+            require(Status.DRAFT);
+            Objects.requireNonNull(line, "line");
+            // Calculate first: rejected overflow must leave the order unchanged.
+            long nextTotal = Math.addExact(totalCents,
+                    Math.multiplyExact(line.unitCents(), line.quantity()));
+            lines.add(line);
+            totalCents = nextTotal;
+        }
+
+        void confirm() {
+            require(Status.DRAFT);
+            if (lines.isEmpty()) throw new IllegalStateException("empty order");
+            status = Status.CONFIRMED;
+        }
+
+        void cancel() {
+            require(Status.CONFIRMED);
+            status = Status.CANCELLED;
+        }
+
+        private void require(Status expected) {
+            if (status != expected) throw new IllegalStateException("wrong state");
+        }
+
+        List<Line> lines() { return List.copyOf(lines); }
+        Status status() { return status; }
+        long totalCents() { return totalCents; }
+    }
+
+    public static void main(String[] args) {
+        Order order = new Order();
+        order.add(new Line("book", 600, 2));
+        order.confirm();
+        System.out.println(order.status() + " " + order.totalCents());
+        order.cancel();
+        System.out.println(order.status());
+    }
+}
+```
+
+Output: CONFIRMED 1200, then CANCELLED. Read the methods as invariants, not just setters. An invalid or overflowing addition must leave lines and total unchanged. The returned list is a snapshot; each line contains only immutable String and primitive values, so this model has no mutable nested component to expose.
+Try without reading the checker: test empty confirmation, invalid quantity, overflow, edits after confirmation, cancellation before confirmation and a caller trying to mutate the returned list. Then add a second valid line and predict the total.
+Experienced follow-up: if cancellation becomes repeatable, specify its return behavior and change the tests deliberately. Concurrent orders, durable retry identity, tax/currency rules, stock reservation and refunds need further design; this local class does not implement them. Prefer explicit responsibilities to inheriting a collection and accidentally exposing every mutator.
+
 **Failure:** Saying "never use inheritance". Use it when the subclass can stand in everywhere the parent is used (the Liskov rule, see "SOLID Principles"); otherwise prefer composition.
 
 Follow-up question: What does a smaller containing API actually protect?
@@ -117,6 +189,11 @@ Follow-up answer: No. A final reference only fixes its binding, and a final fiel
 **Why:** A question that names another language needs that language's answer, and a Java rule must not be passed off as a general OOP rule.
 
 **Example:** "Does Java support multiple inheritance?" Not of classes (`extends A, B` is a compile error), but of types through interfaces. Another wrong answer: "a class always starts with all fields null". A field that holds an object reference and is never assigned is `null` (a number field starts at 0, a `boolean` at `false`); a local variable never assigned cannot be read: `variable local might not have been initialized`. Running it printed `null` for a `Dog field;`.
+
+Practice ladder — try before checking.
+Prompt: An interviewer adds cancellation after you design an order. What should change before you add a method?
+Check: Clarify allowed states, repeated requests, ownership and side effects. Specify valid transitions and tests; do not simply add cancel that writes a status string.
+Change the requirement: Distinguish an in-memory transition from a durable, concurrent operation. Persistence, payment refunds and cross-process retries need additional contracts beyond this object model.
 
 **Failure:** Saying "structs live on the stack, classes on the heap" (stack: space for a call's local variables; heap: space for objects). Java has no struct, and the JVM specification describes objects abstractly on the heap while runtime optimizations may avoid a physical allocation. Do not infer a physical address or layout from Java source syntax. Java also has no friend functions.
 

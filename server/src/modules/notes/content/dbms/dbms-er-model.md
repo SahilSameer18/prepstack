@@ -12,6 +12,8 @@ roadmapSteps: backend:database-design
 
 <!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 The entity-relationship model is a way to design a database on paper before building it: you draw the things you store, their properties and how they relate. Interviewers ask about it because a good answer needs the vocabulary (entity, relationship, cardinality, weak entity) and the rules for turning a diagram into tables. After this section you can read an ER diagram, state each cardinality (how many on each side) and participation (must every entity take part), explain a weak entity set with an example, and convert a design into relational tables with the right keys.
@@ -123,6 +125,11 @@ CREATE TABLE section (course_id INT, sec_id INT, semester VARCHAR(10), year INT,
                       PRIMARY KEY (course_id, sec_id, semester, year),
                       FOREIGN KEY (course_id) REFERENCES course (course_id));   -- weak entity
 ```
+
+Practice ladder — try before checking.
+Prompt: Model course enrolment when a student can retake a course in another term.
+Check: An enrolment connects student, course and term. Choose a key that permits different terms and forbids duplicate enrolment for the same chosen offering.
+Change the requirement: If two sections of the course run in one term, introduce an offering/section identity rather than pretending the old key still expresses the rule.
 
 **Failure:** If participation on the "many" side is partial, the foreign key column must allow NULL for entities with no partner, which is why some designers use a separate table for that relationship. A subgroup of an entity set, such as instructor as a kind of person, can be built in two ways. One way is a table for the general set plus one table per subgroup holding the general key. The other way is one table per entity set with all inherited attributes. In this second way, a person who is in no subgroup then needs a table of their own, and a person in two subgroups is repeated. The first way needs a join (combining rows of two tables) to read one entity. The second can repeat data.
 

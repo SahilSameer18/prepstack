@@ -12,6 +12,8 @@ roadmapSteps: backend:database-design
 
 <!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 This section covers what a database does behind the scenes and what happens when one machine is not enough. Interviewers ask about query optimization to see whether you can read a plan, and about replication (keeping copies), sharding (splitting data) and the CAP theorem to see whether you can reason about trade-offs in a distributed system (one spread over several machines). After this section you can explain how a query is optimized, read the cost numbers of an EXPLAIN plan, name the join algorithms, contrast replication with sharding, and state the CAP theorem correctly, without the "pick any two" shortcut.
@@ -40,6 +42,37 @@ Answer: Data distribution, stale statistics, correlations and the query predicat
 ```sql
 EXPLAIN SELECT * FROM tenk1 WHERE unique1 = 42;
 ```
+
+Worked case — investigate a slow recent-orders query.
+Try first: state the filter, required order and row limit. In a disposable PostgreSQL 18 session, run the following original fixture. It deliberately creates no useful secondary index at first. Inputs are assumptions, not a production workload.
+
+```sql
+CREATE TEMP TABLE depth_orders AS
+SELECT n AS id, n % 1000 AS customer_id,
+       CASE WHEN n % 3 = 0 THEN 'paid' ELSE 'pending' END AS status,
+       n AS created_at, repeat('x', 100) AS payload
+FROM generate_series(1, 100000) AS n;
+ANALYZE depth_orders;
+EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)
+SELECT id, created_at FROM depth_orders
+WHERE customer_id = 42 AND status = 'paid'
+ORDER BY created_at DESC, id DESC LIMIT 5;
+CREATE INDEX depth_recent_orders
+ON depth_orders(customer_id, status, created_at DESC, id DESC);
+EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)
+SELECT id, created_at FROM depth_orders
+WHERE customer_id = 42 AND status = 'paid'
+ORDER BY created_at DESC, id DESC LIMIT 5;
+```
+
+Check your reasoning: start at Limit, then inspect its child operations. Before the index, identify the scan, rows discarded and sort. Afterward, check whether an index scan supplies the filter and order directly. Compare estimated rows with actual rows and loops; for repeated nodes the displayed actual rows are per-loop averages. Parent buffer totals include children, so do not add them again. This temporary-table fixture uses local buffer counters; ordinary shared tables use shared counters. A buffer hit is not a fresh read from storage, and a buffer read can still be served by the operating system cache.
+One captured PostgreSQL 18.7 run had this shape (estimates and buffer counts can change):
+Before: Limit 5 -> top-N Sort -> Seq Scan, estimated 33 matching rows, actual 34, removed 99966.
+After: Limit 5 -> Index Only Scan, actual 5, Heap Fetches 5.
+The sort consumed the matching rows even though Limit returned only five. The index avoided scanning the unrelated rows and supplied the requested order; its name did not eliminate heap visibility checks.
+
+Both queries must return the same IDs: 99042, 96042, 93042, 90042, 87042. The checker records the actual plans, buffers and execution times separately. No particular milliseconds, speed multiplier or identical plan on every installation is promised. Table visibility can still require heap visits for an index-only scan.
+Experienced follow-up: if most customers now match most rows, the chosen plan can change. Re-test representative distributions and write/storage cost before recommending another index. If estimates are wrong, inspect statistics and correlations before blaming the scan method.
 
 **Failure:** Costs are in arbitrary units that only make sense as a comparison between plans. A parent node's cost includes its children. EXPLAIN ANALYZE executes the statement, including writes and triggers: use safe test data. A rollback does not undo every possible effect, such as sequence advancement or an external side effect. MySQL has EXPLAIN too, with traditional, JSON and tree output formats, and the details of the output differ between databases.
 
@@ -128,6 +161,11 @@ Answer: It must fit routing and transaction needs while avoiding skew and diffic
 **Why:** It forces a design decision for when the network splits (a network partition).
 
 **Example:** Two data centres lose their connection. If a client writes to one, the system must choose. It can refuse requests that could not be consistent (keep consistency, lose availability), or answer from each side with possibly different data (keep availability, risk inconsistency). Without a partition, a system can have both.
+
+Practice ladder — try before checking.
+Prompt: A replica serves an older order after the primary confirms it. What evidence and requirement do you need?
+Check: Check which server answered, replication progress and the required read-after-write guarantee. Replication lag is different from a failed commit or a missing cache invalidation.
+Change the requirement: A synchronous label alone is insufficient: name the acknowledgement setting, read target and failover choice before promising freshness or no acknowledged-data loss.
 
 **Failure:** "Pick any two of three" is misleading. Partitions cannot be avoided in a real distributed system, so partition tolerance is generally required and the real choice is between consistency and availability while a partition lasts. CAP consistency (latest write) is not the same as ACID consistency (constraints hold), and CAP availability is not the same as high availability. A refinement, PACELC, adds that even without a partition there is a trade-off between latency (waiting time) and consistency.
 

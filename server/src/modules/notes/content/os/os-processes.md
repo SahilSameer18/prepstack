@@ -10,6 +10,8 @@ roadmapSteps: devops-cloud:linux-command-line
 
 <!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A process is a program that is running. The OS (operating system, the main software that runs the computer) keeps a record for each process and switches the CPU (the chip that runs instructions) between processes many times a second. Questions cover states, the process control block (PCB, that record), the context switch, fork and exec (make a process, swap its program), zombies (finished children awaiting collection) and orphans (children whose parent exited), and copy-on-write (copy memory only when changed). Example numbers are made up.
@@ -136,6 +138,11 @@ Answer: No. It has already terminated; its status must be collected under the ap
 **Why:** Copying all memory on every fork is slow, especially when the child calls exec and throws the copy away.
 
 **Example:** A parent has 1,000 pages. It forks, and the child runs exec at once. With COW almost no page is copied. Without it, 1,000 pages would be copied and then discarded.
+
+Practice ladder — try before checking.
+Prompt: A parent forks, the child exits, and the parent never waits. What state can remain?
+Check: An exited child can remain as a zombie with exit information awaiting collection. It is not still running application code or consuming an entire normal process address space.
+Change the requirement: If the parent exits first, reparenting and reaping depend on the OS/subreaper setup. Do not promise one universal replacement parent for every container.
 
 **Failure:** Saying fork copies nothing. Page tables and a task structure are still created, and a shared page is copied when either side writes to it.
 

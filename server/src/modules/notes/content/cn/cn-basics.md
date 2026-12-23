@@ -8,6 +8,8 @@ roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 
 <!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A computer network is a group of devices joined by links so they can share data. Interviewers start here because it checks that you know the plain words: node, link, topology, LAN, WAN, VPN, and the four ways a message can be sent (unicast, broadcast, multicast, anycast). They give you the words needed to explain a real request and diagnose a failure.
@@ -91,6 +93,11 @@ Follow-up answer: No. Routing selects a reachable instance according to topology
 **Why:** A large download and an interactive search can have different bottlenecks. More capacity cannot remove distance, server work or every extra round trip.
 
 **Example:** Assume a 1,000-byte packet and a 1,000,000-bit/s link. Putting its bits onto the link takes 1,000 × 8 / 1,000,000 = 0.008 seconds. A 2,000,000-metre path at an assumed 200,000,000 metres/s adds 0.01 seconds of propagation. Queuing and processing add more. At 1,000,000 bits/s and 0.1-second RTT, the bandwidth-delay product is 100,000 bits = 12,500 bytes: roughly this much in flight is needed to fill the idealized path.
+
+Practice ladder — try before checking.
+Prompt: A larger network link does not improve one short request. What could dominate instead?
+Check: Latency, connection setup, server work or application dependencies can dominate a small transfer. Bandwidth is capacity, not the time every operation must take.
+Change the requirement: For a large transfer, compare payload size divided by achieved throughput with setup time. Use measured throughput, not the link advertisement, for a prediction.
 
 **Failure:** Do not confuse megabits with megabytes, or a link rating with measured download speed. An assumed 2,000,000-byte file at 1,000,000 bits/s needs at least 16 seconds of serialization, before overhead and stalls.
 

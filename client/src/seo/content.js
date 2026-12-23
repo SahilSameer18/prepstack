@@ -4,7 +4,7 @@ export default {
   {
    "id": "os-introduction",
    "title": "Introduction and System Calls",
-   "readMinutes": 11,
+   "readMinutes": 12,
    "description": "An operating system sits between programs and the hardware. Questions here cover three ideas every later topic rests on: the kernel runs with more power than…"
   },
   {
@@ -28,37 +28,37 @@ export default {
   {
    "id": "os-cpu-scheduling",
    "title": "CPU Scheduling",
-   "readMinutes": 12,
+   "readMinutes": 13,
    "description": "A computer has more programs waiting to run than it has CPU cores. CPU scheduling is the operating system's rule for deciding which waiting program gets the…"
   },
   {
    "id": "os-synchronization",
    "title": "Process Synchronization",
-   "readMinutes": 13,
+   "readMinutes": 15,
    "description": "Synchronization is how programs that share data take turns so the data stays correct. Without it, two threads updating one number can lose an update."
   },
   {
    "id": "os-deadlocks",
    "title": "Deadlocks",
-   "readMinutes": 11,
+   "readMinutes": 12,
    "description": "A deadlock is a standstill: several threads each hold something and each wait for something another one holds, so none can move."
   },
   {
    "id": "os-memory-management",
    "title": "Memory Management",
-   "readMinutes": 12,
+   "readMinutes": 13,
    "description": "Main memory is shared by many programs. Memory management is how the operating system gives each program its own space, keeps programs apart, and wastes as…"
   },
   {
    "id": "os-virtual-memory",
    "title": "Virtual Memory and Page Replacement",
-   "readMinutes": 12,
+   "readMinutes": 14,
    "description": "Virtual memory means the memory a program thinks it has is not the same as the real memory in the machine. Pages may be resident in RAM, backed by a file or…"
   },
   {
    "id": "os-file-systems-disk",
    "title": "File Systems, I/O and Disk Scheduling",
-   "readMinutes": 13,
+   "readMinutes": 15,
    "description": "A computer keeps files on a disk, and a disk is slow compared with the CPU. This section covers how the operating system talks to devices, how a hard disk…"
   },
   {
@@ -84,7 +84,7 @@ export default {
   {
    "id": "dbms-keys-constraints",
    "title": "Keys & Constraints",
-   "readMinutes": 11,
+   "readMinutes": 12,
    "description": "A key is the rule that says which rows are different, and a constraint is a rule the database enforces so bad data never gets in."
   },
   {
@@ -108,7 +108,7 @@ export default {
   {
    "id": "dbms-concurrency-control",
    "title": "Concurrency Control",
-   "readMinutes": 14,
+   "readMinutes": 15,
    "description": "Concurrency control is how a database lets many transactions run at once without them corrupting each other's data."
   },
   {
@@ -120,13 +120,13 @@ export default {
   {
    "id": "dbms-sql",
    "title": "SQL",
-   "readMinutes": 14,
+   "readMinutes": 15,
    "description": "SQL is the language you use to ask a relational database for data, and interviewers use it to see whether you think in sets rather than loops."
   },
   {
    "id": "dbms-advanced-concepts",
    "title": "Advanced Concepts",
-   "readMinutes": 14,
+   "readMinutes": 16,
    "description": "This section covers what a database does behind the scenes and what happens when one machine is not enough. Interviewers ask about query optimization to see…"
   }
  ],
@@ -140,7 +140,7 @@ export default {
   {
    "id": "cn-osi-tcpip-models",
    "title": "OSI and TCP/IP Models",
-   "readMinutes": 9,
+   "readMinutes": 10,
    "description": "The OSI model splits network work into seven layers, and the TCP/IP model that the internet actually uses splits it into four."
   },
   {
@@ -158,19 +158,19 @@ export default {
   {
    "id": "cn-transport-layer",
    "title": "Transport Layer: TCP and UDP",
-   "readMinutes": 14,
+   "readMinutes": 15,
    "description": "The transport layer carries data between two programs, not just two machines. It uses ports to tell programs apart, and it offers two main choices: TCP, which…"
   },
   {
    "id": "cn-http-https-tls",
    "title": "HTTP, HTTPS and TLS",
-   "readMinutes": 12,
+   "readMinutes": 14,
    "description": "HTTP is the language browsers and servers speak. Practical preparation includes GET against POST, which status code means what, why HTTP is called stateless…"
   },
   {
    "id": "cn-dns-email",
    "title": "DNS, Email and File Transfer",
-   "readMinutes": 11,
+   "readMinutes": 12,
    "description": "Computers find each other by number, but people use names. DNS is the system that turns a name like example.com into an IP address, and applications rely on…"
   },
   {
@@ -182,13 +182,13 @@ export default {
   {
    "id": "cn-key-flows",
    "title": "What Happens When You Type a URL",
-   "readMinutes": 9,
+   "readMinutes": 11,
    "description": "\"What happens when you type google.com in the browser and press Enter?\" is a useful way to connect the networking layers."
   },
   {
    "id": "cn-system-design-concepts",
    "title": "Load Balancers, Proxies and CDN",
-   "readMinutes": 9,
+   "readMinutes": 10,
    "description": "When one server cannot handle all the traffic, networks add helpers in front of it: a load balancer to spread requests, a reverse proxy to hide and protect the…"
   }
  ],
@@ -196,7 +196,7 @@ export default {
   {
    "id": "oops-basics",
    "title": "Classes, Objects and Encapsulation",
-   "readMinutes": 12,
+   "readMinutes": 13,
    "description": "OOP means writing a program as small things that hold data and the actions on that data. In Java, a class is the plan and an object is one thing built from the…"
   },
   {
@@ -214,13 +214,13 @@ export default {
   {
    "id": "oops-abstraction",
    "title": "Abstraction, Abstract Classes and Interfaces",
-   "readMinutes": 11,
+   "readMinutes": 12,
    "description": "Abstraction means showing a simple contract and hiding how it is done. In Java the main tools are the abstract class and the interface."
   },
   {
    "id": "oops-constructors",
    "title": "Constructors and Object Lifetime",
-   "readMinutes": 11,
+   "readMinutes": 12,
    "description": "A constructor is a special declaration that initializes a new class instance; it is not a method and has no return type."
   },
   {
@@ -232,7 +232,7 @@ export default {
   {
    "id": "oops-java-keywords",
    "title": "Java Keywords and Object Behaviour",
-   "readMinutes": 11,
+   "readMinutes": 12,
    "description": "This section covers the Java words and rules that decide how an object behaves: static, final, how the values you hand to a method are passed, equals and…"
   },
   {
@@ -244,25 +244,25 @@ export default {
   {
    "id": "oops-exceptions-resources",
    "title": "Exceptions and Resource Ownership",
-   "readMinutes": 7,
+   "readMinutes": 8,
    "description": "An object contract describes failure as well as success. A method might reject an invalid argument, fail while reading data, or need to close a resource after…"
   },
   {
    "id": "oops-solid-principles",
    "title": "SOLID Principles",
-   "readMinutes": 10,
+   "readMinutes": 12,
    "description": "SOLID is a set of five design principles for object-oriented code: single responsibility, open-closed, Liskov substitution, interface segregation and…"
   },
   {
    "id": "oops-design-patterns",
    "title": "Design Patterns",
-   "readMinutes": 12,
+   "readMinutes": 14,
    "description": "A design pattern is a named, reusable way to arrange classes to solve a problem that keeps coming up. Interviewers ask to see whether you can name the problem…"
   },
   {
    "id": "oops-interview-questions",
    "title": "Interview Questions and Common Mistakes",
-   "readMinutes": 9,
+   "readMinutes": 11,
    "description": "OOP questions come in clusters: abstract class against interface, overloading against overriding, == against equals, and whether Java passes by value."
   }
  ],

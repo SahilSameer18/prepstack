@@ -12,6 +12,8 @@ roadmapSteps: backend:database-design
 
 <!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 SQL is the language you use to ask a relational database (data kept in tables) for data, and interviewers use it to see whether you think in sets rather than loops. This section covers joins (combining tables), GROUP BY with HAVING (grouping rows and filtering the groups), subqueries (a query inside a query), NULL (a missing value), and window functions (calculations across related rows). After this section you can say in what order a query is evaluated, choose the right join and predict its output, explain why WHERE x = NULL finds nothing, avoid the NOT IN trap, and use a window function to rank rows without collapsing them.
@@ -149,6 +151,31 @@ ORDER BY dept, pos;
 ```
 avg(salary) OVER (PARTITION BY dept) puts 5000 on every dev row and 3250 on every ops row. sum(salary) OVER (ORDER BY salary) gives a running total (a sum that grows row by row): 3000, 6500, 10500, 15500, 21500.
 
+Worked case — clarify what “top two” means before writing SQL.
+Assume this salary dataset. Requirement A wants exactly two employees per department, with ID deciding ties. Requirement B wants everyone in the two highest distinct salary levels. Predict both results before running either query.
+
+```sql
+CREATE TEMP TABLE depth_employees(id int, dept text, salary int);
+INSERT INTO depth_employees VALUES
+(1, 'dev', 100), (2, 'dev', 100), (3, 'dev', 90),
+(4, 'dev', 80), (5, 'ops', 70), (6, 'ops', 60);
+WITH ranked AS (
+    SELECT *, row_number() OVER
+        (PARTITION BY dept ORDER BY salary DESC, id) AS position
+    FROM depth_employees
+)
+SELECT id FROM ranked WHERE position <= 2 ORDER BY dept, position;
+WITH ranked AS (
+    SELECT *, dense_rank() OVER
+        (PARTITION BY dept ORDER BY salary DESC) AS salary_level
+    FROM depth_employees
+)
+SELECT id FROM ranked WHERE salary_level <= 2 ORDER BY dept, salary DESC, id;
+```
+
+Check: A returns IDs 1, 2, 5, 6; B returns 1, 2, 3, 5, 6. Adding ID to dense_rank's ordering would incorrectly split the equal-salary group. rank would give the next dev salary rank 3, so rank <= 2 is not B either.
+Try a new dataset: add another employee tied at salary 90 and leave a department with only one employee. A still chooses at most two rows; B may return more than two. State the intended NULL-salary policy if NULL becomes legal. This is the reasoning to explain aloud, not a rule that one ranking function always wins.
+
 **Failure:** Window functions are allowed only in SELECT and ORDER BY, not in WHERE, GROUP BY or HAVING. To keep only the top 2 per department, wrap the query as a subquery and filter on pos < 3. With ORDER BY inside OVER, the default window runs from the first row of the partition to the current row and its ties. Without it, the window is the whole partition. Rows that tie on the ORDER BY value (have the same value) get row_number values in no guaranteed order.
 
 Follow-up question: How do you make a per-group top-N result deterministic?
@@ -162,6 +189,11 @@ Answer: Specify an appropriate tie-breaker in the window ordering, then filter t
 **Why:** Views hide columns from some users and name a complicated query once. CTEs break a long query into readable steps.
 
 **Example:** CREATE VIEW faculty AS SELECT id, name, dept_name FROM instructor hides the salary column. A query on faculty is the saved query substituted into it. WITH regional_sales AS (SELECT ...) SELECT ... FROM regional_sales names an intermediate result.
+
+Practice ladder — try before checking.
+Prompt: Return exactly two employees per department, breaking equal salaries by employee ID.
+Check: Use row_number over department ordered by salary descending and ID, then filter in an outer query. The outer result also needs ORDER BY if display order matters.
+Change the requirement: If the requirement changes to two distinct salary levels, use dense_rank over salary only. Adding ID to that ranking changes the tie groups.
 
 **Failure:** An ordinary view stores the query, not the rows, so its result follows the query's transaction snapshot rather than storing a separate copy of the result. In PostgreSQL a CTE can contain SELECT or a supported data-modifying statement. A CTE is not a promise of materialization: eligible side-effect-free queries can be folded into the parent query; MATERIALIZED/NOT MATERIALIZED control applicable cases. A materialized view is different from an ordinary view and needs refresh.
 

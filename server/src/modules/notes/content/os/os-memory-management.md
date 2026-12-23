@@ -10,6 +10,8 @@ roadmapSteps: backend:os-networking-basics
 
 <!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Main memory (RAM, the fast working storage of the computer) is shared by many programs. Memory management is how the operating system gives each program its own space, keeps programs apart, and wastes as little as possible. Interviewers ask about fragmentation (wasted memory), paging (cutting memory into equal blocks), the TLB (a small fast helper for address lookups) and segmentation (cutting it into parts that follow the program's structure). The examples use made-up numbers unless a source is named.
@@ -126,6 +128,11 @@ Answer: No. The signal name persists for invalid memory access under paging syst
 **Why:** More processes can exist than fit in memory, but moving one is slow.
 
 **Example:** A 100 MiB process on a disk moving 50 MiB a second takes 100 / 50 = 2 seconds to swap out and 2 to swap in: 4 seconds in one context switch.
+
+Practice ladder — try before checking.
+Prompt: A TLB hit costs 1 time unit and a memory access costs 10. Assume one-level page tables and no overlap. What are the hit and miss costs?
+Check: A hit costs 1 + 10 = 11. A miss costs 1 + 10 + 10 = 21: lookup plus page-table and data access. These are explicitly simplified assumed costs.
+Change the requirement: A real multilevel walk, cached page-table entry or page fault changes the model. Do not use this toy equation as a hardware latency measurement.
 
 **Failure:** Confusing swapping with demand paging. Distinguish classical whole-process swapping from Linux page-based swap and demand paging. Clean file-backed pages can be read again from their file without first being written to swap.
 

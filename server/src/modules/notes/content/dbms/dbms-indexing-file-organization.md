@@ -12,6 +12,8 @@ roadmapSteps: backend:database-design
 
 <!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 An index is an access structure that can help the database find rows without reading the whole table. Interviewers ask about it because the B+ tree (a balanced, many-branched search tree), clustered versus secondary indexes, and the order of columns in a multi-column index decide whether a query takes milliseconds or minutes. After this section you can explain how a B+ tree lookup works and why it stays shallow, say what an index costs, choose the column order of a composite index, and compare B+ tree and hash indexes.
@@ -131,6 +133,11 @@ Answer: One B-tree can also serve ranges and ordering. Compare workload, write/s
 **Why:** The layout decides which accesses are cheap. A heap can be searched by scanning it; an index may make selective searches cheaper. A sorted file is cheap to scan in order.
 
 **Example:** A heap table with 1,000 blocks and no index may have to read up to all 1,000 blocks for a single lookup. Table partitioning (splitting a big table into smaller parts) is a related idea: a transactions table split into one table per year lets a query with year = 2019 read only that year's partition.
+
+Practice ladder — try before checking.
+Prompt: An index exists but a query still scans the table. Is the database broken?
+Check: Not necessarily. Check predicate compatibility, selectivity, table size, statistics and the actual chosen plan. Index eligibility does not require the planner to use it.
+Change the requirement: After adding a covering index, inspect visibility-related heap fetches and write cost too; extra columns do not promise zero table access or a faster total workload.
 
 **Failure:** Inserts into a sequential file that do not fit in the right block go to an overflow block, and the file is reorganized from time to time. The system catalog (data dictionary) stores metadata (data about the data) about all of this: relation and column definitions, views, constraints, statistics such as row counts, and which indexes exist.
 

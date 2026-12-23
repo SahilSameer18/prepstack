@@ -8,6 +8,8 @@ roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 
 <!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 An IP address tells the network where a device sits, like a postal address. Interviews ask about IPv4 against IPv6, private against public addresses, how NAT lets many devices share one public address, how DHCP gives a new device its address, and how ARP finds the MAC address for an IP. These topics connect to each other, so a clear story helps: a laptop joins Wi-Fi, gets an address from DHCP, uses ARP to reach the router, and NAT changes its address for the internet.
@@ -119,6 +121,11 @@ Follow-up answer: No. Address formation, default-router discovery and DNS config
 **Why:** Small requests can work while larger transfers stall when packet sizes or required ICMP feedback are mishandled. Tunnels add headers and can reduce the usable inner packet size.
 
 **Example:** Assume an IP MTU of 1,500 bytes, a 20-byte IPv4 header and a 20-byte TCP header with no options. Payload fits in 1,500 − 20 − 20 = 1,460 bytes. With a 40-byte IPv6 base header and no extensions, it is 1,440 bytes. Options, extensions and tunnels change the calculation.
+
+Practice ladder — try before checking.
+Prompt: A host sends to an IPv4 destination outside its subnet. Does it ARP for the remote server?
+Check: Normally it selects a route and resolves the local next hop, often the gateway, on the local link. It does not broadcast ARP across the Internet for the remote server.
+Change the requirement: IPv6 uses Neighbor Discovery instead of ARP. State address family, selected route and link before reusing the IPv4 explanation.
 
 **Failure:** IPv6 routers report Packet Too Big rather than fragmenting. IPv4 with DF set needs suitable handling too. Do not fix every stall by disabling ICMP or guessing a constant MTU; measure on an authorised path. This batch checks the arithmetic, not physical packet loss.
 

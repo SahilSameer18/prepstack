@@ -10,6 +10,8 @@ roadmapSteps: java-spring:java-concurrency-basics
 
 <!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A thread is one line of execution inside a process (a running program). Threads in one process share its memory, so they cooperate easily but can corrupt shared data. Questions here cover how a thread differs from a process, where thread reuse can reduce overhead, how user and kernel threads relate (the kernel is the core of the operating system), what a thread pool is, and why shared data needs locks (a lock lets only one thread use a piece of data at a time).
@@ -127,6 +129,11 @@ Answer: Yes. Correctness concerns conflicting accesses to objects; cache coheren
 **Why:** The two differ in cost and safety: threads share an address space, while separate processes normally have distinct spaces and can explicitly arrange shared mappings.
 
 **Example:** A multiprocess browser can isolate some sites or tasks in separate processes. Exact renderer grouping is browser policy, not a guarantee of one process per website. Each of those processes can have many threads inside.
+
+Practice ladder — try before checking.
+Prompt: Four workers receive work faster than they finish it. What resource is still unbounded?
+Check: The pending queue can grow even though the worker count is fixed. Bound admission and choose how callers wait, reject, cancel or retry.
+Change the requirement: If each worker waits for work queued to the same exhausted pool, adding a queue limit alone does not solve the dependency deadlock.
 
 **Failure:** Saying multithreading and multitasking are the same, or that concurrency and parallelism are the same. On one core you can have concurrency but not parallelism.
 

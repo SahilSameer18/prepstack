@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics, java-spring:spring-core-boot
 
 <!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A design pattern is a named, reusable way to arrange classes to solve a problem that keeps coming up. Interviewers ask to see whether you can name the problem, pick one, and say when it is too much. It covers eight: Singleton, Factory Method, Observer, Strategy, Builder, Decorator, State and Adapter.
@@ -99,6 +101,65 @@ ch.upload("Video 1");
 ```
 
 Output: `Ann got: Video 1` then `Raj got: Video 1`.
+
+Worked case — select and implement a subscription policy.
+Contract: one thread, registration order, callbacks captured at the start of publish, and idempotent unsubscribe. RuntimeException failures are returned to the caller while later callbacks still run; serious Errors are not swallowed. The caller must handle/report returned failures. Nested publication is not given an ordering guarantee.
+
+```java
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Consumer;
+
+public class ObserverExercise {
+    // All access is confined to one thread. This is not a concurrent event bus.
+    static final class Publisher {
+        private final LinkedHashMap<Long, Consumer<String>> listeners = new LinkedHashMap<>();
+        private long nextId;
+
+        Runnable subscribe(Consumer<String> listener) {
+            Objects.requireNonNull(listener, "listener");
+            long id = nextId++;
+            listeners.put(id, listener);
+            return () -> listeners.remove(id); // Repeating this removal is harmless.
+        }
+
+        List<RuntimeException> publish(String event) {
+            Objects.requireNonNull(event, "event");
+            List<RuntimeException> failures = new ArrayList<>();
+            // Changes made by callbacks apply to the next publication.
+            for (Consumer<String> listener : List.copyOf(listeners.values())) {
+                try {
+                    listener.accept(event);
+                } catch (RuntimeException failure) {
+                    failures.add(failure);
+                }
+            }
+            return List.copyOf(failures);
+        }
+    }
+
+    public static void main(String[] args) {
+        Publisher publisher = new Publisher();
+        List<String> seen = new ArrayList<>();
+        publisher.subscribe(event -> seen.add("A:" + event));
+        Runnable unsubscribe = publisher.subscribe(event -> {
+            seen.add("B:" + event);
+            throw new IllegalStateException("delivery failed");
+        });
+        int failures = publisher.publish("one").size();
+        unsubscribe.run();
+        unsubscribe.run();
+        publisher.publish("two");
+        System.out.println(seen);
+        System.out.println("failures " + failures);
+    }
+}
+```
+
+Output: [A:one, B:one, A:two], then failures 1. Notice that delivery failure does not pretend the event never existed. Test a callback removing a later subscription: that later callback remains in the current snapshot but is absent next time. A callback added during delivery starts with the next captured publication.
+Experienced follow-up: choose a different cancellation rule and explain the implementation change. Adding synchronized around this loop is not automatically a good concurrent design: callbacks may block, re-enter or acquire other locks. Define ownership, queue limits and delivery guarantees before introducing threads. This exercise is a local publisher, not a durable broker or proof of exactly-once delivery.
 
 **Failure:** The shown synchronous ArrayList iteration follows registration order; another publisher may use different ordering. A callback failure can stop later notifications, and changing the list during dispatch can fail. Define ordering, error and unsubscribe behavior explicitly. The publisher holds each subscriber, so one that is never removed cannot be freed by the garbage collector (the part of Java that frees unused objects), the lapsed listener problem. Unsubscribe when done.
 
@@ -240,6 +301,11 @@ class ThermometerAdapter implements Celsius {
 ```
 
 Output: `Adapter: 37.0 C` from 98.6 F.
+
+Practice ladder — try before checking.
+Prompt: A subscriber throws while an event is being delivered. What should the publisher do?
+Check: There is no universal answer. Choose and implement a policy: stop, collect failures and continue, or another documented behavior. Define ordering and subscription changes too.
+Change the requirement: For snapshot delivery, removing a subscriber during dispatch need not cancel its already captured callback. Thread confinement is separate from safe cross-thread publication.
 
 **Failure:** It adds classes, and sometimes it is simpler to change the service class itself. Adapter changes the interface; Decorator keeps the interface the same (or adds to it) and adds behaviour.
 

@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics
 
 <!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 OOP (object-oriented programming) means writing a program as small things that hold data and the actions on that data. In Java, a class is the plan and an object is one thing built from the plan. This section covers `new`, access modifiers (words that say who may use a member, which is a field or a method), encapsulation (keeping data private behind methods), `this` (the object running the code) and `null` (no object at all).
@@ -227,6 +229,11 @@ System.out.println(add.applyAsInt(1));
 ```
 
 Output: 2, 3 and 5.
+
+Practice ladder — try before checking.
+Prompt: A balance field becomes private but its setter accepts any number. Have you protected the account rule?
+Check: Only direct field access is restricted. Methods still need to enforce the actual invariant; getters and setters alone do not establish it.
+Change the requirement: Returning an internal mutable collection can reopen the same hole. Choose a snapshot, restricted view or controlled operations according to the ownership contract.
 
 **Failure:** Reassigning increment after the lambda captures it is a compile-time error. Effectively final freezes the local reference, not the fields of a mutable object it refers to. A lambda's this is the enclosing this, not a new anonymous-class instance.
 

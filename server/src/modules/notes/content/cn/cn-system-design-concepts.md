@@ -8,6 +8,8 @@ roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 
 <!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 When one server cannot handle all the traffic, networks add helpers in front of it: a load balancer to spread requests, a reverse proxy to hide and protect the servers, and a CDN (content delivery network) to keep copies of files close to users. Backend and system-design interviews ask these as soon as the answer "scale the server" comes up. They tie together the earlier sections: TCP, HTTP, TLS, DNS and caching.
@@ -91,6 +93,11 @@ Follow-up answer: No. HTTP caches apply HTTP rules; an in-process or Redis cache
 **Why:** Each piece solves one problem: distance, load, failure, or hiding the servers.
 
 **Example:** For a cached versioned logo, the edge can reply. A first logo request may be an origin miss; a private orders request should bypass shared storage. The URL suffix alone is not a safe caching rule.
+
+Practice ladder — try before checking.
+Prompt: A load balancer removes one healthy target and error rate rises. What should you check?
+Check: Check capacity, connection draining, in-flight work, retry behavior and how health was determined. Being healthy does not prove another target has spare capacity.
+Change the requirement: Affinity is not a durability or failover contract. State where sessions live and what happens when the chosen target is unavailable.
 
 **Failure:** Adding all of them to a small project. A small app can run on one server; add these only when traffic or availability needs them.
 

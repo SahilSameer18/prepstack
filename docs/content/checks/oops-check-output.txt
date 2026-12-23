@@ -177,7 +177,9 @@ PASS 172: retained/oops-relationships/a/Main.java [release 21; compiled and ran]
 PASS 173: retained/oops-relationships/b/Main.java [release 21; compiled and ran]
 PASS 174: retained/oops-solid-principles/err/Err.java [release 21; compiler rejection]
 PASS 175: retained/oops-solid-principles/Main.java [release 21; compiled and ran]
-PASS: 175 cases, all 69 current Java fences covered; exit 0.
+PASS 176: depth/order-model-and-120-fresh-line-combinations [release 21; compiled and ran]
+PASS 177: depth/subscriptions-and-order-delivery-failures [release 21; compiled and ran]
+PASS: 177 cases, all 71 current Java fences covered; exit 0.
 Compiler diagnostics are matched by relevant fragments, not full version-dependent text.
 No GC timing, race frequency, JMM proof, native Java 21/25 runtime or production behavior is inferred.
 Generated compiler artifacts are retained only in ignored .tmp/ for inspection.

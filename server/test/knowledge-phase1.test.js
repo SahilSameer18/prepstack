@@ -39,6 +39,18 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
     }
   });
 
+  it('keeps all applied-depth exercises inside retrievable topic chunks', () => {
+    const chunks = buildChunks().filter(chunk => ['dbms', 'os', 'cn', 'oops'].includes(chunk.subject));
+    assert.equal(chunks.filter(chunk => chunk.text.includes('Practice ladder —')).length, 43);
+    assert.equal(chunks.filter(chunk => chunk.text.includes('Worked case —')).length, 12);
+    for (const subject of ['dbms', 'os', 'cn', 'oops']) {
+      assert.equal(chunks.filter(chunk => chunk.subject === subject && chunk.text.includes('Worked case —')).length, 3);
+    }
+    assert.ok(chunks.some(chunk => chunk.text.includes('class WorkQueue:')));
+    assert.ok(chunks.some(chunk => chunk.text.includes('public class OrderExercise')));
+    assert.ok(chunks.some(chunk => chunk.text.includes('public class ObserverExercise')));
+  });
+
   it('matches committed knowledge-manifest.json (drift test)', () => {
     const committed = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
     const current = generateManifest();
@@ -204,7 +216,7 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
     });
 
     for (const subject of ['dbms', 'os', 'cn', 'oops']) {
-      it(`re-syncs ${subject} notes and new topics once, then skips unchanged embeddings`, async (t) => {
+      it(`re-syncs ${subject} worked cases and missing topics without duplicate embeddings`, async (t) => {
         // Exercise real ingestion against disposable MongoDB, with no .env, Redis or paid AI calls.
         const embedder = require('../src/modules/knowledge/embedder');
         t.mock.method(require('dotenv'), 'config', () => ({}));
@@ -217,8 +229,9 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
         const desired = buildChunks({ embeddingModel: embedder.getModel(), embeddingDims: embedder.getDims() });
         await KnowledgeChunk.deleteMany({});
         await KnowledgeChunk.insertMany(desired.map(chunk => ({ ...chunk, embedding: unitVec(0) })));
-        const revised = desired.find(chunk => chunk.subject === subject && !chunk.chunkId.startsWith('topic:'));
+        const revised = desired.find(chunk => chunk.subject === subject && chunk.text.includes('Worked case —'));
         const added = desired.find(chunk => chunk.chunkId.startsWith(`topic:${subject}-`));
+        assert.ok(revised && added && revised.chunkId !== added.chunkId);
         await KnowledgeChunk.updateOne({ chunkId: revised.chunkId }, { $set: { text: 'Stale subject note', embedKey: 'stale' } });
         await KnowledgeChunk.deleteOne({ chunkId: added.chunkId });
 
@@ -235,6 +248,8 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
         assert.equal(meta.corpusVersion, computeCorpusVersion(desired.map(chunk => chunk.embedKey)));
         const found = await keywordSearch({ query: added.title, subject, sourceType: 'notes', limit: 100 });
         assert.ok(found.some(chunk => chunk.chunkId === added.chunkId), 'new subject topic is searchable after ingestion');
+        const worked = await keywordSearch({ query: revised.title, subject, sourceType: 'notes', limit: 100 });
+        assert.ok(worked.some(chunk => chunk.chunkId === revised.chunkId && chunk.text.includes('Worked case —')));
         const replay = await seedKnowledge({ dryRun: false, max: 0, paceMs: 0 });
         assert.equal(replay.embedded, 0);
         assert.equal(embedding.mock.callCount(), 2);

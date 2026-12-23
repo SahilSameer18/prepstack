@@ -8,6 +8,8 @@ roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 
 <!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 "What happens when you type google.com in the browser and press Enter?" is a useful way to connect the networking layers. It is a test of whether you can connect everything: DNS (turning names into addresses), TCP (reliable delivery), TLS (encryption), HTTP, caching and rendering (drawing the page). A good answer is a short story in order, with one sentence per step and the right protocol names.
@@ -105,6 +107,26 @@ Follow-up answer: No. Scripts, styles, fonts and layout work can delay useful in
 **Why:** An application can fail while the network is reachable. A successful ping is not a successful HTTPS request, and an absent ping reply can simply reflect filtering.
 
 **Example:** Assume DNS returns an address, TCP connects and verified TLS completes, but the proxy returns 504. Investigate upstream response time and proxy deadlines rather than changing DNS. If TCP connects but certificate hostname validation fails, inspect the URL and certificate configuration. If the response is quick but the screen is slow, inspect browser rendering and script work.
+
+Worked case — explain a timeout from one correlated trace.
+Assume these fictional elapsed timestamps in milliseconds, all for request R. They are observations supplied for the exercise, not a public-network measurement:
+
+0 request begins
+8 DNS completes
+20 TCP connects
+40 TLS completes; proxy forwards upstream
+220 upstream finishes its queue wait and begins database work
+240 proxy returns 504 after its 200 ms upstream budget
+300 upstream database commit completes
+
+Try first: identify the dominant delay and what the client actually knows. DNS, TCP and TLS completed before the upstream wait. Queue time is 220 - 40 = 180 ms; database work is 300 - 220 = 80 ms; upstream total is 260 ms, exceeding its 200 ms budget. The client received an HTTP response at 240 ms, but the write later committed. A 504 is not proof of a database rollback.
+Next evidence: correlate the same request ID through proxy, queue and database traces. Check pool saturation, lock waits and whether cancellation reached the actual work. A longer proxy timeout might hide overload while increasing queued work; DNS changes do not address the shown dominant stage.
+Experienced follow-up: choose a bounded mitigation and a measurement that would validate it. Explain admission/backpressure, the complete-operation deadline and safe reconciliation before retry. Do not sum overlapping parent/child spans or treat this single trace as a traffic-wide percentile.
+
+Practice ladder — try before checking.
+Prompt: A browser receives HTTP 504 quickly after TCP and TLS succeed. Would you start by replacing DNS?
+Check: No. Check the responsible gateway and upstream timing using a request ID. A timeout response identifies a failing stage, not its complete root cause.
+Change the requirement: If the upstream later commits work, retrying can duplicate effects. Correlate business state as well as network timing before deciding recovery.
 
 **Failure:** Use browser timing details and owned server logs, and distinguish refused connections, timeouts, resets and HTTP errors. Tests in this batch create only local fixtures; their results do not measure an ISP, CDN or public service.
 

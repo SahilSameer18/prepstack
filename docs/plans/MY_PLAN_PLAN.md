@@ -1,5 +1,7 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**Applied-depth compatibility, 23 December 2026:** all original identities and quiz items remain. More worked practice increases current reading estimates: real-content syllabus 12,488 minutes; 12/8/6-week planned totals 8,777/6,061/4,559, with 45/86/111 explicitly left-out items. Capacity, fair coverage and no-loss checks pass. The changed 12-week packing is a content-estimate effect, not a scheduler change; no saved-plan/history migration ran. [Verification](../../TESTING.md#phase-3-applied-depth-follow-up).
+
 **Java OOP compatibility, 22 December 2026:** Phase 3.4 preserves all original destinations/aliases and adds two lessons. The real-content example has 12,386 syllabus minutes and 193 core items; 12/8/6-week planned totals are 8,887/6,031/4,544, with 44/86/111 explicitly left-out items. Capacity, fairness, coverage and no-loss assertions pass. No scheduler or stored-plan/history migration changed. [Verification](../../TESTING.md#phase-34-java-oop).
 
 **CN compatibility, 22 December 2026:** Phase 3.3 retains all original CN destinations/aliases and adds nine topics. The current real-content example has 12,286 syllabus minutes; 12/8/6-week planned totals are 8,857/6,006/4,520, with 42/84/109 explicitly left-out items. Capacity, fairness, coverage and no-loss assertions pass. No scheduler or stored-plan/history migration changed. [Verification](../../TESTING.md#phase-33-computer-networks).

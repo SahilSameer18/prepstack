@@ -8,6 +8,8 @@ roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 
 <!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 HTTP (HyperText Transfer Protocol) is the language browsers and servers speak. Practical preparation includes GET against POST, which status code means what, why HTTP is called stateless, how cookies and caching work, what HTTPS adds, and how HTTP/2 and HTTP/3 differ from HTTP/1.1. These are practical questions: you will meet them in every API you build.
@@ -78,6 +80,17 @@ Follow-up answer: No. Origin uses scheme, host and port; SameSite uses site rule
 
 **Example:** A content-versioned logo file can get a long max-age; the HTML page uses no-cache with an ETag so it is always checked, but usually costs only a tiny 304.
 
+Worked case — validate the selected representation, not just the URL.
+Assume two authenticated users receive different private profile representations at the same URL. The original test fixture uses fake user identities only; that header is not an authentication design.
+
+User A GET /profile -> 200, ETag "A-v1", body profile-A
+User A GET /profile, If-None-Match "A-v1" -> 304, no body
+User B GET /profile, If-None-Match "A-v1" -> 200, ETag "B-v1", body profile-B
+
+Each fixture response has Cache-Control: private, no-cache. A private cache may retain it but must validate before reuse. A shared cache must not store a private response. The server compares the validator with the currently selected user's representation, so B's request must not receive A's cached body or a false 304.
+Check: the second response has no representation body; the third returns B's data. An application cache keyed only by URL can still leak data if it ignores identity and policy; HTTP directives do not automatically govern arbitrary application dictionaries. Vary describes relevant request-header variation but is not authorization.
+Experienced follow-up: change the data version or requested language and explain validator/cache-key changes. Decide whether this response should be stored at all; no-store is a different policy. The fixture tests exact single-tag cases, not a complete HTTP cache or every conditional-request rule.
+
 **Failure:** Thinking no-cache means "never store". That is no-store.
 
 Follow-up question: Can a logged-in response be shared just because it has an ETag?
@@ -121,6 +134,11 @@ Follow-up answer: Yes. Streams avoid TCP cross-stream ordered delivery, but shar
 **Why:** Chat, live scores and trading screens need the server to push data without being asked.
 
 **Example:** A chat app opens a WebSocket and both sides can send messages. HTTP/2 can bootstrap WebSocket using extended CONNECT instead of Upgrade/101. Reconnection, authentication, message size limits and slow-consumer handling remain application work.
+
+Practice ladder — try before checking.
+Prompt: A browser stores a no-cache response. Is that necessarily a violation?
+Check: No. It can store it but must validate before reuse under the stated directive. no-store is different; explain validators and which cache is involved.
+Change the requirement: A matching ETag does not authorize sharing a personalized response. Check privacy directives, authentication-related rules and the complete cache key.
 
 **Failure:** Using polling (asking the server again and again) every second when a WebSocket would be lighter. The opposite also fails: using WebSocket for a plain page load.
 

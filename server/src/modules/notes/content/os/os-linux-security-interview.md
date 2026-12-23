@@ -10,6 +10,8 @@ roadmapSteps: devops-cloud:linux-command-line, devops-cloud:docker-containers
 
 <!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 This last section applies the notes to Linux and adds security and virtual machines. It covers how Linux treats files, what the shell does, and the difference between kernel space (where the core of the operating system runs, with full power) and user space (where ordinary programs run, with limits). It then covers security, protection, and virtual machines (a whole computer imitated in software). After this section you can read Linux file permissions, say how the shell starts a program, name the main security threats and defences, and compare a virtual machine with a container.
@@ -125,6 +127,11 @@ Answer: The process may have reached its open-descriptor limit or another resour
 - Deadlock vs starvation: os-deadlocks and os-cpu-scheduling.
 - Paging vs segmentation: os-memory-management.
 - FCFS and the convoy effect: os-cpu-scheduling.
+
+Practice ladder — try before checking.
+Prompt: An owned service reports EMFILE while its disk has free space. What do you inspect first?
+Check: The exact error, current descriptor usage and the process limit. Descriptor exhaustion is not the same as a full disk; inspect owned file/socket lifetimes.
+Change the requirement: Increasing the limit may delay a leak rather than fix it. Compare the workload and descriptor trend before proposing a configuration change.
 
 **Failure:** Reciting definitions without a number or example. Also over-correcting: a command interpreter may sit inside the kernel on some systems, so say "in UNIX-style systems". Mac OS X is a hybrid (a Mach microkernel plus BSD parts in one kernel), not a pure microkernel.
 

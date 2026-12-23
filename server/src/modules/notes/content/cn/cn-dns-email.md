@@ -8,6 +8,8 @@ roadmapSteps: backend:os-networking-basics, frontend:internet-web-fundamentals
 
 <!-- Phase 3.3 technical self-check, 22 December 2026. Interview-depth and primary-source record: docs/content/source-notes/cn-phase33.md. Current claims: docs/content/CONTENT_REGISTER.json. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Computers find each other by number, but people use names. DNS (Domain Name System) is the system that turns a name like example.com into an IP address (the number a computer is found by), and applications rely on its records and caches to reach services. Email protocols (SMTP, POP3, IMAP) and file transfer (FTP, SSH) come right after it. They are the classic application protocols (the rules programs use to talk), and interviewers use them to check ports and the difference between sending and reading mail.
@@ -119,6 +121,11 @@ Follow-up answer: No. SFTP is file transfer over SSH; FTPS adds TLS to FTP. Thei
 **Why:** Creating a record does not immediately remove cached negative answers. A timeout or SERVFAIL is also a different diagnosis from a confirmed nonexistent name.
 
 **Example:** Assume the SOA TTL is 900 seconds and MINIMUM is 300. The negative cache lifetime starts at min(900, 300) = 300 seconds. After 100 seconds, 200 remain. An AAAA lookup with NODATA can coexist with a valid A record for the same name.
+
+Practice ladder — try before checking.
+Prompt: A newly created name still returns NXDOMAIN to one client. What might explain it?
+Check: A negative answer can remain cached until its applicable lifetime expires. Compare the actual question, resolver, authoritative answer and cached negative response.
+Change the requirement: A missing record type is not always a nonexistent name. Also, an A response alone does not describe every address family or prove the application connected to it.
 
 **Failure:** Check the question name, requested type, response code, authority data and cache age before changing records. Do not turn every lookup error into "the site does not exist". The arithmetic here models one negative record; it is not a full recursive resolver.
 

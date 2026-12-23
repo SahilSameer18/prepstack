@@ -8,6 +8,8 @@ roadmapSteps: java-spring:java-language-basics
 
 <!-- Phase 3.4 technical self-check, 22 December 2026. Primary sources and interview-depth map: docs/content/source-notes/oops-phase34.md. Baseline examples use --release 21; explicitly marked constructor prologues use --release 25, without preview. Compiler/runtime actually observed: Oracle JDK 27. lastChecked is historical display metadata; independent human review and approved publication remain pending. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 This section names the four pillars of OOP (object-oriented programming) and goes deep on inheritance, where a class (a plan for objects) takes over the fields and methods (its data and its actions) of another class. Encapsulation keeps data private, abstraction shows what a thing does and hides how, and polymorphism lets one call act differently depending on the object. Questions cover `extends` (names the parent class), `super` (reaches the parent), overriding (a new version of an inherited method), `final` (blocks change), and why Java allows only one parent class.
@@ -218,6 +220,11 @@ static String describe(Result result) {
 ```
 
 Calling describe(new Success("ready")) gives ready. This uses Java 21's non-preview pattern switch. A null selector is not one of these variants and needs a separate policy.
+
+Practice ladder — try before checking.
+Prompt: A subclass accepts fewer inputs than its parent promised. Is a matching method signature enough?
+Check: No. The compiler checks types; clients also rely on allowed inputs, results and invariants. A legal override can still break behavioral substitution.
+Change the requirement: A sealed hierarchy controls direct subtype choices, not the correctness or immutability of those implementations. Test each promised behavior.
 
 **Failure:** An unlisted direct implementation fails to compile. Permitted subtypes must obey the same-module rule (or the same-package rule in the unnamed module). Adding a permitted variant can require revisiting exhaustive consumers; sealed does not mean immutable.
 

@@ -12,6 +12,8 @@ roadmapSteps: backend:database-design
 
 <!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A key is the rule that says which rows are different, and a constraint is a rule the database enforces so bad data never gets in. Interviewers ask about keys to see whether you can tell a super key from a candidate key, explain primary versus unique, and say what happens to child rows when a parent row is deleted. After this section you can define each key in one sentence, show it on a small table, and name the points where MySQL and PostgreSQL behave differently.
@@ -124,6 +126,11 @@ CREATE TABLE product (id INT PRIMARY KEY, price NUMERIC CHECK (price > 0));
 INSERT INTO product VALUES (1, -5);   -- rejected
 INSERT INTO product VALUES (2, NULL); -- accepted
 ```
+
+Practice ladder — try before checking.
+Prompt: A table has a generated primary key and a nullable email. Does it guarantee one account per email?
+Check: No. A separate uniqueness rule is needed, and NULL behavior depends on the database and constraint definition. State whether email is required and what comparison means.
+Change the requirement: If comparison ignores letter case, the stored/derived key and lookup must use a consistent policy; do not claim a plain unique constraint implements every policy.
 
 **Failure:** A CHECK passes when its condition comes out as NULL, and most comparisons with NULL come out as NULL. So CHECK (price > 0) does not stop price being NULL; add NOT NULL for that. PostgreSQL does not support CHECK as a reliable cross-row or cross-table constraint. Use an appropriate unique/foreign-key constraint or a carefully designed transactional mechanism instead.
 

@@ -10,6 +10,8 @@ roadmapSteps: backend:os-networking-basics, devops-cloud:linux-command-line
 
 <!-- Phase 3.2 technical checking, 22 December 2026. Independent human review/release remain pending. Sources/checks: docs/content/source-notes/os-phase32.md. Historical lastChecked is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 A computer has more programs waiting to run than it has CPU cores (the parts that run instructions). CPU scheduling is the operating system's rule for deciding which waiting program gets the CPU next, and for how long. Questions in this area cover the algorithms (first come first served, shortest job first, round robin, priority) and their weak points: the convoy effect (short jobs stuck behind a long one), starvation (a job never gets its turn) and the time quantum (the slice of CPU time each job gets). After this section you can work out waiting time on paper and compare the algorithms. Job times in the examples are made up.
@@ -123,6 +125,11 @@ Answer: Otherwise a job can repeatedly yield just before its slice ends to avoid
 **Why:** Migration can lose useful cache locality; it does not literally erase every cached entry. On NUMA systems (memory cost depends on its node), both CPU and memory placement matter.
 
 **Example:** Linux used CFS (Completely Fair Scheduler) from kernel 2.6.23 and began moving to EEVDF (Earliest Eligible Virtual Deadline First, a newer fairness rule) in 6.6. CFS runs the task with the smallest virtual run time (a count of the CPU time it has had) next. Which scheduler a given system runs depends on its kernel version, so name the version.
+
+Practice ladder — try before checking.
+Prompt: A high-priority task waits for a lock held by a low-priority task while medium-priority work keeps running. Name the problem.
+Check: This is priority inversion. A supported priority-inheritance protocol can temporarily raise the lock holder; simply raising the waiting task again does not release its lock.
+Change the requirement: Inheritance is not a guarantee for every lock implementation or every deadline. State the scheduling policy, protocol and bounded work assumptions.
 
 **Failure:** Answering "one queue is simplest, so best". It becomes a lock bottleneck as CPUs grow.
 

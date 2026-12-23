@@ -12,6 +12,8 @@ roadmapSteps: backend:database-design
 
 <!-- Phase 3.1 technical self-review: 22 December 2026. Independent human review and release approval remain pending. Sources, interview-depth choices and executable evidence: docs/content/source-notes/dbms-phase31.md. Historical publication metadata above is retained. -->
 
+<!-- Applied-depth follow-up: worked cases and practice ladders; sources/checks in docs/content/source-notes/phase3-applied-depth.md. Independent review/publication remain pending. -->
+
 ## Overview
 
 Normalization organizes and splits tables to reduce unwanted repetition and update problems. Interviewers ask about it because it shows whether you understand why a bad design causes insert, update and delete problems, and whether you can name the rule a table breaks. After this section you can spot the anomalies (these problems) in a table, state 1NF, 2NF, 3NF and BCNF (the levels of good design) with the dependency each one forbids, split a table without losing information, and explain why BCNF and dependency preservation sometimes conflict.
@@ -121,6 +123,11 @@ Answer: State the redundancy trade-off, retain a lossless design and explain how
 **Why:** A well-normalized design is a starting point; a measured workload may justify a separate read representation.
 
 **Example:** A materialized view stores department totals computed from a base table. In PostgreSQL its stored result can remain unchanged after the base data changes until the view is refreshed. Define how fresh the total must be and how it can be rebuilt.
+
+Practice ladder — try before checking.
+Prompt: A staff table repeats department phone numbers. What must you check before splitting it?
+Check: State the functional dependencies, candidate keys and intended business rules. Then check that the decomposition is lossless and which dependencies can still be enforced locally.
+Change the requirement: A generated one-column primary key does not erase other candidate keys or dependencies; changing the declared primary key alone does not prove normalization.
 
 **Failure:** Do not duplicate data merely because joins exist. Identify the source of truth, update/refresh policy, failure handling and repair path. Measure the actual read and write cost.
 
