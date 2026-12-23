@@ -78,6 +78,19 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
     ]) assert.ok(chunks.some(chunk => chunk.chunkId === `topic:${id}`));
   });
 
+  it('keeps all system design case walkthroughs and the booking fixture retrievable', () => {
+    const cases = require('../src/modules/notes/content/hld').sections.filter(section => section.id.startsWith('hld-case-'));
+    const chunks = buildChunks().filter(chunk => chunk.sectionId?.startsWith('hld-case-'));
+    assert.equal(cases.length, 12);
+    for (const section of cases) {
+      assert.equal(section.topics.length, 7);
+      assert.equal(chunks.filter(chunk => chunk.sectionId === section.id && chunk.text.includes('Worked case —')).length, 1);
+      assert.equal(chunks.filter(chunk => chunk.sectionId === section.id && chunk.text.includes('Practice ladder —')).length, 1);
+    }
+    assert.ok(chunks.some(chunk => chunk.text.includes('CREATE TEMP TABLE case_seat')));
+    assert.ok(chunks.some(chunk => chunk.text.includes('union of local top-one lists')));
+  });
+
   it('retains legacy topic aliases when a lesson gains topics or changes their order', () => {
     for (const [subject, sectionId, addition] of [
       ['dbms', 'dbms-transactions', 'savepoints-and-transaction-error-handling'],
@@ -237,8 +250,10 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
       ]);
     });
 
-    for (const subject of ['dbms', 'os', 'cn', 'oops', 'hld']) {
-      it(`re-syncs ${subject} worked cases and missing topics without duplicate embeddings`, async (t) => {
+    const syncScopes = ['dbms', 'os', 'cn', 'oops', 'hld'].map(subject => ({ subject }));
+    syncScopes.push({ subject: 'hld', sectionPrefix: 'hld-case-' });
+    for (const { subject, sectionPrefix } of syncScopes) {
+      it(`re-syncs ${sectionPrefix || subject} worked cases and missing topics without duplicate embeddings`, async (t) => {
         // Exercise real ingestion against disposable MongoDB, with no .env, Redis or paid AI calls.
         const embedder = require('../src/modules/knowledge/embedder');
         t.mock.method(require('dotenv'), 'config', () => ({}));
@@ -251,8 +266,11 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
         const desired = buildChunks({ embeddingModel: embedder.getModel(), embeddingDims: embedder.getDims() });
         await KnowledgeChunk.deleteMany({});
         await KnowledgeChunk.insertMany(desired.map(chunk => ({ ...chunk, embedding: unitVec(0) })));
-        const revised = desired.find(chunk => chunk.subject === subject && chunk.text.includes('Worked case —'));
-        const added = desired.find(chunk => chunk.chunkId.startsWith(`topic:${subject}-`));
+        const inScope = chunk => chunk.subject === subject && (!sectionPrefix || chunk.sectionId?.startsWith(sectionPrefix));
+        const revised = desired.find(chunk => inScope(chunk) && chunk.text.includes('Worked case —'));
+        const added = sectionPrefix
+          ? desired.find(chunk => inScope(chunk) && !chunk.chunkId.endsWith('#overview') && chunk.chunkId !== revised?.chunkId)
+          : desired.find(chunk => chunk.chunkId.startsWith(`topic:${subject}-`));
         assert.ok(revised && added && revised.chunkId !== added.chunkId);
         await KnowledgeChunk.updateOne({ chunkId: revised.chunkId }, { $set: { text: 'Stale subject note', embedKey: 'stale' } });
         await KnowledgeChunk.deleteOne({ chunkId: added.chunkId });

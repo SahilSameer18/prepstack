@@ -110,7 +110,7 @@ with a separate queue for codes: no wait behind the marketing messages
 
 ======== 5D duplicates: at-least-once sending with an id (assumption: 1,000,000 sends, 0.1 percent are repeated by a retry after a lost acknowledgement)
 repeated sends: 1000
-with a stored send id they are dropped: 0 duplicate pushes reach users
+with a stored send id they are dropped: 0 duplicate internal intents in this model; external handoff may still be unknown or repeated
 
 ======== 5E fan-out for an event (assumption: 1 event notifies 2,000 followers on 3 channels)
 deliveries: 6000
@@ -134,15 +134,15 @@ copies avoided if accounts above 10,000 are read at feed time instead: 20.7% of 
 workers needed to finish in 10 s: 250
 one worker alone needs: 2,500 s = 42 min
 
-======== 7A block size (assumption: 4 MB blocks)
-a 1 MB file: 1 block
-a 100 MB file: 25 blocks; changing one byte re-uploads 4 MB, not 100 MB (4.00%)
-a 1024 MB file: 256 blocks; changing one byte re-uploads 4 MB, not 1024 MB (0.39%)
+======== 7A block size (assumption: 4 MiB blocks)
+a 1 MiB file: 1 block
+a 100 MiB file: 25 blocks; changing one byte re-uploads 4 MiB, not 100 MiB (4.00%)
+a 1024 MiB file: 256 blocks; changing one byte re-uploads 4 MiB, not 1024 MiB (0.39%)
 
-======== 7B fixed-size blocks against content-defined blocks when 1 byte is inserted at the start (simulation: 4 MB of random bytes)
-fixed 64 KB blocks: blocks that differ after the insert: 65 of 65
-content-defined blocks (about 64 KB average): blocks that differ: 1 of 50
-average content-defined block size in this run: 82 KB (50 blocks in 4 MB)
+======== 7B fixed-size blocks against content-defined blocks when 1 byte is inserted at the start (simulation: 4 MiB of random bytes)
+fixed 64 KiB blocks: blocks that differ after the insert: 65 of 65
+content-defined teaching model: blocks that differ: 1 of 50
+average content-defined block size in this run: 82 KiB (50 blocks in 4 MiB)
 
 ======== 7C deduplication (assumption: 1 million users each store the same 100 MB installer)
 without dedupe: 100 TB
@@ -174,9 +174,9 @@ renditions chosen: ['1080p', '720p', '480p', '360p', '240p', '480p', '720p', '10
 
 ======== 8E delivery (assumption: 10 million viewers at 3 Mbit/s at the same time)
 total bandwidth: 30 Tbit/s
-CDN hit ratio 90%: origin must supply 3.00 Tbit/s
-CDN hit ratio 95%: origin must supply 1.50 Tbit/s
-CDN hit ratio 99%: origin must supply 0.30 Tbit/s
+CDN byte hit ratio 90%: origin must supply 3.00 Tbit/s
+CDN byte hit ratio 95%: origin must supply 1.50 Tbit/s
+CDN byte hit ratio 99%: origin must supply 0.30 Tbit/s
 
 ======== 8F start-up delay (assumption: first segment of 4 s at 1 Mbit/s = 0.5 MB; connection speed 5 Mbit/s)
 download time of the first segment: 0.80 s
@@ -211,7 +211,7 @@ time to fetch 10,000 pages from one site: 10000 s = 2.8 hours
 sites that must be crawled in parallel to reach the rate above: about 386 (each at 1 page a second)
 
 ======== 10C remembering visited URLs (assumption: 10 billion URLs seen, 8-byte hash each)
-exact set of hashes: 80 GB
+raw fingerprint array, not an exact full-URL set; before indexing overhead: 80 GB
 Bloom filter, 10 bits a URL (7 hashes): 12.5 GB, about 0.82% of new URLs wrongly seen as visited (see hld-check-output K1)
 Bloom filter, 15 bits a URL (10 hashes): 18.8 GB, about 0.07% of new URLs wrongly seen as visited (see hld-check-output K1)
 
@@ -235,7 +235,7 @@ time to let everyone through at 2,000 a second: 500 s = 8.3 min
 
 ======== 11D payment retries (assumption: 1 percent of payment requests time out and the buyer presses again)
 duplicate charges without an idempotency key per 100,000 orders: 1000
-with one: 0
+with a provider-honoured operation key: 0 repeated effects in the ideal contract; a local order key alone is insufficient
 
 ======== 12A count-min sketch size: width = ceil(e / error), depth = ceil(ln(1 / failure chance)) (assumption: error 0.1 percent of the total count, failure chance 1 percent)
 width: 2719
@@ -253,7 +253,7 @@ true top 10 items and counts: [(0, 82624), (1, 41546), (2, 27512), (3, 20711), (
 sketch top 10 found among the true top 10: 10 of 10
 sketch minus true count for the true top 10 (never negative): [133, 143, 96, 136, 56, 76, 92, 54, 109, 75]
 largest overcount over 2,000 random items: 318
-allowed error (0.1 percent of 1,000,000 events): 1000
+paper sizing parameter, not a proven bound for this CRC model: 1000
 
 ======== 12D windows (assumption: top items of the last hour, kept as 1-minute buckets)
 buckets kept for a sliding hour: 60
@@ -261,4 +261,4 @@ memory with 54 KB sketch each: 3.3 MB
 
 ======== 12E late events (simulation: 100,000 events, 5 percent arrive 3 minutes late, a window closes 1 minute after its end)
 events that miss their window if lateness over 1 minute is dropped: 5,041 (5.0%)
-allowing 5 minutes of lateness: 0 dropped, the window result is delayed by 5 minutes
+allowing 5 minutes of lateness: 0 dropped for these inputs in the wall-time cutoff model; finalization waits but a provisional result may be earlier. Not a Flink execution.

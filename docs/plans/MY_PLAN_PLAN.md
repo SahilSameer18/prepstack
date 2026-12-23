@@ -1,5 +1,7 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**Phase 3.6 content compatibility, 23 December 2026:** the 12 revised HLD case studies retain all 84 topic identities, quiz answer positions and section links. Reading estimates use current text; saved plans, completed history and scheduling code were not migrated. Full server planning/learning regressions pass. [Verification](../../TESTING.md#phase-36-system-design-case-studies). Phase 3.7 cross-subject integration is next.
+
 **Phase 3.5 content compatibility, 23 December 2026:** all existing topic identities, quiz answer positions and section links remain; six HLD topics extend existing lessons without fabricated legacy positions. HLD reading estimates derive from the current content; saved plans, completed history and scheduling code were not migrated. Full server regressions, including actual-content planning and learning integration, pass. [Verification](../../TESTING.md#phase-35-system-design-foundations).
 
 **Applied-depth compatibility, 23 December 2026:** all original identities and quiz items remain. More worked practice increases current reading estimates: real-content syllabus 12,488 minutes; 12/8/6-week planned totals 8,777/6,061/4,559, with 45/86/111 explicitly left-out items. Capacity, fair coverage and no-loss checks pass. The changed 12-week packing is a content-estimate effect, not a scheduler change; no saved-plan/history migration ran. [Verification](../../TESTING.md#phase-3-applied-depth-follow-up).

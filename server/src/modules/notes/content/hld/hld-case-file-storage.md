@@ -6,11 +6,11 @@ next: hld-case-video-streaming
 roadmapSteps: devops-cloud:cloud-aws-basics, backend:database-design
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-cases.md and hld-phase1.md. Numbers computed by docs/content/checks/hld-case-check.py. Claims: docs/content/SOURCES.md. -->
+<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-cases.md and hld-phase1.md. Numbers computed by docs/content/checks/hld-case-check.py. Phase 3.6 technical revision for 0–4 YOE: docs/content/source-notes/hld-phase36.md; independent review/publication pending. Claims: docs/content/SOURCES.md. -->
 
 ## Overview
 
-A file storage and sync service (like Dropbox) keeps a user's files safe in the cloud and the same on every device. This note builds one reasonable design from stated assumptions. The central trade-off is how to cut files into blocks: small blocks mean less data to upload after an edit, but more records to track. The numbers are examples worked out with a short program. After this note you can explain block uploads, a change list per user, and offline edits on two devices.
+File synchronization combines durable bytes, versioned metadata and a retained change log. Devices may stop during uploads or edit the same old version while offline. This case starts with a manifest of permitted immutable blocks and a conditional commit, then examines resuming uploads, conflict copies, cursor recovery and safe cleanup. A content fingerprint is an identifier, not permission to read another user’s bytes. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks.
 
 ## Topic: Requirements and scope
 
@@ -18,7 +18,7 @@ A file storage and sync service (like Dropbox) keeps a user's files safe in the 
 
 **Why:** Clarify first: how large are files, how many devices per user, and must a change reach other devices in seconds or minutes?
 
-**Example:** Requirements: (1) a file saved on one device appears on the others; (2) a small edit to a big file must not re-upload the whole file; (3) no file is lost once the upload is acknowledged; (4) a device that was offline catches up when it reconnects.
+**Example:** Assumed requirements: an acknowledged version names verified durable blocks; devices sync changes after reconnect; a bounded edit need not upload unchanged blocks; conflicts do not silently erase another saved version. State version/deletion retention and what happens when a device’s cursor is too old.
 
 **Failure:** If requirement 2 is skipped, a 1 GB video with one changed byte costs 1 GB of upload each time.
 
@@ -28,94 +28,87 @@ A file storage and sync service (like Dropbox) keeps a user's files safe in the 
 
 **Why:** The numbers decide the block size and whether metadata fits one database.
 
-**Example:** Assumption: 4 MB blocks. A 1 MB file is 1 block; a 100 MB file is 100 / 4 = 25 blocks; a 1024 MB file is 256 blocks. Changing one byte re-uploads one 4 MB block: 4 / 100 = 4.00% of the 100 MB file, 4 / 1024 = 0.39% of the 1024 MB file.
+**Example:** Assume binary block sizes: a 1 MiB file is one block, 100 MiB at 4 MiB/block is 25, and 1 GiB (1,024 MiB) is 256. One in-place byte change in a full block uploads 4/100=4% or 4/1,024≈0.39%, ignoring compression/overhead. Separately, 100 million users × 200 files × an assumed 500-byte metadata record is 10 TB decimal.
 
-Metadata, assumption: 100 million users, 200 files each, an average file of about 2 MB (one block), 500 bytes of metadata a file (name, version, block hash). 100,000,000 x 200 = 20,000,000,000 files; x 500 bytes = 10,000,000,000,000 bytes = 10 TB.
-
-**Failure:** If files average 10 times more blocks, each file needs ten block hashes (32 bytes each) instead of one, the records grow about 10 times, and the metadata store must be split by user (see System Design: Replication and Partitioning).
+**Failure:** If a 500-byte record includes one 32-byte block ID, ten such IDs make 500−32+320=788 bytes under this model, not automatically 10× metadata. Use the actual block-list distribution and index/version overhead.
 
 ## Topic: API and data
 
-**Definition:** A hash is a short fingerprint calculated from data: the same data always gives the same fingerprint. SHA-256 is a standard way to make a 256-bit one. Calls: `PUT /blocks/{hash}` stores one block; `POST /files/commit` tells the server "this file is now made of these blocks", sending a file path and its ordered list of block hashes (a blocklist); `GET /changes?cursor=c` returns what changed since the cursor. Records: a file record (user id, path, version, blocklist) and a block record (hash, size, storage location).
+**Definition:** Treat a file as a stable file ID, owner/namespace, version, path and ordered immutable block references. Start an upload session, upload verified blocks, then conditionally commit its manifest (the ordered reference list) against a base version. Fetch changes with a retained namespace cursor. A block fingerprint identifies content; it does not grant permission to read or reuse another user’s block.
 
 **Why:** Splitting file content (blocks, in a block store) from file facts (metadata, in a database) lets each scale on its own. Dropbox described this split in 2014: files cut into 4 MB blocks, each hashed with SHA-256, and the metadata server stores blocklists, not file contents.
 
 **Example:** `commit {path: "/a.doc", blocks: [h1, h2, h3]}`. The server answers `need: [h2, h3]` if it lacks those blocks, as the 2014 post described.
 
-**Failure:** Our records answer "which files hold block h?" poorly unless we index that too. Deleting a block safely needs a reference count (how many files use it).
+**Failure:** Authorize every block read/reuse/commit within the namespace and verify uploaded bytes using established libraries. Garbage collection needs safe reference/version accounting plus protection for in-progress uploads and retained versions; a transient zero reference count alone is insufficient.
 
 ## Topic: The first design
 
 **Definition:** Parts (diagram 1): a client app, a stateless API server (it remembers nothing between requests, so any machine can answer any request), a metadata database and a block store. A request flows: the client cuts the file into blocks and hashes them; asks the API which blocks are missing; uploads those straight to the block store; commits the blocklist.
 
-**Why:** The block store is built for big, cheap, durable data; the database for small, fast, queryable records. The 2014 post said the uploading client talks directly to the block servers, so ours does too, with a signed request (one carrying proof from the API that it may upload).
+**Why:** Metadata and byte storage have different access paths. Direct upload can use a narrowly scoped, expiring authorization mechanism from established libraries/services; the server still validates completed objects before committing the manifest.
 
-**Example:** Write path (diagram 2): 1 commit the blocklist; 2 the server replies which blocks are missing; 3 the client uploads them to the block store; 4 the client commits again; 5 the server records the new version and a change entry. Read path (diagram 3): 1 a device asks for changes since its cursor; 2 it receives changed files; 3 it downloads only blocks it does not have.
+**Example:** Prepare an upload session, upload missing permitted blocks, verify completion, then atomically publish a new file version and its change-log entry if the base version is still current. Retrying the same commit identity returns its prior outcome instead of creating another change entry.
 
 **Failure:** First bottleneck: one metadata database serving the change lists of all users. Fix: partition by user id (one group of users per machine).
 
 ## Topic: Splitting files into blocks
 
-**Definition:** The decision: cut each file into blocks and upload only the changed ones. Fixed-size blocks cut every 4 MB. Content-defined blocks cut where the content itself says so.
-- A rolling hash is a fingerprint of a small window of bytes. When the window moves one byte, the fingerprint is updated cheaply.
-- At every position we check the fingerprint; when it fits a chosen pattern, we cut the file there.
-- This cutting rule is our own design (known as content-defined chunking); we read no primary source for it.
+**Definition:** Fixed-size chunking cuts at byte offsets. Content-defined chunking chooses boundaries from nearby content so many later chunks can realign after an insertion. The LBFS 2001 paper describes a rolling-fingerprint approach with minimum/maximum chunk sizes; the old script is a distinct simplified teaching model, not that implementation.
 
-The rsync report (Tridgell and Mackerras, web copy dated 1998) uses a similar sliding checksum for a different job: finding old blocks inside a new file at any offset. It does not cut files.
+**Why:** An insertion can change many fixed chunks, while content-based boundaries can reduce transferred changed chunks on suitable data. It is not a guarantee that every insertion changes exactly one chunk. CPU work, block count, compression and allowed chunk sizes matter.
 
-**Why:** Fixed blocks are simple. But inserting one byte at the start shifts every later byte, so every fixed block changes. Content-defined cuts depend only on the few bytes just before them, so after the insert the later cuts land on the same bytes again. The price: more client work and uneven blocks.
+**Example:** The retained synthetic file trace inserts one byte into 4 MiB of generated bytes. Fixed 64 KiB chunks produce 65 changed chunks; the specific content-boundary model produces one changed chunk among 50. These are measured local model outcomes, not universal ratios. Deduplicate only within an authorized scope and preserve complete manifests.
 
-**Example:** We tested a 4 MB file of random bytes and inserted one byte at the very start. With fixed 64 KB blocks, 4 MB gives 64 blocks and the extra byte a 65th tiny one; all 65 differ. With content-defined cuts (a 16 KB minimum, about 82 KB on average in this run) there were 50 blocks and only 1 differed.
-
-Deduplication (keeping one copy of equal blocks) follows from hashes. Assumption: 1 million users store the same 100 MB installer: 1,000,000 x 100 MB = 100,000,000 MB = 100 TB without it; 100 MB plus a small reference per user with it.
-
-**Failure:** Very small blocks mean huge block records; very large ones re-upload too much. Dropbox's 2014 post described 4 MB blocks, one company's choice in that year, not a rule. The same post says it used rsync and compression inside requests, so it did not always send a whole block; our example ignores that.
+**Failure:** A short fingerprint is not ownership. Do not reveal whether another tenant holds a block, nor bypass byte/access verification simply because a matching ID exists. Zero or repetitive content and forced maximum cuts can behave differently from random input.
 
 ## Topic: Metadata and syncing devices
 
-**Definition:** Our design: the metadata store keeps, per user, a numbered change list (file added, edited, moved, deleted). A device remembers a cursor, the last change number it has seen, and asks for changes after it. Dropbox's 2020 post described unique file ids that survive moves; we reuse that idea so a rename is one change, not a delete plus an add.
+**Definition:** Keep a durable ordered change log per namespace, stable file IDs and a base-version check for commits. Devices apply changes and persist their cursor only after successful local application. Old cursors outside retained history require a full reconciliation path.
 
-**Why:** Asking "what changed since cursor 40?" is cheap and works after any offline time. Comparing whole folder trees each time would be slow. The rejected alternative: the server pushes every change to every device and keeps no cursor; a device that was off would miss changes.
+**Why:** A push is a hint to sync, not the only history. The Dropbox 2014 post describes namespace journals, cursors and block access checks; this case’s conflict-copy policy is our chosen contract, not a claim about every current Dropbox rule.
 
-**Example:** Both devices start from version 5 of `a.doc`. Device A reconnects first and commits; the file becomes version 6. Device B, which edited offline, commits later, but its change was made on version 5. The server sees that version 6 exists, so it keeps both: B's edit is saved as `a (conflicted copy).doc`.
+**Example:** Both devices start from version five of a document. A reconnects and conditionally commits version six. B is offline, edits base five, then reconnects. Its stale-base commit is rejected; our chosen policy retains its edit as a conflict copy rather than overwriting six. A repeated successful commit identity returns the same result, not another version. Folder moves also need cycle checks against current metadata; a stale offline path is not enough to authorize the move.
 
-Dropbox's 2020 post gave a harder case. Device A moves folder X into folder Y while device B, offline, moves Y into X. Both moves together would put each folder inside the other. It said its new engine keeps the original directories, with the result depending on which client uploads first.
-
-**Failure:** The block store must not lose blocks. Dropbox's 2016 post described new blocks first replicated, later erasure coded (the data is split into pieces plus extra repair pieces, so a lost piece can be rebuilt without keeping full copies; see System Design: Storage and Indexes). Our reasoning: coding saves space, but rebuilding a lost piece means reading several other disks. One user's changes are written in order, so that list lives on one partition.
+**Failure:** Record deletions as retained changes. A file version and its change entry must commit together; otherwise a device can miss a saved edit. Reordered/retried commits and garbage collection must not remove blocks still reachable by supported versions.
 
 ## Topic: Failures and scaling
 
 **Definition:** Failures: an upload breaks halfway, a block server is lost, the metadata database fails over.
 
-**Why:** Losing a file is worse than slow sync.
+**Why:** The integrity and reference checks apply before acknowledging a new version. Object-store durability does not make a partially published manifest safe.
 
 **Example:** A 100 MB upload (25 blocks) breaks after 10 blocks. The client reconnects, asks which of the 25 hashes the server holds, and uploads 15. The user sees the progress bar continue. Other devices see the file only after the final commit.
 
-**Failure:** With ten times more users, metadata (10 TB to 100 TB under our assumptions) needs more partitions, and the change-list lookups need caching. Users with huge folders overload their one partition.
+Worked case — a commit must not publish missing blocks or erase an offline edit. Assumptions: file F is at version five and an upload session owns blocks b1,b2,b3. After b1 is uploaded the connection stops; resume uploads only the missing verified blocks. A commit naming unavailable b3 is refused without changing F or its change-log cursor. After all blocks are verified, A conditionally commits against version five and publishes version six plus one change entry. B’s offline edit also names base five; it cannot overwrite six and becomes a retained conflict copy under this policy. A retry of A’s commit identity adds no second version/change event. Garbage collection protects both the pending session and retained versions; a zero committed reference during upload is insufficient to delete b2. For 2–4 YOE: add cursor-history expiry and a cross-tenant block reference; require reconciliation and an access denial respectively.
+
+Practice ladder — Explain metadata versus bytes. Trace interrupted upload, conditional commit and conflict copy. Then decide when unused blocks are actually safe to collect.
+
+**Failure:** Monitor failed commits, oldest unsynced age, incomplete uploads, referenced-object availability and retention/GC. Scale from measured metadata and object workloads; a user’s huge namespace can be hot even when total storage is spread out.
 
 ## Questions
 
-### How do you upload a small edit to a big file?
+### When is a file version visible?
 
-Cut the file into blocks, hash them, ask the server which hashes it lacks, upload only those, then commit the new blocklist.
+After its permitted referenced blocks are verified and a conditional manifest plus change entry commit together. An upload session alone is not publication.
 
-### Why content-defined blocks?
+### What if two devices commit from the same base version?
 
-With fixed blocks, one inserted byte shifts everything and all blocks change (65 of 65 in our test). Content-defined cuts re-align, so 1 of 50 changed.
+One wins the conditional update. Under this contract, preserve the stale-base edit as a conflict copy rather than silently replacing the winner.
 
-### What if two devices edit the same file offline?
+### When may unreferenced blocks be deleted?
 
-The second commit is based on an old version, so the server saves it as a conflict copy and keeps both.
+Only after accounting for retained versions, committed references, in-progress uploads and the documented garbage-collection grace/recheck boundary.
 
 ## Mistakes
 
-- "Store whole files and re-upload on every change." This wastes bandwidth; the block split fixes it.
-- "Fixed blocks are enough for any edit." An insert near the start changes every block.
-- "Last write wins is fine." It silently destroys one user's edit; keep a conflict copy.
+- Publishing a manifest before its permitted blocks and change entry are durable.
+- Assuming fixed or content-defined chunks behave identically for every insertion or dataset.
+- Letting a stale-base commit erase an acknowledged newer edit, or collecting pending-upload blocks as garbage.
 
 ## Quiz
 
-### A 1024 MB file uses 4 MB blocks. One byte changes in place. What percent is re-uploaded?
+### Assume a 1,024 MiB file, fixed 4 MiB full blocks, one in-place byte change and no compression. What share is re-uploaded?
 
 - [ ] 4.00%
 - [x] 0.39%
@@ -163,23 +156,23 @@ Explanation: The second commit names an old version, so it cannot replace the ne
 ## Diagram
 
 ```json
-{ "kind": "graph", "caption": "Main architecture (our own design). The client sends commit and change requests (1) to a stateless API server, which reads and writes file records in the metadata database (2). The client uploads blocks straight to the block store (3), as Dropbox described in 2014; the API server checks with the block store which blocks exist (4, dashed).", "groups": [{ "id": "dc", "label": "Data centre" }], "nodes": [{ "id": "c", "label": "Client app", "x": 10, "y": 50, "shape": "client" }, { "id": "api", "label": "API server", "x": 50, "y": 20, "group": "dc" }, { "id": "m", "label": "Metadata DB", "x": 88, "y": 20, "shape": "database", "group": "dc" }, { "id": "b", "label": "Block store", "x": 50, "y": 82, "shape": "database", "group": "dc" }], "edges": [{ "from": "c", "to": "api", "step": 1 }, { "from": "api", "to": "m", "step": 2 }, { "from": "c", "to": "b", "step": 3 }, { "from": "api", "to": "b", "step": 4, "dashed": true }] }
+{"kind":"graph","caption":"Main architecture (our own design). The client sends commit and change requests (1) to a stateless API server, which reads and writes file records in the metadata database (2). The client uploads blocks straight to the block store (3), as Dropbox described in 2014; the API server checks with the block store which blocks exist (4, dashed).","groups":[{"id":"dc","label":"Data centre"}],"nodes":[{"id":"c","label":"Client app","x":10,"y":50,"shape":"client"},{"id":"api","label":"API server","x":50,"y":20,"group":"dc"},{"id":"m","label":"Metadata DB","x":88,"y":20,"shape":"database","group":"dc"},{"id":"b","label":"Block store","x":50,"y":82,"shape":"database","group":"dc"}],"edges":[{"from":"c","to":"api","step":1},{"from":"api","to":"m","step":2},{"from":"c","to":"b","step":3},{"from":"api","to":"b","step":4,"dashed":true}]}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "sequence", "caption": "Write path: the client commits the list of block hashes, the server names the missing blocks, the client uploads only those straight to the block store, then commits again and the server records a new version.", "actors": [{ "id": "c", "label": "Client" }, { "id": "a", "label": "API server" }, { "id": "s", "label": "Block store" }], "messages": [{ "from": "c", "to": "a", "label": "Commit blocklist" }, { "from": "a", "to": "c", "label": "Need blocks h2, h3", "dashed": true }, { "from": "c", "to": "s", "label": "Upload h2, h3" }, { "from": "c", "to": "a", "label": "Commit again" }, { "from": "a", "to": "c", "label": "New version saved", "dashed": true }] }
+{"kind":"sequence","caption":"Write path: the client commits the list of block hashes, the server names the missing blocks, the client uploads only those straight to the block store, then commits again and the server records a new version. The final commit verifies permitted complete blocks and conditionally publishes the manifest/version plus change entry together; duplicate commits reuse their recorded result.","actors":[{"id":"c","label":"Client"},{"id":"a","label":"API server"},{"id":"s","label":"Block store"}],"messages":[{"from":"c","to":"a","label":"Commit blocklist"},{"from":"a","to":"c","label":"Need blocks h2, h3","dashed":true},{"from":"c","to":"s","label":"Upload h2, h3"},{"from":"c","to":"a","label":"Commit again"},{"from":"a","to":"c","label":"New version saved","dashed":true}]}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "sequence", "caption": "Read path: a device sends its cursor, receives the changed files, and downloads only the blocks it does not already have straight from the block store.", "actors": [{ "id": "d", "label": "Device" }, { "id": "a", "label": "API server" }, { "id": "s", "label": "Block store" }], "messages": [{ "from": "d", "to": "a", "label": "Changes since cursor 40?" }, { "from": "a", "to": "d", "label": "Changes 41 to 45", "dashed": true }, { "from": "d", "to": "s", "label": "Get missing blocks" }, { "from": "s", "to": "d", "label": "Blocks", "dashed": true }] }
+{"kind":"sequence","caption":"Read path: a device sends its cursor, receives the changed files, and downloads only the blocks it does not already have straight from the block store.","actors":[{"id":"d","label":"Device"},{"id":"a","label":"API server"},{"id":"s","label":"Block store"}],"messages":[{"from":"d","to":"a","label":"Changes since cursor 40?"},{"from":"a","to":"d","label":"Changes 41 to 45","dashed":true},{"from":"d","to":"s","label":"Get missing blocks"},{"from":"s","to":"d","label":"Blocks","dashed":true}]}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "flow", "caption": "Conflict case: both devices start from version 5, the first commit becomes version 6, the second commit names version 5, so the server keeps it as a conflict copy.", "steps": [{ "label": "A and B at version 5" }, { "label": "A commits: version 6" }, { "label": "B commits on version 5" }, { "label": "Server sees mismatch" }, { "label": "B saved as conflict copy" }] }
+{"kind":"flow","caption":"Conflict case: both devices start from version 5, the first commit becomes version 6, the second commit names version 5, so the server keeps it as a conflict copy.","steps":[{"label":"A and B at version 5"},{"label":"A commits: version 6"},{"label":"B commits on version 5"},{"label":"Server sees mismatch"},{"label":"B saved as conflict copy"}]}
 ```

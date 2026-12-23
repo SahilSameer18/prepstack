@@ -134,7 +134,7 @@ t = 0; rows = []
 for a in range(5): d = 2**a; t += d; rows.append((a + 1, d, t))
 p("(retry, wait seconds, seconds since the first failure)", rows)
 sec("5D duplicates: at-least-once sending with an id (assumption: 1,000,000 sends, 0.1 percent are repeated by a retry after a lost acknowledgement)")
-p("repeated sends", int(1_000_000 * 0.001)); p("with a stored send id they are dropped", "0 duplicate pushes reach users")
+p("repeated sends", int(1_000_000 * 0.001)); p("with a stored send id they are dropped", "0 duplicate internal intents in this model; external handoff may still be unknown or repeated")
 sec("5E fan-out for an event (assumption: 1 event notifies 2,000 followers on 3 channels)")
 p("deliveries", 2000 * 3)
 
@@ -161,13 +161,13 @@ sec("6D one celebrity post (assumption: 50 million followers, one worker does 20
 p("workers needed to finish in 10 s", ceil(50_000_000 / (20_000 * 10))); p("one worker alone needs", f"{50_000_000/20_000:,.0f} s = {50_000_000/20_000/60:.0f} min")
 
 # ============================================================ 7. File storage and sync
-sec("7A block size (assumption: 4 MB blocks)")
+sec("7A block size (assumption: 4 MiB blocks)")
 MB = 2**20
-for size_mb in [1, 100, 1024]: p(f"a {size_mb} MB file", f"{ceil(size_mb/4)} blocks; changing one byte re-uploads 4 MB, not {size_mb} MB ({4/size_mb*100:.2f}%)" if size_mb > 4 else "1 block")
-sec("7B fixed-size blocks against content-defined blocks when 1 byte is inserted at the start (simulation: 4 MB of random bytes)")
+for size_mb in [1, 100, 1024]: p(f"a {size_mb} MiB file", f"{ceil(size_mb/4)} blocks; changing one byte re-uploads 4 MiB, not {size_mb} MiB ({4/size_mb*100:.2f}%)" if size_mb > 4 else "1 block")
+sec("7B fixed-size blocks against content-defined blocks when 1 byte is inserted at the start (simulation: 4 MiB of random bytes)")
 rng = random.Random(8); data = bytes(rng.getrandbits(8) for _ in range(4 * MB))
 def fixed_chunks(b, size=64 * 1024): return [zlib.crc32(b[i:i + size]) for i in range(0, len(b), size)]
-# content-defined: cut after a byte when a rolling hash of the last 48 bytes matches a pattern (average block about 64 KB)
+# Simplified content-dependent state, not the exact LBFS rolling-window algorithm.
 import array
 def cdc(b, mask=(1 << 16) - 1, minimum=16 * 1024, maximum=256 * 1024):
     out = []; start = 0; hsh = 0
@@ -182,10 +182,10 @@ def cdc(b, mask=(1 << 16) - 1, minimum=16 * 1024, maximum=256 * 1024):
     return out
 data2 = b"X" + data
 f1, f2 = fixed_chunks(data), fixed_chunks(data2)
-p("fixed 64 KB blocks: blocks that differ after the insert", f"{len(set(f2)-set(f1))} of {len(f2)}")
+p("fixed 64 KiB blocks: blocks that differ after the insert", f"{len(set(f2)-set(f1))} of {len(f2)}")
 c1, c2 = cdc(data), cdc(data2)
-p("content-defined blocks (about 64 KB average): blocks that differ", f"{len(set(c2)-set(c1))} of {len(c2)}")
-p("average content-defined block size in this run", f"{len(data)/len(c1)/1024:.0f} KB ({len(c1)} blocks in 4 MB)")
+p("content-defined teaching model: blocks that differ", f"{len(set(c2)-set(c1))} of {len(c2)}")
+p("average content-defined block size in this run", f"{len(data)/len(c1)/1024:.0f} KiB ({len(c1)} blocks in 4 MiB)")
 sec("7C deduplication (assumption: 1 million users each store the same 100 MB installer)")
 p("without dedupe", f"{1_000_000*100/1e6:,.0f} TB"); p("with one stored copy of each block", "100 MB plus a small reference per user")
 sec("7D metadata (assumption: 100 million users, 200 files each, 500 bytes of metadata a file)")
@@ -212,7 +212,7 @@ def pick(s):
 p("measured speeds (Mbit/s)", speeds); p("renditions chosen", [pick(s) for s in speeds])
 sec("8E delivery (assumption: 10 million viewers at 3 Mbit/s at the same time)")
 p("total bandwidth", f"{10_000_000*3/1e6:,.0f} Tbit/s")
-for hit in [0.9, 0.95, 0.99]: p(f"CDN hit ratio {hit*100:.0f}%", f"origin must supply {10_000_000*3*(1-hit)/1e6:,.2f} Tbit/s")
+for hit in [0.9, 0.95, 0.99]: p(f"CDN byte hit ratio {hit*100:.0f}%", f"origin must supply {10_000_000*3*(1-hit)/1e6:,.2f} Tbit/s")
 sec("8F start-up delay (assumption: first segment of 4 s at 1 Mbit/s = 0.5 MB; connection speed 5 Mbit/s)")
 p("download time of the first segment", f"{0.5*8/5:.2f} s")
 
@@ -262,7 +262,7 @@ sec("10B politeness (assumption: at most 1 request a second to one site)")
 p("time to fetch 10,000 pages from one site", f"{10_000} s = {10_000/3600:.1f} hours")
 p("sites that must be crawled in parallel to reach the rate above", f"about {rate:,.0f} (each at 1 page a second)")
 sec("10C remembering visited URLs (assumption: 10 billion URLs seen, 8-byte hash each)")
-p("exact set of hashes", f"{10e9*8/1e9:,.0f} GB")
+p("raw fingerprint array, not an exact full-URL set; before indexing overhead", f"{10e9*8/1e9:,.0f} GB")
 for bits, k, fp in [(10, 7, 0.82), (15, 10, 0.07)]: p(f"Bloom filter, {bits} bits a URL ({k} hashes)", f"{10e9*bits/8/1e9:,.1f} GB, about {fp}% of new URLs wrongly seen as visited (see hld-check-output K1)")
 sec("10D frontier by site (simulation: 3 sites, each polled at most once per 2 seconds, queue per site)")
 sites = {"a.com": 5, "b.com": 3, "c.com": 1}; t = 0; last = {s: -99 for s in sites}; order = []
@@ -288,7 +288,7 @@ sec("11C waiting room (assumption: 1,000,000 people arrive at once, the booking 
 p("time to let everyone through at 2,000 a second", f"{1_000_000/2000:,.0f} s = {1_000_000/2000/60:.1f} min")
 p("50,000 seats sell out after at least", f"{50_000/2000:.0f} s if every admitted person buys one seat")
 sec("11D payment retries (assumption: 1 percent of payment requests time out and the buyer presses again)")
-p("duplicate charges without an idempotency key per 100,000 orders", int(100_000 * 0.01)); p("with one", 0)
+p("duplicate charges without an idempotency key per 100,000 orders", int(100_000 * 0.01)); p("with a provider-honoured operation key", "0 repeated effects in the ideal contract; a local order key alone is insufficient")
 
 # ============================================================ 12. Top-K counting
 sec("12A count-min sketch size: width = ceil(e / error), depth = ceil(ln(1 / failure chance)) (assumption: error 0.1 percent of the total count, failure chance 1 percent)")
@@ -312,10 +312,10 @@ p("sketch top 10 found among the true top 10", f"{len(set(top_true) & set(top_es
 errs = [est(i) - exact.get(i, 0) for i in top_true]
 p("sketch minus true count for the true top 10 (never negative)", errs)
 p("largest overcount over 2,000 random items", max(est(i) - exact.get(i, 0) for i in rng.sample(range(N), 2000)))
-p("allowed error (0.1 percent of 1,000,000 events)", int(0.001 * 1_000_000))
+p("paper sizing parameter, not a proven bound for this CRC model", int(0.001 * 1_000_000))
 sec("12D windows (assumption: top items of the last hour, kept as 1-minute buckets)")
 p("buckets kept for a sliding hour", 60); p("memory with 54 KB sketch each", f"{60*wd*dp*4/1e6:.1f} MB")
 sec("12E late events (simulation: 100,000 events, 5 percent arrive 3 minutes late, a window closes 1 minute after its end)")
 rng = random.Random(13); late = sum(1 for _ in range(100_000) if rng.random() < 0.05)
 p("events that miss their window if lateness over 1 minute is dropped", f"{late:,} ({late/1000:.1f}%)")
-p("allowing 5 minutes of lateness", "0 dropped, the window result is delayed by 5 minutes")
+p("allowing 5 minutes of lateness", "0 dropped for these inputs in the wall-time cutoff model; finalization waits but a provisional result may be earlier. Not a Flink execution.")

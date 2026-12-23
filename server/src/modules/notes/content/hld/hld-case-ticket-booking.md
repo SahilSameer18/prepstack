@@ -5,11 +5,11 @@ lastChecked: 2026-11-13
 next: hld-case-top-k-counting
 roadmapSteps: backend:database-design, java-spring:spring-rest-api
 ---
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-cases.md and hld-phase1.md. Numbers computed by docs/content/checks/hld-case-check.py. Claims: docs/content/SOURCES.md. -->
+<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-cases.md and hld-phase1.md. Numbers computed by docs/content/checks/hld-case-check.py. Phase 3.6 technical revision for 0–4 YOE: docs/content/source-notes/hld-phase36.md; independent review/publication pending. Claims: docs/content/SOURCES.md. -->
 
 ## Overview
 
-A ticket site sells a fixed number of seats, and many people want the same ones at the same second. The central trade-off is correctness against speed: one seat must never be sold twice, yet the site must not freeze when a million people arrive. The design rests on made-up assumptions. After reading you can stop double booking with one atomic database update (one step that cannot be split; here in PostgreSQL), explain holds, a waiting room and payment retries, and say what happens when payment arrives after a hold ended.
+Ticket booking combines a scarce seat with a slower external payment. The database can decide one seat owner, but it cannot make the provider part of its local transaction. This case uses PostgreSQL conditional updates, exact hold identities, deadlines and a recoverable payment workflow. A late success must never claim a replacement hold, even if the buyer is the same person. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks.
 
 ## Topic: Requirements and scope
 
@@ -36,85 +36,111 @@ A ticket site sells a fixed number of seats, and many people want the same ones 
 
 ## Topic: API and data
 
-**Definition:** Calls: `GET /events/{id}/seats` (list), `POST /holds` (seat ids, returns a hold id and an expiry time), `POST /orders` (hold id, payment token, idempotency key). The seat record: `event_id, seat_id, status (free, held, sold), holder_id, hold_expires_at, version`.
+**Definition:** The API lists seat candidates, creates an owned hold and starts an order with a stable operation key. Store seat identity, state, hold_id, owner, deadline and version. Store order/payment identity and reconciliation state separately. Scope all keys to the authenticated owner/operation and reject same-key different-request reuse.
 
 **Why:** One row per seat lets the database decide who gets it. A relational database (tables with rules) fits because we need transactions (a group of steps that succeed or fail together) and constraints (rules the database enforces, such as no two rows with the same seat); see System Design: Choosing Databases.
 
 **Example:** `seat` has a primary key on `(event_id, seat_id)`. An `orders` table has a unique idempotency key.
 
-**Failure:** "Show the 100 best free seats" needs an index on status and section, or it scans the whole event.
+**Failure:** A cached seat map is advisory. Persist the unique active seat/ticket rule and all-or-none multi-seat transitions in short transactions. Do not expose another buyer’s hold or payment state.
 
 ## Topic: The first design
 
 **Definition:** Diagram 1 shows it. The buyer goes through a waiting room (it admits people at a set rate) to the booking service. The service reads and changes the seat table, and calls a payment provider.
 
-**Why:** The waiting room protects the service. The booking service forgets everything between requests, so we can run many copies. All the correctness lives in the seat table.
+**Why:** Admission limits protect resources; the database transaction/constraints protect seat state. Payment is an external boundary and needs its own identity, verified events and reconciliation.
 
-**Example:** Write path (diagram 2): 1. Buyer selects seat 12A. 2. Service runs one update: set status held, holder, expiry where the seat is free. 3. If one row changed, return a hold; if zero, return "taken". 4. Buyer pays. 5. Service sets status sold.
+**Example:** A short transaction claims all requested seats or none, recording an owned hold identity and deadline. Release row locks before waiting on a person or provider. Start/retry one payment identity, then conditionally confirm the still-eligible exact hold or queue a durable compensation decision.
 
 **Failure:** The first bottleneck is the popular seats: all buyers aim at the same few rows.
 
 ## Topic: Never selling a seat twice
 
-**Definition:** The decision: the database makes the check and the write one step. Example with 10 buyers who look at the same free seat at the same moment (assumption): if each reads "free" and then writes "mine", all 10 succeed. With one atomic update, one buyer wins and 9 get "0 rows changed", meaning taken:
+**Definition:** Make a seat claim one conditional database update, then check its RETURNING result. In PostgreSQL Read Committed a competing updater waits and rechecks the row condition after the winner. A single-row invariant is useful, but all seats in one order and the associated records still need a transaction.
 
-`UPDATE seat SET holder_id = :me, status = 'held', hold_expires_at = now() + interval '10 minutes' WHERE event_id = :e AND seat_id = :s AND (status = 'free' OR (status = 'held' AND hold_expires_at < now()))`
+**Why:** Use a distinct hold_id/version so a late operation for an old hold cannot affect a newer hold by the same buyer. PostgreSQL now() is transaction-start time, not the wall clock after a long wait. This example uses clock_timestamp() for the stated current-time deadline policy; it is evaluated at the guarded transition, not a universal promise about commit instant.
 
-In plain words: make me the holder, but only if this seat is free, or its hold has run out. The database says how many rows it changed: 1 means we got the seat, 0 means someone else did. Use the database clock `now()`, not the servers' clocks.
+**Example:** Run this original PostgreSQL 18 fixture in a disposable session. It uses TEMP state and two sequential contenders; the companion checker also runs two real sessions with a deliberately blocked second contender. The first claim returns H1, the second returns no row, and the valid confirmation returns sold.
 
-**Why:** The PostgreSQL documentation says that when a second transaction tries to change a row that a first one has already changed, the second waits until the first finishes. It then checks the WHERE condition again against the changed row (default Read Committed level). So the loser sees `held`, fails the condition and changes nothing. Alternatives:
-- Row lock: `SELECT ... FOR UPDATE` locks the row until the transaction ends; others wait. The documentation says waits have no limit and holding transactions open long (for example while waiting for user input) is a bad idea, so we never hold a lock during payment.
-- Unique constraint: `UNIQUE (event_id, seat_id)` on a `tickets` table makes a second insert fail. A safety net behind the update.
-- `SKIP LOCKED` skips locked rows; the documentation calls the result an inconsistent view of the data. Our reasoning: it can suit "give me any free seat", not "seat 12A".
-- Optimistic version (our reasoning): update `WHERE version = 7`; 0 rows means a conflict.
+```sql
+CREATE TEMP TABLE case_seat (
+    event_id integer NOT NULL,
+    seat_id text NOT NULL,
+    state text NOT NULL CHECK (state IN ('free', 'held', 'sold')),
+    hold_id text,
+    buyer text,
+    expires_at timestamptz,
+    version integer NOT NULL DEFAULT 0,
+    PRIMARY KEY (event_id, seat_id)
+);
+INSERT INTO case_seat(event_id, seat_id, state) VALUES (1, '12A', 'free');
 
-We reject a cache or a distributed lock alone (our reasoning): a cache answer can be old, and a lock holder that freezes can write after its lock has run out. The database must still reject the stale write.
+UPDATE case_seat
+SET state='held', hold_id='H1', buyer='A',
+    expires_at=clock_timestamp() + interval '10 minutes', version=version+1
+WHERE event_id=1 AND seat_id='12A'
+  AND (state='free' OR (state='held' AND expires_at<=clock_timestamp()))
+RETURNING hold_id;
 
-**Example:** A and B both send the update at time 0. The database lets A change the row first. B waits, re-checks, finds `held`, changes 0 rows and sees "taken". With read-then-write, all 10 buyers are told they succeeded, and the last write decides who holds the row.
+UPDATE case_seat
+SET state='held', hold_id='H2', buyer='B',
+    expires_at=clock_timestamp() + interval '10 minutes', version=version+1
+WHERE event_id=1 AND seat_id='12A'
+  AND (state='free' OR (state='held' AND expires_at<=clock_timestamp()))
+RETURNING hold_id;
 
-**Failure:** Two seats in one order go in one transaction (all or nothing), but two updates in different order can deadlock (each waits for the other). The documentation advises taking locks in a consistent order, so sort seat ids, and retry if the database aborts one transaction.
+UPDATE case_seat SET state='sold', version=version+1
+WHERE event_id=1 AND seat_id='12A' AND state='held'
+  AND hold_id='H1' AND buyer='A' AND version=1
+  AND expires_at>clock_timestamp()
+RETURNING state;
+```
+
+This demonstrates one seat/hold transition, not charging a provider. Set statement/lock time limits in the application. For several seats, lock in a consistent order, check every requested seat, and roll back all claims if any is unavailable.
+
+**Failure:** A unique ticket constraint is a final safety net, not a full payment workflow. Expiry equality, identity, ownership and state must be checked under the chosen policy; never hold row locks across user input or an external payment call.
 
 ## Topic: Holds, waiting rooms and payment
 
 **Definition:** A hold keeps the seat for one buyer until `hold_expires_at`. A waiting room admits people to the booking service at a fixed rate. An idempotency key (a unique id per order attempt, so a repeated request has the same effect as one) protects payment retries.
 
-**Why:** Payment takes time, so the seat must be reserved meanwhile without locking a row for minutes. With a 10-minute hold, an abandoned seat is free again only after 10 minutes. With a 2-minute hold it is free after 2 minutes, 5 times sooner (10 / 2), but a buyer still typing a card number may lose the seat. We pick 10 minutes first. We reject holding a database lock for the whole payment.
+**Why:** A hold deadline trades inventory availability against user completion time. Admission rate is an assumption that needs load testing and fair eligibility checks. For payment retries, the external provider must support the same stable operation identity/contract; a unique local order row alone cannot stop two external charges.
 
-**Waiting room:** admit at most the rate the service can finish, here 2,000 a second (assumption). Others wait in a line with a position number (rate limiting at the front; see System Design: APIs, Gateways and Rate Limiting). The cost is an 8.3-minute wait for the last person.
+**Example:** Chosen policy: confirmation requires the exact current owned hold, held state, expected version and unexpired deadline. If payment becomes confirmed after that eligibility is lost, never reclaim a sold seat: durably schedule a refund with its own stable operation key and reconcile its result. If payment outcome is unknown, query/reconcile the original operation instead of charging again or assuming failure. Hold extension, if allowed, is a capped identity-checked transition before eligibility is lost.
 
-**Payment retries:** suppose 1% of payment requests time out, the money was in fact taken, and the buyer presses pay again. Without a key that is 1% of 100,000 = 1,000 double charges per 100,000 orders. With one key per order, the provider or our `orders` table returns the first result: 0 duplicates. The key is saved in the same transaction as the order (see System Design: Choosing Databases).
-
-**Example:** A seat is held until 10:10. The payment succeeds at 10:11, but another person bought the freed seat at 10:10:30. Our rule: confirm only if the hold is still ours (`UPDATE ... SET status = 'sold' WHERE ... AND holder_id = :me AND status = 'held'`); if 0 rows change, refund the payment with a new key (`k1-refund`; one key names one operation) and tell the buyer. To make this rare, add a few minutes to the hold when the buyer starts to pay.
-
-**Failure:** A timer that frees expired seats can lag; our update treats an expired hold as free, so no timer is needed for correctness.
+**Failure:** A cleanup timer is not the authoritative expiry decision. Duplicate/out-of-order verified webhooks must not regress final state, double-issue a ticket or refund twice. Persist reconciliation work so a crash cannot forget it.
 
 ## Topic: Failures and scaling
 
 **Definition:** The database, the booking service and the payment provider can each fail. Correctness must hold through a crash.
 
-**Why:** A crash between "payment taken" and "seat sold" is the worst case: money without a ticket.
+**Why:** Payment success and seat confirmation cannot be treated as one local atomic operation. The invariant is one current seat owner/ticket, plus a recoverable paid/confirmed/refund workflow.
 
-**Example:** The service crashes after payment succeeded. On restart, a job finds orders that are paid but not confirmed, and confirms them if the hold is still ours, otherwise refunds.
+**Example:** After a crash, inspect durable pending orders and reconcile provider state using their original identities. Confirm only a currently eligible exact hold under this policy; otherwise retain a durable compensation intent. Retry failed refunds with the same refund operation identity, and do not call “refund scheduled” the same as “money returned”.
 
-**Failure:** With ten times the traffic, one database holds all seats of the event. Split by event (each event on one shard, a slice of the data on its own machine; see System Design: Replication and Partitioning). A single hot event still lives on one primary (the main copy), so the waiting room matters even more, and it must be fair: a position number, no cutting the line.
+Worked case — a late paid order must not claim a replacement hold. Assumptions: buyer A holds seat S with hold H1/version one; H1 expires. The seat is then held by H2/version two, possibly by A again. A late success for the H1 payment must compare H1 and version one, not just the buyer ID, so confirmation fails without changing H2. Persist one compensation intent for that original order and use one separate refund identity across retries. Duplicate/out-of-order verified payment events cannot issue another ticket or recreate a completed refund. Check two real contenders for S: only one claim returns a row. For a multi-seat order, if any required seat is unavailable, roll back all its claims. For 2–4 YOE: lose the payment reply before recording success; reconcile the original provider operation rather than creating a new charge. This checker uses a simulated provider boundary, not a live charge.
+
+Practice ladder — Run the conditional SQL, then explain locks and clock choice. Trace expiry/re-hold, duplicate payment events and durable compensation. Finally claim several seats all-or-none.
+
+**Failure:** A hot event can bottleneck its ownership partition. Admission/fairness and bounded transactions still matter after sharding by event. Monitor unknown payments, expired paid holds, compensation age, contention and timeouts.
 
 ## Questions
 
-### How do you stop two people buying the same seat?
+### What decides a seat claim?
 
-One atomic update: set the owner where the seat is still free. Check the number of rows changed.
+The authoritative conditional transition and its result, followed by commit of the required records; an earlier seat-map read is advisory.
 
-### Why not a distributed lock?
+### Is holder_id enough for confirming an old hold?
 
-A frozen lock holder can write late, so the database must still check (our reasoning).
+No. Compare the exact hold identity/version, owner, held state and deadline under the chosen policy, including when the same buyer holds it again.
 
-### How long should a hold last?
+### Can an order-table uniqueness rule alone prevent two provider charges?
 
-Longer holds help slow buyers but lock abandoned seats; 2 minutes returns them 5 times sooner than 10.
+No. Use the provider’s supported stable payment identity and reconcile unknown results. Database and provider are separate boundaries.
 
-### What if the payment arrives after the hold expired?
+### What if payment is confirmed after eligibility is lost?
 
-Confirm only if the seat is still ours; otherwise refund automatically.
+Do not steal the seat. Persist a compensation/refund intent with a separate stable key and reconcile it until its actual outcome is known.
 
 ## Mistakes
 
@@ -145,11 +171,11 @@ Explanation: The WHERE condition no longer matches after the winner's change.
 ### Why not hold a row lock during payment?
 
 - [ ] Locks are free
-- [x] Waiting transactions wait without limit, and long open transactions are a bad idea
+- [x] A long payment wait holds locks and blocks other buyers
 - [ ] Payment is fast
 - [ ] Locks cannot be released
 
-Explanation: The PostgreSQL documentation advises against holding transactions open while waiting for user input.
+Explanation: Long open transactions increase contention and failure risk; use configured lock/statement limits. Do not keep a row lock while waiting for a buyer/provider.
 
 ### 1,000,000 people, 2,000 purchases a second. How long to admit all?
 
@@ -160,35 +186,35 @@ Explanation: The PostgreSQL documentation advises against holding transactions o
 
 Explanation: 1,000,000 / 2,000 = 500 s.
 
-### What does an idempotency key prevent?
+### Under a correctly enforced provider idempotency contract and supported retry horizon, what does reusing the SAME payment operation key protect against?
 
 - [ ] A slow page
 - [x] A repeated request being charged twice
 - [ ] A stale cache
 - [ ] A deadlock
 
-Explanation: The repeat returns the first result.
+Explanation: It prevents a retry becoming a second charge under that contract. A local unique order row alone cannot provide the provider guarantee.
 
 ## Diagram
 
 ```json
-{ "kind": "graph", "caption": "Ticket booking. Buyers enter a waiting room (1), which admits them at a fixed rate to the booking service (2). The service updates seats in the database (3) and calls the payment provider (4).", "groups": [{ "id": "dc", "label": "Our system" }], "nodes": [{ "id": "u", "label": "Buyers", "x": 12, "y": 50, "shape": "client" }, { "id": "w", "label": "Waiting room", "x": 38, "y": 50, "shape": "queue", "group": "dc" }, { "id": "b", "label": "Booking", "x": 64, "y": 50, "group": "dc" }, { "id": "db", "label": "Seat table", "x": 64, "y": 85, "shape": "database", "group": "dc" }, { "id": "p", "label": "Payment", "x": 90, "y": 50, "shape": "external" }], "edges": [{ "from": "u", "to": "w", "step": 1 }, { "from": "w", "to": "b", "step": 2 }, { "from": "b", "to": "db", "step": 3 }, { "from": "b", "to": "p", "step": 4 }] }
+{"kind":"graph","caption":"Ticket booking. Buyers enter a waiting room (1), which admits them at a fixed rate to the booking service (2). The service updates seats in the database (3) and calls the payment provider (4).","groups":[{"id":"dc","label":"Our system"}],"nodes":[{"id":"u","label":"Buyers","x":12,"y":50,"shape":"client"},{"id":"w","label":"Waiting room","x":38,"y":50,"shape":"queue","group":"dc"},{"id":"b","label":"Booking","x":64,"y":50,"group":"dc"},{"id":"db","label":"Seat table","x":64,"y":85,"shape":"database","group":"dc"},{"id":"p","label":"Payment","x":90,"y":50,"shape":"external"}],"edges":[{"from":"u","to":"w","step":1},{"from":"w","to":"b","step":2},{"from":"b","to":"db","step":3},{"from":"b","to":"p","step":4}]}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "sequence", "caption": "Two buyers want one seat. Both send the conditional update (1, 2). B waits while A's change is made (3). A gets 1 row changed (4); B re-checks, finds the seat held and gets 0 rows changed (5), so B is told it is taken.", "actors": [{ "id": "a", "label": "Buyer A" }, { "id": "b", "label": "Buyer B" }, { "id": "d", "label": "Database" }], "messages": [{ "from": "a", "to": "d", "label": "Hold 12A if free" }, { "from": "b", "to": "d", "label": "Hold 12A if free" }, { "from": "d", "to": "b", "label": "Row locked by A: B waits", "dashed": true }, { "from": "d", "to": "a", "label": "1 row changed", "dashed": true }, { "from": "d", "to": "b", "label": "Re-check: 0 rows", "dashed": true }] }
+{"kind":"sequence","caption":"Two buyers want one seat. Both send the conditional update (1, 2). B waits while A's change is made (3). A gets 1 row changed (4); B re-checks, finds the seat held and gets 0 rows changed (5), so B is told it is taken.","actors":[{"id":"a","label":"Buyer A"},{"id":"b","label":"Buyer B"},{"id":"d","label":"Database"}],"messages":[{"from":"a","to":"d","label":"Hold 12A if free"},{"from":"b","to":"d","label":"Hold 12A if free"},{"from":"d","to":"b","label":"Row locked by A: B waits","dashed":true},{"from":"d","to":"a","label":"1 row changed","dashed":true},{"from":"d","to":"b","label":"Re-check: 0 rows","dashed":true}]}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "sequence", "caption": "Payment after the hold expired. The buyer pays (1) and the provider takes the money (2). The service tries to confirm the seat (3), but the seat is no longer the buyer's, so 0 rows change (4). The service refunds with a new key, k1-refund (5) and tells the buyer (6).", "actors": [{ "id": "u", "label": "Buyer" }, { "id": "s", "label": "Service" }, { "id": "p", "label": "Payment" }, { "id": "d", "label": "Seat table" }], "messages": [{ "from": "u", "to": "s", "label": "Pay (hold ended)" }, { "from": "s", "to": "p", "label": "Charge, key k1" }, { "from": "s", "to": "d", "label": "Confirm if still mine" }, { "from": "d", "to": "s", "label": "0 rows changed", "dashed": true }, { "from": "s", "to": "p", "label": "Refund (new key)" }, { "from": "s", "to": "u", "label": "Seat lost, refunded", "dashed": true }] }
+{"kind":"sequence","caption":"Payment after the hold expired. The buyer pays (1) and the provider takes the money (2). The service tries to confirm the seat (3), but the seat is no longer the buyer's, so 0 rows change (4). The service refunds with a new key, k1-refund (5) and tells the buyer (6).","actors":[{"id":"u","label":"Buyer"},{"id":"s","label":"Service"},{"id":"p","label":"Payment"},{"id":"d","label":"Seat table"}],"messages":[{"from":"u","to":"s","label":"Pay (hold ended)"},{"from":"s","to":"p","label":"Charge, key k1"},{"from":"s","to":"d","label":"Confirm if still mine"},{"from":"d","to":"s","label":"0 rows changed","dashed":true},{"from":"s","to":"p","label":"Refund (new key)"},{"from":"s","to":"u","label":"Seat lost, refunded","dashed":true}]}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "graph", "caption": "Waiting room. A burst of buyers arrives at once (1) and waits in a line. A gate releases people at the rate the booking service can finish, for example 2,000 a second (2). The booking service sees a steady flow (3).", "groups": [{ "id": "dc", "label": "Our system" }], "nodes": [{ "id": "u", "label": "1M buyers", "x": 12, "y": 50, "shape": "client" }, { "id": "q", "label": "Line", "x": 38, "y": 50, "shape": "queue", "group": "dc" }, { "id": "g", "label": "Gate 2,000/s", "x": 64, "y": 50, "group": "dc" }, { "id": "b", "label": "Booking", "x": 88, "y": 50, "group": "dc" }], "edges": [{ "from": "u", "to": "q", "step": 1 }, { "from": "q", "to": "g", "step": 2 }, { "from": "g", "to": "b", "step": 3 }] }
+{"kind":"graph","caption":"Waiting room. A burst of buyers arrives at once (1) and waits in a line. A gate releases people at the rate the booking service can finish, for example 2,000 a second (2). The booking service sees a steady flow (3).","groups":[{"id":"dc","label":"Our system"}],"nodes":[{"id":"u","label":"1M buyers","x":12,"y":50,"shape":"client"},{"id":"q","label":"Line","x":38,"y":50,"shape":"queue","group":"dc"},{"id":"g","label":"Gate 2,000/s","x":64,"y":50,"group":"dc"},{"id":"b","label":"Booking","x":88,"y":50,"group":"dc"}],"edges":[{"from":"u","to":"q","step":1},{"from":"q","to":"g","step":2},{"from":"g","to":"b","step":3}]}
 ```

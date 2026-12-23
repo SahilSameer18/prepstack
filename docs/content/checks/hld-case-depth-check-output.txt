@@ -1,0 +1,41 @@
+Runtime: PostgreSQL 18.7
+Synthetic schema retained: case36_3f42ac957f9d
+  shortener: 6
+  quota boundaries: 3
+  quota workloads: 300
+  version boundaries: 6
+  deletion repair: 7
+  chat SQL: 3
+  chat workloads: 200
+  chat session: 1
+  provider uncertainty: 3
+  notification workloads: 200
+  notification capacity: 1
+  feed paging: 3
+  feed workloads: 200
+  file commit: 4
+  file garbage collection: 1
+  file arithmetic: 1
+  video workloads: 300
+  video byte accounting: 3
+  offer ABA: 3
+  matching workloads: 200
+  location version: 1
+  location boundary: 1
+  URL identity: 5
+  crawler lease: 1
+  egress policy fixture: 4
+  crawler workloads: 100
+  top-K counterexample: 2
+  checkpoint workloads: 200
+  window lifecycle: 3
+  payment reconciliation SQL: 3
+  provider idempotency model: 2
+  PostgreSQL boundary: 3
+  exact lesson SQL: 2
+  booking concurrency: 6
+  hold ABA SQL: 2
+  hold deadline SQL: 1
+  multi-seat rollback SQL: 1
+  PostgreSQL clock: 2
+PASS: 1784 assertions; 800 fresh seeded workloads; all 12 case contracts covered by scoped checks.

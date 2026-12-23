@@ -803,7 +803,7 @@ export default {
    },
    "hld-case-url-shortener": {
     "overview": [
-     "A URL shortener (a service that turns a long web address into a short one and sends visitors from the short one to the long one) is a small problem with real choices inside it. This note builds one design from stated assumptions, not \"the\" answer. The central trade-off: codes that never repeat, and a redirect that is fast yet sees every click. After this note you can size the system, choose a code scheme with reasons, and explain 301 against 302."
+     "A URL shortener creates a public code and redirects readers to a saved destination. The interesting decisions are code ownership, concurrent aliases, expiry, caching and what a lost reply means. We compare a simple durable allocation path with measured cache behaviour, then examine disabling a link while an old read is still in flight. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
@@ -817,7 +817,7 @@ export default {
    },
    "hld-case-rate-limiter": {
     "overview": [
-     "A rate limiter (a guard that refuses a caller who sends too many requests in a time) protects an API from overload and from one noisy caller. With one server it is a counter. With many servers the hard part is that the count must be shared, and shared fast. This note builds one design from stated assumptions, not \"the\" answer. The central trade-off: accuracy against speed and availability. After this note you can place the limiter, choose an algorithm, and explain what happens when its store is down."
+     "A rate limiter protects a service by refusing or deferring work beyond a stated allowance. The contract includes bursts, sustained rate, caller scope and what happens when shared state fails. A local fallback can improve availability while weakening a global quota. We make that trade-off explicit instead of presenting one policy as correct for every API. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
@@ -831,7 +831,7 @@ export default {
    },
    "hld-case-key-value-store": {
     "overview": [
-     "A key-value store (a database that finds a value by its key and nothing else) must keep working when machines fail. This note builds one design from stated assumptions, close to the Dynamo paper (2007), and says where it differs. The central trade-off is availability (the store keeps accepting requests) against consistency (every reader sees the same, latest value): this design stays writable during failures and lets copies disagree for a while. After this note you can explain the ring, quorums, hinted handoff, vector clocks and repair."
+     "A distributed key-value store places and copies records across machines. This case follows the historical Dynamo-style choice of available writes with explicit stale/conflicting-version handling. Acknowledgement thresholds, membership, deletions and repair matter more than the product names in a diagram. We trace a stale replica returning after a deletion and distinguish quorum overlap from a complete consistency guarantee. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
@@ -845,7 +845,7 @@ export default {
    },
    "hld-case-chat": {
     "overview": [
-     "A chat system (an app where people send short messages to one person or a group and see replies at once) looks easy until messages must arrive in the right order, once, even when a phone is off. This note builds one design from stated assumptions, not \"the\" answer. The central trade-off: an open connection for every user gives speed but costs memory. After this note you can size the system, explain WebSocket, find a user's connection, and give every message a fixed place in its conversation."
+     "A chat service connects people in real time and keeps history for reconnecting devices. Sending, durable acceptance, recipient delivery and reading are separate steps. This case explains per-conversation order, retry identity, live-session ownership and offline catch-up. Its main challenge is preserving those boundaries when a reply disappears, messages arrive out of order or an old connection closes late. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
@@ -859,7 +859,7 @@ export default {
    },
    "hld-case-notifications": {
     "overview": [
-     "A notification service (a system that other services call to tell a user something by push, email or text message) must handle sudden bursts, mixed urgency, and providers (outside companies that do the final delivery) that fail. A push is a pop-up message an app sends to a phone. This note builds one design from stated assumptions, not \"the\" answer. The central trade-off: retry enough to never lose a message, but not so much that users get repeats. After this note you can keep login codes fast during a campaign and explain retries and send ids."
+     "A notification service accepts work and attempts handoff to push, email or SMS providers. Campaigns and login codes have different urgency, consent and expiry needs. A queue and internal send identity help recovery, but they cannot prove what an external provider did after its reply disappeared. We separate durable acceptance, provider acceptance, unknown outcomes and actual delivery evidence. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
@@ -873,7 +873,7 @@ export default {
    },
    "hld-case-news-feed": {
     "overview": [
-     "A news feed (the home page that lists the latest posts from the people you follow) is read far more often than it is written, so the question is when to do the work: when someone posts, or when someone opens the app. This note builds one design from stated assumptions, not \"the\" answer. The central trade-off is copying each post to every follower against collecting posts at read time, and what to do about accounts with millions of followers. The numbers are examples worked out with a short program, not real company figures. After this note you can size the system and explain the hybrid rule."
+     "A newest-first feed combines posts from followed accounts. Copying references when an author posts can reduce read work, while reading large authors on demand can reduce fan-out bursts. This case compares those choices under explicit assumptions. Derived feed lists are candidates: current deletion, follow and privacy rules still decide what a viewer is allowed to see. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
@@ -887,7 +887,7 @@ export default {
    },
    "hld-case-file-storage": {
     "overview": [
-     "A file storage and sync service (like Dropbox) keeps a user's files safe in the cloud and the same on every device. This note builds one reasonable design from stated assumptions. The central trade-off is how to cut files into blocks: small blocks mean less data to upload after an edit, but more records to track. The numbers are examples worked out with a short program. After this note you can explain block uploads, a change list per user, and offline edits on two devices."
+     "File synchronization combines durable bytes, versioned metadata and a retained change log. Devices may stop during uploads or edit the same old version while offline. This case starts with a manifest of permitted immutable blocks and a conditional commit, then examines resuming uploads, conflict copies, cursor recovery and safe cleanup. A content fingerprint is an identifier, not permission to read another user’s bytes. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
@@ -901,7 +901,7 @@ export default {
    },
    "hld-case-video-streaming": {
     "overview": [
-     "A video streaming service lets people upload videos and watch them without long waits, on fast and slow connections. This note builds one reasonable design from stated assumptions. The central trade-off is storage cost against smooth playback: we store each video many times at different quality levels so every viewer gets one that fits. The numbers are examples worked out with a short program. After this note you can explain preparing a video, adaptive bit rate (the player switching quality as the connection changes), and why a CDN (a network of caches close to viewers) carries almost all the traffic."
+     "A video service stores an original, prepares playable versions and delivers segments through a chosen cache path. Upload acceptance, processing readiness and smooth playback are different promises. This case explains a declared rendition set, versioned worker outputs, conditional manifest publication and client adaptation. It also distinguishes requests saved at the edge from actual delivery bytes saved at the origin. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
@@ -915,7 +915,7 @@ export default {
    },
    "hld-case-ride-sharing": {
     "overview": [
-     "A ride-sharing service shows nearby drivers to a rider and gives each ride request to one driver. This note builds one reasonable design from stated assumptions. The central trade-off is speed against exactness: a grid index (a lookup structure that finds drivers by place) checks a few cells, not every driver, and an atomic claim (one step that cannot be split) makes sure a driver gets only one ride. The numbers are examples worked out with a short program. After this note you can explain the grid search, when it gives the right answer, and how a match stays safe when drivers decline or go offline."
+     "Ride matching separates finding nearby candidates from assigning one driver to one ride. Positions are frequent and may be stale or reordered; assignments need a durable single-winner boundary. This case uses an explicitly planar grid example, then traces two riders, expiring offers and delayed callbacks. A fast spatial lookup alone cannot prove a driver is still available or the global nearest. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
@@ -929,7 +929,7 @@ export default {
    },
    "hld-case-web-crawler": {
     "overview": [
-     "A web crawler (a program that downloads pages by following links) feeds a search index. It must be fast, yet never overload one site and never add the same URL twice. This design rests on made-up assumptions. After reading you can size a crawl, explain a polite scheduler, and compare a Bloom filter with an exact set for remembering URLs."
+     "A crawler discovers and fetches permitted web pages under a bounded network policy. URL identity, scheduling, successful fetching and content similarity are separate concerns. This case explains origin-level politeness, robots rules, safe destination checks and recovery after a worker stops. It avoids assuming every query-string order means the same resource or that a Bloom positive proves a page was fetched. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
@@ -943,7 +943,7 @@ export default {
    },
    "hld-case-ticket-booking": {
     "overview": [
-     "A ticket site sells a fixed number of seats, and many people want the same ones at the same second. The central trade-off is correctness against speed: one seat must never be sold twice, yet the site must not freeze when a million people arrive. The design rests on made-up assumptions. After reading you can stop double booking with one atomic database update (one step that cannot be split; here in PostgreSQL), explain holds, a waiting room and payment retries, and say what happens when payment arrives after a hold ended."
+     "Ticket booking combines a scarce seat with a slower external payment. The database can decide one seat owner, but it cannot make the provider part of its local transaction. This case uses PostgreSQL conditional updates, exact hold identities, deadlines and a recoverable payment workflow. A late success must never claim a replacement hold, even if the buyer is the same person. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
@@ -957,7 +957,7 @@ export default {
    },
    "hld-case-top-k-counting": {
     "overview": [
-     "Many servers see a stream of events (clicks, searches, video views), and a dashboard must show the top K items of the last hour. The central trade-off is exactness against memory: counting every item exactly needs space for every item, while a small sketch gives answers that are close but may be too high. After reading you can explain the count-min sketch, keep the top K in a small heap (a list that always shows which entry is the smallest), and handle time windows and late events."
+     "A top-K service ranks events for a declared time window. Exact counting is the starting point; compact sketches estimate counts but do not enumerate every item or guarantee a complete candidate list. This case separates ranking, event identity, event time and checkpoint recovery. A small counterexample shows why a union of local winners can miss the true overall winner. For learners with 0–4 years of experience, explain the normal path first, then use the worked case to defend failure and recovery choices. The workloads are teaching assumptions, not company benchmarks."
     ],
     "topics": [
      "Requirements and scope",
