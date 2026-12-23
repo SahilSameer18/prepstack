@@ -252,7 +252,12 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
 
     const syncScopes = ['dbms', 'os', 'cn', 'oops', 'hld'].map(subject => ({ subject }));
     syncScopes.push({ subject: 'hld', sectionPrefix: 'hld-case-' });
-    for (const { subject, sectionPrefix } of syncScopes) {
+    // Include the exact cross-subject corrections, not only a worked-case chunk.
+    syncScopes.push(
+      { subject: 'cn', sectionPrefix: 'cn-http-https-tls', marker: 'A method is the action word' },
+      { subject: 'os', sectionPrefix: 'os-synchronization', marker: 'Java volatile follows different language rules' },
+    );
+    for (const { subject, sectionPrefix, marker = 'Worked case —' } of syncScopes) {
       it(`re-syncs ${sectionPrefix || subject} worked cases and missing topics without duplicate embeddings`, async (t) => {
         // Exercise real ingestion against disposable MongoDB, with no .env, Redis or paid AI calls.
         const embedder = require('../src/modules/knowledge/embedder');
@@ -267,7 +272,7 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
         await KnowledgeChunk.deleteMany({});
         await KnowledgeChunk.insertMany(desired.map(chunk => ({ ...chunk, embedding: unitVec(0) })));
         const inScope = chunk => chunk.subject === subject && (!sectionPrefix || chunk.sectionId?.startsWith(sectionPrefix));
-        const revised = desired.find(chunk => inScope(chunk) && chunk.text.includes('Worked case —'));
+        const revised = desired.find(chunk => inScope(chunk) && chunk.text.includes(marker));
         const added = sectionPrefix
           ? desired.find(chunk => inScope(chunk) && !chunk.chunkId.endsWith('#overview') && chunk.chunkId !== revised?.chunkId)
           : desired.find(chunk => chunk.chunkId.startsWith(`topic:${subject}-`));
@@ -289,7 +294,7 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
         const found = await keywordSearch({ query: added.title, subject, sourceType: 'notes', limit: 100 });
         assert.ok(found.some(chunk => chunk.chunkId === added.chunkId), 'new subject topic is searchable after ingestion');
         const worked = await keywordSearch({ query: revised.title, subject, sourceType: 'notes', limit: 100 });
-        assert.ok(worked.some(chunk => chunk.chunkId === revised.chunkId && chunk.text.includes('Worked case —')));
+        assert.ok(worked.some(chunk => chunk.chunkId === revised.chunkId && chunk.text.includes(marker)));
         const replay = await seedKnowledge({ dryRun: false, max: 0, paceMs: 0 });
         assert.equal(replay.embedded, 0);
         assert.equal(embedding.mock.callCount(), 2);

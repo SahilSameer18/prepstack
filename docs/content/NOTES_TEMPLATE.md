@@ -29,7 +29,9 @@ roadmapSteps: backend:database-design
 ## Diagram                a fenced json block (kinds below); repeat the heading for more diagrams
 ```
 
-**All four subjects are fully Markdown (DBMS 10 Nov 2026, CN 11 Nov 2026, OS and OOP 13 Nov 2026; each published without an outside reader).** The OS and OOP files follow the same process, with the numbers of the OS notes computed by `docs/content/checks/os-check.py` and every Java example of the OOP notes compiled and run (`docs/content/checks/oops/`). All ten DBMS sections are files in `server/src/modules/notes/content/dbms/`, and `dbms.js` puts them in reading order by following their `next` links (`orderByNext` in `markdownSections.js`; a broken chain stops the seed). The other subjects are still JS files. **Process for the next subject:** write each section as a draft in a `drafts/` folder next to the others (the loader reads only the top folder, so a draft is not on the site), from source notes in `docs/content/source-notes/`; add its claims to `SOURCES.md`; have an outside reader go through it (`REVIEW_CHECKLIST.md`); then add `lastChecked: YYYY-MM-DD`, move the file up one folder, remove the old section from the JS file, run `npm run seed:notes` and both test suites, and fill the "Checked by" cells in `SOURCES.md`. **DBMS was published on 10 Nov 2026 before an outside reader had read it** (the project owner chose to publish): its `lastChecked` means "checked against its sources by the author and by two AI reviewers", not "reviewed by a second person". Each file says so in its header comment.
+**All five subjects now load Markdown lessons.** Their small JS modules arrange the files using `orderByNext`; they are not a second content source. A broken chain stops loading instead of dropping a lesson. Earlier November 2026 drafts were published without an outside reader; inherited `lastChecked` dates remain historical display metadata, not independent review or release approval.
+
+For an upgrade, edit the existing lesson in the authorized working branch, preserve IDs/aliases/quiz answer positions, update version-bound claims and source evidence, execute applicable examples and verify compatibility. Technical draft checks and local artifact generation do not publish content. Independent review and explicit owner approval still gate transactional Notes publication and matching Knowledge ingestion; follow `REVIEW_CHECKLIST.md`. Do not run a seed merely to validate a draft or follow the obsolete JS-to-Markdown migration process.
 
 A mistake in the format (an unknown heading, two right answers, broken diagram JSON, an id that is not the file name) stops the seed with the file name and line. Windows line endings are fine. Code fence lines are dropped from an example but the code stays, and a heading or field line inside a code fence is just text. `<!-- comments -->` are ignored.
 
@@ -39,7 +41,7 @@ A mistake in the format (an unknown heading, two right answers, broken diagram J
 {
   id: "os-deadlocks",            // permanent: <subject>-<words>; never changed, links use it (never the title)
   title: "Deadlocks",
-  lastChecked: "2026-11-09",     // set ONLY when the section is rewritten to this template and reviewed
+  lastChecked: "2026-11-09",     // historical layout/display metadata; current checks/review live in the register
   overview: ["paragraph one", "paragraph two"],   // 60 to 120 words in total
   topics: [ { name, definition, why, example, failure } ],            // 4 to 8
   questions: [ { question, answer } ],                                // 3 to 5

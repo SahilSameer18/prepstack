@@ -1,5 +1,7 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**Phase 3.7 final content compatibility, 23 December 2026:** all five subjects retain topic IDs/legacy aliases, 330 quiz answer positions, section links and historical dates. Current reading estimates derive from the same lesson data as Notes. Read-only saved-history regressions cover all 66 sections, including completed/split/locked records; no history or scheduling migration ran. [Verification](../../TESTING.md#phase-37-final-subject-integration). Phase 3 technical integration is complete; independent review/live publication remain pending.
+
 **Phase 3.6 content compatibility, 23 December 2026:** the 12 revised HLD case studies retain all 84 topic identities, quiz answer positions and section links. Reading estimates use current text; saved plans, completed history and scheduling code were not migrated. Full server planning/learning regressions pass. [Verification](../../TESTING.md#phase-36-system-design-case-studies). Phase 3.7 cross-subject integration is next.
 
 **Phase 3.5 content compatibility, 23 December 2026:** all existing topic identities, quiz answer positions and section links remain; six HLD topics extend existing lessons without fabricated legacy positions. HLD reading estimates derive from the current content; saved plans, completed history and scheduling code were not migrated. Full server regressions, including actual-content planning and learning integration, pass. [Verification](../../TESTING.md#phase-35-system-design-foundations).

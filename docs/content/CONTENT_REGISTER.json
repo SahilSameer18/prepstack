@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "recordedAt": "2026-12-22",
   "baselineRevision": "ce533ae13978372b8a35f4955df9b06222ce9f8b",
-  "scope": "Current CS Notes: 467 topics / 66 sections. All five subjects, including 11 HLD foundations and 12 case studies, have technical self-checks recorded per batch. Phase 3.7 cross-subject reconciliation, independent human review and approved live publication remain separate.",
+  "scope": "Current CS Notes: 467 topics / 66 sections. Phase 3.1–3.7 technical batches and cross-subject integration are self-checked. Independent human review, CONTENT-001 review and approved live Notes/Knowledge publication remain pending.",
   "decisions": {
     "dsaFirstLanguage": "Java",
     "independentReviewers": "none available",
@@ -34,7 +34,8 @@
         "docs/content/source-notes/os-drafts.md",
         "docs/content/source-notes/os-oops-phase1.md",
         "docs/content/source-notes/os-phase32.md",
-        "docs/content/source-notes/phase3-applied-depth.md"
+        "docs/content/source-notes/phase3-applied-depth.md",
+        "docs/content/source-notes/phase3-integration.md"
       ],
       "independentReviewer": null,
       "confirmedReviewHours": null,
@@ -355,7 +356,8 @@
         "docs/content/source-notes/cn-batch-a.md",
         "docs/content/source-notes/cn-batch-b.md",
         "docs/content/source-notes/cn-phase33.md",
-        "docs/content/source-notes/phase3-applied-depth.md"
+        "docs/content/source-notes/phase3-applied-depth.md",
+        "docs/content/source-notes/phase3-integration.md"
       ],
       "independentReviewer": null,
       "confirmedReviewHours": null,
@@ -2220,7 +2222,7 @@
       "sectionId": "os-synchronization",
       "batchId": "cs-os",
       "sourceFile": "server/src/modules/notes/content/os/os-synchronization.md",
-      "sha256": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
+      "sha256": "ed0be3bdc9284ce5b3736253d374fdb637ca917009ed7acf99c43363a5fe179c",
       "historicalLastChecked": "2026-11-12",
       "topics": [
         {
@@ -2306,23 +2308,23 @@
         {
           "locator": "os-synchronization#topic-4",
           "name": "Atomics, memory ordering and futexes",
-          "sha256": "99bfa08ef75a45659f19fa01d8b20f3178d9777e2ea4a5f42d5296be5f21036c",
+          "sha256": "862ef0e5efa038cfffee9f7c11e038847ceace9837c07bbcceae033b980f3663",
           "claims": [
-            "OS32/os-synchronization/atomics-memory-ordering-and-futexes/definition",
-            "OS32/os-synchronization/atomics-memory-ordering-and-futexes/why",
-            "OS32/os-synchronization/atomics-memory-ordering-and-futexes/example",
-            "OS32/os-synchronization/atomics-memory-ordering-and-futexes/failure"
+            "P37/OS32/os-synchronization/atomics-memory-ordering-and-futexes/definition",
+            "P37/OS32/os-synchronization/atomics-memory-ordering-and-futexes/why",
+            "P37/OS32/os-synchronization/atomics-memory-ordering-and-futexes/example",
+            "P37/OS32/os-synchronization/atomics-memory-ordering-and-futexes/failure"
           ],
           "canonicalTopicId": "os-synchronization/atomics-memory-ordering-and-futexes",
           "checks": {
-            "contentVersion": "99bfa08ef75a45659f19fa01d8b20f3178d9777e2ea4a5f42d5296be5f21036c",
+            "contentVersion": "862ef0e5efa038cfffee9f7c11e038847ceace9837c07bbcceae033b980f3663",
             "claimAudit": "complete",
             "execution": "passed",
             "executionScope": "Named fixtures only: 64 Linux/C checks and 200 finite-model scenarios. No physical-copy counts, real-time latency, power loss, native-hardware performance, glibc-NPTL implementation or full cgroup/container certification is inferred.",
             "selfReview": "passed",
             "independentReview": "pending",
             "release": "hold",
-            "evidence": "docs/content/source-notes/os-phase32.md",
+            "evidence": "docs/content/source-notes/phase3-integration.md",
             "executionEvidence": [
               "docs/content/checks/os-check-output.txt",
               "docs/content/checks/os-linux-check-output.txt"
@@ -2437,22 +2439,22 @@
           }
         }
       ],
-      "contentVersion": "395d6419c2f268664970f8ff3ef99e5542295dfbf46037a41df2c465e60f9790",
+      "contentVersion": "32b42649d68644a4061185eb59a39211025f9b9ccc8f04f7516891b850d240aa",
       "claims": [
-        "DEPTH/OS32/os-synchronization/overview",
-        "DEPTH/OS32/os-synchronization/questions",
-        "DEPTH/OS32/os-synchronization/mistakes",
-        "DEPTH/OS32/os-synchronization/quiz",
-        "DEPTH/OS32/os-synchronization/diagrams"
+        "P37/DEPTH/OS32/os-synchronization/overview",
+        "P37/DEPTH/OS32/os-synchronization/questions",
+        "P37/DEPTH/OS32/os-synchronization/mistakes",
+        "P37/DEPTH/OS32/os-synchronization/quiz",
+        "P37/DEPTH/OS32/os-synchronization/diagrams"
       ],
       "review": {
-        "contentVersion": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
+        "contentVersion": "ed0be3bdc9284ce5b3736253d374fdb637ca917009ed7acf99c43363a5fe179c",
         "sourceCheck": "self-checked",
         "quizReview": "self-checked",
         "plainEnglish": "self-reviewed",
         "independentReview": "pending",
         "release": "hold",
-        "evidence": "docs/content/source-notes/phase3-applied-depth.md"
+        "evidence": "docs/content/source-notes/phase3-integration.md"
       }
     },
     {
@@ -7225,7 +7227,7 @@
       "sectionId": "cn-http-https-tls",
       "batchId": "cs-cn",
       "sourceFile": "server/src/modules/notes/content/cn/cn-http-https-tls.md",
-      "sha256": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
+      "sha256": "193bad3628181e52eab606b48155bac607e01a5e09dd601ecaa26b394f45045c",
       "historicalLastChecked": "2026-11-11",
       "topics": [
         {
@@ -7257,16 +7259,16 @@
         {
           "locator": "cn-http-https-tls#topic-2",
           "name": "Methods: safe and idempotent",
-          "sha256": "9bebd5eec34506cc630d3a49fc93e90955e5fbe45fe9ca9d4e20281a3d875934",
+          "sha256": "e91f59687f24d78ce213c77205074282e69d0f879fde044ebc1ceb2b504af896",
           "claims": [
-            "CN33/cn-http-https-tls/methods-safe-and-idempotent/definition",
-            "CN33/cn-http-https-tls/methods-safe-and-idempotent/why",
-            "CN33/cn-http-https-tls/methods-safe-and-idempotent/example",
-            "CN33/cn-http-https-tls/methods-safe-and-idempotent/failure"
+            "P37/CN33/cn-http-https-tls/methods-safe-and-idempotent/definition",
+            "P37/CN33/cn-http-https-tls/methods-safe-and-idempotent/why",
+            "P37/CN33/cn-http-https-tls/methods-safe-and-idempotent/example",
+            "P37/CN33/cn-http-https-tls/methods-safe-and-idempotent/failure"
           ],
           "canonicalTopicId": "cn-http-https-tls/methods-safe-and-idempotent",
           "checks": {
-            "contentVersion": "9bebd5eec34506cc630d3a49fc93e90955e5fbe45fe9ca9d4e20281a3d875934",
+            "contentVersion": "e91f59687f24d78ce213c77205074282e69d0f879fde044ebc1ceb2b504af896",
             "claimAudit": "complete",
             "execution": "not-applicable",
             "executionReason": "Conceptual protocol, policy or architecture explanation checked against references; no corresponding router, browser algorithm, mail server or full transport stack was executed.",
@@ -7274,7 +7276,7 @@
             "selfReview": "passed",
             "independentReview": "pending",
             "release": "hold",
-            "evidence": "docs/content/source-notes/cn-phase33.md",
+            "evidence": "docs/content/source-notes/phase3-integration.md",
             "executionEvidence": [
               "docs/content/checks/cn-check-output.txt"
             ]
@@ -7437,22 +7439,22 @@
           }
         }
       ],
-      "contentVersion": "ec968bc947311b25f6d4f3a83c833f45206b8d166b0701b95ed404a8b7aadd61",
+      "contentVersion": "0450ca805ca999f196f9a096d0a35861d4dd5b9e2925184f7329a6d518eddd29",
       "claims": [
-        "DEPTH/CN33/cn-http-https-tls/overview",
-        "DEPTH/CN33/cn-http-https-tls/questions",
-        "DEPTH/CN33/cn-http-https-tls/mistakes",
-        "DEPTH/CN33/cn-http-https-tls/quiz",
-        "DEPTH/CN33/cn-http-https-tls/diagrams"
+        "P37/DEPTH/CN33/cn-http-https-tls/overview",
+        "P37/DEPTH/CN33/cn-http-https-tls/questions",
+        "P37/DEPTH/CN33/cn-http-https-tls/mistakes",
+        "P37/DEPTH/CN33/cn-http-https-tls/quiz",
+        "P37/DEPTH/CN33/cn-http-https-tls/diagrams"
       ],
       "review": {
-        "contentVersion": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
+        "contentVersion": "193bad3628181e52eab606b48155bac607e01a5e09dd601ecaa26b394f45045c",
         "sourceCheck": "self-checked",
         "quizReview": "self-checked",
         "plainEnglish": "self-reviewed",
         "independentReview": "pending",
         "release": "hold",
-        "evidence": "docs/content/source-notes/phase3-applied-depth.md"
+        "evidence": "docs/content/source-notes/phase3-integration.md"
       }
     },
     {
@@ -26790,114 +26792,6 @@
       "disposition": "self-checked-awaiting-independent-review"
     },
     {
-      "id": "OS32/os-synchronization/atomics-memory-ordering-and-futexes/definition",
-      "scope": "topic",
-      "topicLocator": "os-synchronization#topic-4",
-      "contentVersion": "99bfa08ef75a45659f19fa01d8b20f3178d9777e2ea4a5f42d5296be5f21036c",
-      "location": "Topic: Atomics, memory ordering and futexes / definition",
-      "text": "An atomic operation acts indivisibly on its object. Memory ordering also controls when other accesses can be observed. In C, conflicting non-atomic accesses in different threads without the required happens-before relation (the ordering/visibility guarantee defined by the language) are a data race and cause undefined behavior.",
-      "source": {
-        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
-        "section": "5.1.2.4 data races; 7.17.3 ordering; 7.17.7 atomic operations",
-        "version": "WG14 N1570 C11 committee draft, 12 April 2011; C11 examples compiled with explicit -std=c11"
-      },
-      "sourceIds": [
-        "C11",
-        "M-FUTEX",
-        "O-LOCKS"
-      ],
-      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-22",
-      "checker": "AI technical self-review; not independent human review",
-      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
-      "evidence": "docs/content/source-notes/os-phase32.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review"
-    },
-    {
-      "id": "OS32/os-synchronization/atomics-memory-ordering-and-futexes/why",
-      "scope": "topic",
-      "topicLocator": "os-synchronization#topic-4",
-      "contentVersion": "99bfa08ef75a45659f19fa01d8b20f3178d9777e2ea4a5f42d5296be5f21036c",
-      "location": "Topic: Atomics, memory ordering and futexes / why",
-      "text": "Making a counter update atomic and safely publishing a related data structure are different requirements.",
-      "source": {
-        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
-        "section": "5.1.2.4 data races; 7.17.3 ordering; 7.17.7 atomic operations",
-        "version": "WG14 N1570 C11 committee draft, 12 April 2011; C11 examples compiled with explicit -std=c11"
-      },
-      "sourceIds": [
-        "C11",
-        "M-FUTEX",
-        "O-LOCKS"
-      ],
-      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-22",
-      "checker": "AI technical self-review; not independent human review",
-      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
-      "evidence": "docs/content/source-notes/os-phase32.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review"
-    },
-    {
-      "id": "OS32/os-synchronization/atomics-memory-ordering-and-futexes/example",
-      "scope": "topic",
-      "topicLocator": "os-synchronization#topic-4",
-      "contentVersion": "99bfa08ef75a45659f19fa01d8b20f3178d9777e2ea4a5f42d5296be5f21036c",
-      "location": "Topic: Atomics, memory ordering and futexes / example",
-      "text": "C atomic_fetch_add can safely increment one atomic counter. A release store and matching acquire load can publish earlier initialized data when the acquire observes the release as required by the memory model. A mutex is often clearer for several fields forming one invariant.",
-      "source": {
-        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
-        "section": "5.1.2.4 data races; 7.17.3 ordering; 7.17.7 atomic operations",
-        "version": "WG14 N1570 C11 committee draft, 12 April 2011; C11 examples compiled with explicit -std=c11"
-      },
-      "sourceIds": [
-        "C11",
-        "M-FUTEX",
-        "O-LOCKS"
-      ],
-      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-22",
-      "checker": "AI technical self-review; not independent human review",
-      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
-      "evidence": "docs/content/source-notes/os-phase32.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review"
-    },
-    {
-      "id": "OS32/os-synchronization/atomics-memory-ordering-and-futexes/failure",
-      "scope": "topic",
-      "topicLocator": "os-synchronization#topic-4",
-      "contentVersion": "99bfa08ef75a45659f19fa01d8b20f3178d9777e2ea4a5f42d5296be5f21036c",
-      "location": "Topic: Atomics, memory ordering and futexes / failure",
-      "text": "volatile is not a substitute for synchronization; relaxed atomic access does not publish unrelated data. Linux futexes provide compare-and-wait/wake support for higher-level locks, often keeping the uncontended path in user space. Prefer standard primitives to an improvised raw-futex protocol.\n\nFollow-up question: Does an atomic counter make a check-then-update across two fields safe?\n\nAnswer: No. Individual atomic operations do not automatically make a multi-object invariant atomic. Use a suitable lock or a correctly reasoned protocol.",
-      "source": {
-        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
-        "section": "5.1.2.4 data races; 7.17.3 ordering; 7.17.7 atomic operations",
-        "version": "WG14 N1570 C11 committee draft, 12 April 2011; C11 examples compiled with explicit -std=c11"
-      },
-      "sourceIds": [
-        "C11",
-        "M-FUTEX",
-        "O-LOCKS"
-      ],
-      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-22",
-      "checker": "AI technical self-review; not independent human review",
-      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
-      "evidence": "docs/content/source-notes/os-phase32.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review"
-    },
-    {
       "id": "OS32/os-synchronization/locks-mutex-spinlock-and-blocking-locks/definition",
       "scope": "topic",
       "topicLocator": "os-synchronization#topic-5",
@@ -34814,158 +34708,6 @@
       "contentVersion": "485d3528ef6a373d3317ff6cb2600fb4d44cf40147be36f0c7274b5c90629a71",
       "location": "Topic: Request, response and statelessness / failure",
       "text": "Saying \"HTTP keeps a session\". It does not; sessions are built on top with cookies or tokens.\n\nFollow-up question: Does connection reuse make HTTP sessions automatic?\n\nFollow-up answer: No. Transport reuse and application identity are separate. A cookie can identify a server-side session across several transport connections.",
-      "source": {
-        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
-        "version": "RFC 9110; named passages read 22 December 2026"
-      },
-      "sourceIds": [
-        "HTTP",
-        "H1",
-        "H2",
-        "CACHE",
-        "PATCH",
-        "RATE",
-        "COOKIE",
-        "CORS",
-        "TLS",
-        "H3",
-        "QUIC",
-        "WS",
-        "WS2",
-        "SSL"
-      ],
-      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-22",
-      "checker": "AI technical self-review; not independent human review",
-      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
-      "evidence": "docs/content/source-notes/cn-phase33.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review"
-    },
-    {
-      "id": "CN33/cn-http-https-tls/methods-safe-and-idempotent/definition",
-      "scope": "topic",
-      "topicLocator": "cn-http-https-tls#topic-2",
-      "contentVersion": "9bebd5eec34506cc630d3a49fc93e90955e5fbe45fe9ca9d4e20281a3d875934",
-      "location": "Topic: Methods: safe and idempotent / definition",
-      "text": "A method is the action word of a request, such as GET or POST. A safe method requests read-only behavior; incidental logging can still change server state. GET, HEAD, OPTIONS and TRACE are defined as safe, though servers commonly disable TRACE. Idempotent means repeating the same request has the same intended server effect as doing it once; responses can differ. PUT and DELETE, plus all safe methods, are idempotent. POST is neither safe nor idempotent. PATCH (a partial update, RFC 5789) is neither safe nor idempotent by definition, though a particular patch can be made idempotent.",
-      "source": {
-        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
-        "version": "RFC 9110; named passages read 22 December 2026"
-      },
-      "sourceIds": [
-        "HTTP",
-        "H1",
-        "H2",
-        "CACHE",
-        "PATCH",
-        "RATE",
-        "COOKIE",
-        "CORS",
-        "TLS",
-        "H3",
-        "QUIC",
-        "WS",
-        "WS2",
-        "SSL"
-      ],
-      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-22",
-      "checker": "AI technical self-review; not independent human review",
-      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
-      "evidence": "docs/content/source-notes/cn-phase33.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review"
-    },
-    {
-      "id": "CN33/cn-http-https-tls/methods-safe-and-idempotent/why",
-      "scope": "topic",
-      "topicLocator": "cn-http-https-tls#topic-2",
-      "contentVersion": "9bebd5eec34506cc630d3a49fc93e90955e5fbe45fe9ca9d4e20281a3d875934",
-      "location": "Topic: Methods: safe and idempotent / why",
-      "text": "Clients, proxies (middlemen that pass requests along) and browsers can retry idempotent requests safely after a failure. They must not blindly retry a non-idempotent request.",
-      "source": {
-        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
-        "version": "RFC 9110; named passages read 22 December 2026"
-      },
-      "sourceIds": [
-        "HTTP",
-        "H1",
-        "H2",
-        "CACHE",
-        "PATCH",
-        "RATE",
-        "COOKIE",
-        "CORS",
-        "TLS",
-        "H3",
-        "QUIC",
-        "WS",
-        "WS2",
-        "SSL"
-      ],
-      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-22",
-      "checker": "AI technical self-review; not independent human review",
-      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
-      "evidence": "docs/content/source-notes/cn-phase33.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review"
-    },
-    {
-      "id": "CN33/cn-http-https-tls/methods-safe-and-idempotent/example",
-      "scope": "topic",
-      "topicLocator": "cn-http-https-tls#topic-2",
-      "contentVersion": "9bebd5eec34506cc630d3a49fc93e90955e5fbe45fe9ca9d4e20281a3d875934",
-      "location": "Topic: Methods: safe and idempotent / example",
-      "text": "Deleting user 5 twice leaves the same state (gone), so DELETE is idempotent. Posting \"create order\" twice creates two orders, so POST is not.",
-      "source": {
-        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
-        "version": "RFC 9110; named passages read 22 December 2026"
-      },
-      "sourceIds": [
-        "HTTP",
-        "H1",
-        "H2",
-        "CACHE",
-        "PATCH",
-        "RATE",
-        "COOKIE",
-        "CORS",
-        "TLS",
-        "H3",
-        "QUIC",
-        "WS",
-        "WS2",
-        "SSL"
-      ],
-      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-22",
-      "checker": "AI technical self-review; not independent human review",
-      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
-      "evidence": "docs/content/source-notes/cn-phase33.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review"
-    },
-    {
-      "id": "CN33/cn-http-https-tls/methods-safe-and-idempotent/failure",
-      "scope": "topic",
-      "topicLocator": "cn-http-https-tls#topic-2",
-      "contentVersion": "9bebd5eec34506cc630d3a49fc93e90955e5fbe45fe9ca9d4e20281a3d875934",
-      "location": "Topic: Methods: safe and idempotent / failure",
-      "text": "Using GET for an action that changes data. A browser, a crawler (a program that scans pages automatically) or a prefetch (loading a page early in the background) may repeat a GET.\n\nFollow-up question: Can repeated DELETE return 204 then 404 and remain idempotent?\n\nFollow-up answer: Yes. The intended resource state stays deleted. Idempotence concerns the effect, not identical response bytes or status codes.",
       "source": {
         "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
         "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
@@ -51953,196 +51695,6 @@
       ]
     },
     {
-      "id": "DEPTH/OS32/os-synchronization/overview",
-      "scope": "section",
-      "sectionId": "os-synchronization",
-      "contentVersion": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
-      "location": "Section os-synchronization / overview",
-      "text": "[\"Synchronization is how programs that share data take turns so the data stays correct. Without it, two threads (separate paths of execution inside one program) updating one number can lose an update. Synchronization is a large topic in common OS question lists: the race condition, the critical section (the code that touches shared data) and its three requirements, locks, semaphores (counters that make a process wait), monitors (code that lets one process in at a time), and the classic problems. After this section you can trace a race, state the three requirements and work a semaphore trace by hand.\"]",
-      "source": {
-        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
-        "section": "28: exclusion, hardware operations and futex-backed paths",
-        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
-      },
-      "sourceIds": [
-        "O-LOCKS",
-        "O-CV",
-        "O-SEMA",
-        "C11",
-        "M-FUTEX",
-        "K-PI",
-        "OSC8"
-      ],
-      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-23",
-      "checker": "AI technical self-check; independent human review pending",
-      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
-      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review",
-      "additionalSources": [
-        {
-          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
-          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
-          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
-        }
-      ]
-    },
-    {
-      "id": "DEPTH/OS32/os-synchronization/questions",
-      "scope": "section",
-      "sectionId": "os-synchronization",
-      "contentVersion": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
-      "location": "Section os-synchronization / questions",
-      "text": "[{\"question\":\"What is a race condition, and how do you fix it?\",\"answer\":\"It is a bug where the result depends on the order in which threads run. Two threads doing counter = counter + 1 can both read 0 and both write 1, so the final value is 1 instead of 2. The fix is a critical section protected by a lock, so one thread updates at a time.\"},{\"question\":\"What are the three requirements of a critical-section solution?\",\"answer\":\"Mutual exclusion (only one inside), progress (who enters next cannot be delayed forever) and bounded waiting (a limit on how many times others go first).\"},{\"question\":\"What is the difference between a mutex and a semaphore?\",\"answer\":\"A mutex is a lock owned by one thread: only the thread that locked it unlocks it. A semaphore is a counter with wait and signal. A binary semaphore acts like a lock, a counting semaphore lets N users in, and any thread can signal it.\"},{\"question\":\"Why must a condition wait be inside a while loop?\",\"answer\":\"A signal only says the state may have changed, and another thread may have used it already. The loop rechecks the condition each time.\"},{\"question\":\"How does the dining philosophers problem deadlock, and how do you fix it?\",\"answer\":\"If all five take their first chopstick at once, each waits forever. Making one philosopher take the right chopstick first breaks the circle.\"}]",
-      "source": {
-        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
-        "section": "28: exclusion, hardware operations and futex-backed paths",
-        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
-      },
-      "sourceIds": [
-        "O-LOCKS",
-        "O-CV",
-        "O-SEMA",
-        "C11",
-        "M-FUTEX",
-        "K-PI",
-        "OSC8"
-      ],
-      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-23",
-      "checker": "AI technical self-check; independent human review pending",
-      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
-      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review",
-      "additionalSources": [
-        {
-          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
-          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
-          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
-        }
-      ]
-    },
-    {
-      "id": "DEPTH/OS32/os-synchronization/mistakes",
-      "scope": "section",
-      "sectionId": "os-synchronization",
-      "contentVersion": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
-      "location": "Section os-synchronization / mistakes",
-      "text": "[\"Listing \\\"independent and cooperative process\\\" as types of synchronization. They are kinds of processes, and only cooperating ones (which share data) need synchronization.\",\"Treating a counting-semaphore API as if it enforces binary ownership. Respect the chosen protocol; a semaphore is not an owned mutex.\",\"Using if where a while is needed, or calling Peterson's solution safe on any modern machine.\"]",
-      "source": {
-        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
-        "section": "28: exclusion, hardware operations and futex-backed paths",
-        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
-      },
-      "sourceIds": [
-        "O-LOCKS",
-        "O-CV",
-        "O-SEMA",
-        "C11",
-        "M-FUTEX",
-        "K-PI",
-        "OSC8"
-      ],
-      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-23",
-      "checker": "AI technical self-check; independent human review pending",
-      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
-      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review",
-      "additionalSources": [
-        {
-          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
-          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
-          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
-        }
-      ]
-    },
-    {
-      "id": "DEPTH/OS32/os-synchronization/quiz",
-      "scope": "section",
-      "sectionId": "os-synchronization",
-      "contentVersion": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
-      "location": "Section os-synchronization / quiz",
-      "text": "[{\"question\":\"In the stated read/add/write toy model, two threads increment 0 once each. Which final values occur?\",\"options\":[\"Only 2\",\"1 or 2\",\"0, 1 or 2\",\"Only 1\"],\"answer\":1,\"explanation\":\"This enumerates a specific sequentially consistent toy model. An unsynchronized conflicting non-atomic C access is a data race with undefined behavior, not a promise of these two results.\"},{\"question\":\"Which one is not one of the three requirements for a critical-section solution?\",\"options\":[\"Mutual exclusion\",\"Progress\",\"Speed\",\"Bounded waiting\"],\"answer\":2,\"explanation\":\"The three requirements are mutual exclusion, progress and bounded waiting.\"},{\"question\":\"Buffer of 3 slots, empty = 3, full = 0. After produce, produce, produce, consume, what are empty and full?\",\"options\":[\"empty 0, full 3\",\"empty 1, full 2\",\"empty 2, full 1\",\"empty 3, full 0\"],\"answer\":1,\"explanation\":\"Three produces give empty 0, full 3. The consume frees one slot.\"},{\"question\":\"Why is the wait inside a while loop and not an if?\",\"options\":[\"It makes the thread run faster\",\"It stops the lock from being released\",\"The condition may be false again after waking\",\"It removes the need for a mutex\"],\"answer\":2,\"explanation\":\"Another thread can take the item first, so the loop rechecks.\"},{\"question\":\"How does the dining philosophers deadlock get fixed?\",\"options\":[\"Give every philosopher a third chopstick\",\"One philosopher picks up the right chopstick first\",\"Let all philosophers eat at once\",\"Remove all the semaphores\"],\"answer\":1,\"explanation\":\"Changing the order for one philosopher breaks the circle of waiting.\"}]",
-      "source": {
-        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
-        "section": "28: exclusion, hardware operations and futex-backed paths",
-        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
-      },
-      "sourceIds": [
-        "O-LOCKS",
-        "O-CV",
-        "O-SEMA",
-        "C11",
-        "M-FUTEX",
-        "K-PI",
-        "OSC8"
-      ],
-      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-23",
-      "checker": "AI technical self-check; independent human review pending",
-      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
-      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review",
-      "additionalSources": [
-        {
-          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
-          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
-          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
-        }
-      ]
-    },
-    {
-      "id": "DEPTH/OS32/os-synchronization/diagrams",
-      "scope": "section",
-      "sectionId": "os-synchronization",
-      "contentVersion": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
-      "location": "Section os-synchronization / diagrams",
-      "text": "[{\"kind\":\"flow\",\"caption\":\"The shape of every process that uses a critical section.\",\"steps\":[{\"label\":\"Entry section: ask permission\"},{\"label\":\"Critical section: touch the shared data\"},{\"label\":\"Exit section: let the next one in\"},{\"label\":\"Remainder section: everything else\"}]}]",
-      "source": {
-        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
-        "section": "28: exclusion, hardware operations and futex-backed paths",
-        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
-      },
-      "sourceIds": [
-        "O-LOCKS",
-        "O-CV",
-        "O-SEMA",
-        "C11",
-        "M-FUTEX",
-        "K-PI",
-        "OSC8"
-      ],
-      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-23",
-      "checker": "AI technical self-check; independent human review pending",
-      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
-      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review",
-      "additionalSources": [
-        {
-          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
-          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
-          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
-        }
-      ]
-    },
-    {
       "id": "DEPTH/OS32/os-deadlocks/deadlock-starvation-and-livelock/definition",
       "scope": "topic",
       "topicLocator": "os-deadlocks#topic-6",
@@ -55949,231 +55501,6 @@
       "contentVersion": "6c89947e759033f78bf017d2413af831fdd51b1865900d57c6d0cfc9cb04ab99",
       "location": "Topic: WebSocket / failure",
       "text": "Using polling (asking the server again and again) every second when a WebSocket would be lighter. The opposite also fails: using WebSocket for a plain page load.\n\nFollow-up question: When is server-sent events or polling reasonable instead?\n\nFollow-up answer: Choose by direction, update rate, infrastructure and recovery needs. One-way server events or infrequent updates need not require a full two-way WebSocket; all choices need a reconnect policy.",
-      "source": {
-        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
-        "version": "RFC 9110; named passages read 22 December 2026"
-      },
-      "sourceIds": [
-        "HTTP",
-        "H1",
-        "H2",
-        "CACHE",
-        "PATCH",
-        "RATE",
-        "COOKIE",
-        "CORS",
-        "TLS",
-        "H3",
-        "QUIC",
-        "WS",
-        "WS2",
-        "SSL"
-      ],
-      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-23",
-      "checker": "AI technical self-check; independent human review pending",
-      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
-      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review",
-      "additionalSources": [
-        {
-          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
-          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
-        }
-      ]
-    },
-    {
-      "id": "DEPTH/CN33/cn-http-https-tls/overview",
-      "scope": "section",
-      "sectionId": "cn-http-https-tls",
-      "contentVersion": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
-      "location": "Section cn-http-https-tls / overview",
-      "text": "[\"HTTP (HyperText Transfer Protocol) is the language browsers and servers speak. Practical preparation includes GET against POST, which status code means what, why HTTP is called stateless, how cookies and caching work, what HTTPS adds, and how HTTP/2 and HTTP/3 differ from HTTP/1.1. These are practical questions: you will meet them in every API you build.\",\"After this section you can pick the right method and status code, explain statelessness and cookies, describe cache headers, explain what TLS gives you, and say in one line what changed in each HTTP version.\"]",
-      "source": {
-        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
-        "version": "RFC 9110; named passages read 22 December 2026"
-      },
-      "sourceIds": [
-        "HTTP",
-        "H1",
-        "H2",
-        "CACHE",
-        "PATCH",
-        "RATE",
-        "COOKIE",
-        "CORS",
-        "TLS",
-        "H3",
-        "QUIC",
-        "WS",
-        "WS2",
-        "SSL"
-      ],
-      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-23",
-      "checker": "AI technical self-check; independent human review pending",
-      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
-      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review",
-      "additionalSources": [
-        {
-          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
-          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
-        }
-      ]
-    },
-    {
-      "id": "DEPTH/CN33/cn-http-https-tls/questions",
-      "scope": "section",
-      "sectionId": "cn-http-https-tls",
-      "contentVersion": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
-      "location": "Section cn-http-https-tls / questions",
-      "text": "[{\"question\":\"What is the difference between GET and POST?\",\"answer\":\"GET requests a representation, is safe and idempotent by its intended effect, and commonly uses query parameters in the URL. It does not promise identical content every time; GET bodies have no generally defined meaning. POST asks the target to process content and can also have URL parameters. POST has no general idempotence guarantee, although an API can add a deduplication contract.\"},{\"question\":\"What is the difference between 401 and 403?\",\"answer\":\"401 means the request has no valid credentials, so log in. 403 means it understood but refuses the request; that does not prove the caller is authenticated.\"},{\"question\":\"Why is HTTP called stateless and how do we keep a login?\",\"answer\":\"HTTP defines independent request semantics; applications can keep state. A cookie or token supplies context such as the user identity on each request.\"},{\"question\":\"What does HTTPS add to HTTP?\",\"answer\":\"TLS: encryption, integrity and server authentication through a certificate.\"},{\"question\":\"How is HTTP/3 different from HTTP/2?\",\"answer\":\"HTTP/2 runs on TCP, so one lost packet can stall all streams. HTTP/3 runs on QUIC over UDP, which handles loss per stream and includes TLS 1.3.\"}]",
-      "source": {
-        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
-        "version": "RFC 9110; named passages read 22 December 2026"
-      },
-      "sourceIds": [
-        "HTTP",
-        "H1",
-        "H2",
-        "CACHE",
-        "PATCH",
-        "RATE",
-        "COOKIE",
-        "CORS",
-        "TLS",
-        "H3",
-        "QUIC",
-        "WS",
-        "WS2",
-        "SSL"
-      ],
-      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-23",
-      "checker": "AI technical self-check; independent human review pending",
-      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
-      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review",
-      "additionalSources": [
-        {
-          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
-          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
-        }
-      ]
-    },
-    {
-      "id": "DEPTH/CN33/cn-http-https-tls/mistakes",
-      "scope": "section",
-      "sectionId": "cn-http-https-tls",
-      "contentVersion": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
-      "location": "Section cn-http-https-tls / mistakes",
-      "text": "[\"Saying PUT and POST are the same. PUT is idempotent (it replaces a resource, meaning a thing the server holds, at a known address); POST is not.\",\"Saying HTTPS makes a site safe. It protects the connection, not the site's own bugs.\",\"Using 404 for everything or 200 for errors.\"]",
-      "source": {
-        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
-        "version": "RFC 9110; named passages read 22 December 2026"
-      },
-      "sourceIds": [
-        "HTTP",
-        "H1",
-        "H2",
-        "CACHE",
-        "PATCH",
-        "RATE",
-        "COOKIE",
-        "CORS",
-        "TLS",
-        "H3",
-        "QUIC",
-        "WS",
-        "WS2",
-        "SSL"
-      ],
-      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-23",
-      "checker": "AI technical self-check; independent human review pending",
-      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
-      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review",
-      "additionalSources": [
-        {
-          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
-          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
-        }
-      ]
-    },
-    {
-      "id": "DEPTH/CN33/cn-http-https-tls/quiz",
-      "scope": "section",
-      "sectionId": "cn-http-https-tls",
-      "contentVersion": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
-      "location": "Section cn-http-https-tls / quiz",
-      "text": "[{\"question\":\"Which method is NOT idempotent?\",\"options\":[\"GET\",\"PUT\",\"DELETE\",\"POST\"],\"answer\":3,\"explanation\":\"POST has no general idempotence guarantee. GET, PUT and DELETE have idempotent intended effects; their status codes or response content can change between requests.\"},{\"question\":\"A reverse proxy waited for the backend and got no answer in time. Which code is expected?\",\"options\":[\"400\",\"404\",\"502\",\"504\"],\"answer\":3,\"explanation\":\"504 Gateway Timeout means the upstream (the server behind the proxy) did not answer in time. 502 means it gave an invalid answer.\"},{\"question\":\"For a conditional GET, what does a server return when If-None-Match matches the current ETag?\",\"options\":[\"200 with the full body\",\"204 with a new ETag\",\"304 with no body\",\"404\"],\"answer\":2,\"explanation\":\"304 Not Modified tells the client to use its stored copy and sends no body.\"},{\"question\":\"What does the HttpOnly cookie flag do?\",\"options\":[\"Sends the cookie only over HTTPS\",\"Stops JavaScript from reading the cookie\",\"Stops the cookie from expiring\",\"Sends the cookie only to other sites\"],\"answer\":1,\"explanation\":\"HttpOnly hides the cookie from scripts, which limits damage from script injection. Secure is the flag for HTTPS only.\"},{\"question\":\"Which protocol does HTTP/3 run on?\",\"options\":[\"TCP\",\"QUIC over UDP\",\"ICMP\",\"ARP\"],\"answer\":1,\"explanation\":\"HTTP/3 uses QUIC, which is built on UDP.\"}]",
-      "source": {
-        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
-        "version": "RFC 9110; named passages read 22 December 2026"
-      },
-      "sourceIds": [
-        "HTTP",
-        "H1",
-        "H2",
-        "CACHE",
-        "PATCH",
-        "RATE",
-        "COOKIE",
-        "CORS",
-        "TLS",
-        "H3",
-        "QUIC",
-        "WS",
-        "WS2",
-        "SSL"
-      ],
-      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
-      "severity": "medium",
-      "sourceCheck": "supported",
-      "checkedAt": "2026-12-23",
-      "checker": "AI technical self-check; independent human review pending",
-      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
-      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
-      "independentReview": "pending",
-      "disposition": "self-checked-awaiting-independent-review",
-      "additionalSources": [
-        {
-          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
-          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
-        }
-      ]
-    },
-    {
-      "id": "DEPTH/CN33/cn-http-https-tls/diagrams",
-      "scope": "section",
-      "sectionId": "cn-http-https-tls",
-      "contentVersion": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
-      "location": "Section cn-http-https-tls / diagrams",
-      "text": "[{\"kind\":\"flow\",\"caption\":\"A TLS 1.3 connection in outline: hello, server key and certificate, client Finished, then encrypted HTTP.\",\"steps\":[{\"label\":\"Client: ClientHello with key share\"},{\"label\":\"Server: ServerHello, certificate, encrypted parameters\"},{\"label\":\"Client: checks certificate, sends Finished\"},{\"label\":\"HTTP flows inside the encrypted channel\"}]}]",
       "source": {
         "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
         "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
@@ -94801,6 +94128,681 @@
       "evidence": "docs/content/source-notes/hld-phase36.md",
       "independentReview": "pending",
       "disposition": "self-checked-awaiting-independent-review"
+    },
+    {
+      "id": "P37/CN33/cn-http-https-tls/methods-safe-and-idempotent/definition",
+      "scope": "topic",
+      "topicLocator": "cn-http-https-tls#topic-2",
+      "contentVersion": "e91f59687f24d78ce213c77205074282e69d0f879fde044ebc1ceb2b504af896",
+      "location": "Topic: Methods: safe and idempotent / definition",
+      "text": "A method is the action word of a request, such as GET or POST. Safe means the requested effect is read-only; incidental logging can still change server state. GET, HEAD, OPTIONS and TRACE are defined as safe, though servers commonly disable TRACE. Idempotent means repeating the request has the same intended server effect as doing it once; responses can differ. PUT, DELETE and safe methods are idempotent. POST and PATCH have no general idempotence guarantee. An application can give a specific operation a repeat-safe contract.",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2.1–9.2.2: safe effects, intended effects, repeat-safe application contracts, client/proxy retries",
+        "version": "RFC 9110 (June 2022), relevant passages re-read 23 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review"
+    },
+    {
+      "id": "P37/CN33/cn-http-https-tls/methods-safe-and-idempotent/why",
+      "scope": "topic",
+      "topicLocator": "cn-http-https-tls#topic-2",
+      "contentVersion": "e91f59687f24d78ce213c77205074282e69d0f879fde044ebc1ceb2b504af896",
+      "location": "Topic: Methods: safe and idempotent / why",
+      "text": "After a connection fails before a response is received, an idempotent request can be repeated without intentionally repeating its business effect. Do not blindly retry POST. A client needs a known repeat-safe operation contract or evidence that the first request was not applied; a proxy must not automatically retry non-idempotent requests. Idempotence does not promise that retrying will succeed.",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2.1–9.2.2: safe effects, intended effects, repeat-safe application contracts, client/proxy retries",
+        "version": "RFC 9110 (June 2022), relevant passages re-read 23 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review"
+    },
+    {
+      "id": "P37/CN33/cn-http-https-tls/methods-safe-and-idempotent/example",
+      "scope": "topic",
+      "topicLocator": "cn-http-https-tls#topic-2",
+      "contentVersion": "e91f59687f24d78ce213c77205074282e69d0f879fde044ebc1ceb2b504af896",
+      "location": "Topic: Methods: safe and idempotent / example",
+      "text": "Two DELETE requests can leave user 5 deleted while returning different status codes. Two create-order POST requests can create two orders without a deduplication contract. With an enforced, caller-scoped operation key, the same request can return its saved result instead. This is an application guarantee, not something the POST method supplies. See System Design: APIs, Gateways and Rate Limiting for key ownership, changed parameters and expiry.",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2.1–9.2.2: safe effects, intended effects, repeat-safe application contracts, client/proxy retries",
+        "version": "RFC 9110 (June 2022), relevant passages re-read 23 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review"
+    },
+    {
+      "id": "P37/CN33/cn-http-https-tls/methods-safe-and-idempotent/failure",
+      "scope": "topic",
+      "topicLocator": "cn-http-https-tls#topic-2",
+      "contentVersion": "e91f59687f24d78ce213c77205074282e69d0f879fde044ebc1ceb2b504af896",
+      "location": "Topic: Methods: safe and idempotent / failure",
+      "text": "Using GET for an action that changes data. A browser, a crawler (a program that scans pages automatically) or a prefetch (loading a page early in the background) may repeat a GET.\n\nFollow-up question: Can repeated DELETE return 204 then 404 and remain idempotent?\n\nFollow-up answer: Yes. The intended resource state stays deleted. Idempotence concerns the effect, not identical response bytes or status codes.",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2.1–9.2.2: safe effects, intended effects, repeat-safe application contracts, client/proxy retries",
+        "version": "RFC 9110 (June 2022), relevant passages re-read 23 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review"
+    },
+    {
+      "id": "P37/DEPTH/CN33/cn-http-https-tls/overview",
+      "scope": "section",
+      "sectionId": "cn-http-https-tls",
+      "contentVersion": "193bad3628181e52eab606b48155bac607e01a5e09dd601ecaa26b394f45045c",
+      "location": "Section cn-http-https-tls / overview",
+      "text": "[\"HTTP (HyperText Transfer Protocol) is the language browsers and servers speak. Practical preparation includes GET against POST, which status code means what, why HTTP is called stateless, how cookies and caching work, what HTTPS adds, and how HTTP/2 and HTTP/3 differ from HTTP/1.1. These are practical questions: you will meet them in every API you build.\",\"After this section you can pick the right method and status code, explain statelessness and cookies, describe cache headers, explain what TLS gives you, and say in one line what changed in each HTTP version.\"]",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ]
+    },
+    {
+      "id": "P37/DEPTH/CN33/cn-http-https-tls/questions",
+      "scope": "section",
+      "sectionId": "cn-http-https-tls",
+      "contentVersion": "193bad3628181e52eab606b48155bac607e01a5e09dd601ecaa26b394f45045c",
+      "location": "Section cn-http-https-tls / questions",
+      "text": "[{\"question\":\"What is the difference between GET and POST?\",\"answer\":\"GET requests a representation, is safe and idempotent by its intended effect, and commonly uses query parameters in the URL. It does not promise identical content every time; GET bodies have no generally defined meaning. POST asks the target to process content and can also have URL parameters. POST has no general idempotence guarantee, although an API can add a deduplication contract.\"},{\"question\":\"What is the difference between 401 and 403?\",\"answer\":\"401 means the request has no valid credentials, so log in. 403 means it understood but refuses the request; that does not prove the caller is authenticated.\"},{\"question\":\"Why is HTTP called stateless and how do we keep a login?\",\"answer\":\"HTTP defines independent request semantics; applications can keep state. A cookie or token supplies context such as the user identity on each request.\"},{\"question\":\"What does HTTPS add to HTTP?\",\"answer\":\"TLS: encryption, integrity and server authentication through a certificate.\"},{\"question\":\"How is HTTP/3 different from HTTP/2?\",\"answer\":\"HTTP/2 runs on TCP, so one lost packet can stall all streams. HTTP/3 runs on QUIC over UDP, which handles loss per stream and includes TLS 1.3.\"}]",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ]
+    },
+    {
+      "id": "P37/DEPTH/CN33/cn-http-https-tls/mistakes",
+      "scope": "section",
+      "sectionId": "cn-http-https-tls",
+      "contentVersion": "193bad3628181e52eab606b48155bac607e01a5e09dd601ecaa26b394f45045c",
+      "location": "Section cn-http-https-tls / mistakes",
+      "text": "[\"Treating POST as automatically repeat-safe, or saying no POST operation can ever be made repeat-safe. HTTP method semantics and an application's deduplication contract are separate.\",\"Saying HTTPS makes a site safe. It protects the connection, not the site's own bugs.\",\"Using 404 for everything or 200 for errors.\"]",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses; changed HTTP retry wording: RFC 9110 §9.2.2 re-read 23 December 2026",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ]
+    },
+    {
+      "id": "P37/DEPTH/CN33/cn-http-https-tls/quiz",
+      "scope": "section",
+      "sectionId": "cn-http-https-tls",
+      "contentVersion": "193bad3628181e52eab606b48155bac607e01a5e09dd601ecaa26b394f45045c",
+      "location": "Section cn-http-https-tls / quiz",
+      "text": "[{\"question\":\"Which method has no general idempotence guarantee?\",\"options\":[\"GET\",\"PUT\",\"DELETE\",\"POST\"],\"answer\":3,\"explanation\":\"POST has no general idempotence guarantee. GET, PUT and DELETE have idempotent intended effects; their status codes or response content can change between requests.\"},{\"question\":\"A reverse proxy waited for the backend and got no answer in time. Which code is expected?\",\"options\":[\"400\",\"404\",\"502\",\"504\"],\"answer\":3,\"explanation\":\"504 Gateway Timeout means the upstream (the server behind the proxy) did not answer in time. 502 means it gave an invalid answer.\"},{\"question\":\"For a conditional GET, what does a server return when If-None-Match matches the current ETag?\",\"options\":[\"200 with the full body\",\"204 with a new ETag\",\"304 with no body\",\"404\"],\"answer\":2,\"explanation\":\"304 Not Modified tells the client to use its stored copy and sends no body.\"},{\"question\":\"What does the HttpOnly cookie flag do?\",\"options\":[\"Sends the cookie only over HTTPS\",\"Stops JavaScript from reading the cookie\",\"Stops the cookie from expiring\",\"Sends the cookie only to other sites\"],\"answer\":1,\"explanation\":\"HttpOnly hides the cookie from scripts, which limits damage from script injection. Secure is the flag for HTTPS only.\"},{\"question\":\"Which protocol does HTTP/3 run on?\",\"options\":[\"TCP\",\"QUIC over UDP\",\"ICMP\",\"ARP\"],\"answer\":1,\"explanation\":\"HTTP/3 uses QUIC, which is built on UDP.\"}]",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses; changed HTTP retry wording: RFC 9110 §9.2.2 re-read 23 December 2026",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ]
+    },
+    {
+      "id": "P37/DEPTH/CN33/cn-http-https-tls/diagrams",
+      "scope": "section",
+      "sectionId": "cn-http-https-tls",
+      "contentVersion": "193bad3628181e52eab606b48155bac607e01a5e09dd601ecaa26b394f45045c",
+      "location": "Section cn-http-https-tls / diagrams",
+      "text": "[{\"kind\":\"flow\",\"caption\":\"A TLS 1.3 connection in outline: hello, server key and certificate, client Finished, then encrypted HTTP.\",\"steps\":[{\"label\":\"Client: ClientHello with key share\"},{\"label\":\"Server: ServerHello, certificate, encrypted parameters\"},{\"label\":\"Client: checks certificate, sends Finished\"},{\"label\":\"HTTP flows inside the encrypted channel\"}]}]",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ]
+    },
+    {
+      "id": "P37/OS32/os-synchronization/atomics-memory-ordering-and-futexes/definition",
+      "scope": "topic",
+      "topicLocator": "os-synchronization#topic-4",
+      "contentVersion": "862ef0e5efa038cfffee9f7c11e038847ceace9837c07bbcceae033b980f3663",
+      "location": "Topic: Atomics, memory ordering and futexes / definition",
+      "text": "An atomic operation acts indivisibly on its object. Memory ordering also controls when other accesses can be observed. In C, conflicting non-atomic accesses in different threads without the required happens-before relation (the ordering/visibility guarantee defined by the language) are a data race and cause undefined behavior.",
+      "source": {
+        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+        "section": "5.1.2.4 data races; 7.17.3 ordering; 7.17.7 atomic operations",
+        "version": "WG14 N1570 C11 committee draft, 12 April 2011; C11 examples compiled with explicit -std=c11"
+      },
+      "sourceIds": [
+        "C11",
+        "M-FUTEX",
+        "O-LOCKS"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review"
+    },
+    {
+      "id": "P37/OS32/os-synchronization/atomics-memory-ordering-and-futexes/why",
+      "scope": "topic",
+      "topicLocator": "os-synchronization#topic-4",
+      "contentVersion": "862ef0e5efa038cfffee9f7c11e038847ceace9837c07bbcceae033b980f3663",
+      "location": "Topic: Atomics, memory ordering and futexes / why",
+      "text": "Making a counter update atomic and safely publishing a related data structure are different requirements.",
+      "source": {
+        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+        "section": "5.1.2.4 data races; 7.17.3 ordering; 7.17.7 atomic operations",
+        "version": "WG14 N1570 C11 committee draft, 12 April 2011; C11 examples compiled with explicit -std=c11"
+      },
+      "sourceIds": [
+        "C11",
+        "M-FUTEX",
+        "O-LOCKS"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review"
+    },
+    {
+      "id": "P37/OS32/os-synchronization/atomics-memory-ordering-and-futexes/example",
+      "scope": "topic",
+      "topicLocator": "os-synchronization#topic-4",
+      "contentVersion": "862ef0e5efa038cfffee9f7c11e038847ceace9837c07bbcceae033b980f3663",
+      "location": "Topic: Atomics, memory ordering and futexes / example",
+      "text": "C atomic_fetch_add can safely increment one atomic counter. A release store and matching acquire load can publish earlier initialized data when the acquire observes the release as required by the memory model. A mutex is often clearer for several fields forming one invariant.",
+      "source": {
+        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+        "section": "5.1.2.4 data races; 7.17.3 ordering; 7.17.7 atomic operations",
+        "version": "WG14 N1570 C11 committee draft, 12 April 2011; C11 examples compiled with explicit -std=c11"
+      },
+      "sourceIds": [
+        "C11",
+        "M-FUTEX",
+        "O-LOCKS"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review"
+    },
+    {
+      "id": "P37/OS32/os-synchronization/atomics-memory-ordering-and-futexes/failure",
+      "scope": "topic",
+      "topicLocator": "os-synchronization#topic-4",
+      "contentVersion": "862ef0e5efa038cfffee9f7c11e038847ceace9837c07bbcceae033b980f3663",
+      "location": "Topic: Atomics, memory ordering and futexes / failure",
+      "text": "In C, volatile is not a substitute for synchronization; relaxed atomic access does not publish unrelated data. Java volatile follows different language rules, covered in the Java notes; it still does not make a compound operation such as increment atomic. Linux futexes provide compare-and-wait/wake support for higher-level locks, often keeping the uncontended path in user space. Prefer standard primitives to an improvised raw-futex protocol.\n\nFollow-up question: Does an atomic counter make a check-then-update across two fields safe?\n\nAnswer: No. Individual atomic operations do not automatically make a multi-object invariant atomic. Use a suitable lock or a correctly reasoned protocol.",
+      "source": {
+        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+        "section": "5.1.2.4 and 6.7.3; contrast Java JLS 21 §17.4.5 (https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5)",
+        "version": "C11 N1570 committee draft (2011) and JLS SE21; relevant passages re-read 23 December 2026"
+      },
+      "sourceIds": [
+        "C11",
+        "M-FUTEX",
+        "O-LOCKS"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review"
+    },
+    {
+      "id": "P37/DEPTH/OS32/os-synchronization/overview",
+      "scope": "section",
+      "sectionId": "os-synchronization",
+      "contentVersion": "ed0be3bdc9284ce5b3736253d374fdb637ca917009ed7acf99c43363a5fe179c",
+      "location": "Section os-synchronization / overview",
+      "text": "[\"Synchronization is how programs that share data take turns so the data stays correct. Without it, two threads (separate paths of execution inside one program) updating one number can lose an update. Synchronization is a large topic in common OS question lists: the race condition, the critical section (the code that touches shared data) and its three requirements, locks, semaphores (counters that make a process wait), monitors (code that lets one process in at a time), and the classic problems. After this section you can trace a race, state the three requirements and work a semaphore trace by hand.\"]",
+      "source": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+        "section": "28: exclusion, hardware operations and futex-backed paths",
+        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
+      },
+      "sourceIds": [
+        "O-LOCKS",
+        "O-CV",
+        "O-SEMA",
+        "C11",
+        "M-FUTEX",
+        "K-PI",
+        "OSC8"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ]
+    },
+    {
+      "id": "P37/DEPTH/OS32/os-synchronization/questions",
+      "scope": "section",
+      "sectionId": "os-synchronization",
+      "contentVersion": "ed0be3bdc9284ce5b3736253d374fdb637ca917009ed7acf99c43363a5fe179c",
+      "location": "Section os-synchronization / questions",
+      "text": "[{\"question\":\"What is a race condition, and how do you fix it?\",\"answer\":\"It is a bug where the result depends on the order in which threads run. Two threads doing counter = counter + 1 can both read 0 and both write 1, so the final value is 1 instead of 2. The fix is a critical section protected by a lock, so one thread updates at a time.\"},{\"question\":\"What are the three requirements of a critical-section solution?\",\"answer\":\"Mutual exclusion (only one inside), progress (who enters next cannot be delayed forever) and bounded waiting (a limit on how many times others go first).\"},{\"question\":\"What is the difference between a mutex and a semaphore?\",\"answer\":\"A mutex is a lock owned by one thread: only the thread that locked it unlocks it. A semaphore is a counter with wait and signal. A binary semaphore acts like a lock, a counting semaphore lets N users in, and any thread can signal it.\"},{\"question\":\"Why must a condition wait be inside a while loop?\",\"answer\":\"A signal only says the state may have changed, and another thread may have used it already. The loop rechecks the condition each time.\"},{\"question\":\"How does the dining philosophers problem deadlock, and how do you fix it?\",\"answer\":\"If all five take their first chopstick at once, each waits forever. Making one philosopher take the right chopstick first breaks the circle.\"}]",
+      "source": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+        "section": "28: exclusion, hardware operations and futex-backed paths",
+        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
+      },
+      "sourceIds": [
+        "O-LOCKS",
+        "O-CV",
+        "O-SEMA",
+        "C11",
+        "M-FUTEX",
+        "K-PI",
+        "OSC8"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ]
+    },
+    {
+      "id": "P37/DEPTH/OS32/os-synchronization/mistakes",
+      "scope": "section",
+      "sectionId": "os-synchronization",
+      "contentVersion": "ed0be3bdc9284ce5b3736253d374fdb637ca917009ed7acf99c43363a5fe179c",
+      "location": "Section os-synchronization / mistakes",
+      "text": "[\"Listing \\\"independent and cooperative process\\\" as types of synchronization. They are kinds of processes, and only cooperating ones (which share data) need synchronization.\",\"Treating a counting-semaphore API as if it enforces binary ownership. Respect the chosen protocol; a semaphore is not an owned mutex.\",\"Using if where a while is needed, or calling Peterson's solution safe on any modern machine.\"]",
+      "source": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+        "section": "28: exclusion, hardware operations and futex-backed paths",
+        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
+      },
+      "sourceIds": [
+        "O-LOCKS",
+        "O-CV",
+        "O-SEMA",
+        "C11",
+        "M-FUTEX",
+        "K-PI",
+        "OSC8"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ]
+    },
+    {
+      "id": "P37/DEPTH/OS32/os-synchronization/quiz",
+      "scope": "section",
+      "sectionId": "os-synchronization",
+      "contentVersion": "ed0be3bdc9284ce5b3736253d374fdb637ca917009ed7acf99c43363a5fe179c",
+      "location": "Section os-synchronization / quiz",
+      "text": "[{\"question\":\"In the stated read/add/write toy model, two threads increment 0 once each. Which final values occur?\",\"options\":[\"Only 2\",\"1 or 2\",\"0, 1 or 2\",\"Only 1\"],\"answer\":1,\"explanation\":\"This enumerates a specific sequentially consistent toy model. An unsynchronized conflicting non-atomic C access is a data race with undefined behavior, not a promise of these two results.\"},{\"question\":\"Which one is not one of the three requirements for a critical-section solution?\",\"options\":[\"Mutual exclusion\",\"Progress\",\"Speed\",\"Bounded waiting\"],\"answer\":2,\"explanation\":\"The three requirements are mutual exclusion, progress and bounded waiting.\"},{\"question\":\"Buffer of 3 slots, empty = 3, full = 0. After produce, produce, produce, consume, what are empty and full?\",\"options\":[\"empty 0, full 3\",\"empty 1, full 2\",\"empty 2, full 1\",\"empty 3, full 0\"],\"answer\":1,\"explanation\":\"Three produces give empty 0, full 3. The consume frees one slot.\"},{\"question\":\"Why is the wait inside a while loop and not an if?\",\"options\":[\"It makes the thread run faster\",\"It stops the lock from being released\",\"The condition may be false again after waking\",\"It removes the need for a mutex\"],\"answer\":2,\"explanation\":\"Another thread can take the item first, so the loop rechecks.\"},{\"question\":\"How does the dining philosophers deadlock get fixed?\",\"options\":[\"Give every philosopher a third chopstick\",\"One philosopher picks up the right chopstick first\",\"Let all philosophers eat at once\",\"Remove all the semaphores\"],\"answer\":1,\"explanation\":\"Changing the order for one philosopher breaks the circle of waiting.\"}]",
+      "source": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+        "section": "28: exclusion, hardware operations and futex-backed paths",
+        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
+      },
+      "sourceIds": [
+        "O-LOCKS",
+        "O-CV",
+        "O-SEMA",
+        "C11",
+        "M-FUTEX",
+        "K-PI",
+        "OSC8"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ]
+    },
+    {
+      "id": "P37/DEPTH/OS32/os-synchronization/diagrams",
+      "scope": "section",
+      "sectionId": "os-synchronization",
+      "contentVersion": "ed0be3bdc9284ce5b3736253d374fdb637ca917009ed7acf99c43363a5fe179c",
+      "location": "Section os-synchronization / diagrams",
+      "text": "[{\"kind\":\"flow\",\"caption\":\"The shape of every process that uses a critical section.\",\"steps\":[{\"label\":\"Entry section: ask permission\"},{\"label\":\"Critical section: touch the shared data\"},{\"label\":\"Exit section: let the next one in\"},{\"label\":\"Remainder section: everything else\"}]}]",
+      "source": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+        "section": "28: exclusion, hardware operations and futex-backed paths",
+        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
+      },
+      "sourceIds": [
+        "O-LOCKS",
+        "O-CV",
+        "O-SEMA",
+        "C11",
+        "M-FUTEX",
+        "K-PI",
+        "OSC8"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ]
     }
   ],
   "corrections": [
@@ -108448,6 +108450,717 @@
       "disposition": "self-checked-awaiting-independent-review",
       "archivedAt": "2026-12-23",
       "archiveReason": "Superseded by the version-bound applied-depth follow-up; original checked text and evidence retained."
+    },
+    {
+      "id": "CN33/cn-http-https-tls/methods-safe-and-idempotent/definition",
+      "scope": "topic",
+      "topicLocator": "cn-http-https-tls#topic-2",
+      "contentVersion": "9bebd5eec34506cc630d3a49fc93e90955e5fbe45fe9ca9d4e20281a3d875934",
+      "location": "Topic: Methods: safe and idempotent / definition",
+      "text": "A method is the action word of a request, such as GET or POST. A safe method requests read-only behavior; incidental logging can still change server state. GET, HEAD, OPTIONS and TRACE are defined as safe, though servers commonly disable TRACE. Idempotent means repeating the same request has the same intended server effect as doing it once; responses can differ. PUT and DELETE, plus all safe methods, are idempotent. POST is neither safe nor idempotent. PATCH (a partial update, RFC 5789) is neither safe nor idempotent by definition, though a particular patch can be made idempotent.",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-22",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
+      "evidence": "docs/content/source-notes/cn-phase33.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "CN33/cn-http-https-tls/methods-safe-and-idempotent/why",
+      "scope": "topic",
+      "topicLocator": "cn-http-https-tls#topic-2",
+      "contentVersion": "9bebd5eec34506cc630d3a49fc93e90955e5fbe45fe9ca9d4e20281a3d875934",
+      "location": "Topic: Methods: safe and idempotent / why",
+      "text": "Clients, proxies (middlemen that pass requests along) and browsers can retry idempotent requests safely after a failure. They must not blindly retry a non-idempotent request.",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-22",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
+      "evidence": "docs/content/source-notes/cn-phase33.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "CN33/cn-http-https-tls/methods-safe-and-idempotent/example",
+      "scope": "topic",
+      "topicLocator": "cn-http-https-tls#topic-2",
+      "contentVersion": "9bebd5eec34506cc630d3a49fc93e90955e5fbe45fe9ca9d4e20281a3d875934",
+      "location": "Topic: Methods: safe and idempotent / example",
+      "text": "Deleting user 5 twice leaves the same state (gone), so DELETE is idempotent. Posting \"create order\" twice creates two orders, so POST is not.",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-22",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
+      "evidence": "docs/content/source-notes/cn-phase33.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "CN33/cn-http-https-tls/methods-safe-and-idempotent/failure",
+      "scope": "topic",
+      "topicLocator": "cn-http-https-tls#topic-2",
+      "contentVersion": "9bebd5eec34506cc630d3a49fc93e90955e5fbe45fe9ca9d4e20281a3d875934",
+      "location": "Topic: Methods: safe and idempotent / failure",
+      "text": "Using GET for an action that changes data. A browser, a crawler (a program that scans pages automatically) or a prefetch (loading a page early in the background) may repeat a GET.\n\nFollow-up question: Can repeated DELETE return 204 then 404 and remain idempotent?\n\nFollow-up answer: Yes. The intended resource state stays deleted. Idempotence concerns the effect, not identical response bytes or status codes.",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-22",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current topic fields, questions, diagrams and quiz choices against the named primary sections; execute applicable arithmetic and local socket fixtures, including the exact lesson program.",
+      "evidence": "docs/content/source-notes/cn-phase33.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "DEPTH/CN33/cn-http-https-tls/overview",
+      "scope": "section",
+      "sectionId": "cn-http-https-tls",
+      "contentVersion": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
+      "location": "Section cn-http-https-tls / overview",
+      "text": "[\"HTTP (HyperText Transfer Protocol) is the language browsers and servers speak. Practical preparation includes GET against POST, which status code means what, why HTTP is called stateless, how cookies and caching work, what HTTPS adds, and how HTTP/2 and HTTP/3 differ from HTTP/1.1. These are practical questions: you will meet them in every API you build.\",\"After this section you can pick the right method and status code, explain statelessness and cookies, describe cache headers, explain what TLS gives you, and say in one line what changed in each HTTP version.\"]",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ],
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "DEPTH/CN33/cn-http-https-tls/questions",
+      "scope": "section",
+      "sectionId": "cn-http-https-tls",
+      "contentVersion": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
+      "location": "Section cn-http-https-tls / questions",
+      "text": "[{\"question\":\"What is the difference between GET and POST?\",\"answer\":\"GET requests a representation, is safe and idempotent by its intended effect, and commonly uses query parameters in the URL. It does not promise identical content every time; GET bodies have no generally defined meaning. POST asks the target to process content and can also have URL parameters. POST has no general idempotence guarantee, although an API can add a deduplication contract.\"},{\"question\":\"What is the difference between 401 and 403?\",\"answer\":\"401 means the request has no valid credentials, so log in. 403 means it understood but refuses the request; that does not prove the caller is authenticated.\"},{\"question\":\"Why is HTTP called stateless and how do we keep a login?\",\"answer\":\"HTTP defines independent request semantics; applications can keep state. A cookie or token supplies context such as the user identity on each request.\"},{\"question\":\"What does HTTPS add to HTTP?\",\"answer\":\"TLS: encryption, integrity and server authentication through a certificate.\"},{\"question\":\"How is HTTP/3 different from HTTP/2?\",\"answer\":\"HTTP/2 runs on TCP, so one lost packet can stall all streams. HTTP/3 runs on QUIC over UDP, which handles loss per stream and includes TLS 1.3.\"}]",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ],
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "DEPTH/CN33/cn-http-https-tls/mistakes",
+      "scope": "section",
+      "sectionId": "cn-http-https-tls",
+      "contentVersion": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
+      "location": "Section cn-http-https-tls / mistakes",
+      "text": "[\"Saying PUT and POST are the same. PUT is idempotent (it replaces a resource, meaning a thing the server holds, at a known address); POST is not.\",\"Saying HTTPS makes a site safe. It protects the connection, not the site's own bugs.\",\"Using 404 for everything or 200 for errors.\"]",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ],
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "DEPTH/CN33/cn-http-https-tls/quiz",
+      "scope": "section",
+      "sectionId": "cn-http-https-tls",
+      "contentVersion": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
+      "location": "Section cn-http-https-tls / quiz",
+      "text": "[{\"question\":\"Which method is NOT idempotent?\",\"options\":[\"GET\",\"PUT\",\"DELETE\",\"POST\"],\"answer\":3,\"explanation\":\"POST has no general idempotence guarantee. GET, PUT and DELETE have idempotent intended effects; their status codes or response content can change between requests.\"},{\"question\":\"A reverse proxy waited for the backend and got no answer in time. Which code is expected?\",\"options\":[\"400\",\"404\",\"502\",\"504\"],\"answer\":3,\"explanation\":\"504 Gateway Timeout means the upstream (the server behind the proxy) did not answer in time. 502 means it gave an invalid answer.\"},{\"question\":\"For a conditional GET, what does a server return when If-None-Match matches the current ETag?\",\"options\":[\"200 with the full body\",\"204 with a new ETag\",\"304 with no body\",\"404\"],\"answer\":2,\"explanation\":\"304 Not Modified tells the client to use its stored copy and sends no body.\"},{\"question\":\"What does the HttpOnly cookie flag do?\",\"options\":[\"Sends the cookie only over HTTPS\",\"Stops JavaScript from reading the cookie\",\"Stops the cookie from expiring\",\"Sends the cookie only to other sites\"],\"answer\":1,\"explanation\":\"HttpOnly hides the cookie from scripts, which limits damage from script injection. Secure is the flag for HTTPS only.\"},{\"question\":\"Which protocol does HTTP/3 run on?\",\"options\":[\"TCP\",\"QUIC over UDP\",\"ICMP\",\"ARP\"],\"answer\":1,\"explanation\":\"HTTP/3 uses QUIC, which is built on UDP.\"}]",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ],
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "DEPTH/CN33/cn-http-https-tls/diagrams",
+      "scope": "section",
+      "sectionId": "cn-http-https-tls",
+      "contentVersion": "7430126cd506051a55be74004b918172d989495555234a93bcb24961f96d0830",
+      "location": "Section cn-http-https-tls / diagrams",
+      "text": "[{\"kind\":\"flow\",\"caption\":\"A TLS 1.3 connection in outline: hello, server key and certificate, client Finished, then encrypted HTTP.\",\"steps\":[{\"label\":\"Client: ClientHello with key share\"},{\"label\":\"Server: ServerHello, certificate, encrypted parameters\"},{\"label\":\"Client: checks certificate, sends Finished\"},{\"label\":\"HTTP flows inside the encrypted channel\"}]}]",
+      "source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "section": "9.2–9.3 methods; 13 preconditions; 15 statuses",
+        "version": "RFC 9110; named passages read 22 December 2026"
+      },
+      "sourceIds": [
+        "HTTP",
+        "H1",
+        "H2",
+        "CACHE",
+        "PATCH",
+        "RATE",
+        "COOKIE",
+        "CORS",
+        "TLS",
+        "H3",
+        "QUIC",
+        "WS",
+        "WS2",
+        "SSL"
+      ],
+      "assumptions": "Fictional examples use their stated inputs. Protocol rules are distinguished from browser/kernel/vendor policy. Finite loopback/model checks do not certify WAN timing, full protocol implementations or every deployment. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ],
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "OS32/os-synchronization/atomics-memory-ordering-and-futexes/definition",
+      "scope": "topic",
+      "topicLocator": "os-synchronization#topic-4",
+      "contentVersion": "99bfa08ef75a45659f19fa01d8b20f3178d9777e2ea4a5f42d5296be5f21036c",
+      "location": "Topic: Atomics, memory ordering and futexes / definition",
+      "text": "An atomic operation acts indivisibly on its object. Memory ordering also controls when other accesses can be observed. In C, conflicting non-atomic accesses in different threads without the required happens-before relation (the ordering/visibility guarantee defined by the language) are a data race and cause undefined behavior.",
+      "source": {
+        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+        "section": "5.1.2.4 data races; 7.17.3 ordering; 7.17.7 atomic operations",
+        "version": "WG14 N1570 C11 committee draft, 12 April 2011; C11 examples compiled with explicit -std=c11"
+      },
+      "sourceIds": [
+        "C11",
+        "M-FUTEX",
+        "O-LOCKS"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-22",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
+      "evidence": "docs/content/source-notes/os-phase32.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "OS32/os-synchronization/atomics-memory-ordering-and-futexes/why",
+      "scope": "topic",
+      "topicLocator": "os-synchronization#topic-4",
+      "contentVersion": "99bfa08ef75a45659f19fa01d8b20f3178d9777e2ea4a5f42d5296be5f21036c",
+      "location": "Topic: Atomics, memory ordering and futexes / why",
+      "text": "Making a counter update atomic and safely publishing a related data structure are different requirements.",
+      "source": {
+        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+        "section": "5.1.2.4 data races; 7.17.3 ordering; 7.17.7 atomic operations",
+        "version": "WG14 N1570 C11 committee draft, 12 April 2011; C11 examples compiled with explicit -std=c11"
+      },
+      "sourceIds": [
+        "C11",
+        "M-FUTEX",
+        "O-LOCKS"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-22",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
+      "evidence": "docs/content/source-notes/os-phase32.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "OS32/os-synchronization/atomics-memory-ordering-and-futexes/example",
+      "scope": "topic",
+      "topicLocator": "os-synchronization#topic-4",
+      "contentVersion": "99bfa08ef75a45659f19fa01d8b20f3178d9777e2ea4a5f42d5296be5f21036c",
+      "location": "Topic: Atomics, memory ordering and futexes / example",
+      "text": "C atomic_fetch_add can safely increment one atomic counter. A release store and matching acquire load can publish earlier initialized data when the acquire observes the release as required by the memory model. A mutex is often clearer for several fields forming one invariant.",
+      "source": {
+        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+        "section": "5.1.2.4 data races; 7.17.3 ordering; 7.17.7 atomic operations",
+        "version": "WG14 N1570 C11 committee draft, 12 April 2011; C11 examples compiled with explicit -std=c11"
+      },
+      "sourceIds": [
+        "C11",
+        "M-FUTEX",
+        "O-LOCKS"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-22",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
+      "evidence": "docs/content/source-notes/os-phase32.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "OS32/os-synchronization/atomics-memory-ordering-and-futexes/failure",
+      "scope": "topic",
+      "topicLocator": "os-synchronization#topic-4",
+      "contentVersion": "99bfa08ef75a45659f19fa01d8b20f3178d9777e2ea4a5f42d5296be5f21036c",
+      "location": "Topic: Atomics, memory ordering and futexes / failure",
+      "text": "volatile is not a substitute for synchronization; relaxed atomic access does not publish unrelated data. Linux futexes provide compare-and-wait/wake support for higher-level locks, often keeping the uncontended path in user space. Prefer standard primitives to an improvised raw-futex protocol.\n\nFollow-up question: Does an atomic counter make a check-then-update across two fields safe?\n\nAnswer: No. Individual atomic operations do not automatically make a multi-object invariant atomic. Use a suitable lock or a correctly reasoned protocol.",
+      "source": {
+        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+        "section": "5.1.2.4 data races; 7.17.3 ordering; 7.17.7 atomic operations",
+        "version": "WG14 N1570 C11 committee draft, 12 April 2011; C11 examples compiled with explicit -std=c11"
+      },
+      "sourceIds": [
+        "C11",
+        "M-FUTEX",
+        "O-LOCKS"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-22",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Read current fields and relevant primary references; compare scoped executable examples and independent finite-model oracles where applicable.",
+      "evidence": "docs/content/source-notes/os-phase32.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "DEPTH/OS32/os-synchronization/overview",
+      "scope": "section",
+      "sectionId": "os-synchronization",
+      "contentVersion": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
+      "location": "Section os-synchronization / overview",
+      "text": "[\"Synchronization is how programs that share data take turns so the data stays correct. Without it, two threads (separate paths of execution inside one program) updating one number can lose an update. Synchronization is a large topic in common OS question lists: the race condition, the critical section (the code that touches shared data) and its three requirements, locks, semaphores (counters that make a process wait), monitors (code that lets one process in at a time), and the classic problems. After this section you can trace a race, state the three requirements and work a semaphore trace by hand.\"]",
+      "source": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+        "section": "28: exclusion, hardware operations and futex-backed paths",
+        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
+      },
+      "sourceIds": [
+        "O-LOCKS",
+        "O-CV",
+        "O-SEMA",
+        "C11",
+        "M-FUTEX",
+        "K-PI",
+        "OSC8"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ],
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "DEPTH/OS32/os-synchronization/questions",
+      "scope": "section",
+      "sectionId": "os-synchronization",
+      "contentVersion": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
+      "location": "Section os-synchronization / questions",
+      "text": "[{\"question\":\"What is a race condition, and how do you fix it?\",\"answer\":\"It is a bug where the result depends on the order in which threads run. Two threads doing counter = counter + 1 can both read 0 and both write 1, so the final value is 1 instead of 2. The fix is a critical section protected by a lock, so one thread updates at a time.\"},{\"question\":\"What are the three requirements of a critical-section solution?\",\"answer\":\"Mutual exclusion (only one inside), progress (who enters next cannot be delayed forever) and bounded waiting (a limit on how many times others go first).\"},{\"question\":\"What is the difference between a mutex and a semaphore?\",\"answer\":\"A mutex is a lock owned by one thread: only the thread that locked it unlocks it. A semaphore is a counter with wait and signal. A binary semaphore acts like a lock, a counting semaphore lets N users in, and any thread can signal it.\"},{\"question\":\"Why must a condition wait be inside a while loop?\",\"answer\":\"A signal only says the state may have changed, and another thread may have used it already. The loop rechecks the condition each time.\"},{\"question\":\"How does the dining philosophers problem deadlock, and how do you fix it?\",\"answer\":\"If all five take their first chopstick at once, each waits forever. Making one philosopher take the right chopstick first breaks the circle.\"}]",
+      "source": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+        "section": "28: exclusion, hardware operations and futex-backed paths",
+        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
+      },
+      "sourceIds": [
+        "O-LOCKS",
+        "O-CV",
+        "O-SEMA",
+        "C11",
+        "M-FUTEX",
+        "K-PI",
+        "OSC8"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ],
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "DEPTH/OS32/os-synchronization/mistakes",
+      "scope": "section",
+      "sectionId": "os-synchronization",
+      "contentVersion": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
+      "location": "Section os-synchronization / mistakes",
+      "text": "[\"Listing \\\"independent and cooperative process\\\" as types of synchronization. They are kinds of processes, and only cooperating ones (which share data) need synchronization.\",\"Treating a counting-semaphore API as if it enforces binary ownership. Respect the chosen protocol; a semaphore is not an owned mutex.\",\"Using if where a while is needed, or calling Peterson's solution safe on any modern machine.\"]",
+      "source": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+        "section": "28: exclusion, hardware operations and futex-backed paths",
+        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
+      },
+      "sourceIds": [
+        "O-LOCKS",
+        "O-CV",
+        "O-SEMA",
+        "C11",
+        "M-FUTEX",
+        "K-PI",
+        "OSC8"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ],
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "DEPTH/OS32/os-synchronization/quiz",
+      "scope": "section",
+      "sectionId": "os-synchronization",
+      "contentVersion": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
+      "location": "Section os-synchronization / quiz",
+      "text": "[{\"question\":\"In the stated read/add/write toy model, two threads increment 0 once each. Which final values occur?\",\"options\":[\"Only 2\",\"1 or 2\",\"0, 1 or 2\",\"Only 1\"],\"answer\":1,\"explanation\":\"This enumerates a specific sequentially consistent toy model. An unsynchronized conflicting non-atomic C access is a data race with undefined behavior, not a promise of these two results.\"},{\"question\":\"Which one is not one of the three requirements for a critical-section solution?\",\"options\":[\"Mutual exclusion\",\"Progress\",\"Speed\",\"Bounded waiting\"],\"answer\":2,\"explanation\":\"The three requirements are mutual exclusion, progress and bounded waiting.\"},{\"question\":\"Buffer of 3 slots, empty = 3, full = 0. After produce, produce, produce, consume, what are empty and full?\",\"options\":[\"empty 0, full 3\",\"empty 1, full 2\",\"empty 2, full 1\",\"empty 3, full 0\"],\"answer\":1,\"explanation\":\"Three produces give empty 0, full 3. The consume frees one slot.\"},{\"question\":\"Why is the wait inside a while loop and not an if?\",\"options\":[\"It makes the thread run faster\",\"It stops the lock from being released\",\"The condition may be false again after waking\",\"It removes the need for a mutex\"],\"answer\":2,\"explanation\":\"Another thread can take the item first, so the loop rechecks.\"},{\"question\":\"How does the dining philosophers deadlock get fixed?\",\"options\":[\"Give every philosopher a third chopstick\",\"One philosopher picks up the right chopstick first\",\"Let all philosophers eat at once\",\"Remove all the semaphores\"],\"answer\":1,\"explanation\":\"Changing the order for one philosopher breaks the circle of waiting.\"}]",
+      "source": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+        "section": "28: exclusion, hardware operations and futex-backed paths",
+        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
+      },
+      "sourceIds": [
+        "O-LOCKS",
+        "O-CV",
+        "O-SEMA",
+        "C11",
+        "M-FUTEX",
+        "K-PI",
+        "OSC8"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ],
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "DEPTH/OS32/os-synchronization/diagrams",
+      "scope": "section",
+      "sectionId": "os-synchronization",
+      "contentVersion": "223ccda1db0898adbc4287bcb28408d24eea69db685dd366ffc33e8be9d8a6c7",
+      "location": "Section os-synchronization / diagrams",
+      "text": "[{\"kind\":\"flow\",\"caption\":\"The shape of every process that uses a critical section.\",\"steps\":[{\"label\":\"Entry section: ask permission\"},{\"label\":\"Critical section: touch the shared data\"},{\"label\":\"Exit section: let the next one in\"},{\"label\":\"Remainder section: everything else\"}]}]",
+      "source": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+        "section": "28: exclusion, hardware operations and futex-backed paths",
+        "version": "OSTEP 1.10; relevant passages re-read 22 December 2026"
+      },
+      "sourceIds": [
+        "O-LOCKS",
+        "O-CV",
+        "O-SEMA",
+        "C11",
+        "M-FUTEX",
+        "K-PI",
+        "OSC8"
+      ],
+      "assumptions": "Textbook concurrency/CPU/memory/storage models use their stated inputs and ordering assumptions. Linux API observations are scoped to the recorded WSL 2 runtime; finite tests do not prove all executions or hardware guarantees. Applied cases distinguish fictional inputs, measured local results and explicitly chosen API/state policies; no universal interview-readiness percentage or hiring promise.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-23",
+      "checker": "AI technical self-check; independent human review pending",
+      "method": "Preserve unchanged explanations/quiz answers against the pre-batch snapshots; source-check original practice/changed requirements, execute the exact new code and scoped fixtures, and verify the current field and content version.",
+      "evidence": "docs/content/source-notes/phase3-applied-depth.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "additionalSources": [
+        {
+          "url": "https://docs.python.org/3/library/threading.html#condition-objects",
+          "section": "Applied case authorities and section-by-section source routing in the linked depth record",
+          "version": "Versioned PostgreSQL 18 / Python 3 / HTTP RFC / Java SE 25 references as named in evidence"
+        }
+      ],
+      "archivedAt": "2026-12-23",
+      "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
     }
   ],
   "contentAdditions": [
@@ -108948,6 +109661,91 @@
       "ingestion": "Disposable DBMS/OS/CN/OOP worked-case and missing-topic restoration; exact text/corpus version, keyword retrieval and zero-embedding replay; synthetic vectors, no paid calls",
       "liveReseed": "pending approved publication",
       "releaseInstructions": "docs/content/source-notes/phase3-applied-depth.md#knowledge-re-sync"
+    }
+  },
+  "integration": {
+    "status": "self-checked",
+    "evidence": "docs/content/source-notes/phase3-integration.md",
+    "scope": "All five Phase 3 subjects: coverage, prerequisite order, cross-subject boundaries, current checks, links, Knowledge, rendering and progress identities.",
+    "independentReview": "pending",
+    "release": "hold",
+    "reportedHumanReview": {
+      "reportedAt": "2026-12-23",
+      "reviewDate": "2026-12-23",
+      "reportedBy": "project owner in this session",
+      "status": "owner-confirmed-content-review",
+      "identityWithheld": true,
+      "feedback": "Owner confirms that his teacher reviewed every note in the latest local Phase 3 material and assessed it positively. Owner requests recording the date without identifying the reviewer.",
+      "reviewedSectionVersions": {
+        "os-introduction": "a24f0a67995776405dbe4f02516b6aaa62d6c2ef556b5832f42a1892d05cb760",
+        "os-processes": "0c55e83d59ac3216d0075e25ed4fb2588c32e49ebed95864e51f83d6f855cd6a",
+        "os-threads": "2bea1d3ce76b9fa1dc79aba31ace8433cfb736ef39a6cb415b3e05290d4ed103",
+        "os-ipc": "787817c9401433ed3329eed8ace2e897c0b12a12f1049556cff8914384dc69bd",
+        "os-cpu-scheduling": "f34390fcd1b2739c42978c22cb8f8f2a8548a68b2e432d71cba13cfcb8033749",
+        "os-synchronization": "ed0be3bdc9284ce5b3736253d374fdb637ca917009ed7acf99c43363a5fe179c",
+        "os-deadlocks": "18fa22ae6a2ef525efb4e402b52b9903842c413714b869a990fbfc5442146910",
+        "os-memory-management": "9ca981df6eef12766e4816b31bab128e86c32f0953b29b683d65bbce0f31cfd8",
+        "os-virtual-memory": "6727364eed58b0a556a9e675bd9bbfcd47f77c1f62e1120c4a82b02ec12812fd",
+        "os-file-systems-disk": "4195112c84b65dde9ff5026a3123dd5abe42a965045ac22177e05a222f9ddbba",
+        "os-linux-security-interview": "64514ab2d8d333477038ee9f5deec0770acd840e78f7d9d4c69a34220bb4e648",
+        "dbms-introduction": "f7849ff0ce27345537b2431266ebaafb176ccc2046bb48b5c9912edde0934623",
+        "dbms-er-model": "a7c62dc72e4750dc1b853309416b284f5f58d7e3935566f73ebe6b7d773c04d1",
+        "dbms-keys-constraints": "1587ff103933ef9fb5a1428ce1e91cb04078d227cc7935d7505add1f6a49f312",
+        "dbms-functional-dependency": "c7352e499a2200f61da540955e41564a009c290d6fc864a3be802f87a2a99094",
+        "dbms-normalization": "3b3426b7f0c5fa6e3cca3b5570149f64e7b7dfaede216c277922371b1c5a7b30",
+        "dbms-transactions": "12518eaef4b5dd14524fea907c8537c915deee7b1c9bf1ce1f807f2110ac2af1",
+        "dbms-concurrency-control": "48085975761e8f7aaa6ae747c102c602ed6e8961c4216d5017117d408cc4fda1",
+        "dbms-indexing-file-organization": "2e54dc9bdf808c946159644ab4e08372fec49757e7eba81c2503cd8d4874dbcb",
+        "dbms-sql": "f923cc94d2687198a841c21c5cc7ee1cde5231f2760b802ffeefea9e77a865ca",
+        "dbms-advanced-concepts": "9c943210318271f153d321b2aaacb734e47182597a9c6920bbd0e96f2e2ac728",
+        "cn-basics": "4360ebf2d8203cc7aef0fe697431f9cfe3c6f3e30c54087d730f5649bf97a058",
+        "cn-osi-tcpip-models": "e740b628dc03065af306f364341b25ca82ddf3acd4665852eec93edc84fa7d02",
+        "cn-ip-addressing": "66125c7e0a2f4d6a12aaca0a40bbe4cfd7d6bc2021efe75b2c6d94ba65383b5b",
+        "cn-subnetting": "d22cb7ae8abbe41001cf9970e57a05e7837929dab71c5dbb3c398ed6f0d19b31",
+        "cn-transport-layer": "dfca36e95729de096090fdd6021553add526e6c02315a42815ff48aac88cc6a3",
+        "cn-http-https-tls": "193bad3628181e52eab606b48155bac607e01a5e09dd601ecaa26b394f45045c",
+        "cn-dns-email": "9b6297dca5efbde41620e5da5b1db5511421cbecae36c56cafbf63ca7189d0ea",
+        "cn-devices-routing-security": "7dffe01ef0e264815816ea1fbce094f53af2503201ccd8264102b3d35ed44e12",
+        "cn-key-flows": "834b6bf376c56e22c8b81c240ea22249ec36a75c45377854d847464adc30b5c1",
+        "cn-system-design-concepts": "d96eccb971561680304eaf65815994a64c0fb5ded611fc3431f69c02aef36d4d",
+        "oops-basics": "fc5c19ffb2d6e085eacc544716aed28516f242af5d712ab2921db1e49a560c05",
+        "oops-pillars": "29f4fd41c31e93be2d106cf83681929e839c22cb092f180a3f018e8284967c3a",
+        "oops-polymorphism": "bd08925ce5c0c0204d40f8418435c6af851164495070d2c247b3529219ba95d0",
+        "oops-abstraction": "744b74e86f50fb969ed5b7d25fe9b480a5db0425b148ba70af3e9b2fc309fae8",
+        "oops-constructors": "e4a2a3fe01b2e0d5d2815dfb07df62e5192be2211a518a522bd17ada755f6d44",
+        "oops-relationships": "52b601494c84a073d1644f5f8567da406bc6cfe01675d1d33d2ec0320c43c04c",
+        "oops-java-keywords": "d7e18b4ce6bc2f29aaeff339162f6ff60b56ce6932d5e4cd23fb24703d9cbaf5",
+        "oops-generics": "35f535b9411c58abe4e75b84be3d91c4f03b6e99caf9e04bb8a8c08910f7c7e2",
+        "oops-exceptions-resources": "96b6e93ecc817a0058dfa3ceee7b12ad6b6d86a9919b256bc5ed8ba6291a252d",
+        "oops-solid-principles": "9f0a0fa00ae4a3a62a9e99d0d78c49bbee3b13de6aaf7e13e3d3e8b5a8084560",
+        "oops-design-patterns": "12834aee6165329e051dfdc9ddddd6869d640abcdbebd4afa0f5eb562bb1cc78",
+        "oops-interview-questions": "0e0f09905a67a5c032aa6dd60b97c8fa59f4a54202ce39bbc47b6f8048889971",
+        "hld-approach-estimation": "ed10e5d21cea5395d053447582aad0cbca01c2e6b4c653be10e6411ab488a12d",
+        "hld-scaling-basics": "7861165df3dff7857f8e29f02567d61cab40ce39e3aff39ff9e39a80cd34f09f",
+        "hld-caching": "9a3b3e71a3f51edc18ac6b4fcafb97847853917ef117cb79cdf0342c5a65ecda",
+        "hld-choosing-databases": "ae68fb30186633c16f2bab062e9fa9396f7b38609964bbaf5e1bf4da6995ed4d",
+        "hld-replication-partitioning": "5baea80da50ea84e0116d837c7c1bf3d237538b9c285c9fd7909f8be38fbc6cc",
+        "hld-consistency-cap": "4a72a7f70ca9527bcd0ebcf144b5c4cef7de6efc0e8ac955c79b713066673f9c",
+        "hld-consensus-coordination": "1e2239abc83f0cd1c49c46d41a6923e7fbc0b4dca880d9f173fb57d3410b211c",
+        "hld-messaging-streaming": "466da1717d2e8a97a26611e334dd170ba300ba538e9e2b5dd02c648fec8667b1",
+        "hld-api-rate-limiting": "4f80794a69d95d7c3f515d1ea387ca777f51ceae2d3354986dc44147ca28d834",
+        "hld-reliability": "91acfecb51e50224381a5025f6d409d9d2f925269e545b5e851fe3b719ae646b",
+        "hld-storage-indexes": "b4d03fcba9a12e988c910a4dfff582abbd306ccc1fab2b80b85a169ea006f805",
+        "hld-case-url-shortener": "149364e101f4315faeb25d0121ccc071e42ae1d544deaa0d025d22461639ec3d",
+        "hld-case-rate-limiter": "8696e854edfbf5050e712f241783cf001891f46d02ef07754efaaa9ade3c5438",
+        "hld-case-key-value-store": "182447e82da75c452daae2343d0ca75b837054d0e0f4d878b29a70d13c014594",
+        "hld-case-chat": "45a87fddbb92366811ab41c3986526dc0fac7b6a7b0efacc70c1fd524e3057ef",
+        "hld-case-notifications": "e52e5d5db9df2252a745144c5d904649bdae118a10b6cf8dc2eba7f578c9758f",
+        "hld-case-news-feed": "be0b7f988ea680d754d09476f55caedaf532120b2e79af0403cd30a7f82c0ed9",
+        "hld-case-file-storage": "7fce7f3d88c9040e5dd27f56bb0e3016facbf020007c3b2fe657f00455aad1d4",
+        "hld-case-video-streaming": "21152770e6881804a2685403d4104b3295814968d1d66ad6d9232d95ebe46600",
+        "hld-case-ride-sharing": "ca1410fa1d8860a509893a7e7acbcdafbb63104eae70c2e8338e059d26a326ff",
+        "hld-case-web-crawler": "dd25e4a9572bf843c38ac5fcae5e5a071bc65c6f328488e063e635a2c097323d",
+        "hld-case-ticket-booking": "9bb0ae4f0588816213f7c3916f109eafdaaa909dd9480b7d65aabcd489f63be2",
+        "hld-case-top-k-counting": "f6ad9352ff352b427a85bd8403662c3692bb9c4100fcb468bcdd326763e07403"
+      },
+      "evidence": "docs/content/source-notes/phase3-integration.md",
+      "limitations": "Content review is owner-attested. No direct reviewer report, independent source re-fetch or independent runtime rerun is asserted. Formal per-topic release gates remain separate."
     }
   }
 }

@@ -90,6 +90,36 @@ describe('Legacy planner evidence compatibility', () => {
   const attempt = { key: baseId(item), kind: 'task', day: '2026-12-20', at: new Date('2026-12-20T12:00:00Z'), complete: true, outcome: 'independent', tested: true };
   const plan = { _id: 'legacy-plan', items: [item], learningAttempts: [attempt] };
 
+  it('keeps saved section/split history unchanged across every revised subject', () => {
+    for (const section of topicCatalog.sections) {
+      const savedItem = {
+        type: 'notes',
+        ref: `notes:${section.subject}:${section.id}`,
+        part: { n: 1, of: 2 },
+        locked: true,
+        date: '2026-12-20',
+        plannedMinutes: 17,
+      };
+      const savedAttempt = { ...attempt, key: legacyKey(savedItem), quizScore: 4 };
+      const saved = {
+        _id: 'saved-' + section.id,
+        items: [savedItem],
+        learningAttempts: [savedAttempt],
+        completed: [savedAttempt.key],
+        quizScores: { [section.id]: 4 },
+      };
+      const snapshot = structuredClone(saved);
+      const result = previewPlannerEvidence(saved);
+      assert.deepEqual(saved, snapshot);
+      assert.equal(result.observations.length + result.skipped.length, 1);
+      for (const observation of result.observations) {
+        assert.equal(observation.activityVersion, 'legacy-unknown');
+        assert.equal(observation.method, 'self-reported');
+        assert.equal(observation.outcome, 'unevaluated');
+      }
+    }
+  });
+
   it('matches existing split, normalized URL and milestone keys', () => {
     for (const candidate of [item, { ref: null, link: 'https://leetcode.com/problems/TWO-SUM' }, { ref: 'roadmap:backend', stepId: 'database-design', milestoneId: 'topic-2-practice', part: { n: 2, of: 3 } }]) {
       assert.equal(legacyKey(candidate), baseId(candidate));

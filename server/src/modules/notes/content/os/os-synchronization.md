@@ -66,7 +66,7 @@ Answer: No. The argument also relies on sequential consistency. Use the required
 
 **Example:** C atomic_fetch_add can safely increment one atomic counter. A release store and matching acquire load can publish earlier initialized data when the acquire observes the release as required by the memory model. A mutex is often clearer for several fields forming one invariant.
 
-**Failure:** volatile is not a substitute for synchronization; relaxed atomic access does not publish unrelated data. Linux futexes provide compare-and-wait/wake support for higher-level locks, often keeping the uncontended path in user space. Prefer standard primitives to an improvised raw-futex protocol.
+**Failure:** In C, volatile is not a substitute for synchronization; relaxed atomic access does not publish unrelated data. Java volatile follows different language rules, covered in the Java notes; it still does not make a compound operation such as increment atomic. Linux futexes provide compare-and-wait/wake support for higher-level locks, often keeping the uncontended path in user space. Prefer standard primitives to an improvised raw-futex protocol.
 
 Follow-up question: Does an atomic counter make a check-then-update across two fields safe?
 

@@ -32,11 +32,11 @@ Follow-up answer: No. Transport reuse and application identity are separate. A c
 
 ## Topic: Methods: safe and idempotent
 
-**Definition:** A method is the action word of a request, such as GET or POST. A safe method requests read-only behavior; incidental logging can still change server state. GET, HEAD, OPTIONS and TRACE are defined as safe, though servers commonly disable TRACE. Idempotent means repeating the same request has the same intended server effect as doing it once; responses can differ. PUT and DELETE, plus all safe methods, are idempotent. POST is neither safe nor idempotent. PATCH (a partial update, RFC 5789) is neither safe nor idempotent by definition, though a particular patch can be made idempotent.
+**Definition:** A method is the action word of a request, such as GET or POST. Safe means the requested effect is read-only; incidental logging can still change server state. GET, HEAD, OPTIONS and TRACE are defined as safe, though servers commonly disable TRACE. Idempotent means repeating the request has the same intended server effect as doing it once; responses can differ. PUT, DELETE and safe methods are idempotent. POST and PATCH have no general idempotence guarantee. An application can give a specific operation a repeat-safe contract.
 
-**Why:** Clients, proxies (middlemen that pass requests along) and browsers can retry idempotent requests safely after a failure. They must not blindly retry a non-idempotent request.
+**Why:** After a connection fails before a response is received, an idempotent request can be repeated without intentionally repeating its business effect. Do not blindly retry POST. A client needs a known repeat-safe operation contract or evidence that the first request was not applied; a proxy must not automatically retry non-idempotent requests. Idempotence does not promise that retrying will succeed.
 
-**Example:** Deleting user 5 twice leaves the same state (gone), so DELETE is idempotent. Posting "create order" twice creates two orders, so POST is not.
+**Example:** Two DELETE requests can leave user 5 deleted while returning different status codes. Two create-order POST requests can create two orders without a deduplication contract. With an enforced, caller-scoped operation key, the same request can return its saved result instead. This is an application guarantee, not something the POST method supplies. See System Design: APIs, Gateways and Rate Limiting for key ownership, changed parameters and expiry.
 
 **Failure:** Using GET for an action that changes data. A browser, a crawler (a program that scans pages automatically) or a prefetch (loading a page early in the background) may repeat a GET.
 
@@ -170,13 +170,13 @@ HTTP/2 runs on TCP, so one lost packet can stall all streams. HTTP/3 runs on QUI
 
 ## Mistakes
 
-- Saying PUT and POST are the same. PUT is idempotent (it replaces a resource, meaning a thing the server holds, at a known address); POST is not.
+- Treating POST as automatically repeat-safe, or saying no POST operation can ever be made repeat-safe. HTTP method semantics and an application's deduplication contract are separate.
 - Saying HTTPS makes a site safe. It protects the connection, not the site's own bugs.
 - Using 404 for everything or 200 for errors.
 
 ## Quiz
 
-### Which method is NOT idempotent?
+### Which method has no general idempotence guarantee?
 
 - [ ] GET
 - [ ] PUT
