@@ -649,8 +649,7 @@ export default {
   "hld": {
    "hld-approach-estimation": {
     "overview": [
-     "A system design interview gives you one vague sentence, such as \"design a photo service\", and about 45 minutes. The interviewer watches how you organise the problem and whether your rough numbers are sensible.",
-     "After this section you can lay out a design answer in clear steps, tell functional from non-functional requirements, estimate traffic and storage on paper, use the latency numbers every engineer should know, and talk about availability in \"nines\" (99.9% is three nines)."
+     "A design interview starts with an unclear request, such as “build a photo service”. Your job is to turn it into a small, understandable design and explain why it meets the important requirements. For learners with 0–4 years of experience, start with the normal request path and the data it changes. Then practise estimates, failure cases and operational choices. This section gives a suggested answer structure, useful units and ways to measure success. Interview formats and expected depth vary by role; a diagram full of product names is not evidence that a design works."
     ],
     "topics": [
      "How to organise a 45-minute answer",
@@ -658,13 +657,13 @@ export default {
      "Estimating traffic and storage",
      "The latency ladder",
      "Availability and the nines",
-     "SLI, SLO, SLA and the error budget"
+     "SLI, SLO, SLA and the error budget",
+     "Logs, metrics and traces"
     ]
    },
    "hld-scaling-basics": {
     "overview": [
-     "A service that works for 100 users often breaks at 100,000. Scaling means handling more load by adding machines; the load balancer (a program or device that spreads incoming requests over many servers) makes many servers look like one. Interviewers ask how you would grow a service, why servers should be stateless (keep no user data in their own memory), and how requests are spread.",
-     "After this section you can tell latency from throughput, choose between a bigger machine and more machines, compare ways of spreading requests, explain why hash(key) mod N breaks, and size a service with spare capacity."
+     "Scaling means meeting more demand while keeping useful promises about response time, cost and correctness. Start by finding the resource that runs out first. More application servers help only if the database, storage or another dependency can support the added work. This section explains capacity, stateless request handling, load balancing, health checks and changing membership. You will also practise safe deployment and backpressure, which limits work before overload spreads. For 0–4 YOE interviews, explain one realistic bottleneck and its failure behaviour before proposing many services or regions."
     ],
     "topics": [
      "Scalability, performance, latency and throughput",
@@ -672,13 +671,13 @@ export default {
      "How requests are spread",
      "Health checks, lame duck and subsets",
      "Why hash(key) mod N breaks",
-     "Capacity planning with headroom"
+     "Capacity planning with headroom",
+     "Backpressure and safe scaling changes"
     ]
    },
    "hld-caching": {
     "overview": [
-     "A cache is a small, fast store that keeps copies of data that is slow to get, so that repeated requests are answered quickly. Almost every design answer adds one, so interviewers push on how data gets in, how it gets out, how it stays correct, and what happens when the cache is gone.",
-     "After this section you can name the usual write and read patterns, compare LRU and LFU eviction, explain a cache stampede (many requests refilling one entry at once), and say why a service should not depend on its cache to stay alive."
+     "A cache keeps a reusable copy closer to readers. It can save database work and improve response time, but a hit is only useful when its data is fresh enough for the task. This section explains how entries are loaded, updated, evicted and expired. It also covers stale reads, simultaneous refills and what happens when the cache disappears. For 0–4 YOE interviews, be ready to walk through a read and a write, then show a failure race. Avoid promising that adding Redis makes every read correct or every outage harmless."
     ],
     "topics": [
      "Why cache, and when not to",
@@ -691,7 +690,7 @@ export default {
    },
    "hld-choosing-databases": {
     "overview": [
-     "A system design answer almost always names a database, and the interviewer wants to hear why. Start from questions about the data and only then pick a kind of store: tables, key-value, wide-column, document, graph, or a globally consistent relational database (each is explained below). After this section you can justify a choice in one minute and name what you give up."
+     "Choose a database from the data rules and access patterns, not from a product logo. Start with the exact reads and writes, the operations that must succeed together and the expected size. A relational database is a useful baseline when relationships and transactions matter. Other stores suit different access paths, but each adds limits and operational work. This section compares the main models and shows how schema design follows a query. For 0–4 YOE, explain one sound choice and its trade-offs before adding several databases."
     ],
     "topics": [
      "Start from the questions, not the product",
@@ -700,12 +699,13 @@ export default {
      "Wide-column stores (Bigtable and Cassandra)",
      "Document and graph stores",
      "A globally consistent relational database (Spanner)",
-     "Design the tables for the queries"
+     "Design the tables for the queries",
+     "Schema changes and safe migration"
     ]
    },
    "hld-replication-partitioning": {
     "overview": [
-     "Two ideas let a data system survive failures and grow past one machine. Replication keeps copies of the same data on several machines. Sharding (also called partitioning) splits the data so each machine holds a part. Interviewers ask which copy takes writes, what an acknowledged write guarantees, and why plain hash-mod-N breaks. After this section you can explain leaders and followers, quorums, range against hash sharding, hot partitions, and consistent hashing."
+     "Replication keeps copies of data; partitioning divides data into pieces. They solve different problems and are often used together. Copies can help survive failures and serve reads, while partitions spread storage and work. Neither automatically guarantees fresh reads, safe ownership changes or recovery from accidental deletion. This section explains leader-based and leaderless designs, acknowledgement choices, hot partitions and consistent hashing. For 0–4 YOE, practise tracing one accepted write through a failure and explaining what the client can safely assume afterward."
     ],
     "topics": [
      "Why replicate, and leader-follower replication",
@@ -717,7 +717,7 @@ export default {
    },
    "hld-consistency-cap": {
     "overview": [
-     "When data is copied to several machines, a read can return an old value. \"Consistency\" is what a system promises about that. Interviewers ask what CAP really says, why \"pick any two of three\" is a trap, what PACELC adds, and whether \"read count plus write count bigger than copy count\" (R + W > N) means strong consistency. After this section you can define the main models, state CAP exactly, classify a system with PACELC, and explain quorums and conflicts with an example."
+     "When data has several copies, you need to say which answers are allowed. “Consistent” is too vague: a user seeing their own update is different from every operation respecting real-time order. This section explains those promises, the CAP limit during network partitions and the latency trade-off even without a partition. It also shows why quorum arithmetic alone is not enough and how conflicting versions arise. For 0–4 YOE, use a small operation history and a concrete product rule instead of memorising database labels."
     ],
     "topics": [
      "What \"consistent\" means",
@@ -731,8 +731,7 @@ export default {
    },
    "hld-consensus-coordination": {
     "overview": [
-     "Consensus (several servers agreeing on one value, even when some crash or messages are lost) stands behind many leader elections (choosing one server to be in charge), lock services (a server that makes sure only one client holds a lock) and replicated logs (the same list of commands kept on several servers). Interviewers ask about it because \"who is the leader?\" must have exactly one answer.",
-     "After this section you can explain why a majority is needed, why six servers are no better than five, how Raft elects a leader and commits a write, and why a lock with a time limit needs a fencing token."
+     "Consensus lets replicas agree on decisions despite specified failures. It is used inside replicated logs, leader election and coordination services. For learners with 0–4 years of experience, the useful goal is to understand majority availability, safe leadership and why an expired lock can still leave a dangerous writer. You do not need to build a production consensus protocol to answer these questions well. This section introduces Raft, the role of stable leaders in Paxos and a concrete fencing example, while separating safety from the ability to keep making progress."
     ],
     "topics": [
      "The problem and split brain",
@@ -745,8 +744,7 @@ export default {
    },
    "hld-messaging-streaming": {
     "overview": [
-     "A message queue sits between two services so the sender does not wait for the receiver. A log keeps messages in order so many readers can read them, even again later. Interviewers ask about both when a design has bursts of work, background jobs or events. They ask follow-up questions about ordering, duplicates and what happens when the readers fall behind.",
-     "After this section you can choose between a queue and a log, explain at-most-once, at-least-once and exactly-once delivery, make a consumer safe against duplicates, and reason about a backlog."
+     "Queues and logs move work between components without requiring the receiver to finish during the sender’s request. They help with background work and bursts, but introduce delay, retries and duplicate handling. This section explains ordering, consumer progress, backlog recovery and replay. It also connects a database write to an event using a transactional outbox. For 0–4 YOE, trace what happens if a process stops between any two steps. “Exactly once” must name a boundary; it is not a promise that every outside payment or email happens once."
     ],
     "topics": [
      "Why put a queue between services",
@@ -755,12 +753,13 @@ export default {
      "Delivery semantics",
      "Idempotent consumers",
      "Backlog and back pressure",
-     "Retention and replay"
+     "Retention and replay",
+     "Transactional outbox and change data capture"
     ]
    },
    "hld-api-rate-limiting": {
     "overview": [
-     "An API (application programming interface, the requests a program may send to a service) is the front door of a system, and a rate limiter (a guard that caps how many requests a caller may send in a time) protects it. Interviewers ask which API style you choose, how pages of results work, how a client retries safely, and how a limiter counts. After this section you can compare REST, gRPC and GraphQL, explain cursor paging and idempotency keys, describe a gateway, trace four limiting algorithms, and explain the 429 \"too many requests\" reply."
+     "An API is a contract between callers and a service. It defines operations, inputs, results, errors, access rules and retry behaviour. This section covers pagination, duplicate-safe operations, gateways and request limits. It also explains why a gateway cannot replace object-level authorization and why old clients matter during a change. For 0–4 YOE, practise a concrete request and response, then a timeout, a repeated request and a caller asking for another user’s data. Protocol names alone do not settle those cases."
     ],
     "topics": [
      "Designing the API surface",
@@ -769,12 +768,13 @@ export default {
      "API gateway",
      "Rate limiting algorithms",
      "HTTP 429 and Retry-After",
-     "Distributed counting, client throttling and priorities"
+     "Distributed counting, client throttling and priorities",
+     "Authorization and API compatibility"
     ]
    },
    "hld-reliability": {
     "overview": [
-     "Servers crash, networks drop messages and some calls are just slow. A reliable design expects this and limits the damage. The tools are timeouts (a limit on waiting), careful retries, circuit breakers, bulkheads, load shedding (refusing some work on purpose) and clear targets for how often the service must answer correctly and fast. Interviewers ask because the usual wrong answer, \"just retry\", can turn a small fault into a full outage. After this section you can set a timeout, explain backoff and retry budgets, and describe how an overload spreads."
+     "Reliability means keeping useful promises when dependencies slow down, machines fail or changes go wrong. Timeouts and retries are only part of the answer: retries can multiply load, queues can hide overload and backups can be useless without a working restore. This section connects deadlines, retry safety, isolation, overload protection and user-facing measurements. It also adds recovery objectives and drills. For 0–4 YOE, trace a failure through one request and explain which work stops, which effects may already exist and how recovery is checked."
     ],
     "topics": [
      "Timeouts and deadlines",
@@ -783,13 +783,13 @@ export default {
      "Load shedding, queue limits and fallback",
      "Cascading failure and bimodal latency",
      "Hedged requests and the tail",
-     "SLIs, SLOs, error budgets and golden signals"
+     "SLIs, SLOs, error budgets and golden signals",
+     "Recovery objectives and restore drills"
     ]
    },
    "hld-storage-indexes": {
     "overview": [
-     "Every big design must say where the bytes live and how to find them quickly. This section covers three kinds of storage, a huge file system, copies against erasure coding (extra computed pieces instead of full copies), the write-heavy Bigtable design, and three special indexes: Bloom filters (a small memory trick that skips useless disk reads), inverted indexes (word to documents) and geohash (a code for places).",
-     "After this section you can pick a storage type, cost out copies, and explain how a lookup avoids reading everything."
+     "Storage choices affect how applications read, update and recover data. This section compares objects, files and blocks, then connects a large-file design to replication, erasure coding and log-structured storage. It also introduces Bloom filters, text indexes and location indexes as ways to narrow a search. For 0–4 YOE, focus on the access path, what a positive or negative result means and the work still needed afterward. Historical papers illustrate decisions; their sizes and defaults are not mandatory settings for a new service."
     ],
     "topics": [
      "Object, block and file storage",

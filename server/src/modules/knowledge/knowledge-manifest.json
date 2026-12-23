@@ -1,6 +1,6 @@
 {
   "chunkerVersion": "v2",
-  "totalChunks": 660,
+  "totalChunks": 666,
   "chunkIds": [
     "behavioral-1",
     "behavioral-10",
@@ -644,6 +644,12 @@
     "topic:dbms-normalization/denormalization-and-deliberate-redundancy",
     "topic:dbms-transactions/savepoints-and-transaction-error-handling",
     "topic:dbms-transactions/write-ahead-logging-and-crash-recovery",
+    "topic:hld-api-rate-limiting/authorization-and-api-compatibility",
+    "topic:hld-approach-estimation/logs-metrics-and-traces",
+    "topic:hld-choosing-databases/schema-changes-and-safe-migration",
+    "topic:hld-messaging-streaming/transactional-outbox-and-change-data-capture",
+    "topic:hld-reliability/recovery-objectives-and-restore-drills",
+    "topic:hld-scaling-basics/backpressure-and-safe-scaling-changes",
     "topic:oops-basics/nested-classes-and-captured-values",
     "topic:oops-exceptions-resources/autocloseable-and-suppressed-cleanup-failures",
     "topic:oops-exceptions-resources/catch-finally-and-failure-propagation",

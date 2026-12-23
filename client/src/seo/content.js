@@ -270,68 +270,68 @@ export default {
   {
    "id": "hld-approach-estimation",
    "title": "The Design Interview and Back-of-the-Envelope Numbers",
-   "readMinutes": 10,
-   "description": "A system design interview gives you one vague sentence, such as \"design a photo service\", and about 45 minutes."
+   "readMinutes": 9,
+   "description": "A design interview starts with an unclear request, such as “build a photo service”. Your job is to turn it into a small, understandable design and explain why…"
   },
   {
    "id": "hld-scaling-basics",
    "title": "Scalability, Load Balancing and Stateless Services",
-   "readMinutes": 10,
-   "description": "A service that works for 100 users often breaks at 100,000. Scaling means handling more load by adding machines; the load balancer makes many servers look like…"
+   "readMinutes": 9,
+   "description": "Scaling means meeting more demand while keeping useful promises about response time, cost and correctness. Start by finding the resource that runs out first."
   },
   {
    "id": "hld-caching",
    "title": "Caching",
-   "readMinutes": 10,
-   "description": "A cache is a small, fast store that keeps copies of data that is slow to get, so that repeated requests are answered quickly."
+   "readMinutes": 8,
+   "description": "A cache keeps a reusable copy closer to readers. It can save database work and improve response time, but a hit is only useful when its data is fresh enough…"
   },
   {
    "id": "hld-choosing-databases",
    "title": "Choosing a Database",
-   "readMinutes": 10,
-   "description": "A system design answer almost always names a database, and the interviewer wants to hear why. Start from questions about the data and only then pick a kind of…"
+   "readMinutes": 9,
+   "description": "Choose a database from the data rules and access patterns, not from a product logo. Start with the exact reads and writes, the operations that must succeed…"
   },
   {
    "id": "hld-replication-partitioning",
    "title": "Replication, Sharding and Consistent Hashing",
-   "readMinutes": 10,
-   "description": "Two ideas let a data system survive failures and grow past one machine. Replication keeps copies of the same data on several machines."
+   "readMinutes": 7,
+   "description": "Replication keeps copies of data; partitioning divides data into pieces. They solve different problems and are often used together."
   },
   {
    "id": "hld-consistency-cap",
    "title": "Consistency Models, CAP and PACELC",
-   "readMinutes": 10,
-   "description": "When data is copied to several machines, a read can return an old value. \"Consistency\" is what a system promises about that."
+   "readMinutes": 9,
+   "description": "When data has several copies, you need to say which answers are allowed. “Consistent” is too vague: a user seeing their own update is different from every…"
   },
   {
    "id": "hld-consensus-coordination",
    "title": "Consensus and Coordination",
-   "readMinutes": 10,
-   "description": "Consensus stands behind many leader elections, lock services and replicated logs. Interviewers ask about it because \"who is the leader?\" must have exactly one…"
+   "readMinutes": 8,
+   "description": "Consensus lets replicas agree on decisions despite specified failures. It is used inside replicated logs, leader election and coordination services."
   },
   {
    "id": "hld-messaging-streaming",
    "title": "Queues, Logs and Streaming",
    "readMinutes": 10,
-   "description": "A message queue sits between two services so the sender does not wait for the receiver. A log keeps messages in order so many readers can read them, even again…"
+   "description": "Queues and logs move work between components without requiring the receiver to finish during the sender’s request."
   },
   {
    "id": "hld-api-rate-limiting",
    "title": "APIs, Gateways and Rate Limiting",
-   "readMinutes": 10,
-   "description": "An API is the front door of a system, and a rate limiter protects it. Interviewers ask which API style you choose, how pages of results work, how a client…"
+   "readMinutes": 9,
+   "description": "An API is a contract between callers and a service. It defines operations, inputs, results, errors, access rules and retry behaviour."
   },
   {
    "id": "hld-reliability",
    "title": "Reliability: Timeouts, Retries and Failure",
-   "readMinutes": 10,
-   "description": "Servers crash, networks drop messages and some calls are just slow. A reliable design expects this and limits the damage."
+   "readMinutes": 9,
+   "description": "Reliability means keeping useful promises when dependencies slow down, machines fail or changes go wrong. Timeouts and retries are only part of the answer…"
   },
   {
    "id": "hld-storage-indexes",
    "title": "Storage, Search and Special Indexes",
-   "readMinutes": 10,
-   "description": "Every big design must say where the bytes live and how to find them quickly. This section covers three kinds of storage, a huge file system, copies against…"
+   "readMinutes": 9,
+   "description": "Storage choices affect how applications read, update and recover data. This section compares objects, files and blocks, then connects a large-file design to…"
   },
   {
    "id": "hld-case-url-shortener",

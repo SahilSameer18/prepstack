@@ -57,12 +57,34 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
     assert.deepEqual(current, committed, 'Run npm run build:knowledge-manifest after editing content');
   });
 
+  it('keeps foundation worked cases and operational additions retrievable', () => {
+    const sections = require('../src/modules/notes/content/hld').sections.slice(0, 11);
+    const ids = new Set(sections.map(section => section.id));
+    const chunks = buildChunks().filter(chunk => ids.has(chunk.sectionId));
+    assert.equal(sections.reduce((total, section) => total + section.topics.length, 0), 77);
+    assert.equal(chunks.filter(chunk => chunk.text.includes('Worked case —')).length, 11);
+    assert.equal(chunks.filter(chunk => chunk.text.includes('Practice ladder —')).length, 11);
+    for (const id of ids) {
+      assert.ok(chunks.some(chunk => chunk.sectionId === id && chunk.text.includes('Worked case —')));
+    }
+    assert.ok(chunks.some(chunk => chunk.text.includes('CREATE TABLE outbox')));
+    for (const id of [
+      'hld-approach-estimation/logs-metrics-and-traces',
+      'hld-scaling-basics/backpressure-and-safe-scaling-changes',
+      'hld-choosing-databases/schema-changes-and-safe-migration',
+      'hld-messaging-streaming/transactional-outbox-and-change-data-capture',
+      'hld-api-rate-limiting/authorization-and-api-compatibility',
+      'hld-reliability/recovery-objectives-and-restore-drills',
+    ]) assert.ok(chunks.some(chunk => chunk.chunkId === `topic:${id}`));
+  });
+
   it('retains legacy topic aliases when a lesson gains topics or changes their order', () => {
     for (const [subject, sectionId, addition] of [
       ['dbms', 'dbms-transactions', 'savepoints-and-transaction-error-handling'],
       ['os', 'os-virtual-memory', 'memory-mappings-allocation-and-page-fault-types'],
       ['cn', 'cn-transport-layer', 'tcp-message-framing-and-socket-lifecycle'],
       ['oops', 'oops-generics', 'generic-classes-and-invariance'],
+      ['hld', 'hld-reliability', 'recovery-objectives-and-restore-drills'],
     ]) {
       const section = require(`../src/modules/notes/content/${subject}`).sections.find(s => s.id === sectionId);
       const original = chunkNoteSection(subject, subject, section);
@@ -215,7 +237,7 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
       ]);
     });
 
-    for (const subject of ['dbms', 'os', 'cn', 'oops']) {
+    for (const subject of ['dbms', 'os', 'cn', 'oops', 'hld']) {
       it(`re-syncs ${subject} worked cases and missing topics without duplicate embeddings`, async (t) => {
         // Exercise real ingestion against disposable MongoDB, with no .env, Redis or paid AI calls.
         const embedder = require('../src/modules/knowledge/embedder');

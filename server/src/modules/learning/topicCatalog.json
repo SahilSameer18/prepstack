@@ -2076,6 +2076,12 @@
           "name": "SLI, SLO, SLA and the error budget",
           "legacyIndex": 5,
           "legacyChunkId": "hld-approach-estimation#sli-slo-sla-and-the-error-budget-5"
+        },
+        {
+          "id": "hld-approach-estimation/logs-metrics-and-traces",
+          "name": "Logs, metrics and traces",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -2118,6 +2124,12 @@
           "name": "Capacity planning with headroom",
           "legacyIndex": 5,
           "legacyChunkId": "hld-scaling-basics#capacity-planning-with-headroom-5"
+        },
+        {
+          "id": "hld-scaling-basics/backpressure-and-safe-scaling-changes",
+          "name": "Backpressure and safe scaling changes",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -2208,6 +2220,12 @@
           "name": "Design the tables for the queries",
           "legacyIndex": 6,
           "legacyChunkId": "hld-choosing-databases#design-the-tables-for-the-queries-6"
+        },
+        {
+          "id": "hld-choosing-databases/schema-changes-and-safe-migration",
+          "name": "Schema changes and safe migration",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -2382,6 +2400,12 @@
           "name": "Retention and replay",
           "legacyIndex": 6,
           "legacyChunkId": "hld-messaging-streaming#retention-and-replay-6"
+        },
+        {
+          "id": "hld-messaging-streaming/transactional-outbox-and-change-data-capture",
+          "name": "Transactional outbox and change data capture",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -2430,6 +2454,12 @@
           "name": "Distributed counting, client throttling and priorities",
           "legacyIndex": 6,
           "legacyChunkId": "hld-api-rate-limiting#distributed-counting-client-throttling-and-priorities-6"
+        },
+        {
+          "id": "hld-api-rate-limiting/authorization-and-api-compatibility",
+          "name": "Authorization and API compatibility",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },
@@ -2478,6 +2508,12 @@
           "name": "SLIs, SLOs, error budgets and golden signals",
           "legacyIndex": 6,
           "legacyChunkId": "hld-reliability#slis-slos-error-budgets-and-golden-signals-6"
+        },
+        {
+          "id": "hld-reliability/recovery-objectives-and-restore-drills",
+          "name": "Recovery objectives and restore drills",
+          "legacyIndex": null,
+          "legacyChunkId": null
         }
       ]
     },

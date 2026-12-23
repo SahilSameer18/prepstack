@@ -21,7 +21,7 @@ p("seconds per day", 24 * 3600)
 p("round to", "about 100,000 (86,400 is 14 percent lower, good enough for a first estimate)")
 
 sec("A2 powers of two")
-for name, e in [("KB", 10), ("MB", 20), ("GB", 30), ("TB", 40), ("PB", 50)]:
+for name, e in [("KiB", 10), ("MiB", 20), ("GiB", 30), ("TiB", 40), ("PiB", 50)]:
     p(f"2^{e} ({name})", f"{2**e:,} bytes; decimal 10^{int(e*0.3+0.5)*1} is about {10**(round(e*0.30103)):,}")
 
 sec("A3 example traffic and storage (made-up numbers)")
@@ -36,7 +36,7 @@ p("peak read QPS if peak is 2x average", f"{2*avg_read:,.0f}")
 p("peak write QPS if peak is 2x average", f"{2*avg_write:,.0f}")
 size = 1000
 daily_bytes = dau * writes * size
-p("new data per day at 1 KB per write", f"{daily_bytes/1e9:,.0f} GB")
+p("new data per day at 1 kB (1,000 bytes) per write", f"{daily_bytes/1e9:,.0f} GB")
 p("data kept for 5 years (no copies)", f"{daily_bytes*365*5/1e12:,.1f} TB")
 p("same with 3 copies", f"{daily_bytes*365*5*3/1e12:,.1f} TB")
 p("read bandwidth if each read returns 2 KB, at average QPS", f"{avg_read*2000/1e6:,.1f} MB per second")
@@ -373,7 +373,7 @@ for name, jit in [("exponential backoff, no jitter", False), ("exponential backo
     p(name, f"busiest 50 ms slot for retry 1, 2, 3, 4, 5, 6: {per_attempt} (of 1,000 clients)")
 sec("J3 error budget")
 for a in [99.9, 99.95, 99.99]:
-    p(f"SLO {a}% over 30 days", f"{(1-a/100)*30*24*60:.1f} minutes of allowed failure")
+    p(f"time-based SLO {a}% over 30 days", f"{(1-a/100)*30*24*60:.1f} minutes of allowed failure")
 sec("J4 queues and deadlines (SRE chapter 22 examples)")
 p("queue 10x the thread count, 100 ms a request", "a full queue means 10 x 100 ms + 100 ms = 1.1 s (1.0 s waiting)")
 p("deadline 30 s; 7 s used by the first service", f"{30-7} s left for B; B uses 4 s: {30-7-4} s left for C")
@@ -382,7 +382,7 @@ threads, q, fast, slow, frac_slow = 1000, 1000, 0.1, 100, 0.05
 mean_time = (1 - frac_slow) * fast + frac_slow * slow
 p("thread-seconds per request", f"{mean_time:.3f}")
 p("requests per second the 1,000 threads can finish", f"{threads/mean_time:.0f} of {q} arriving")
-p("share served", f"{threads/mean_time/q*100:.1f}%; share failed: {100-threads/mean_time/q*100:.1f}%")
+p("modeled service capacity share", f"{threads/mean_time/q*100:.1f}%; excess offered share: {100-threads/mean_time/q*100:.1f}% (not a measured error rate)")
 
 # ------------------------------------------------------------------ K. storage and special indexes
 sec("K1 Bloom filter: false positive rate p = (1 - e^(-kn/m))^k, best k = (m/n) ln 2")
@@ -404,12 +404,12 @@ p("measured: 10,000 items, 8 bits each, k = 6; 20,000 absent keys tested", f"{fp
 sec("K2 replication against erasure coding (storing 1 PB of user data)")
 for name, k_, m_ in [("3 copies", 1, 2), ("Reed-Solomon 6 data + 3 parity", 6, 3), ("Reed-Solomon 10 data + 4 parity", 10, 4)]:
     p(name, f"stored {(k_+m_)/k_:.2f} PB; extra {((k_+m_)/k_-1)*100:.0f}%; survives {m_} lost pieces")
-sec("K3 chunk size and the master's memory (GFS paper: under 64 bytes of metadata per 64 MB chunk)")
+sec("K3 metadata memory (GFS paper: under 64 bytes/chunk; explicit 64 MiB interpretation)")
 data = 1 * 2**50
 chunks = data / (64 * 2**20)
-p("1 PB of files in 64 MB chunks", f"{chunks:,.0f} chunks")
-p("master metadata at 64 bytes a chunk", f"{chunks*64/2**30:.2f} GiB")
-p("same data in 4 KB blocks (made-up comparison)", f"{data/4096:,.0f} blocks; at 64 bytes each {data/4096*64/2**40:.0f} TiB of metadata")
+p("1 PiB of files in 64 MiB chunks", f"{chunks:,.0f} chunks")
+p("per-chunk metadata at 64 bytes a chunk", f"{chunks*64/2**30:.2f} GiB")
+p("same data in 4 KiB blocks (made-up comparison)", f"{data/4096:,.0f} blocks; at 64 bytes each {data/4096*64/2**40:.0f} TiB of metadata")
 sec("K4 geohash cell size (a geohash character carries 5 bits, alternating longitude then latitude)")
 for chars in range(1, 9):
     bits_total = 5 * chars; lon_bits = (bits_total + 1) // 2; lat_bits = bits_total // 2

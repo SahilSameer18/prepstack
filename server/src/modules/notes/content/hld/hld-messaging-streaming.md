@@ -5,120 +5,171 @@ lastChecked: 2026-11-13
 next: hld-api-rate-limiting
 roadmapSteps: backend:deployment-cloud, java-spring:spring-rest-api
 ---
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Numbers computed by docs/content/checks/hld-check.py. Claims: docs/content/SOURCES.md. -->
+<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Historical numbers: docs/content/checks/hld-check.py. Phase 3.5 technical revision: docs/content/source-notes/hld-phase35.md; current examples: docs/content/checks/hld-foundations-check.py. Independent human review and publication remain pending. Claims: docs/content/SOURCES.md. -->
 
 ## Overview
 
-A message queue sits between two services so the sender does not wait for the receiver. A log keeps messages in order so many readers can read them, even again later. Interviewers ask about both when a design has bursts of work, background jobs or events. They ask follow-up questions about ordering, duplicates and what happens when the readers fall behind.
-
-After this section you can choose between a queue and a log, explain at-most-once, at-least-once and exactly-once delivery, make a consumer safe against duplicates, and reason about a backlog.
+Queues and logs move work between components without requiring the receiver to finish during the sender’s request. They help with background work and bursts, but introduce delay, retries and duplicate handling. This section explains ordering, consumer progress, backlog recovery and replay. It also connects a database write to an event using a transactional outbox. For 0–4 YOE, trace what happens if a process stops between any two steps. “Exactly once” must name a boundary; it is not a promise that every outside payment or email happens once.
 
 ## Topic: Why put a queue between services
 
-**Definition:** A message queue (a waiting line for messages) lets a producer (the program that sends) hand work to a consumer (the program that processes it) without waiting. The consumer takes messages when it is ready.
+**Definition:** A message queue lets a producer hand work to consumers for later processing. Acceptance, persistence, delivery and processing are separate stages with product-specific guarantees.
 
-**Why:** It smooths bursts (the queue absorbs a spike), decouples the two sides (one can be down or be deployed while the other runs), and allows a retry later. The costs: extra delay, duplicates, weaker ordering. Amazon Web Services (AWS, Amazon's cloud) describes its SQS standard queues as suited to background work such as resizing or encoding uploaded media, and to spreading tasks over many workers.
+**Why:** A bounded buffer can absorb temporary bursts and let workers scale separately. It cannot make a permanently overloaded dependency faster.
 
-**Example:** A user uploads a photo. The web server stores it, puts "resize photo 81" on a queue and answers at once. Workers resize it a moment later.
+**Example:** After storing an uploaded photo, schedule a resize job and return a pending status. Workers create the derived image later; clients need an honest way to observe completion or failure.
 
-**Failure:** Using a queue where the user needs the result in the same request. A queue also only moves the problem: if consumers stay slower than producers, it grows without limit.
+Follow-up — How do you avoid storing the photo but losing its event? Use an atomic local intent record, such as the outbox discussed below, then deliver it with retries.
+
+Worked case — an order commits, then the relay loses its acknowledgement. Assumptions: a local SQLite database represents each service’s transaction boundary; an in-memory list represents broker deliveries, not a production broker. Predict the result, then run this original Python 3 example. The relay deliberately publishes the same event twice; the consumer’s primary-key check and effect share one transaction.
+
+```python
+import sqlite3
+
+# Each connection is one local service boundary; this is not a broker implementation.
+source = sqlite3.connect(":memory:")
+source.executescript("""
+CREATE TABLE orders(id TEXT PRIMARY KEY);
+CREATE TABLE outbox(id TEXT PRIMARY KEY, order_id TEXT NOT NULL);
+""")
+with source:
+    source.execute("INSERT INTO orders VALUES (?)", ("order-1",))
+    source.execute("INSERT INTO outbox VALUES (?, ?)", ("event-1", "order-1"))
+
+# Simulate publish success followed by relay failure before recording success.
+event = source.execute("SELECT id, order_id FROM outbox").fetchone()
+deliveries = [event, event]
+sink = sqlite3.connect(":memory:")
+sink.executescript("""
+CREATE TABLE seen(id TEXT PRIMARY KEY);
+CREATE TABLE effects(order_id TEXT PRIMARY KEY);
+""")
+for event_id, order_id in deliveries:
+    with sink:
+        inserted = sink.execute(
+            "INSERT OR IGNORE INTO seen VALUES (?)", (event_id,)
+        ).rowcount
+        if inserted:
+            sink.execute("INSERT INTO effects VALUES (?)", (order_id,))
+effects = sink.execute("SELECT COUNT(*) FROM effects").fetchone()[0]
+print(f"deliveries: {len(deliveries)}; effects: {effects}")
+source.close()
+sink.close()
+```
+
+Output: deliveries: 2; effects: 1. The checker also injects rollback, consumer failure and restart boundaries using temporary on-disk databases. Check: a rolled-back order has no outbox intent; a consumer failure before commit leaves neither its ID nor its effect; replay after commit has no second effect. Follow-up: the teaching consumer effect is local database state. Sending an outside email inside that transaction would not make the email rollback-safe; give that external boundary its own reliable workflow.
+
+**Failure:** Queues have retention, size and capacity limits. If the user needs the computed result before proceeding, asynchronous acceptance is a different API contract.
 
 ## Topic: Queue against log
 
-**Definition:** In a classic queue, the broker (the server that holds the messages) hides or deletes a message once a consumer has handled it. In a log, messages are added at the end of a file-like sequence and stay. Each consumer keeps its own position (an offset, the number of the next message to read). Kafka (a messaging system built around logs) divides a topic (a named stream of messages) into totally ordered partitions (ordered parts of a topic, explained next). A consumer's position is one integer per partition.
+**Definition:** A work queue normally hides or removes acknowledged work. A retained log stores an ordered sequence and tracks each reader’s position. Kafka classic consumer groups assign each partition to one group member at a time.
 
-**Why:** A log lets many independent readers read the same data at their own speed, and lets one go back and read again. A queue is simpler when each message is work for exactly one worker.
+**Why:** Logs suit independent readers and replay. A queue suits distributing work, though exact capabilities and retention vary by product.
 
-**Example:**
-- Amazon SQS (a queue, per the AWS developer guide). A standard queue gives at-least-once delivery: a message may arrive more than once or out of order. A received message stays in the queue but is invisible for the visibility timeout (30 seconds by default; at most 12 hours from first receipt). If the consumer does not delete it in time, it appears again. A dead-letter queue (a separate queue for messages that keep failing) takes a message after a set number of receives.
-- SQS FIFO queues keep strict order within a message group. They have a throughput cap (300 calls a second per action, more with batching); high-throughput mode raises it to 30,000 but relaxes ordering within a group.
-- Kafka (a log). In a classic consumer group (a set of consumers sharing one job), each partition is read by exactly one consumer of the group at a time.
+**Example:** SQS standard can deliver duplicates. A visibility timeout temporarily hides received work; delete/acknowledge it only after the required processing boundary. SQS FIFO preserves order within a message group even in high-throughput mode; available throughput depends on region, batching and group distribution.
 
-**Failure:** "Kafka is a queue" or "SQS is a log". They differ in who tracks progress and whether data stays. Newer Kafka also has share groups, which let several consumers share one partition like a queue; this note covers classic consumer groups. With SQS FIFO, a dead-letter queue can break the exact order (SQS guide).
+Follow-up — What if a FIFO group’s first job repeatedly fails? Later jobs in that group can be delayed; moving a job aside changes the business ordering policy.
+
+**Failure:** A visibility timeout is not proof of exclusive processing: duplicates and expired visibility still need safe handling. Do not claim high-throughput FIFO relaxes order within a group.
 
 ## Topic: Partitions, keys and ordering
 
-**Definition:** A partition is one ordered slice of a topic. In Kafka the producer picks the partition. With a key (a value such as a user id), the key is turned into a number that picks the partition, so all messages with the same key go to one partition. Order is guaranteed only inside one partition.
+**Definition:** A partition is an ordered log slice. A key-based partitioner routes related records together under a stable mapping. Kafka’s order is per partition, not a total order across the whole topic.
 
-**Why:** Partitions let many consumers work in parallel. Putting related messages in one partition keeps their order.
+**Why:** Partitions permit parallel readers but constrain the parallelism of a classic consumer group. A hot key can concentrate work.
 
-**Example:** A made-up rule turns each user id into a partition number (4 partitions): user-1 goes to 3, user-2 to 0, user-3 to 2, user-4 to 3, user-5 to 1, user-6 to 1. All of one user's messages stay in order; user-1 and user-4 share partition 3. Now take 6 partitions in one classic group. With 3 consumers each reads 2 partitions. With 6, each reads 1. With 10, 6 read one each and 4 have nothing to do.
+**Example:** Six partitions with ten classic-group consumers leave at most six consumers assigned partitions and four idle. Adding consumers does not split a single ordered partition.
 
-**Failure:** Expecting global order across partitions, or adding consumers beyond the partition count (they sit idle). A very popular key puts all its load on one partition.
+Follow-up — How keep account events ordered? Define stable key routing, per-key processing order and what happens at repartitioning or retries.
+
+**Failure:** Changing partition count or partitioning can change key placement. Parallel application processing can finish side effects out of log order even when fetch order is correct.
 
 ## Topic: Delivery semantics
 
-**Definition:** At most once: a message may be lost but is never delivered again. At least once: never lost, but may come again. Exactly once: each message is processed once and only once. For a consumer crash, which one you get depends on when the consumer saves its position (Kafka design page). The producer side has its own settings.
+**Definition:** At-most-once processing can skip work after failures. At-least-once processing permits repeats under its durability, retention and retry assumptions. Exactly-once effects require a specified transactional/deduplication boundary, not just a broker setting.
 
-**Why:** The consumer can crash between processing and saving. Save first, then process: a crash loses messages (at most once). Process first, then save: a crash repeats them (at least once). When a consumer crashes, another one takes over from the saved position.
+**Why:** A crash between an effect and saving progress creates uncertainty. A producer’s deduplication guarantee is separate from a consumer’s outside effects.
 
-**Example:** Kafka, since 0.11.0.0:
-- An idempotent producer: resending creates no duplicate in the log (the broker uses a producer id and a sequence number).
-- Transactions: writes to several partitions are all or none.
-- Inside Kafka: the offset is saved in the same transaction as the output. That gives exactly-once in Kafka Streams.
-- Outside systems: Kafka says exactly-once needs cooperation from that system, for example storing the offset together with the output.
-- Default: at least once.
+**Example:** Save an offset before applying work and a crash can skip it. Apply first and save later and a crash can repeat it. Kafka transactions can combine Kafka output and consumed offsets for correctly configured transactional readers; an external database or payment needs cooperation.
 
-A simulation: 100,000 messages, each with a 0.001 chance of a crash after processing but before saving. Expected repeats: 100,000 x 0.001 = about 100; the run gave 99.
+Follow-up — What must be atomic? The chosen effect and its durable progress/deduplication record, or a reliable protocol connecting those boundaries.
 
-**Failure:** A better answer than "exactly-once is impossible" or "exactly-once is a switch": each message may be delivered more than once, but the effect can happen once. Kafka does that inside Kafka with transactions. For an outside system, the consumer must save the offset with the output, or remove duplicates.
+**Failure:** “Never lost” without retention and failure assumptions is too strong. Producer idempotence does not make an arbitrary email or payment exactly once.
 
 ## Topic: Idempotent consumers
 
-**Definition:** An idempotent operation (doing it twice has the same effect as doing it once) makes duplicates harmless. A consumer becomes idempotent by recording the ids of messages it has handled.
+**Definition:** An idempotent operation has the same intended effect when repeated with the same identity. A consumer can record a message ID atomically with its database effect and skip IDs already handled.
 
-**Why:** At least once is the practical default, so duplicates will come. AWS's article on idempotent APIs: the caller chooses a unique request id, the service records the id atomically (in the same step) with the change, a retry returns the same result as the first success, and the same id with different data is an error.
+**Why:** A relay can legitimately deliver the same event again after losing an acknowledgement. Consumers must distinguish repeats from new business events.
 
-**Example:** In the same simulation, a consumer that remembers handled ids had 0 duplicate effects. Another simple case: if each message carries a key, writing it again replaces the row with identical data.
+**Example:** Within one database transaction, insert message ID e1 if absent and apply its balance delta only for the new ID. A second delivery of e1 changes nothing. A new event e2 is not a duplicate even if its payload is similar.
 
-**Failure:** Saving the id and doing the work in two separate steps. A crash between them either skips the work or repeats it. Make it one atomic step, for example one database transaction.
+Follow-up — How long keep IDs? At least the supported retry/replay horizon under the application contract; deleting them too early can re-enable old effects.
+
+**Failure:** Saving the ID separately can skip or repeat work after a crash. A repeated identical row write may still trigger timestamps, notifications or other effects.
 
 ## Topic: Backlog and back pressure
 
-**Definition:** A backlog is the queue length when consumers lag. Back pressure is any way of slowing producers or limiting intake so the backlog does not grow without end. The AWS article on queue backlogs says queue systems are bimodal (two modes): fast with no backlog, and once arrivals exceed processing, delay keeps growing.
+**Definition:** Backlog is waiting work. Backpressure limits or slows intake. Recovery capacity must exceed continuing arrival rate for a backlog to shrink.
 
-**Why:** AWS's team alarms on message age (how long messages wait) more than on queue length. Little's law (concurrency, the number of messages being worked on at the same moment, = rate x time) shows how fast things degrade: 100 messages a second at 100 ms each need 100 x 0.1 = 10 threads; if latency rises to 10 s, 100 x 10 = 1,000 (AWS example).
+**Why:** Message age measures how long users wait; count alone misses processing cost and priority. Adding consumers can overload the database behind them.
 
-**Example:** Assumption: 100 messages a second arrive. A one-hour outage builds 100 x 3,600 = 360,000 waiting messages.
-- Consumers handle 125 a second: they clear 25 more than arrive each second. 360,000 / 25 = 14,400 s = 240 minutes.
-- At 150 a second: 360,000 / 50 = 7,200 s = 120 minutes.
-- At 200 a second: 360,000 / 100 = 3,600 s = 60 minutes. This matches AWS's point that an hour-long outage needs double the normal capacity for another hour.
+**Example:** Assume 100 messages/s arrive during a one-hour consumer outage: 360,000 queued. At 125/s processing, net drain is 25/s, so recovery takes 14,400 s or 240 minutes. At 150/s it takes 120 minutes; at 200/s, 60 minutes.
 
-**Failure:** Adding consumers without checking the database behind them, which may be the real limit (own reasoning).
+Follow-up — What if some jobs are no longer useful? Expire them only if the business contract permits it; financial work cannot simply be discarded to improve lag.
+
+**Failure:** At service rate equal to arrivals, the backlog never drains in this constant-rate model. Real systems also need retry, poison-message, expiry and fairness policies.
 
 ## Topic: Retention and replay
 
-**Definition:** Retention is how long the log keeps messages. A Kafka consumer can rewind to an old offset and read again.
+**Definition:** Retention defines how long or how much log data remains. Replay restarts a reader from an earlier position. Kafka compaction retains a latest key state subject to its cleanup and tombstone rules; it is not an unlimited immutable event history.
 
-**Why:** If a consumer had a bug, fix it and re-read. A classic queue deletes on consumption, so there is nothing to replay.
+**Why:** Replay helps repair derived data after a bug. It requires available source history and safe reprocessing.
 
-**Example:** Kafka's page describes keeping messages for a period (it gives a week as an example) rather than deleting on consumption. Log compaction (trimming the log so the newest message for each key is kept) keeps at least the last value for each key.
+**Example:** Rebuild a search projection into a new index, catch up and switch readers only after validation. Replaying a notification consumer into the real email service may resend mail unless effects are guarded.
 
-**Failure:** Assuming data stays forever. Retention is configured; by logic, a consumer that lags beyond it loses messages (own reasoning).
+Follow-up — How would you replay safely? Use an isolated target or a deduplication policy, validate counts/content and define cutover and rollback.
+
+**Failure:** Readers that lag beyond retention can lose their restart point. Tombstone cleanup and old backups can make naive reconstruction unsafe.
+
+## Topic: Transactional outbox and change data capture
+
+**Definition:** A transactional outbox records a business change and an event intent in the same local database transaction. A relay later publishes committed intents. Change data capture (CDC) reads committed database changes to feed another system; its exact ordering and recovery depend on the tool.
+
+**Why:** Writing the database and publishing directly to a broker are two failure boundaries. An outbox prevents a committed local change from having no durable publish intent, but relay duplicates remain possible.
+
+**Example:** Commit an order and its OrderCreated intent together. If the transaction rolls back, neither remains. If publishing succeeds but the relay stops before marking completion, it publishes again after restart. The consumer must deduplicate the event ID with its effect.
+
+Follow-up — Is CDC automatically an outbox? No. State what committed records it reads, how semantic event identity is formed, and how duplicates and schema changes are handled.
+
+Practice ladder — Choose queue or retained log and explain per-key order. Run the outbox example. For a 2–4 YOE follow-up, crash at each transaction boundary and design safe replay.
+
+**Failure:** An outbox is not a cross-service transaction or guaranteed instant delivery. Monitor age, retries, storage growth and failed events; do not delete pending records before reliable handoff.
 
 ## Questions
 
-### Queue or log: how do you choose?
+### How do you avoid storing the photo but losing its event?
 
-A queue fits one-time work for one worker. A log fits many readers, replay and ordered events per key.
+Use an atomic local intent record, such as the outbox discussed below, then deliver it with retries.
 
-### Why can a consumer see the same message twice?
+### What if a FIFO group’s first job repeatedly fails?
 
-It processed it, then crashed before saving its position (or deleting it). The broker sends it again, giving at-least-once delivery.
+Later jobs in that group can be delayed; moving a job aside changes the business ordering policy.
 
-### How do you keep order for one user?
+### How keep account events ordered?
 
-Use the user id as the key so the user's messages go to one partition. Order holds only inside a partition.
+Define stable key routing, per-key processing order and what happens at repartitioning or retries.
 
-### How do you handle duplicates?
+### What must be atomic?
 
-Make the consumer idempotent: store the message id in the same atomic step as the effect.
+The chosen effect and its durable progress/deduplication record, or a reliable protocol connecting those boundaries.
 
 ## Mistakes
 
-- "Exactly-once delivery is impossible", or "it is a switch you turn on". The effect can happen once: Kafka does it for a whole Kafka pipeline with transactions; outside systems must cooperate.
-- "A queue gives global order." SQS standard is best effort; Kafka orders only within a partition.
-- "Add more consumers to go faster." In one classic Kafka consumer group, extra consumers beyond the partition count sit idle.
+- Naming a component without explaining the request path, data rule and trade-off it supports.
+- Treating an example, product setting or simplified model as a universal correctness or performance guarantee.
+- Ignoring retries, stale state or the recovery boundary when a dependency or release fails.
 
 ## Quiz
 
@@ -170,11 +221,176 @@ Explanation: One atomic step keeps the duplicate check and the work consistent.
 ## Diagram
 
 ```json
-{ "kind": "graph", "caption": "Kafka topic with three partitions. Producers choose a partition from the message key (1). A consumer group reads: each partition is read by exactly one consumer of the group (2); consumer 1 reads partitions 0 and 1, consumer 2 reads partition 2.", "groups": [{ "id": "t", "label": "Topic (Kafka)" }, { "id": "g", "label": "Consumer group" }], "nodes": [{ "id": "p1", "label": "Producer 1", "x": 8, "y": 25, "shape": "client" }, { "id": "p2", "label": "Producer 2", "x": 8, "y": 78, "shape": "client" }, { "id": "q0", "label": "Partition 0", "x": 45, "y": 15, "shape": "queue", "group": "t" }, { "id": "q1", "label": "Partition 1", "x": 45, "y": 50, "shape": "queue", "group": "t" }, { "id": "q2", "label": "Partition 2", "x": 45, "y": 85, "shape": "queue", "group": "t" }, { "id": "c1", "label": "Consumer 1", "x": 84, "y": 30, "group": "g" }, { "id": "c2", "label": "Consumer 2", "x": 84, "y": 75, "group": "g" }], "edges": [{ "from": "p1", "to": "q0", "step": 1 }, { "from": "p1", "to": "q1", "step": 1 }, { "from": "p2", "to": "q2", "step": 1 }, { "from": "q0", "to": "c1", "step": 2 }, { "from": "q1", "to": "c1", "step": 2 }, { "from": "q2", "to": "c2", "step": 2 }] }
+{
+  "kind": "graph",
+  "caption": "Kafka topic with three partitions. Producers choose a partition from the message key (1). A consumer group reads: each partition is read by exactly one consumer of the group (2); consumer 1 reads partitions 0 and 1, consumer 2 reads partition 2.",
+  "groups": [
+    {
+      "id": "t",
+      "label": "Topic (Kafka)"
+    },
+    {
+      "id": "g",
+      "label": "Consumer group"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p1",
+      "label": "Producer 1",
+      "x": 8,
+      "y": 25,
+      "shape": "client"
+    },
+    {
+      "id": "p2",
+      "label": "Producer 2",
+      "x": 8,
+      "y": 78,
+      "shape": "client"
+    },
+    {
+      "id": "q0",
+      "label": "Partition 0",
+      "x": 45,
+      "y": 15,
+      "shape": "queue",
+      "group": "t"
+    },
+    {
+      "id": "q1",
+      "label": "Partition 1",
+      "x": 45,
+      "y": 50,
+      "shape": "queue",
+      "group": "t"
+    },
+    {
+      "id": "q2",
+      "label": "Partition 2",
+      "x": 45,
+      "y": 85,
+      "shape": "queue",
+      "group": "t"
+    },
+    {
+      "id": "c1",
+      "label": "Consumer 1",
+      "x": 84,
+      "y": 30,
+      "group": "g"
+    },
+    {
+      "id": "c2",
+      "label": "Consumer 2",
+      "x": 84,
+      "y": 75,
+      "group": "g"
+    }
+  ],
+  "edges": [
+    {
+      "from": "p1",
+      "to": "q0",
+      "step": 1
+    },
+    {
+      "from": "p1",
+      "to": "q1",
+      "step": 1
+    },
+    {
+      "from": "p2",
+      "to": "q2",
+      "step": 1
+    },
+    {
+      "from": "q0",
+      "to": "c1",
+      "step": 2
+    },
+    {
+      "from": "q1",
+      "to": "c1",
+      "step": 2
+    },
+    {
+      "from": "q2",
+      "to": "c2",
+      "step": 2
+    }
+  ]
+}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "sequence", "caption": "At-least-once delivery with a crash: consumer 1 fetches message 7 (1, 2) and applies it (3), then crashes before saving its offset. Consumer 2 takes over, asks for the saved position, which is still 7 (4, 5), fetches message 7 again (6, 7) and applies it a second time (8). An idempotent consumer makes step 8 harmless.", "actors": [{ "id": "a", "label": "Consumer 1" }, { "id": "b", "label": "Consumer 2" }, { "id": "k", "label": "Broker" }, { "id": "d", "label": "Database" }], "messages": [{ "from": "a", "to": "k", "label": "Fetch from offset 7" }, { "from": "k", "to": "a", "label": "Message 7", "dashed": true }, { "from": "a", "to": "d", "label": "Apply 7" }, { "from": "b", "to": "k", "label": "Last saved offset?" }, { "from": "k", "to": "b", "label": "Saved offset: 7", "dashed": true }, { "from": "b", "to": "k", "label": "Fetch from offset 7" }, { "from": "k", "to": "b", "label": "Message 7 again", "dashed": true }, { "from": "b", "to": "d", "label": "Apply 7 again" }] }
+{
+  "kind": "sequence",
+  "caption": "At-least-once delivery with a crash: consumer 1 fetches message 7 (1, 2) and applies it (3), then crashes before saving its offset. Consumer 2 takes over, asks for the saved position, which is still 7 (4, 5), fetches message 7 again (6, 7) and applies it a second time (8). An idempotent consumer makes step 8 harmless.",
+  "actors": [
+    {
+      "id": "a",
+      "label": "Consumer 1"
+    },
+    {
+      "id": "b",
+      "label": "Consumer 2"
+    },
+    {
+      "id": "k",
+      "label": "Broker"
+    },
+    {
+      "id": "d",
+      "label": "Database"
+    }
+  ],
+  "messages": [
+    {
+      "from": "a",
+      "to": "k",
+      "label": "Fetch from offset 7"
+    },
+    {
+      "from": "k",
+      "to": "a",
+      "label": "Message 7",
+      "dashed": true
+    },
+    {
+      "from": "a",
+      "to": "d",
+      "label": "Apply 7"
+    },
+    {
+      "from": "b",
+      "to": "k",
+      "label": "Last saved offset?"
+    },
+    {
+      "from": "k",
+      "to": "b",
+      "label": "Saved offset: 7",
+      "dashed": true
+    },
+    {
+      "from": "b",
+      "to": "k",
+      "label": "Fetch from offset 7"
+    },
+    {
+      "from": "k",
+      "to": "b",
+      "label": "Message 7 again",
+      "dashed": true
+    },
+    {
+      "from": "b",
+      "to": "d",
+      "label": "Apply 7 again"
+    }
+  ]
+}
 ```

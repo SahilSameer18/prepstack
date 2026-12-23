@@ -220,7 +220,7 @@ describe('notes numbers worked out from the data', () => {
   });
   it('the real subjects give sensible numbers (the Notes page no longer types them by hand)', () => {
     // Verified subject batches add depth while original identities remain frozen.
-    assert.deepEqual(SUBJECTS.map((slug) => subjectStats(realData(slug).sections).topicCount), [84, 76, 70, 76, 155]);
+    assert.deepEqual(SUBJECTS.map((slug) => subjectStats(realData(slug).sections).topicCount), [84, 76, 70, 76, 161]);
   });
 });
 

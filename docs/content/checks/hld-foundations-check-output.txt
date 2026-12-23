@@ -1,0 +1,31 @@
+Worked arithmetic: 36 checks, explicit decimal/binary and time/request units.
+Quorums: all R/W sizes for 1–8 fixed replicas; not a linearizability proof.
+Capacity: 300 seeded changed workloads; bounded intake and failure headroom.
+Outbox: exact lesson runs; actual SQLite process exits before/after commit preserve the stated boundary.
+Pagination: real SQL ties/tenant scope/insertion; limiter: 200 seeded arrival workloads.
+Storage: AND-postings, tombstone counterexample and 200 planar-grid workloads; not a geohash engine.
+  estimates: 36
+  quorum combinations: 204
+  majority arithmetic: 44
+  quorum counterexample: 1
+  fenced writer sequences: 720
+  fencing boundaries: 2
+  ownership handover: 2
+  cache interleavings: 8
+  cache counterexample: 1
+  cache trace: 1
+  fresh capacity workloads: 900
+  migration actual SQL: 3
+  exact lesson code: 2
+  outbox process crash: 6
+  consumer process crash: 12
+  keyset actual SQL: 3
+  limiter boundary: 1
+  fresh limiter arrivals: 20000
+  fresh limiter workloads: 200
+  limiter scope: 1
+  storage candidates: 1
+  spatial boundary: 2
+  fresh spatial workloads: 200
+  tombstone boundary: 2
+PASS: 22352 assertions; exact lesson + SQLite crash/reopen + 700 fresh seeded workloads.

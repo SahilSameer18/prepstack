@@ -6,130 +6,145 @@ next: hld-caching
 roadmapSteps: fullstack:deployment-scaling, backend:deployment-cloud
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Numbers computed by docs/content/checks/hld-check.py. Claims: docs/content/SOURCES.md. -->
+<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Historical numbers: docs/content/checks/hld-check.py. Phase 3.5 technical revision: docs/content/source-notes/hld-phase35.md; current examples: docs/content/checks/hld-foundations-check.py. Independent human review and publication remain pending. Claims: docs/content/SOURCES.md. -->
 
 ## Overview
 
-A service that works for 100 users often breaks at 100,000. Scaling means handling more load by adding machines; the load balancer (a program or device that spreads incoming requests over many servers) makes many servers look like one. Interviewers ask how you would grow a service, why servers should be stateless (keep no user data in their own memory), and how requests are spread.
-
-After this section you can tell latency from throughput, choose between a bigger machine and more machines, compare ways of spreading requests, explain why `hash(key) mod N` breaks, and size a service with spare capacity.
+Scaling means meeting more demand while keeping useful promises about response time, cost and correctness. Start by finding the resource that runs out first. More application servers help only if the database, storage or another dependency can support the added work. This section explains capacity, stateless request handling, load balancing, health checks and changing membership. You will also practise safe deployment and backpressure, which limits work before overload spreads. For 0–4 YOE interviews, explain one realistic bottleneck and its failure behaviour before proposing many services or regions.
 
 ## Topic: Scalability, performance, latency and throughput
 
-**Definition:** Latency is how long one request takes to get its answer. Throughput is how many requests the system finishes per second. The SRE book (Google's free book *Site Reliability Engineering*, chapter 4) uses both as service indicators. Performance, in this note's wording, is how fast the system is for one user. Scalability is whether it keeps working well when the load grows and you add resources.
+**Definition:** Latency is time per request; throughput is completed work per unit time. Performance describes current behaviour. Scalability describes how useful capacity changes as resources or workload change.
 
-**Why:** Adding machines raises throughput; it does not make one request faster when the system is not overloaded. "Make it faster" and "handle more users" are two different questions.
+**Why:** A system can finish many requests per second while individual requests are slow. Once a bottleneck saturates, extra work often increases waiting instead of useful throughput.
 
-**Example:** Little's law is plain arithmetic: requests in progress = requests per second × seconds each takes. At 1,000 requests per second and 100 ms (0.1 s) each, 1,000 × 0.1 = 100 requests are in progress at any moment. If a slow database pushes each request to 2 s, 1,000 × 2 = 2,000 are in progress: 20 times as many threads (workers that each handle one request at a time) and as much memory.
+**Example:** For a stable measured boundary, 1,000 completed requests/s with 0.1 s average time imply 100 requests in the boundary on average by Little’s law. This counts work, not necessarily threads; asynchronous requests can share threads.
 
-**Failure:** Saying "add servers" for a slow single request, or measuring only the average. A percentile is better: the 95th is the time that 95 of every 100 requests beat. The SRE book's example: a typical request takes 50 ms but 5% are 20 times slower.
+Follow-up — Will adding a server reduce a single request’s time? It can reduce contention or waiting; it does not automatically reduce the request’s inherent work.
+
+Worked case — keep capacity after a failure and a deployment. Assumptions: each instance safely handles 80 requests/s, peak demand is 240/s and one failed instance plus one draining instance must be tolerated. Three serving instances are needed; five total leave three after those two removals. Four total would leave only 160/s. With a queue limit of 50, a batch of 70 jobs arriving while all processing slots are busy admits 50 waiting jobs and rejects or defers 20 under this chosen policy. Check: the queue never exceeds 50, and rejection is explicit. Follow-up: if the database now limits the fleet to 180/s, adding application instances does not meet 240/s; reduce demand or improve that bottleneck. These are model inputs, not a cloud benchmark.
+
+**Failure:** Little’s law is about long-run averages under a stable boundary. It is not a formula for instantaneous concurrency in a growing unbounded queue.
 
 ## Topic: Vertical and horizontal scaling, and stateless servers
 
-**Definition:** Vertical scaling (scale up) means moving to a bigger machine: more processor, more memory. Horizontal scaling (scale out) means adding more machines and sharing the work. State is data a server remembers between requests, such as who is logged in. A stateless server keeps no such data in its own memory; it reads it from a shared place (a database or a shared cache) for each request, so any server can answer any request.
+**Definition:** Vertical scaling gives a machine more resources. Horizontal scaling adds machines. A stateless application instance does not require a later request to return to that same instance for necessary session state; it may still use memory during each request.
 
-**Why:** A bigger machine is simple but has a ceiling and is one point of failure (if it dies, everything stops). Many machines only work well if any server can take any request. A server holding a user's session in its own memory ties that user to it.
+**Why:** Independent instances are easier to replace and spread across failures. Durable business state still needs an explicit home and consistency rules.
 
-**Example:** A login session is stored on server 2. The next request goes to server 3, which has never seen it, and the user is logged out. Two fixes: sticky sessions (the balancer always sends a user to the same server), or a shared store that every server reads.
+**Example:** Any instance can serve a signed-in user when session state is shared, or when a correctly validated token provides the required context. A local-only session with sticky routing ties that session to one instance.
 
-**Failure:** Sticky sessions have costs: if the server dies, its users lose their sessions, and a few heavy users can overload one server (this note's own reasoning). A shared store must itself be fast and reliable. Interviewers often ask "where does the state live?" when you only say "just add servers".
+Follow-up — What happens during a rolling release? Both instance versions must understand shared state and in-flight requests until old instances drain.
+
+**Failure:** Moving sessions does not make database writes stateless or remove coordination. Losing a sticky instance loses local-only session state, not necessarily a session stored durably elsewhere.
 
 ## Topic: How requests are spread
 
-**Definition:** Three ways to pick a server:
-- Round robin: each new request goes to the next server in the list, in turn.
-- Least loaded: the request goes to the server with the fewest requests in progress.
-- Weighted round robin: stronger servers get more.
+**Definition:** A load balancer chooses a healthy destination. Round robin rotates destinations. Least-loaded policies use a load signal, such as active requests. Weighted policies give different shares to different destinations.
 
-What Google found (SRE book, chapter 20, load balancing inside a data centre):
-- Simple round robin was its most common approach for years, yet it could leave about a 2x spread in processor use between the least and most loaded server. Reasons: requests cost different amounts (the most expensive can use 1,000 times the processor time of the cheapest), machines differ, and clients send at different rates.
-- In least loaded, each client counts only its own requests in progress, so it cannot see other clients' load. The spread stayed near 2x.
-- In weighted round robin, servers report their load in each reply, and the spread dropped greatly (the book gives no figures).
+**Why:** Equal request counts are not equal work when request costs differ. Load signals can be delayed or incomplete.
 
-**Why:** One overloaded server answers slowly while others sit idle; the busiest server decides how much traffic the group can take.
+**Example:** Assume server A has one long request and B has ten tiny requests. An active-request count alone may choose A even when its CPU is busier. Compare the policy with observed response time and saturation.
 
-**Example:** A small program simulated 5 servers and 1,000 requests with made-up costs from small to large. Round robin gave the busiest server 1.11 times the average work. A perfect balancer that always picks the least busy server left the busiest with 1.032 times the quietest server's work, almost level.
+Follow-up — Where does balancing happen? DNS, connection and request-level choices have different caching and reuse boundaries; one long-lived connection may carry many requests.
 
-**Failure:** Counting requests, not cost: ten cheap requests are not the same as ten expensive ones. Also the book's "sinkhole": a broken server that returns errors fast looks lightly loaded and attracts more traffic; counting its recent errors as load fixes it. For layer 4 and layer 7 balancers, the reverse proxy and the CDN, see Computer Networks: System Design Concepts (`cn-system-design-concepts`).
+**Failure:** A fast-failing backend can look lightly loaded and attract more requests. Balancing cannot create capacity in a shared slow database.
 
 ## Topic: Health checks, lame duck and subsets
 
-**Definition:**
-- Health check: a small test request sent to a server to learn if it works. Servers that fail get no new traffic.
-- Lame duck (SRE book, chapter 20): a shutting-down server finishes current requests but tells clients to send no new ones. The book suggests a drain interval (the wait before it really exits) of 10 to 150 seconds, depending on the clients.
-- Subsetting: each client connects to only some servers, because every connection costs memory and processor time. The book says subsets are typically 20 to 100 servers; Google moved from random subsets to a fixed rule because random ones left some servers with far more connections.
+**Definition:** A readiness check asks whether an instance should receive new work. A liveness check asks whether restarting it is appropriate. Draining marks an instance as leaving, stops new work after routing updates and lets accepted work finish within a limit.
 
-**Why:** Without checks the balancer keeps sending requests to a dead server. Without lame duck, a restart cuts off requests in progress. Without subsets, thousands of clients each connected to thousands of servers waste resources.
+**Why:** Immediate shutdown can cut requests. A check that depends on every optional service can remove the entire fleet during a shared dependency problem.
 
-**Example:** In the sequence diagram, the balancer asks servers A and B if they are healthy. A gives an error, B answers. The next request goes to B only.
+**Example:** A deployment removes A from routing, waits for propagation and bounded in-flight work, then stops A. Keep the remaining fleet below measured safe capacity during this overlap.
 
-**Failure:** Treating "the server answers" as "the server is healthy": it can answer quickly with errors. The book's random subsets (300 clients, 300 servers, 30 percent subsets) left the least loaded server with 63 percent of the average connections and the most loaded with 121 percent.
+Follow-up — What about a long stream? Set a documented maximum drain period and a client reconnect/resume contract; waiting forever can block deployment.
+
+**Failure:** Health changes are not instantaneous. Load balancers differ in fail-open behaviour, check thresholds and draining support. Do not restart every instance just because the database is slow.
 
 ## Topic: Why `hash(key) mod N` breaks
 
-**Definition:** To keep one user on one server, or one key (the name of a stored item, such as a user id) on one cache node, a simple rule is `hash(key) mod N`: turn the key into a number (hash) and take the remainder after dividing by N, the number of servers. It works while N stays the same. The SRE book (chapter 19) shows the same problem for network packets: when a backend is removed, `id(packet) mod N` changes and almost every packet maps to a different backend.
+**Definition:** With hash(key) mod N, changing N changes many key destinations. Consistent hashing assigns keys and servers positions on a ring; a key belongs to the next server clockwise. Virtual positions spread ownership more evenly.
 
-**Why:** Adding or removing a server is normal. If most keys move, caches go cold and sessions are lost.
+**Why:** Reducing reassignment helps when moving state or preserving cache warmth. It does not perform the actual copy or make the ownership change safe.
 
-**Example:** A small program counted over 100,000 keys: going from 4 to 5 servers moves 80.0% of keys (the least possible is 1/5 = 20.0%). 10 to 11 servers moves 90.8% (minimum 1/11 = 9.1%). 100 to 101 moves 99.0% (minimum 1/101 = 1.0%).
+**Example:** The existing synthetic run moves about 80% of keys from 4 to 5 modulo destinations, compared with an ideal balanced minimum of 1/5 = 20%. Consistent-hash movement depends on placement and balance, not an exact 20% promise.
 
-**Failure:** Thinking "mod N" is fine at scale: the bigger the group, the worse. The fix is consistent hashing (keys sit on a ring, and a new server takes only the keys next to it); see System Design: Replication, Sharding and Consistent Hashing.
+Follow-up — When moving durable data, how do writes find the right owner? Define routing versions, copying, catch-up, an ownership handover and rejection of stale writers.
+
+**Failure:** Evenly spread keys can have very uneven traffic. One hot key can still overwhelm its owner.
 
 ## Topic: Capacity planning with headroom
 
-**Definition:** Capacity planning finds how much load each unit (a server, or a cluster, which is a group of servers working as one) can take and how many units the peak needs. The SRE book (chapter 22, cascading failures) says to couple it with performance testing, to find the load at which the service breaks. A cascading failure is when one overloaded server fails, pushing its load onto the others, which then fail too. N+2 is commonly read as: enough units to carry the peak after one is down for planned work and another fails unexpectedly. (The chapter uses the term without defining it.)
+**Definition:** Capacity planning uses measured safe throughput for a representative workload and keeps headroom for peaks, failures and maintenance. N+2 means enough serving units plus two spare units under the stated failure model.
 
-**Why:** If you size exactly for the peak, one failure pushes the other units over their limit, and a small failure turns into a large one.
+**Why:** A breaking-point benchmark is not a safe operating target. Cold caches and dependent-service limits can make failover capacity lower than normal capacity.
 
-**Example:** The book's numbers: a cluster breaks at 5,000 queries per second; the peak is 19,000. 19,000 / 5,000 = 3.8, so 4 clusters carry the peak. N+2 gives 4 + 2 = 6. The book says approximately six clusters.
+**Example:** Assuming each cluster can safely sustain 5,000 requests/s and peak demand is 19,000/s: ceil(19,000 / 5,000) = 4 serving clusters; N+2 gives 6. If 5,000 was only the breaking point, choose a lower tested operating target and recalculate.
 
-**Failure:** Guessing a server's capacity instead of testing it, or forgetting that when one server dies its load goes to the rest.
+Follow-up — How do you validate the plan? Test representative load with the stated units removed, record latency/error limits and stop before harming real users.
+
+**Failure:** Do not count an unavailable zone as spare capacity. Include release overlap, dependency limits and a margin that comes from testing rather than a universal percentage.
+
+## Topic: Backpressure and safe scaling changes
+
+**Definition:** Backpressure slows or limits intake when downstream capacity is scarce. A bounded queue, concurrency limit or explicit rejection keeps accepted work within a stated resource budget.
+
+**Why:** Autoscaling takes time and cannot fix every bottleneck. Unlimited queues hide overload until requests expire or memory runs out.
+
+**Example:** A worker pool accepts at most its available processing slots plus a bounded waiting queue. When full, it rejects or defers according to the API contract. During scale-in, stop assigning new work before removing workers.
+
+Follow-up — How would you release a new version safely? Add a small version-compatible group, observe user-facing errors and saturation, expand gradually and retain a tested rollback path.
+
+Practice ladder — Explain stateless handling and readiness. Recompute capacity with two unavailable units. For a 2–4 YOE follow-up, trace scale-in during a database bottleneck and bound waiting work.
+
+**Failure:** A count limit alone does not bound bytes. Cancellation is best effort, and adding workers can overload the database. Measure queue age as well as depth.
 
 ## Questions
 
-### What is the difference between latency and throughput?
+### Will adding a server reduce a single request’s time?
 
-Latency is the time one request takes. Throughput is how many requests finish per second. More servers raise throughput. They do not make one request faster.
+It can reduce contention or waiting; it does not automatically reduce the request’s inherent work.
 
-### Why should web servers be stateless?
+### What happens during a rolling release?
 
-A server that keeps user data in memory ties the user to it, and a crash loses the data. With a shared store, any server can serve any request, so servers can be added or replaced freely.
+Both instance versions must understand shared state and in-flight requests until old instances drain.
 
-### Why does `hash(key) mod N` fail when N changes?
+### Where does balancing happen?
 
-Almost every key maps to a new server: 100 to 101 servers moves 99% of keys in the example. Consistent hashing moves about 1/N.
+DNS, connection and request-level choices have different caching and reuse boundaries; one long-lived connection may carry many requests.
 
-### How many servers do I need?
+### What about a long stream?
 
-Test one to find its breaking point, divide the peak by it, round up, and add spare units: 19,000 / 5,000 rounds up to 4, and N+2 gives 6.
+Set a documented maximum drain period and a client reconnect/resume contract; waiting forever can block deployment.
 
 ## Mistakes
 
-- Saying that scaling out makes each request faster. It raises how many requests finish per second.
-- Keeping sessions in server memory behind a load balancer and calling it "scalable".
-- Believing round robin gives an even load. Requests cost different amounts.
+- Naming a component without explaining the request path, data rule and trade-off it supports.
+- Treating an example, product setting or simplified model as a universal correctness or performance guarantee.
+- Ignoring retries, stale state or the recovery boundary when a dependency or release fails.
 
 ## Quiz
 
-### By Little's law, how many requests are in progress at once when 1,000 requests arrive each second and each takes 100 ms?
+### At a stable boundary, throughput is 1,000 requests/s and average time is 100 ms. What is average in-flight work?
 
 - [ ] 10 requests in progress
 - [x] 100 requests in progress
 - [ ] 1,000 requests in progress
 - [ ] 10,000 requests in progress
 
-Explanation: Requests in progress = rate × time = 1,000 × 0.1 s = 100.
+Explanation: Little’s law relates averages: 1,000/s × 0.1 s = 100 requests in the boundary, not necessarily 100 threads.
 
-### The system is not overloaded. Which change makes ONE request faster?
+### Ignoring contention and queueing changes, which change directly reduces the work or wait inside ONE request?
 
 - [ ] Adding more identical servers
 - [ ] Adding a second load balancer
 - [x] Reducing the work or the slow waits inside the request
 - [ ] Switching from round robin to least loaded
 
-Explanation: More servers raise throughput. One request gets faster only if its work or waiting becomes smaller.
+Explanation: Reducing inherent work/waits directly lowers that request’s time. Extra servers may help queueing or contention, but do not automatically reduce inherent work.
 
-### With 5,000 queries per second per cluster, a peak of 19,000 and N+2, how many clusters does the SRE book's example need?
+### Assume a safe capacity of 5,000 requests/s per cluster, peak 19,000/s and two spares. How many clusters are required?
 
 - [ ] 4
 - [ ] 5
@@ -147,32 +162,194 @@ Explanation: 19,000 / 5,000 = 3.8, so 4 clusters carry the peak, and 2 more for 
 
 Explanation: The run over 100,000 keys moved 80.0%. The best possible is 1/5 = 20%.
 
-### Why can a sticky session cause trouble?
+### Why can sticky routing with local-only session state cause trouble?
 
 - [ ] It makes every request slower
 - [ ] It stops the server from using memory
 - [x] If the server dies the user's session is lost, and heavy users can overload one server
 - [ ] It forces the use of a database
 
-Explanation: Sticky sessions tie a user to one server, so its failure loses the session.
+Explanation: A failed instance loses local-only session state. Durable/shared sessions have a different failure contract.
 
 ## Diagram
 
 ```json
-{ "kind": "graph", "caption": "Stateless servers behind a load balancer. The user's request goes to the balancer (1), which sends it to any one of the servers (2). That server reads the session from the shared store (3) and reads data from the database (4). The dashed arrows are examples of the same steps for the other servers, so no server is special.",
-  "groups": [{ "id": "dc", "label": "Data centre" }],
-  "nodes": [ { "id": "u", "label": "User", "x": 5, "y": 50, "shape": "client" }, { "id": "lb", "label": "Load balancer", "x": 34, "y": 50, "group": "dc" },
-             { "id": "s1", "label": "Server 1", "x": 61, "y": 16, "group": "dc" }, { "id": "s2", "label": "Server 2", "x": 61, "y": 50, "group": "dc" }, { "id": "s3", "label": "Server 3", "x": 61, "y": 84, "group": "dc" },
-             { "id": "ss", "label": "Session store", "x": 90, "y": 28, "shape": "cache", "group": "dc" }, { "id": "db", "label": "Database", "x": 90, "y": 76, "shape": "database", "group": "dc" } ],
-  "edges": [ { "from": "u", "to": "lb", "step": 1 }, { "from": "lb", "to": "s2", "step": 2 }, { "from": "lb", "to": "s1", "dashed": true }, { "from": "lb", "to": "s3", "dashed": true },
-             { "from": "s2", "to": "ss", "step": 3 }, { "from": "s2", "to": "db", "step": 4 }, { "from": "s1", "to": "ss", "dashed": true }, { "from": "s3", "to": "db", "dashed": true } ] }
+{
+  "kind": "graph",
+  "caption": "Stateless servers behind a load balancer. The user's request goes to the balancer (1), which sends it to any one of the servers (2). That server reads the session from the shared store (3) and reads data from the database (4). The dashed arrows are examples of the same steps for the other servers, so no server is special.",
+  "groups": [
+    {
+      "id": "dc",
+      "label": "Data centre"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "u",
+      "label": "User",
+      "x": 5,
+      "y": 50,
+      "shape": "client"
+    },
+    {
+      "id": "lb",
+      "label": "Load balancer",
+      "x": 34,
+      "y": 50,
+      "group": "dc"
+    },
+    {
+      "id": "s1",
+      "label": "Server 1",
+      "x": 61,
+      "y": 16,
+      "group": "dc"
+    },
+    {
+      "id": "s2",
+      "label": "Server 2",
+      "x": 61,
+      "y": 50,
+      "group": "dc"
+    },
+    {
+      "id": "s3",
+      "label": "Server 3",
+      "x": 61,
+      "y": 84,
+      "group": "dc"
+    },
+    {
+      "id": "ss",
+      "label": "Session store",
+      "x": 90,
+      "y": 28,
+      "shape": "cache",
+      "group": "dc"
+    },
+    {
+      "id": "db",
+      "label": "Database",
+      "x": 90,
+      "y": 76,
+      "shape": "database",
+      "group": "dc"
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "lb",
+      "step": 1
+    },
+    {
+      "from": "lb",
+      "to": "s2",
+      "step": 2
+    },
+    {
+      "from": "lb",
+      "to": "s1",
+      "dashed": true
+    },
+    {
+      "from": "lb",
+      "to": "s3",
+      "dashed": true
+    },
+    {
+      "from": "s2",
+      "to": "ss",
+      "step": 3
+    },
+    {
+      "from": "s2",
+      "to": "db",
+      "step": 4
+    },
+    {
+      "from": "s1",
+      "to": "ss",
+      "dashed": true
+    },
+    {
+      "from": "s3",
+      "to": "db",
+      "dashed": true
+    }
+  ]
+}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "sequence", "caption": "A health check in action. The balancer asks server A if it is healthy and gets an error or no reply (checks run on a timer, not before each request), then asks server B and gets OK. When the client's request arrives, the balancer skips A and forwards it to B, which answers.",
-  "actors": [ { "id": "c", "label": "Client" }, { "id": "l", "label": "Load balancer" }, { "id": "a", "label": "Server A" }, { "id": "b", "label": "Server B" } ],
-  "messages": [ { "from": "l", "to": "a", "label": "Health check" }, { "from": "a", "to": "l", "label": "Error or no reply", "dashed": true }, { "from": "l", "to": "b", "label": "Health check" }, { "from": "b", "to": "l", "label": "OK", "dashed": true },
-                { "from": "c", "to": "l", "label": "Request" }, { "from": "l", "to": "b", "label": "Forward (A is skipped)" }, { "from": "b", "to": "l", "label": "Response", "dashed": true }, { "from": "l", "to": "c", "label": "Response", "dashed": true } ] }
+{
+  "kind": "sequence",
+  "caption": "A health check in action. The balancer asks server A if it is healthy and gets an error or no reply (checks run on a timer, not before each request), then asks server B and gets OK. When the client's request arrives, the balancer skips A and forwards it to B, which answers.",
+  "actors": [
+    {
+      "id": "c",
+      "label": "Client"
+    },
+    {
+      "id": "l",
+      "label": "Load balancer"
+    },
+    {
+      "id": "a",
+      "label": "Server A"
+    },
+    {
+      "id": "b",
+      "label": "Server B"
+    }
+  ],
+  "messages": [
+    {
+      "from": "l",
+      "to": "a",
+      "label": "Health check"
+    },
+    {
+      "from": "a",
+      "to": "l",
+      "label": "Error or no reply",
+      "dashed": true
+    },
+    {
+      "from": "l",
+      "to": "b",
+      "label": "Health check"
+    },
+    {
+      "from": "b",
+      "to": "l",
+      "label": "OK",
+      "dashed": true
+    },
+    {
+      "from": "c",
+      "to": "l",
+      "label": "Request"
+    },
+    {
+      "from": "l",
+      "to": "b",
+      "label": "Forward (A is skipped)"
+    },
+    {
+      "from": "b",
+      "to": "l",
+      "label": "Response",
+      "dashed": true
+    },
+    {
+      "from": "l",
+      "to": "c",
+      "label": "Response",
+      "dashed": true
+    }
+  ]
+}
 ```

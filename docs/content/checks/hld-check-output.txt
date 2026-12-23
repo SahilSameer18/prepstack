@@ -4,11 +4,11 @@ seconds per day: 86400
 round to: about 100,000 (86,400 is 14 percent lower, good enough for a first estimate)
 
 ======== A2 powers of two
-2^10 (KB): 1,024 bytes; decimal 10^3 is about 1,000
-2^20 (MB): 1,048,576 bytes; decimal 10^6 is about 1,000,000
-2^30 (GB): 1,073,741,824 bytes; decimal 10^9 is about 1,000,000,000
-2^40 (TB): 1,099,511,627,776 bytes; decimal 10^12 is about 1,000,000,000,000
-2^50 (PB): 1,125,899,906,842,624 bytes; decimal 10^15 is about 1,000,000,000,000,000
+2^10 (KiB): 1,024 bytes; decimal 10^3 is about 1,000
+2^20 (MiB): 1,048,576 bytes; decimal 10^6 is about 1,000,000
+2^30 (GiB): 1,073,741,824 bytes; decimal 10^9 is about 1,000,000,000
+2^40 (TiB): 1,099,511,627,776 bytes; decimal 10^12 is about 1,000,000,000,000
+2^50 (PiB): 1,125,899,906,842,624 bytes; decimal 10^15 is about 1,000,000,000,000,000
 
 ======== A3 example traffic and storage (made-up numbers)
 daily active users: 100,000,000
@@ -18,7 +18,7 @@ average read QPS: 23,148
 average write QPS: 2,315
 peak read QPS if peak is 2x average: 46,296
 peak write QPS if peak is 2x average: 4,630
-new data per day at 1 KB per write: 200 GB
+new data per day at 1 kB (1,000 bytes) per write: 200 GB
 data kept for 5 years (no copies): 365.0 TB
 same with 3 copies: 1,095.0 TB
 read bandwidth if each read returns 2 KB, at average QPS: 46.3 MB per second
@@ -243,9 +243,9 @@ exponential backoff, no jitter: busiest 50 ms slot for retry 1, 2, 3, 4, 5, 6: [
 exponential backoff, full jitter: busiest 50 ms slot for retry 1, 2, 3, 4, 5, 6: [510, 268, 124, 73, 37, 27] (of 1,000 clients)
 
 ======== J3 error budget
-SLO 99.9% over 30 days: 43.2 minutes of allowed failure
-SLO 99.95% over 30 days: 21.6 minutes of allowed failure
-SLO 99.99% over 30 days: 4.3 minutes of allowed failure
+time-based SLO 99.9% over 30 days: 43.2 minutes of allowed failure
+time-based SLO 99.95% over 30 days: 21.6 minutes of allowed failure
+time-based SLO 99.99% over 30 days: 4.3 minutes of allowed failure
 
 ======== J4 queues and deadlines (SRE chapter 22 examples)
 queue 10x the thread count, 100 ms a request: a full queue means 10 x 100 ms + 100 ms = 1.1 s (1.0 s waiting)
@@ -254,7 +254,7 @@ deadline 30 s; 7 s used by the first service: 23 s left for B; B uses 4 s: 19 s 
 ======== J5 bimodal latency (SRE chapter 22 example)
 thread-seconds per request: 5.095
 requests per second the 1,000 threads can finish: 196 of 1000 arriving
-share served: 19.6%; share failed: 80.4%
+modeled service capacity share: 19.6%; excess offered share: 80.4% (not a measured error rate)
 
 ======== K1 Bloom filter: false positive rate p = (1 - e^(-kn/m))^k, best k = (m/n) ln 2
 5 bits per item, 3 hash functions: false positive rate 9.18%; memory for 1,000,000 items 0.62 MB
@@ -269,10 +269,10 @@ measured: 10,000 items, 8 bits each, k = 6; 20,000 absent keys tested: 2.13% rep
 Reed-Solomon 6 data + 3 parity: stored 1.50 PB; extra 50%; survives 3 lost pieces
 Reed-Solomon 10 data + 4 parity: stored 1.40 PB; extra 40%; survives 4 lost pieces
 
-======== K3 chunk size and the master's memory (GFS paper: under 64 bytes of metadata per 64 MB chunk)
-1 PB of files in 64 MB chunks: 16,777,216 chunks
-master metadata at 64 bytes a chunk: 1.00 GiB
-same data in 4 KB blocks (made-up comparison): 274,877,906,944 blocks; at 64 bytes each 16 TiB of metadata
+======== K3 metadata memory (GFS paper: under 64 bytes/chunk; explicit 64 MiB interpretation)
+1 PiB of files in 64 MiB chunks: 16,777,216 chunks
+per-chunk metadata at 64 bytes a chunk: 1.00 GiB
+same data in 4 KiB blocks (made-up comparison): 274,877,906,944 blocks; at 64 bytes each 16 TiB of metadata
 
 ======== K4 geohash cell size (a geohash character carries 5 bits, alternating longitude then latitude)
 1 characters: cell 45.00000 x 45.00000 degrees; at the equator about 5,009,400 m wide x 4,975,650 m tall (width: 1 degree of longitude = 40,075 km / 360 = 111.32 km; height: 110.57 km a degree of latitude near the equator)

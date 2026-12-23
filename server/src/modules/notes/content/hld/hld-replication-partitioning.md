@@ -6,99 +6,99 @@ next: hld-consistency-cap
 roadmapSteps: backend:database-design, devops-cloud:cloud-aws-basics
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Numbers computed by docs/content/checks/hld-check.py. Claims: docs/content/SOURCES.md. -->
+<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Historical numbers: docs/content/checks/hld-check.py. Phase 3.5 technical revision: docs/content/source-notes/hld-phase35.md; current examples: docs/content/checks/hld-foundations-check.py. Independent human review and publication remain pending. Claims: docs/content/SOURCES.md. -->
 
 ## Overview
 
-Two ideas let a data system survive failures and grow past one machine. Replication keeps copies of the same data on several machines. Sharding (also called partitioning) splits the data so each machine holds a part. Interviewers ask which copy takes writes, what an acknowledged write guarantees, and why plain hash-mod-N breaks. After this section you can explain leaders and followers, quorums, range against hash sharding, hot partitions, and consistent hashing.
+Replication keeps copies of data; partitioning divides data into pieces. They solve different problems and are often used together. Copies can help survive failures and serve reads, while partitions spread storage and work. Neither automatically guarantees fresh reads, safe ownership changes or recovery from accidental deletion. This section explains leader-based and leaderless designs, acknowledgement choices, hot partitions and consistent hashing. For 0–4 YOE, practise tracing one accepted write through a failure and explaining what the client can safely assume afterward.
 
 ## Topic: Why replicate, and leader-follower replication
 
-**Definition:** A replica is a copy of data on another machine. We replicate so the data survives a dead machine and more machines can serve reads. The cost: copies can disagree for a while. In leader-follower replication one copy (the leader) takes the writes and decides their order; the others (followers) copy it.
+**Definition:** Replication maintains copies of the same logical data. In leader–follower replication, a leader orders writes for its partition and followers copy them. Followers may lag unless the chosen protocol prevents the relevant stale read.
 
-**Why:** One place that orders the writes keeps every copy in the same order. Kafka's design page calls a leader who chooses the order the simplest and fastest way.
+**Why:** Copies can support failover and reads, but their placement and acknowledgement policy determine which failures the system can tolerate.
 
-**Example:** Three systems use this shape, with different details:
-- Kafka (a message system): each partition (one slice of a topic) has one leader and zero or more followers. Writes go to the leader and followers pull the data. Replication factor 3 (copies, leader included) is 1 leader and 2 followers.
-- GFS (Google's file system, 2003): the coordinator server (the paper calls it the master) gives a lease (a time-limited right, 60 seconds at first) to one copy, which orders the changes to a chunk (a big block of a file).
-- Raft (a way for machines to agree): the leader adds a command to its log (an ordered list of commands) and sends it on. An entry is committed (safe) once a majority (more than half) has it: 3 of 5.
+**Example:** A client writes v2 to a leader while a follower still has v1. Reading that follower immediately can return v1. Use an appropriate freshness mechanism when a caller must see its own write.
 
-**Failure:** Describing leader-follower as one design. Say which system: Kafka uses in-sync followers, GFS a lease, Raft a majority.
+Follow-up — Will adding read replicas help a write bottleneck? Not directly; the leader and replication work may still limit writes.
+
+Worked case — move a shard without accepting stale-owner writes. Assumptions: ownership version 7 belongs to A; a coordinator has prepared B’s base copy and captured changes. Writes still go through A while B catches up. At a chosen handover point, finish accepted A writes, apply the remaining changes, then atomically install version 8 with owner B in the authoritative routing/acceptance boundary. Storage rejects A’s later request carrying version 7. Check: every acknowledged pre-handover write is copied, and only the current owner can accept post-handover work. A client with old routing must refresh or be forwarded safely. This is a specified handover trace, not a ready-made resharding implementation. Follow-up: fail before the ownership change versus after it; recovery must consult the authoritative version rather than letting both copies accept writes.
+
+**Failure:** Replication is not a backup: an accidental deletion can be copied promptly to every replica. Failover also needs a safe leader-selection and routing policy.
 
 ## Topic: Synchronous or asynchronous, and the acknowledged write that is lost
 
-**Definition:** Synchronous replication: the leader waits until the followers have the write before it answers "done". Asynchronous: it answers first and copies later. Abadi (2012) describes the trade-off: waiting keeps copies the same but is as slow as the slowest copy; not waiting is fast but the update may be only on the leader when the client hears "done". Kafka puts both on one dial, the `acks` setting of the producer (the program that sends data). With `acks=1` the leader answers after writing to its own log (its file of messages). With `acks=all` it answers when every in-sync replica (a follower that has kept up with the leader) has the message. Kafka calls a message committed when all in-sync replicas have it; consumers see only committed messages.
+**Definition:** An asynchronous acknowledgement can occur before followers have the write. A synchronous policy waits for a defined set; it is important to say which set and which persistence boundary it acknowledges.
 
-**Why:** Fast and safe pull in opposite directions. Dynamo's low write count W has the same risk.
+**Why:** Waiting for more copies trades latency and write availability for a different failure risk. “Replicated” is not enough to describe accepted-write durability.
 
-**Example:** (assumption) A client writes x = 5 with `acks=1`. The leader saves it and answers "ok". The leader crashes before any follower copies it. In Kafka one server, the controller, watches the others and picks a new leader from the in-sync followers. That follower has no x = 5, so the acknowledged write is gone. With `acks=all` every in-sync follower would hold it.
+**Example:** Kafka 4.1 acks=1 answers after the partition leader’s local log append, without waiting for followers. acks=all waits for the current in-sync replicas, and min.insync.replicas can reject writes when that set is too small. The in-sync set includes the leader.
 
-**Failure:** Thinking more replicas always means more safety. Kafka's text gives a counter-case: with only one replica left in sync, `acks=all` still succeeds, and the write is lost if that replica also fails. The setting `min.insync.replicas` (only with `acks=all`) refuses writes when too few replicas are in sync, which protects data but makes the partition unavailable for writes. These are Kafka's rules, not general theory.
+Follow-up — What if the leader dies before followers copy an acks=1 write? The acknowledged record may be missing after failover; the client contract must allow or avoid that exposure.
+
+**Failure:** acks=all does not mean every configured replica, nor does it alone promise a physical disk flush on each copy. Raft commitment also has its own current-term protocol rules.
 
 ## Topic: Leaderless replication and quorums
 
-**Definition:** In leaderless replication no copy is special. A coordinator (the node that handles a request) sends a write to all replicas and counts the answers. In Dynamo (Amazon, 2007):
-- N nodes hold each key. A write succeeds when W of them have it; a read waits for R answers.
-- If a node in the usual list is down, the next healthy node takes the write and keeps a hint to pass back when the first node returns. This is a sloppy quorum with hinted handoff.
-- Replicas that still differ are fixed in the background by comparing Merkle trees (trees of hash values that show quickly which data differs). Dynamo and Cassandra call this anti-entropy.
+**Definition:** A leaderless design can send reads/writes to several replicas. With a fixed replica set of size N, a write quorum W and read quorum R overlap when R + W > N. That is a set-intersection fact, not a complete consistency proof.
 
-Cassandra, which borrowed these ideas, lets the client choose how many replicas must answer: ONE, QUORUM (a majority) or ALL.
+**Why:** Version handling, concurrent operations, partial writes and membership changes determine what the overlap actually guarantees.
 
-**Why:** No leader to lose means writes continue while some nodes are down. Consistency Models, CAP and PACELC shows when R + W > N makes a read meet the latest write.
+**Example:** Assume fixed replicas A, B, C, one completed write v2 on A and B and no concurrent writes. A read of B and C encounters v2 on B. Returning the newest valid version still requires a comparison/protocol rule.
 
-**Example:** N = 3, W = 2: the write succeeds once 2 of the 3 nodes hold it; the third catches up later. With one node down the write still works.
+Follow-up — Does quorum overlap give linearizability? No. Explain the read/write protocol and concurrent/incomplete operations before making that claim.
 
-**Failure:** Nobody decides an order: two clients can write the same key at once, leaving two versions to reconcile.
+**Failure:** A sloppy quorum can acknowledge on temporary stand-ins outside the usual set, breaking this fixed-set argument. A leaderless system can still reject writes when too few suitable replicas are reachable.
 
 ## Topic: Sharding by range or by hash, and the hot partition
 
-**Definition:** Sharding splits the data so each shard (a part) lives on its own machines, and replication then copies each shard. Basics: Database Management Systems: Advanced Concepts. Range sharding keeps keys in sorted order and cuts them into ranges. Bigtable (Google, 2006) does this: rows are sorted by row key and a tablet is a row range, so reading a short range touches few machines. Hash sharding hashes the key first. Dynamo hashes the key with MD5 to pick the nodes; Cassandra hashes the partition key to a token.
+**Definition:** Sharding assigns different keys to different partitions. Range sharding uses ordered key intervals; hash sharding uses a hash-derived assignment. A hot partition receives disproportionately much work.
 
-**Why:** Range sharding makes range reads cheap; hash sharding spreads keys evenly. Name the access pattern before the choice.
+**Why:** Ranges support ordered scans but can concentrate sequential writes. Hashing spreads keys, but equally many keys do not mean equally many requests.
 
-**Example:** (assumption, made-up) 10,000 keys, 200,000 requests: key 1 is asked twice as often as key 2, three times as often as key 3, and so on. Hashed over 8 shards, the requests per shard were 17,464, 17,402, 28,427, 40,791, 15,837, 27,574, 26,244 and 26,261. A fair share is 200,000 / 8 = 25,000. The busiest shard got 40,791, which is 40,791 / 25,000 = 1.63 times the fair share. The hottest key alone got 10.2 percent of all requests.
+**Example:** A timestamp-leading range key can direct all new records to the newest range. A tenant hash can spread tenants, yet one huge tenant can still dominate its shard.
 
-**Failure:** A hot partition: one shard gets far more traffic than the rest. Hashing spreads different keys, but one very popular key still lives on one shard. Dynamo's paper assumes the traffic is not highly skewed (a few keys getting most of it), or that there are enough popular keys to spread. One key with 10 percent of all requests breaks that.
+Follow-up — How would you move a range? Copy a consistent base, capture changes, catch up, change ownership with an enforced routing version, then retire the old copy safely.
+
+**Failure:** Adding shards does not automatically split one hot key. Cross-shard operations, routing, rebalancing and backups become harder.
 
 ## Topic: Why hash mod N fails, and consistent hashing
 
-**Definition:** The simple rule is shard number = hash(key) mod N, where N is the number of servers (mod is the remainder after division). It works until N changes. Take hash values 0 to 19 and change N from 4 to 5. A remainder is what is left after dividing: 17 divided by 4 leaves 1, but by 5 leaves 2, so hash 17 moves. Only hashes 0 to 3 keep the same remainder, so 16 of 20 move: 80 percent. A program over 100,000 keys found: 4 to 5 servers moves 80.0 percent, 10 to 11 moves 90.8, 100 to 101 moves 99.0.
+**Definition:** Modulo hashing changes many assignments when the destination count changes. Consistent hashing uses a ring and the next clockwise owner; multiple virtual positions per server reduce ownership imbalance.
 
-Consistent hashing treats the hash output as a circle (a ring, where the largest value wraps to the smallest). Each node gets a position on the ring. A key belongs to the first node clockwise. With one position per server, a joining node takes keys only from its neighbour (Dynamo paper); with virtual nodes (many positions per server, tokens in Cassandra) it takes a little from each server. To place N copies of a key, take the next N different physical servers clockwise, skipping positions of a server already chosen (Dynamo's preference list). Cassandra notes that every token adds neighbours, which raises repair work.
+**Why:** It reduces expected movement under balanced assumptions while allowing servers to join or leave. It does not make migration atomic.
 
-**Why:** Adding a node should move about 1/(new count) of the keys, all taken by the new node. A node with one random position gets an uneven share, so virtual nodes even it out.
+**Example:** The original synthetic run from 4 to 5 modulo destinations moves about 80% of keys. An ideally balanced new destination needs 20%; an actual ring varies with positions and key distribution. In the old example, 1, 10 and 100 virtual positions gave peak/average ownership of 2.00, 1.64 and 1.14.
 
-**Example:** (assumption, made-up) 100,000 keys on servers A to D, then E joins (ideal: 1/5 = 20.0 percent move). The moved share is near 20 percent but not exact, as positions are random.
+Follow-up — Can an old router still write during handover? Only if the storage policy permits it; fence or forward stale ownership rather than letting two owners diverge.
 
-| Positions per server | Keys moved | Busiest node (times average) | Quietest node |
-|---|---|---|---|
-| 1 | 17.3% | 2.00 | 0.07 |
-| 10 | 25.0% | 1.64 | 0.49 |
-| 100 | 19.3% | 1.14 | 0.89 |
+Practice ladder — Explain copies versus shards and an acknowledged-write loss. Trace ownership version 7→8. For a 2–4 YOE follow-up, fail the handover before and after the authoritative change.
 
-Compare 80.0 percent for mod N. Every moved key went to E.
-
-**Failure:** Believing more virtual nodes is always better: Cassandra lists extra repair costs. The ring does not remove hot keys, and moving data is slow: Dynamo's first scheme took almost a day to add a node in busy season, and the work ran at low priority.
+**Failure:** Virtual positions balance ownership, not the popularity of individual keys. Migration needs a separately enforced writer/owner boundary.
 
 ## Questions
 
-### Explain leader-follower replication and its risk.
+### Will adding read replicas help a write bottleneck?
 
-The leader takes all writes and fixes their order; followers copy it. The risk is the gap between "acknowledged" and "copied": with an asynchronous setting such as Kafka's `acks=1`, a leader that crashes right after answering can lose that write. Waiting for in-sync followers closes the gap but adds latency.
+Not directly; the leader and replication work may still limit writes.
 
-### Why does hash mod N fail, and what fixes it?
+### What if the leader dies before followers copy an acks=1 write?
 
-Changing N changes nearly every remainder: 80 percent of keys move from 4 to 5 servers. Consistent hashing puts servers and keys on a ring, so a new server takes only the keys next to it, about 19.3 percent with 100 positions per server in the example.
+The acknowledged record may be missing after failover; the client contract must allow or avoid that exposure.
 
-### Range sharding against hash sharding?
+### Does quorum overlap give linearizability?
 
-Range keeps neighbouring keys together, good for range reads (Bigtable). Hash spreads keys evenly (Dynamo, Cassandra) but range reads touch many shards, and a popular key still makes a hot shard.
+No. Explain the read/write protocol and concurrent/incomplete operations before making that claim.
+
+### How would you move a range?
+
+Copy a consistent base, capture changes, catch up, change ownership with an enforced routing version, then retire the old copy safely.
 
 ## Mistakes
 
-- Saying hash sharding removes hot spots. One very popular key still lands on one shard.
-- Believing more replicas always means more availability or safety.
-- Saying consistent hashing means no data moves. About 1 divided by the new number of servers moves, and moving is slow and costly.
+- Naming a component without explaining the request path, data rule and trade-off it supports.
+- Treating an example, product setting or simplified model as a universal correctness or performance guarantee.
+- Ignoring retries, stale state or the recovery boundary when a dependency or release fails.
 
 ## Quiz
 
@@ -150,16 +150,131 @@ Explanation: A short range of rows is on few machines.
 ## Diagram
 
 ```json
-{ "kind": "graph", "caption": "A hash ring of servers A to D with a new server E (clockwise from top: A, B, C, E, D), one position per server. Key k is hashed to a spot on the ring and belongs to the first server clockwise from it, here B (1). When E joins between C and D, only D hands over keys, the ones between C and E, and the other servers keep theirs.",
-  "nodes": [ { "id": "a", "label": "A", "x": 50, "y": 8 }, { "id": "b", "label": "B", "x": 90, "y": 50 }, { "id": "c", "label": "C", "x": 50, "y": 92 },
-             { "id": "e", "label": "E (new)", "x": 22, "y": 78 }, { "id": "d", "label": "D", "x": 8, "y": 40 }, { "id": "k", "label": "Key k", "x": 78, "y": 22, "shape": "client" } ],
-  "edges": [ { "from": "a", "to": "b" }, { "from": "b", "to": "c" }, { "from": "c", "to": "e" }, { "from": "e", "to": "d" }, { "from": "d", "to": "a" }, { "from": "k", "to": "b", "step": 1, "label": "first node clockwise" } ] }
+{
+  "kind": "graph",
+  "caption": "A hash ring of servers A to D with a new server E (clockwise from top: A, B, C, E, D), one position per server. Key k is hashed to a spot on the ring and belongs to the first server clockwise from it, here B (1). When E joins between C and D, only D hands over keys, the ones between C and E, and the other servers keep theirs.",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "A",
+      "x": 50,
+      "y": 8
+    },
+    {
+      "id": "b",
+      "label": "B",
+      "x": 90,
+      "y": 50
+    },
+    {
+      "id": "c",
+      "label": "C",
+      "x": 50,
+      "y": 92
+    },
+    {
+      "id": "e",
+      "label": "E (new)",
+      "x": 22,
+      "y": 78
+    },
+    {
+      "id": "d",
+      "label": "D",
+      "x": 8,
+      "y": 40
+    },
+    {
+      "id": "k",
+      "label": "Key k",
+      "x": 78,
+      "y": 22,
+      "shape": "client"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "from": "b",
+      "to": "c"
+    },
+    {
+      "from": "c",
+      "to": "e"
+    },
+    {
+      "from": "e",
+      "to": "d"
+    },
+    {
+      "from": "d",
+      "to": "a"
+    },
+    {
+      "from": "k",
+      "to": "b",
+      "step": 1,
+      "label": "first node clockwise"
+    }
+  ]
+}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "sequence", "caption": "Asynchronous replication loses an acknowledged write (Kafka with acks=1, a made-up value x = 5). The client is told the write worked (2) after only the leader saved it. The leader crashes before copying. The controller sees that the leader's heartbeats (regular signs of life) have stopped and makes the follower the new leader (3). A later read finds x missing (4, 5).",
-  "actors": [ { "id": "c", "label": "Client" }, { "id": "l", "label": "Leader" }, { "id": "f", "label": "Follower" }, { "id": "k", "label": "Controller" } ],
-  "messages": [ { "from": "c", "to": "l", "label": "Write x = 5" }, { "from": "l", "to": "c", "label": "OK (leader only)", "dashed": true }, { "from": "k", "to": "f", "label": "Leader gone: lead" }, { "from": "c", "to": "f", "label": "Read x" }, { "from": "f", "to": "c", "label": "x missing (lost)", "dashed": true } ] }
+{
+  "kind": "sequence",
+  "caption": "Asynchronous replication loses an acknowledged write (Kafka with acks=1, a made-up value x = 5). The client is told the write worked (2) after only the leader saved it. The leader crashes before copying. The controller sees that the leader's heartbeats (regular signs of life) have stopped and makes the follower the new leader (3). A later read finds x missing (4, 5).",
+  "actors": [
+    {
+      "id": "c",
+      "label": "Client"
+    },
+    {
+      "id": "l",
+      "label": "Leader"
+    },
+    {
+      "id": "f",
+      "label": "Follower"
+    },
+    {
+      "id": "k",
+      "label": "Controller"
+    }
+  ],
+  "messages": [
+    {
+      "from": "c",
+      "to": "l",
+      "label": "Write x = 5"
+    },
+    {
+      "from": "l",
+      "to": "c",
+      "label": "OK (leader only)",
+      "dashed": true
+    },
+    {
+      "from": "k",
+      "to": "f",
+      "label": "Leader gone: lead"
+    },
+    {
+      "from": "c",
+      "to": "f",
+      "label": "Read x"
+    },
+    {
+      "from": "f",
+      "to": "c",
+      "label": "x missing (lost)",
+      "dashed": true
+    }
+  ]
+}
 ```

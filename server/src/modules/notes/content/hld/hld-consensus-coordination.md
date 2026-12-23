@@ -5,111 +5,111 @@ lastChecked: 2026-11-13
 next: hld-messaging-streaming
 roadmapSteps: devops-cloud:monitoring-reliability, backend:deployment-cloud
 ---
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Numbers computed by docs/content/checks/hld-check.py. Claims: docs/content/SOURCES.md. -->
+<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Historical numbers: docs/content/checks/hld-check.py. Phase 3.5 technical revision: docs/content/source-notes/hld-phase35.md; current examples: docs/content/checks/hld-foundations-check.py. Independent human review and publication remain pending. Claims: docs/content/SOURCES.md. -->
 
 ## Overview
 
-Consensus (several servers agreeing on one value, even when some crash or messages are lost) stands behind many leader elections (choosing one server to be in charge), lock services (a server that makes sure only one client holds a lock) and replicated logs (the same list of commands kept on several servers). Interviewers ask about it because "who is the leader?" must have exactly one answer.
-
-After this section you can explain why a majority is needed, why six servers are no better than five, how Raft elects a leader and commits a write, and why a lock with a time limit needs a fencing token.
+Consensus lets replicas agree on decisions despite specified failures. It is used inside replicated logs, leader election and coordination services. For learners with 0–4 years of experience, the useful goal is to understand majority availability, safe leadership and why an expired lock can still leave a dangerous writer. You do not need to build a production consensus protocol to answer these questions well. This section introduces Raft, the role of stable leaders in Paxos and a concrete fencing example, while separating safety from the ability to keep making progress.
 
 ## Topic: The problem and split brain
 
-**Definition:** Consensus means a group of servers agrees on one value (for example "the leader is server B") and never changes its mind, even if servers crash and messages are delayed or lost. Split brain (two servers both believing they are the leader) is what happens when this goes wrong.
+**Definition:** Consensus agrees on one chosen value for a decision or one ordered log position. Future decisions can choose different values. Split brain describes competing actors acting as owners; the required safety property must specify terms, ownership and accepted writes.
 
-**Why:** A server cannot tell a crashed partner from a slow network, so a timer alone can be wrong.
+**Why:** A timeout cannot distinguish a crashed peer from a delayed peer. A stale server may still believe it is a leader even when it can no longer safely commit work.
 
-**Example:** Google's SRE book (chapter 23) tells of file servers in pairs, each sending heartbeats (small "I am alive" messages) to its partner. When they stopped, a server sent a STONITH command ("shoot the other node in the head", which shuts the partner down) and took over. On a slow network, timeouts fired wrongly and some shutdown commands never arrived, so both servers could end up active, or both down. Simple timeouts cannot elect a leader correctly.
+**Example:** A leader is isolated while the majority elects a new leader in a later term. The old server’s belief alone must not authorize conflicting committed writes.
 
-**Failure:** Saying "we use heartbeats and a timeout to pick the leader". The next question: what if the network is slow, not the leader dead? A famous proof (FLP, by Fischer, Lynch and Paterson) says that where messages can take any amount of time, no algorithm can promise to always reach agreement. Real systems always keep "never two leaders" and reach agreement most of the time.
+Follow-up — Safety or liveness? “No two different values chosen for the same position” is safety; “eventually choose a value” is liveness.
+
+Worked case — a lease expires while a worker is paused. Assumptions: one resource stores its highest accepted token atomically with each update. Accept (33, “old”), then (34, “new”), then receive delayed (33, “stale”). The final write is rejected; the resource stays “new”. Repeating token 34 with a different value is not rejected by the less-than token check alone, so operation identity/order is a separate requirement. Check the same trace with fencing removed: stale content overwrites the new content, showing exactly what the guard protects. In a five-voter fixed-membership cluster, losing two voters still leaves the required three; losing three does not. Follow-up: this arithmetic and token trace are finite models, not a Raft implementation, election proof or distributed power-loss test.
+
+**Failure:** FLP concerns deterministic consensus in a fully asynchronous model with a possible crash: termination cannot be guaranteed in every permitted execution. It does not say real systems never make progress or that every randomized model has the same result.
 
 ## Topic: Majority quorums and the 2f + 1 rule
 
-**Definition:** A quorum is the number of servers that must say yes before a decision counts. A majority is more than half. Two majorities of the same group always share at least one server, so two different decisions can never both win. With 5 servers (2 x 2 + 1), a majority of 3 remains after 2 fail. In general, 2f + 1 servers tolerate f failures (SRE book, chapter 23; this counts crashes only).
+**Definition:** A majority is floor(N/2)+1. Any two majorities of the same membership intersect. A crash-tolerant majority design needs at least 2f+1 voters to keep a majority after f voters are unavailable.
 
-**Why:** The shared server remembers the earlier decision and blocks a conflicting one.
+**Why:** Intersection is necessary for the usual majority protocols, but persisted voting and log rules make the shared voter useful. Intersection alone cannot stop a server from voting inconsistently.
 
-**Example:** Majority and failures tolerated:
+**Example:** Five voters need three and can tolerate two unavailable voters. Six need four and still tolerate only two. An even-sized group can add cost without increasing that crash tolerance.
 
-| Servers | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|
-| Majority | 1 | 2 | 2 | 3 | 3 | 4 | 4 |
-| Down allowed | 0 | 0 | 1 | 1 | 2 | 2 | 3 |
+Follow-up — Why not just count replicas? A non-voting copy does not help an election; a stale voter must follow the protocol’s election and log restrictions.
 
-The SRE book calls three the minimum and recommends five, so one planned maintenance and one unplanned failure can happen together. Chubby (Google's lock service) usually runs five replicas per cell, and three must be up. Assumption: each server is up 99 percent of the time, failures independent. Minutes a year with no majority: 3 servers 156.63, 5 servers 5.18, 6 servers 10.28, 7 servers 0.18. Six is worse than five: it needs 4 up and still tolerates only 2 down.
-
-**Failure:** "More replicas is always more available" is wrong: 5 to 6 lowers availability, 5 to 7 raises it. The SRE book also notes that a sixth server in a data centre that already holds one of the five makes one outage remove two.
+**Failure:** A majority must be able to communicate and satisfy storage/protocol requirements. Correlated zone failures and membership changes require a separately safe configuration.
 
 ## Topic: Raft in plain words
 
-**Definition:** Raft (a consensus algorithm) keeps a log (an ordered list of commands) identical on every server. Each server is a leader, a follower or a candidate (a follower asking for votes). One leader handles all client requests. Time is cut into numbered terms; each starts with an election, and a stale term number tells a server its information is old.
+**Definition:** Raft replicates a log through terms with a leader, followers and election candidates. Logs may temporarily differ; the safety rules preserve committed entries and the applied command order. Elections and log updates persist required term, vote and log state.
 
-**Why:** If every server applies the same commands in the same order, they all end in the same state.
+**Why:** A candidate needs a majority and must pass the log freshness rule. This prevents an elected leader from discarding already committed history.
 
-**Example:**
-- Election. A follower that hears no leader within its election timeout adds 1 to its term, votes for itself and asks for votes. Each server votes for at most one candidate per term, and refuses a candidate whose log is behind its own, so a new leader holds every committed entry. A candidate with a majority wins and sends heartbeats (AppendEntries messages with no entries).
-- Write. The leader adds the command to its log and sends it with AppendEntries (the message that carries new entries). It is committed (safe to apply) once the leader has stored it on a majority; then the leader answers the client. (A leader never counts replicas to commit an entry from an older term.)
-- Random timeouts. A second server that times out before it hears the first candidate's request (assume a delay of about 10 ms) splits the votes. In a simulation with 4 followers this happened in 24.1 percent of elections with timeouts spread over 150 to 300 ms, and in 100 percent squeezed into 150 to 160 ms, because that range is no wider than the delay.
+**Example:** For an entry from its current term, a leader can advance commit after that entry is durably replicated on a majority under Raft’s log rules. Committing that entry also commits the preceding log prefix. An older-term entry is not committed merely by counting copies; a current-term entry can commit it indirectly.
 
-**Failure:** Saying Raft needs every server. It needs a majority: a five-server cluster tolerates two failures. A split vote (nobody gets a majority) is not an error: the term ends and a new election starts.
+Follow-up — What if an old entry is on a majority? Ask its term and the current leader’s commitment state; Raft §5.4.2 explicitly warns against counting replicas alone for older-term entries.
+
+**Failure:** At most one elected leader per term is different from no two servers ever believing themselves leaders across terms. Linearizable reads need the protocol’s additional read-safety conditions too.
 
 ## Topic: Paxos and Multi-Paxos
 
-**Definition:** Paxos is an older consensus protocol. Multi-Paxos runs it for a whole series of values with a stable leader (a proposer, the server that suggests values, that stays in charge). Each value then needs only one round trip (one message out, one answer back) from the leader to a majority (SRE book, chapter 23).
+**Definition:** Paxos chooses a value using proposal numbers and intersecting acceptor quorums. Multi-Paxos applies the idea to a sequence of decisions; a stable leader can reuse established leadership rather than repeat its initial preparation for every position.
 
-**Why:** Two proposers can keep outbidding each other without either finishing (dueling proposers). A stable leader avoids this. Own reasoning: a new leader must first run an extra election round.
+**Why:** A new proposer must discover and respect values already accepted under the protocol. Several competing proposers can delay progress.
 
-**Example:** Spanner (Google, 2012) runs one Paxos state machine on each tablet (a piece of the data), with long-lived leaders and time-based leader leases of 10 seconds by default. Chubby uses Paxos too (Bigtable paper).
+**Example:** After leadership is safely established, a leader proposes the next value to a quorum. A replacement leader first learns the required prior accepted state before safely filling positions.
 
-**Failure:** Raft and Paxos both solve consensus; Raft's goal was to be easier to understand. The SRE book says to use a formally proven, well-tested consensus system, for example through a service such as ZooKeeper, Consul or etcd, rather than build consensus into each application.
+Follow-up — Should your application implement Paxos for a lock? Normally use a mature coordination/database mechanism and understand its contract instead.
+
+**Failure:** “The new leader just starts writing” omits the safety step. Product implementations have recovery, storage and membership rules beyond this sketch.
 
 ## Topic: Distributed locks, leases and fencing tokens
 
-**Definition:** A distributed lock lets only one client use a resource at a time. A client may crash while holding a lock, so it is given as a lease (a lock that expires after a time limit). A fencing token is a number that grows each time the lock is granted. The client sends it with every write, and the storage rejects any token lower than one it has already seen (Kleppmann, 2016).
+**Definition:** A lease is a time-limited ownership grant. A fencing token is a monotonically increasing ownership number carried to the protected resource. That resource rejects a request whose token is older than the highest accepted ownership token.
 
-**Why:** A lease cannot protect a client that is paused. A pause while the program cleans up its memory (garbage collection), a stalled disk or a delayed packet can make a client wake up after its lease ended and write anyway. Checking the lease just before writing does not help: the pause can come after the check.
+**Why:** A paused client can resume after its lease expired. Checking the lease before sending a write cannot stop a pause or delayed packet after the check.
 
-**Example:** (Kleppmann's example) Client 1 gets token 33, then pauses past its lease. Client 2 gets token 34 and writes with 34: accepted. Client 1 wakes, still thinks it holds the lock, and writes with 33. Storage rejects it because it has seen 34.
+**Example:** Client A receives token 33 and pauses. B receives 34 and writes successfully. A’s delayed write with 33 is rejected by storage that has already accepted 34.
 
-**Failure:** Kleppmann splits locks by purpose:
-- Efficiency (avoid doing the same work twice): rare failure costs little, so a single Redis lock is acceptable.
-- Correctness (protect shared data): needs fencing tokens that the storage checks.
-- He says Redlock (a Redis lock over several nodes) lacks fencing tokens and relies on timing. Redlock's author published a reply; this note gives only Kleppmann's argument.
-- He suggests a consensus system such as ZooKeeper, whose transaction or version number can serve as the token.
+Follow-up — What if the external API cannot check a token? The lease alone cannot provide this correctness guarantee; change the workflow or use another enforced conditional operation.
+
+**Failure:** The storage boundary must enforce fencing atomically with the write. A token does not by itself deduplicate retries or order several writes using that same token.
 
 ## Topic: Coordination services
 
-**Definition:** A coordination service is a small replicated service that other programs call for locks, small shared data and leader election, so they need not run consensus themselves. The SRE book names ZooKeeper and etcd as services that implement consensus; Chubby is Google's.
+**Definition:** A coordination service provides small shared metadata, leases/locks or leader-election primitives using an established consistency protocol. The service’s exact session, watch and transaction guarantees depend on the product.
 
-**Why:** Consensus is hard to write correctly; one well-tested shared service beats many home-made ones.
+**Why:** Applications can use a well-tested primitive rather than reimplementing consensus. They still must handle lost sessions, retries and stale actors.
 
-**Example:** Chubby (Burrows, 2006) offers coarse-grained locks (held for long periods) and small files, used for leader election and naming. Bigtable uses it so that at most one master (its coordinator server) is active. A client whose Chubby session expires loses its locks.
+**Example:** A worker that loses its coordination session stops claiming new tasks. Resource-side ownership checks prevent a delayed old worker from making conflicting changes after takeover.
 
-**Failure:** Treating the service as a database. Chubby's storage is low-volume. The SRE book's monitoring points: whether a leader exists, how often leaders change, and lagging replicas.
+Follow-up — What should you monitor? Leader existence and changes, quorum reachability, request latency and replica lag, together with the user-visible effect.
+
+Practice ladder — Calculate a majority and explain term-specific leadership. Trace tokens 33/34. For a 2–4 YOE follow-up, distinguish fencing, same-token ordering and operation deduplication.
+
+**Failure:** Do not store high-volume business data in a service designed for small coordination state. Watch notifications are not a substitute for reading and validating authoritative state.
 
 ## Questions
 
-### Why do consensus systems use a majority?
+### Safety or liveness?
 
-Any two majorities share a server, so two conflicting decisions cannot both win. With 2f + 1 servers, f can fail and a majority remains.
+“No two different values chosen for the same position” is safety; “eventually choose a value” is liveness.
 
-### Why five servers and not six?
+### Why not just count replicas?
 
-Five needs 3 up and tolerates 2 down. Six needs 4 up and still tolerates only 2, so it adds a server that can fail without adding tolerance.
+A non-voting copy does not help an election; a stale voter must follow the protocol’s election and log restrictions.
 
-### How does Raft elect a leader and commit a write?
+### What if an old entry is on a majority?
 
-A follower that hears no leader before its random timeout becomes a candidate in a new term and asks for votes; a majority makes it leader. The leader commits an entry once a majority has stored it.
+Ask its term and the current leader’s commitment state; Raft §5.4.2 explicitly warns against counting replicas alone for older-term entries.
 
-### Why is a lock with an expiry not safe by itself?
+### Should your application implement Paxos for a lock?
 
-A paused client can wake after the expiry and still write. A fencing token that the storage checks stops it.
+Normally use a mature coordination/database mechanism and understand its contract instead.
 
 ## Mistakes
 
-- "More servers are always more available." Six servers are worse than five.
-- "A lock lease guarantees one holder." A paused holder can act after the lease ends; only a checked fencing token stops it.
-- "Heartbeats and timeouts are enough to elect a leader." The SRE book's split-brain case shows they are not.
+- Naming a component without explaining the request path, data rule and trade-off it supports.
+- Treating an example, product setting or simplified model as a universal correctness or performance guarantee.
+- Ignoring retries, stale state or the recovery boundary when a dependency or release fails.
 
 ## Quiz
 
@@ -131,14 +131,14 @@ Explanation: A majority of 5 is 3, so 2 can be down.
 
 Explanation: Randomness spreads out the timeouts.
 
-### In Raft, when is a new log entry committed?
+### Under Raft’s log rules, when can a leader directly commit an entry from its current term?
 
 - [ ] When the leader writes it to its own log
 - [ ] When every server has stored it
 - [x] When the leader has stored it on a majority of servers
 - [ ] When the client asks again
 
-Explanation: A majority is enough.
+Explanation: A current-term entry can advance commit after durable majority replication under the protocol. Older-term entries are not directly committed by counting replicas alone.
 
 ### Client 1 holds token 33 and pauses. Client 2 gets token 34 and writes. What happens to Client 1's later write with 33?
 
@@ -161,17 +161,185 @@ Explanation: Home-made schemes cause reliability problems in practice.
 ## Diagram
 
 ```json
-{ "kind": "sequence", "caption": "Raft write with three servers (one leader, two followers): the client writes (1), the leader sends the entry to both followers (2, 3), follower A stores it and replies (4). The leader and A are a majority of three, so the entry is committed and the client gets the answer (5). Follower B may reply later.", "actors": [{ "id": "c", "label": "Client" }, { "id": "l", "label": "Leader" }, { "id": "a", "label": "Follower A" }, { "id": "b", "label": "Follower B" }], "messages": [{ "from": "c", "to": "l", "label": "Write x = 5" }, { "from": "l", "to": "a", "label": "AppendEntries x = 5" }, { "from": "l", "to": "b", "label": "AppendEntries x = 5" }, { "from": "a", "to": "l", "label": "Stored", "dashed": true }, { "from": "l", "to": "c", "label": "Done (majority)", "dashed": true }] }
+{
+  "kind": "sequence",
+  "caption": "Raft current-term write in a fixed three-voter cluster, assuming the protocol’s persisted log/term rules. The leader and follower A durably store the current-term entry, allowing majority commitment; follower B may catch up later. Majority copies alone do not directly commit an older-term entry.",
+  "actors": [
+    {
+      "id": "c",
+      "label": "Client"
+    },
+    {
+      "id": "l",
+      "label": "Leader"
+    },
+    {
+      "id": "a",
+      "label": "Follower A"
+    },
+    {
+      "id": "b",
+      "label": "Follower B"
+    }
+  ],
+  "messages": [
+    {
+      "from": "c",
+      "to": "l",
+      "label": "Write x = 5"
+    },
+    {
+      "from": "l",
+      "to": "a",
+      "label": "AppendEntries x = 5"
+    },
+    {
+      "from": "l",
+      "to": "b",
+      "label": "AppendEntries x = 5"
+    },
+    {
+      "from": "a",
+      "to": "l",
+      "label": "Stored",
+      "dashed": true
+    },
+    {
+      "from": "l",
+      "to": "c",
+      "label": "Done (majority)",
+      "dashed": true
+    }
+  ]
+}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "sequence", "caption": "Raft election in a cluster of five servers, A to E. The old leader E is down and D is not shown. Follower A times out first, raises its term to 2 and asks B and C for votes (1, 2). B and C each vote for A (3, 4). With its own vote, A has 3 of 5, a majority. It becomes leader and sends heartbeats (5, 6) so nobody else starts an election.", "actors": [{ "id": "a", "label": "Server A" }, { "id": "b", "label": "Server B" }, { "id": "c", "label": "Server C" }], "messages": [{ "from": "a", "to": "b", "label": "RequestVote, term 2" }, { "from": "a", "to": "c", "label": "RequestVote, term 2" }, { "from": "b", "to": "a", "label": "Vote granted", "dashed": true }, { "from": "c", "to": "a", "label": "Vote granted", "dashed": true }, { "from": "a", "to": "b", "label": "Heartbeat, term 2" }, { "from": "a", "to": "c", "label": "Heartbeat, term 2" }] }
+{
+  "kind": "sequence",
+  "caption": "Raft election in a cluster of five servers, A to E. The old leader E is down and D is not shown. Follower A times out first, raises its term to 2 and asks B and C for votes (1, 2). B and C each vote for A (3, 4). With its own vote, A has 3 of 5, a majority. It becomes leader and sends heartbeats (5, 6) so nobody else starts an election. This assumes persisted single voting per term and Raft’s candidate-log eligibility rule; a stale server in another term may still believe it is leader.",
+  "actors": [
+    {
+      "id": "a",
+      "label": "Server A"
+    },
+    {
+      "id": "b",
+      "label": "Server B"
+    },
+    {
+      "id": "c",
+      "label": "Server C"
+    }
+  ],
+  "messages": [
+    {
+      "from": "a",
+      "to": "b",
+      "label": "RequestVote, term 2"
+    },
+    {
+      "from": "a",
+      "to": "c",
+      "label": "RequestVote, term 2"
+    },
+    {
+      "from": "b",
+      "to": "a",
+      "label": "Vote granted",
+      "dashed": true
+    },
+    {
+      "from": "c",
+      "to": "a",
+      "label": "Vote granted",
+      "dashed": true
+    },
+    {
+      "from": "a",
+      "to": "b",
+      "label": "Heartbeat, term 2"
+    },
+    {
+      "from": "a",
+      "to": "c",
+      "label": "Heartbeat, term 2"
+    }
+  ]
+}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "sequence", "caption": "Fencing tokens (Kleppmann's example): client 1 gets token 33 (1, 2) and then pauses past its lease. Client 2 gets token 34 (3, 4) and writes (5); storage accepts it (6). Client 1 wakes and writes with 33 (7); storage has seen 34 and rejects it (8).", "actors": [{ "id": "c1", "label": "Client 1" }, { "id": "c2", "label": "Client 2" }, { "id": "k", "label": "Lock service" }, { "id": "s", "label": "Storage" }], "messages": [{ "from": "c1", "to": "k", "label": "Get lock" }, { "from": "k", "to": "c1", "label": "Token 33", "dashed": true }, { "from": "c2", "to": "k", "label": "Get lock" }, { "from": "k", "to": "c2", "label": "Token 34", "dashed": true }, { "from": "c2", "to": "s", "label": "Write, token 34" }, { "from": "s", "to": "c2", "label": "Accepted", "dashed": true }, { "from": "c1", "to": "s", "label": "Write, token 33" }, { "from": "s", "to": "c1", "label": "Rejected: seen 34", "dashed": true }] }
+{
+  "kind": "sequence",
+  "caption": "Fencing tokens (Kleppmann's example): client 1 gets token 33 (1, 2) and then pauses past its lease. Client 2 gets token 34 (3, 4) and writes (5); storage accepts it (6). Client 1 wakes and writes with 33 (7); storage has seen 34 and rejects it (8).",
+  "actors": [
+    {
+      "id": "c1",
+      "label": "Client 1"
+    },
+    {
+      "id": "c2",
+      "label": "Client 2"
+    },
+    {
+      "id": "k",
+      "label": "Lock service"
+    },
+    {
+      "id": "s",
+      "label": "Storage"
+    }
+  ],
+  "messages": [
+    {
+      "from": "c1",
+      "to": "k",
+      "label": "Get lock"
+    },
+    {
+      "from": "k",
+      "to": "c1",
+      "label": "Token 33",
+      "dashed": true
+    },
+    {
+      "from": "c2",
+      "to": "k",
+      "label": "Get lock"
+    },
+    {
+      "from": "k",
+      "to": "c2",
+      "label": "Token 34",
+      "dashed": true
+    },
+    {
+      "from": "c2",
+      "to": "s",
+      "label": "Write, token 34"
+    },
+    {
+      "from": "s",
+      "to": "c2",
+      "label": "Accepted",
+      "dashed": true
+    },
+    {
+      "from": "c1",
+      "to": "s",
+      "label": "Write, token 33"
+    },
+    {
+      "from": "s",
+      "to": "c1",
+      "label": "Rejected: seen 34",
+      "dashed": true
+    }
+  ]
+}
 ```

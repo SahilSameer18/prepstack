@@ -6,128 +6,123 @@ next: hld-scaling-basics
 roadmapSteps: backend:deployment-cloud, devops-cloud:monitoring-reliability
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Numbers computed by docs/content/checks/hld-check.py. Claims: docs/content/SOURCES.md. -->
+<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Historical numbers: docs/content/checks/hld-check.py. Phase 3.5 technical revision: docs/content/source-notes/hld-phase35.md; current examples: docs/content/checks/hld-foundations-check.py. Independent human review and publication remain pending. Claims: docs/content/SOURCES.md. -->
 
 ## Overview
 
-A system design interview gives you one vague sentence, such as "design a photo service", and about 45 minutes. The interviewer watches how you organise the problem and whether your rough numbers are sensible.
-
-After this section you can lay out a design answer in clear steps, tell functional from non-functional requirements, estimate traffic and storage on paper, use the latency numbers every engineer should know, and talk about availability in "nines" (99.9% is three nines).
+A design interview starts with an unclear request, such as “build a photo service”. Your job is to turn it into a small, understandable design and explain why it meets the important requirements. For learners with 0–4 years of experience, start with the normal request path and the data it changes. Then practise estimates, failure cases and operational choices. This section gives a suggested answer structure, useful units and ways to measure success. Interview formats and expected depth vary by role; a diagram full of product names is not evidence that a design works.
 
 ## Topic: How to organise a 45-minute answer
 
-**Definition:** No official rule sets the order of a design answer. A habit that works, used by public interview guides:
-1. Ask questions until the task is clear.
-2. Write the requirements.
-3. Estimate rough numbers.
-4. Sketch the data and the API (the list of calls other programs can make).
-5. Draw a first design with a few boxes.
-6. Go deep on one or two parts where the real difficulty is.
-7. Say what can fail and what you would change if the numbers grew.
-This is a habit, not a fact about how companies grade.
+**Definition:** A design answer is a reasoned proposal: clarify the task, state requirements, estimate the important load, describe data and APIs, sketch a simple design, then examine difficult parts and failures. A 45-minute session is an example format, not a universal company rule.
 
-**Why:** Without an order, candidates draw boxes first and solve the wrong problem. The numbers (step 3) also decide the boxes: 20 requests a second and 20,000 need different designs.
+**Why:** An agreed scope prevents solving a different problem. Estimates help decide which parts need attention; they do not require a distributed system for every application.
 
-**Example:** Task "design a photo-sharing service". Ask whether users upload, view or both. Write "upload a photo, view a feed, 99.9% available". Guess users and sizes. Write `POST /photos` and `GET /feed`. Draw app servers and storage. Then pick the feed or the photo storage and discuss it for ten minutes.
+**Example:** For a photo service, ask whether uploading, viewing, following and private photos are in scope. Start with an application, metadata database and object storage. Add a delivery cache only when read traffic or distance justifies it.
 
-**Failure:** Trap: spending 20 minutes on one box, then having no time for "what happens when this fails?". Also, name the trade-off, not "the right answer": every choice has a cost.
+Follow-up — What if the interviewer doubles the traffic? Identify the measured bottleneck and recalculate that part, rather than doubling every component automatically.
+
+Worked case — estimate a study service before choosing infrastructure. Assumptions: 100,000 daily users, 20 reads and 2 saved updates each, with a 4× peak. Average reads are 2,000,000 / 86,400 ≈ 23.15/s and peak reads ≈ 92.59/s. Updates average 2.31/s, peak ≈ 9.26/s. At 1 kB per update, raw growth is 200 MB/day; 30 days with three copies is 18 GB, before indexes and backups. Start with a simple service and a database, then measure. At a stable boundary, Little’s law says average in-flight work = throughput × average time: 100/s × 0.2 s = 20 requests, not necessarily 20 threads. Check: changing a peak factor changes peak sizing, not daily storage. A 99.9% request SLO over one million requests allows 1,000 failures; it says nothing by itself about minutes. Follow-up: double payload size and explain the storage/network change without pretending that request count also doubled.
+
+**Failure:** Spending the whole session naming components leaves no time to explain correctness or failure. Explain what you give up with each choice.
 
 ## Topic: Functional and non-functional requirements
 
-**Definition:** A functional requirement says what the system does ("a user can post a photo"). A non-functional requirement says how well it does it. The usual kinds:
-- Latency: how long one request takes.
-- Throughput: requests handled per second.
-- Availability: the share of time, or of requests, that work.
-- Durability: saved data is not lost.
-- Consistency: everyone sees the same, latest data.
-- Scale: how many users and how much data.
+**Definition:** Functional requirements describe actions, such as uploading a photo. Non-functional requirements describe limits and promises: latency, throughput, availability, durability, consistency and cost. Durability concerns keeping accepted data through a stated failure model; consistency concerns which values and ordering operations may observe.
 
-The SRE book (Google's free book *Site Reliability Engineering*, chapter 4) lists the first four as things you can measure.
+**Why:** Different promises need different designs. A public counter can tolerate delay; selling the last seat needs an atomic rule that prevents two successful reservations.
 
-**Why:** They pick the design. A bank balance needs consistency and durability; a "likes" counter may be a few seconds old.
+**Example:** Assumptions: 99% of eligible photo reads finish within 300 ms; 99.9% succeed; acknowledged photo data survives one storage-node failure. Define eligible requests, the measurement window and what counts as success.
 
-**Example:** Photo service (assumption): a photo page opens in under 300 ms for 99% of requests; 99.9% of requests succeed; an uploaded photo is never lost; the like count may be a few seconds old.
+Follow-up — Which matters most during a failure? Ask whether to reject a reservation or risk selling the same seat twice; do not silently choose for the user.
 
-**Failure:** Words with no numbers ("fast and scalable"): the interviewer asks "how fast? how many?". Also asking for everything: say which of consistency, latency and availability you would give up first.
+**Failure:** “Never loses data” and “always fast” hide failure and measurement assumptions. Security, privacy and deletion requirements belong in the scope too.
 
 ## Topic: Estimating traffic and storage
 
-**Definition:** Back-of-the-envelope means a quick estimate with round numbers. Traffic: requests per day divided by seconds in a day gives requests per second (QPS, queries per second). A day has 86,400 seconds; round to about 100,000 for a first estimate. Peak is the busiest moment, so multiply the average by a peak factor, such as 2. Storage: new data per day, times days kept, times copies. Units: a byte is about one letter; a kilobyte (KB) is about a thousand bytes, a megabyte (MB) a million, a gigabyte (GB) a billion, a terabyte (TB) a trillion (computers count in powers of two, so a KB is really 1,024 bytes).
+**Definition:** A rough estimate turns user activity into requests, bytes and required resources. Average requests per second equal daily requests divided by 86,400. A peak factor is an explicit assumption. Decimal kB, MB and GB mean powers of 1,000; KiB, MiB and GiB mean powers of 1,024. A byte is not always one text character.
 
-**Why:** The result tells you whether one machine is enough. The busiest second breaks a system, not the average. The SRE book's example: 200 requests in every even second and none in odd seconds has the same average as a steady 100 a second, but twice the peak.
+**Why:** Storage, network bandwidth and the busiest interval can limit different components. Raw user data excludes indexes, metadata, backups, temporary copies and protocol overhead.
 
-**Example:** Assumptions, not real data: 100,000,000 daily active users, each doing 20 reads and 2 writes a day.
-- Average reads: 100,000,000 × 20 / 86,400 = 23,148 per second. Writes: 100,000,000 × 2 / 86,400 = 2,315 per second.
-- Peak at 2 times average: 46,296 reads and 4,630 writes per second.
-- New data: 100,000,000 × 2 = 200,000,000 writes a day. At 1 KB each that is 200,000,000 KB. 1,000,000 KB is 1 GB, so 200 GB a day.
-- Kept 5 years: 200 GB × 365 × 5 = 365,000 GB = 365 TB. With 3 copies: 1,095 TB.
+**Example:** Assumptions: 100,000,000 daily users, 20 reads and 2 writes each. Reads: 2,000,000,000 / 86,400 ≈ 23,148/s; writes ≈ 2,315/s. At twice the average, peaks are about 46,296 and 4,630/s. At 1 kB per write: 200 GB/day. Five 365-day years need 365 TB raw, or 1,095 TB for three copies, before overhead.
 
-**Failure:** Sizing with the average and forgetting the peak; forgetting copies (they triple the storage here); mixing bits and bytes (8 bits make 1 byte; network speeds are often quoted in bits). Say your arithmetic aloud so a wrong step is easy to fix.
+Follow-up — What if photos are 2 MB each instead of 1 kB records? Recalculate object bytes separately from metadata and include delivery bandwidth; do not reuse the metadata estimate.
+
+**Failure:** Averages hide bursts. A 2× peak factor is not a measurement. Distinguish bytes from bits: 8 bits make a byte.
 
 ## Topic: The latency ladder
 
-**Definition:** Latency is the time one operation takes. A millisecond (ms) is a thousandth of a second, a microsecond (µs) a millionth, a nanosecond (ns) a billionth. A Google engineer, Jeff Dean, showed this table in a talk. The numbers are old, so treat them as orders of magnitude (the right count of zeros). A round trip is the time for a message to go and the answer to come back; a data centre is a building full of servers.
+**Definition:** Latency is elapsed time for an operation. A millisecond is 10^-3 seconds, a microsecond 10^-6 and a nanosecond 10^-9. Local memory, storage and distant network calls have different costs; measure the actual hardware and workload.
 
-| Step | Time |
-|---|---|
-| L1 cache (the smallest memory inside the processor) | 0.5 ns |
-| Main memory | 100 ns |
-| Round trip inside one data centre | 500 µs |
-| Disk seek (the head moves to the data) | 10 ms |
-| Read 1 MB in order from disk | 30 ms |
-| Packet from California to the Netherlands and back | 150 ms |
+**Why:** Repeated network calls, queue waits and slow dependencies can dominate the request even when application computation is small.
 
-**Why:** Each step down is far slower, so a design that reads from disk or crosses the ocean on every request is slow. That is the reason for caches (copies kept close at hand; see System Design: Caching) and for servers near users.
+**Example:** Teaching assumptions: a memory reference of 100 ns and a disk seek of 10 ms differ by 10,000,000 / 100 = 100,000×. These are hypothetical comparison inputs, not promises about current disks, memory or cloud services.
 
-**Example:** One memory read takes 100 ns. Scale that to 1 second (multiply by 10,000,000). A data centre round trip (500 µs) becomes 5,000 seconds, 83 minutes. A disk seek (10 ms) becomes 100,000 seconds, 1.16 days. California to the Netherlands and back (150 ms) becomes 17.4 days.
+Follow-up — Will parallel calls make a request faster? Independent work may overlap, but a request waiting for every child is limited by the slowest child and can increase load.
 
-**Failure:** Quoting the table as exact for today's hardware; solid-state disks and faster networks have changed several values.
+**Failure:** Averages hide the slow tail. A component benchmark is not end-to-end request latency, and a cache hit still has lookup and network cost.
 
 ## Topic: Availability and the nines
 
-**Definition:** Availability is the share of time (or of requests) in which the service works. People say "nines": 99.9% is "three nines". The SRE book (chapter 4) calls Google Compute Engine's published target of 99.95% "three and a half nines". Downtime allowed:
+**Definition:** Availability is a chosen success measure, often successful eligible requests divided by all eligible requests. A time-based measure instead counts good intervals. “Three nines” means 99.9%; these two measurement methods do not have interchangeable error budgets.
 
-| Availability | Per year | Per 30 days |
-|---|---|---|
-| 99.9% | 525.6 min (8.76 h) | 43.2 min |
-| 99.95% | 262.8 min | 21.6 min |
-| 99.99% | 52.6 min | 4.3 min |
+**Why:** A target only helps when the observer, failure definition and window are clear. User-visible availability can differ from a server’s health check.
 
-**Why:** Each extra nine is ten times less downtime and costs more effort. Services in a chain lower availability: two in a row, each 99.9%, give 0.999 × 0.999 = 99.8001%. Two copies side by side, where either can answer, fail only when both fail: 1 − 0.001 × 0.001 = 99.9999%, if they fail independently.
+**Example:** For a time-based target over 30 days, 99.9% permits 43,200 × 0.001 = 43.2 bad minutes; 99.95% permits 21.6; 99.99% permits 4.32. For a request-based 99.9% target over 1,000,000 eligible requests, the budget is 1,000 bad requests.
 
-**Example:** A checkout needs a login, a cart and a payment service in a row, each 99.95%. If they fail independently, 0.9995 × 0.9995 × 0.9995 = 99.8501%. Downtime a year is (1 − 0.998501) × 525,600 minutes, about 788 minutes (13.1 hours), three times that of one service.
+Follow-up — Two required services each succeed independently with probability 0.999. The whole request succeeds with probability 0.999² = 0.998001. Parallel alternatives help only if either can actually serve the request.
 
-**Failure:** Claiming "100%", or ignoring dependencies. "More copies is always more available" is wrong when the copies fail together (same data centre, same bad release), because they are not independent.
+**Failure:** Multiplying component availability assumes the stated dependence model. Shared outages or releases can make apparently redundant copies fail together.
 
 ## Topic: SLI, SLO, SLA and the error budget
 
-**Definition:** Three words from the SRE book (chapter 4). An SLI (service level indicator) is something you measure, such as request latency or error rate. An SLO (service level objective) is a target for it, for example "99.9% of requests succeed". An SLA (service level agreement) is a contract with users that says what happens if targets are missed, for example a refund; if nothing happens, it is an SLO, not an SLA. The error budget is the amount of failure the SLO still allows.
+**Definition:** An SLI is a measured service-level indicator. An SLO is a target for it. An SLA is an agreement that defines consequences if a target is missed; a refund is one possible consequence. An error budget is the failure allowed by the chosen SLO over its window.
 
-**Why:** It turns "be reliable" into something you can count. The book says to look at percentiles (the 99th percentile is the time that 99 of every 100 requests beat), because an average hides slow requests: its example is a typical request of 50 ms while 5% are 20 times slower.
+**Why:** A user-centred measure turns “reliable” into a testable promise. Percentiles describe a latency distribution better than its mean alone.
 
-**Example:** SLO 99.9% over 30 days leaves 43.2 minutes of failure; 99.95% leaves 21.6; 99.99% leaves 4.3. Many teams slow risky releases once it is used up.
+**Example:** Assume 1,000,000 eligible requests, a 99.9% success target and 700 bad requests so far: budget 1,000, remaining 300. A policy might pause risky releases when the budget is exhausted. That policy is a team decision, not the definition of an SLO.
 
-**Failure:** Saying "SLA" for an internal target; picking a target from today's performance (the book advises against it); having many SLOs (the book advises few, loose at first).
+Follow-up — Why separate successful and failed request latency? Fast failures can make an overall average look better while users receive worse service.
+
+**Failure:** A request-based target does not automatically permit 43.2 minutes of downtime. Define exclusions and measure missing responses; do not improve the graph by hiding failures.
+
+## Topic: Logs, metrics and traces
+
+**Definition:** Logs record selected events, metrics summarize measurements over time, and traces connect steps of one request across services. A trace ID links related observations; it is not an authorization credential.
+
+**Why:** The four golden signals are latency, traffic, errors and saturation (how close a resource is to its useful limit). Together they help distinguish symptoms from likely causes.
+
+**Example:** Assume one trace: gateway 10 ms, application 15 ms, database wait 170 ms and response handling 5 ms, all sequential: 200 ms total. If database pool wait rises with queued requests, investigate pool use and query latency before adding web servers.
+
+Follow-up — What would disprove the database hypothesis? Compare slow traces, pool saturation and database execution time; a large wait before the query runs points to a different boundary than a slow query itself.
+
+Practice ladder — Explain functional requirements, then recompute the study-service estimate for twice the payload. For a 2–4 YOE follow-up, define the request SLI and investigate the slow span without summing overlapping work.
+
+**Failure:** Overlapping spans cannot simply be added. Sampling can miss rare failures. Never log passwords, session tokens or unnecessary personal data; avoid unbounded per-user metric labels.
 
 ## Questions
 
-### How would you structure a system design answer?
+### What if the interviewer doubles the traffic?
 
-I ask questions, list the requirements, estimate traffic and storage, sketch the API and data, draw a first design, go deep on one or two hard parts, and finish with failures and trade-offs. It is one way to use the time, not a rule.
+Identify the measured bottleneck and recalculate that part, rather than doubling every component automatically.
 
-### How do you estimate the load on a system?
+### Which matters most during a failure?
 
-Requests per day divided by 86,400 seconds gives requests per second. I multiply by a peak factor, for example 2, because the busiest moment sets the size. For storage: record size, times records per day, times days kept, times copies.
+Ask whether to reject a reservation or risk selling the same seat twice; do not silently choose for the user.
 
-### What does 99.9% availability allow, and what is the difference between an SLO and an SLA?
+### What if photos are 2 MB each instead of 1 kB records?
 
-About 8.76 hours a year, or 43.2 minutes in 30 days. An SLO is a target for something you measure. An SLA is a contract that says what happens when the target is missed.
+Recalculate object bytes separately from metadata and include delivery bandwidth; do not reuse the metadata estimate.
+
+### Will parallel calls make a request faster?
+
+Independent work may overlap, but a request waiting for every child is limited by the slowest child and can increase load.
 
 ## Mistakes
 
-- Drawing boxes before asking questions or writing requirements.
-- Sizing with the average load and forgetting the peak, or forgetting the copies in a storage estimate.
-- Quoting the availability of one service when the request passes through several in a row, or saying replicas always raise availability.
+- Naming a component without explaining the request path, data rule and trade-off it supports.
+- Treating an example, product setting or simplified model as a universal correctness or performance guarantee.
+- Ignoring retries, stale state or the recovery boundary when a dependency or release fails.
 
 ## Quiz
 
@@ -149,7 +144,7 @@ Explanation: 100,000,000 × 20 = 2,000,000,000 reads a day; divided by 86,400 th
 
 Explanation: Both must work, so you multiply: 0.999 × 0.999 = 0.998001.
 
-### In Jeff Dean's table (old numbers), roughly how many times slower is one disk seek than one main memory reference?
+### Assume a 10 ms disk seek and a 100 ns memory reference. How many times larger is the seek time?
 
 - [ ] About 100 times
 - [ ] About 1,000 times
@@ -158,7 +153,7 @@ Explanation: Both must work, so you multiply: 0.999 × 0.999 = 0.998001.
 
 Explanation: A seek is 10,000,000 ns and a memory reference is 100 ns, so the ratio is 100,000.
 
-### An SLO of 99.9% is set over 30 days. How much failure does the error budget allow?
+### A time-based SLO of 99.9% is set over 30 days. How much bad time does the error budget allow?
 
 - [ ] 4.3 minutes
 - [ ] 21.6 minutes
@@ -179,27 +174,157 @@ Explanation: Functional requirements say what the system does. A target for spee
 ## Diagram
 
 ```json
-{ "kind": "flow", "caption": "One way to spend 45 minutes on a design answer, in order: clarify the task, write the requirements, estimate numbers, sketch the data and API, draw a first design, go deep on one or two parts, then failures and trade-offs.", "steps": [{ "label": "1 Clarify the task" }, { "label": "2 Requirements" }, { "label": "3 Rough numbers" }, { "label": "4 Data and API" }, { "label": "5 First design" }, { "label": "6 Deep dive" }, { "label": "7 Failures, trade-offs" }] }
+{
+  "kind": "flow",
+  "caption": "One way to spend 45 minutes on a design answer, in order: clarify the task, write the requirements, estimate numbers, sketch the data and API, draw a first design, go deep on one or two parts, then failures and trade-offs.",
+  "steps": [
+    {
+      "label": "1 Clarify the task"
+    },
+    {
+      "label": "2 Requirements"
+    },
+    {
+      "label": "3 Rough numbers"
+    },
+    {
+      "label": "4 Data and API"
+    },
+    {
+      "label": "5 First design"
+    },
+    {
+      "label": "6 Deep dive"
+    },
+    {
+      "label": "7 Failures, trade-offs"
+    }
+  ]
+}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "layers", "caption": "The latency ladder from Jeff Dean's talk (old numbers, orders of magnitude only), fastest at the top: L1 cache 0.5 ns, L2 cache 7 ns, main memory 100 ns, 1 MB read from memory 250 microseconds, data centre round trip 500 microseconds, disk seek 10 ms, 1 MB read from disk 30 ms, California to the Netherlands and back 150 ms.", "layers": [{ "label": "L1 cache reference: 0.5 ns" }, { "label": "L2 cache reference: 7 ns" }, { "label": "Main memory reference: 100 ns" }, { "label": "Read 1 MB from memory: 250 us" }, { "label": "Round trip in one data centre: 500 us" }, { "label": "Disk seek: 10 ms" }, { "label": "Read 1 MB from disk: 30 ms" }, { "label": "California to Netherlands and back: 150 ms" }] }
+{
+  "kind": "layers",
+  "caption": "Places to measure in a request, not universal hardware timings. Sequential waits add; parallel waits overlap. Measure representative workloads and percentiles.",
+  "layers": [
+    {
+      "label": "Client and network"
+    },
+    {
+      "label": "Gateway and application queue"
+    },
+    {
+      "label": "Application work"
+    },
+    {
+      "label": "Cache or database access"
+    },
+    {
+      "label": "Downstream services"
+    },
+    {
+      "label": "Response handling"
+    }
+  ]
+}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "graph", "caption": "Traffic estimate with the example numbers (assumptions). 100 million daily users make 20 reads each, which is 23,148 reads per second on average, and 2 writes each, which is 2,315 writes per second. Peak reads are twice the average, 46,296 per second.",
-  "nodes": [ { "id": "u", "label": "100M users a day", "x": 12, "y": 50, "shape": "client" }, { "id": "r", "label": "Reads 23,148/s", "x": 50, "y": 18 }, { "id": "p", "label": "Peak 46,296/s", "x": 86, "y": 18 }, { "id": "w", "label": "Writes 2,315/s", "x": 50, "y": 82 } ],
-  "edges": [ { "from": "u", "to": "r", "label": "20 reads each" }, { "from": "u", "to": "w", "label": "2 writes each" }, { "from": "r", "to": "p", "label": "x2 peak" } ] }
+{
+  "kind": "graph",
+  "caption": "Traffic estimate with the example numbers (assumptions). 100 million daily users make 20 reads each, which is 23,148 reads per second on average, and 2 writes each, which is 2,315 writes per second. Peak reads are twice the average, 46,296 per second.",
+  "nodes": [
+    {
+      "id": "u",
+      "label": "100M users a day",
+      "x": 12,
+      "y": 50,
+      "shape": "client"
+    },
+    {
+      "id": "r",
+      "label": "Reads 23,148/s",
+      "x": 50,
+      "y": 18
+    },
+    {
+      "id": "p",
+      "label": "Peak 46,296/s",
+      "x": 86,
+      "y": 18
+    },
+    {
+      "id": "w",
+      "label": "Writes 2,315/s",
+      "x": 50,
+      "y": 82
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "r",
+      "label": "20 reads each"
+    },
+    {
+      "from": "u",
+      "to": "w",
+      "label": "2 writes each"
+    },
+    {
+      "from": "r",
+      "to": "p",
+      "label": "x2 peak"
+    }
+  ]
+}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "graph", "caption": "Storage estimate from the same example. The writes add 200 GB a day. Kept for 5 years that is 365 TB, and with 3 copies it is 1,095 TB.",
-  "nodes": [ { "id": "d", "label": "200 GB a day", "x": 14, "y": 50, "shape": "database" }, { "id": "f", "label": "365 TB in 5 years", "x": 50, "y": 50, "shape": "database" }, { "id": "c", "label": "1,095 TB, 3 copies", "x": 86, "y": 50, "shape": "database" } ],
-  "edges": [ { "from": "d", "to": "f", "label": "x 5 years" }, { "from": "f", "to": "c", "label": "x 3" } ] }
+{
+  "kind": "graph",
+  "caption": "Storage estimate from the same example. The writes add 200 GB a day. Kept for 5 years that is 365 TB, and with 3 copies it is 1,095 TB.",
+  "nodes": [
+    {
+      "id": "d",
+      "label": "200 GB a day",
+      "x": 14,
+      "y": 50,
+      "shape": "database"
+    },
+    {
+      "id": "f",
+      "label": "365 TB in 5 years",
+      "x": 50,
+      "y": 50,
+      "shape": "database"
+    },
+    {
+      "id": "c",
+      "label": "1,095 TB, 3 copies",
+      "x": 86,
+      "y": 50,
+      "shape": "database"
+    }
+  ],
+  "edges": [
+    {
+      "from": "d",
+      "to": "f",
+      "label": "x 5 years"
+    },
+    {
+      "from": "f",
+      "to": "c",
+      "label": "x 3"
+    }
+  ]
+}
 ```

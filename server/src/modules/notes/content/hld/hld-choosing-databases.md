@@ -6,121 +6,135 @@ next: hld-replication-partitioning
 roadmapSteps: backend:database-design, java-spring:spring-rest-api
 ---
 
-<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Numbers computed by docs/content/checks/hld-check.py. Claims: docs/content/SOURCES.md. -->
+<!-- Published 13 Nov 2026 WITHOUT an outside reader (none has agreed yet; see docs/content/SOURCES.md). lastChecked is the date the author checked this section against its sources, and AI reviewers read it (two for accuracy, one for plain words); no second person did. Written from docs/content/source-notes/hld-drafts.md and hld-phase1.md. Historical numbers: docs/content/checks/hld-check.py. Phase 3.5 technical revision: docs/content/source-notes/hld-phase35.md; current examples: docs/content/checks/hld-foundations-check.py. Independent human review and publication remain pending. Claims: docs/content/SOURCES.md. -->
 
 ## Overview
 
-A system design answer almost always names a database, and the interviewer wants to hear why. Start from questions about the data and only then pick a kind of store: tables, key-value, wide-column, document, graph, or a globally consistent relational database (each is explained below). After this section you can justify a choice in one minute and name what you give up.
+Choose a database from the data rules and access patterns, not from a product logo. Start with the exact reads and writes, the operations that must succeed together and the expected size. A relational database is a useful baseline when relationships and transactions matter. Other stores suit different access paths, but each adds limits and operational work. This section compares the main models and shows how schema design follows a query. For 0–4 YOE, explain one sound choice and its trade-offs before adding several databases.
 
 ## Topic: Start from the questions, not the product
 
-**Definition:** Five questions decide the choice:
-1. Shape of the data: rows with links between them, one blob per key, nested documents, or a web of connections?
-2. Access patterns (the exact reads and writes the application makes): by key, by range, by many fields, by walking links?
-3. How many reads for each write?
-4. How correct must reads be: always the latest value, or slightly old is fine?
-5. Scale: how much data and how many requests?
+**Definition:** An access pattern states how data is read or changed: lookup by ID, ordered range, search, aggregation or relationship traversal. A data model describes records, relationships and constraints.
 
-**Why:** A product name hides these trade-offs; one product can fit one feature and not another.
+**Why:** The same entities can be stored in different ways. The useful choice supports important operations without breaking data rules or creating unnecessary operational cost.
 
-**Example:** (assumption) One table has 1 billion rows of 200 bytes. Table data: 1,000,000,000 × 200 bytes = 200 GB. An index (a sorted list that lets the database find a row fast) adds 16 bytes per row: 1,000,000,000 × 16 bytes = 16 GB. Total: 200 + 16 = 216 GB. Disk is much slower than memory (about 120 times for a 1 MB read in Dean's old numbers), so ask: can the busy part of the 216 GB sit in memory?
+**Example:** For orders, list “create order and items together”, “latest orders for one customer” and “lookup by order ID”. These requirements suggest transactions plus indexes, before any need for sharding.
 
-**Failure:** Answering "I would use database X" with no reason. The follow-up is "what would change your mind?", so tie every choice to one of the five questions.
+Follow-up — When add a second store? Only for an unmet access need with an explicit synchronization and failure plan.
+
+Worked case — change a customer field while releases overlap. Assumptions: old code reads name; new code can read display_name with a fallback to name. Start with name=Ada and display_name absent. Expand the schema, then make new writes update both fields in one database transaction. A bounded backfill fills display_name only when it is still absent. If a user changes their name before their row is backfilled, preserve the newer value rather than overwriting it from a stale snapshot. Verify missing rows and mismatches before switching all reads. Check: old and new readers both see Ada initially and the same new value after a compatible write; backfill retries do not erase it. Rollback to old code still works before contraction. Follow-up: once the old field is dropped, rolling back to an old reader is no longer a safe recovery; treat contraction as a separate release decision.
+
+**Failure:** Read/write ratio alone cannot choose a store. Include skew, record size, transaction boundaries, team skills and backup/restore needs.
 
 ## Topic: Relational tables, SQL and transactions
 
-**Definition:** A relational database keeps data in tables of rows and columns, links rows with keys, answers questions in SQL (a language for asking for data by its content), and groups several changes into one transaction (all of them happen, or none do). See Database Management Systems: Normalization, Transactions and Indexing; here it is the baseline.
+**Definition:** Relational databases store related rows and support declarative SQL queries. Constraints enforce selected data rules. A transaction groups operations with the database’s chosen atomicity and isolation guarantees.
 
-**Why:** When the access patterns are not known yet, tables with joins (combining rows from several tables in one query) and indexes let you ask new questions later without redesigning the data.
+**Why:** Joins avoid keeping every relationship duplicated in application-managed copies. Transactions can keep an order and its items consistent within one database boundary.
 
-**Example:** "All orders of user 17 with their items" is one query joining an orders table and an items table. A transfer between two accounts is one transaction.
+**Example:** orders(id, customer_id, created_at) and order_items(order_id, sku, quantity) separate orders from their items. A foreign key can reject an item for a missing order; a transaction can create both together.
 
-**Failure:** Saying tables "cannot scale" or that another kind "always scales". Say what you would do when one server is not enough: copy the data for reads and split it for size (see Replication, Sharding and Consistent Hashing).
+Follow-up — Can a database transaction include charging an outside payment provider? Not automatically. Use a defined cross-system workflow and deduplicate retries.
+
+**Failure:** “SQL” does not mean every read is serializable or every query is cheap. An index can be ordered, hashed or specialized depending on the engine/type; each adds write and storage work.
 
 ## Topic: Key-value stores (Dynamo)
 
-**Definition:** A key-value store keeps a value under a key and offers little more than get and put. In the Dynamo paper (Amazon, 2007) the value is an opaque array of bytes (the store does not look inside it), and the key is turned into a number (hashed) that decides which machines hold it. put also carries a context, a note about which earlier version the write is based on. Dynamo aims to be "always writeable": a write is accepted while some machines are down, as long as W machines can be reached (W is set per service). Two writes to one key can conflict; the conflict is resolved when the data is read.
+**Definition:** A key-value model retrieves a value by key. The 2007 Dynamo paper exposes get(key) and put(key, context, object), and keeps concurrent versions for application reconciliation. That paper is not the present-day DynamoDB product contract.
 
-**Why:** If a product must accept writes even during failures, and every access is by key, this is the simplest model, and it spreads easily over many machines.
+**Why:** Key lookup suits sessions or objects when the key is already known. Secondary searches and transactions vary by product; they are not properties of every key-value system.
 
-**Example:** (assumption) A shopping cart under the key `cart:user-17`: adding an item is one put, reading the cart is one get. Dynamo's paper uses a shopping cart as a leading example.
+**Example:** Store user:17 as an opaque profile value in the paper-style model. Fetching it is simple; listing all users in a city needs another maintained access path.
 
-**Failure:** There is no "find all carts that contain item 9", because the store only knows keys. A question about the inside of values needs a second copy built for it, or a different kind of store. What happens when two writes conflict is covered in Consistency Models, CAP and PACELC.
+Follow-up — What if the value must be queried by several fields? Compare secondary indexes, a separate projection or a different primary model, including synchronization cost.
+
+**Failure:** A huge frequently updated value can become a hot key. Replacing it without a concurrency rule can overwrite another client’s changes.
 
 ## Topic: Wide-column stores (Bigtable and Cassandra)
 
-**Definition:** The Bigtable paper (Google, 2006) describes a sorted map from (row key, column name, timestamp) to a value.
-- Rows are kept in sorted order of the row key. Column names are grouped into column families (a few groups that share access rules).
-- A tablet is a block of neighbouring rows that can be moved to another machine.
-- Data sits in SSTables (files of sorted rows never changed once written). New writes go first to a commit log (a file where each write is noted, so a crash does not lose it) and to a sorted list in memory.
+**Definition:** Wide-column stores arrange data by row or partition keys with ordered columns/rows inside the model’s boundaries. Bigtable uses sorted row ranges called tablets. Cassandra uses a partition key for replica placement and clustering columns for order within a partition.
 
-Apache Cassandra's documentation says it is built from Dynamo's replication ideas and Bigtable's data model. A row is found by its partition key (hashed to place it on machines) and sorted inside the partition by clustering columns.
+**Why:** A query-shaped partition can make a bounded read efficient without a cross-cluster join. The partition must stay within useful size and traffic limits.
 
-**Why:** Sorted rows make a short range read cheap, and keys can be chosen so data read together sits together. This note's reasoning: writes go to a log and memory and files are never changed in place, so writes are cheap, and these stores are often chosen for heavy write loads.
+**Example:** For recent messages, consider a partition by (conversation_id, month) and order by message time plus unique ID. Monthly buckets bound growth, but reading across months needs more than one query. This is a design sketch, not executable CQL.
 
-**Example:** (assumption) Row key `user-17`, column family `orders`, one column per order such as `orders:1001`. "All orders of user 17" reads one row. In Bigtable, every read or write inside one row is atomic (it happens fully or not at all).
+Follow-up — Why does the partition include a time bucket? To bound growth; explain the extra reads at bucket boundaries and how a hot conversation is handled.
 
-**Failure:** Treating it like tables: Cassandra has no joins. A wrong row key turns every query into a scan of many rows.
+**Failure:** One partition per user forever can grow without bound. A partition is served by a replica set, not necessarily exactly one machine.
 
 ## Topic: Document and graph stores
 
-**Definition:** A document store keeps nested records (documents), for example JSON-like objects with lists inside. MongoDB's data-modeling pages say data accessed together should be stored together. A link can be modelled by embedding (putting the related data inside the document) or by referencing (keeping it in another collection, a group of documents like a table, and pointing to it). Schema validation (a rule that every document must have certain fields) can enforce structure.
+**Definition:** A document model stores nested records with embedding or references. A property graph stores nodes, relationships and their properties. Product-level validation, indexes and transaction support must be checked separately.
 
-A graph database such as Neo4j stores nodes (things), relationships (named, directed links between two nodes) and properties (key-value facts on both). Neo4j's documentation says relationships are stored with the nodes they join, so no JOIN is used.
+**Why:** MongoDB’s guidance groups data accessed together. Graph traversal can express connected-data queries naturally, but does not make every relationship query faster than SQL.
 
-**Why:** A document fits one screen's worth of data read in one go. A graph is built for questions about links, such as friends of friends.
+**Example:** Embed a bounded set of shipping addresses commonly read with a customer. Reference an unbounded event history instead. A graph can represent people and FOLLOWS relationships for bounded multi-hop exploration.
 
-**Example:** (assumption) A product page: embed the product details and the five latest reviews in one document, and keep older reviews in a separate collection, as MongoDB's own example does.
+Follow-up — What changes the choice? Expected traversal depth, result size, update patterns, index support and measured query cost.
 
-**Failure:** Embedding everything, then needing a part on its own. Do not say a document or graph store is faster; say what you would measure.
+**Failure:** Flexible documents still need application rules and migration. Unlimited embedding can create oversized hot records; unbounded graph traversal can explore too much.
 
 ## Topic: A globally consistent relational database (Spanner)
 
-**Definition:** Spanner (Google, 2012) keeps data in tables, runs transactions, supports SQL, and copies data to several data centres. Its promise is external consistency: if transaction T1 finishes before T2 starts, T1 gets the smaller commit timestamp. This needs clocks that admit they may be wrong. Google's clock service, TrueTime, returns the time as a range that contains the true time; the paper says the uncertainty is generally below 10 ms. Spanner waits until the range is narrow.
+**Definition:** Spanner is a distributed relational database. Its serializable read-write transactions provide external consistency: transaction ordering respects real-time completion. TrueTime represents clock uncertainty as an interval.
 
-**Why:** Some products need tables, transactions and the latest answer across continents; the paper says users found Bigtable hard to use for that.
+**Why:** Global correctness is not achieved by assuming perfectly synchronized clocks. Replication protocols and transaction rules still do the coordination.
 
-**Example:** The paper says most applications would copy data over 3 to 5 data centres in one region; its first user, F1, used five copies across the United States.
+**Example:** Commit wait delays visibility until TrueTime can establish that the chosen commit timestamp is in the past. It does not wait for the uncertainty interval to shrink to zero.
 
-**Failure:** Saying it "has no trade-off". It buys correctness with waiting and with special clocks. The paper is from 2012 and describes Google's system.
+Follow-up — When would you justify it? State the cross-region data rules and availability needs, then compare latency, cost and operational alternatives.
+
+**Failure:** Different transaction/read options have different guarantees. Network distance and coordination still cost time; a global database is not a default requirement for a small application.
 
 ## Topic: Design the tables for the queries
 
-**Definition:** Denormalisation means storing the same fact in more than one place so each query reads one place. Cassandra's documentation says to list the queries first, make a table for each, accept duplicated data, and expect no joins, no foreign keys (a column that points to a row in another table), no cascading deletes (deleting a row also deletes the rows that point to it) and a fixed sort order.
+**Definition:** Schema and index design start from important queries and invariants. An index is an additional access path with storage and write cost; copying data for a query is a maintained projection, not free duplication.
 
-**Why:** A read that gathers pieces from many partitions (slices of the data, each on some machine) is slow. One query on one partition is the cheap case.
+**Why:** A good access path reduces scanned or sorted data. Every extra projection needs an update and repair policy.
 
-**Example:** (example, not run) Query: the 10 latest orders of a user.
-```
-CREATE TABLE orders_by_user (
-  user_id int, placed_at timestamp, order_id int, total int,
-  PRIMARY KEY (user_id, placed_at, order_id)
-) WITH CLUSTERING ORDER BY (placed_at DESC, order_id DESC);
-SELECT * FROM orders_by_user WHERE user_id = 17 LIMIT 10;
-```
-`user_id` picks the machine; `placed_at` sorts the rows inside it, newest first; so the SELECT reads the first 10 rows of one partition. `order_id` is in the key so two orders at the same time do not replace each other. "Orders by day" would need a second table.
+**Example:** For a customer’s latest orders, an ordered index on (customer_id, created_at, id) can support filtering and a stable order. Assumption: one billion 200-byte rows plus a fictional 16-byte index entry per row require 200 GB + 16 GB = 216 GB, before real engine overhead.
 
-**Failure:** What Cassandra's documentation warns against: designing tables before the queries, normalising (storing each fact only once) and expecting joins, relying on foreign keys, and expecting to sort by any column. The application must keep every copy in step.
+Follow-up — What if the query changes to all customers’ latest orders? The old leading customer key may no longer provide the required access path.
+
+**Failure:** A column list alone is not a performance proof. Check actual plans, selectivity, tie-breaking, write cost and growth using representative data.
+
+## Topic: Schema changes and safe migration
+
+**Definition:** A schema migration changes the stored shape while software may still be running. Expand–migrate–contract first adds a compatible shape, then moves and validates data, and only later removes the old shape.
+
+**Why:** Old and new application versions can overlap during deployment. A destructive rename or long locking change can break working requests and make rollback impossible.
+
+**Example:** Add a nullable display_name column; release readers that tolerate it being absent; write compatible values; backfill bounded batches; verify results; switch reads; remove the old field only after old readers and the rollback window are gone.
+
+Follow-up — How do you know it is safe to contract? Check data completeness, constraints, old-version traffic and rollback needs, rather than using a calendar date alone.
+
+Practice ladder — Choose a store for the stated queries and constraints. Trace the field migration. For a 2–4 YOE follow-up, pause the backfill, change a row and explain safe retry and rollback.
+
+**Failure:** Database DDL can take locks. Test the exact engine/version and table size; adding a field is not universally instant. A failed backfill must be restartable without overwriting newer user changes.
 
 ## Questions
 
-### How do you choose a database for a new system?
+### When add a second store?
 
-I list five things: the shape of the data, the exact reads and writes, reads per write, how fresh reads must be, and the size. Tables and SQL when questions vary and transactions matter. Key-value when every access is by key. Wide-column when I can design rows around the queries. Document when a page reads one nested record. Graph when the questions are about links.
+Only for an unmet access need with an explicit synchronization and failure plan.
 
-### What does Dynamo give up to always accept writes?
+### Can a database transaction include charging an outside payment provider?
 
-It gives up one agreed version at write time. Replicas may hold different versions, and the conflict is settled at read time, by a simple rule or by the application.
+Not automatically. Use a defined cross-system workflow and deduplicate retries.
 
-### When would you use Spanner-style storage?
+### What if the value must be queried by several fields?
 
-When the product needs SQL tables, transactions and the latest answer across regions. The cost: waiting out clock uncertainty and copying data between distant data centres.
+Compare secondary indexes, a separate projection or a different primary model, including synchronization cost.
+
+### Why does the partition include a time bucket?
+
+To bound growth; explain the extra reads at bucket boundaries and how a hot conversation is handled.
 
 ## Mistakes
 
-- Choosing the product before the access patterns.
-- Using a wide-column store like tables, with joins and foreign keys.
-- Believing a key-value store can search by anything inside the value.
+- Naming a component without explaining the request path, data rule and trade-off it supports.
+- Treating an example, product setting or simplified model as a universal correctness or performance guarantee.
+- Ignoring retries, stale state or the recovery boundary when a dependency or release fails.
 
 ## Quiz
 
@@ -133,14 +147,14 @@ When the product needs SQL tables, transactions and the latest answer across reg
 
 Explanation: Dynamo's interface is get and put on keys; the value is opaque to the store.
 
-### Why does Cassandra's documentation recommend one table per query?
+### Why is a bounded query-shaped partition useful in the Cassandra-style example?
 
 - [ ] Because joins are faster than in SQL
 - [ ] Because tables take no disk space
 - [x] Because there are no joins, and a read of one partition is the cheap case
 - [ ] Because sorting is done by the client
 
-Explanation: Cassandra has no joins, so each query gets a table that already holds what it needs.
+Explanation: The partition provides the data/order needed for that access pattern. Its size, skew and replica placement still need limits.
 
 ### In the made-up example, 1 billion rows of 200 bytes plus a 16 byte index per row is how much in all?
 
@@ -167,22 +181,102 @@ Explanation: The official pages say so, using embedding or references.
 - [ ] No transactions at all
 - [ ] Consistency only inside one data centre
 
-Explanation: TrueTime exposes clock uncertainty so Spanner can wait it out.
+Explanation: Spanner’s serializable read-write transactions use TrueTime and coordination for external consistency; other read/transaction options have their own guarantees.
 
 ## Diagram
 
 ```json
-{ "kind": "layers", "caption": "A decision ladder, read from the top. Start with the questions and let each answer narrow the kind of store: first the shape of the data, then the exact reads and writes, then how fresh a read must be, then the size, and only last a product name.", "layers": [{ "label": "1. Shape of the data: rows with links, one blob per key, nested record, or web of links?" }, { "label": "2. Exact reads and writes: by key, by range, by many fields, by walking links?" }, { "label": "3. Read to write ratio and how fresh a read must be" }, { "label": "4. Size and request rate (do the numbers first)" }, { "label": "5. Pick the kind of store, then a product, and name what you give up" }] }
+{
+  "kind": "layers",
+  "caption": "A decision ladder, read from the top. Start with the questions and let each answer narrow the kind of store: first the shape of the data, then the exact reads and writes, then how fresh a read must be, then the size, and only last a product name.",
+  "layers": [
+    {
+      "label": "1. Shape of the data: rows with links, one blob per key, nested record, or web of links?"
+    },
+    {
+      "label": "2. Exact reads and writes: by key, by range, by many fields, by walking links?"
+    },
+    {
+      "label": "3. Read to write ratio and how fresh a read must be"
+    },
+    {
+      "label": "4. Size and request rate (do the numbers first)"
+    },
+    {
+      "label": "5. Pick the kind of store, then a product, and name what you give up"
+    }
+  ]
+}
 ```
 
 ## Diagram
 
 ```json
-{ "kind": "graph", "caption": "One user's data placed two ways. In relational tables (top box) the app asks the orders table by user id (1) and joins the items table (2): the data is split into pieces and joined when asked. In a key-value store (bottom box) the same user's data is one value under one key and a single get (1) returns it, but the store cannot answer questions about the inside of values.",
-  "groups": [{ "id": "t", "label": "Relational tables" }, { "id": "k", "label": "Key-value store" }],
-  "nodes": [ { "id": "app", "label": "App", "x": 8, "y": 50, "shape": "client" },
-             { "id": "o", "label": "Orders table", "x": 45, "y": 14, "shape": "database", "group": "t" },
-             { "id": "i", "label": "Items table", "x": 80, "y": 14, "shape": "database", "group": "t" },
-             { "id": "kv", "label": "user:17 = one value", "x": 55, "y": 80, "shape": "database", "group": "k" } ],
-  "edges": [ { "from": "app", "to": "o", "step": 1, "label": "by user id" }, { "from": "o", "to": "i", "step": 2, "label": "join" }, { "from": "app", "to": "kv", "step": 1, "label": "get" } ] }
+{
+  "kind": "graph",
+  "caption": "Two assumed data models: normalized order/item tables can be joined; an opaque key-value model returns one value by key. Real products may add secondary indexes or queries, so this drawing is not a limit on every key-value database.",
+  "groups": [
+    {
+      "id": "t",
+      "label": "Relational tables"
+    },
+    {
+      "id": "k",
+      "label": "Key-value store"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "app",
+      "label": "App",
+      "x": 8,
+      "y": 50,
+      "shape": "client"
+    },
+    {
+      "id": "o",
+      "label": "Orders table",
+      "x": 45,
+      "y": 14,
+      "shape": "database",
+      "group": "t"
+    },
+    {
+      "id": "i",
+      "label": "Items table",
+      "x": 80,
+      "y": 14,
+      "shape": "database",
+      "group": "t"
+    },
+    {
+      "id": "kv",
+      "label": "user:17 = one value",
+      "x": 55,
+      "y": 80,
+      "shape": "database",
+      "group": "k"
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "o",
+      "step": 1,
+      "label": "by user id"
+    },
+    {
+      "from": "o",
+      "to": "i",
+      "step": 2,
+      "label": "join"
+    },
+    {
+      "from": "app",
+      "to": "kv",
+      "step": 1,
+      "label": "get"
+    }
+  ]
+}
 ```
