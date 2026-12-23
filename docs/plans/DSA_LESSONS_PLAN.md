@@ -1,3 +1,126 @@
+# DSA thinking and practice — Phase 4
+
+23 December 2026. **Direction agreed with the owner; implementation breakdown proposed for review. Implementation has not started.** Java first, simple English, placement learners and 0–4 YOE, free operation. MAANG-level preparation is the minimum quality ambition, not a readiness certificate or hiring guarantee.
+
+This plan supersedes the fixed 34-lesson/70,000-word proposal. Keep the existing filename for link compatibility. The older proposal is retained below as history; its subject, schema, timings, diagram and wave assumptions are not implementation instructions.
+
+## 1. Purpose and boundaries
+
+Help a learner understand an unfamiliar problem, form an approach, explain why it works, implement it, test it and adapt it. Pattern recognition is one part of that process. Provide concise thinking guides and active practice rather than another lecture/video library or a complete editorial for every sheet problem.
+
+Preserve all five sheets, existing sheet/topic/problem identities, normalized-link semantics, saved progress and the 13 current DSA roadmap step IDs. Do not add a sixth sheet or merge cross-site problems by title. Refresh current counts before any mapping decision; November inventories are historical. Fix confirmed sheet defects with provenance and compatibility checks, without deleting deliberate practice repetitions.
+
+Reuse existing components, content conventions, typed references and evidence contracts where they fit. Do not force this experience into the old CS Notes shape or create a parallel learning platform. Route/schema choices are implementation decisions in 4.1 after the audit, with the smallest required extension and clear module ownership.
+
+Research: [learner feedback and competitive findings](../research/DSA_THINKING_USER_RESEARCH.md), [primary learning evidence](../research/DSA_LEARNING_EVIDENCE.md). Pattern thinking is already offered elsewhere. Differentiate through verified explanations, useful practice and integration; do not claim an unoccupied market or measured learning gains.
+
+## 2. Learner experience
+
+A learner opens a guide independently or from a relevant sheet/roadmap. A short prerequisite check or self-selection helps them choose supported learning versus independent practice; experienced users can skip elementary help.
+
+The guide compares plausible approaches, explains their assumptions, works through a small example, then asks the learner to supply a missing decision. It leads to existing practice problems and a fresh variation. Labels and hints can be revealed during learning; independent checks hide the intended pattern. Learners may consult necessary prerequisites rather than being forced through every guide.
+
+When stuck, offer an optional small selection: understanding / first approach / improvement / reasoning / implementation / testing / explanation. Use that report to offer appropriate authored help. Do not infer a psychological diagnosis or mastery from clicks, elapsed time or an AI judgment.
+
+Hints progress from clarification to observation, representation, approach, trace and code when necessary. Do not prohibit explanations or demand a universal waiting time. After substantial help, offer reconstruction and a different task; do not relabel the supported attempt as independent.
+
+### Topic-to-pattern mapping
+
+**Owner-approved requirement:** provide both “I am studying this topic; which approaches should I consider?” and “I am learning this pattern; where else does it apply?” The relationship is many-to-many. A topic or keyword suggests candidates, never guarantees one answer. Build concise reasoning guides and practice, **no full DSA lectures**.
+
+Initial coverage map, to reconcile with existing sheet/roadmap IDs in 4.0:
+
+| Topic/context | Candidate pattern families |
+|---|---|
+| Arrays and strings | Opposite-end/read-write pointers, fixed/variable windows, hashing, prefix sums, sorting/selection, binary search; greedy or DP where justified |
+| Linked lists | Fast/slow pointers, reversal, merging and pointer bookkeeping |
+| Trees and BSTs | DFS/BFS, subtree summaries, path/backtracking reasoning and ordered BST navigation |
+| Graphs and grids | BFS/DFS, multi-source/state-space traversal, topological ordering, union-find, suitable shortest-path/MST methods; DP for appropriate dependencies |
+| Intervals and events | Sorting/merging, greedy selection, sweep-line reasoning and heaps |
+| Streams and ranked candidates | Bounded heaps, two heaps, frequency maps and selection alternatives |
+| Dictionaries and prefix queries | Tries, hashing or simpler scans according to the actual operations |
+| Counting, choices and optimization | Backtracking, memoization/DP or a justified greedy rule; compare alternatives |
+| Range queries and updates | Prefix/difference approaches; appropriately scoped Fenwick/segment-tree references |
+| Bit/state representations | Masks, parity/XOR reasoning and enumeration where their assumptions fit |
+
+These are planned coverage associations, not executable routing rules or assertions that every listed approach fits every problem. Final technical examples need their own sources, assumptions and verification.
+
+Every pattern guide and relevant topic association must explain:
+
+1. **When to use it:** the useful structure, required conditions, constraints and plausible alternatives.
+2. **How to think:** a manual example, baseline where useful, the information to retain, and the decisions/updates to derive.
+3. **Why it works:** the state meaning or invariant, safe elimination/transition reasoning, termination and complexity.
+4. **When it fails:** a concrete counterexample, broken assumption, implementation trap and what to reconsider.
+5. **Where to practise:** existing sheet/topic references, an independent task and a changed/unlabeled variation.
+
+For example, an array guide should distinguish inward pair-search pointers, read/write pointers and windows rather than treating them as one template. A tree guide can lead to DFS or BFS without insisting that every level-related problem has only one valid implementation. Each association points to shared pattern content; do not duplicate a guide, completion record or scheduled task merely because it appears under several topics.
+
+Topic browsing may expose pattern labels during learning. Independent checks must hide those labels, breadcrumb clues and mapping-derived answer hints until reveal, and record any assistance honestly. Readers can open prerequisite references without being forced through lectures.
+
+## 3. Guide and practice contract
+
+Every covered family needs the following, spread across short sections rather than one mandatory long worksheet:
+
+- A plain-language goal, prerequisites and useful structural clues.
+- At least one fully reasoned worked example using original wording and verified Java where code is shown.
+- A direct baseline, an optimization decision and its time/space costs where applicable. Do not invent a redundant brute-force ritual for every task.
+- The needed state or invariant, why updates are valid and how the method terminates.
+- Preconditions and a concrete wrong approach/counterexample. Distinguish disproving a proposal from proving it correct.
+- A partial-completion exercise and an independent task, with valid alternatives accepted in the rubric.
+- A fresh unlabeled variation and a changed condition that tests applicability. Difficulty and topic labels must not leak the answer.
+- Original graduated hints, a trace, common implementation traps and boundary tests.
+- Links into existing sheets/roadmaps and a small prerequisite resource where needed.
+
+A pattern MCQ records recognition only. A self-reported external solve remains self-reported. A locally verified authored example is not verification of a learner's code. No percentage of MAANG readiness is generated.
+
+## 4. Subphases and exit checks
+
+| Slice | Work | Exit evidence |
+|---|---|---|
+| **4.0 Baseline, sheet audit and mapping** | Audit the five sheets, identities, sync/progress, source/link issues and learning order. Create the bidirectional topic/pattern coverage map using existing resource IDs; distinguish confirmed defects from proposals. | Current inventory and coverage table; no guessed cross-site merges, silent exclusions or progress migration. Every association has a planned guide/practice destination and prerequisite. |
+| **4.1 Shared guide and practice experience** | Build the minimal format, topic/pattern navigation, reasoning fields, worked traces, progressive hints, prerequisite links and learning/independent modes. Reuse existing components and module boundaries. | A complete development fixture verifies the reusable path; continue full-scope authoring without a separate pilot pause. Mobile/keyboard/loading/error checks; labels do not leak into independent checks. No full lectures, required AI or hosted runner. |
+| **4.2 Linear, search and ordering reasoning** | Author arrays/strings, hashing, prefix/difference, inward/read-write pointers, fixed/longest/shortest windows, stacks/deques, sorting/selection, binary search boundaries/predicates, intervals/sweep and greedy justification. | For each covered family: when to use, how to derive, why it works, where it fails, verified Java/traces, valid alternatives, independent tasks and changed assumptions. |
+| **4.3 Linked, recursive and graph reasoning** | Author linked-list manipulation, recursion before dependent tree/backtracking tasks, trees/BST, heaps/streams, trie decisions, graph modeling/traversal, multi-source/state-space search, topological ordering, union-find and shortest-path/MST choices. | Pointer/state/undo/termination and tie/boundary cases checked. Connect the same pattern across topics without duplicating content or progress. Prerequisite gaps have short bridges or references. |
+| **4.4 DP, remaining coverage and independent practice** | Teach DP state meaning, choices, transitions, base cases, dependency order and reconstruction; necessary bit/math reasoning. Reconcile advanced coverage. Assemble authored unlabeled mixed sets, partial tasks, invalidating variations, delayed revisits and optional interview rehearsal across all completed families. | Java/reference-result checks and explicit advanced-scope decisions. Distinguish recognition, assistance, independent implementation and transfer; valid alternative approaches accepted. No fixed quota, mandatory timer or automatic mastery diagnosis. |
+| **4.5 Product integration, final verification and release preparation** | Link supported guides/tasks into existing sheets, roadmap resources, search/Knowledge and eligible My Plan flows. Reuse evidence/identity contracts and minimal scheduling support. Reconcile all content/source/rubric/link coverage, responsive behavior and progress compatibility; update docs and release instructions. | Preserve URLs, task keys, saved completions/reviews and Today rules. Verify estimates, Java examples, reference comparisons, relevant mutation checks, full server/client/build/lint/SEO and browser journeys. Rebuild local Knowledge/SEO, verify disposable ingestion/retrieval/replay and record backup/rollback. Live publication/real embeddings remain a separate approved release. |
+
+All subphases are planned as a continuous build. A reusable development example is not a substitute for finishing the full agreed scope. Each later slice can use the earlier working experience; do not write a large disconnected content collection before validating its format.
+
+## 5. Coverage depth and learning order
+
+The family list is a coverage contract, not an arbitrary number of pages or a promise that a fixed taxonomy solves every problem. A family may need multiple compact guides; related families may share an introduction. Refresh the final inventory in 4.0.
+
+Keep foundational mechanisms available without duplicating external courses. Provide a short bridge or reference for language syntax, collections, complexity and recursion. Learners still implement algorithms and practise real problems; external videos are supplementary, not a required paid dependency.
+
+For advanced topics already mentioned in the master scope—such as string matching, Fenwick/segment trees, SCC, 0–1 BFS/Floyd and advanced DP variants—4.0 must record the required prerequisite, target use and proposed depth. Include appropriate recognition/applicability guidance and resource links; a full independent practice treatment requires explicit scope. They are not all labelled “low priority,” omitted without a reason or forced onto a beginner's default path. No employer-frequency claim is added without evidence.
+
+## 6. Assessment and progress limits
+
+Reuse existing evidence dimensions and assistance/provenance meanings. Keep recognition, reasoning, implementation, testing, retention, transfer and communication observations distinct. A learner may select a valid alternative algorithm; grade the stated constraints and correctness, not agreement with a preferred label.
+
+Use explicit answer choices, trace outputs, authored rubrics and self-comparison where they are adequate. Do not automatically grade arbitrary written reasoning as verified, or build an open-ended AI examiner in this phase. Execution remains on established practice platforms or the learner's local Java environment; do not add an untrusted-code runner. Full adaptive assessment/skill-graph and scheduling intelligence retain their later-phase contracts.
+
+No new mandatory dashboard or additional Start button on My Plan Today. Finished history remains readable and unchanged. Existing external solves are not upgraded to verified evidence without a trustworthy integration.
+
+## 7. Engineering, content quality and cost
+
+Keep routes, validators, controllers, services, models and presentation separate. Prefer existing packages/components; add a dependency only for a demonstrated need. Keep Java examples in a supported, pinned version and verify code with compiler/runtime tests. Validate source claims, applicability and complexity; use small brute-force/reference comparisons and counterexamples where meaningful. Use original examples rather than copying supplied PDFs, code or proprietary problem statements.
+
+Use free static/authored content, existing backend/Atlas and local verification. No required paid AI call, new hosting tier, paid editorial or live code runner. Provider rate limits and unavailable links are explicit constraints, not successful checks. Compile affected examples and run focused checks per batch. Run full server/client/build/lint checks at integration and after shared-runtime changes or failures justify them—not after every wording edit.
+
+Do not promise a fixed completion time before 4.0/4.1 establish the real guide/exercise count and authoring throughput. Track completed slices and remaining work in the existing build checklist and project status; record actual verification in TESTING.md. Publication and matching real embeddings require the existing explicit release process.
+
+## 8. Dependencies and plan authority
+
+This is the current Phase 4 teaching proposal. [Master module scope](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#dsa-phase-4) and [master roadmap](../../direction/whole/PREPSTACK_MASTER_ROADMAP.md) should link here. [Problem catalog plan](DSA_PROBLEMS_PLAN.md) remains a separately evaluated compatibility workstream; do not perform its proposed migration simply because this guide module is starting. [Depth-level plan](MY_PLAN_DEPTH_LEVELS_PLAN.md) must no longer assume a new DSA Notes subject, 34 lessons or fixed reading time. A “From the basics” option is offered only for actually published/supported scope and cannot claim complete lecture coverage.
+
+The [assessment companion](../../direction/module/PREPSTACK_PRACTICE_SKILL_ASSESSMENT_MASTER_PLAN.md) supplies evidence/privacy principles; it does not authorize implementing all future assessment features inside Phase 4.
+
+## Historical proposal — superseded
+
+<details>
+<summary>November 2026 lesson-library proposal, retained for traceability</summary>
+
 # DSA pattern lessons
 
 Written 15 Nov 2026. Status: **planned, awaiting approval to start Phase 4** in the [master roadmap](../../direction/whole/PREPSTACK_MASTER_ROADMAP.md). The 34 lessons are the full coverage target. Publish them in verified waves. The planner offers "From the basics" only for the published scope. Content plan. The code side of "From the basics" is in `docs/plans/MY_PLAN_DEPTH_LEVELS_PLAN.md`.
@@ -147,3 +270,5 @@ Estimate the full delivery from measured authoring, execution, and review time a
 - No change to the problem sheets themselves.
 - No C++ or Python examples in version 1.
 - No per-problem solutions or editorials in this plan (the lessons teach patterns; the sheets hold the problems).
+
+</details>

@@ -1,3 +1,9 @@
+## Phase 4 planning revision
+
+Owner follow-up: added explicit bidirectional topic-to-pattern mapping with when to use, how to think, why it works, failure cases and practice references. Consolidated the scope into exactly six subphases, 4.0–4.5, without removing coverage. Synchronized the master roadmap, module/depth/catalog plans, checklist, status and handoff. Documentation-only links/anchors, whitespace, phase counts and numbering checked; no application suite, seed or embedding run.
+
+23 December 2026. Planning-only changes: revised the existing DSA teaching plan around thinking/practice, retained the November proposal as superseded history, synchronized the master roadmap/module scope, build checklist, problem-catalog scope and proposed My Plan depth assumptions. Added links to the learner-research and primary-evidence records. No application/content implementation, ID migration, schema, dependency, seed or embedding changed. Local Markdown links/anchors, whitespace and diff scope checked. Application suites/build/lint were not rerun for documentation-only changes. Proposed implementation order is 4.0–4.7; no implementation slice started.
+
 ## Phase 3.7 final subject integration
 
 **Teacher content review, 23 December 2026:** the owner confirms review of every note in the latest local Phase 3 material. Recorded without the reviewer’s identity at the owner’s request; [review scope and limits](docs/content/source-notes/phase3-integration.md#owner-confirmed-teacher-content-review). Live publication remains separate.

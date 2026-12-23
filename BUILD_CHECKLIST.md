@@ -17,7 +17,8 @@
 - [x] Complete Phase 3.5 foundations for 0–4 YOE: 11 lessons / 77 topics, six authorized additions, 11 worked cases, scoped calculations/crash models, preservation and Knowledge/browser/regression checks. [Verification](TESTING.md#phase-35-system-design-foundations). Human review/publication remain pending.
 - [x] Complete Phase 3.6 case-study technical self-check: all 12 cases / 84 topics, 12 worked scenarios and practice ladders, source/depth research, exact PostgreSQL booking fixture/concurrency, 800 fresh model workloads, preserved identities and Knowledge/browser/regression checks. [Verification](TESTING.md#phase-36-system-design-case-studies). Independent review/publication remain pending.
 - [x] Complete [Phase 3.7 final integration](TESTING.md#phase-37-final-subject-integration): all five subjects, prerequisite order, 467 topic/666 Knowledge mappings, cross-subject boundaries, 66 responsive lesson/quiz journeys and saved-history compatibility. Corrected two wording gaps; local Knowledge sync verified. Independent review, CONTENT-001 review and approved live publication remain held.
-- [ ] **Next decision** — plan Phase 4 Java-first DSA from the approved [module scope](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#dsa-phase-4). No Phase 4 implementation has started. The isolated Linux VM is retained; MySQL execution remains unverified.
+- [x] Revise the Phase 4 teaching direction around topic-to-pattern mapping, when/how/why/failure reasoning and independent practice, without full lectures; replace the fixed lesson-library target with a [proposed 4.0–4.5 sequence](docs/plans/DSA_LESSONS_PLAN.md#4-subphases-and-exit-checks).
+- [ ] **Next decision** — review the breakdown and authorize 4.0 baseline/coverage audit. No Phase 4 implementation has started. The isolated Linux VM is retained; MySQL execution remains unverified.
 - [ ] **Each subject release:** after technical verification rebuild Knowledge/SEO artifacts; after required review and release approval, seed notes and incrementally re-seed Knowledge, then check corpus/cache version and retrieval. DBMS, OS, CN, Java OOP and all HLD foundations/cases manifest/disposable ingestion checks are complete; the current manifest has 666 chunks. Live re-seeding remains pending approved publication.
 - [ ] **Deferred by owner** — Resume live auth and My Plan checks when the Render backend is available, expected 1 January 2027. Confirm deployed revisions, production backup readiness and provider allowances, then start the two-week learner pilot. See the [deferred checks](docs/research/PHASE_0_BASELINE.md#deferred-operational-checks).
 
@@ -70,6 +71,8 @@ Decided 16 Nov: when a waiting task is bigger than the day, Today shows the smal
 - [x] 2.1 A random-walk test through the API: ticks, reviews, skips, moves, pause and resume, report imports, substitutes; no 500 answers and the plan rules hold after every step. Implemented 23 Nov 2026 in the existing `plan-api.test.js`: 314 requests across four seeded personas, with assertions after each action. Caught and fixed completed split parts being skipped along with the unfinished remainder.
 
 ## 3. DSA pattern lessons (master roadmap Phase 4, scheduled with owner approval)
+
+**Superseded planning checklist:** follow the [current thinking/practice proposal](docs/plans/DSA_LESSONS_PLAN.md), not the historical lesson waves below.
 
 - [ ] 3.1 Phase 0: decisions recorded; sources of wave 1 read and logged, terms of use recorded
 - [ ] 3.2 Phase 1: the `dsa` subject in the loader, validator, seed and notes pages; the `trace` diagram; links to sheet topics; the sample lesson (two pointers) end to end

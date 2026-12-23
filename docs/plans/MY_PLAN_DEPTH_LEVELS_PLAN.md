@@ -1,5 +1,7 @@
 # My plan: depth levels per subject
 
+**Phase 4 mapping contract:** use the [shared topic/pattern map](DSA_LESSONS_PLAN.md#topic-to-pattern-mapping) only for supported guide/practice references. One pattern can appear under several topics; reuse its content identity and avoid duplicate scheduling/completion records. Associations are learning aids, not automatic mastery or prerequisite conclusions. Keep the six-subphase teaching scope and no-full-lectures boundary.
+
 Written 15 Nov 2026. Status: **decided to build** (owner, 15 Nov 2026); not started. Phase E of `docs/plans/MY_PLAN_COVERAGE_PLAN.md`.
 Why: Planly asks a level for every subject ("start from zero", "foundations", "pattern mastery", "quick revision" for DSA; "learn in depth" or "interview preparation" for OOPs, DBMS, OS and CN). My plan today plans every subject the same way for everybody. A student who knows DBMS well and only wants a recap, and a student who is new to it, should get different plans from the same hours.
 
@@ -12,7 +14,7 @@ Why: Planly asks a level for every subject ("start from zero", "foundations", "p
 | CS subject: **Full** (default) | "Full sections: read every part" | Today's behaviour. Each section is planned as 3 times its reading time plus the 5-question quiz |
 | CS subject: **Deep dive** | "Deep dive: the full sections plus the advanced ones" | Everything in Full, plus the extra advanced sections of that subject (section 2.4), each planned like a normal section. Offered for a subject only once its deep-dive sections exist |
 | CS subject: **Quick recap** | "Quick recap: key ideas, interview questions and the quiz" | A shorter version of each section (overview, definitions, why it matters, interview questions, common mistakes) plus the quiz. About 40% less time per section |
-| DSA: **From the basics** | "From the basics: read the pattern lesson first, then practise" | Before each group of topics, the matching DSA pattern lessons (planned in `docs/plans/DSA_LESSONS_PLAN.md`) are planned like notes sections, then the problems. Offered once the first lessons exist |
+| DSA: **From the basics** | Supported thinking/practice guides and prerequisite resources before related problems | Proposed; offer only for actually published scope, without claiming a complete DSA lecture curriculum |
 | DSA: **Standard** (default) | "Standard: the sheet as it is" | Today's behaviour |
 | DSA: **Quick revision** | "Quick revision: the main problems of each topic" | A smaller set per topic group: easier problems first, about 40% of each group, at least 2 problems |
 
@@ -47,7 +49,7 @@ So no new writing is needed for version 1 of the recap, and no reseeding: the re
 - Version 2 (optional, after the owner reads the recap view on real sections): an authored `**Recap:**` line per topic in the Markdown, written from the section's own text, to replace the dropped examples where the recap reads too thin (OOP code examples are the likely case). It is a content job (64 sections), so it is a separate phase.
 
 ### 2.3 DSA: what already exists
-- **From the basics** uses the DSA pattern lessons (a new notes subject, `dsa`, planned in `docs/plans/DSA_LESSONS_PLAN.md`: about 34 lessons of about 35 planned minutes each, 13 steps that are the `step` ids of the plan catalog). Each lesson links to its steps through the existing `roadmapSteps` and `sheetTopics` header fields. The plan places a step's lessons before the first problem of that step's topics, as ordinary notes items (quiz, review ladder and recap view work as for every other subject). About 20 hours in total for all 34 lessons, instead of the 375 hours of learning time that the roadmap steps list. The roadmap step stays as the "go deeper" link with its resources; its hours are not scheduled.
+- **From the basics** now follows the [DSA thinking/practice proposal](DSA_LESSONS_PLAN.md). Its supported guides and prerequisite links may precede related problem practice through a minimal compatible adapter. The old assumptions of a new DSA Notes subject, 34 lessons, 35 minutes each and 20 hours total are superseded. Use verified content mappings and observed estimates; preserve saved tasks/history and expose the option only for published supported scope. Full adaptive depth behavior remains this separate plan, not automatically part of Phase 4.
 - **Quick revision** uses a rule, since the sheets have no "must-do" mark: per topic group, keep the non-Hard problems in sheet order up to 40% of the group (at least 2, never more than the group). Version 2: a curated `mustDo` flag per problem in the shared problem file planned in `docs/plans/DSA_PROBLEMS_PLAN.md`.
 - **Standard** is today.
 
@@ -134,7 +136,7 @@ Input: `levels` = `{ dsa: 'basics' | 'standard' | 'revision', os: 'full' | 'reca
 | 5b | Server and client: the `tier: deep` header field, the loader, the validator, the notes page ("Deep dive" badge), and the `deep` level in the generator | Deep-dive sections can be added one at a time with no other code change | 1.5 days |
 | 6 | Tests across all of it | Section 7 | 2 days |
 | 7 | Docs and close-out | README, TESTING, PROJECT_STATUS, HANDOFF, `MY_PLAN_PLAN.md` decisions; owner's `git add` and commit commands | 0.5 day |
-| 8 (content) | DSA pattern lessons: its own plan, `docs/plans/DSA_LESSONS_PLAN.md` (about 34 lessons) | The "From the basics" level for DSA depends on the first wave | see that plan |
+| 8 (content) | DSA thinking/practice: [current plan](DSA_LESSONS_PLAN.md), supported scope established by the Phase 4 audit | The "From the basics" option depends on verified published guide/prerequisite mappings | see that plan |
 | 9 (content) | The 26 deep-dive sections of section 2.4, and the question banks | Each reviewed like every other section; priority 1 first | about 5 to 6 weeks |
 | 10 (content) | Authored `**Recap:**` lines and curated `mustDo` problems | Content jobs; each reviewed by the owner | not sized |
 

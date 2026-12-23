@@ -1,3 +1,7 @@
+**Topic/pattern mapping:** the [Phase 4 teaching map](DSA_LESSONS_PLAN.md#topic-to-pattern-mapping) links existing sheet/topic/problem references to shared thinking guides. A teaching association does not merge problem identities, alter sheet membership or prove that a pattern applies to every problem in a topic.
+
+**23 December 2026:** teaching scope follows the [thinking/practice plan](DSA_LESSONS_PLAN.md). This catalog proposal is not authority to migrate IDs, merge cross-site titles or remove sheet entries. Phase 4.0 first reconciles these historical assumptions with current code; undertake any necessary migration only with a compatible reviewed contract.
+
 Status: planned within Phase 4 of the [master roadmap](../../direction/whole/PREPSTACK_MASTER_ROADMAP.md). Start with a read-only catalog pass after the relevant Phase 2 contracts are ready. The November inventory below is historical. Refresh the counts before choosing IDs or estimating the migration.
 
 # DSA problems: one file of problems, many sheets

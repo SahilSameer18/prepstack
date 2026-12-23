@@ -1,5 +1,7 @@
 # PrepStack project status
 
+**Phase 4 direction revised, 23 December 2026:** owner agreed to DSA thinking and practice instead of a duplicate lesson/lecture library. The [current proposal](docs/plans/DSA_LESSONS_PLAN.md) defines exactly six subphases (4.0–4.5), bidirectional topic/pattern mapping, when/how/why/failure guidance, research references, progress protection and verification. No full DSA lectures. The fixed 34-lesson target and dependent scheduling assumptions are superseded. No Phase 4 implementation has started; the breakdown is ready for owner review.
+
 **Teacher content review, 23 December 2026:** the owner confirms review of every note in the latest local Phase 3 material. Recorded without the reviewer’s identity at the owner’s request; [review scope and limits](docs/content/source-notes/phase3-integration.md#owner-confirmed-teacher-content-review). Live publication remains separate.
 
 
