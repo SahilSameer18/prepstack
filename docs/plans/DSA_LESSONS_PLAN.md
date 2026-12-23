@@ -1,6 +1,8 @@
 # DSA thinking and practice — Phase 4
 
-23 December 2026. **Direction agreed with the owner; implementation breakdown proposed for review. Implementation has not started.** Java first, simple English, placement learners and 0–4 YOE, free operation. MAANG-level preparation is the minimum quality ambition, not a readiness certificate or hiring guarantee.
+23 December 2026. **Phase 4.0 completed locally; 4.1 is next.** Java first, simple English, placement learners and 0–4 YOE, free operation. MAANG-level preparation is the minimum quality ambition, not a readiness certificate or hiring guarantee.
+
+[Phase 4.0 audit and mapping](../content/dsa/README.md): all five sheets / 87 topic sections; 211 candidate associations / 35 proposed shared guide destinations. Source-data hashes and permanent checks preserve progress identities. Guide briefs stay planning-only; full technical examples and publication checks follow in their authoring slices. Use simple wording and explain technical terms at first use.
 
 This plan supersedes the fixed 34-lesson/70,000-word proposal. Keep the existing filename for link compatibility. The older proposal is retained below as history; its subject, schema, timings, diagram and wave assumptions are not implementation instructions.
 

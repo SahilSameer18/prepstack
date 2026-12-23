@@ -1,0 +1,1729 @@
+{
+  "sheets": [
+    {
+      "slug": "blind-75",
+      "entries": 75,
+      "uniqueProblems": 75,
+      "topics": [
+        "arrays-hashing",
+        "two-pointers",
+        "sliding-window",
+        "stack",
+        "binary-search",
+        "linked-list",
+        "trees",
+        "heap-priority-queue",
+        "backtracking",
+        "trie",
+        "graph",
+        "dynamic-programming",
+        "2-d-dynamic-programming",
+        "greedy",
+        "intervals",
+        "math-geometry",
+        "bit-manipulation"
+      ],
+      "dataHash": "db110ce5d8a6c5d72e31ac4b905748f424581351c0cad6618f4d674bcbe7d161",
+      "levels": {
+        "Easy": 19,
+        "Medium": 49,
+        "Hard": 7
+      },
+      "videos": 68,
+      "articles": 48,
+      "hosts": {
+        "leetcode.com": 75
+      },
+      "repeatedProblems": [],
+      "issues": []
+    },
+    {
+      "slug": "neetcode-150",
+      "entries": 150,
+      "uniqueProblems": 150,
+      "topics": [
+        "arrays-hashing",
+        "two-pointers",
+        "sliding-window",
+        "stack",
+        "binary-search",
+        "linked-list",
+        "trees",
+        "heap-priority-queue",
+        "backtracking",
+        "trie",
+        "graph",
+        "advanced-graphs",
+        "1d-dynamic-programming",
+        "2d-dynamic-programming",
+        "greedy",
+        "intervals",
+        "math-geometry",
+        "bit-manipulation"
+      ],
+      "dataHash": "afc1025ce13d49530354cd22320fc1abb507e8cf8bf14dfeb452eedb2b380442",
+      "levels": {
+        "Easy": 28,
+        "Medium": 101,
+        "Hard": 21
+      },
+      "videos": 140,
+      "articles": 80,
+      "hosts": {
+        "leetcode.com": 150
+      },
+      "repeatedProblems": [],
+      "issues": []
+    },
+    {
+      "slug": "striver-sde",
+      "entries": 179,
+      "uniqueProblems": 179,
+      "topics": [
+        "arrays",
+        "hashing",
+        "binary-search",
+        "sliding-window-and-two-pointers",
+        "recursion-and-backtracking",
+        "linked-list",
+        "stack-and-queues",
+        "greedy-algorithms",
+        "heaps",
+        "binary-trees",
+        "binary-search-trees",
+        "graphs",
+        "dynamic-programming",
+        "tries",
+        "strings",
+        "bit-manipulation",
+        "mathematics"
+      ],
+      "dataHash": "010ed3e46264e32e066bc89df555ff8fd482e0f559f08216dd3fd3d3f4e7253e",
+      "levels": {
+        "Medium": 154,
+        "Hard": 19,
+        "Easy": 6
+      },
+      "videos": 161,
+      "articles": 142,
+      "hosts": {
+        "takeuforward.org": 179
+      },
+      "repeatedProblems": [],
+      "issues": []
+    },
+    {
+      "slug": "striver-a2z",
+      "entries": 453,
+      "uniqueProblems": 453,
+      "topics": [
+        "beginner-problem",
+        "sorting",
+        "arrays",
+        "hashing",
+        "binary-search",
+        "strings-basic-and-medium",
+        "recursion",
+        "linked-list",
+        "bit-manipulation",
+        "greedy-algorithms",
+        "sliding-window-and-2-pointer",
+        "stack-and-queues",
+        "binary-trees",
+        "binary-search-trees",
+        "heaps",
+        "graph",
+        "dynamic-programming",
+        "tries",
+        "strings-advanced-algo",
+        "maths"
+      ],
+      "dataHash": "ae5b467d193e03701ca819b77b7690eee5f3fe8959b9eb3ca4f154fc7dc78286",
+      "levels": {
+        "Easy": 158,
+        "Medium": 224,
+        "Hard": 71
+      },
+      "videos": 346,
+      "articles": 295,
+      "hosts": {
+        "takeuforward.org": 453
+      },
+      "repeatedProblems": [],
+      "issues": []
+    },
+    {
+      "slug": "love-babbar",
+      "entries": 445,
+      "uniqueProblems": 419,
+      "topics": [
+        "array",
+        "matrix",
+        "string",
+        "searching-sorting",
+        "linked-list",
+        "stacks-queues",
+        "binary-tree",
+        "binary-search-tree",
+        "greedy",
+        "backtracking",
+        "dynamic-programming",
+        "heap",
+        "graph",
+        "trie",
+        "bit-manipulation"
+      ],
+      "dataHash": "8c1f0c2e694fa3fac3e84c3958a3f7140a604102d2e824b3e63f0ea212caf597",
+      "levels": {
+        "Easy": 142,
+        "Medium": 219,
+        "Hard": 84
+      },
+      "videos": 20,
+      "articles": 427,
+      "hosts": {
+        "geeksforgeeks.org": 149,
+        "practice.geeksforgeeks.org": 250,
+        "leetcode.com": 22,
+        "baeldung.com": 2,
+        "programiz.com": 1,
+        "hackerearth.com": 4,
+        "spoj.com": 11,
+        "tutorialspoint.com": 1,
+        "stackoverflow.com": 1,
+        "techiedelight.com": 3,
+        "hackerrank.com": 1
+      },
+      "repeatedProblems": [
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/kadanes-algorithm/0",
+          "entries": [
+            {
+              "topic": "array",
+              "index": 7,
+              "title": "Largest sum contiguous Subarray (Kadane's Algorithm)",
+              "difficulty": "Easy"
+            },
+            {
+              "topic": "array",
+              "index": 12,
+              "title": "Kadane's Algorithm",
+              "difficulty": "Easy"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/minimum-number-of-jumps/0",
+          "entries": [
+            {
+              "topic": "array",
+              "index": 9,
+              "title": "Minimum number of Jumps to reach end of an array",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "dynamic-programming",
+              "index": 28,
+              "title": "Minimum number of jumps to reach end",
+              "difficulty": "Medium"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/merge-two-sorted-arrays5135/1",
+          "entries": [
+            {
+              "topic": "array",
+              "index": 11,
+              "title": "Merge 2 sorted arrays without using extra space",
+              "difficulty": "Hard"
+            },
+            {
+              "topic": "searching-sorting",
+              "index": 13,
+              "title": "Merge 2 sorted arrays",
+              "difficulty": "Hard"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/inversion-of-array/0",
+          "entries": [
+            {
+              "topic": "array",
+              "index": 15,
+              "title": "Count Inversions",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "searching-sorting",
+              "index": 32,
+              "title": "Find the inversion count",
+              "difficulty": "Medium"
+            }
+          ]
+        },
+        {
+          "identity": "https://www.geeksforgeeks.org/maximum-profit-by-buying-and-selling-a-share-at-most-twice",
+          "entries": [
+            {
+              "topic": "array",
+              "index": 25,
+              "title": "Maximum profit by buying and selling a share at most twice",
+              "difficulty": "Hard"
+            },
+            {
+              "topic": "dynamic-programming",
+              "index": 46,
+              "title": "Maximum profit by buying and selling a share at most twice",
+              "difficulty": "Hard"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/chocolate-distribution-problem/0",
+          "entries": [
+            {
+              "topic": "array",
+              "index": 29,
+              "title": "Chocolate Distribution Problem",
+              "difficulty": "Easy"
+            },
+            {
+              "topic": "greedy",
+              "index": 23,
+              "title": "Chocolate Distribution Problem",
+              "difficulty": "Easy"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/longest-repeating-subsequence/0",
+          "entries": [
+            {
+              "topic": "string",
+              "index": 8,
+              "title": "Find Longest Recurring Subsequence in String",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "dynamic-programming",
+              "index": 14,
+              "title": "Longest Repeated Subsequence",
+              "difficulty": "Easy"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/permutations-of-a-given-string/0",
+          "entries": [
+            {
+              "topic": "string",
+              "index": 10,
+              "title": "Print all the permutations of the given string",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "backtracking",
+              "index": 13,
+              "title": "Print all permutations of a string",
+              "difficulty": "Medium"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/word-wrap/0",
+          "entries": [
+            {
+              "topic": "string",
+              "index": 12,
+              "title": "Word Wrap Problem",
+              "difficulty": "Hard"
+            },
+            {
+              "topic": "dynamic-programming",
+              "index": 50,
+              "title": "Word Wrap Problem",
+              "difficulty": "Hard"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/edit-distance3702/1",
+          "entries": [
+            {
+              "topic": "string",
+              "index": 13,
+              "title": "Edit Distance",
+              "difficulty": "Hard"
+            },
+            {
+              "topic": "dynamic-programming",
+              "index": 6,
+              "title": "Edit Distance",
+              "difficulty": "Hard"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/parenthesis-checker/0",
+          "entries": [
+            {
+              "topic": "string",
+              "index": 15,
+              "title": "Balanced Parenthesis problem",
+              "difficulty": "Easy"
+            },
+            {
+              "topic": "stacks-queues",
+              "index": 5,
+              "title": "Check if expression has valid or balanced parentheses",
+              "difficulty": "Easy"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/word-break/0",
+          "entries": [
+            {
+              "topic": "string",
+              "index": 16,
+              "title": "Word Break Problem",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "dynamic-programming",
+              "index": 36,
+              "title": "Word Break Problem",
+              "difficulty": "Medium"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/count-palindromic-subsequences/1",
+          "entries": [
+            {
+              "topic": "string",
+              "index": 21,
+              "title": "Count All Palindromic Subsequences in a given String",
+              "difficulty": "Hard"
+            },
+            {
+              "topic": "dynamic-programming",
+              "index": 40,
+              "title": "Count All Palindromic Subsequences in a given String",
+              "difficulty": "Hard"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/longest-common-subsequence/0",
+          "entries": [
+            {
+              "topic": "string",
+              "index": 30,
+              "title": "Find the longest common subsequence between two strings",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "dynamic-programming",
+              "index": 13,
+              "title": "Longest Common Subsequence",
+              "difficulty": "Medium"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/rearrange-characters/0",
+          "entries": [
+            {
+              "topic": "string",
+              "index": 33,
+              "title": "Rearrange characters in a string such that no two adjacent are same",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "greedy",
+              "index": 33,
+              "title": "Rearrange characters in a string such that no two adjacent are same",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "heap",
+              "index": 16,
+              "title": "Rearrange characters in a string such that no two adjacent are same",
+              "difficulty": "Medium"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/k-anagrams-1/0",
+          "entries": [
+            {
+              "topic": "string",
+              "index": 35,
+              "title": "Given a sequence of words, print all anagrams together",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "trie",
+              "index": 3,
+              "title": "Given a sequence of words, print all anagrams together",
+              "difficulty": "Medium"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/allocate-minimum-number-of-pages/0",
+          "entries": [
+            {
+              "topic": "searching-sorting",
+              "index": 23,
+              "title": "Book Allocation Problem",
+              "difficulty": "Hard"
+            },
+            {
+              "topic": "searching-sorting",
+              "index": 28,
+              "title": "Painters Partition Problem",
+              "difficulty": "Hard"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/merge-k-sorted-linked-lists/1",
+          "entries": [
+            {
+              "topic": "linked-list",
+              "index": 30,
+              "title": "Merge K sorted Linked Lists",
+              "difficulty": "Hard"
+            },
+            {
+              "topic": "heap",
+              "index": 9,
+              "title": "Merge K Sorted Linked Lists",
+              "difficulty": "Hard"
+            }
+          ]
+        },
+        {
+          "identity": "https://www.geeksforgeeks.org/minimize-cash-flow-among-given-set-friends-borrowed-money",
+          "entries": [
+            {
+              "topic": "greedy",
+              "index": 10,
+              "title": "Minimize Cash Flow among a given set of friends",
+              "difficulty": "Hard"
+            },
+            {
+              "topic": "graph",
+              "index": 41,
+              "title": "Minimise the cashflow among a given set of friends",
+              "difficulty": "Hard"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/minimum-cost-of-ropes/0",
+          "entries": [
+            {
+              "topic": "greedy",
+              "index": 31,
+              "title": "Minimum Cost of ropes",
+              "difficulty": "Easy"
+            },
+            {
+              "topic": "heap",
+              "index": 13,
+              "title": "Connect n ropes with minimum cost",
+              "difficulty": "Easy"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
+          "entries": [
+            {
+              "topic": "backtracking",
+              "index": 0,
+              "title": "Rat in a Maze Problem",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "graph",
+              "index": 5,
+              "title": "Search in a Maze (Rat in a Maze)",
+              "difficulty": "Medium"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/m-coloring-problem/0",
+          "entries": [
+            {
+              "topic": "backtracking",
+              "index": 5,
+              "title": "m Coloring Problem",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "graph",
+              "index": 35,
+              "title": "M-Coloring Problem",
+              "difficulty": "Medium"
+            }
+          ]
+        },
+        {
+          "identity": "https://practice.geeksforgeeks.org/problems/subset-sum-problem2014/1",
+          "entries": [
+            {
+              "topic": "backtracking",
+              "index": 7,
+              "title": "Subset Sum Problem",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "dynamic-programming",
+              "index": 7,
+              "title": "Subset Sum Problem",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "dynamic-programming",
+              "index": 38,
+              "title": "Partition problem",
+              "difficulty": "Medium"
+            }
+          ]
+        },
+        {
+          "identity": "https://www.geeksforgeeks.org/find-if-there-is-a-path-of-more-than-k-length-from-a-source",
+          "entries": [
+            {
+              "topic": "backtracking",
+              "index": 14,
+              "title": "Find if there is a path of more than k length from a source",
+              "difficulty": "Medium"
+            },
+            {
+              "topic": "graph",
+              "index": 34,
+              "title": "Find if there is a path of more than k length from a source",
+              "difficulty": "Medium"
+            }
+          ]
+        }
+      ],
+      "issues": []
+    }
+  ],
+  "entries": 1302,
+  "topics": 87,
+  "uniqueProblems": 1015,
+  "difficultyDisagreements": [
+    {
+      "identity": "https://takeuforward.org/practice/dsa/majority-element-ii",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "arrays",
+          "index": 2,
+          "title": "Majority Element-II",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "arrays",
+          "index": 26,
+          "title": "Majority Element-II",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/longest-subarray-with-sum-k",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "hashing",
+          "index": 2,
+          "title": "Longest subarray with sum K",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "hashing",
+          "index": 1,
+          "title": "Longest subarray with sum K",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/count-subarrays-with-given-xor-k",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "hashing",
+          "index": 4,
+          "title": "Count subarrays with given xor K",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "hashing",
+          "index": 4,
+          "title": "Count subarrays with given xor K",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/find-nth-root-of-a-number",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "binary-search",
+          "index": 6,
+          "title": "Find Nth root of a number",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "binary-search",
+          "index": 13,
+          "title": "Find Nth root of a number",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/aggressive-cows",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "binary-search",
+          "index": 8,
+          "title": "Aggressive Cows",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "binary-search",
+          "index": 20,
+          "title": "Aggressive Cows",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/book-allocation-problem",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "binary-search",
+          "index": 9,
+          "title": "Book Allocation Problem",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "binary-search",
+          "index": 21,
+          "title": "Book Allocation Problem",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/kth-element-of-2-sorted-arrays",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "binary-search",
+          "index": 11,
+          "title": "Kth element of 2 sorted arrays",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "binary-search",
+          "index": 24,
+          "title": "Kth element of 2 sorted arrays",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/max-consecutive-ones-iii",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "sliding-window-and-two-pointers",
+          "index": 2,
+          "title": "Max Consecutive Ones III",
+          "difficulty": "Easy"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "sliding-window-and-2-pointer",
+          "index": 2,
+          "title": "Max Consecutive Ones III",
+          "difficulty": "Medium"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/longest-substring-with-at-most-k-distinct-characters",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "sliding-window-and-two-pointers",
+          "index": 4,
+          "title": "Longest Substring With At Most K Distinct Characters",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "sliding-window-and-2-pointer",
+          "index": 4,
+          "title": "Longest Substring With At Most K Distinct Characters",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/minimum-window-substring-",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "sliding-window-and-two-pointers",
+          "index": 5,
+          "title": "Minimum Window Substring",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "sliding-window-and-2-pointer",
+          "index": 6,
+          "title": "Minimum Window Substring",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/power-set",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "recursion-and-backtracking",
+          "index": 0,
+          "title": "Power Set",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "recursion",
+          "index": 2,
+          "title": "Power Set",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/palindrome-partitioning",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "recursion-and-backtracking",
+          "index": 6,
+          "title": "Palindrome partitioning",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "recursion",
+          "index": 14,
+          "title": "Palindrome partitioning",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/word-search",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "recursion-and-backtracking",
+          "index": 7,
+          "title": "Word Search",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "recursion",
+          "index": 15,
+          "title": "Word Search",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/n-queen",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "recursion-and-backtracking",
+          "index": 8,
+          "title": "N Queen",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "recursion",
+          "index": 16,
+          "title": "N Queen",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/find-middle-of-linked-list",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "linked-list",
+          "index": 0,
+          "title": "Find Middle of Linked List",
+          "difficulty": "Easy"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "linked-list",
+          "index": 27,
+          "title": "Find Middle of Linked List",
+          "difficulty": "Medium"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/detect-a-loop-in-ll",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "linked-list",
+          "index": 3,
+          "title": "Detect a loop in LL",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "linked-list",
+          "index": 31,
+          "title": "Detect a loop in LL",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/merge-sorted-lists-",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "linked-list",
+          "index": 8,
+          "title": "Merge two Sorted Lists",
+          "difficulty": "Easy"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "linked-list",
+          "index": 36,
+          "title": "Merge two Sorted Lists",
+          "difficulty": "Medium"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/clone-a-ll-with-random-and-next-pointer",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "linked-list",
+          "index": 13,
+          "title": "Clone a LL with random and next pointer",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "linked-list",
+          "index": 39,
+          "title": "Clone a LL with random and next pointer",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/reverse-ll-in-group-of-given-size-k",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "linked-list",
+          "index": 14,
+          "title": "Reverse LL in group of given size K",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "linked-list",
+          "index": 34,
+          "title": "Reverse LL in group of given size K",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/flattening-of-ll",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "linked-list",
+          "index": 15,
+          "title": "Flattening of LL",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "linked-list",
+          "index": 37,
+          "title": "Flattening of LL",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/sum-of-subarray-minimums",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "stack-and-queues",
+          "index": 3,
+          "title": "Sum of Subarray Minimums",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "stack-and-queues",
+          "index": 16,
+          "title": "Sum of Subarray Minimums",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/implement-min-stack",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "stack-and-queues",
+          "index": 9,
+          "title": "Implement Min Stack",
+          "difficulty": "Easy"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "stack-and-queues",
+          "index": 20,
+          "title": "Implement Min Stack",
+          "difficulty": "Medium"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/lru-cache",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "stack-and-queues",
+          "index": 12,
+          "title": "LRU Cache",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "stack-and-queues",
+          "index": 27,
+          "title": "LRU Cache",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/valid-paranthesis-checker",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "greedy-algorithms",
+          "index": 1,
+          "title": "Valid Parenthesis Checker",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "greedy-algorithms",
+          "index": 11,
+          "title": "Valid Parenthesis Checker",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/candy",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "greedy-algorithms",
+          "index": 2,
+          "title": "Candy",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "greedy-algorithms",
+          "index": 12,
+          "title": "Candy",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/n-meetings-in-one-room",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "greedy-algorithms",
+          "index": 3,
+          "title": "N meetings in one room",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "greedy-algorithms",
+          "index": 6,
+          "title": "N meetings in one room",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/heapify-algorithm",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "heaps",
+          "index": 0,
+          "title": "Heapify Algorithm",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "heaps",
+          "index": 0,
+          "title": "Heapify Algorithm",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/build-heap-from-a-given-array",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "heaps",
+          "index": 1,
+          "title": "Build heap from a given Array",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "heaps",
+          "index": 1,
+          "title": "Build heap from a given Array",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/implement-min-heap",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "heaps",
+          "index": 2,
+          "title": "Implement Min Heap",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "heaps",
+          "index": 2,
+          "title": "Implement Min Heap",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/k-th-largest-element-in-an-array",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "heaps",
+          "index": 3,
+          "title": "K-th Largest element in an array",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "heaps",
+          "index": 7,
+          "title": "K-th Largest element in an array",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/print-all-nodes-at-a-distance-of-k-in-bt",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "binary-trees",
+          "index": 4,
+          "title": "Print all nodes at a distance of K in BT",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "binary-trees",
+          "index": 21,
+          "title": "Print all nodes at a distance of K in BT",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/minimum-time-taken-to-burn-the-bt-from-a-given-node",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "binary-trees",
+          "index": 5,
+          "title": "Minimum time taken to burn the BT from a given Node",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "binary-trees",
+          "index": 22,
+          "title": "Minimum time taken to burn the BT from a given Node",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/vertical-order-traversal",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "binary-trees",
+          "index": 6,
+          "title": "Vertical Order Traversal",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "binary-trees",
+          "index": 14,
+          "title": "Vertical Order Traversal",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/diameter-of-binary-tree",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "binary-trees",
+          "index": 8,
+          "title": "Diameter of Binary Tree",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "binary-trees",
+          "index": 8,
+          "title": "Diameter of Binary Tree",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/morris-inorder-traversal-",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "binary-trees",
+          "index": 12,
+          "title": "Morris Inorder Traversal",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "binary-trees",
+          "index": 29,
+          "title": "Morris Inorder Traversal",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/correct-bst-with-two-nodes-swapped",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "binary-search-trees",
+          "index": 8,
+          "title": "Correct BST with two nodes swapped",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "binary-search-trees",
+          "index": 12,
+          "title": "Correct BST with two nodes swapped",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/flood-fill-algorithm",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "graphs",
+          "index": 0,
+          "title": "Flood fill algorithm",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "graph",
+          "index": 4,
+          "title": "Flood fill algorithm",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/alient-dictionary",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "graphs",
+          "index": 11,
+          "title": "Alien Dictionary",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "graph",
+          "index": 17,
+          "title": "Alien Dictionary",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/shortest-path-in-dag",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "graphs",
+          "index": 16,
+          "title": "Shortest path in DAG",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "graph",
+          "index": 18,
+          "title": "Shortest path in DAG",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "graphs",
+          "index": 21,
+          "title": "Floyd warshall algorithm",
+          "difficulty": "Hard"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "graph",
+          "index": 30,
+          "title": "Floyd warshall algorithm",
+          "difficulty": "Medium"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/word-ladder-i",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "graphs",
+          "index": 22,
+          "title": "Word ladder I",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "graph",
+          "index": 20,
+          "title": "Word ladder I",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/word-ladder-ii",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "graphs",
+          "index": 23,
+          "title": "Word ladder II",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "graph",
+          "index": 21,
+          "title": "Word ladder II",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/number-of-islands-ii",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "graphs",
+          "index": 27,
+          "title": "Number of islands II",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "graph",
+          "index": 38,
+          "title": "Number of islands II",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/making-a-large-island",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "graphs",
+          "index": 28,
+          "title": "Making a large island",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "graph",
+          "index": 39,
+          "title": "Making a large island",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/frog-jump-with-k-distances",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "dynamic-programming",
+          "index": 0,
+          "title": "Frog jump with K distances",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "dynamic-programming",
+          "index": 2,
+          "title": "Frog jump with K distances",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/best-time-to-buy-and-sell-stock-iv",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "dynamic-programming",
+          "index": 5,
+          "title": "Best time to buy and sell stock IV",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "dynamic-programming",
+          "index": 15,
+          "title": "Best time to buy and sell stock IV",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/number-of-longest-increasing-subsequences",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "dynamic-programming",
+          "index": 14,
+          "title": "Number of Longest Increasing Subsequences",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "dynamic-programming",
+          "index": 34,
+          "title": "Number of Longest Increasing Subsequences",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/edit-distance",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "dynamic-programming",
+          "index": 15,
+          "title": "Edit distance",
+          "difficulty": "Hard"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "dynamic-programming",
+          "index": 42,
+          "title": "Edit distance",
+          "difficulty": "Medium"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/wildcard-matching",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "dynamic-programming",
+          "index": 16,
+          "title": "Wildcard matching",
+          "difficulty": "Hard"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "dynamic-programming",
+          "index": 43,
+          "title": "Wildcard matching",
+          "difficulty": "Medium"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/palindrome-partitioning-ii-",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "dynamic-programming",
+          "index": 18,
+          "title": "Palindrome partitioning II",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "dynamic-programming",
+          "index": 48,
+          "title": "Palindrome partitioning II",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/trie-implementation-and-advanced-operations",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "tries",
+          "index": 0,
+          "title": "Trie Implementation and Advanced Operations",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "tries",
+          "index": 1,
+          "title": "Trie Implementation and Advanced Operations",
+          "difficulty": "Easy"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/number-of-distinct-substrings-in-a-string",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "tries",
+          "index": 2,
+          "title": "Number of distinct substrings in a string",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "tries",
+          "index": 3,
+          "title": "Number of distinct substrings in a string",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/rabin-karp-algorithm",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "strings",
+          "index": 0,
+          "title": "Rabin Karp Algorithm",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "strings-advanced-algo",
+          "index": 3,
+          "title": "Rabin Karp Algorithm",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "strings",
+          "index": 2,
+          "title": "KMP Algorithm or LPS array",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "strings-advanced-algo",
+          "index": 5,
+          "title": "KMP Algorithm or LPS array",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/shortest-palindrome",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "strings",
+          "index": 3,
+          "title": "Shortest Palindrome",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "strings-advanced-algo",
+          "index": 6,
+          "title": "Shortest Palindrome",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/find-the-repeating-and-missing-number",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "bit-manipulation",
+          "index": 3,
+          "title": "Find the repeating and missing number",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "arrays",
+          "index": 27,
+          "title": "Find the repeating and missing number",
+          "difficulty": "Hard"
+        }
+      ]
+    },
+    {
+      "identity": "https://takeuforward.org/practice/dsa/print-all-primes-till-n",
+      "entries": [
+        {
+          "sheet": "striver-sde",
+          "topic": "mathematics",
+          "index": 0,
+          "title": "Print all primes till N",
+          "difficulty": "Easy"
+        },
+        {
+          "sheet": "striver-a2z",
+          "topic": "maths",
+          "index": 0,
+          "title": "Print all primes till N",
+          "difficulty": "Medium"
+        }
+      ]
+    },
+    {
+      "identity": "https://practice.geeksforgeeks.org/problems/longest-repeating-subsequence/0",
+      "entries": [
+        {
+          "sheet": "love-babbar",
+          "topic": "string",
+          "index": 8,
+          "title": "Find Longest Recurring Subsequence in String",
+          "difficulty": "Medium"
+        },
+        {
+          "sheet": "love-babbar",
+          "topic": "dynamic-programming",
+          "index": 14,
+          "title": "Longest Repeated Subsequence",
+          "difficulty": "Easy"
+        }
+      ]
+    }
+  ]
+}

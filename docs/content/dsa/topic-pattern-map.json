@@ -1,0 +1,939 @@
+{
+  "status": "planning-only",
+  "recordedAt": "2026-12-23",
+  "language": "Java first; simple English; keep and explain technical terms",
+  "meaning": "Topic links suggest approaches to consider. They do not label individual problems or certify learning. Guide IDs are proposed destinations, not live activities.",
+  "entryRequirement": "Basic Java syntax, arrays, loops and functions. The foundations guide provides a short bridge, not full lectures.",
+  "practice": "Each sheet/topic association points to that existing topic for browsing. Select individual problems and check their fit during authoring. Do not claim every problem fits every listed family.",
+  "terms": {
+    "state": "The information kept at a particular step.",
+    "invariant": "A statement that stays true before and after each step.",
+    "monotone": "Changes in only one direction; in binary search, the yes/no test must not switch back.",
+    "recurrence": "A rule that builds one answer from smaller subproblem answers.",
+    "pruning": "Skipping a search branch after showing it cannot give a needed answer.",
+    "dominated candidate": "A candidate that another candidate makes unnecessary for future answers.",
+    "exchange argument": "A proof that replacing part of an optimal answer with your choice keeps it optimal.",
+    "DAG": "Directed acyclic graph: a graph with directed edges and no directed cycle."
+  },
+  "advanced": [
+    {
+      "family": "graph-structure",
+      "topics": [
+        "bridges",
+        "articulation points",
+        "Euler paths"
+      ],
+      "depth": "Compare the required structure in 4.3. Use small traces for bridges and articulation points; Euler-path guidance is a reference branch. Retain specialized Love Babbar questions without claiming they are all taught: exact vertex cover, Chinese Postman and counting spanning trees need explicit later scope decisions."
+    },
+    {
+      "family": "string-matching",
+      "topics": [
+        "KMP/prefix function",
+        "Z function",
+        "Rabin-Karp/rolling hash"
+      ],
+      "depth": "Recognition, conditions and a short worked comparison in 4.4; no full string-algorithm course."
+    },
+    {
+      "family": "range-structures",
+      "topics": [
+        "Fenwick tree",
+        "segment tree"
+      ],
+      "depth": "Reference-only branch in 4.4, after prefix/difference basics. Explain supported operations and compare choices; full independent practice needs a later scope decision. Topic associations are extension links, not a claim that every sheet contains these structures."
+    },
+    {
+      "family": "graph-traversal",
+      "topics": [
+        "Strongly connected components (SCC)"
+      ],
+      "depth": "Reference branch after DFS and directed-cycle reasoning; explain why one-way reachability differs from a strongly connected component."
+    },
+    {
+      "family": "shortest-paths",
+      "topics": [
+        "0-1 BFS",
+        "Bellman-Ford",
+        "Floyd-Warshall"
+      ],
+      "depth": "Method selection, conditions and a small trace in 4.3; retain existing practice links. No advanced graph course."
+    },
+    {
+      "family": "dp-variants",
+      "topics": [
+        "tree DP",
+        "interval DP",
+        "subset/bitmask DP",
+        "digit DP"
+      ],
+      "depth": "State/transition recognition and applicability in 4.4. Tree/interval/subset worked cases where supported; digit DP is reference-only. Full advanced independent sets require an explicit scope decision."
+    }
+  ],
+  "patterns": [
+    {
+      "id": "foundations",
+      "guide": "dsa-guide-foundations",
+      "title": "Reading a problem and tracing code",
+      "phase": "4.2",
+      "prerequisites": [],
+      "when": "Start here if the input, output or limits are unclear.",
+      "think": "Work through a tiny example. State what each variable means.",
+      "why": "A trace shows what the program actually does.",
+      "fails": "A few examples do not prove an algorithm correct."
+    },
+    {
+      "id": "hashing",
+      "guide": "dsa-guide-hashing",
+      "title": "Hash maps and frequency counts",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "You need to look up earlier values, count items or group equal keys.",
+      "think": "Choose a key and say what its stored value means.",
+      "why": "The stored information avoids searching the same earlier items again.",
+      "fails": "A hash map alone does not keep values sorted. Check collision and memory costs."
+    },
+    {
+      "id": "prefix-difference",
+      "guide": "dsa-guide-prefix-difference",
+      "title": "Prefix sums and difference arrays",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "You have range sums, cumulative counts or many range additions.",
+      "think": "Decide what each prefix or boundary change stores.",
+      "why": "A range sum is the difference between two cumulative sums.",
+      "fails": "Ordinary prefix sums become stale after updates. Not every operation can be undone by subtraction."
+    },
+    {
+      "id": "inward-pointers",
+      "guide": "dsa-guide-inward-pointers",
+      "title": "Two pointers moving towards each other",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations",
+        "sorting-selection"
+      ],
+      "when": "You can use order or symmetry to compare two ends.",
+      "think": "Explain why moving one pointer cannot discard a needed answer.",
+      "why": "Each safe move removes candidates that cannot help.",
+      "fails": "Pair-sum pointer moves on an unsorted array are not generally safe."
+    },
+    {
+      "id": "read-write-pointers",
+      "guide": "dsa-guide-read-write-pointers",
+      "title": "Read and write pointers",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "You need to filter, compact or partition a sequence.",
+      "think": "Let one pointer read input and another mark the next output position.",
+      "why": "The processed section keeps the required contents.",
+      "fails": "Writing ahead of unread input can destroy values you still need."
+    },
+    {
+      "id": "fixed-window",
+      "guide": "dsa-guide-fixed-window",
+      "title": "Fixed-size sliding window",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "The answer concerns consecutive groups of a given size.",
+      "think": "Add the entering item and remove the leaving item.",
+      "why": "The stored state describes exactly the current window.",
+      "fails": "Not every summary supports simple removal. A median needs more than a running sum."
+    },
+    {
+      "id": "variable-window",
+      "guide": "dsa-guide-variable-window",
+      "title": "Variable-size sliding window",
+      "phase": "4.2",
+      "prerequisites": [
+        "fixed-window",
+        "hashing"
+      ],
+      "when": "A consecutive range can grow or shrink under a useful validity rule.",
+      "think": "Define validity. Explain when each boundary can move safely.",
+      "why": "Boundary moves must preserve the candidates needed for the answer.",
+      "fails": "Negative values can break sum-based shrinking rules. Compare prefix sums instead."
+    },
+    {
+      "id": "sorting-selection",
+      "guide": "dsa-guide-sorting-selection",
+      "title": "Sorting, merging and selection",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "Order could reveal neighbours, allow merging or help find a rank.",
+      "think": "Ask whether you need the full order or only one ranked value.",
+      "why": "An ordering or partition rule reduces the remaining comparisons.",
+      "fails": "Sorting can lose original order. A full sort is not always needed for Top-K."
+    },
+    {
+      "id": "binary-search",
+      "guide": "dsa-guide-binary-search",
+      "title": "Binary search: positions and answers",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations",
+        "sorting-selection"
+      ],
+      "when": "Values are ordered, or a yes/no test changes in only one direction.",
+      "think": "Define the search interval and the meaning of both boundaries.",
+      "why": "A monotone condition lets you discard a whole part safely.",
+      "fails": "A non-monotone test, wrong bounds or overflow can invalidate the search."
+    },
+    {
+      "id": "stack-queue",
+      "guide": "dsa-guide-stack-queue",
+      "title": "Stacks, queues and simulation",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "Work must be handled in last-in-first-out or first-in-first-out order.",
+      "think": "Say what waits in the structure and when it leaves.",
+      "why": "The processing order follows the problem's rules.",
+      "fails": "Choosing a stack when older work must run first changes the result."
+    },
+    {
+      "id": "monotonic-stack-deque",
+      "guide": "dsa-guide-monotonic-stack-deque",
+      "title": "Monotonic stacks and deques",
+      "phase": "4.2",
+      "prerequisites": [
+        "stack-queue",
+        "fixed-window"
+      ],
+      "when": "You need next greater/smaller values or a moving minimum/maximum.",
+      "think": "Decide when an older candidate can never help again.",
+      "why": "Discarded candidates are dominated by another useful candidate.",
+      "fails": "Equal values and expired indices need explicit rules."
+    },
+    {
+      "id": "intervals-sweep",
+      "guide": "dsa-guide-intervals-sweep",
+      "title": "Intervals and sweep-line events",
+      "phase": "4.2",
+      "prerequisites": [
+        "sorting-selection"
+      ],
+      "when": "Ranges overlap, touch or become active over time.",
+      "think": "Choose an event order and define what active means.",
+      "why": "Events account for each change at a boundary.",
+      "fails": "Whether endpoints are inclusive changes how tied events are handled."
+    },
+    {
+      "id": "greedy",
+      "guide": "dsa-guide-greedy",
+      "title": "Greedy choices and their justification",
+      "phase": "4.2",
+      "prerequisites": [
+        "sorting-selection"
+      ],
+      "when": "A local choice might safely leave a smaller problem.",
+      "think": "Try to replace a choice in an optimal answer with your choice.",
+      "why": "An exchange argument or another proof must justify the local rule.",
+      "fails": "A plausible rule can fail. Find a counterexample before trusting it."
+    },
+    {
+      "id": "linked-pointers",
+      "guide": "dsa-guide-linked-pointers",
+      "title": "Linked-list pointers, reversal and merging",
+      "phase": "4.3",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "You need to change links, find a middle/cycle or merge lists.",
+      "think": "Save the next link before changing it. Draw a tiny list.",
+      "why": "Each step keeps the remaining nodes reachable.",
+      "fails": "Lost links, cycles and null references can break an otherwise sound idea."
+    },
+    {
+      "id": "recursion",
+      "guide": "dsa-guide-recursion",
+      "title": "Recursion and call-stack reasoning",
+      "phase": "4.3",
+      "prerequisites": [
+        "foundations",
+        "stack-queue"
+      ],
+      "when": "A smaller version of the problem can help solve the current one.",
+      "think": "Define what one call returns, its base case and how it makes progress.",
+      "why": "Each call relies on smaller calls with the same meaning.",
+      "fails": "A missing base case or progress rule can cause non-termination. Deep calls can exhaust the stack."
+    },
+    {
+      "id": "backtracking",
+      "guide": "dsa-guide-backtracking",
+      "title": "Backtracking: choose, explore, undo",
+      "phase": "4.3",
+      "prerequisites": [
+        "recursion"
+      ],
+      "when": "You need to explore combinations, arrangements or constrained choices.",
+      "think": "Define the partial answer and undo each temporary change.",
+      "why": "Exploring valid branches covers the intended search space.",
+      "fails": "Unsafe pruning loses answers. Missing undo steps mix separate branches."
+    },
+    {
+      "id": "tree-dfs",
+      "guide": "dsa-guide-tree-dfs",
+      "title": "Tree DFS and subtree summaries",
+      "phase": "4.3",
+      "prerequisites": [
+        "recursion"
+      ],
+      "when": "A node's answer depends on its children or a root-to-node path.",
+      "think": "State what a recursive call returns and what travels down the path.",
+      "why": "Correct child summaries can be combined at the parent.",
+      "fails": "A general graph needs cycle handling; shared path state also needs careful cleanup."
+    },
+    {
+      "id": "tree-bfs",
+      "guide": "dsa-guide-tree-bfs",
+      "title": "Tree BFS and level-order processing",
+      "phase": "4.3",
+      "prerequisites": [
+        "stack-queue"
+      ],
+      "when": "You need to process a tree one level at a time.",
+      "think": "Use a queue and separate the current level from the next.",
+      "why": "The queue processes shallower nodes before deeper ones.",
+      "fails": "A queue alone does not make weighted shortest paths correct."
+    },
+    {
+      "id": "bst",
+      "guide": "dsa-guide-bst",
+      "title": "Binary search tree navigation",
+      "phase": "4.3",
+      "prerequisites": [
+        "tree-dfs",
+        "binary-search"
+      ],
+      "when": "The tree satisfies a known binary search tree ordering rule.",
+      "think": "Compare the target with the node and justify which subtree remains.",
+      "why": "The BST ordering rule rules out part of the tree.",
+      "fails": "An arbitrary binary tree has no such ordering guarantee. State the duplicate-key rule."
+    },
+    {
+      "id": "heaps",
+      "guide": "dsa-guide-heaps",
+      "title": "Heaps: Top-K, merging and two heaps",
+      "phase": "4.3",
+      "prerequisites": [
+        "sorting-selection"
+      ],
+      "when": "You repeatedly need the smallest/largest candidate or a changing rank boundary.",
+      "think": "Choose what the heap stores and why its root is useful.",
+      "why": "The heap keeps the required extreme available after updates.",
+      "fails": "A heap is not a fully sorted list. Stale entries and two-heap balance need explicit handling."
+    },
+    {
+      "id": "trie",
+      "guide": "dsa-guide-trie",
+      "title": "Tries and prefix queries",
+      "phase": "4.3",
+      "prerequisites": [
+        "hashing",
+        "tree-dfs"
+      ],
+      "when": "Many queries share string prefixes.",
+      "think": "Compare storing whole keys with following one character at a time.",
+      "why": "Shared prefix paths reuse earlier character decisions.",
+      "fails": "A trie may use too much memory. A hash map or sorted list may fit better."
+    },
+    {
+      "id": "graph-traversal",
+      "guide": "dsa-guide-graph-traversal",
+      "title": "Graph and grid DFS/BFS",
+      "phase": "4.3",
+      "prerequisites": [
+        "stack-queue",
+        "recursion"
+      ],
+      "when": "You need reachability, components or exploration of possible states.",
+      "think": "Define a node, an edge and the visited-state key first.",
+      "why": "Each reachable state is explored under the chosen visit rule.",
+      "fails": "A wrong state key merges different situations. Cycles need handling."
+    },
+    {
+      "id": "topological-order",
+      "guide": "dsa-guide-topological-order",
+      "title": "Topological order and dependencies",
+      "phase": "4.3",
+      "prerequisites": [
+        "graph-traversal"
+      ],
+      "when": "Directed dependencies say what must happen before other work.",
+      "think": "Track unmet dependencies or DFS states.",
+      "why": "A valid order places each dependency before its dependent.",
+      "fails": "A directed cycle prevents a complete topological order."
+    },
+    {
+      "id": "dsu",
+      "guide": "dsa-guide-dsu",
+      "title": "Disjoint set union (DSU)",
+      "phase": "4.3",
+      "prerequisites": [
+        "foundations",
+        "graph-traversal"
+      ],
+      "when": "Groups are joined and you need to ask whether two items are connected.",
+      "think": "Track a representative for each group and merge groups.",
+      "why": "Representatives identify the current connected groups.",
+      "fails": "Basic DSU does not directly support arbitrary deletions or return a path."
+    },
+    {
+      "id": "shortest-paths",
+      "guide": "dsa-guide-shortest-paths",
+      "title": "Choosing a shortest-path method",
+      "phase": "4.3",
+      "prerequisites": [
+        "graph-traversal",
+        "heaps"
+      ],
+      "when": "You need the cheapest route or fewest moves.",
+      "think": "Check edge weights, negative edges and what a state contains.",
+      "why": "Each method needs its own rule for final or improving distances.",
+      "fails": "Ordinary BFS is not a general weighted solver. Dijkstra requires non-negative edge weights."
+    },
+    {
+      "id": "mst",
+      "guide": "dsa-guide-mst",
+      "title": "Minimum spanning trees (MST)",
+      "phase": "4.3",
+      "prerequisites": [
+        "dsu",
+        "heaps",
+        "greedy"
+      ],
+      "when": "Connect all vertices of an undirected graph with minimum total edge cost.",
+      "think": "Compare safe connecting edges using a cut argument.",
+      "why": "A safe edge can extend a minimum spanning forest.",
+      "fails": "An MST is not a shortest-path tree. A disconnected graph gives a forest."
+    },
+    {
+      "id": "dp-state",
+      "guide": "dsa-guide-dp-state",
+      "title": "Dynamic programming (DP): state and transitions",
+      "phase": "4.4",
+      "prerequisites": [
+        "recursion"
+      ],
+      "when": "Smaller subproblems repeat and their results can be reused.",
+      "think": "Define the state, choices, base cases and dependency order.",
+      "why": "Each state combines already justified subproblem results.",
+      "fails": "A state that omits needed information mixes different problems."
+    },
+    {
+      "id": "dp-variants",
+      "guide": "dsa-guide-dp-variants",
+      "title": "DP families and reconstruction",
+      "phase": "4.4",
+      "prerequisites": [
+        "dp-state"
+      ],
+      "when": "The state may describe a sequence, grid, capacity, interval, tree or subset.",
+      "think": "Derive the recurrence before deciding on dimensions or loop order.",
+      "why": "Each valid choice contributes to the right state under its meaning.",
+      "fails": "Copied templates, wrong update order and invalid space compression can reuse work incorrectly."
+    },
+    {
+      "id": "bits",
+      "guide": "dsa-guide-bits",
+      "title": "Bit masks and XOR reasoning",
+      "phase": "4.4",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "A compact set of flags or a bitwise property fits the constraints.",
+      "think": "State what each bit means and check Java's fixed-width behaviour.",
+      "why": "Bit operations implement the chosen representation or algebraic property.",
+      "fails": "XOR tricks require their exact counting assumptions. Shifts and signed values need care."
+    },
+    {
+      "id": "math",
+      "guide": "dsa-guide-math",
+      "title": "Counting and basic mathematical reasoning",
+      "phase": "4.4",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "The problem depends on counts, divisibility or geometric relationships.",
+      "think": "Derive the relationship on small inputs and check its assumptions.",
+      "why": "A justified identity can replace repeated work.",
+      "fails": "Overflow, division rounding and boundary cases can invalidate a formula."
+    },
+    {
+      "id": "string-matching",
+      "guide": "dsa-guide-string-matching",
+      "title": "String matching and repeated comparisons",
+      "phase": "4.4",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "You repeatedly compare a pattern with parts of a string.",
+      "think": "Track what matched and what information can be reused after a mismatch.",
+      "why": "Methods such as KMP use earlier prefix/suffix information to avoid repeated work.",
+      "fails": "KMP prefix lengths are not prefix sums. Rolling hashes need collision handling."
+    },
+    {
+      "id": "range-structures",
+      "guide": "dsa-guide-range-structures",
+      "title": "Range queries with updates: choosing a structure",
+      "phase": "4.4",
+      "prerequisites": [
+        "prefix-difference",
+        "recursion",
+        "bits"
+      ],
+      "when": "Values change and you still need answers over ranges.",
+      "think": "Compare prefix sums, Fenwick trees and segment trees against the operations.",
+      "why": "The stored summaries must support the required combine and update rules.",
+      "fails": "Not every operation supports the same structure. This is an advanced reference branch."
+    },
+    {
+      "id": "running-state",
+      "guide": "dsa-guide-running-state",
+      "title": "Running state: best segments and majority candidates",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "A left-to-right scan can keep a small summary of earlier items.",
+      "think": "For Kadane, define the best sum ending here. For majority voting, define the candidate and cancellation count.",
+      "why": "Each method needs its own reason for safely discarding earlier information.",
+      "fails": "Kadane needs an explicit empty-subarray rule. Majority voting needs the promised frequency or a verification pass."
+    },
+    {
+      "id": "matrix-traversal",
+      "guide": "dsa-guide-matrix-traversal",
+      "title": "Matrix traversal and coordinate changes",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ],
+      "when": "You need to visit rows, layers or cells, or rotate a matrix.",
+      "think": "Draw a small rectangle and name the row, column and active boundaries.",
+      "why": "A boundary rule or coordinate mapping accounts for each required cell.",
+      "fails": "A square-matrix rotation rule may fail on a rectangle. Single rows and columns can be visited twice."
+    },
+    {
+      "id": "graph-structure",
+      "guide": "dsa-guide-graph-structure",
+      "title": "Graph structure: components, bridges and edge visits",
+      "phase": "4.3",
+      "prerequisites": [
+        "graph-traversal",
+        "topological-order"
+      ],
+      "when": "Reachability alone does not answer which vertices or edges hold a graph together.",
+      "think": "Check directed versus undirected edges and what must stay connected or be visited.",
+      "why": "SCC, bridge and Euler-path methods use different structural conditions; compare those conditions.",
+      "fails": "Do not reuse undirected bridge rules for directed graphs or confuse visiting every edge with visiting every vertex."
+    }
+  ],
+  "sheets": {
+    "blind-75": {
+      "arrays-hashing": [
+        "hashing",
+        "prefix-difference",
+        "sorting-selection",
+        "heaps"
+      ],
+      "two-pointers": [
+        "inward-pointers",
+        "read-write-pointers"
+      ],
+      "sliding-window": [
+        "fixed-window",
+        "variable-window",
+        "monotonic-stack-deque"
+      ],
+      "stack": [
+        "stack-queue"
+      ],
+      "binary-search": [
+        "binary-search"
+      ],
+      "linked-list": [
+        "linked-pointers"
+      ],
+      "trees": [
+        "tree-dfs",
+        "tree-bfs",
+        "bst",
+        "backtracking"
+      ],
+      "heap-priority-queue": [
+        "heaps"
+      ],
+      "backtracking": [
+        "backtracking"
+      ],
+      "trie": [
+        "trie"
+      ],
+      "graph": [
+        "graph-traversal",
+        "topological-order",
+        "dsu"
+      ],
+      "dynamic-programming": [
+        "dp-state",
+        "dp-variants"
+      ],
+      "2-d-dynamic-programming": [
+        "dp-state",
+        "dp-variants"
+      ],
+      "greedy": [
+        "greedy",
+        "running-state"
+      ],
+      "intervals": [
+        "intervals-sweep",
+        "greedy",
+        "heaps"
+      ],
+      "math-geometry": [
+        "math",
+        "matrix-traversal"
+      ],
+      "bit-manipulation": [
+        "bits"
+      ]
+    },
+    "neetcode-150": {
+      "arrays-hashing": [
+        "hashing",
+        "prefix-difference",
+        "sorting-selection",
+        "heaps"
+      ],
+      "two-pointers": [
+        "inward-pointers",
+        "read-write-pointers"
+      ],
+      "sliding-window": [
+        "fixed-window",
+        "variable-window",
+        "monotonic-stack-deque"
+      ],
+      "stack": [
+        "stack-queue",
+        "monotonic-stack-deque"
+      ],
+      "binary-search": [
+        "binary-search"
+      ],
+      "linked-list": [
+        "linked-pointers"
+      ],
+      "trees": [
+        "tree-dfs",
+        "tree-bfs",
+        "bst",
+        "backtracking"
+      ],
+      "heap-priority-queue": [
+        "heaps"
+      ],
+      "backtracking": [
+        "backtracking"
+      ],
+      "trie": [
+        "trie"
+      ],
+      "graph": [
+        "graph-traversal",
+        "topological-order",
+        "dsu",
+        "shortest-paths"
+      ],
+      "greedy": [
+        "greedy",
+        "running-state"
+      ],
+      "intervals": [
+        "intervals-sweep",
+        "greedy",
+        "heaps"
+      ],
+      "math-geometry": [
+        "math",
+        "matrix-traversal"
+      ],
+      "bit-manipulation": [
+        "bits"
+      ],
+      "1d-dynamic-programming": [
+        "dp-state",
+        "dp-variants"
+      ],
+      "2d-dynamic-programming": [
+        "dp-state",
+        "dp-variants"
+      ],
+      "advanced-graphs": [
+        "shortest-paths",
+        "mst",
+        "dsu",
+        "topological-order"
+      ]
+    },
+    "striver-sde": {
+      "arrays": [
+        "foundations",
+        "hashing",
+        "prefix-difference",
+        "inward-pointers",
+        "read-write-pointers",
+        "sorting-selection",
+        "running-state",
+        "matrix-traversal",
+        "range-structures"
+      ],
+      "hashing": [
+        "hashing",
+        "prefix-difference"
+      ],
+      "binary-search": [
+        "binary-search"
+      ],
+      "sliding-window-and-two-pointers": [
+        "inward-pointers",
+        "read-write-pointers",
+        "fixed-window",
+        "variable-window",
+        "prefix-difference"
+      ],
+      "recursion-and-backtracking": [
+        "recursion",
+        "backtracking"
+      ],
+      "linked-list": [
+        "linked-pointers"
+      ],
+      "stack-and-queues": [
+        "stack-queue",
+        "monotonic-stack-deque"
+      ],
+      "greedy-algorithms": [
+        "greedy",
+        "intervals-sweep"
+      ],
+      "heaps": [
+        "heaps"
+      ],
+      "binary-trees": [
+        "tree-dfs",
+        "tree-bfs"
+      ],
+      "binary-search-trees": [
+        "bst",
+        "tree-dfs"
+      ],
+      "graphs": [
+        "graph-traversal",
+        "topological-order",
+        "dsu",
+        "shortest-paths",
+        "mst",
+        "graph-structure"
+      ],
+      "dynamic-programming": [
+        "dp-state",
+        "dp-variants"
+      ],
+      "tries": [
+        "trie"
+      ],
+      "strings": [
+        "string-matching"
+      ],
+      "bit-manipulation": [
+        "bits"
+      ],
+      "mathematics": [
+        "math"
+      ]
+    },
+    "striver-a2z": {
+      "beginner-problem": [
+        "foundations",
+        "recursion",
+        "hashing",
+        "math"
+      ],
+      "sorting": [
+        "sorting-selection"
+      ],
+      "arrays": [
+        "foundations",
+        "hashing",
+        "prefix-difference",
+        "inward-pointers",
+        "read-write-pointers",
+        "sorting-selection",
+        "running-state",
+        "matrix-traversal",
+        "range-structures"
+      ],
+      "hashing": [
+        "hashing",
+        "prefix-difference"
+      ],
+      "binary-search": [
+        "binary-search"
+      ],
+      "strings-basic-and-medium": [
+        "inward-pointers",
+        "hashing",
+        "variable-window"
+      ],
+      "recursion": [
+        "recursion",
+        "backtracking"
+      ],
+      "linked-list": [
+        "linked-pointers"
+      ],
+      "bit-manipulation": [
+        "bits"
+      ],
+      "greedy-algorithms": [
+        "greedy",
+        "intervals-sweep"
+      ],
+      "sliding-window-and-2-pointer": [
+        "inward-pointers",
+        "read-write-pointers",
+        "fixed-window",
+        "variable-window",
+        "prefix-difference"
+      ],
+      "stack-and-queues": [
+        "stack-queue",
+        "monotonic-stack-deque"
+      ],
+      "binary-trees": [
+        "tree-dfs",
+        "tree-bfs"
+      ],
+      "binary-search-trees": [
+        "bst",
+        "tree-dfs"
+      ],
+      "heaps": [
+        "heaps"
+      ],
+      "graph": [
+        "graph-traversal",
+        "topological-order",
+        "dsu",
+        "shortest-paths",
+        "mst",
+        "graph-structure"
+      ],
+      "dynamic-programming": [
+        "dp-state",
+        "dp-variants"
+      ],
+      "tries": [
+        "trie"
+      ],
+      "strings-advanced-algo": [
+        "string-matching"
+      ],
+      "maths": [
+        "math"
+      ]
+    },
+    "love-babbar": {
+      "array": [
+        "foundations",
+        "hashing",
+        "prefix-difference",
+        "inward-pointers",
+        "read-write-pointers",
+        "sorting-selection",
+        "running-state",
+        "matrix-traversal",
+        "range-structures"
+      ],
+      "matrix": [
+        "matrix-traversal",
+        "binary-search",
+        "heaps",
+        "monotonic-stack-deque",
+        "prefix-difference"
+      ],
+      "string": [
+        "hashing",
+        "inward-pointers",
+        "variable-window",
+        "string-matching",
+        "backtracking",
+        "dp-variants"
+      ],
+      "searching-sorting": [
+        "sorting-selection",
+        "binary-search",
+        "inward-pointers"
+      ],
+      "linked-list": [
+        "linked-pointers"
+      ],
+      "stacks-queues": [
+        "stack-queue",
+        "monotonic-stack-deque"
+      ],
+      "binary-tree": [
+        "tree-dfs",
+        "tree-bfs"
+      ],
+      "binary-search-tree": [
+        "bst",
+        "tree-dfs"
+      ],
+      "greedy": [
+        "greedy",
+        "intervals-sweep",
+        "heaps"
+      ],
+      "backtracking": [
+        "backtracking"
+      ],
+      "dynamic-programming": [
+        "dp-state",
+        "dp-variants"
+      ],
+      "heap": [
+        "heaps"
+      ],
+      "graph": [
+        "graph-traversal",
+        "topological-order",
+        "dsu",
+        "shortest-paths",
+        "mst",
+        "graph-structure",
+        "backtracking",
+        "dp-variants"
+      ],
+      "trie": [
+        "trie"
+      ],
+      "bit-manipulation": [
+        "bits"
+      ]
+    }
+  }
+}

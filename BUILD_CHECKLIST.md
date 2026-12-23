@@ -18,7 +18,8 @@
 - [x] Complete Phase 3.6 case-study technical self-check: all 12 cases / 84 topics, 12 worked scenarios and practice ladders, source/depth research, exact PostgreSQL booking fixture/concurrency, 800 fresh model workloads, preserved identities and Knowledge/browser/regression checks. [Verification](TESTING.md#phase-36-system-design-case-studies). Independent review/publication remain pending.
 - [x] Complete [Phase 3.7 final integration](TESTING.md#phase-37-final-subject-integration): all five subjects, prerequisite order, 467 topic/666 Knowledge mappings, cross-subject boundaries, 66 responsive lesson/quiz journeys and saved-history compatibility. Corrected two wording gaps; local Knowledge sync verified. Independent review, CONTENT-001 review and approved live publication remain held.
 - [x] Revise the Phase 4 teaching direction around topic-to-pattern mapping, when/how/why/failure reasoning and independent practice, without full lectures; replace the fixed lesson-library target with a [proposed 4.0–4.5 sequence](docs/plans/DSA_LESSONS_PLAN.md#4-subphases-and-exit-checks).
-- [ ] **Next decision** — review the breakdown and authorize 4.0 baseline/coverage audit. No Phase 4 implementation has started. The isolated Linux VM is retained; MySQL execution remains unverified.
+- [x] Complete Phase 4.0: [five-sheet audit and topic/pattern map](docs/content/dsa/README.md), with progress preservation, candidate-only associations, source/access limits and permanent checks. [Verification](TESTING.md#phase-40-sheet-audit-and-topic-pattern-mapping).
+- [ ] **Next** — Phase 4.1 shared guide/practice format and topic/pattern navigation. Keep simple English and technical terms. No full DSA lectures. The isolated Linux VM is retained; MySQL execution remains unverified.
 - [ ] **Each subject release:** after technical verification rebuild Knowledge/SEO artifacts; after required review and release approval, seed notes and incrementally re-seed Knowledge, then check corpus/cache version and retrieval. DBMS, OS, CN, Java OOP and all HLD foundations/cases manifest/disposable ingestion checks are complete; the current manifest has 666 chunks. Live re-seeding remains pending approved publication.
 - [ ] **Deferred by owner** — Resume live auth and My Plan checks when the Render backend is available, expected 1 January 2027. Confirm deployed revisions, production backup readiness and provider allowances, then start the two-week learner pilot. See the [deferred checks](docs/research/PHASE_0_BASELINE.md#deferred-operational-checks).
 
@@ -72,11 +73,14 @@ Decided 16 Nov: when a waiting task is bigger than the day, Today shows the smal
 
 ## 3. DSA pattern lessons (master roadmap Phase 4, scheduled with owner approval)
 
-**Superseded planning checklist:** follow the [current thinking/practice proposal](docs/plans/DSA_LESSONS_PLAN.md), not the historical lesson waves below.
+Follow the [thinking/practice plan](docs/plans/DSA_LESSONS_PLAN.md). Exactly six slices; the old lesson waves and mandatory DSA Notes subject are superseded.
 
-- [ ] 3.1 Phase 0: decisions recorded; sources of wave 1 read and logged, terms of use recorded
-- [ ] 3.2 Phase 1: the `dsa` subject in the loader, validator, seed and notes pages; the `trace` diagram; links to sheet topics; the sample lesson (two pointers) end to end
-- [ ] 3.3 Wave 1: 17 lessons in the [DSA teaching order](docs/plans/DSA_LESSONS_PLAN.md#3-the-lessons-34-in-13-steps), with executed examples and independent review before publishing
+- [x] 4.0 Audit all five sheets, preserve progress and build the topic/pattern map.
+- [ ] 4.1 Shared guide/practice experience and navigation.
+- [ ] 4.2 Linear, search and ordering reasoning.
+- [ ] 4.3 Linked, recursive and graph reasoning.
+- [ ] 4.4 DP, remaining coverage and independent practice.
+- [ ] 4.5 Integration, final verification and release preparation.
 
 ## 4. Depth levels, code (`docs/plans/MY_PLAN_DEPTH_LEVELS_PLAN.md`; can run beside section 3)
 

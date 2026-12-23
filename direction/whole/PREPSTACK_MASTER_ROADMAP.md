@@ -10,6 +10,8 @@ One active primary implementation slice at a time for solo development; verifica
 
 Phase numbers identify workstreams. Ship a reviewed batch once its own prerequisites and release gates are met. The broader homepage and onboarding redesign remains deferred. Phase 9 covers the learning experience inside the product.
 
+**Current Phase 4 slice:** 4.0 completed locally; [five-sheet audit and mapping](../../docs/content/dsa/README.md) preserves existing progress and records source/access limits. Next is 4.1 shared guide/practice experience. The six subphases remain 4.0–4.5; no full lecture library.
+
 ## Phases and references
 
 | Phase | Dependency | Deliverable / exit evidence | Initial planning window | Plans and evidence |

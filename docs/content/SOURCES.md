@@ -1,5 +1,7 @@
 # Sources
 
+Phase 4.0, 23 December 2026: [five-sheet audit, source/access observations and topic/pattern mapping](dsa/README.md). This is unpublished preparation with source-reading limits, not a new verified Notes subject. All seed data and existing Notes/Knowledge content remain unchanged.
+
 ## Current audit tracking
 
 Phase 3.7 integration, 23 December 2026: [cross-subject source/compatibility record](source-notes/phase3-integration.md) reconciles all five subjects without adding topics. Re-read scoped HTTP, C11, JLS21, PostgreSQL18 and fsync references; clarify HTTP method versus application retry contracts and C versus Java volatile. Keep 2,198 active field/section checks, archive 18 superseded versions and retain earlier history. All 467 topics have technical dispositions (265 scoped execution, 202 conceptual), not independent review. [Integration output](checks/phase3-integration-check-output.txt) and [verification](../../TESTING.md#phase-37-final-subject-integration) cover stable progress identities, links, Knowledge and rendering. CONTENT-001 remains technically corrected/awaiting human review. Approved live Notes and real-embedding publication remain pending.
