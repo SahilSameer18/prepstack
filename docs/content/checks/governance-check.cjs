@@ -44,6 +44,9 @@ if (register.dsaThinkingPreparation) {
     exists(guide.checks.evidence);
   }
 }
+if (register.dsaThinkingLinear) {
+  require('./dsa-linear-governance.cjs').checkLinearBatch(register.dsaThinkingLinear);
+}
 assert.equal(register.baselineRevision, baseline.baselineCommit, 'Baseline revision changed');
 assert.equal(register.decisions.dsaFirstLanguage, 'Java', 'Owner approved Java first');
 assert.equal(register.decisions.independentReviewers, 'none available', 'Update the owner decision explicitly when reviewer availability changes');

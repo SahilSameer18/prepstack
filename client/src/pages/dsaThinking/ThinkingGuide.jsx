@@ -5,6 +5,7 @@ import { catalog, guidePath, practicePath, topicsForPattern } from './thinkingCa
 import { useThinkingContent } from './useThinkingContent';
 import ThinkingState from './ThinkingState';
 import TracePlayer from './TracePlayer';
+import SubpatternList from './SubpatternList';
 import { rememberHelp } from './previewSession';
 
 function Connections({ pattern }) {
@@ -41,7 +42,7 @@ function GuideBody({ guide, pattern }) {
       </header>
       <section className="my-7 border-y border-ink/10 py-5">
         <h2 className="text-sm font-semibold">Useful before you start</h2>
-        <p className="mt-2 text-sm text-muted">You can skip familiar material. These short prerequisite guides are still being prepared.</p>
+        <p className="mt-2 text-sm text-muted">Skip familiar material. Open prerequisite guides when needed; later-phase guides may still be in preparation.</p>
         <div className="mt-2 flex flex-wrap gap-x-5">
           {guide.prerequisites.map((id) => <Link key={id} to={guidePath(id)} className="inline-flex min-h-11 items-center text-sm text-brand">{catalog.patterns.find((entry) => entry.id === id).title}</Link>)}
         </div>
@@ -75,6 +76,7 @@ function GuideBody({ guide, pattern }) {
           </details>
         </div>
       </details>
+      <SubpatternList subpatterns={guide.subpatterns} />
       <section className="mt-8">
         <h2 className="font-display text-xl font-bold">Now try a task</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">The next screen hides pattern labels. Opening this guide still counts as help in this preview visit.</p>

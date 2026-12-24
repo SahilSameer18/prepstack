@@ -9,13 +9,13 @@ export default function TracePlayer({ values, trace }) {
       <figcaption className="font-semibold text-fg">Walk through the decisions</figcaption>
       <div className="flex flex-wrap gap-2" aria-label="Input positions and values">
         {values.map((value, position) => (
-          <div key={position} aria-label={`Position ${position}, value ${value}`} className={`w-12 shrink-0 rounded-lg border p-2 text-center font-code ${current.focus.includes(position) ? 'border-brand bg-brand/10 text-fg' : 'border-ink/10 text-muted'}`}>
+          <div key={position} aria-label={`Position ${position}, value ${value}`} className={`min-w-12 max-w-32 shrink-0 rounded-lg border p-2 text-center font-code [overflow-wrap:anywhere] ${current.focus.includes(position) ? 'border-brand bg-brand/10 text-fg' : 'border-ink/10 text-muted'}`}>
             <span className="block text-xs">i={position}</span>
             <span className="block text-lg font-bold">{value}</span>
           </div>
         ))}
       </div>
-      <p className="text-xs text-muted">i is the zero-based position; the larger number is its value.</p>
+      <p className="text-xs text-muted">i is the zero-based input position; the item below it is the original input value.</p>
       <dl className="grid grid-cols-2 gap-4 border-y border-ink/10 py-4 text-sm" aria-label="Current trace step">
         {trace.columns.map((column, cellIndex) => <div key={column}><dt className="text-muted">{column}</dt><dd className="mt-1 font-code text-fg">{current.cells[cellIndex]}</dd></div>)}
       </dl>

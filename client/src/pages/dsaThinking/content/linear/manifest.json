@@ -1,0 +1,62 @@
+[
+  {
+    "patternId": "inward-pointers",
+    "taskIds": ["dev-dsa-check-001", "dev-dsa-check-002", "dev-dsa-check-003"]
+  },
+  {
+    "patternId": "foundations",
+    "taskIds": ["dev-dsa-check-004", "dev-dsa-check-005", "dev-dsa-check-006"]
+  },
+  {
+    "patternId": "hashing",
+    "taskIds": ["dev-dsa-check-007", "dev-dsa-check-008", "dev-dsa-check-009"]
+  },
+  {
+    "patternId": "prefix-difference",
+    "taskIds": ["dev-dsa-check-010", "dev-dsa-check-011", "dev-dsa-check-012"]
+  },
+  {
+    "patternId": "read-write-pointers",
+    "taskIds": ["dev-dsa-check-013", "dev-dsa-check-014", "dev-dsa-check-015"]
+  },
+  {
+    "patternId": "fixed-window",
+    "taskIds": ["dev-dsa-check-016", "dev-dsa-check-017", "dev-dsa-check-018"]
+  },
+  {
+    "patternId": "variable-window",
+    "taskIds": ["dev-dsa-check-019", "dev-dsa-check-020", "dev-dsa-check-021"]
+  },
+  {
+    "patternId": "sorting-selection",
+    "taskIds": ["dev-dsa-check-022", "dev-dsa-check-023", "dev-dsa-check-024"]
+  },
+  {
+    "patternId": "binary-search",
+    "taskIds": ["dev-dsa-check-025", "dev-dsa-check-026", "dev-dsa-check-027"]
+  },
+  {
+    "patternId": "stack-queue",
+    "taskIds": ["dev-dsa-check-028", "dev-dsa-check-029", "dev-dsa-check-030"]
+  },
+  {
+    "patternId": "monotonic-stack-deque",
+    "taskIds": ["dev-dsa-check-031", "dev-dsa-check-032", "dev-dsa-check-033"]
+  },
+  {
+    "patternId": "intervals-sweep",
+    "taskIds": ["dev-dsa-check-034", "dev-dsa-check-035", "dev-dsa-check-036"]
+  },
+  {
+    "patternId": "greedy",
+    "taskIds": ["dev-dsa-check-037", "dev-dsa-check-038", "dev-dsa-check-039"]
+  },
+  {
+    "patternId": "running-state",
+    "taskIds": ["dev-dsa-check-040", "dev-dsa-check-041", "dev-dsa-check-042"]
+  },
+  {
+    "patternId": "matrix-traversal",
+    "taskIds": ["dev-dsa-check-043", "dev-dsa-check-044", "dev-dsa-check-045"]
+  }
+]

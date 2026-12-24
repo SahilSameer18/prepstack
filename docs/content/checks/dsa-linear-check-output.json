@@ -1,0 +1,279 @@
+{
+  "phase": "4.2",
+  "status": "self-checked-development",
+  "sources": {
+    "files": [
+      "client/src/pages/dsaThinking/content/linear/authoring.js",
+      "client/src/pages/dsaThinking/content/linear/binary-search.js",
+      "client/src/pages/dsaThinking/content/linear/fixed-window.js",
+      "client/src/pages/dsaThinking/content/linear/foundations.js",
+      "client/src/pages/dsaThinking/content/linear/greedy.js",
+      "client/src/pages/dsaThinking/content/linear/hashing.js",
+      "client/src/pages/dsaThinking/content/linear/intervals-sweep.js",
+      "client/src/pages/dsaThinking/content/linear/inward-pointers.js",
+      "client/src/pages/dsaThinking/content/linear/manifest.json",
+      "client/src/pages/dsaThinking/content/linear/matrix-traversal.js",
+      "client/src/pages/dsaThinking/content/linear/monotonic-stack-deque.js",
+      "client/src/pages/dsaThinking/content/linear/prefix-difference.js",
+      "client/src/pages/dsaThinking/content/linear/read-write-pointers.js",
+      "client/src/pages/dsaThinking/content/linear/running-state.js",
+      "client/src/pages/dsaThinking/content/linear/sorting-selection.js",
+      "client/src/pages/dsaThinking/content/linear/stack-queue.js",
+      "client/src/pages/dsaThinking/content/linear/variable-window.js",
+      "client/src/pages/dsaThinking/content/developmentGuide.js",
+      "docs/content/checks/dsa-linear-check.cjs",
+      "docs/content/checks/dsa-linear-reference.java"
+    ],
+    "sha256": "726b03699114a69e62c4626e43482ae634911081aa06cc76acb670ac3bd24a56"
+  },
+  "compiler": "javac 27",
+  "target": "Java 21 on installed JVM; not a native Java 21 runtime",
+  "guides": [
+    {
+      "id": "dsa-guide-inward-pointers",
+      "version": "development-dsa-inward-pointers-v1",
+      "sha256": "5d5f948f2befe53ec88f97ba336a811bb36f0d64f146d77e74a27540a62c5ef0",
+      "subpatterns": [
+        "sorted-pair",
+        "symmetric-ends",
+        "anchor-and-pair",
+        "limiting-wall",
+        "side-bounded-water"
+      ],
+      "tasks": [
+        "dev-dsa-check-001",
+        "dev-dsa-check-002",
+        "dev-dsa-check-003"
+      ]
+    },
+    {
+      "id": "dsa-guide-foundations",
+      "version": "development-dsa-foundations-v1",
+      "sha256": "82e88a5f1f4b04382b7bfef18adfbe4c5e7bcd5e3b3470c6d7533bb9f050a3ea",
+      "subpatterns": [
+        "output-contract",
+        "trace-state",
+        "boundaries-and-cost"
+      ],
+      "tasks": [
+        "dev-dsa-check-004",
+        "dev-dsa-check-005",
+        "dev-dsa-check-006"
+      ]
+    },
+    {
+      "id": "dsa-guide-hashing",
+      "version": "development-dsa-hashing-v1",
+      "sha256": "e39387b5677dba4a7128abb9e2c68beb933f782154897ea4ed5285e128287f32",
+      "subpatterns": [
+        "complement-lookup",
+        "frequency-counts",
+        "canonical-grouping",
+        "set-runs"
+      ],
+      "tasks": [
+        "dev-dsa-check-007",
+        "dev-dsa-check-008",
+        "dev-dsa-check-009"
+      ]
+    },
+    {
+      "id": "dsa-guide-prefix-difference",
+      "version": "development-dsa-prefix-difference-v1",
+      "sha256": "32425b37b0515c0afed57773e95abb256ae8c38bafdface9a27a112a9276a489",
+      "subpatterns": [
+        "static-range-sums",
+        "prefix-frequency",
+        "offline-difference",
+        "rectangle-prefix",
+        "prefix-suffix-product"
+      ],
+      "tasks": [
+        "dev-dsa-check-010",
+        "dev-dsa-check-011",
+        "dev-dsa-check-012"
+      ]
+    },
+    {
+      "id": "dsa-guide-read-write-pointers",
+      "version": "development-dsa-read-write-pointers-v1",
+      "sha256": "5fe98a2abea16803a6217bfc8be883ba560c10afa33905d5a806e471e0ce8d88",
+      "subpatterns": [
+        "stable-filter",
+        "sorted-deduplication",
+        "three-way-partition"
+      ],
+      "tasks": [
+        "dev-dsa-check-013",
+        "dev-dsa-check-014",
+        "dev-dsa-check-015"
+      ]
+    },
+    {
+      "id": "dsa-guide-fixed-window",
+      "version": "development-dsa-fixed-window-v1",
+      "sha256": "82bac3f8ca377f1f0d6ebb27b6069404d07dc90224f42e90d4f1705bacedd1bf",
+      "subpatterns": [
+        "fixed-sum",
+        "fixed-frequency",
+        "fixed-anagram"
+      ],
+      "tasks": [
+        "dev-dsa-check-016",
+        "dev-dsa-check-017",
+        "dev-dsa-check-018"
+      ]
+    },
+    {
+      "id": "dsa-guide-variable-window",
+      "version": "development-dsa-variable-window-v1",
+      "sha256": "fb86a8d52fd3184db5eed97ac6595b27e7c9eccfd56ad2fb654f8ac843b9c04b",
+      "subpatterns": [
+        "longest-at-most",
+        "shortest-nonnegative-sum",
+        "minimum-cover",
+        "exactly-k-via-at-most",
+        "last-seen-jump"
+      ],
+      "tasks": [
+        "dev-dsa-check-019",
+        "dev-dsa-check-020",
+        "dev-dsa-check-021"
+      ]
+    },
+    {
+      "id": "dsa-guide-sorting-selection",
+      "version": "development-dsa-sorting-selection-v1",
+      "sha256": "6325bc822ad73c67dd102c8136a336adf6f351e51498b521b47621b2c3bde79f",
+      "subpatterns": [
+        "sort-and-scan",
+        "merge-sorted-streams",
+        "partition-selection",
+        "merge-inversions"
+      ],
+      "tasks": [
+        "dev-dsa-check-022",
+        "dev-dsa-check-023",
+        "dev-dsa-check-024"
+      ]
+    },
+    {
+      "id": "dsa-guide-binary-search",
+      "version": "development-dsa-binary-search-v1",
+      "sha256": "cf50d9356954283d9c8e349a86aa37aa0a6fb20a6727e076e912747e3924bfc2",
+      "subpatterns": [
+        "lower-upper-bound",
+        "monotone-predicate",
+        "rotated-order",
+        "search-answer-space",
+        "row-major-search"
+      ],
+      "tasks": [
+        "dev-dsa-check-025",
+        "dev-dsa-check-026",
+        "dev-dsa-check-027"
+      ]
+    },
+    {
+      "id": "dsa-guide-stack-queue",
+      "version": "development-dsa-stack-queue-v1",
+      "sha256": "d69c3d7790c608265c444314298211f0f6ca84b7440811999cb67c47028d05f0",
+      "subpatterns": [
+        "nested-delimiters",
+        "postfix-evaluation",
+        "fifo-simulation"
+      ],
+      "tasks": [
+        "dev-dsa-check-028",
+        "dev-dsa-check-029",
+        "dev-dsa-check-030"
+      ]
+    },
+    {
+      "id": "dsa-guide-monotonic-stack-deque",
+      "version": "development-dsa-monotonic-stack-deque-v1",
+      "sha256": "6bc661bc7e963c484ccf067d09713cab3f82b026baef3a5bb7752e595357318d",
+      "subpatterns": [
+        "next-greater",
+        "histogram-boundaries",
+        "window-extreme",
+        "negative-sum-shortest"
+      ],
+      "tasks": [
+        "dev-dsa-check-031",
+        "dev-dsa-check-032",
+        "dev-dsa-check-033"
+      ]
+    },
+    {
+      "id": "dsa-guide-intervals-sweep",
+      "version": "development-dsa-intervals-sweep-v1",
+      "sha256": "f0343e57f50a07c0dd5b71fc10f5c99f0341f2a191048e0061908fdd9207a2bd",
+      "subpatterns": [
+        "merge-closed",
+        "half-open-peak",
+        "union-length"
+      ],
+      "tasks": [
+        "dev-dsa-check-034",
+        "dev-dsa-check-035",
+        "dev-dsa-check-036"
+      ]
+    },
+    {
+      "id": "dsa-guide-greedy",
+      "version": "development-dsa-greedy-v1",
+      "sha256": "f6848922d0ada12a87f02cb1c23899b24d8b24ec9d89e7bb12e16800abe57bc4",
+      "subpatterns": [
+        "earliest-finish",
+        "farthest-reachable",
+        "minimum-jump-layers"
+      ],
+      "tasks": [
+        "dev-dsa-check-037",
+        "dev-dsa-check-038",
+        "dev-dsa-check-039"
+      ]
+    },
+    {
+      "id": "dsa-guide-running-state",
+      "version": "development-dsa-running-state-v1",
+      "sha256": "e17662c44565b9033ec36abc0ea156cd2c9e396ef1fa75397ad2c969150afd96",
+      "subpatterns": [
+        "kadane-ending-here",
+        "product-extremes",
+        "majority-candidate",
+        "two-majority-candidates",
+        "earlier-minimum"
+      ],
+      "tasks": [
+        "dev-dsa-check-040",
+        "dev-dsa-check-041",
+        "dev-dsa-check-042"
+      ]
+    },
+    {
+      "id": "dsa-guide-matrix-traversal",
+      "version": "development-dsa-matrix-traversal-v1",
+      "sha256": "20f731b48689f26ac6fded546ad56d7f4d1c0ec7b930e563d9a09ba46f074b11",
+      "subpatterns": [
+        "spiral-boundaries",
+        "square-rotation",
+        "row-column-markers",
+        "staircase-search"
+      ],
+      "tasks": [
+        "dev-dsa-check-043",
+        "dev-dsa-check-044",
+        "dev-dsa-check-045"
+      ]
+    }
+  ],
+  "workedResults": 59,
+  "referenceOutput": [
+    "REFERENCE workloads: arrays=3906, string groups=1000, interval/update groups=800, matrices=600",
+    "REFERENCE assertions: 609313",
+    "REFERENCE coverage: {activity subset enumeration=800, at-most count=15624, binary boundaries=27342, bracket reduction reference=1000, capacity cut enumeration=2005, closed interval components=800, container pair enumeration=364, count occurrences=27342, cover enumeration=1000, dedup length=3906, dedup prefix=3906, distinct rotations=418, documented invalid-domain flattened order=1, documented invalid-domain matrix result=1, documented invalid-domain predicate result=1, documented invalid-domain rotation result=1, documented invalid-domain sum-window result=1, equal pairs=3906, exact maximum product=3905, exactly count=15624, expression-tree reference=1000, filter length=3906, first position=27342, fixed distinct=18555, fixed sum=18555, four rotations restore input=125, grouping sorted-key reference=1000, hash pair empty result=11098, hash pair existence=27342, hash pair indices=16244, hash pair sum=16244, histogram enumeration=364, interval input preserved=800, invalid-condition rejection=8, inversions=3906, jump shortest path=364, left boundary never moves backwards=1, longest distinct=15624, majority verification=3906, matrix original-marker reference=600, matrix read-only examples preserved input=600, merge concatenation reference=500, monotone sentinel boundaries=45, n/3 verification=3906, next strict greater=3906, nonempty maximum sum=3905, nonnegative shortest=1820, occupancy enumeration=800, original input preserved=3906, palindrome reverse reference=1000, permutation enumeration=1000, product excluding position=3906, queue closed-form reference=1641, rainwater per-position bounds=364, range-add direct reference=800, reachability enumeration=364, rectangle direct sum=3000, rotation coordinate map=125, row-major input preserved=600, row-major linear reference=9238, run wraparound guard=1, sale must follow buy=1, selection permutation=18555, selection rank=18555, signed alternative=1, signed shortest=19530, sorted duplicate=3906, sorted pair empty result=11098, sorted pair existence=27342, sorted pair indices=16244, sorted pair input preserved=3906, sorted pair sum=16244, spiral visited-cell reference=600, stable prefix=3906, staircase linear reference=9000, static range=76416, target ranges=27342, task 001=1, task 002=1, task 003=1, task 004=1, task 005=1, task 006=1, task 007=1, task 008=1, task 009=1, task 010=1, task 011 after update=1, task 011 before update=1, task 012=1, task 013 length=1, task 013 prefix=1, task 014=1, task 015=1, task 016=1, task 017=1, task 018=1, task 019=1, task 020=1, task 021=1, task 022=1, task 023 original positions=1, task 023 sorted positions are not original=1, task 024=1, task 025=1, task 026 correct first true=1, task 026 unsafe binary answer=1, task 027=1, task 028=1, task 029=1, task 030=1, task 031=1, task 032=1, task 033=1, task 034=1, task 035=1, task 036=1, task 037=1, task 038 compare two overlapping values=1, task 039=1, task 040=1, task 041=1, task 042=1, task 043=1, task 044 rectangular allocation=1, task 045=1, three-way partition=364, time-ordered pair difference=3906, total=3906, triple values=3906, union unit-segment reference=800, unique substring enumeration=1000, unique triples=3906, value runs=3906, wide area multiplication=1, wide capacity=1, wide container area=1, wide exact prefix products=1, wide interval subtraction=1, wide pair existence=1, wide pair indices=1, wide pair sum=1, wide price difference=1, wide sum=1, wide water total=1, window maxima=18555}"
+  ],
+  "limits": "Exact authored code and finite references only. Trace wording/source/conditions are self-reviewed, not a proof of every possible input or verified learner performance. No database, paid API or production release."
+}

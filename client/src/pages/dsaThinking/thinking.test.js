@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import guide from './content/developmentGuide';
 import { assertGuide } from './guideValidation';
 import { catalog, browseTopics, topicsForPattern } from './thinkingCatalog';
-import { loadGuide, loadTask } from './guideContent';
+import { availablePatternIds, loadGuide, loadTask } from './guideContent';
+import manifest from './content/linear/manifest.json';
 import { assistanceFor, compareAttempt, newAttempt, nextHint, retryAttempt, strongerHelp } from './practiceAttempt';
 import { helpForTask, rememberHelp } from './previewSession';
 
@@ -10,13 +11,52 @@ const pattern = catalog.patterns.find((entry) => entry.id === guide.patternId);
 const task = guide.tasks[0];
 
 describe('DSA thinking content and navigation', () => {
-  it('resolves one shared development guide and keeps planned and missing destinations distinct', async () => {
+  it('resolves shared development guides and keeps planned and missing destinations distinct', async () => {
     expect((await loadGuide(guide.patternId)).guide.id).toBe(pattern.guide);
-    expect((await loadGuide('hashing')).status).toBe('planned');
+    expect((await loadGuide('heaps')).status).toBe('planned');
     expect((await loadGuide('not-a-pattern')).status).toBe('missing');
     expect((await loadTask(task.id)).task.version).toBe(task.version);
     expect((await loadTask('not-a-task')).status).toBe('missing');
   });
+
+  it('validates every linear guide and resolves all 45 stable neutral tasks without changing content', async () => {
+    expect([...availablePatternIds].sort()).toEqual(manifest.map((entry) => entry.patternId).sort());
+    const ids = new Set();
+    let units = 0;
+    for (const entry of manifest) {
+      const reply = await loadGuide(entry.patternId);
+      expect(reply.status).toBe('ready');
+      const before = JSON.stringify(reply.guide);
+      expect(assertGuide(reply.guide, reply.pattern)).toBe(reply.guide);
+      units += reply.guide.subpatterns.length;
+      expect(reply.guide.tasks.map((task) => task.id)).toEqual(entry.taskIds);
+      for (const task of reply.guide.tasks) {
+        expect(ids.has(task.id)).toBe(false);
+        ids.add(task.id);
+        const resolved = await loadTask(task.id);
+        expect(resolved.guide.id).toBe(reply.guide.id);
+        expect(resolved.task).toEqual(task);
+      }
+      expect(JSON.stringify(reply.guide)).toBe(before);
+    }
+    expect(units).toBe(59);
+    expect(ids.size).toBe(45);
+    expect((await loadTask('dev-dsa-check-046')).status).toBe('missing');
+  });
+
+  for (const [name, mutate] of Object.entries({
+    duplicate: (data) => data.subpatterns.push(structuredClone(data.subpatterns[0])),
+    explanation: (data) => { data.subpatterns[0].why = ''; },
+    result: (data) => { data.subpatterns[0].example.expected = ''; },
+    trace: (data) => { data.subpatterns[0].example.trace.steps[0].focus = [-1]; },
+  })) {
+    it(`rejects a subpattern with invalid ${name}`, async () => {
+      const reply = await loadGuide('hashing');
+      const changed = structuredClone(reply.guide);
+      mutate(changed);
+      expect(() => assertGuide(changed, reply.pattern)).toThrow('Invalid thinking guide');
+    });
+  }
 
   it('keeps all topic destinations bidirectional and search/filter reads non-mutating', () => {
     const before = JSON.stringify(catalog);

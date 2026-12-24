@@ -35,7 +35,8 @@ function PracticeBody({ task, guide }) {
   const [notes, setNotes] = useState('');
   const [obstacle, setObstacle] = useState('');
   const [checked, setChecked] = useState([]);
-  const nextTask = guide.tasks.find((entry) => entry.id !== task.id);
+  const taskIndex = guide.tasks.findIndex((entry) => entry.id === task.id);
+  const nextTask = guide.tasks.length > 1 ? guide.tasks[(taskIndex + 1) % guide.tasks.length] : null;
 
   function openHint() {
     setAttempt((previous) => nextHint(previous, task.hints.length));

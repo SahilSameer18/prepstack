@@ -72,7 +72,7 @@ if (!SITE_URL.startsWith('https://')) fail(`SITE_URL must be https (got ${SITE_U
 const assets = path.join(DIST, 'assets');
 for (const file of fs.readdirSync(assets).filter((name) => name.endsWith('.js'))) {
   const code = fs.readFileSync(path.join(assets, file), 'utf8');
-  if (code.includes('development-dsa-pair-v1') || code.includes('dev-dsa-check-001')) {
+  if (/development-dsa-|dev-dsa-check-\d+/.test(code)) {
     fail(`development DSA fixture leaked into production asset: ${file}`);
   }
 }

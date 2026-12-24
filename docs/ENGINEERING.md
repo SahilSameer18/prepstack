@@ -94,3 +94,10 @@ Run node server/scripts/export-dsa-thinking.js after an approved topic/pattern m
 Written answers are not saved. Only non-personal help exposure stays in module memory, because MainLayout remounts route content. Reloading defaults prior exposure to unknown. Retries cannot remove known hint/solution exposure. Comparison and rubric selections remain self-reported, never test-checked learner evidence. No account data was introduced; existing deletion semantics are unchanged. Reviewed evidence/scheduling/Knowledge integration remains in 4.5.
 
 [Source, format and release limits](content/source-notes/dsa-phase41.md). [Verification](../TESTING.md#phase-41-shared-dsa-guide-and-practice-experience).
+
+
+## DSA linear thinking content (Phase 4.2)
+
+Use one authored family file in `client/src/pages/dsaThinking/content/linear/`. `authoring.js` supplies common structure; it does not invent explanations. `manifest.json` keeps explicit task IDs. `guideContent.js` loads only the requested family; `guideValidation.js` checks structure; `SubpatternList.jsx` reuses the trace renderer for optional variations. Keep the original 4.1 fixture unchanged for its retained source/version record. No new API, storage or evidence producer.
+
+Run `node docs/content/checks/dsa-linear-check.cjs` after edits: it compiles the exact displayed Java, checks every worked result and executes independent references. Review changed sources/conditions/trace/task prose separately. Refresh the version-bound `dsaThinkingLinear` register only after these checks; `governance-check.cjs` rejects stale source/report metadata and premature review/release claims. This does not index or publish drafts. [Scope and limitations](content/source-notes/dsa-phase42.md).

@@ -1,15 +1,23 @@
-// Authoring boundary: fail clearly instead of rendering an incomplete guide.
-// This validates the format, not the truth of an explanation or a learner's code.
+// Authoring format checks, kept separate from loading and rendering.
+// Source reading and executable checks establish truth; a schema alone cannot.
 const text = (value) => typeof value === 'string' && value.trim().length > 0;
 const list = (value) => Array.isArray(value) && value.length > 0;
 const https = (value) => {
   try { return new URL(value).protocol === 'https:'; } catch { return false; }
 };
-
+function check(condition, message) {
+  if (!condition) throw new Error(`Invalid thinking guide: ${message}`);
+}
+function checkExample(example) {
+  check(example && text(example.title) && text(example.prompt) && text(example.code) && text(example.codeNote), 'worked example');
+  check(list(example.values) && example.values.every((value) => Number.isFinite(value) || text(value)), 'trace values');
+  const trace = example.trace;
+  check(list(trace?.columns) && trace.columns.every(text) && list(trace.steps), 'trace');
+  check(trace.steps.every((step) => step.cells?.length === trace.columns.length
+    && step.cells.every(text) && text(step.explanation) && Array.isArray(step.focus)
+    && step.focus.every((index) => Number.isInteger(index) && index >= 0 && index < example.values.length)), 'trace steps');
+}
 export function assertGuide(guide, pattern) {
-  const check = (condition, message) => {
-    if (!condition) throw new Error(`Invalid thinking guide: ${message}`);
-  };
   check(guide?.id === pattern.guide && guide.patternId === pattern.id, 'identity');
   for (const field of ['version', 'title', 'goal', 'baseline']) check(text(guide[field]), field);
   check(guide.status === 'development', 'unreviewed release status');
@@ -17,15 +25,22 @@ export function assertGuide(guide, pattern) {
     && new Set(guide.prerequisites).size === guide.prerequisites.length
     && guide.prerequisites.every((id) => pattern.prerequisites.includes(id)), 'prerequisites');
   check(list(guide.terms) && guide.terms.every((entry) => text(entry.term) && text(entry.meaning)), 'terms');
-  check(guide.reasoning?.length === 4 && guide.reasoning.every((entry) => text(entry.title) && text(entry.text)), 'reasoning');
-  const example = guide.example;
-  check(example && text(example.title) && text(example.prompt) && text(example.code) && text(example.codeNote), 'worked example');
-  check(list(example.values) && example.values.every(Number.isFinite), 'trace values');
-  const trace = example.trace;
-  check(list(trace?.columns) && trace.columns.every(text) && list(trace.steps), 'trace');
-  check(trace.steps.every((step) => step.cells?.length === trace.columns.length
-    && step.cells.every(text) && text(step.explanation) && Array.isArray(step.focus)
-    && step.focus.every((index) => Number.isInteger(index) && index >= 0 && index < example.values.length)), 'trace steps');
+  check(new Set(guide.terms.map((entry) => entry.term)).size === guide.terms.length, 'duplicate terms');
+  const titles = ['When to use it', 'How to think', 'Why it works', 'When it fails'];
+  check(guide.reasoning?.length === titles.length
+    && guide.reasoning.every((entry, index) => entry.title === titles[index] && text(entry.text)), 'reasoning');
+  checkExample(guide.example);
+  if (guide.subpatterns) {
+    check(list(guide.subpatterns), 'subpatterns');
+    const ids = new Set();
+    for (const unit of guide.subpatterns) {
+      check(text(unit.id) && !ids.has(unit.id), 'subpattern identity');
+      ids.add(unit.id);
+      for (const field of ['title', 'when', 'think', 'why', 'fails', 'costs']) check(text(unit[field]), `subpattern ${field}`);
+      checkExample(unit.example);
+      check(text(unit.example.expected), 'subpattern expected result');
+    }
+  }
   const partial = guide.partial;
   check(text(partial?.question) && list(partial.options) && partial.options.every(text)
     && Number.isInteger(partial.answer) && partial.answer >= 0 && partial.answer < partial.options.length

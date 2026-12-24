@@ -3,7 +3,7 @@ import { MagnifyingGlass } from '@phosphor-icons/react';
 import SelectField from '../../components/ui/SelectField';
 import { EmptyState } from '../../components/ui/StateComponents';
 import { browseTopics, catalog, guidePath } from './thinkingCatalog';
-import { hasDevelopmentGuide } from './guideContent';
+import { availablePatternIds, hasDevelopmentGuide } from './guideContent';
 
 export default function ThinkingIndex() {
   const [params, setParams] = useSearchParams();
@@ -32,7 +32,7 @@ export default function ThinkingIndex() {
         <p className="mb-3 font-code text-xs uppercase tracking-widest text-brand">DSA thinking and practice</p>
         <h1 className="font-display text-3xl font-bold tracking-tight sm:text-5xl">Understand the choice.</h1>
         <p className="mt-5 text-base leading-relaxed text-fg-3 sm:text-lg">Find approaches worth considering. Learn what makes them work, then try a task without the pattern label.</p>
-        <p className="mt-3 text-sm leading-relaxed text-muted">One development example is ready to try. Other guides are being prepared. Topic links suggest candidates; they do not tell you the answer to every problem.</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{availablePatternIds.length} guides are available in this local preview. Later-phase guides are being prepared. Topic links suggest candidates; they do not tell you the answer to every problem.</p>
       </header>
 
       <div className="my-8 space-y-5 border-y border-ink/10 py-5">

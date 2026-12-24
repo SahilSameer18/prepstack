@@ -1,10 +1,12 @@
 # DSA thinking and practice — Phase 4
 
-24 December 2026. **Phases 4.0 and 4.1 completed locally; 4.2 is next.** Java first, simple English, placement learners and 0–4 YOE, free operation. MAANG-level preparation is the minimum quality ambition, not a readiness certificate or hiring guarantee.
+24 December 2026. **Phases 4.0–4.2 completed locally; 4.3 is next.** Java first, simple English, placement learners and 0–4 YOE, free operation. MAANG-level preparation is the minimum quality ambition, not a readiness certificate or hiring guarantee.
 
 [Phase 4.0 audit and mapping](../content/dsa/README.md): all five sheets / 87 topic sections; 211 candidate associations / 35 proposed shared guide destinations. Source-data hashes and permanent checks preserve progress identities. Guide briefs stay planning-only; full technical examples and publication checks follow in their authoring slices. Use simple wording and explain technical terms at first use.
 
-[Phase 4.1 implementation and research](../content/source-notes/dsa-phase41.md): shared development-only browsing/guide/trace/practice flow, one source-checked original Java fixture and a changed-condition task. Validate help history, neutral tasks, mobile/keyboard states and production exclusion. Other guides remain planned; no saved progress/evidence writes or automatic mastery claims. Next is 4.2 authoring, followed by 4.3–4.5 in order.
+[Phase 4.1 implementation and research](../content/source-notes/dsa-phase41.md): shared development-only browsing/guide/trace/practice flow, one source-checked original Java fixture and a changed-condition task. Validate help history, neutral tasks, mobile/keyboard states and production exclusion. That dated slice validated one fixture; it did not publish a curriculum. No saved progress/evidence writes or automatic mastery claims.
+
+[Phase 4.2 research, coverage and implementation](../content/source-notes/dsa-phase42.md): 15 development families, 59 checked variations/decision units and 45 neutral tasks. All planned linear/search/ordering families are authored; 20 other families remain for later slices. [Verification](../../TESTING.md#phase-42-linear-search-and-ordering-reasoning) records exact Java/reference, browser, regression and preservation checks. Independent review/publication remain held. Next: 4.3, then 4.4–4.5 in order.
 
 This plan supersedes the fixed 34-lesson/70,000-word proposal. Keep the existing filename for link compatibility. The older proposal is retained below as history; its subject, schema, timings, diagram and wave assumptions are not implementation instructions.
 
