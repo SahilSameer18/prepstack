@@ -1,5 +1,7 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**Phase 4.5 compatibility:** optional DSA thinking references now appear inside Task options using stable saved refs. No tasks, evidence, completions, review dates, estimates or scheduler rules change. Today keeps its single Start and no extra guide controls. Browser verification compares saved plan items before/after help. [Handoff](../content/source-notes/dsa-phase45.md).
+
 **Phases 4.3/4.4 compatibility:** all 35 DSA guides and mixed sets remain development-only. No planner activities, saved solves, task keys, review dates, Today controls or scheduling rules changed. Integration follows in 4.5.
 
 **Phase 4.2 DSA compatibility, 24 December 2026:** 15 local thinking guides / 59 decision units / 45 neutral tasks are development-only and do not become planner activities. Five-sheet identities, 13 roadmap step IDs, saved solves/reviews/splits, scheduling and Today remain unchanged. Full planning/evidence/account-deletion regressions pass. No new persistence or Knowledge ingestion. [Verification](../../TESTING.md#phase-42-linear-search-and-ordering-reasoning).

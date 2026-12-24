@@ -1,4 +1,5 @@
 import { studyMaterial } from './studyPlan';
+export const STUDY_HELP_OPENED_EVENT = 'prepstack:study-help-opened';
 
 /**
  * Deterministic-first "Stuck?" help resolver for My Plan task detail dialog.

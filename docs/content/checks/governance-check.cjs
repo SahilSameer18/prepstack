@@ -48,6 +48,25 @@ if (register.dsaThinkingLinear) {
   require('./dsa-linear-governance.cjs').checkLinearBatch(register.dsaThinkingLinear);
 }
 assert.equal(register.baselineRevision, baseline.baselineCommit, 'Baseline revision changed');
+if (register.dsaThinkingIntegration) {
+  const integration = register.dsaThinkingIntegration;
+  assert.equal(integration.phase, '4.5');
+  assert.equal(integration.status, 'local-integration-verified');
+  assert.equal(integration.release, 'hold');
+  assert.equal(integration.independentReview, 'pending');
+  assert.equal(integration.progressMigration, false);
+  exists(integration.sourceNotes); exists(integration.evidence); exists(integration.export);
+  const exported = read(integration.export).toString('utf8').replace(/\r\n/g, '\n');
+  assert.equal(hash(exported), integration.sha256, 'DSA Knowledge export checks are stale');
+  const units = JSON.parse(exported);
+  assert.equal(units.length, integration.units);
+  assert.equal(new Set(units.map(unit => unit.guideId)).size, integration.guides);
+  const published = JSON.parse(read('server/src/modules/knowledge/knowledge-manifest.json'));
+  const preview = JSON.parse(read('server/src/modules/knowledge/dsa-preview-manifest.json'));
+  assert.equal(published.totalChunks, integration.publishedChunks);
+  assert.equal(preview.totalChunks, integration.previewChunks);
+  assert.deepEqual(preview.chunkIds, [...published.chunkIds, ...units.map(unit => `dsa:${unit.id}`)].sort());
+}
 if (register.dsaThinkingAdvanced) require('./dsa-advanced-governance.cjs').checkAdvancedBatch(register.dsaThinkingAdvanced);
 assert.equal(register.decisions.dsaFirstLanguage, 'Java', 'Owner approved Java first');
 assert.equal(register.decisions.independentReviewers, 'none available', 'Update the owner decision explicitly when reviewer availability changes');

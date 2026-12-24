@@ -3,17 +3,21 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react';
 import { resolveRelatedHelp } from '../../utils/studyHelp';
 import { knowledgeService } from '../../api/services/knowledgeService';
+import ThinkingLinks from '../dsa/ThinkingLinks';
+import { thinkingContext, thinkingLinks } from '../../utils/dsaThinkingLinks';
 
 // Lives ONLY inside the task options dialog (never on StudyToday.jsx).
 // Deterministic link first (0 API calls); semantic search runs only when clicked on custom tasks.
 export default function RelatedHelp({ item, onClose }) {
   const help = resolveRelatedHelp(item);
+  const context = thinkingContext(item);
+  const hasThinkingHelp = import.meta.env.DEV && thinkingLinks(context).length > 0;
   const [state, setState] = useState({ loading: false, searched: false, error: false, results: [] });
   const abortRef = useRef(null);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  if (help.kind === 'none') return null;
+  if (help.kind === 'none' && !hasThinkingHelp) return null;
 
   async function findNotes() {
     abortRef.current?.abort();
@@ -32,6 +36,7 @@ export default function RelatedHelp({ item, onClose }) {
   return (
     <div className="space-y-2 border-t border-ink/[0.08] pt-4">
       <p className="font-code text-xs uppercase tracking-wider text-muted">Stuck? Related help</p>
+      {hasThinkingHelp && <ThinkingLinks {...context} onNavigate={onClose} />}
 
       {help.kind === 'direct' && (
         <Link

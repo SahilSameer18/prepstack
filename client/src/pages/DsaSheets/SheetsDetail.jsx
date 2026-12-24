@@ -14,6 +14,7 @@ import { useAuth } from '../../hooks/useAuth';
 import SignInNotice from '../../components/auth/SignInNotice';
 import SheetHeader from './components/SheetHeader';
 import ProblemRow from './components/ProblemRow';
+import ThinkingLinks from '../../components/dsa/ThinkingLinks';
 import { SPRING } from "../../utils/motion";
 
 const LEVEL_FILTERS = ['All', 'Easy', 'Medium', 'Hard'];
@@ -297,6 +298,7 @@ const SheetsDetail = () => {
                       className="overflow-hidden"
                     >
                       <div className="mb-4 ml-0 border-t border-ink/[0.08] sm:ml-14">
+                      <ThinkingLinks sheet={slug} topic={topic.id} />
                       {shown.map(({ problem, pIdx }) => (
                         <ProblemRow
                           key={pIdx}

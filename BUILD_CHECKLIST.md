@@ -22,7 +22,8 @@
 - [x] Complete Phase 4.1: [shared development guide/practice flow](docs/content/source-notes/dsa-phase41.md), research-first decisions, one exact-Java fixture, honest help/self-check provenance, production exclusion and preserved progress. [Verification](TESTING.md#phase-41-shared-dsa-guide-and-practice-experience).
 - [x] Complete Phase 4.2: [15 local families / 59 subpatterns / 45 neutral tasks](docs/content/source-notes/dsa-phase42.md), checked Java and conditions, versioned governance, responsive/browser/regression checks and progress preservation. [Verification](TESTING.md#phase-42-linear-search-and-ordering-reasoning). Independent review/publication remain held.
 - [x] Complete local 4.3/4.4 authoring and mixed practice. [Coverage](docs/content/source-notes/dsa-phase4344.md); [verification](TESTING.md#phases-43-and-44). Review/publication held.
-- [ ] **Next** — Phase 4.5 integration and release preparation.
+- [x] Complete Phase 4.5 local integration/release preparation: shared links, unchanged progress/Today, gated Knowledge preview, disposable ingestion/replay/citations and final checks. [Handoff](docs/content/source-notes/dsa-phase45.md); [verification](TESTING.md#phase-45-dsa-integration).
+- [ ] Phase 4 external release gates: independent DSA review, concrete approved publication, target backup/restore, real embeddings and deployed checks. Local completion does not imply live publication.
 - [ ] **Each subject release:** after technical verification rebuild Knowledge/SEO artifacts; after required review and release approval, seed notes and incrementally re-seed Knowledge, then check corpus/cache version and retrieval. DBMS, OS, CN, Java OOP and all HLD foundations/cases manifest/disposable ingestion checks are complete; the current manifest has 666 chunks. Live re-seeding remains pending approved publication.
 - [ ] **Deferred by owner** — Resume live auth and My Plan checks when the Render backend is available, expected 1 January 2027. Confirm deployed revisions, production backup readiness and provider allowances, then start the two-week learner pilot. See the [deferred checks](docs/research/PHASE_0_BASELINE.md#deferred-operational-checks).
 
@@ -83,7 +84,7 @@ Follow the [thinking/practice plan](docs/plans/DSA_LESSONS_PLAN.md). Exactly six
 - [x] 4.2 Linear, search and ordering reasoning (local development content; review/release held).
 - [x] 4.3 Linked, recursive and graph reasoning (local drafts).
 - [x] 4.4 DP, remaining coverage and independent practice (local drafts).
-- [ ] 4.5 Integration, final verification and release preparation.
+- [x] 4.5 Integration, final verification and release preparation (local complete; external release gates held).
 
 ## 4. Depth levels, code (`docs/plans/MY_PLAN_DEPTH_LEVELS_PLAN.md`; can run beside section 3)
 

@@ -1,3 +1,16 @@
+## Phase 4.5 DSA integration
+
+Local integration complete; independent review/live publication held. [Scope and release/backup/rollback handoff](docs/content/source-notes/dsa-phase45.md).
+
+- Full server: **1,272 passed / 238 suites**, zero failed/cancelled. Full client: **252 passed / 20 files**. Focused integration/architecture checks and final fail-closed environment checks also pass. No full suite repeated for documentation.
+- **14 distinct Chrome journeys pass**: main run 13 pass; the new search-help case pressed Ctrl+K before task hydration. Waited for the task and dialog; the one-case rerun passed. Integration covers sheet/roadmap links, direct variation citations, on-demand Ask mounting, conservative search assistance, plan-item preservation and Today’s single Start. Retained guide/mixed flows check keyboard, mobile touch, 320/390/768/1366 widths, loading/error states and representative themes/reduced motion. Physical devices/Safari/Firefox remain unverified.
+- Exact Java checks: retained **609,313** linear and **34,311** advanced assertions pass, with every displayed example result checked. Content IDs, task IDs, seed/URL semantics, saved histories and roadmap IDs remain unchanged.
+- Disposable MongoDB integration exports all **125** guide units, preserves all **666** original chunks byte-for-byte in the pure build, creates **791** preview chunks with synthetic vectors, replays with zero new synthetic embeddings, retrieves the intended unit, checks Ask citations and hides stale rows when preview is disabled. Production and missing NODE_ENV reject draft retrieval even when the flag is set. This validates mechanics, not real embedding relevance, live Atlas vector indexing or model-generated teaching quality. No real embedding/generation/Atlas calls.
+- Export drift and source IDs are checked permanently. Neutral prompts/hints/answers are absent from the export. Default Knowledge manifest and SEO copies rebuilt without published-content changes; preview IDs are stored in a separate manifest. Existing seed defaults remain the reviewed corpus.
+- ESLint, production build/prerender and SEO pass: **103 pages / 93 indexable / zero SEO warnings**; existing large-chunk warnings remain. Draft routes/content stay excluded from the production client. Formatting-only edits were removed before final handoff.
+
+Commands: node server/scripts/export-dsa-knowledge.cjs; node server/scripts/buildKnowledgeManifest.js [--dsa-preview]; node server/scripts/build-seo-content.js; both DSA Java checkers and governance; full npm test in server/client; client npm run lint and npm run build; browser dsa-integration/dsa-thinking/dsa-mixed specs. The dedicated integration test owns its temporary database and synthetic vectors; no real environment file or live seed is used.
+
 ## Phases 4.3 and 4.4
 
 Added 20 development families / 66 units / 60 tasks; total 35 / 125 / 105. [Research and scope](docs/content/source-notes/dsa-phase4344.md). All 66 exact Java examples compile and match results; **34,311 finite reference assertions** pass. The retained 4.2 checker still passes 609,313 assertions. Java targets release 21 on the installed newer JVM, not a native Java 21 runtime. Coverage is uneven by family, explicitly detailed in the saved reports; authored task/rubric prose remains self-reviewed.

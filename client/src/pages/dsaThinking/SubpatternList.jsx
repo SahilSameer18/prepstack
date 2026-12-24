@@ -1,6 +1,18 @@
 import TracePlayer from './TracePlayer';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 export default function SubpatternList({ subpatterns }) {
+  const { hash } = useLocation();
+  useEffect(() => {
+    const unit = subpatterns?.find(entry => hash === `#subpattern-${entry.id}`);
+    if (!unit) return;
+    const disclosure = document.getElementById(`subpattern-${unit.id}`);
+    if (disclosure) {
+      disclosure.open = true;
+      disclosure.scrollIntoView({ block: 'start' });
+    }
+  }, [hash, subpatterns]);
   if (!subpatterns?.length) return null;
   const labels = { when: 'When to use it', think: 'How to think', why: 'Why it works', fails: 'When it fails' };
   return (

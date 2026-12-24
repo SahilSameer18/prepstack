@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import AskPrepStack from '../../components/notes/AskPrepStack';
 import { Link, useParams } from 'react-router-dom';
 import Quiz from '../../components/notes/Quiz';
 import { catalog, guidePath, practicePath, topicsForPattern } from './thinkingCatalog';
@@ -27,6 +28,7 @@ function Connections({ pattern }) {
 }
 
 function GuideBody({ guide, pattern }) {
+  const [knowledgeOpen, setKnowledgeOpen] = useState(false);
   // The title and explanations already reveal an approach. A linked practice
   // attempt must not call this same-visit exposure independent work.
   useEffect(() => {
@@ -93,6 +95,11 @@ function GuideBody({ guide, pattern }) {
         </ul>
       </section>
       <Connections pattern={pattern} />
+      <details className="mt-8 border-y border-ink/10 py-3" onToggle={event => setKnowledgeOpen(event.currentTarget.open)}>
+        <summary className="cursor-pointer py-3 font-semibold text-brand">Ask about DSA · Knowledge preview</summary>
+        <p className="mt-2 text-sm text-muted">Uses enabled PrepStack sources. Reading or asking for help does not verify your implementation.</p>
+        {knowledgeOpen && <AskPrepStack subject="dsa" />}
+      </details>
       <section className="mt-8 border-t border-ink/10 pt-6">
         <h2 className="font-display text-xl font-bold">Existing practice and sources</h2>
         <p className="mt-2 text-sm text-muted">External solves keep their existing progress rules. This preview does not mark them solved.</p>

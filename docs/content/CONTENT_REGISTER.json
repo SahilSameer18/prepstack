@@ -110857,5 +110857,20 @@
       "independentReview": "pending",
       "release": "hold"
     }
+  },
+  "dsaThinkingIntegration": {
+    "phase": "4.5",
+    "status": "local-integration-verified",
+    "sourceNotes": "docs/content/source-notes/dsa-phase45.md",
+    "evidence": "TESTING.md",
+    "export": "server/src/shared/content/dsaThinkingPreview.json",
+    "sha256": "d1e71d5050afd2e60c66d3cdd282059e25c77c262cd44c1c09b732c3fc4e0ad6",
+    "guides": 35,
+    "units": 125,
+    "publishedChunks": 666,
+    "previewChunks": 791,
+    "progressMigration": false,
+    "independentReview": "pending",
+    "release": "hold"
   }
 }

@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const roadmapCatalog = require('../../shared/content/roadmapCatalog.json');
 const behavioralQuestions = require('../../shared/content/behavioralQuestions.json');
 const { findTopicIdentity } = require('../learning/topicIdentity');
+const dsaPreview = require('../../shared/content/dsaThinkingPreview.json');
 
 const CHUNKER_VERSION = 'v2';
 // Static literal requires so server/test/architecture.test.js can verify module boundaries.
@@ -144,6 +145,7 @@ function chunkBehavioralItem(item, opts = {}) {
 function buildChunks({
   embeddingModel = process.env.EMBEDDING_MODEL || 'gemini-embedding-001',
   embeddingDims = Number(process.env.EMBEDDING_DIMS) || 768,
+  includeDsaThinking = false,
 } = {}) {
   const opts = { embeddingModel, embeddingDims };
   const chunks = [];
@@ -162,6 +164,23 @@ function buildChunks({
   for (const item of behavioralQuestions) {
     chunks.push(chunkBehavioralItem(item, opts));
   }
+
+  // Explicit build option only. The live seed's defaults remain the reviewed
+  // corpus; preview ingestion is tested in a disposable database separately.
+  if (includeDsaThinking)
+    for (const unit of dsaPreview)
+      chunks.push(
+        makeChunk({
+          chunkId: `dsa:${unit.id}`,
+          sourceType: "dsa-guide",
+          subject: "dsa",
+          sectionId: unit.id,
+          title: unit.title,
+          url: unit.url,
+          text: unit.text,
+          ...opts,
+        }),
+      );
 
   return chunks;
 }

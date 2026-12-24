@@ -4,6 +4,7 @@ import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
 import { matchDestinations } from "../data/destinations";
 import { knowledgeService } from "../api/services/knowledgeService";
 import { OPEN_PALETTE_EVENT } from "./ui/SearchButton";
+import { STUDY_HELP_OPENED_EVENT } from "../utils/studyHelp";
 
 const MIN_SEMANTIC_CHARS = 4;
 const DEBOUNCE_MS = 450;
@@ -31,6 +32,9 @@ export default function CommandPalette() {
     ...visibleSemantic.results.map((r) => ({ key: `sem:${r.sourceType}:${r.sectionId}`, label: r.title, sub: r.subject, to: r.url, kind: "meaning" })),
   ];
   const current = Math.min(active, Math.max(allItems.length - 1, 0));
+  useEffect(() => {
+    if (open) window.dispatchEvent(new Event(STUDY_HELP_OPENED_EVENT));
+  }, [open]);
 
   const runSemanticSearch = async (text) => {
     if (text.length < MIN_SEMANTIC_CHARS) return;

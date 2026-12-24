@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { STUDY_HELP_OPENED_EVENT } from '../../utils/studyHelp';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { practiceQueue } from './practiceSets';
 import SelectField from '../../components/ui/SelectField';
@@ -39,6 +40,16 @@ function PracticeBody({ task, guide, setId }) {
   const taskIndex = guide.tasks.findIndex((entry) => entry.id === task.id);
   const nextTask = guide.tasks.length > 1 ? guide.tasks[(taskIndex + 1) % guide.tasks.length] : null;
   const queue = practiceQueue(setId, task.id);
+  // Search can expose guide snippets without navigation. Conservatively record
+  // opening it as help so a retry cannot claim known help was independent work.
+  useEffect(() => {
+    function rememberSearchHelp() {
+      rememberHelp([task.id], 'hinted');
+      setAttempt(previous => ({ ...previous, help: strongerHelp(previous.help, 'hinted') }));
+    }
+    window.addEventListener(STUDY_HELP_OPENED_EVENT, rememberSearchHelp);
+    return () => window.removeEventListener(STUDY_HELP_OPENED_EVENT, rememberSearchHelp);
+  }, [task.id]);
 
   function openHint() {
     setAttempt((previous) => nextHint(previous, task.hints.length));

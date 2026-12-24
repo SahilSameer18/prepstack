@@ -6,6 +6,7 @@ import { roadmaps } from "../../data/roadmaps.js";
 import { practiceLink, projectLink } from "./roadmapLinks";
 import PageBackdrop from "../../components/ui/PageBackdrop";
 import { useActiveHeading } from "../../hooks/useActiveHeading";
+import ThinkingLinks from "../../components/dsa/ThinkingLinks";
 
 // Every part of an opened step starts with the same small label, so the eye finds them at once.
 const LABEL = "mb-3 font-code text-xs uppercase tracking-[0.14em] text-muted";
@@ -178,6 +179,7 @@ const RoadmapDetail = () => {
                     >
                     <div className="space-y-8 border-t border-ink/[0.08] pb-10 pt-7">
                       <StepExtras step={detail} />
+                      {roadmap.slug === "dsa" && <ThinkingLinks step={detail.id} />}
 
                       {detail.resources && detail.resources.length > 0 && (
                         <div>

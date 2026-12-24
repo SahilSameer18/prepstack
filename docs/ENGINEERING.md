@@ -106,3 +106,10 @@ Run `node docs/content/checks/dsa-linear-check.cjs` after edits: it compiles the
 ## DSA recursive/graph/DP authoring (4.3/4.4)
 
 `content/advanced` uses the shared example renderer and keeps its own stable 046–105 task manifest. Shared Java definitions are isolated in `javaTypes.js`; importing a helper does not import another guide. `practiceSets.js` validates neutral fixed queues against known task IDs; no set completion is stored. Run `node docs/content/checks/dsa-advanced-check.cjs` and governance after edits. Reference-only branches show baseline implementations explicitly. See [scope](content/source-notes/dsa-phase4344.md).
+
+
+## DSA integration (4.5)
+
+`dsaThinkingLinks.js` resolves topic-level candidate links from existing IDs. `ThinkingLinks.jsx` is reused in open sheet topics, DSA roadmap steps and task-dialog help; production hides draft links. Deep Knowledge anchors open the referenced disclosure. Global search emits a shared help-opened event; mounted practice records conservative memory-only assistance. No new completion/evidence store or scheduler activity.
+
+`export-dsa-knowledge.cjs` generates shared server content, excluding neutral tasks/hints/answers. The chunker adds it only with an explicit build option; `--dsa-preview` writes a separate manifest. `knowledge.sources.js` permits retrieval only when NODE_ENV is development/test and DSA_THINKING_PREVIEW=true; production and an unset environment fail closed. Ask cache keys include preview state. The normal seed stays unchanged. See [verification/release limits](content/source-notes/dsa-phase45.md).

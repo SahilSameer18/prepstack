@@ -8,7 +8,7 @@ const knowledgeChunkSchema = new mongoose.Schema(
     sourceType: {
       type: String,
       required: true,
-      enum: ["notes", "roadmap", "behavioral"],
+      enum: ["notes", "roadmap", "behavioral", "dsa-guide"],
     },
     subject: { type: String, required: true, trim: true }, // "os", "dbms", roadmap slug, or "behavioral"
     sectionId: { type: String, required: true, trim: true },

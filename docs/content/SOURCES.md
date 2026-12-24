@@ -1,5 +1,7 @@
 # Sources
 
+Phase 4.5: [integration, preservation, Knowledge export and release handoff](source-notes/dsa-phase45.md). Reuses the version-bound 35-guide/125-unit content without new technical lesson claims. The default 666 chunks remain unchanged; 125 draft units join only the separate 791-chunk local preview. Independent review/publication remain held.
+
 Phases 4.3/4.4: [research, source limits and coverage](source-notes/dsa-phase4344.md), [exact Java check](checks/dsa-advanced-check.cjs) and [results](checks/dsa-advanced-check-output.json). 20 new families, 66 variations, 60 unsaved tasks; independent review/release held.
 
 Phase 4.2, 24 December 2026: [research, source limits and 15-family/59-unit coverage](source-notes/dsa-phase42.md), [exact Java checker](checks/dsa-linear-check.cjs) and [versioned results](checks/dsa-linear-check-output.json). The register tracks this local batch separately from the retained 4.1 fixture. Independent review/release held; no Notes/Knowledge publication.

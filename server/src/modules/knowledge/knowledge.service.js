@@ -6,6 +6,7 @@ const crypto = require('node:crypto');
 const { getRedis, redisKey } = require('../../shared/config/redis');
 const { embedQuery, getModel } = require('./embedder');
 const { retrieve } = require('./retriever');
+const { visibleSources } = require('./knowledge.sources');
 
 const QUERY_EMBED_TTL_SEC = 15 * 60;
 const memoryQueryCache = new Map();
@@ -87,6 +88,7 @@ async function searchKnowledge({ q, subject, embedFn = embedQuery } = {}) {
     queryEmbedding,
     limit: 15,
     subject,
+    sourceType: visibleSources(),
   });
 
   const isVector = path === 'atlas' || path === 'memory';

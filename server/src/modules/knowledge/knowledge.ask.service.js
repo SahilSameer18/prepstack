@@ -1,6 +1,6 @@
 // Ask PrepStack grounded Q&A service (RAG Phase 3A).
 // Follows RAG_KNOWLEDGE_PLAN.md §3.1 strictly:
-//   - Only retrieves from sourceType: 'notes' (never behavioral or resumes)
+//   - Notes by default; explicitly enabled nonproduction DSA preview may join them.
 //   - Checks answer cache BEFORE calling embeddings/LLM (keyed by corpusVersion from KnowledgeMeta)
 //   - Abstains early (0 LLM calls) below askMinScore; never gates on $text keyword scores (D8)
 //   - D13 reserve check fails closed so Ask never starves Role Analyzer or AI Project Ideas
@@ -20,6 +20,7 @@ const KnowledgeAskUsage = require('./knowledgeAskUsage.model');
 const { embedQuery } = require('./embedder');
 const { retrieve } = require('./retriever');
 const { getCachedQueryEmbedding, makeSnippet } = require('./knowledge.service');
+const { dsaPreviewEnabled, visibleSources } = require('./knowledge.sources');
 
 const ANSWER_CACHE_TTL_SEC = 60 * 60;
 const MAX_OUTPUT_TOKENS = 300;
@@ -65,7 +66,7 @@ async function getCorpusVersion() {
 function cacheKeyFor({ question, subject, interviewMode, corpusVersion }) {
   const hash = crypto
     .createHash('sha256')
-    .update(JSON.stringify({ policy: 'source-excerpts-v1', q: normalizeQuestion(question), subject: subject || '', interviewMode: Boolean(interviewMode), corpusVersion }))
+    .update(JSON.stringify({ policy: 'source-excerpts-v1', preview: dsaPreviewEnabled(), q: normalizeQuestion(question), subject: subject || '', interviewMode: Boolean(interviewMode), corpusVersion }))
     .digest('hex');
   return { hash, redis: redisKey('knowledge', 'ask', hash) };
 }
@@ -238,7 +239,7 @@ async function askPrepStack({
   const cached = await readAnswerCache(keyObj);
   if (cached) return { ...cached, cached: true };
 
-  // Charge embedQuery to D10 budget and strictly filter sourceType: 'notes'
+  // Charge embedQuery to D10 and restrict retrieval to the allowed sources.
   let queryEmbedding = null;
   try {
     queryEmbedding = await getCachedQueryEmbedding(question, embedFn);
@@ -251,7 +252,7 @@ async function askPrepStack({
     queryEmbedding,
     limit: 4,
     subject,
-    sourceType: 'notes',
+    sourceType: visibleSources({ ask: true }),
   });
 
   // D8: never gate Ask on $text keyword scores

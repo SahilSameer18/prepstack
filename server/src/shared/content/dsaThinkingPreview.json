@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "dsa-guide-inward-pointers:sorted-pair",
+    "guideId": "dsa-guide-inward-pointers",
+    "version": "5d5f948f2befe53ec88f97ba336a811bb36f0d64f146d77e74a27540a62c5ef0",
+    "title": "Two pointers moving towards each other — Eliminate impossible partners in sorted order",
+    "url": "/dsa/thinking/inward-pointers#subpattern-sorted-pair",
+    "text": "Use the order in a sorted array to rule out pairs safely.\n\nWhen: Find two distinct positions with a target sum in a sorted array.\n\nHow to think: Compare the smallest and largest remaining values, then justify discarding one entire position.\n\nWhy: A sum that is too small rules out the left value with every remaining partner; a sum too large similarly rules out the right value.\n\nFailure: Unsorted [5, 1, 4, 7], target 8, breaks these discard rules even though positions [1, 3] give an answer.\n\nCosts: O(n) time and O(1) extra space for already-sorted input. Sorting changes both cost and original-position handling.\n\nExample: Assumption: values = [1, 3, 5, 8, 12], target = 11. Return zero-based positions. Use two different positions, or return an empty array if no pair exists. The input is non-null and sorted in non-decreasing order.\n\n0 | 4 | 1 + 12 = 13 | Move right leftwards. 13 is greater than 11. Even the smallest remaining value is too large a partner for 12, so discard position 4.\n\n0 | 3 | 1 + 8 = 9 | Move left rightwards. 9 is less than 11. Even the largest remaining value is too small a partner for 1, so discard position 0.\n\n1 | 3 | 3 + 8 = 11 | Return [1, 3]. The sum equals the target. Positions 1 and 3 are different, so this pair is valid.\n\nSources: https://walkccc.me/LeetCode/problems/11/ https://walkccc.me/LeetCode/problems/42/ https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-inward-pointers:symmetric-ends",
+    "guideId": "dsa-guide-inward-pointers",
+    "version": "5d5f948f2befe53ec88f97ba336a811bb36f0d64f146d77e74a27540a62c5ef0",
+    "title": "Two pointers moving towards each other — Compare symmetric positions",
+    "url": "/dsa/thinking/inward-pointers#subpattern-symmetric-ends",
+    "text": "Use the order in a sorted array to rule out pairs safely.\n\nWhen: A condition directly relates the first and last remaining items, as in an exact palindrome check.\n\nHow to think: Compare the two ends. A mismatch decides failure; a match leaves a smaller interval.\n\nWhy: All outer pairs already checked match. Shrinking the interval eventually checks every required pair.\n\nFailure: This example compares exact characters: Aa is not a palindrome under that contract. Ignoring case or punctuation requires explicit preprocessing rules.\n\nCosts: O(n) time, O(1) space. These palindrome moves do not require sorted characters.\n\nExample: Assumption: ASCII string abba; compare exact characters. Inputs are non-null. Positions start at 0.\n\n0 and 3 | a equals a. The outer pair matches.\n\n1 and 2 | b equals b. The remaining pair matches too.\n\nSources: https://walkccc.me/LeetCode/problems/11/ https://walkccc.me/LeetCode/problems/42/ https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-inward-pointers:anchor-and-pair",
+    "guideId": "dsa-guide-inward-pointers",
+    "version": "5d5f948f2befe53ec88f97ba336a811bb36f0d64f146d77e74a27540a62c5ef0",
+    "title": "Two pointers moving towards each other — Fix one value, then solve the remaining pair",
+    "url": "/dsa/thinking/inward-pointers#subpattern-anchor-and-pair",
+    "text": "Use the order in a sorted array to rule out pairs safely.\n\nWhen: Find distinct value triples with a target sum; a sorted pair scan can handle the remaining two choices.\n\nHow to think: Sort a copy. Fix each first value, scan the suffix and skip duplicate values after a successful triple.\n\nWhy: Every sorted triple has a first position. The suffix scan covers its remaining pair, while duplicate skipping prevents repeated value triples.\n\nFailure: This returns value triples, not original positions. Repeated values may be needed: [-2, 1, 1] is valid and must not be removed by converting input to a set.\n\nCosts: O(n²) time after sorting; O(n) copied input plus output storage. Sum in long to avoid int overflow.\n\nExample: Assumption: [-2, 0, 1, 1, 2]. Return unique sorted value triples summing to zero. Inputs are non-null. Positions start at 0.\n\n-2 | 0 + 2 | [-2, 0, 2]. The pair supplies the needed 2.\n\n-2 | 1 + 1 | [-2, 1, 1]. Two distinct positions may have equal values.\n\nSources: https://walkccc.me/LeetCode/problems/11/ https://walkccc.me/LeetCode/problems/42/ https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-inward-pointers:limiting-wall",
+    "guideId": "dsa-guide-inward-pointers",
+    "version": "5d5f948f2befe53ec88f97ba336a811bb36f0d64f146d77e74a27540a62c5ef0",
+    "title": "Two pointers moving towards each other — Move the wall that limits the area",
+    "url": "/dsa/thinking/inward-pointers#subpattern-limiting-wall",
+    "text": "Use the order in a sorted array to rule out pairs safely.\n\nWhen: Choose two nonnegative vertical heights. Area is their distance times the shorter height.\n\nHow to think: Start with the widest pair. Record its area, then move a shorter endpoint inward.\n\nWhy: Keeping that shorter wall while reducing width cannot improve its current area. Every pair removed by this move is therefore safe to discard.\n\nFailure: Moving the taller wall has no such proof. This is a container between two positions, not the total water trapped above all positions. Sorting changes distances.\n\nCosts: O(n) time and O(1) extra space. Multiply in long. Empty or single-height input has area 0.\n\nExample: Assumption: [2, 5, 1, 4], nonnegative heights at unit-spaced positions. Inputs are non-null. Positions start at 0.\n\n0, 3 | 3 × 2 = 6 | Move left. No narrower pair keeping height 2 can beat 6.\n\n1, 3 | 2 × 4 = 8 | Move right. Height 4 now limits the area.\n\nSources: https://walkccc.me/LeetCode/problems/11/ https://walkccc.me/LeetCode/problems/42/ https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-inward-pointers:side-bounded-water",
+    "guideId": "dsa-guide-inward-pointers",
+    "version": "5d5f948f2befe53ec88f97ba336a811bb36f0d64f146d77e74a27540a62c5ef0",
+    "title": "Two pointers moving towards each other — Settle water from the smaller known boundary",
+    "url": "/dsa/thinking/inward-pointers#subpattern-side-bounded-water",
+    "text": "Use the order in a sorted array to rule out pairs safely.\n\nWhen: Find total trapped water above nonnegative unit-width heights.\n\nHow to think: Keep the highest processed wall on each side. Settle the side with the smaller known maximum, then move inward.\n\nWhy: If leftMax is no larger than rightMax, a right wall already reaches leftMax. The current left position can hold max(0, leftMax - height) regardless of unseen inner walls. The right case is symmetric.\n\nFailure: Using just the next neighbour misses distant walls. Adding container areas double-counts water. Negative heights and unequal widths need a different contract.\n\nCosts: O(n) time and O(1) extra space. Use long for total water; empty input returns 0.\n\nExample: Assumption: [3, 0, 2, 0, 4], nonnegative unit-width heights. Inputs are non-null. Positions start at 0.\n\n1 | 3 | 3 - 0 = 3. The right wall is at least 3 high.\n\n2 | 3 | 3 - 2 = 1. The same bound settles this position.\n\n3 | 3 | 3 - 0 = 3. Total water is 3 + 1 + 3 = 7.\n\nSources: https://walkccc.me/LeetCode/problems/11/ https://walkccc.me/LeetCode/problems/42/ https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-foundations:output-contract",
+    "guideId": "dsa-guide-foundations",
+    "version": "82e88a5f1f4b04382b7bfef18adfbe4c5e7bcd5e3b3470c6d7533bb9f050a3ea",
+    "title": "Reading a problem and tracing code — Restate the output before choosing a method",
+    "url": "/dsa/thinking/foundations#subpattern-output-contract",
+    "text": "Understand the question, explain your state and test assumptions before reaching for a pattern.\n\nWhen: Check whether the output is a position, value, count or yes/no answer. These are different contracts.\n\nHow to think: Write one legal output for a tiny input. Decide what happens when an answer is missing and whether positions start at 0.\n\nWhy: The output contract tells you when you may stop. A correct loop can still solve the wrong problem.\n\nFailure: For [7, 7, 1], the first position of 7 is 0, but its count is 2. One does not answer the other.\n\nCosts: O(n) worst-case time, O(1) extra space. An early return does not make the worst case constant.\n\nExample: Assumption: values = [7, 7, 1], target = 7. Return the first matching position, or -1. Inputs are non-null. Positions start at 0.\n\n0 | Does 7 equal 7? | Return 0. The first value matches. Later matches do not change the first position.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-foundations:trace-state",
+    "guideId": "dsa-guide-foundations",
+    "version": "82e88a5f1f4b04382b7bfef18adfbe4c5e7bcd5e3b3470c6d7533bb9f050a3ea",
+    "title": "Reading a problem and tracing code — Trace what the state means",
+    "url": "/dsa/thinking/foundations#subpattern-trace-state",
+    "text": "Understand the question, explain your state and test assumptions before reaching for a pattern.\n\nWhen: Use a trace when the goal is clear but you are unsure how updates behave.\n\nHow to think: Define count as the number of matches in the processed prefix: the part already visited.\n\nWhy: The count starts correct for an empty prefix. Each match adds one; a non-match leaves it unchanged.\n\nFailure: Resetting count on a non-match loses earlier matches. For [7, 1, 7], the count must be 2, not 1.\n\nCosts: O(n) time, O(1) extra space. Counting all matches requires visiting every position.\n\nExample: Assumption: values = [7, 1, 7], target = 7. Return the count. Inputs are non-null. Positions start at 0.\n\n0 | 1. One match processed.\n\n1 | 1. The non-match does not erase it.\n\n2 | 2. Both matching positions are now counted.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-foundations:boundaries-and-cost",
+    "guideId": "dsa-guide-foundations",
+    "version": "82e88a5f1f4b04382b7bfef18adfbe4c5e7bcd5e3b3470c6d7533bb9f050a3ea",
+    "title": "Reading a problem and tracing code — Check boundaries, numeric range and cost",
+    "url": "/dsa/thinking/foundations#subpattern-boundaries-and-cost",
+    "text": "Understand the question, explain your state and test assumptions before reaching for a pattern.\n\nWhen: Check empty input, repeated values, missing answers and arithmetic limits before trusting a method.\n\nHow to think: Predict results before running code. Choose the numeric type from the largest possible intermediate value, not just the sample.\n\nWhy: Overflow can make a program store a different value even when the mathematical reasoning is sound.\n\nFailure: Java int addition 2147483647 + 1 wraps around. A long accumulator avoids that int overflow. Passing samples still do not prove correctness.\n\nCosts: O(n) time, O(1) extra space. A long can hold the total of all elements of a Java int array.\n\nExample: Assumption: values = [2147483647, 1]. Return their mathematical total. Inputs are non-null. Positions start at 0.\n\n0 | 2147483647. The accumulator is long before addition.\n\n1 | 2147483648. The mathematical total remains exact.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-hashing:complement-lookup",
+    "guideId": "dsa-guide-hashing",
+    "version": "e39387b5677dba4a7128abb9e2c68beb933f782154897ea4ed5285e128287f32",
+    "title": "Hash maps and frequency counts — Look up the missing partner",
+    "url": "/dsa/thinking/hashing#subpattern-complement-lookup",
+    "text": "Choose what the lookup must remember: a position, count, complete key or membership.\n\nWhen: A current value needs an earlier partner and its original position.\n\nHow to think: Compute the value needed to reach the target. Query before inserting the current value.\n\nWhy: The map contains only earlier positions, so a found partner is a different position.\n\nFailure: Inserting first can reuse one position: [3] has no distinct pair summing to 6.\n\nCosts: O(n) expected time with suitably dispersed hashes; O(n) space. HashMap lookup is not an unconditional worst-case O(1) guarantee.\n\nExample: Assumption: [6, 2, 5], target 7. Return two positions or an empty array. Inputs are non-null. Positions start at 0.\n\n6 | 1 | Remember 6 at 0. No earlier partner.\n\n2 | 5 | Remember 2 at 1. No earlier partner.\n\n5 | 2 | Return [1, 2]. The earlier 2 is at position 1.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-hashing:frequency-counts",
+    "guideId": "dsa-guide-hashing",
+    "version": "e39387b5677dba4a7128abb9e2c68beb933f782154897ea4ed5285e128287f32",
+    "title": "Hash maps and frequency counts — Count multiplicity, not just membership",
+    "url": "/dsa/thinking/hashing#subpattern-frequency-counts",
+    "text": "Choose what the lookup must remember: a position, count, complete key or membership.\n\nWhen: You need occurrence counts or the number of earlier equal partners.\n\nHow to think: Add the earlier frequency to the answer before increasing that frequency.\n\nWhy: Each pair is counted once, when its later position is processed.\n\nFailure: A set cannot distinguish [2] from [2, 2, 2] for pair counting. The latter has 3 pairs.\n\nCosts: O(n) expected time; O(d) space for d distinct values. Use long for pair counts.\n\nExample: Assumption: [2, 2, 2]. Count equal pairs i < j. Inputs are non-null. Positions start at 0.\n\n0 | 0 | 0. No earlier partner.\n\n1 | 1 | 1. One new pair.\n\n2 | 2 | 3. Two more pairs: 1 + 2 = 3.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-hashing:canonical-grouping",
+    "guideId": "dsa-guide-hashing",
+    "version": "e39387b5677dba4a7128abb9e2c68beb933f782154897ea4ed5285e128287f32",
+    "title": "Hash maps and frequency counts — Group by a complete key",
+    "url": "/dsa/thinking/hashing#subpattern-canonical-grouping",
+    "text": "Choose what the lookup must remember: a position, count, complete key or membership.\n\nWhen: Items belong together when all relevant features match, such as letter counts.\n\nHow to think: For lowercase English words, store all 26 counts with separators, or sort the characters.\n\nWhy: Equal count vectors mean equal letter multiplicities, independent of character order.\n\nFailure: A set of letters wrongly groups ab and aab. Decimal counts without separators can also be ambiguous.\n\nCosts: O(L + 26w) expected time for w words and L total characters; keys and groups need storage. Other alphabets need another representation.\n\nExample: Assumption: Lowercase words [ab, ba, aab]. Group anagrams. Inputs are non-null. Positions start at 0.\n\nab | a:1, b:1 | first. Record both counts.\n\nba | a:1, b:1 | first. Same key despite different order.\n\naab | a:2, b:1 | second. The extra a changes the key.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-hashing:set-runs",
+    "guideId": "dsa-guide-hashing",
+    "version": "e39387b5677dba4a7128abb9e2c68beb933f782154897ea4ed5285e128287f32",
+    "title": "Hash maps and frequency counts — Recognize the start of a value-run",
+    "url": "/dsa/thinking/hashing#subpattern-set-runs",
+    "text": "Choose what the lookup must remember: a position, count, complete key or membership.\n\nWhen: Find consecutive integer values regardless of original positions.\n\nHow to think: Store distinct values. Extend only from a value with no predecessor.\n\nWhy: Each run has one start, so extensions do not repeat the entire run from every member.\n\nFailure: Starting everywhere can repeat quadratic work. Guard MIN_VALUE - 1 and MAX_VALUE + 1 against int wraparound.\n\nCosts: O(n) expected time and O(d) space. Consecutive values need not form a consecutive subarray.\n\nExample: Assumption: [8, 3, 2, 4, 3]. Return the longest consecutive-value run length. Inputs are non-null. Positions start at 0.\n\n2 | No predecessor 1 | 2, 3, 4. This run has length 3; duplicate 3 adds no new value.\n\n3 | Predecessor exists | Skip extension. Extending again would repeat work.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-prefix-difference:static-range-sums",
+    "guideId": "dsa-guide-prefix-difference",
+    "version": "32425b37b0515c0afed57773e95abb256ae8c38bafdface9a27a112a9276a489",
+    "title": "Prefix sums and difference arrays — Subtract two prefixes for a static range",
+    "url": "/dsa/thinking/prefix-difference#subpattern-static-range-sums",
+    "text": "Replace repeated range work with cumulative state, while keeping boundaries and updates explicit.\n\nWhen: Many sum queries use the same unchanged array.\n\nHow to think: Let prefix[i] sum the first i values. Use half-open ranges [left, right): include left, exclude right.\n\nWhy: prefix[right] - prefix[left] cancels exactly the values before left.\n\nFailure: After changing a value, old prefixes become stale. For [2, 3], changing 2 to 9 changes the full sum from 5 to 12.\n\nCosts: O(n) preprocessing and storage; O(1) per query. For a single query, a direct scan may be simpler.\n\nExample: Assumption: [3, -2, 6, 1], range [1, 3). Inputs are non-null. Positions start at 0.\n\nprefix[1] | Before the range | 3. The excluded prefix contains only 3.\n\nprefix[3] | Before right boundary | 7. 3 - 2 + 6 = 7.\n\nDifference | 7 - 3 | 4. The range contains -2 and 6.\n\nSources: https://walkccc.me/LeetCode/problems/238/ https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html https://usaco.guide/silver/prefix-sums https://usaco.guide/silver/more-prefix-sums https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-prefix-difference:prefix-frequency",
+    "guideId": "dsa-guide-prefix-difference",
+    "version": "32425b37b0515c0afed57773e95abb256ae8c38bafdface9a27a112a9276a489",
+    "title": "Prefix sums and difference arrays — Count target sums using earlier prefix frequencies",
+    "url": "/dsa/thinking/prefix-difference#subpattern-prefix-frequency",
+    "text": "Replace repeated range work with cumulative state, while keeping boundaries and updates explicit.\n\nWhen: Count contiguous ranges with an exact sum, including negative values.\n\nHow to think: At current prefix p, count earlier prefixes p - target. Seed the empty prefix with frequency 1.\n\nWhy: Each earlier matching prefix identifies one range ending here. Querying before insertion excludes empty ranges.\n\nFailure: A plain set loses repeated prefixes. For [0, 0], target 0, the three non-empty ranges all count.\n\nCosts: O(n) expected time and O(n) space; use long for sums and the number of ranges.\n\nExample: Assumption: [0, 0], target 0. Count non-empty ranges. Inputs are non-null. Positions start at 0.\n\n0 | 1 | 1. The empty prefix makes the first one-item range.\n\n1 | 2 | 3. Two ranges end here; total 1 + 2 = 3.\n\nSources: https://walkccc.me/LeetCode/problems/238/ https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html https://usaco.guide/silver/prefix-sums https://usaco.guide/silver/more-prefix-sums https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-prefix-difference:offline-difference",
+    "guideId": "dsa-guide-prefix-difference",
+    "version": "32425b37b0515c0afed57773e95abb256ae8c38bafdface9a27a112a9276a489",
+    "title": "Prefix sums and difference arrays — Record range additions at their boundaries",
+    "url": "/dsa/thinking/prefix-difference#subpattern-offline-difference",
+    "text": "Replace repeated range work with cumulative state, while keeping boundaries and updates explicit.\n\nWhen: Apply many additions, then read the final array; no intermediate online queries are needed.\n\nHow to think: For [left, right), add delta at left and subtract it at right. Reconstruct with a cumulative sum.\n\nWhy: An update becomes active at left and stops contributing at right.\n\nFailure: This does not answer arbitrary interleaved reads without reconstruction. A zero-width [2, 2) update changes nothing.\n\nCosts: O(n + q) time and O(n) storage for q updates. Assume all accumulated long values fit long.\n\nExample: Assumption: Length 4 initially zero; add 5 to [1, 3). Inputs are non-null. Positions start at 0.\n\n1 | +5 | Start update. Values at positions 1 and later gain 5.\n\n3 | -5 | Stop update. Position 3 and later must not retain the addition.\n\nSources: https://walkccc.me/LeetCode/problems/238/ https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html https://usaco.guide/silver/prefix-sums https://usaco.guide/silver/more-prefix-sums https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-prefix-difference:rectangle-prefix",
+    "guideId": "dsa-guide-prefix-difference",
+    "version": "32425b37b0515c0afed57773e95abb256ae8c38bafdface9a27a112a9276a489",
+    "title": "Prefix sums and difference arrays — Cancel overlapping two-dimensional prefixes",
+    "url": "/dsa/thinking/prefix-difference#subpattern-rectangle-prefix",
+    "text": "Replace repeated range work with cumulative state, while keeping boundaries and updates explicit.\n\nWhen: Repeated rectangle-sum queries use an unchanged rectangular matrix.\n\nHow to think: Use an extra zero row and column. Add a whole prefix, subtract top and left, then add their overlap back.\n\nWhy: The top-left overlap was removed twice and needs one restoration.\n\nFailure: Subtracting top and left without adding the overlap gives a wrong answer. Rectangle boundaries must use one consistent convention.\n\nCosts: O(rows × columns) preprocessing and storage; O(1) query after preprocessing. Use dynamic structures only when updates require them.\n\nExample: Assumption: Matrix [[1, 2], [3, 4]], query rows [0, 2), columns [1, 2). Inputs are non-null. Positions start at 0.\n\nWhole rectangle | 10. 1 + 2 + 3 + 4 = 10.\n\nRemove first column | 10 - 4 = 6. The selected column contains 2 + 4 = 6.\n\nSources: https://walkccc.me/LeetCode/problems/238/ https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html https://usaco.guide/silver/prefix-sums https://usaco.guide/silver/more-prefix-sums https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-prefix-difference:prefix-suffix-product",
+    "guideId": "dsa-guide-prefix-difference",
+    "version": "32425b37b0515c0afed57773e95abb256ae8c38bafdface9a27a112a9276a489",
+    "title": "Prefix sums and difference arrays — Combine everything before and after a position",
+    "url": "/dsa/thinking/prefix-difference#subpattern-prefix-suffix-product",
+    "text": "Replace repeated range work with cumulative state, while keeping boundaries and updates explicit.\n\nWhen: Return the product of all other positions for every position, without division.\n\nHow to think: Store the product strictly before each position. Scan backwards with a product strictly after it, then multiply the two.\n\nWhy: Those disjoint sides contain every required factor exactly once and exclude the current position. The empty product is 1.\n\nFailure: Dividing the total by the current value fails at zero. Two zeros make every answer zero. BigInteger avoids overflow, but its arithmetic is not constant time for arbitrarily large products.\n\nCosts: O(n) multiplication operations and O(n) output entries, with O(1) extra references beyond output. BigInteger values grow with product bit length; total time and stored bits depend on that length.\n\nExample: Assumption: [2, 0, 3]. Return exact products as BigInteger values. Inputs are non-null. Positions start at 0.\n\n0 | 1 × 0 | 0. The other two positions include zero.\n\n1 | 2 × 3 | 6. Exclude the zero at the current position.\n\n2 | 0 × 1 | 0. The empty suffix has product 1.\n\nSources: https://walkccc.me/LeetCode/problems/238/ https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html https://usaco.guide/silver/prefix-sums https://usaco.guide/silver/more-prefix-sums https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-read-write-pointers:stable-filter",
+    "guideId": "dsa-guide-read-write-pointers",
+    "version": "5fe98a2abea16803a6217bfc8be883ba560c10afa33905d5a806e471e0ce8d88",
+    "title": "Read and write pointers — Keep a stable output prefix",
+    "url": "/dsa/thinking/read-write-pointers#subpattern-stable-filter",
+    "text": "Keep a valid processed region without destroying unread input.\n\nWhen: Filter an array in place while preserving the kept items in their original order.\n\nHow to think: Read each original item once. Write kept items at the next output position, which never passes the reader.\n\nWhy: The written prefix contains exactly the kept items from the processed input.\n\nFailure: On [0, 4, 0, 2], writing zeros immediately across unread values can destroy the 2. The unused suffix is not automatically meaningful.\n\nCosts: O(n) time, O(1) extra space; return the length of the valid prefix.\n\nExample: Assumption: [0, 4, 0, 2]. Return kept length; only that prefix is output. Inputs are non-null. Positions start at 0.\n\n0 | 0 | []. Skip zero.\n\n1 | 1 | [4]. Copy the kept value into the prefix.\n\n3 | 2 | [4, 2]. Skip the other zero, then keep 2.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://usaco.guide/silver/two-pointers"
+  },
+  {
+    "id": "dsa-guide-read-write-pointers:sorted-deduplication",
+    "guideId": "dsa-guide-read-write-pointers",
+    "version": "5fe98a2abea16803a6217bfc8be883ba560c10afa33905d5a806e471e0ce8d88",
+    "title": "Read and write pointers — Remove adjacent duplicates from sorted input",
+    "url": "/dsa/thinking/read-write-pointers#subpattern-sorted-deduplication",
+    "text": "Keep a valid processed region without destroying unread input.\n\nWhen: Keep one copy of each value in a sorted array.\n\nHow to think: Compare the current value with the last kept value, not with an overwritten neighbour.\n\nWhy: Sorted order places equal values together, so a change marks the next distinct value.\n\nFailure: For unsorted [2, 1, 2], adjacent-change logic keeps both 2s. It does not provide global deduplication.\n\nCosts: O(n) time and O(1) extra space; only the returned prefix is valid output.\n\nExample: Assumption: [1, 1, 3, 3, 5]. Return valid prefix length. Inputs are non-null. Positions start at 0.\n\n1, 1 | [1]. The second 1 is already represented.\n\n3, 3 | [1, 3]. Keep the first 3 only.\n\n5 | [1, 3, 5]. There are three distinct values.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://usaco.guide/silver/two-pointers"
+  },
+  {
+    "id": "dsa-guide-read-write-pointers:three-way-partition",
+    "guideId": "dsa-guide-read-write-pointers",
+    "version": "5fe98a2abea16803a6217bfc8be883ba560c10afa33905d5a806e471e0ce8d88",
+    "title": "Read and write pointers — Track classified and unknown regions",
+    "url": "/dsa/thinking/read-write-pointers#subpattern-three-way-partition",
+    "text": "Keep a valid processed region without destroying unread input.\n\nWhen: Partition values from the known set {0, 1, 2} in place.\n\nHow to think: Keep a zero region, a one region, an unknown region and a two region. Inspect the value swapped in from the right before advancing.\n\nWhy: Each operation reduces the unknown region while keeping the classified regions valid.\n\nFailure: Advancing after swapping a 2 to the right can skip the unclassified value moved in. [1, 2, 0] exposes this mistake.\n\nCosts: O(n) time, O(1) extra space. Three-way partition uses three positions; it is not stable sorting.\n\nExample: Assumption: [1, 2, 0]. Values are only 0, 1 or 2. Inputs are non-null. Positions start at 0.\n\nPass 1 | [1, 2, 0]. A 1 extends the middle region.\n\nSwap right | [1, 0, 2]. Recheck the 0 moved into the scan position.\n\nSwap left | [0, 1, 2]. All regions are now classified.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://usaco.guide/silver/two-pointers"
+  },
+  {
+    "id": "dsa-guide-fixed-window:fixed-sum",
+    "guideId": "dsa-guide-fixed-window",
+    "version": "82bac3f8ca377f1f0d6ebb27b6069404d07dc90224f42e90d4f1705bacedd1bf",
+    "title": "Fixed-size sliding window — Update a fixed-size aggregate",
+    "url": "/dsa/thinking/fixed-window#subpattern-fixed-sum",
+    "text": "Maintain exactly one fixed-size consecutive block and update only what changes.\n\nWhen: Every candidate is a consecutive block of exactly k values.\n\nHow to think: Add the entering value and remove the leaving value. Define the first complete window before comparing answers.\n\nWhy: After each update, the running sum contains exactly the current k items.\n\nFailure: Initializing the maximum to 0 gives a wrong answer on all-negative windows. Negative values themselves do not invalidate fixed-size sum windows.\n\nCosts: O(n) time, O(1) extra space; require 1 ≤ k ≤ n.\n\nExample: Assumption: [-4, 2, -1, 3], k = 2. Find the maximum window sum. Inputs are non-null. Positions start at 0.\n\n[0, 2) | -4 + 2 = -2 | -2. Initialize from a real window.\n\n[1, 3) | -2 - (-4) + (-1) = 1 | 1. Remove one item and add one.\n\n[2, 4) | 1 - 2 + 3 = 2 | 2. All fixed-size candidates were considered.\n\nSources: https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://cp-algorithms.com/data_structures/stack_queue_modification.html"
+  },
+  {
+    "id": "dsa-guide-fixed-window:fixed-frequency",
+    "guideId": "dsa-guide-fixed-window",
+    "version": "82bac3f8ca377f1f0d6ebb27b6069404d07dc90224f42e90d4f1705bacedd1bf",
+    "title": "Fixed-size sliding window — Maintain distinct-value counts in a fixed block",
+    "url": "/dsa/thinking/fixed-window#subpattern-fixed-frequency",
+    "text": "Maintain exactly one fixed-size consecutive block and update only what changes.\n\nWhen: You need the distinct count for every k-item block.\n\nHow to think: Track frequencies, removing a key only when its count reaches zero.\n\nWhy: The map contains exactly the values still present in the current block.\n\nFailure: Removing a key on every departure loses duplicates still in the window. [2, 2, 3] with k = 2 has counts [1, 2].\n\nCosts: O(n) expected time, O(k) map storage plus the result.\n\nExample: Assumption: [2, 2, 3], k = 2. Return distinct counts. Inputs are non-null. Positions start at 0.\n\n[2, 2] | {2: 2} | 1. Two positions share one value.\n\n[2, 3] | {2: 1, 3: 1} | 2. One 2 leaves, but another remains.\n\nSources: https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://cp-algorithms.com/data_structures/stack_queue_modification.html"
+  },
+  {
+    "id": "dsa-guide-fixed-window:fixed-anagram",
+    "guideId": "dsa-guide-fixed-window",
+    "version": "82bac3f8ca377f1f0d6ebb27b6069404d07dc90224f42e90d4f1705bacedd1bf",
+    "title": "Fixed-size sliding window — Match complete window frequencies",
+    "url": "/dsa/thinking/fixed-window#subpattern-fixed-anagram",
+    "text": "Maintain exactly one fixed-size consecutive block and update only what changes.\n\nWhen: Check whether a consecutive substring has the same character multiplicities as a pattern.\n\nHow to think: The required length fixes the window size. Compare complete counts, not just distinct characters.\n\nWhy: Equal length and equal per-character counts establish a permutation match.\n\nFailure: A window containing a and b is not necessarily a permutation of aab: multiplicity and length matter.\n\nCosts: For lowercase English letters, O(26n + m) time and O(26) extra space with this simple full-count comparison. An empty pattern matches an empty substring.\n\nExample: Assumption: text = cbab, pattern = ab. Lowercase English letters only. Inputs are non-null. Positions start at 0.\n\ncb | Not a match. The counts include c rather than a.\n\nba | Match. Both a and b occur exactly once.\n\nSources: https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://cp-algorithms.com/data_structures/stack_queue_modification.html"
+  },
+  {
+    "id": "dsa-guide-variable-window:longest-at-most",
+    "guideId": "dsa-guide-variable-window",
+    "version": "fb86a8d52fd3184db5eed97ac6595b27e7c9eccfd56ad2fb654f8ac843b9c04b",
+    "title": "Variable-size sliding window — Keep the longest valid window",
+    "url": "/dsa/thinking/variable-window#subpattern-longest-at-most",
+    "text": "Derive a validity rule and safe boundary moves before using a changing-length window.\n\nWhen: A window may contain at most k distinct values, or another condition preserved by removing items.\n\nHow to think: Expand right, then remove left items until valid. Measure after restoring validity.\n\nWhy: Removing items cannot increase the distinct count. The earliest valid left boundary gives the longest valid window ending here.\n\nFailure: This distinct-count rule works for negative values too. Do not replace it with an unrelated sum rule, or forget to remove zero-count keys.\n\nCosts: O(n) expected time and O(d) map space. k = 0 allows only an empty window.\n\nExample: Assumption: [1, 2, 1, 3], k = 2. Return the longest valid length. Inputs are non-null. Positions start at 0.\n\n2 | [1, 2, 1] | 3. Only two values occur.\n\n3 | [1, 3] | 3. Remove both earlier positions needed to eliminate value 2.\n\nSources: https://walkccc.me/LeetCode/problems/3/ https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://walkccc.me/LeetCode/problems/76/"
+  },
+  {
+    "id": "dsa-guide-variable-window:shortest-nonnegative-sum",
+    "guideId": "dsa-guide-variable-window",
+    "version": "fb86a8d52fd3184db5eed97ac6595b27e7c9eccfd56ad2fb654f8ac843b9c04b",
+    "title": "Variable-size sliding window — Shrink a valid window for the shortest length",
+    "url": "/dsa/thinking/variable-window#subpattern-shortest-nonnegative-sum",
+    "text": "Derive a validity rule and safe boundary moves before using a changing-length window.\n\nWhen: Values are nonnegative and the target sum is positive.\n\nHow to think: Expand until the sum qualifies. Record the length before each left removal, while the sum still qualifies.\n\nWhy: With nonnegative values, removing from the left cannot increase the sum. Each valid start is checked before being discarded.\n\nFailure: Negatives break this sum argument. On [1, -1, 5], target 5, ordinary shrinking can miss the one-item [5] answer. See the prefix/deque subpattern.\n\nCosts: O(n) time, O(1) extra space. Return 0 when no non-empty range qualifies.\n\nExample: Assumption: [2, 1, 4], target 5; values are nonnegative. Inputs are non-null. Positions start at 0.\n\n[2, 1, 4] | 7 | Record length 3. 7 reaches the target.\n\n[1, 4] | 5 | Record length 2. Removing 2 preserves validity.\n\n[4] | 4 | Stop shrinking. A further removal broke validity.\n\nSources: https://walkccc.me/LeetCode/problems/3/ https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://walkccc.me/LeetCode/problems/76/"
+  },
+  {
+    "id": "dsa-guide-variable-window:minimum-cover",
+    "guideId": "dsa-guide-variable-window",
+    "version": "fb86a8d52fd3184db5eed97ac6595b27e7c9eccfd56ad2fb654f8ac843b9c04b",
+    "title": "Variable-size sliding window — Cover required multiplicities",
+    "url": "/dsa/thinking/variable-window#subpattern-minimum-cover",
+    "text": "Derive a validity rule and safe boundary moves before using a changing-length window.\n\nWhen: Find the shortest substring containing all required characters with their required counts.\n\nHow to think: Track missing occurrences, not just missing distinct characters. Shrink only while every required occurrence is covered.\n\nWhy: The deficit counters describe exactly what is still missing as characters enter and leave.\n\nFailure: For required aa, a single a is insufficient. Character presence alone does not establish coverage.\n\nCosts: O(n + m) time for text/pattern lengths under an ASCII contract; O(128) state plus returned substring storage.\n\nExample: Assumption: ASCII text baca, required aa. Return the shortest covering substring. Inputs are non-null. Positions start at 0.\n\nba | 1 | Keep expanding. One a is still missing.\n\nbaca | 0 | Try shrinking. Both a occurrences are covered.\n\naca | 0 | Best cover. Removing the next a would break coverage.\n\nSources: https://walkccc.me/LeetCode/problems/3/ https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://walkccc.me/LeetCode/problems/76/"
+  },
+  {
+    "id": "dsa-guide-variable-window:exactly-k-via-at-most",
+    "guideId": "dsa-guide-variable-window",
+    "version": "fb86a8d52fd3184db5eed97ac6595b27e7c9eccfd56ad2fb654f8ac843b9c04b",
+    "title": "Variable-size sliding window — Count exactly k through two at-most counts",
+    "url": "/dsa/thinking/variable-window#subpattern-exactly-k-via-at-most",
+    "text": "Derive a validity rule and safe boundary moves before using a changing-length window.\n\nWhen: Count ranges with exactly k distinct values and at-most counting has a monotone removal rule.\n\nHow to think: Count all valid starts for each right boundary. Subtract atMost(k - 1) from atMost(k).\n\nWhy: The smaller set removes exactly the ranges with fewer than k distinct values.\n\nFailure: Do not apply this subtraction blindly to a different measure. Counting exact sums with negative values needs another valid at-most method or prefix frequencies.\n\nCosts: O(n) expected time over two scans, O(d) map space; use long for counts.\n\nExample: Assumption: [1, 2, 1], k = 2. Inputs are non-null. Positions start at 0.\n\nAt most 2 distinct | 6. All 3 + 2 + 1 non-empty ranges qualify.\n\nAt most 1 distinct | 3. Only the three singleton ranges qualify.\n\nDifference | 6 - 3 = 3. Exactly-two ranges remain.\n\nSources: https://walkccc.me/LeetCode/problems/3/ https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://walkccc.me/LeetCode/problems/76/"
+  },
+  {
+    "id": "dsa-guide-variable-window:last-seen-jump",
+    "guideId": "dsa-guide-variable-window",
+    "version": "fb86a8d52fd3184db5eed97ac6595b27e7c9eccfd56ad2fb654f8ac843b9c04b",
+    "title": "Variable-size sliding window — Jump beyond a repeat without moving left backwards",
+    "url": "/dsa/thinking/variable-window#subpattern-last-seen-jump",
+    "text": "Derive a validity rule and safe boundary moves before using a changing-length window.\n\nWhen: Find the longest contiguous ASCII text range with no repeated character.\n\nHow to think: Remember each character’s last position. Move left to the larger of its current position and one after that occurrence.\n\nWhy: Any range containing both copies is invalid. Jumping past the earlier copy removes exactly that conflict; keeping left monotone preserves earlier exclusions.\n\nFailure: On abba, setting left directly from the final a moves it backwards and admits bb. This tracks repeated characters, not at most K distinct characters. Full Unicode needs a deliberate code-point or grapheme contract.\n\nCosts: O(n) time and O(128) fixed ASCII storage. Empty text returns 0.\n\nExample: Assumption: ASCII text abba. Return the length, not a subsequence. Inputs are non-null. Positions start at 0.\n\n0 | 0 | a. No earlier a.\n\n2 | 2 | b. Jump past the earlier b at 1.\n\n3 | 2 | ba. The old a at 0 must not move left back to 1.\n\nSources: https://walkccc.me/LeetCode/problems/3/ https://usaco.guide/silver/two-pointers https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html https://walkccc.me/LeetCode/problems/76/"
+  },
+  {
+    "id": "dsa-guide-sorting-selection:sort-and-scan",
+    "guideId": "dsa-guide-sorting-selection",
+    "version": "6325bc822ad73c67dd102c8136a336adf6f351e51498b521b47621b2c3bde79f",
+    "title": "Sorting, merging and selection — Make related values adjacent",
+    "url": "/dsa/thinking/sorting-selection#subpattern-sort-and-scan",
+    "text": "Decide whether you need full order, a merge, one rank or information revealed by partitioning.\n\nWhen: Ordering can turn repeated global comparisons into a neighbour check or grouped scan.\n\nHow to think: Ask whether original order matters. Sort a copy when the input must stay unchanged.\n\nWhy: All equal values are adjacent in sorted order, so a duplicate must appear at a neighbouring pair.\n\nFailure: Sorting raw values loses their original positions. A subtraction comparator can overflow; use Integer.compare for int keys.\n\nCosts: O(n log n) time and O(n) copied storage in this example.\n\nExample: Assumption: [4, 1, 4]. Return whether a duplicate exists without changing input. Inputs are non-null. Positions start at 0.\n\n[1, 4, 4] | 1 differs from 4. Ordering brings related values together.\n\n[1, 4, 4] | 4 equals 4. A neighbouring match establishes a duplicate.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://cp-algorithms.com/sequences/k-th.html https://usaco.guide/silver/two-pointers"
+  },
+  {
+    "id": "dsa-guide-sorting-selection:merge-sorted-streams",
+    "guideId": "dsa-guide-sorting-selection",
+    "version": "6325bc822ad73c67dd102c8136a336adf6f351e51498b521b47621b2c3bde79f",
+    "title": "Sorting, merging and selection — Merge two already-sorted sequences",
+    "url": "/dsa/thinking/sorting-selection#subpattern-merge-sorted-streams",
+    "text": "Decide whether you need full order, a merge, one rank or information revealed by partitioning.\n\nWhen: Both inputs are sorted and their combined order is needed.\n\nHow to think: Compare the first unconsumed values. Move only the sequence whose value you emit.\n\nWhy: The smaller head cannot be preceded by any later value in either sorted input.\n\nFailure: If either input is unsorted, comparing only heads can emit the wrong order. Handle the remaining tail when one input ends.\n\nCosts: O(n + m) time; O(n + m) result storage. Prefer the left item on equal keys when stable cross-input order is required.\n\nExample: Assumption: left [1, 4], right [2, 4]. Inputs are non-null. Positions start at 0.\n\n1 and 2 | 1. The smaller head is safe.\n\n4 and 2 | 2. Advance only the right input.\n\n4 and 4 | left 4, then right 4. Tie policy is explicit; then copy the tail.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://cp-algorithms.com/sequences/k-th.html https://usaco.guide/silver/two-pointers"
+  },
+  {
+    "id": "dsa-guide-sorting-selection:partition-selection",
+    "guideId": "dsa-guide-sorting-selection",
+    "version": "6325bc822ad73c67dd102c8136a336adf6f351e51498b521b47621b2c3bde79f",
+    "title": "Sorting, merging and selection — Select a rank without fully sorting",
+    "url": "/dsa/thinking/sorting-selection#subpattern-partition-selection",
+    "text": "Decide whether you need full order, a merge, one rank or information revealed by partitioning.\n\nWhen: Only the value at one sorted rank is needed.\n\nHow to think: Partition around a pivot. Continue only on the side containing the requested zero-based rank.\n\nWhy: The pivot lands after all values assigned to its lower side. Its rank determines which part can still contain the answer.\n\nFailure: The result does not mean the whole array is sorted. This deterministic last-pivot version can take quadratic time on ordered or equal-valued input.\n\nCosts: O(n²) worst-case time, O(1) extra space, mutates input. Randomized pivots give expected linear time under the usual randomization assumptions; this code does not claim that bound.\n\nExample: Assumption: [7, 1, 5], rank k = 1. The input may be reordered. Inputs are non-null. Positions start at 0.\n\n5 | [1, 5, 7] | 1. The pivot reaches the requested rank, so stop without sorting other sides.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://cp-algorithms.com/sequences/k-th.html https://usaco.guide/silver/two-pointers"
+  },
+  {
+    "id": "dsa-guide-sorting-selection:merge-inversions",
+    "guideId": "dsa-guide-sorting-selection",
+    "version": "6325bc822ad73c67dd102c8136a336adf6f351e51498b521b47621b2c3bde79f",
+    "title": "Sorting, merging and selection — Count crossing inversions during merging",
+    "url": "/dsa/thinking/sorting-selection#subpattern-merge-inversions",
+    "text": "Decide whether you need full order, a merge, one rank or information revealed by partitioning.\n\nWhen: Count pairs i < j whose values satisfy values[i] > values[j].\n\nHow to think: Merge sorted blocks. When a right value beats the left head, it beats every remaining value in that left block.\n\nWhy: Pairs inside blocks are handled at earlier widths; a pair crossing the two blocks is counted at their merge.\n\nFailure: Equal values are not inversions. Preserve the original-position relation; sorting first and then counting adjacent changes loses it.\n\nCosts: O(n log n) time and O(n) space. This bottom-up merge avoids requiring recursion before Phase 4.3.\n\nExample: Assumption: [3, 1, 2]. Keep input unchanged. Inputs are non-null. Positions start at 0.\n\n[3] with [1] | 1 | 1. The pair (3, 1) is inverted.\n\n[1, 3] with [2] | 1 | 2. The remaining pair is (3, 2).\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://cp-algorithms.com/sequences/k-th.html https://usaco.guide/silver/two-pointers"
+  },
+  {
+    "id": "dsa-guide-binary-search:lower-upper-bound",
+    "guideId": "dsa-guide-binary-search",
+    "version": "cf50d9356954283d9c8e349a86aa37aa0a6fb20a6727e076e912747e3924bfc2",
+    "title": "Binary search: positions and answers — Find boundaries, not an arbitrary match",
+    "url": "/dsa/thinking/binary-search#subpattern-lower-upper-bound",
+    "text": "Define a monotone boundary and prove each discarded half cannot contain the answer.\n\nWhen: Find the first value ≥ target or the first value > target in sorted input.\n\nHow to think: Use [left, right) as the unresolved interval and allow the answer to equal n.\n\nWhy: Each comparison rules out a prefix or suffix while preserving the required boundary.\n\nFailure: Returning immediately on equality cannot locate the first or last occurrence among duplicates. A missing boundary is a sentinel, not a readable array position.\n\nCosts: O(log n) comparisons and O(1) extra space on already-sorted input.\n\nExample: Assumption: [1, 3, 3, 5], target 3. Return lower and upper bounds. Inputs are non-null. Positions start at 0.\n\nLower | 1 | First value ≥ 3. Earlier positions are below the target.\n\nUpper | 3 | First value > 3. The matching range is [1, 3).\n\nSources: https://walkccc.me/LeetCode/problems/74/ https://cp-algorithms.com/num_methods/binary_search.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-binary-search:monotone-predicate",
+    "guideId": "dsa-guide-binary-search",
+    "version": "cf50d9356954283d9c8e349a86aa37aa0a6fb20a6727e076e912747e3924bfc2",
+    "title": "Binary search: positions and answers — Find the first true decision",
+    "url": "/dsa/thinking/binary-search#subpattern-monotone-predicate",
+    "text": "Define a monotone boundary and prove each discarded half cannot contain the answer.\n\nWhen: A yes/no predicate changes from false to true at most once.\n\nHow to think: Define the predicate and both boundary meanings before choosing updates. Prove that the unresolved interval shrinks.\n\nWhy: A false result excludes all earlier candidates; a true result keeps the candidate and excludes later ones for a first-true search.\n\nFailure: On [true, false, true], the transition is not monotone, so this search cannot be trusted to find the first true.\n\nCosts: O(log n) predicate evaluations and O(1) extra space; include the cost of evaluating the predicate.\n\nExample: Assumption: Decisions [false, false, true, true]; return n if none are true. Inputs are non-null. Positions start at 0.\n\n2 | true | [0, 2). The first true cannot be later than this candidate.\n\n1 | false | [2, 2). The first true is now located at 2.\n\nSources: https://walkccc.me/LeetCode/problems/74/ https://cp-algorithms.com/num_methods/binary_search.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-binary-search:rotated-order",
+    "guideId": "dsa-guide-binary-search",
+    "version": "cf50d9356954283d9c8e349a86aa37aa0a6fb20a6727e076e912747e3924bfc2",
+    "title": "Binary search: positions and answers — Identify the ordered half",
+    "url": "/dsa/thinking/binary-search#subpattern-rotated-order",
+    "text": "Define a monotone boundary and prove each discarded half cannot contain the answer.\n\nWhen: Search a rotated, strictly increasing array with distinct values.\n\nHow to think: Determine which half is ordered, then check whether the target lies inside its value range.\n\nWhy: With distinct values, at least one half has an unambiguous ordering that supports safe elimination.\n\nFailure: Duplicates can hide the ordered half. On [3, 1, 3, 3, 3], target 1, the distinct-value version can miss the answer.\n\nCosts: O(log n) time, O(1) space under the distinct-value contract. Duplicate-aware search can degrade to O(n).\n\nExample: Assumption: [5, 7, 1, 3], target 1; values are distinct. Inputs are non-null. Positions start at 0.\n\n1 (value 7) | Left [5, 7] | Search right. The target is outside the ordered left range.\n\n2 (value 1) | Match | Return 2. The remaining search finds the target.\n\nSources: https://walkccc.me/LeetCode/problems/74/ https://cp-algorithms.com/num_methods/binary_search.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-binary-search:search-answer-space",
+    "guideId": "dsa-guide-binary-search",
+    "version": "cf50d9356954283d9c8e349a86aa37aa0a6fb20a6727e076e912747e3924bfc2",
+    "title": "Binary search: positions and answers — Search an answer with a feasibility check",
+    "url": "/dsa/thinking/binary-search#subpattern-search-answer-space",
+    "text": "Define a monotone boundary and prove each discarded half cannot contain the answer.\n\nWhen: A numeric answer is hard to construct directly but a proposed limit can be checked monotonically.\n\nHow to think: For ordered nonnegative loads, ask whether a capacity permits at most the allowed days. Bound the answer by the largest load and total load.\n\nWhy: A capacity that works keeps working when increased. Packing the longest fitting prefix each day uses the fewest days for that capacity.\n\nFailure: Do not search an unproved predicate. Reordering loads or allowing negative loads changes this packing argument.\n\nCosts: O(n log(S - M + 1)) time, O(1) extra space, where S is total load and M its maximum. Sum and capacity use long.\n\nExample: Assumption: Ordered loads [2, 3, 2], at most 2 days. Inputs are non-null. Positions start at 0.\n\n4 | 3 | No. Each load needs its own day.\n\n5 | 2 | Yes. Pack [2, 3] then [2]. Capacity 5 is the first feasible value.\n\nSources: https://walkccc.me/LeetCode/problems/74/ https://cp-algorithms.com/num_methods/binary_search.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-binary-search:row-major-search",
+    "guideId": "dsa-guide-binary-search",
+    "version": "cf50d9356954283d9c8e349a86aa37aa0a6fb20a6727e076e912747e3924bfc2",
+    "title": "Binary search: positions and answers — Search a matrix only when flattened order is sorted",
+    "url": "/dsa/thinking/binary-search#subpattern-row-major-search",
+    "text": "Define a monotone boundary and prove each discarded half cannot contain the answer.\n\nWhen: Every row is sorted and each row starts above the previous row’s last value. The rectangular matrix is globally sorted in row-major order.\n\nHow to think: Treat flat position p as row p / columns and column p % columns. Search the half-open flat range without copying the matrix.\n\nWhy: The global order makes the virtual one-dimensional sequence sorted. Every comparison can therefore discard a half just as in a sorted array.\n\nFailure: Sorted rows and columns alone are weaker. In [[1, 4], [2, 5]], the flattened sequence is not sorted; use staircase search instead. A ragged matrix also violates this example’s contract.\n\nCosts: O(log(rows × columns)) time for non-empty input and O(1) extra space. Use long for the flat position count; an empty dimension returns false.\n\nExample: Assumption: [[1, 3, 5], [7, 9, 11]], target 9. Global row-major ordering is guaranteed. Inputs are non-null. Positions start at 0.\n\n3 | [1][0] = 7 | Search after 3. The first four values are smaller than 9.\n\n5 | [1][2] = 11 | Search before 5. 11 is too large.\n\n4 | [1][1] = 9 | Found. Map back with division and remainder.\n\nSources: https://walkccc.me/LeetCode/problems/74/ https://cp-algorithms.com/num_methods/binary_search.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-stack-queue:nested-delimiters",
+    "guideId": "dsa-guide-stack-queue",
+    "version": "d69c3d7790c608265c444314298211f0f6ca84b7440811999cb67c47028d05f0",
+    "title": "Stacks, queues and simulation — Resolve the most recent unfinished opening",
+    "url": "/dsa/thinking/stack-queue#subpattern-nested-delimiters",
+    "text": "Choose the processing order from the problem rules, not from a favourite container.\n\nWhen: Nested items must close in reverse opening order.\n\nHow to think: Push openings. Each closing symbol must match the top unfinished opening.\n\nWhy: The stack contains exactly the unmatched openings in nesting order.\n\nFailure: Equal opening/closing counts do not prove nesting: ([)] has balanced counts but invalid order.\n\nCosts: O(n) time and O(n) worst-case stack space; the empty sequence is valid.\n\nExample: Assumption: Bracket sequence ([]). Only ()[]{} are accepted. Inputs are non-null. Positions start at 0.\n\n( | (. Remember the opening.\n\n[ | ( [. The newer opening must close first.\n\n] | (. Close the matching top.\n\n) | empty. No unfinished opening remains.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html https://usaco.guide/gold/stacks https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-stack-queue:postfix-evaluation",
+    "guideId": "dsa-guide-stack-queue",
+    "version": "d69c3d7790c608265c444314298211f0f6ca84b7440811999cb67c47028d05f0",
+    "title": "Stacks, queues and simulation — Keep operands in the correct order",
+    "url": "/dsa/thinking/stack-queue#subpattern-postfix-evaluation",
+    "text": "Choose the processing order from the problem rules, not from a favourite container.\n\nWhen: An expression gives an operator after its operands, as in reverse Polish notation.\n\nHow to think: Pop the right operand first, then the left. Push the result for later operators.\n\nWhy: Each stack value is the evaluated result of a complete subexpression still waiting to be used.\n\nFailure: Subtraction and division are not commutative: 8 2 / means 8 divided by 2, not 2 divided by 8.\n\nCosts: O(t) arithmetic steps and O(t) space for t tokens. Assume well-formed input, nonzero divisors and all intermediate results within long.\n\nExample: Assumption: Tokens [8, 2, /, 3, -]. Integer division truncates toward zero. Inputs are non-null. Positions start at 0.\n\n8 / 2 | 4. Pop right = 2, left = 8.\n\n4 - 3 | 1. The earlier result remains the left operand.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html https://usaco.guide/gold/stacks https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-stack-queue:fifo-simulation",
+    "guideId": "dsa-guide-stack-queue",
+    "version": "d69c3d7790c608265c444314298211f0f6ca84b7440811999cb67c47028d05f0",
+    "title": "Stacks, queues and simulation — Process waiting work in queue order",
+    "url": "/dsa/thinking/stack-queue#subpattern-fifo-simulation",
+    "text": "Choose the processing order from the problem rules, not from a favourite container.\n\nWhen: The rules say the oldest waiting job gets the next turn.\n\nHow to think: Remove the head, process one unit, and append unfinished work at the tail.\n\nWhy: The queue lists exactly the pending jobs in their next service order.\n\nFailure: A stack changes the policy. Huge work counts can make a literal per-unit simulation too slow even though it is correct.\n\nCosts: O(S) time for S units processed, O(n) extra space. No fake optimization claim: simulate when the input limits permit it.\n\nExample: Assumption: Remaining work [1, 2, 1], target job at position 1. Find its finish time. Inputs are non-null. Positions start at 0.\n\n1 | 0 | [1, 2]. Job 0 finishes.\n\n2 | 1 | [2, 1]. Job 1 needs another turn.\n\n3 | 2 | [1]. Job 2 finishes.\n\n4 | 1 | empty. The target now finishes.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html https://usaco.guide/gold/stacks https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-monotonic-stack-deque:next-greater",
+    "guideId": "dsa-guide-monotonic-stack-deque",
+    "version": "6bc661bc7e963c484ccf067d09713cab3f82b026baef3a5bb7752e595357318d",
+    "title": "Monotonic stacks and deques — Discard dominated candidates for next greater",
+    "url": "/dsa/thinking/monotonic-stack-deque#subpattern-next-greater",
+    "text": "Discard a candidate only after proving another candidate makes it unnecessary.\n\nWhen: For each position, find the first later value that is strictly greater.\n\nHow to think: Scan right to left. Remove candidates no larger than the current value, then use the remaining top.\n\nWhy: A removed value is no greater and farther away than the current one, so it cannot be the best future candidate to the left.\n\nFailure: Greater and greater-or-equal need different tie rules. For [2, 2, 3], the next strictly greater indices are [2, 2, -1].\n\nCosts: O(n) total time, not O(n²): each index enters and leaves once. O(n) space.\n\nExample: Assumption: [2, 2, 3]. Return next strictly greater indices. Inputs are non-null. Positions start at 0.\n\n2 | empty | -1. No later value exists.\n\n1 | [2] | 2. Value 3 is greater than 2.\n\n0 | Discard equal value at 1 | 2. An equal value cannot answer a strict comparison.\n\nSources: https://usaco.guide/gold/stacks https://cp-algorithms.com/data_structures/stack_queue_modification.html https://walkccc.me/LeetCode/problems/84/ https://walkccc.me/LeetCode/problems/862/"
+  },
+  {
+    "id": "dsa-guide-monotonic-stack-deque:histogram-boundaries",
+    "guideId": "dsa-guide-monotonic-stack-deque",
+    "version": "6bc661bc7e963c484ccf067d09713cab3f82b026baef3a5bb7752e595357318d",
+    "title": "Monotonic stacks and deques — Close a bar when its right boundary is known",
+    "url": "/dsa/thinking/monotonic-stack-deque#subpattern-histogram-boundaries",
+    "text": "Discard a candidate only after proving another candidate makes it unnecessary.\n\nWhen: Find the largest rectangle under nonnegative histogram heights.\n\nHow to think: Keep indices in nondecreasing height order. A smaller incoming bar closes taller bars and determines their usable widths.\n\nWhy: After popping a bar, the remaining top is its left blocker and the current index is its right blocker.\n\nFailure: Width is not simply the number of stack entries. Equal heights need a consistent policy; zero bars and the final flush must be handled.\n\nCosts: O(n) time, O(n) stack space. Compute area in long before multiplication can overflow int.\n\nExample: Assumption: Heights [2, 1, 2]. Inputs are non-null. Positions start at 0.\n\n2 | 1 | 2. The middle bar blocks the first height-2 bar.\n\n1 | 3 | 3. Height 1 spans all three bars; it is the best rectangle.\n\nSources: https://usaco.guide/gold/stacks https://cp-algorithms.com/data_structures/stack_queue_modification.html https://walkccc.me/LeetCode/problems/84/ https://walkccc.me/LeetCode/problems/862/"
+  },
+  {
+    "id": "dsa-guide-monotonic-stack-deque:window-extreme",
+    "guideId": "dsa-guide-monotonic-stack-deque",
+    "version": "6bc661bc7e963c484ccf067d09713cab3f82b026baef3a5bb7752e595357318d",
+    "title": "Monotonic stacks and deques — Expire old indices and remove weaker values",
+    "url": "/dsa/thinking/monotonic-stack-deque#subpattern-window-extreme",
+    "text": "Discard a candidate only after proving another candidate makes it unnecessary.\n\nWhen: Find a maximum for each fixed-size consecutive window.\n\nHow to think: Keep useful indices in decreasing value order. Remove expired indices at the front and dominated values at the back.\n\nWhy: A later value at least as large stays eligible longer, so the older weaker candidate is never needed again.\n\nFailure: Storing only values makes expiration ambiguous with duplicates. A maximum that has left the window is no longer eligible.\n\nCosts: O(n) total time, O(k) deque space plus output. Require 1 ≤ k ≤ n.\n\nExample: Assumption: [4, 1, 3], k = 2. Inputs are non-null. Positions start at 0.\n\n[4, 1] | 4 | Index 0 is eligible. The first maximum is 4.\n\n[1, 3] | 3 | Index 0 expired. The old maximum cannot remain in the answer.\n\nSources: https://usaco.guide/gold/stacks https://cp-algorithms.com/data_structures/stack_queue_modification.html https://walkccc.me/LeetCode/problems/84/ https://walkccc.me/LeetCode/problems/862/"
+  },
+  {
+    "id": "dsa-guide-monotonic-stack-deque:negative-sum-shortest",
+    "guideId": "dsa-guide-monotonic-stack-deque",
+    "version": "6bc661bc7e963c484ccf067d09713cab3f82b026baef3a5bb7752e595357318d",
+    "title": "Monotonic stacks and deques — Compare prefix boundaries when values can be negative",
+    "url": "/dsa/thinking/monotonic-stack-deque#subpattern-negative-sum-shortest",
+    "text": "Discard a candidate only after proving another candidate makes it unnecessary.\n\nWhen: Find a shortest non-empty range with sum at least a positive target, allowing negative values.\n\nHow to think: Build long prefix sums. A deque retains promising starting boundaries in increasing prefix-value order.\n\nWhy: A later boundary with a no-larger prefix gives at least as much future sum with a shorter length. Once a start qualifies at the current end, later ends cannot improve that start’s length.\n\nFailure: Ordinary sum shrinking fails on [1, -1, 5], target 5: removing the first 1 appears harmful, but removing the following -1 reveals the best range.\n\nCosts: O(n) time and O(n) prefix/deque storage. This is a separate condition-driven method, not a claim that ordinary windows handle negatives.\n\nExample: Assumption: [1, -1, 5], target 5. Inputs are non-null. Positions start at 0.\n\n0 | 0 | Candidate start. The empty prefix is a possible boundary.\n\n2 | 0 | Replace older no-better starts. Starting at boundary 2 is shorter than starting at boundary 0 for any later end.\n\n3 | 5 | Length 1 qualifies. The final value alone reaches the target.\n\nSources: https://usaco.guide/gold/stacks https://cp-algorithms.com/data_structures/stack_queue_modification.html https://walkccc.me/LeetCode/problems/84/ https://walkccc.me/LeetCode/problems/862/"
+  },
+  {
+    "id": "dsa-guide-intervals-sweep:merge-closed",
+    "guideId": "dsa-guide-intervals-sweep",
+    "version": "f0343e57f50a07c0dd5b71fc10f5c99f0341f2a191048e0061908fdd9207a2bd",
+    "title": "Intervals and sweep-line events — Merge overlapping closed intervals",
+    "url": "/dsa/thinking/intervals-sweep#subpattern-merge-closed",
+    "text": "Separate endpoint semantics, overlap, concurrency and covered length.\n\nWhen: Return union components for closed intervals [start, end], with start ≤ end.\n\nHow to think: Sort by start. Keep the current merged component and extend its end while the next start is no greater than that end.\n\nWhy: Once the next start is beyond the current end, no later start can connect that finished component.\n\nFailure: Closed [1, 3] and [3, 5] share a point and merge. Do not carry a different endpoint convention into this comparison.\n\nCosts: O(n log n) time; O(n) copied references and output storage. Original input rows stay unchanged.\n\nExample: Assumption: Closed intervals [[1, 3], [3, 5], [8, 9]]. Inputs are non-null. Positions start at 0.\n\n[3, 5] | [1, 5]. The shared closed endpoint connects the intervals.\n\n[8, 9] | Finish [1, 5]. A gap starts a new component.\n\nSources: https://usaco.guide/silver/greedy-sorting https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-intervals-sweep:half-open-peak",
+    "guideId": "dsa-guide-intervals-sweep",
+    "version": "f0343e57f50a07c0dd5b71fc10f5c99f0341f2a191048e0061908fdd9207a2bd",
+    "title": "Intervals and sweep-line events — Process endpoint events in the right order",
+    "url": "/dsa/thinking/intervals-sweep#subpattern-half-open-peak",
+    "text": "Separate endpoint semantics, overlap, concurrency and covered length.\n\nWhen: Count the maximum simultaneous non-empty half-open intervals [start, end).\n\nHow to think: Create +1 start events and -1 end events. At a tie, process ends first; ignore empty intervals.\n\nWhy: The active counter follows exactly which intervals contain the current instant.\n\nFailure: For [1, 3) and [3, 5), starts-first ordering invents an overlap. Zero-length [2, 2) must contribute no occupancy.\n\nCosts: O(n log n) time and O(n) event storage. This computes peak concurrency, not which intervals form an optimal schedule.\n\nExample: Assumption: Half-open intervals [[1, 3], [3, 5]]. Inputs are non-null. Positions start at 0.\n\n1 | +1 | 1. The first interval starts.\n\n3 | -1 before +1 | 1. One ends before the next becomes active.\n\n5 | -1 | 1. No intervals remain active.\n\nSources: https://usaco.guide/silver/greedy-sorting https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-intervals-sweep:union-length",
+    "guideId": "dsa-guide-intervals-sweep",
+    "version": "f0343e57f50a07c0dd5b71fc10f5c99f0341f2a191048e0061908fdd9207a2bd",
+    "title": "Intervals and sweep-line events — Measure covered length without double counting",
+    "url": "/dsa/thinking/intervals-sweep#subpattern-union-length",
+    "text": "Separate endpoint semantics, overlap, concurrency and covered length.\n\nWhen: Find total length covered by valid half-open intervals, rather than peak occupancy or number of components.\n\nHow to think: Merge the covered stretches conceptually, then add end - start for each finished stretch.\n\nWhy: Disjoint finished stretches do not overlap, so their lengths can be added once each.\n\nFailure: Adding raw interval lengths double-counts overlap. Counting interval components or integer endpoints answers a different question.\n\nCosts: O(n log n) time and O(n) copied references. Widen before subtracting far-apart int endpoints.\n\nExample: Assumption: Half-open [[1, 4], [3, 6], [8, 9]]. Inputs are non-null. Positions start at 0.\n\n[1, 6) | 5. The overlap is included only once.\n\n[8, 9) | 1. Total covered length is 5 + 1 = 6.\n\nSources: https://usaco.guide/silver/greedy-sorting https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-greedy:earliest-finish",
+    "guideId": "dsa-guide-greedy",
+    "version": "f6848922d0ada12a87f02cb1c23899b24d8b24ec9d89e7bb12e16800abe57bc4",
+    "title": "Greedy choices and their justification — Exchange the first choice for an earlier finish",
+    "url": "/dsa/thinking/greedy#subpattern-earliest-finish",
+    "text": "Justify a local choice, and actively search for a changed condition that breaks it.\n\nWhen: Maximize the number of non-overlapping positive-duration half-open intervals; all choices have equal value.\n\nHow to think: Sort by finish time. Select the earliest-finishing compatible interval.\n\nWhy: Replace the first interval of an optimal schedule with an earlier-finishing one; this leaves at least as much room for the rest. Repeat on the remainder.\n\nFailure: Weighted value changes the objective. [0, 2) worth 1 and [0, 3) worth 100 show why maximizing count does not maximize value.\n\nCosts: O(n log n) time and O(n) copied references; no dynamic programming is needed for this equal-value objective.\n\nExample: Assumption: Half-open intervals [[0, 4], [1, 2], [2, 3]]. Maximize count. Inputs are non-null. Positions start at 0.\n\n[1, 2) | 2 | 1. The earliest start would have blocked both shorter intervals.\n\n[2, 3) | 3 | 2. The shared endpoint is compatible under half-open semantics.\n\nSources: https://usaco.guide/silver/greedy-sorting https://walkccc.me/LeetCode/problems/45/ https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-greedy:farthest-reachable",
+    "guideId": "dsa-guide-greedy",
+    "version": "f6848922d0ada12a87f02cb1c23899b24d8b24ec9d89e7bb12e16800abe57bc4",
+    "title": "Greedy choices and their justification — Keep the reachable frontier",
+    "url": "/dsa/thinking/greedy#subpattern-farthest-reachable",
+    "text": "Justify a local choice, and actively search for a changed condition that breaks it.\n\nWhen: From each index, any forward jump up to a nonnegative maximum is permitted. Ask only whether the last position is reachable.\n\nHow to think: Scan only reachable indices and keep the farthest reachable endpoint.\n\nWhy: With all shorter jumps allowed, reachable positions form a continuous prefix. Each reachable index can extend that prefix.\n\nFailure: If each value is an exact jump length rather than a maximum, the continuous-prefix argument fails. [2, 2, 0, 0] is not reachable under exact jumps, though maximum-jump reasoning says yes.\n\nCosts: O(n) time and O(1) space; use long for index + jump. This example defines an empty input as unreachable.\n\nExample: Assumption: Maximum jumps [2, 0, 1, 0]. Inputs are non-null. Positions start at 0.\n\n0 | 2. Positions 1 and 2 are reachable.\n\n2 | 3. The jump from 2 reaches the last position.\n\nSources: https://usaco.guide/silver/greedy-sorting https://walkccc.me/LeetCode/problems/45/ https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-greedy:minimum-jump-layers",
+    "guideId": "dsa-guide-greedy",
+    "version": "f6848922d0ada12a87f02cb1c23899b24d8b24ec9d89e7bb12e16800abe57bc4",
+    "title": "Greedy choices and their justification — Finish a whole reachability layer before committing a jump",
+    "url": "/dsa/thinking/greedy#subpattern-minimum-jump-layers",
+    "text": "Justify a local choice, and actively search for a changed condition that breaks it.\n\nWhen: Minimize jumps under the same maximum-forward-jump contract.\n\nHow to think: Track the end reachable with the current jump count and the farthest endpoint from all positions in that layer.\n\nWhy: After the entire current layer is scanned, the next frontier represents all positions reachable with one more jump.\n\nFailure: Choosing the locally largest landing value alone is not the proof. Detect an unextendable frontier: [1, 0, 2] is unreachable.\n\nCosts: O(n) time, O(1) space. Return -1 for unreachable or empty input; a single position needs zero jumps.\n\nExample: Assumption: Maximum jumps [2, 3, 0, 1, 0]. Inputs are non-null. Positions start at 0.\n\nStart | 2 | 1. One jump reaches positions through 2.\n\nScan positions 1 and 2 | 4 | 2. The second layer reaches the final position.\n\nSources: https://usaco.guide/silver/greedy-sorting https://walkccc.me/LeetCode/problems/45/ https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+  },
+  {
+    "id": "dsa-guide-running-state:kadane-ending-here",
+    "guideId": "dsa-guide-running-state",
+    "version": "e17662c44565b9033ec36abc0ea156cd2c9e396ef1fa75397ad2c969150afd96",
+    "title": "Running state: best segments and majority candidates — Separate best-ending-here from best-overall",
+    "url": "/dsa/thinking/running-state#subpattern-kadane-ending-here",
+    "text": "Retain exactly the information the next step needs, and distinguish a possible answer from a proved one.\n\nWhen: Find the maximum sum of a non-empty contiguous range.\n\nHow to think: At each value, either start here or extend the best range ending at the previous value.\n\nWhy: Every non-empty range ending here has exactly one of those two forms. Keep the best of them, then update the global answer.\n\nFailure: Initializing the answer to 0 admits an empty range. On [-5, -2], the required non-empty answer is -2.\n\nCosts: O(n) time and O(1) extra space; a long stores sums of int-array values.\n\nExample: Assumption: [-3, 4, -1, 2]. Require a non-empty range. Inputs are non-null. Positions start at 0.\n\n-3 | -3 | -3. Initialize from a real item.\n\n4 | 4 | 4. Starting here is better than extending -3.\n\n-1 | 3 | 4. The best ending here differs from the best overall.\n\n2 | 5 | 5. 4 - 1 + 2 = 5.\n\nSources: https://walkccc.me/LeetCode/problems/121/ https://cp-algorithms.com/others/maximum_average_segment.html https://www.cs.utexas.edu/~moore/best-ideas/mjrty/ https://walkccc.me/LeetCode/problems/152/ https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html"
+  },
+  {
+    "id": "dsa-guide-running-state:product-extremes",
+    "guideId": "dsa-guide-running-state",
+    "version": "e17662c44565b9033ec36abc0ea156cd2c9e396ef1fa75397ad2c969150afd96",
+    "title": "Running state: best segments and majority candidates — Keep both product extremes",
+    "url": "/dsa/thinking/running-state#subpattern-product-extremes",
+    "text": "Retain exactly the information the next step needs, and distinguish a possible answer from a proved one.\n\nWhen: Find a maximum non-empty contiguous product with possible negative values and zeros.\n\nHow to think: For each position, consider starting here, extending the prior maximum, and extending the prior minimum.\n\nWhy: A negative multiplier can turn the smallest previous product into the largest new one. Save old states before replacing either.\n\nFailure: Keeping only a maximum loses the answer on [-2, 3, -4], where the whole product is 24. Reusing an already-updated state also changes the recurrence.\n\nCosts: O(n) state updates; BigInteger arithmetic cost and storage grow with bit length. This is not an O(1)-bit-space claim.\n\nExample: Assumption: [-2, 3, -4]. Return the exact maximum product. Inputs are non-null. Positions start at 0.\n\n-2 | -2 | -2. Both states begin with the first item.\n\n3 | 3 | -6. Starting again beats the negative extension for the maximum.\n\n-4 | 24 | -12. The old minimum -6 times -4 creates the new maximum.\n\nSources: https://walkccc.me/LeetCode/problems/121/ https://cp-algorithms.com/others/maximum_average_segment.html https://www.cs.utexas.edu/~moore/best-ideas/mjrty/ https://walkccc.me/LeetCode/problems/152/ https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html"
+  },
+  {
+    "id": "dsa-guide-running-state:majority-candidate",
+    "guideId": "dsa-guide-running-state",
+    "version": "e17662c44565b9033ec36abc0ea156cd2c9e396ef1fa75397ad2c969150afd96",
+    "title": "Running state: best segments and majority candidates — A candidate still needs verification",
+    "url": "/dsa/thinking/running-state#subpattern-majority-candidate",
+    "text": "Retain exactly the information the next step needs, and distinguish a possible answer from a proved one.\n\nWhen: Find a value occurring more than n/2 times, without assuming one exists.\n\nHow to think: Cancel different values in pairs. Then count the remaining candidate in the original input.\n\nWhy: Removing unlike pairs cannot eliminate a strict majority. Cancellation identifies a possible answer, not its true frequency.\n\nFailure: [1, 2, 3] leaves a candidate but has no strict majority. Do not report a winner without verification unless the problem guarantees one.\n\nCosts: O(n) time over two passes and O(1) extra space. Return an empty OptionalInt if no majority exists.\n\nExample: Assumption: [3, 1, 3]. Find a strict majority if present. Inputs are non-null. Positions start at 0.\n\n3 | 3 | 1. Select a candidate when the balance is zero.\n\n1 | 3 | 0. Different values cancel.\n\n3 | 3 | 1. Verify: 3 occurs twice, more than 3/2.\n\nSources: https://walkccc.me/LeetCode/problems/121/ https://cp-algorithms.com/others/maximum_average_segment.html https://www.cs.utexas.edu/~moore/best-ideas/mjrty/ https://walkccc.me/LeetCode/problems/152/ https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html"
+  },
+  {
+    "id": "dsa-guide-running-state:two-majority-candidates",
+    "guideId": "dsa-guide-running-state",
+    "version": "e17662c44565b9033ec36abc0ea156cd2c9e396ef1fa75397ad2c969150afd96",
+    "title": "Running state: best segments and majority candidates — Generalize cancellation to the n/3 threshold",
+    "url": "/dsa/thinking/running-state#subpattern-two-majority-candidates",
+    "text": "Retain exactly the information the next step needs, and distinguish a possible answer from a proved one.\n\nWhen: Find every value occurring more than n/3 times.\n\nHow to think: Keep two candidates. A third distinct value can cancel one occurrence from each candidate and itself. Verify both candidates afterward.\n\nWhy: There can be at most two values above this threshold. Removing triples of distinct values cannot erase every occurrence of a qualifying value.\n\nFailure: One candidate is insufficient: [2, 2, 3, 3, 1] has two qualifying values. Candidate slots must not produce duplicate outputs.\n\nCosts: O(n) time, O(1) candidate space and at most two outputs. The same threshold argument does not make unverified candidates answers.\n\nExample: Assumption: [2, 2, 3, 3, 1]. Return values occurring more than n/3 times. Inputs are non-null. Positions start at 0.\n\nCancellation | 2 and 3 | Retain possible answers. Different triples may cancel, but both frequent values survive as candidates.\n\nVerification | Counts 2 and 2 | Return [2, 3]. Both exceed 5/3; value 1 does not.\n\nSources: https://walkccc.me/LeetCode/problems/121/ https://cp-algorithms.com/others/maximum_average_segment.html https://www.cs.utexas.edu/~moore/best-ideas/mjrty/ https://walkccc.me/LeetCode/problems/152/ https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html"
+  },
+  {
+    "id": "dsa-guide-running-state:earlier-minimum",
+    "guideId": "dsa-guide-running-state",
+    "version": "e17662c44565b9033ec36abc0ea156cd2c9e396ef1fa75397ad2c969150afd96",
+    "title": "Running state: best segments and majority candidates — Keep the minimum from earlier positions",
+    "url": "/dsa/thinking/running-state#subpattern-earlier-minimum",
+    "text": "Retain exactly the information the next step needs, and distinguish a possible answer from a proved one.\n\nWhen: Choose at most one buy followed by one later sale. Maximize the nonnegative price difference.\n\nHow to think: Before evaluating a sale, keep the smallest earlier price. Compare today’s difference with the best answer, then update the minimum.\n\nWhy: For a fixed sale position, the cheapest earlier buy gives its best legal difference. Checking every sale covers every legal pair.\n\nFailure: Global maximum minus global minimum can sell before buying. Sorting destroys time order. Multiple transactions, fees and cooldowns require different state.\n\nCosts: O(n) time and O(1) extra space. Use long for subtraction. Empty, single-price and falling inputs return 0 because choosing no trade is allowed.\n\nExample: Assumption: [8, 2, 6, 1, 4], nonnegative prices in time order. At most one trade. Inputs are non-null. Positions start at 0.\n\n6 | 2 | 4. Buy at 2 before selling at 6.\n\n1 | 2 | 4. A new minimum helps future sales only.\n\n4 | 1 | 4. Profit 3 does not beat the earlier 4.\n\nSources: https://walkccc.me/LeetCode/problems/121/ https://cp-algorithms.com/others/maximum_average_segment.html https://www.cs.utexas.edu/~moore/best-ideas/mjrty/ https://walkccc.me/LeetCode/problems/152/ https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html"
+  },
+  {
+    "id": "dsa-guide-matrix-traversal:spiral-boundaries",
+    "guideId": "dsa-guide-matrix-traversal",
+    "version": "20f731b48689f26ac6fded546ad56d7f4d1c0ec7b930e563d9a09ba46f074b11",
+    "title": "Matrix traversal and coordinate changes — Shrink the unvisited rectangle",
+    "url": "/dsa/thinking/matrix-traversal#subpattern-spiral-boundaries",
+    "text": "Model coordinates and unvisited regions before writing nested loops.\n\nWhen: Visit every cell in clockwise spiral order in a rectangular matrix.\n\nHow to think: Keep top, bottom, left and right boundaries. After each side, shrink its boundary and check before visiting an opposite side.\n\nWhy: The remaining unvisited cells form the inner rectangle; boundary guards prevent visiting a single row or column twice.\n\nFailure: Without the second pair of guards, a one-row or one-column matrix can repeat cells.\n\nCosts: O(rows × columns) time and result storage; O(1) other state.\n\nExample: Assumption: Matrix [[1, 2, 3], [4, 5, 6]]. Boxes show original row-major values. Inputs are non-null. Positions start at 0.\n\nTop | 1, 2, 3. Remove the top row from the unvisited rectangle.\n\nRight | 6. Remove the right column.\n\nBottom reversed | 5, 4. No unvisited inner rectangle remains.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://walkccc.me/LeetCode/problems/73/ https://walkccc.me/LeetCode/problems/240/"
+  },
+  {
+    "id": "dsa-guide-matrix-traversal:square-rotation",
+    "guideId": "dsa-guide-matrix-traversal",
+    "version": "20f731b48689f26ac6fded546ad56d7f4d1c0ec7b930e563d9a09ba46f074b11",
+    "title": "Matrix traversal and coordinate changes — Compose coordinate changes",
+    "url": "/dsa/thinking/matrix-traversal#subpattern-square-rotation",
+    "text": "Model coordinates and unvisited regions before writing nested loops.\n\nWhen: Rotate a square matrix clockwise in place.\n\nHow to think: Transpose across the main diagonal, then reverse each row. Trace where one original coordinate goes.\n\nWhy: (row, column) becomes (column, row), then (column, n - 1 - row), exactly the clockwise mapping.\n\nFailure: A rectangular 2×3 input needs a 3×2 output, so this square in-place method does not apply. A reflection is not the same as a rotation.\n\nCosts: O(n²) time and O(1) extra space. This method mutates the square input and rejects non-square rows.\n\nExample: Assumption: Square [[1, 2], [3, 4]]. Inputs are non-null. Positions start at 0.\n\nTranspose | [[1, 3], [2, 4]]. Swap coordinates across the diagonal.\n\nReverse rows | [[3, 1], [4, 2]]. The composed mapping is clockwise rotation.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://walkccc.me/LeetCode/problems/73/ https://walkccc.me/LeetCode/problems/240/"
+  },
+  {
+    "id": "dsa-guide-matrix-traversal:row-column-markers",
+    "guideId": "dsa-guide-matrix-traversal",
+    "version": "20f731b48689f26ac6fded546ad56d7f4d1c0ec7b930e563d9a09ba46f074b11",
+    "title": "Matrix traversal and coordinate changes — Separate recording a change from applying it",
+    "url": "/dsa/thinking/matrix-traversal#subpattern-row-column-markers",
+    "text": "Model coordinates and unvisited regions before writing nested loops.\n\nWhen: Every original zero must zero its entire row and column, using constant extra storage.\n\nHow to think: Use the first row and column as markers, but separately remember whether those two borders originally contained zero.\n\nWhy: Recording all original triggers before applying changes prevents a newly written zero from creating a false trigger.\n\nFailure: On [[1, 0], [1, 1]], immediately spreading newly written zeros can wrongly clear the entire matrix.\n\nCosts: O(rows × columns) time, O(1) extra space; rectangular non-null rows, input mutated.\n\nExample: Assumption: [[1, 0], [1, 1]]. Zero rows/columns containing an original zero. Inputs are non-null. Positions start at 0.\n\n(0, 1) | Row 0 and column 1. Record the original zero before writing new ones.\n\nApply recorded marks | [[0, 0], [1, 0]]. Cell (1, 0) must remain 1.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://walkccc.me/LeetCode/problems/73/ https://walkccc.me/LeetCode/problems/240/"
+  },
+  {
+    "id": "dsa-guide-matrix-traversal:staircase-search",
+    "guideId": "dsa-guide-matrix-traversal",
+    "version": "20f731b48689f26ac6fded546ad56d7f4d1c0ec7b930e563d9a09ba46f074b11",
+    "title": "Matrix traversal and coordinate changes — Eliminate a row or column from a sorted corner",
+    "url": "/dsa/thinking/matrix-traversal#subpattern-staircase-search",
+    "text": "Model coordinates and unvisited regions before writing nested loops.\n\nWhen: Every row and every column is sorted non-decreasingly.\n\nHow to think: Start at the top right. A value too large eliminates its column; too small eliminates its row.\n\nWhy: All values below the current one in its column are no smaller, while all values left in its row are no larger.\n\nFailure: Rows sorted alone are insufficient: [[1, 5], [2, 3]], target 3, can fool this method. Flattened binary search requires a different global ordering guarantee.\n\nCosts: O(rows + columns) time and O(1) extra space; rectangular input.\n\nExample: Assumption: [[1, 4, 7], [2, 5, 8]], target 5. Inputs are non-null. Positions start at 0.\n\n(0, 2) | 7 | Move left. Column 2 cannot contain 5 below this 7.\n\n(0, 1) | 4 | Move down. Row 0 cannot contain 5 to the left.\n\n(1, 1) | 5 | Found. The remaining candidate matches.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html https://walkccc.me/LeetCode/problems/73/ https://walkccc.me/LeetCode/problems/240/"
+  },
+  {
+    "id": "dsa-guide-linked-pointers:save-next-reverse",
+    "guideId": "dsa-guide-linked-pointers",
+    "version": "479ca252b464e3a32937b12d1de06c3e14d178379ac9649513d05b0d06b07365",
+    "title": "Linked-list pointers, reversal and merging — Save the unread link before reversing it",
+    "url": "/dsa/thinking/linked-pointers#subpattern-save-next-reverse",
+    "text": "Reason about node identity and reachable regions before changing a link.\n\nWhen: Reverse an acyclic singly linked list by reusing its nodes.\n\nHow to think: Keep a reversed prefix and an unread suffix. Save next before changing the current link.\n\nWhy: Saving next keeps the suffix reachable. Moving one node grows the reversed prefix and shrinks the unread suffix.\n\nFailure: Changing next first loses the rest of the list. Cyclic input needs a separate contract. Values do not identify nodes.\n\nCosts: O(n) time, O(1) extra space. Mutates links; null returns null.\n\nExample: Assumption: List 1 → 2 → 3 → null. Reuse nodes. Inputs are non-null. Positions start at 0.\n\n1 | 2 → 3. Save the link to 2 before reversing 1.\n\n3 → 2 → 1 | empty. Return the new head, not the original one.\n\nSources: https://opendatastructures.org/ods-java/3_1_SLList_Singly_Linked_Li.html https://usaco.guide/bronze/complete-rec"
+  },
+  {
+    "id": "dsa-guide-linked-pointers:dummy-gap-removal",
+    "guideId": "dsa-guide-linked-pointers",
+    "version": "479ca252b464e3a32937b12d1de06c3e14d178379ac9649513d05b0d06b07365",
+    "title": "Linked-list pointers, reversal and merging — Keep a fixed gap and a dummy predecessor",
+    "url": "/dsa/thinking/linked-pointers#subpattern-dummy-gap-removal",
+    "text": "Reason about node identity and reachable regions before changing a link.\n\nWhen: Remove the nth node from the end of an acyclic list, with 1 ≤ n ≤ length.\n\nHow to think: Put a dummy before the head. Advance fast by n nodes, then move both until fast is last.\n\nWhy: The fixed gap places slow immediately before the removed node. The dummy makes head removal use the same splice.\n\nFailure: Moving slow onto the target loses its predecessor. A gap outside the list is invalid, not a null node to silently remove.\n\nCosts: O(length) time, O(1) extra space. Mutates one link; rejects an invalid n.\n\nExample: Assumption: List 4 → 5; remove n = 2 from the end. Inputs are non-null. Positions start at 0.\n\n5 | dummy. Two initial moves put fast at the last node.\n\nlast | dummy. Skip 4 and return dummy.next.\n\nSources: https://opendatastructures.org/ods-java/3_1_SLList_Singly_Linked_Li.html https://usaco.guide/bronze/complete-rec"
+  },
+  {
+    "id": "dsa-guide-linked-pointers:slow-fast-entry",
+    "guideId": "dsa-guide-linked-pointers",
+    "version": "479ca252b464e3a32937b12d1de06c3e14d178379ac9649513d05b0d06b07365",
+    "title": "Linked-list pointers, reversal and merging — Find a cycle by node identity",
+    "url": "/dsa/thinking/linked-pointers#subpattern-slow-fast-entry",
+    "text": "Reason about node identity and reachable regions before changing a link.\n\nWhen: A singly linked list may loop. Find the cycle entry node, or null.\n\nHow to think: Move slow by one and fast by two. After they meet, move one pointer from the head and one from the meeting point at equal speed.\n\nWhy: Inside a cycle their relative position advances by one each round, so they meet. At the meeting, the distance from head to entry and meeting-to-entry agree modulo cycle length.\n\nFailure: Equal values are not a meeting. Check fast and fast.next before moving twice. The first meeting need not be the entry.\n\nCosts: O(n) time over distinct reachable nodes, O(1) space. Does not change links.\n\nExample: Assumption: Nodes 1 → 2 → 3, with node 3 linking back to node 2. Return the entry value for display; identity is the actual result. Inputs are non-null. Positions start at 0.\n\nDetect | Pointers meet at node 3. Compare references, not values.\n\nReset one to head | Both reach node 2. Entry is original position 1.\n\nSources: https://opendatastructures.org/ods-java/3_1_SLList_Singly_Linked_Li.html https://usaco.guide/bronze/complete-rec"
+  },
+  {
+    "id": "dsa-guide-linked-pointers:merge-linked-frontiers",
+    "guideId": "dsa-guide-linked-pointers",
+    "version": "479ca252b464e3a32937b12d1de06c3e14d178379ac9649513d05b0d06b07365",
+    "title": "Linked-list pointers, reversal and merging — Merge two sorted node frontiers",
+    "url": "/dsa/thinking/linked-pointers#subpattern-merge-linked-frontiers",
+    "text": "Reason about node identity and reachable regions before changing a link.\n\nWhen: Two sorted, acyclic lists share no nodes. Merge by rewiring their existing nodes.\n\nHow to think: Append the smaller head, advance only that list, and keep a tail for the output.\n\nWhy: Every remaining value in a list is at least its head. The smaller head is therefore a safe next output.\n\nFailure: Shared nodes can create a cycle during rewiring. This does not sort unsorted lists. Define a tie rule; here the left list wins.\n\nCosts: O(a + b) time, O(1) extra space. Mutates links and retains every node once.\n\nExample: Assumption: Disjoint sorted lists [1,4] and [2,4]. Inputs are non-null. Positions start at 0.\n\nLeft 1 | 1. 1 is the smallest remaining head.\n\nRight 2 | 1 → 2. The left frontier stays at 4.\n\nTie: left first | 1 → 2 → 4 → 4. Append the remainder.\n\nSources: https://opendatastructures.org/ods-java/3_1_SLList_Singly_Linked_Li.html https://usaco.guide/bronze/complete-rec"
+  },
+  {
+    "id": "dsa-guide-recursion:recursive-contract",
+    "guideId": "dsa-guide-recursion",
+    "version": "fe74b7519ccde2672564c233b07f88d264ce03ef107018d1e4e8a9299c0fa819",
+    "title": "Recursion and call-stack reasoning — Give one call a precise return meaning",
+    "url": "/dsa/thinking/recursion#subpattern-recursive-contract",
+    "text": "Explain one call, its base case and its progress before following the whole call tree.\n\nWhen: A suffix answer can solve the current problem.\n\nHow to think: Define sumFrom(i) as the sum from i to the end. The empty suffix returns zero.\n\nWhy: The current value plus the smaller suffix covers every remaining value once. The index strictly increases.\n\nFailure: A base case without progress can still recurse forever. Java does not guarantee tail-call elimination; a long list of calls can exhaust its stack.\n\nCosts: O(n) time and O(n) call-stack space. Use a loop for deep arrays.\n\nExample: Assumption: [2, -1, 4], start at position 0; a small call depth is assumed. Inputs are non-null. Positions start at 0.\n\nsumFrom(3) | 0. The empty suffix is the base case.\n\nsumFrom(2) | 4 + 0 = 4. Return to the waiting caller.\n\nsumFrom(0) | 2 + (-1 + 4) = 5. Each value contributes once.\n\nSources: https://usaco.guide/bronze/complete-rec https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+  },
+  {
+    "id": "dsa-guide-recursion:divide-shrinking-region",
+    "guideId": "dsa-guide-recursion",
+    "version": "fe74b7519ccde2672564c233b07f88d264ce03ef107018d1e4e8a9299c0fa819",
+    "title": "Recursion and call-stack reasoning — Split a non-empty region into smaller regions",
+    "url": "/dsa/thinking/recursion#subpattern-divide-shrinking-region",
+    "text": "Explain one call, its base case and its progress before following the whole call tree.\n\nWhen: Independent halves can supply a summary, such as a maximum.\n\nHow to think: Use a half-open non-empty interval. Stop at one value; combine the two smaller maxima.\n\nWhy: Both halves partition the original region and are strictly smaller. Their larger maximum is the original maximum.\n\nFailure: Passing an empty interval into a one-item base case never reaches that base. Division alone does not make total work logarithmic: both halves are explored.\n\nCosts: O(n) time and O(log n) stack depth for balanced splitting. Requires 0 ≤ low < high ≤ length.\n\nExample: Assumption: [3, 8, 1, 6], region [0, 4). Inputs are non-null. Positions start at 0.\n\n[0, 2) | 8. The left half returns a value, not an index.\n\n[2, 4) | 6. The right half is also explored.\n\n[0, 4) | max(8, 6) = 8. Combine the summaries.\n\nSources: https://usaco.guide/bronze/complete-rec https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+  },
+  {
+    "id": "dsa-guide-recursion:reuse-one-half-result",
+    "guideId": "dsa-guide-recursion",
+    "version": "fe74b7519ccde2672564c233b07f88d264ce03ef107018d1e4e8a9299c0fa819",
+    "title": "Recursion and call-stack reasoning — Reuse a returned half result",
+    "url": "/dsa/thinking/recursion#subpattern-reuse-one-half-result",
+    "text": "Explain one call, its base case and its progress before following the whole call tree.\n\nWhen: An exact integer power has a nonnegative exponent and manageable output size.\n\nHow to think: Compute the half power once, square it, then multiply by the base only for an odd exponent.\n\nWhy: For exponent 2k the result is half²; for 2k+1 it is half² times the base. Integer halving reaches zero.\n\nFailure: Calling the same half twice repeats work. Negative exponents need a different result type. Exact large integers have nonconstant multiplication costs.\n\nCosts: O(log exponent) BigInteger multiplication operations and call depth; time and stored bits depend on output size. This contract defines exponent 0, including 0⁰, as 1.\n\nExample: Assumption: base 3, exponent 5. Exact result; exponents are nonnegative. Inputs are non-null. Positions start at 0.\n\npower(3, 2) | 9. Reuse power(3, 1).\n\npower(3, 5) | 9 × 9 × 3 = 243. Compute the half only once.\n\nSources: https://usaco.guide/bronze/complete-rec https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+  },
+  {
+    "id": "dsa-guide-backtracking:subset-choose-skip",
+    "guideId": "dsa-guide-backtracking",
+    "version": "d584d06fad525aa72b80cd330157d3b167eb98ae0d315d1898f64b56cd85a848",
+    "title": "Backtracking: choose, explore, undo — Choose or skip each position",
+    "url": "/dsa/thinking/backtracking#subpattern-subset-choose-skip",
+    "text": "Make each branch independent: choose, explore and undo exactly what you changed.\n\nWhen: Enumerate subsets of distinct input values; output size fits the limits.\n\nHow to think: A call handles the next position. Skip it, or append it, explore, then undo. Copy the path at a leaf.\n\nWhy: Every subset has exactly one include/exclude decision sequence. Undo restores the parent state for its next branch.\n\nFailure: Saving the same mutable path object makes outputs alias. Repeated input values need a separate duplicate-output rule.\n\nCosts: O(n × 2ⁿ) output time/space, O(n) auxiliary path/stack. The empty input has one subset: empty.\n\nExample: Assumption: Distinct values [1, 2], skip branch before choose branch. Inputs are non-null. Positions start at 0.\n\nskip, skip | []. The empty subset is a real output.\n\nskip, choose | [2]. Copy before undo.\n\nchoose, choose | [1, 2]. Other branches keep their own snapshots.\n\nSources: https://usaco.guide/bronze/complete-rec"
+  },
+  {
+    "id": "dsa-guide-backtracking:permutation-used-choices",
+    "guideId": "dsa-guide-backtracking",
+    "version": "d584d06fad525aa72b80cd330157d3b167eb98ae0d315d1898f64b56cd85a848",
+    "title": "Backtracking: choose, explore, undo — Separate used positions from duplicate values",
+    "url": "/dsa/thinking/backtracking#subpattern-permutation-used-choices",
+    "text": "Make each branch independent: choose, explore and undo exactly what you changed.\n\nWhen: Enumerate distinct arrangements of a small multiset.\n\nHow to think: Sort a copy. Track used positions. At one depth, skip a repeated value while its equal predecessor is still unused.\n\nWhy: The used array prevents position reuse. The same-depth duplicate rule chooses one representative order for indistinguishable equal copies.\n\nFailure: Skipping every repeated value loses arrangements requiring both copies. Forgetting undo prevents later branches from using a position.\n\nCosts: O(n × n!) time as a loose upper bound, O(n) auxiliary state plus output. Sorting does not mutate input.\n\nExample: Assumption: [1, 1, 2]. Return distinct permutations. Inputs are non-null. Positions start at 0.\n\n1 | [1,1,2], [1,2,1]. Do not branch again on the second unused 1 at the same depth.\n\n2 | [2,1,1]. Both 1 positions remain available at deeper levels.\n\nSources: https://usaco.guide/bronze/complete-rec"
+  },
+  {
+    "id": "dsa-guide-backtracking:positive-combination-pruning",
+    "guideId": "dsa-guide-backtracking",
+    "version": "d584d06fad525aa72b80cd330157d3b167eb98ae0d315d1898f64b56cd85a848",
+    "title": "Backtracking: choose, explore, undo — Prune only after proving remaining choices cannot fit",
+    "url": "/dsa/thinking/backtracking#subpattern-positive-combination-pruning",
+    "text": "Make each branch independent: choose, explore and undo exactly what you changed.\n\nWhen: Small positive candidate values may be reused to reach a small nonnegative target.\n\nHow to think: Sort a copy. Keep a starting index so combinations stay ordered. Break when the next positive value exceeds the remaining target.\n\nWhy: Larger sorted choices also exceed the remaining target. Reusing the same index allows another copy; moving the start avoids reordered duplicates.\n\nFailure: Zero can cause nontermination; negatives invalidate this pruning. Ordered sequences are a different output contract.\n\nCosts: Output-sensitive exponential search in target/minimum value; depth at most that ratio. Copying each answer costs its length. Small targets only.\n\nExample: Assumption: Candidates [2, 3], target 6. Candidates are positive; combinations are unordered. Inputs are non-null. Positions start at 0.\n\n[2,2,2] | 0. Record a copy.\n\n[2,3] | 1. No positive candidate can complete this branch.\n\n[3,3] | 0. No reordered duplicate is generated.\n\nSources: https://usaco.guide/bronze/complete-rec"
+  },
+  {
+    "id": "dsa-guide-backtracking:grid-path-undo",
+    "guideId": "dsa-guide-backtracking",
+    "version": "d584d06fad525aa72b80cd330157d3b167eb98ae0d315d1898f64b56cd85a848",
+    "title": "Backtracking: choose, explore, undo — Use path-local visits, then undo",
+    "url": "/dsa/thinking/backtracking#subpattern-grid-path-undo",
+    "text": "Make each branch independent: choose, explore and undo exactly what you changed.\n\nWhen: Find a short word through four-neighbour cells without reusing a cell in one path.\n\nHow to think: Track the word position and path-local used cells. Clear the mark after exploring the current cell.\n\nWhy: The mark forbids reuse in this path; undo leaves the cell available to a different path.\n\nFailure: One permanent visited set for the whole search can discard valid later paths. Diagonal moves are outside this contract.\n\nCosts: Loose O(rows × columns × 4ᴸ) time for length L, O(rows × columns + L) extra space. Rectangular board; word length and call depth must be small.\n\nExample: Assumption: Board [[a,b],[c,d]], word abdc; move horizontally or vertically. Inputs are non-null. Positions start at 0.\n\na → b | d. Do not revisit a.\n\na → b → d → c | complete. The path uses four different cells.\n\nSources: https://usaco.guide/bronze/complete-rec"
+  },
+  {
+    "id": "dsa-guide-tree-dfs:subtree-height-diameter",
+    "guideId": "dsa-guide-tree-dfs",
+    "version": "274c27ff1d842380ebf98188e8b08135c93058fa5ff5214ec49944de8e9e818a",
+    "title": "Tree DFS and subtree summaries — Return a subtree summary; keep the global objective separate",
+    "url": "/dsa/thinking/tree-dfs#subpattern-subtree-height-diameter",
+    "text": "Separate what travels down a path, what returns from a child and what answers the whole tree.\n\nWhen: Find the longest path in an acyclic binary tree. Length counts edges, not nodes.\n\nHow to think: Postorder means children before parent. Return height in nodes and best diameter in edges.\n\nWhy: A longest path either lies inside a child or crosses the current node with leftHeight + rightHeight edges.\n\nFailure: Returning the whole diameter as an extendable height combines incompatible paths. Cyclic or shared-child graphs are not trees.\n\nCosts: O(n) time, O(height) stack. Empty tree has height and diameter 0; deep trees may require an explicit stack.\n\nExample: Assumption: Root 2 with leaf children 1 and 3. Return [height in nodes, diameter in edges]. Inputs are non-null. Positions start at 0.\n\nLeaves | [1, 0]. A leaf has no path edge.\n\nRoot | [2, 2]. The crossing path is 1 → 2 → 3.\n\nSources: https://usaco.guide/bronze/complete-rec https://cp-algorithms.com/graph/depth-first-search.html https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+  },
+  {
+    "id": "dsa-guide-tree-dfs:root-leaf-carried-state",
+    "guideId": "dsa-guide-tree-dfs",
+    "version": "274c27ff1d842380ebf98188e8b08135c93058fa5ff5214ec49944de8e9e818a",
+    "title": "Tree DFS and subtree summaries — Carry path state down to a real leaf",
+    "url": "/dsa/thinking/tree-dfs#subpattern-root-leaf-carried-state",
+    "text": "Separate what travels down a path, what returns from a child and what answers the whole tree.\n\nWhen: Decide whether some root-to-leaf path has a target sum.\n\nHow to think: Pass the remaining target to each child. Accept only at a node with no children.\n\nWhy: Subtracting each visited value makes remaining represent exactly what the rest of that path must supply.\n\nFailure: A null child is not a leaf answer. A prefix that reaches the target cannot stop early when a leaf is required. Values may be negative.\n\nCosts: O(n) time, O(height) stack. int-valued trees and targets must keep remaining arithmetic within long; the authored fixtures are small.\n\nExample: Assumption: Root 2 with only left child 3, target 2. Inputs are non-null. Positions start at 0.\n\nRoot 2 | 0. This is not a leaf, so do not accept yet.\n\nLeaf 3 | -3. No root-to-leaf path totals 2.\n\nSources: https://usaco.guide/bronze/complete-rec https://cp-algorithms.com/graph/depth-first-search.html https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+  },
+  {
+    "id": "dsa-guide-tree-dfs:tree-path-gain",
+    "guideId": "dsa-guide-tree-dfs",
+    "version": "274c27ff1d842380ebf98188e8b08135c93058fa5ff5214ec49944de8e9e818a",
+    "title": "Tree DFS and subtree summaries — Return one branch; compare a path using both",
+    "url": "/dsa/thinking/tree-dfs#subpattern-tree-path-gain",
+    "text": "Separate what travels down a path, what returns from a child and what answers the whole tree.\n\nWhen: Find a maximum-sum non-empty simple path in an int-valued tree.\n\nHow to think: A parent can extend only one downward child gain. The best complete path at this node may use both positive child gains.\n\nWhy: A simple path cannot fork when extended upward. Splitting returned gain from complete answer preserves that constraint.\n\nFailure: Returning both child gains to a parent creates a branching object, not a path. An all-negative tree still needs a real node.\n\nCosts: O(n) time and O(height) stack. Empty input is rejected; long additions are checked for overflow.\n\nExample: Assumption: Root -2 with leaf children 4 and 5. Require at least one node. Inputs are non-null. Positions start at 0.\n\nExtendable gain | -2 + max(4,5) = 3. Only one branch can go upward.\n\nComplete crossing path | 4 - 2 + 5 = 7. The best complete answer may use both.\n\nSources: https://usaco.guide/bronze/complete-rec https://cp-algorithms.com/graph/depth-first-search.html https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+  },
+  {
+    "id": "dsa-guide-tree-dfs:lowest-common-identity",
+    "guideId": "dsa-guide-tree-dfs",
+    "version": "274c27ff1d842380ebf98188e8b08135c93058fa5ff5214ec49944de8e9e818a",
+    "title": "Tree DFS and subtree summaries — Find the lowest common ancestor and verify membership",
+    "url": "/dsa/thinking/tree-dfs#subpattern-lowest-common-identity",
+    "text": "Separate what travels down a path, what returns from a child and what answers the whole tree.\n\nWhen: Find the lowest node containing two given node identities in its subtree.\n\nHow to think: First verify both identities are present. Then combine left/right results, treating a requested node as a match.\n\nWhy: Matches in both child subtrees meet here; a match in only one side stays below. Membership checks distinguish absent targets from ancestors.\n\nFailure: Repeated values cannot identify targets. Without membership checks a missing target can make the other target look like a valid answer.\n\nCosts: O(n) time across a constant number of traversals, O(height) stack. Same-node targets are allowed if that node is present.\n\nExample: Assumption: Root node 6 with leaf identities a(value 2) and b(value 2). Find their LCA; display its value. Inputs are non-null. Positions start at 0.\n\nidentity a | identity b | root 6. Equal leaf values remain different nodes.\n\nSources: https://usaco.guide/bronze/complete-rec https://cp-algorithms.com/graph/depth-first-search.html https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+  },
+  {
+    "id": "dsa-guide-tree-bfs:snapshot-level-size",
+    "guideId": "dsa-guide-tree-bfs",
+    "version": "ceee3be19d8a81414bcf4dfce9e61938c788275fab37fd6a27eb8b9f20ca3524",
+    "title": "Tree BFS and level-order processing — Freeze the current level size",
+    "url": "/dsa/thinking/tree-bfs#subpattern-snapshot-level-size",
+    "text": "Make one queue round mean exactly one tree level.\n\nWhen: Return tree values grouped by distance from the root.\n\nHow to think: At each outer iteration record queue.size. Remove exactly that many nodes while adding their children for the next iteration.\n\nWhy: All queued current-level nodes precede their children. The frozen count keeps two adjacent levels from mixing.\n\nFailure: Using a growing queue size as the current-level bound mixes levels. ArrayDeque does not allow null entries.\n\nCosts: O(n) time, O(maximum width) queue space plus output. Empty tree returns no levels.\n\nExample: Assumption: Root 1 with leaf children 2 and 3. Inputs are non-null. Positions start at 0.\n\n1 | [1]. The two children join the queue after this level starts.\n\n2 | [2, 3]. Consume the next frozen group.\n\nSources: https://cp-algorithms.com/graph/breadth-first-search.html https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+  },
+  {
+    "id": "dsa-guide-tree-bfs:first-real-leaf",
+    "guideId": "dsa-guide-tree-bfs",
+    "version": "ceee3be19d8a81414bcf4dfce9e61938c788275fab37fd6a27eb8b9f20ca3524",
+    "title": "Tree BFS and level-order processing — Stop at the first real leaf",
+    "url": "/dsa/thinking/tree-bfs#subpattern-first-real-leaf",
+    "text": "Make one queue round mean exactly one tree level.\n\nWhen: Find the smallest number of nodes on a root-to-leaf path.\n\nHow to think: Process shallowest levels first. A node ends a valid path only when both child references are null.\n\nWhy: Every later dequeued level is at least as deep. The first leaf therefore has minimum depth.\n\nFailure: A missing child is not a leaf. For a root with one child, taking min(0, childDepth) incorrectly returns 1.\n\nCosts: O(n) worst-case time, O(width) queue space. Empty depth is 0; a single root has depth 1.\n\nExample: Assumption: Root 7 with only one leaf child 8. Inputs are non-null. Positions start at 0.\n\n1 | Root is not a leaf. One missing child does not end the path.\n\n2 | Leaf reached. Return the level count.\n\nSources: https://cp-algorithms.com/graph/breadth-first-search.html https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+  },
+  {
+    "id": "dsa-guide-bst:bst-safe-subtree",
+    "guideId": "dsa-guide-bst",
+    "version": "8a29804c0b9f94269759c51904090a65eae8b0dce11238416540bf828252a42e",
+    "title": "Binary search tree navigation — Discard a subtree using the full ordering rule",
+    "url": "/dsa/thinking/bst#subpattern-bst-safe-subtree",
+    "text": "Use ordering only when it is guaranteed, and carry every ancestor constraint.\n\nWhen: Search a strict BST: every left descendant is smaller and every right descendant is larger.\n\nHow to think: Compare the target with the current key. Follow only the side that can still contain it.\n\nWhy: The subtree-wide ordering rules out all values on the other side, not merely the immediate child.\n\nFailure: An arbitrary binary tree has no safe discard rule. A skewed BST may require visiting every node; duplicate policies must be specified.\n\nCosts: O(height) time and O(1) extra space. Height may be n, not automatically log n.\n\nExample: Assumption: Strict BST root 4, children 2 and 6; target 6. Inputs are non-null. Positions start at 0.\n\n4 | Go right. Every left descendant is below 4.\n\n6 | Found. Return a match.\n\nSources: https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+  },
+  {
+    "id": "dsa-guide-bst:ancestor-bounds",
+    "guideId": "dsa-guide-bst",
+    "version": "8a29804c0b9f94269759c51904090a65eae8b0dce11238416540bf828252a42e",
+    "title": "Binary search tree navigation — Validate inherited bounds, not just parent-child pairs",
+    "url": "/dsa/thinking/bst#subpattern-ancestor-bounds",
+    "text": "Use ordering only when it is guaranteed, and carry every ancestor constraint.\n\nWhen: Check whether an arbitrary binary tree satisfies strict BST order.\n\nHow to think: Carry the open interval allowed by every ancestor. Narrow the upper bound on a left edge and lower bound on a right edge.\n\nWhy: Each node must satisfy all ancestor constraints. Passing their intersection checks the full subtree rule.\n\nFailure: A node can be correctly placed relative to its parent but violate a higher ancestor. int extrema are valid keys, so use wider bounds rather than excluding them.\n\nCosts: O(n) time, O(height) stack. Empty tree is valid; duplicate keys are rejected under this strict contract.\n\nExample: Assumption: Root 5; right child 8 has left child 4. Other links are null. Inputs are non-null. Positions start at 0.\n\n8 | (5, +infinity). Being right of 5 imposes a lower bound.\n\n4 | (5, 8): fails. 4 is below its ancestor 5.\n\nSources: https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+  },
+  {
+    "id": "dsa-guide-bst:inorder-rank",
+    "guideId": "dsa-guide-bst",
+    "version": "8a29804c0b9f94269759c51904090a65eae8b0dce11238416540bf828252a42e",
+    "title": "Binary search tree navigation — Use inorder for a rank, with a missing-rank result",
+    "url": "/dsa/thinking/bst#subpattern-inorder-rank",
+    "text": "Use ordering only when it is guaranteed, and carry every ancestor constraint.\n\nWhen: Find the kth smallest key of a valid strict BST, with k counted from 1.\n\nHow to think: Use an explicit stack for left-node-right traversal. Decrease k only when visiting a real node.\n\nWhy: Inorder visits a strict BST in increasing order; the kth visit supplies the requested rank.\n\nFailure: This does not give sorted order in an arbitrary tree. Without stored subtree sizes, a rank query may still visit many nodes.\n\nCosts: O(height + k) until a match, O(n) when missing, O(height) extra space. k ≤ 0 or too large returns empty.\n\nExample: Assumption: BST root 4, children 2 and 6. k = 2. Inputs are non-null. Positions start at 0.\n\n2 | 1. First inorder visit.\n\n4 | 0. Second smallest is the root here.\n\nSources: https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+  },
+  {
+    "id": "dsa-guide-heaps:bounded-top-k",
+    "guideId": "dsa-guide-heaps",
+    "version": "9ed607c2e26744ad1020e5678381e9c7c8272bdfb77080ebfac2ae765410fbda",
+    "title": "Heaps: Top-K, merging and two heaps — Keep the best k values behind a boundary",
+    "url": "/dsa/thinking/heaps#subpattern-bounded-top-k",
+    "text": "Define why the root is useful; a heap is not a sorted sequence.\n\nWhen: Find the kth largest occurrence in a stream or array; equal values count separately.\n\nHow to think: Keep a min-heap of at most k values. Remove its smallest value whenever it grows too large.\n\nWhy: Discarding the smallest of k+1 candidates retains the k largest occurrences seen so far. Their smallest is the kth largest boundary.\n\nFailure: A set loses duplicate occurrences. Heap iteration is not sorted. k must be between 1 and the number of items for a final answer.\n\nCosts: O(n log(k+1)) time and O(k) space. The example returns empty for an invalid rank.\n\nExample: Assumption: [5, 1, 5, 3], k = 2; count repeated values separately. Inputs are non-null. Positions start at 0.\n\nSecond 5 | [5, 5]. Remove 1, not a duplicate 5.\n\n3 | [5, 5]. The kth largest value is 5.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+  },
+  {
+    "id": "dsa-guide-heaps:heap-merge-frontiers",
+    "guideId": "dsa-guide-heaps",
+    "version": "9ed607c2e26744ad1020e5678381e9c7c8272bdfb77080ebfac2ae765410fbda",
+    "title": "Heaps: Top-K, merging and two heaps — Store one frontier per sorted run",
+    "url": "/dsa/thinking/heaps#subpattern-heap-merge-frontiers",
+    "text": "Define why the root is useful; a heap is not a sorted sequence.\n\nWhen: Merge several already sorted runs.\n\nHow to think: Put each nonempty run’s first item into a heap with its run and offset. Replace a removed entry with its own successor.\n\nWhy: Each run’s smallest unread item is its frontier. The smallest frontier is the smallest unread value globally.\n\nFailure: An unsorted run may hide a smaller item behind its frontier. Ties need not preserve run order unless the comparator explicitly defines it.\n\nCosts: O(N log(k+1)) time, O(k) heap space plus output for N items in k runs. Empty runs are allowed.\n\nExample: Assumption: Sorted runs [[1,6], [2,4], []]. Inputs are non-null. Positions start at 0.\n\n1 from run 0 | 6 from run 0. Only run 0 advances.\n\n2 from run 1 | 4 from run 1. The next global candidate is 4.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+  },
+  {
+    "id": "dsa-guide-heaps:two-heap-median",
+    "guideId": "dsa-guide-heaps",
+    "version": "9ed607c2e26744ad1020e5678381e9c7c8272bdfb77080ebfac2ae765410fbda",
+    "title": "Heaps: Top-K, merging and two heaps — Keep ordered halves as well as balanced sizes",
+    "url": "/dsa/thinking/heaps#subpattern-two-heap-median",
+    "text": "Define why the root is useful; a heap is not a sorted sequence.\n\nWhen: Report the median after each insertion; even-sized medians average the two middle values.\n\nHow to think: Use a max-heap for the lower half and a min-heap for the upper. Keep lower the same size as upper or one larger.\n\nWhy: Partition order puts every lower value at or below every upper value. Size balance places the median at one or both roots.\n\nFailure: Balanced sizes alone do not prove partition order. Average after widening, or adding two int roots can overflow. Deletions need additional handling not supplied here.\n\nCosts: O(log n) per insertion, O(1) median lookup, O(n) retained values.\n\nExample: Assumption: Insert [2, 8, 4]. Return all prefix medians. Inputs are non-null. Positions start at 0.\n\n[2] | 2.0. Lower half owns the extra item.\n\n[2,8] | (2 + 8) / 2 = 5.0. Use both roots.\n\n[2,8,4] | 4.0. Rebalance while preserving partition order.\n\nSources: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+  },
+  {
+    "id": "dsa-guide-trie:trie-terminal-prefix",
+    "guideId": "dsa-guide-trie",
+    "version": "96d9f4edc3f833e99abeffa7212026842350035e30a2c73f2ea572801241c663",
+    "title": "Tries and prefix queries — Separate a prefix path from a complete key",
+    "url": "/dsa/thinking/trie#subpattern-trie-terminal-prefix",
+    "text": "Choose a trie for shared-prefix work, and keep complete-word meaning explicit.\n\nWhen: Many queries share prefixes; dictionary and query use lowercase a–z.\n\nHow to think: Follow one edge per character. Reaching a node proves a prefix path, while its terminal flag proves a stored complete word.\n\nWhy: Words with the same prefix share the same initial route; a separate terminal marker distinguishes a word from its longer extensions.\n\nFailure: A path for car does not imply car was inserted when only cart was inserted. A 26-way node does not support arbitrary Unicode.\n\nCosts: Build O(total input characters) time and O(26 × created nodes) references. Query O(length) time. Empty prefix matches the root; empty word needs an inserted terminal root.\n\nExample: Assumption: Dictionary [cart], query car. Return [prefix exists, exact word exists]. Inputs are non-null. Positions start at 0.\n\nr | path yes, terminal no. The inserted word continues to t.\n\nt | terminal yes. cart, not car, was inserted.\n\nSources: https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/52Tries.pdf"
+  },
+  {
+    "id": "dsa-guide-trie:trie-wildcard-branching",
+    "guideId": "dsa-guide-trie",
+    "version": "96d9f4edc3f833e99abeffa7212026842350035e30a2c73f2ea572801241c663",
+    "title": "Tries and prefix queries — Branch only at a wildcard",
+    "url": "/dsa/thinking/trie#subpattern-trie-wildcard-branching",
+    "text": "Choose a trie for shared-prefix work, and keep complete-word meaning explicit.\n\nWhen: Match a whole lowercase dictionary word; dot represents exactly one character.\n\nHow to think: For a normal letter follow one edge. For dot, try existing children. Accept only when the pattern ends at a terminal node.\n\nWhy: Each branch represents one allowed character at that position. Terminal checking preserves the whole-word requirement.\n\nFailure: Dot is not a zero-or-more wildcard. A prefix match is insufficient. Many wildcards can create a large search, unlike an exact single-path query.\n\nCosts: Build cost plus search up to O(26ᴸ) as a loose bound, bounded by explored trie paths; O(L) recursion depth. Small patterns only.\n\nExample: Assumption: Dictionary [cat, cup], pattern c.t. Inputs are non-null. Positions start at 0.\n\nc | Follow c. Only one edge is possible.\n\n. | Try existing children. a leads to terminal cat after t.\n\nSources: https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/52Tries.pdf"
+  },
+  {
+    "id": "dsa-guide-graph-traversal:component-outer-loop",
+    "guideId": "dsa-guide-graph-traversal",
+    "version": "1ec31c95ba8590cafa76db60a14fb861b497bee26799c1e0031274d752b81919",
+    "title": "Graph and grid DFS/BFS — Start a traversal in every undiscovered component",
+    "url": "/dsa/thinking/graph-traversal#subpattern-component-outer-loop",
+    "text": "Define vertices, edges and the complete visited-state key before choosing DFS or BFS.\n\nWhen: Count connected components in an undirected adjacency list.\n\nHow to think: Loop over all vertices. A new unvisited start adds one component; mark vertices when adding them to the worklist.\n\nWhy: One traversal reaches exactly the start’s component. The outer loop covers components unreachable from earlier starts.\n\nFailure: A single start misses disconnected components. Directed reachability is not undirected connectivity or strong connectivity.\n\nCosts: O(V + E) time, O(V) extra space. Isolated vertices count as components; an empty graph has zero.\n\nExample: Assumption: Undirected vertices 0..3, only edge 0–1. Inputs are non-null. Positions start at 0.\n\n0 reaches 1 | 1. Mark on insertion.\n\n2, then 3 | 3. Each isolated vertex starts a component.\n\nSources: https://cp-algorithms.com/graph/breadth-first-search.html https://cp-algorithms.com/graph/depth-first-search.html"
+  },
+  {
+    "id": "dsa-guide-graph-traversal:multi-source-grid",
+    "guideId": "dsa-guide-graph-traversal",
+    "version": "1ec31c95ba8590cafa76db60a14fb861b497bee26799c1e0031274d752b81919",
+    "title": "Graph and grid DFS/BFS — Start all equal-cost sources together",
+    "url": "/dsa/thinking/graph-traversal#subpattern-multi-source-grid",
+    "text": "Define vertices, edges and the complete visited-state key before choosing DFS or BFS.\n\nWhen: Find each traversable grid cell’s distance to its nearest source using four-neighbour unit moves.\n\nHow to think: Enqueue every source at distance 0 before processing. Walls are -1, sources 1 and other cells 0.\n\nWhy: All sources share the earliest queue level. The first arrival at a cell is its smallest move count from any source.\n\nFailure: Running only one source changes the objective. Different initial source costs or weighted moves need a different ordering rule.\n\nCosts: O(rows × columns) time and space; rectangular input, -1 for walls/unreachable cells. Does not mutate the grid.\n\nExample: Assumption: One-row grid [[1,0,0,1]]. Both end cells are sources. Inputs are non-null. Positions start at 0.\n\npositions 0, 3 | positions 1, 2. Seed both sources before traversal.\n\nSources: https://cp-algorithms.com/graph/breadth-first-search.html https://cp-algorithms.com/graph/depth-first-search.html"
+  },
+  {
+    "id": "dsa-guide-graph-traversal:bipartite-colouring",
+    "guideId": "dsa-guide-graph-traversal",
+    "version": "1ec31c95ba8590cafa76db60a14fb861b497bee26799c1e0031274d752b81919",
+    "title": "Graph and grid DFS/BFS — Carry a constraint across every edge",
+    "url": "/dsa/thinking/graph-traversal#subpattern-bipartite-colouring",
+    "text": "Define vertices, edges and the complete visited-state key before choosing DFS or BFS.\n\nWhen: Decide whether an undirected graph can be split into two groups so every edge crosses groups.\n\nHow to think: Give each uncoloured component a start colour. Neighbours require the opposite colour; reject a conflict.\n\nWhy: An assigned colour fixes the required parity along traversed edges. A conflicting edge makes the two-group requirement impossible.\n\nFailure: Checking only a spanning tree misses a conflicting extra edge. Self-loops conflict; disconnected components still need starts.\n\nCosts: O(V + E) time and O(V) space. Empty and edgeless graphs are bipartite.\n\nExample: Assumption: Undirected triangle 0–1–2–0. Inputs are non-null. Positions start at 0.\n\n0=A; 1=B; 2=B | Edge 1–2. The extra edge joins equal colours.\n\nSources: https://cp-algorithms.com/graph/breadth-first-search.html https://cp-algorithms.com/graph/depth-first-search.html"
+  },
+  {
+    "id": "dsa-guide-graph-traversal:state-key-inventory",
+    "guideId": "dsa-guide-graph-traversal",
+    "version": "1ec31c95ba8590cafa76db60a14fb861b497bee26799c1e0031274d752b81919",
+    "title": "Graph and grid DFS/BFS — A room with a key is a different state",
+    "url": "/dsa/thinking/graph-traversal#subpattern-state-key-inventory",
+    "text": "Define vertices, edges and the complete visited-state key before choosing DFS or BFS.\n\nWhen: Unit-cost directed room transitions include a reusable key and a locked room.\n\nHow to think: Visit pairs (room, hasKey), not just room. Entering keyRoom permanently sets the key bit; doorRoom needs that bit.\n\nWhy: Arriving with a key may permit a move unavailable on an earlier visit. BFS over the expanded states preserves shortest move counts.\n\nFailure: A room-only visited set can discard a necessary return after collecting the key. This models one permanent key, not consumable inventory.\n\nCosts: O(V + E) time and O(V) space up to a factor of two. Valid vertex IDs, keyRoom != doorRoom, start != doorRoom. Return -1 if unreachable.\n\nExample: Assumption: Rooms: 0→[1,2], 1→[0], 2→[]. Start 0, target/door 2, key at 1. Inputs are non-null. Positions start at 0.\n\n(0, no key) | 0. Door 2 is blocked.\n\n(1, key), then (0, key) | 1, then 2. Returning to 0 is useful.\n\n(2, key) | 3. Now the door can be entered.\n\nSources: https://cp-algorithms.com/graph/breadth-first-search.html https://cp-algorithms.com/graph/depth-first-search.html"
+  },
+  {
+    "id": "dsa-guide-topological-order:unmet-dependency-queue",
+    "guideId": "dsa-guide-topological-order",
+    "version": "bd019c46d29aa46ea23b8c076d113bf8272af654d27a25bc54faee8da49345c5",
+    "title": "Topological order and dependencies — Release work only after all incoming requirements clear",
+    "url": "/dsa/thinking/topological-order#subpattern-unmet-dependency-queue",
+    "text": "Turn prerequisites into a valid order, or explain why no complete order exists.\n\nWhen: Directed edges mean prerequisite → dependent; find a valid complete order.\n\nHow to think: Count incoming edges. Enqueue zero-indegree vertices, remove their outgoing requirements, then enqueue newly ready vertices.\n\nWhy: Every emitted vertex has no remaining prerequisite. Removing it preserves the rule for later choices.\n\nFailure: A queue becoming empty before all vertices are emitted signals a cycle. A partial list is not a complete order. Multiple valid orders may exist.\n\nCosts: O(V + E) time and O(V) extra space for an adjacency list. Duplicate edges must be counted and removed consistently.\n\nExample: Assumption: Edges 0→2 and 1→2, vertices 0..2; ready vertices scanned in numeric order. Inputs are non-null. Positions start at 0.\n\n0 | 1. One unmet prerequisite remains.\n\n1 | 0. 2 is now ready.\n\n2 | 0. A complete order is [0,1,2].\n\nSources: https://cp-algorithms.com/graph/topological-sort.html https://cp-algorithms.com/graph/depth-first-search.html"
+  },
+  {
+    "id": "dsa-guide-topological-order:active-finished-dfs",
+    "guideId": "dsa-guide-topological-order",
+    "version": "bd019c46d29aa46ea23b8c076d113bf8272af654d27a25bc54faee8da49345c5",
+    "title": "Topological order and dependencies — Distinguish active calls from finished vertices",
+    "url": "/dsa/thinking/topological-order#subpattern-active-finished-dfs",
+    "text": "Turn prerequisites into a valid order, or explain why no complete order exists.\n\nWhen: Detect a directed cycle with DFS state.\n\nHow to think: Use unseen, active and finished colours. An edge to an active ancestor closes a directed cycle; an edge to a finished vertex does not.\n\nWhy: Active vertices lie on the current directed call path. A return edge creates a route back along that path.\n\nFailure: Treating any previously visited target as a cycle falsely rejects a DAG with shared dependents. Deep graphs can exhaust recursion.\n\nCosts: O(V + E) time, O(V) colour and stack space. Traverse all components.\n\nExample: Assumption: DAG edges 0→1, 0→2, 1→2. Inputs are non-null. Positions start at 0.\n\n1→2 | Finish 2, then 1. Those calls complete before returning to 0.\n\n0→2 | Finished, not active. No cycle is formed.\n\nSources: https://cp-algorithms.com/graph/topological-sort.html https://cp-algorithms.com/graph/depth-first-search.html"
+  },
+  {
+    "id": "dsa-guide-dsu:union-connectivity",
+    "guideId": "dsa-guide-dsu",
+    "version": "20b443ebb280e4f50da2be96bb54ba7b8f0dfa9ed8a390f63f8c8c005d589d21",
+    "title": "Disjoint set union (DSU) — Merge current representatives, not old root labels",
+    "url": "/dsa/thinking/dsu#subpattern-union-connectivity",
+    "text": "Maintain a partition under joins, and state what that partition cannot answer.\n\nWhen: Undirected connections are added and connectivity groups are queried.\n\nHow to think: Find each endpoint’s current representative. Join different roots, using size to keep trees shallow and path compression to shorten later finds.\n\nWhy: Joining two groups reduces the component count once. Parent roots encode the partition; compression changes the representation without changing membership.\n\nFailure: A cached representative can become stale after a union. Basic DSU does not reconstruct a route or directly handle arbitrary edge deletions.\n\nCosts: O(V) initialization and near-constant amortized O(α(V)) operations with size/compression; O(V) space. This is not a worst-case O(1) promise.\n\nExample: Assumption: Four vertices; insert edges [0,1], [1,2], [0,2]. Inputs are non-null. Positions start at 0.\n\n0–1 | 3. Two groups merge.\n\n1–2 | 2. Find current roots first.\n\n0–2 | 2. Already connected; no second reduction.\n\nSources: https://cp-algorithms.com/data_structures/disjoint_set_union.html"
+  },
+  {
+    "id": "dsa-guide-dsu:union-cycle-edge",
+    "guideId": "dsa-guide-dsu",
+    "version": "20b443ebb280e4f50da2be96bb54ba7b8f0dfa9ed8a390f63f8c8c005d589d21",
+    "title": "Disjoint set union (DSU) — Detect an edge whose endpoints are already connected",
+    "url": "/dsa/thinking/dsu#subpattern-union-cycle-edge",
+    "text": "Maintain a partition under joins, and state what that partition cannot answer.\n\nWhen: Count inserted undirected multigraph edges that close a cycle in the current prefix.\n\nHow to think: Try to join endpoints. A failed join means an existing path already connects them.\n\nWhy: The new edge plus that path closes a cycle. A successful join connects separate components without a cycle.\n\nFailure: This does not detect directed cycles. In a multigraph a self-loop closes a cycle and a second parallel edge closes a two-edge cycle under this contract.\n\nCosts: O(V + E α(V)) amortized time and O(V) space. Input endpoints are valid IDs in [0,n).\n\nExample: Assumption: Two vertices; insert [0,1] twice as two undirected edges. Inputs are non-null. Positions start at 0.\n\nFirst edge | Merged. No old route exists.\n\nSecond edge | Already connected. The second distinct edge closes a cycle.\n\nSources: https://cp-algorithms.com/data_structures/disjoint_set_union.html"
+  },
+  {
+    "id": "dsa-guide-shortest-paths:nonnegative-relaxation",
+    "guideId": "dsa-guide-shortest-paths",
+    "version": "b65bc45f0276a41475df42586a2c13e033aa03908ccaad0031179d2b1858f0ce",
+    "title": "Choosing a shortest-path method — Use Dijkstra only with nonnegative weights",
+    "url": "/dsa/thinking/shortest-paths#subpattern-nonnegative-relaxation",
+    "text": "Choose using edge weights, source count and state meaning, rather than the word shortest.\n\nWhen: Find single-source distances in a directed graph whose weights are all nonnegative.\n\nHow to think: Pop the smallest known distance, skip obsolete entries and relax outgoing edges. Queue entries store snapshots, not mutable ordering keys.\n\nWhy: A nonnegative continuation cannot improve a popped current minimum through a farther unprocessed vertex.\n\nFailure: First discovery is not final. Negative edges invalidate the usual finalization proof. BFS minimizes edge count, not general weighted cost.\n\nCosts: With duplicate queue entries: O(V + E log(E+1)) time, O(V+E) storage. All weighted examples assume n ≤ 1000, |weight| ≤ 10⁶, valid IDs/source; FAR means unreachable.\n\nExample: Assumption: Directed edges 0→1 cost 7, 0→2 cost 2, 2→1 cost 1. Source 0. Inputs are non-null. Positions start at 0.\n\n0 at 0 | d(1)=7; d(2)=2. Discovery is tentative.\n\n2 at 2 | d(1)=3. Later skip the obsolete (7,1) entry.\n\nSources: https://cp-algorithms.com/graph/breadth-first-search.html https://cp-algorithms.com/graph/dijkstra_sparse.html https://cp-algorithms.com/graph/01_bfs.html https://cp-algorithms.com/graph/bellman_ford.html https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+  },
+  {
+    "id": "dsa-guide-shortest-paths:zero-one-relaxation",
+    "guideId": "dsa-guide-shortest-paths",
+    "version": "b65bc45f0276a41475df42586a2c13e033aa03908ccaad0031179d2b1858f0ce",
+    "title": "Choosing a shortest-path method — Use both deque ends for costs zero and one",
+    "url": "/dsa/thinking/shortest-paths#subpattern-zero-one-relaxation",
+    "text": "Choose using edge weights, source count and state meaning, rather than the word shortest.\n\nWhen: Every directed edge cost is exactly 0 or 1.\n\nHow to think: Relax distances. Put improved zero-cost arrivals at the front and one-cost arrivals at the back. Skip stale distance snapshots.\n\nWhy: From a current minimum d, new candidates have distance d or d+1. The deque preserves this processing order.\n\nFailure: A permanent first-discovery mark can freeze a worse route. An edge cost of 2 breaks this particular two-distance argument.\n\nCosts: O(V+E) time and O(V+E) storage with queued snapshots; same bounded weighted-input contract as above.\n\nExample: Assumption: 0→1 cost 1, 0→2 cost 0, 2→1 cost 0. Source 0. Inputs are non-null. Positions start at 0.\n\nDirect | 1. Tentative only.\n\nThrough 2 | 0. Relax again and push the zero-cost improvement forward.\n\nSources: https://cp-algorithms.com/graph/breadth-first-search.html https://cp-algorithms.com/graph/dijkstra_sparse.html https://cp-algorithms.com/graph/01_bfs.html https://cp-algorithms.com/graph/bellman_ford.html https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+  },
+  {
+    "id": "dsa-guide-shortest-paths:negative-edge-passes",
+    "guideId": "dsa-guide-shortest-paths",
+    "version": "b65bc45f0276a41475df42586a2c13e033aa03908ccaad0031179d2b1858f0ce",
+    "title": "Choosing a shortest-path method — Allow negative edges and detect reachable negative cycles",
+    "url": "/dsa/thinking/shortest-paths#subpattern-negative-edge-passes",
+    "text": "Choose using edge weights, source count and state meaning, rather than the word shortest.\n\nWhen: Single-source routes may have negative edges; a bounded-size graph makes repeated passes feasible.\n\nHow to think: Relax all edges up to V−1 passes, only from reachable vertices. An additional possible improvement proves a reachable negative cycle.\n\nWhy: Every finite shortest simple path has at most V−1 edges. A further improvement requires a reachable improving cycle.\n\nFailure: Relaxing from infinity invents routes. A disconnected negative cycle does not invalidate this source. This example rejects the whole result when any reachable negative cycle exists rather than returning pair-specific affected flags.\n\nCosts: O(VE) worst-case time and O(V) distances. Same input bounds; checked long addition rejects arithmetic overflow instead of wrapping.\n\nExample: Assumption: 0→1 cost 4, 0→2 cost 5, 1→2 cost -3. Source 0. Inputs are non-null. Positions start at 0.\n\n0→2 | 5. Direct candidate.\n\n0→1→2 | 4 - 3 = 1. No route returns to create a cycle.\n\nSources: https://cp-algorithms.com/graph/breadth-first-search.html https://cp-algorithms.com/graph/dijkstra_sparse.html https://cp-algorithms.com/graph/01_bfs.html https://cp-algorithms.com/graph/bellman_ford.html https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+  },
+  {
+    "id": "dsa-guide-shortest-paths:all-pairs-intermediate",
+    "guideId": "dsa-guide-shortest-paths",
+    "version": "b65bc45f0276a41475df42586a2c13e033aa03908ccaad0031179d2b1858f0ce",
+    "title": "Choosing a shortest-path method — Let each outer phase allow one more intermediate vertex",
+    "url": "/dsa/thinking/shortest-paths#subpattern-all-pairs-intermediate",
+    "text": "Choose using edge weights, source count and state meaning, rather than the word shortest.\n\nWhen: Need all-pairs distances on a small directed graph; n ≤ 200 in this worked contract.\n\nHow to think: Initialize zero diagonals and minimum parallel-edge costs. Put allowed intermediate k outside the source/destination loops.\n\nWhy: A route using intermediates up to k either avoids k or splits into two earlier subroutes through k.\n\nFailure: Adding infinity invents paths. Negative cycles make affected pair minima unbounded. This example rejects any negative cycle globally; it does not return unaffected pairs separately.\n\nCosts: O(V³) time and O(V²) space. Negative edges allowed; |weight| ≤ 10⁶. Checked addition and phase-wise negative-diagonal rejection avoid silent overflow.\n\nExample: Assumption: 0→1 cost 4, 1→2 cost -1, 0→2 cost 8. Return all-pairs distances; INF means unreachable. Inputs are non-null. Positions start at 0.\n\nBefore k=1 | 8. Only the direct route is known.\n\nAfter k=1 | 4 - 1 = 3. Combine two reachable subroutes.\n\nSources: https://cp-algorithms.com/graph/breadth-first-search.html https://cp-algorithms.com/graph/dijkstra_sparse.html https://cp-algorithms.com/graph/01_bfs.html https://cp-algorithms.com/graph/bellman_ford.html https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+  },
+  {
+    "id": "dsa-guide-mst:kruskal-safe-join",
+    "guideId": "dsa-guide-mst",
+    "version": "b7163b3f2935ef593c0b9cbdc05e03d12feea1fb25f9c52d293518f66f980b29",
+    "title": "Minimum spanning trees (MST) — Take cheap edges only when they join components",
+    "url": "/dsa/thinking/mst#subpattern-kruskal-safe-join",
+    "text": "Minimize total connection cost and report honestly whether the graph is connected.\n\nWhen: Minimize total connecting-edge weight in an undirected graph.\n\nHow to think: Sort a copy of edges by weight. Add an edge only when DSU joins two components. Track remaining component count.\n\nWhy: The cheapest crossing edge can be exchanged into a minimum spanning forest without increasing cost. Joining different components avoids cycles.\n\nFailure: This minimizes total network weight, not every route from a source. Disconnected input yields a forest; negative weights are allowed.\n\nCosts: O(V + E log(E+1) + E α(V)) time and O(V+E) storage including the copied edge array. Input edge rows are read only.\n\nExample: Assumption: Four vertices, undirected weighted edges [0,1,2], [1,2,1], [0,2,5]. Return [forest weight, component count]. Inputs are non-null. Positions start at 0.\n\n1–2, then 0–1 | 1 + 2 = 3. Reject 0–2 because its endpoints are already joined.\n\nVertex 3 remains isolated | 2 components. Do not label this a complete spanning tree.\n\nSources: https://cp-algorithms.com/graph/mst_kruskal_with_dsu.html https://cp-algorithms.com/graph/mst_prim.html https://cp-algorithms.com/data_structures/disjoint_set_union.html"
+  },
+  {
+    "id": "dsa-guide-mst:prim-cut-frontier",
+    "guideId": "dsa-guide-mst",
+    "version": "b7163b3f2935ef593c0b9cbdc05e03d12feea1fb25f9c52d293518f66f980b29",
+    "title": "Minimum spanning trees (MST) — Grow a component using the lightest crossing edge",
+    "url": "/dsa/thinking/mst#subpattern-prim-cut-frontier",
+    "text": "Minimize total connection cost and report honestly whether the graph is connected.\n\nWhen: Grow minimum connecting forests from adjacency frontiers of an undirected graph.\n\nHow to think: Queue edges by their own connection weight. On selecting a new vertex, add its outgoing edges. Restart at each unselected component.\n\nWhy: The least edge crossing selected to unselected vertices is a safe cut choice. An obsolete entry to an already selected vertex can be skipped.\n\nFailure: Using accumulated route distance changes the key into a different objective. One start misses disconnected components. Self-loops cannot add a new vertex.\n\nCosts: O(V + E log(E+1)) time and O(V+E) storage with duplicate heap entries. Checked long sums; valid IDs, int weights, input not mutated.\n\nExample: Assumption: Triangle edges [0,1,4], [0,2,5], [1,2,2]. Inputs are non-null. Positions start at 0.\n\n0–1 cost 4 | 4. Begin a selected component.\n\n1–2 cost 2 | 6. Use edge cost 2 as the key, not route cost 6.\n\nSources: https://cp-algorithms.com/graph/mst_kruskal_with_dsu.html https://cp-algorithms.com/graph/mst_prim.html https://cp-algorithms.com/data_structures/disjoint_set_union.html"
+  },
+  {
+    "id": "dsa-guide-graph-structure:lowlink-bridge-identity",
+    "guideId": "dsa-guide-graph-structure",
+    "version": "7243e11424e9c3d1b3cc15d11be5e143ae61181f43816f8e43fefa7cb50f969f",
+    "title": "Graph structure: components, bridges and edge visits — A bridge needs a strict low-link comparison",
+    "url": "/dsa/thinking/graph-structure#subpattern-lowlink-bridge-identity",
+    "text": "Choose the structural question first: mutual reachability, edge failure, vertex failure or edge visits.\n\nWhen: Find undirected edges whose individual removal increases the component count, including parallel edges.\n\nHow to think: Give every edge an ID. DFS records entry time tin and the earliest ancestor time reachable from a subtree, low. Skip only the parent edge ID.\n\nWhy: A child subtree is cut off by its parent edge exactly when low[child] > tin[parent]. Equality means an alternative route reaches the parent.\n\nFailure: Skipping every edge to the parent hides a parallel return edge. Directed graphs need other structure. Run DFS in every component.\n\nCosts: O(V+E) time and space. Recursive depth can reach V; small graphs here. Output original edge IDs in increasing order.\n\nExample: Assumption: Edges with IDs: 0=(0,1), 1=(0,1), 2=(1,2). Undirected. Inputs are non-null. Positions start at 0.\n\n0 and 1 | No. The other parallel edge returns to the parent.\n\n2 | Yes. Removing it isolates vertex 2.\n\nSources: https://cp-algorithms.com/graph/bridge-searching.html https://cp-algorithms.com/graph/cutpoints.html https://cp-algorithms.com/graph/strongly-connected-components.html https://cp-algorithms.com/graph/euler_path.html"
+  },
+  {
+    "id": "dsa-guide-graph-structure:lowlink-cut-root",
+    "guideId": "dsa-guide-graph-structure",
+    "version": "7243e11424e9c3d1b3cc15d11be5e143ae61181f43816f8e43fefa7cb50f969f",
+    "title": "Graph structure: components, bridges and edge visits — An articulation point has a different equality and root rule",
+    "url": "/dsa/thinking/graph-structure#subpattern-lowlink-cut-root",
+    "text": "Choose the structural question first: mutual reachability, edge failure, vertex failure or edge visits.\n\nWhen: Find undirected vertices whose removal, including incident edges, increases component count.\n\nHow to think: For a nonroot, test low[child] ≥ tin[node]. A DFS root needs more than one DFS child.\n\nWhy: Reaching the node itself cannot bypass removal of that node. A root splits components only when it owns separate DFS child branches.\n\nFailure: The bridge’s strict > test misses equality cases for vertex removal. Counting neighbours is not counting DFS children.\n\nCosts: O(V+E) with the same low-link pass; O(V) result flags avoid duplicate vertex outputs.\n\nExample: Assumption: Undirected path 0–1–2, DFS starts at 0. Inputs are non-null. Positions start at 0.\n\n0 | No: one DFS child. Removing the endpoint does not split its remaining component.\n\n1 | Yes. Its removal separates 0 from 2.\n\nSources: https://cp-algorithms.com/graph/bridge-searching.html https://cp-algorithms.com/graph/cutpoints.html https://cp-algorithms.com/graph/strongly-connected-components.html https://cp-algorithms.com/graph/euler_path.html"
+  },
+  {
+    "id": "dsa-guide-graph-structure:mutual-reachability-reference",
+    "guideId": "dsa-guide-graph-structure",
+    "version": "7243e11424e9c3d1b3cc15d11be5e143ae61181f43816f8e43fefa7cb50f969f",
+    "title": "Graph structure: components, bridges and edge visits — Reference: strong components require travel both ways",
+    "url": "/dsa/thinking/graph-structure#subpattern-mutual-reachability-reference",
+    "text": "Choose the structural question first: mutual reachability, edge failure, vertex failure or edge visits.\n\nOptional reference branch.\n\nWhen: Directed reachability must be grouped into mutually reachable components.\n\nHow to think: Ask whether a reaches b and b reaches a. Use this small all-starts reference to understand the relation; scalable SCC algorithms use DFS ordering/low-link structure.\n\nWhy: Mutual reachability forms an equivalence relation. Grouping by the smallest mutually reachable vertex gives stable illustrative labels.\n\nFailure: One-way reachability and weak connectivity can merge distinct SCCs. These labels are not the arbitrary discovery IDs of every SCC implementation.\n\nCosts: This teaching reference is O(V(V+E)+V²) time and O(V²) space, not the linear SCC algorithm. Small graphs only.\n\nExample: Assumption: 0↔1, 1→2, 2↔3. Return canonical minimum-vertex labels. Inputs are non-null. Positions start at 0.\n\n0 and 1 | 0. They can return to each other.\n\n2 and 3 | 2. There is no route back to the first group.\n\nSources: https://cp-algorithms.com/graph/bridge-searching.html https://cp-algorithms.com/graph/cutpoints.html https://cp-algorithms.com/graph/strongly-connected-components.html https://cp-algorithms.com/graph/euler_path.html"
+  },
+  {
+    "id": "dsa-guide-graph-structure:euler-edge-contract",
+    "guideId": "dsa-guide-graph-structure",
+    "version": "7243e11424e9c3d1b3cc15d11be5e143ae61181f43816f8e43fefa7cb50f969f",
+    "title": "Graph structure: components, bridges and edge visits — Reference: edge visits differ from vertex visits",
+    "url": "/dsa/thinking/graph-structure#subpattern-euler-edge-contract",
+    "text": "Choose the structural question first: mutual reachability, edge failure, vertex failure or edge visits.\n\nOptional reference branch.\n\nWhen: Decide whether an undirected multigraph has a walk using every edge exactly once.\n\nHow to think: Require all non-isolated vertices in one connected component. Zero odd-degree vertices allow a circuit; two allow an open trail.\n\nWhy: Each internal arrival pairs with a departure. Only the two endpoints may have unpaired incident edges. Connectivity joins the edge-bearing parts.\n\nFailure: Degree counts alone miss disconnected cycles. Directed graphs need different conditions. This checks existence, not the actual edge-identity sequence.\n\nCosts: O(V + E α(V)) using DSU and degrees, O(V) space. Empty edge set is a circuit by this explicit empty-walk convention.\n\nExample: Assumption: Undirected path 0–1–2. Inputs are non-null. Positions start at 0.\n\n1,2,1 | trail. The two odd vertices are the endpoints.\n\nSources: https://cp-algorithms.com/graph/bridge-searching.html https://cp-algorithms.com/graph/cutpoints.html https://cp-algorithms.com/graph/strongly-connected-components.html https://cp-algorithms.com/graph/euler_path.html"
+  },
+  {
+    "id": "dsa-guide-dp-state:memo-complete-state",
+    "guideId": "dsa-guide-dp-state",
+    "version": "19c63da91d54cf08682353f936811105ff5d8bdf15956cec567fada38526a75b",
+    "title": "Dynamic programming (DP): state and transitions — Cache a result only under a complete state key",
+    "url": "/dsa/thinking/dp-state#subpattern-memo-complete-state",
+    "text": "Write the state meaning before dimensions, loops or a copied DP template.\n\nWhen: The same recursive subproblem repeats and its answer depends only on the cached arguments.\n\nHow to think: Define F(n), its bases and dependencies. Use a separate uncomputed marker rather than assuming zero means missing.\n\nWhy: Every result is computed once and reused for later identical states. The recurrence still needs a correctness argument.\n\nFailure: Omitting remaining capacity, position or another relevant choice from the key mixes different subproblems. Memoization does not remove recursive stack depth.\n\nCosts: Fibonacci here uses O(n) states/additions and stack depth. BigInteger addition/storage depend on bit length. Use small n for recursive demonstrations.\n\nExample: Assumption: F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2). Find F(6). Inputs are non-null. Positions start at 0.\n\nF(4) | 3. A later call reuses it.\n\nF(5) | 5. Combine cached earlier states.\n\nF(6) | 8. Memoization changes repeated work, not the recurrence.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html"
+  },
+  {
+    "id": "dsa-guide-dp-state:grid-dependency-order",
+    "guideId": "dsa-guide-dp-state",
+    "version": "19c63da91d54cf08682353f936811105ff5d8bdf15956cec567fada38526a75b",
+    "title": "Dynamic programming (DP): state and transitions — Build states after their dependencies",
+    "url": "/dsa/thinking/dp-state#subpattern-grid-dependency-order",
+    "text": "Write the state meaning before dimensions, loops or a copied DP template.\n\nWhen: Count paths from top-left to bottom-right with only right/down moves and blocked cells.\n\nHow to think: ways[r][c] means the number of valid paths ending at that cell. Add the top and left states; a blocked cell has zero.\n\nWhy: Every arriving path has exactly one final move, from top or left. Those alternatives are disjoint. Row-major order computes both first.\n\nFailure: An empty or blocked start has no path. Allowing upward/leftward moves changes the dependency graph and may create cycles.\n\nCosts: O(rows × columns) BigInteger additions and state entries; bit costs depend on path counts. Rectangular grid, 0=open, 1=blocked.\n\nExample: Assumption: Grid [[0,0,0],[0,1,0]], right/down moves only. Inputs are non-null. Positions start at 0.\n\n0 | [1,1,1]. Only rightward paths along the top.\n\n1 | [1,0,1]. The final cell receives only the path from above.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html"
+  },
+  {
+    "id": "dsa-guide-dp-state:minimum-unreachable-state",
+    "guideId": "dsa-guide-dp-state",
+    "version": "19c63da91d54cf08682353f936811105ff5d8bdf15956cec567fada38526a75b",
+    "title": "Dynamic programming (DP): state and transitions — Choose base and impossible states for the objective",
+    "url": "/dsa/thinking/dp-state#subpattern-minimum-unreachable-state",
+    "text": "Write the state meaning before dimensions, loops or a copied DP template.\n\nWhen: Minimize the number of reusable positive coin values needed for an exact small amount.\n\nHow to think: best[s] is the minimum count for exact sum s. Set best[0]=0 and other states to an unreachable sentinel; try a final coin.\n\nWhy: Every nonempty solution ends with one coin, leaving a smaller exact amount. Minimizing over valid final choices covers all solutions.\n\nFailure: Zero initial values for impossible amounts invent free solutions. Greedy largest-first fails for some coin systems. Zero/negative coin values violate progress.\n\nCosts: O(amount × coin count) time and O(amount) space; amount ≤ 10000, positive int coins. Return -1 when impossible; amount zero needs zero coins.\n\nExample: Assumption: Coins [1,3,4], amount 6. Inputs are non-null. Positions start at 0.\n\n4 + 1 + 1 | 3. A greedy candidate.\n\n3 + 3 | 2. The exact-state recurrence finds a better one.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html"
+  },
+  {
+    "id": "dsa-guide-dp-variants:zero-one-capacity",
+    "guideId": "dsa-guide-dp-variants",
+    "version": "42611a0725062e5ce089e2605e1304fc431ec18438f18a25ce805052218ce2a7",
+    "title": "DP families and reconstruction — Descending capacity prevents using an item twice",
+    "url": "/dsa/thinking/dp-variants#subpattern-zero-one-capacity",
+    "text": "Change state and loop order when the choices, dependencies or required output change.\n\nWhen: Each positive-weight item may be selected at most once; maximize value within capacity.\n\nHow to think: After one item, best[c] describes only items processed so far. Update capacities downward to read the previous item layer.\n\nWhy: Descending updates prevent the current item’s new lower-capacity result from feeding itself during the same pass.\n\nFailure: Ascending capacity silently allows reuse. Zero/negative weights need another contract. Space compression does not preserve a reconstruction path automatically.\n\nCosts: O(items × capacity) time, O(capacity) space. Same-length arrays, positive weights, capacity ≤ 10000; long values are checked on addition. Choosing no item is allowed.\n\nExample: Assumption: One item: weight 2, value 3. Capacity 4; item available once. Inputs are non-null. Positions start at 0.\n\nAt capacity 4 | 3. Use the one item at most once.\n\nAscending update would reuse it | 6: wrong for this contract. That is an unbounded transition.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html https://usaco.guide/gold/dp-trees https://usaco.guide/gold/dp-ranges https://usaco.guide/gold/dp-bitmasks https://usaco.guide/gold/digit-dp"
+  },
+  {
+    "id": "dsa-guide-dp-variants:unbounded-capacity",
+    "guideId": "dsa-guide-dp-variants",
+    "version": "42611a0725062e5ce089e2605e1304fc431ec18438f18a25ce805052218ce2a7",
+    "title": "DP families and reconstruction — Ascending capacity deliberately allows reuse",
+    "url": "/dsa/thinking/dp-variants#subpattern-unbounded-capacity",
+    "text": "Change state and loop order when the choices, dependencies or required output change.\n\nWhen: Positive-weight item types may be selected repeatedly; maximize value within capacity.\n\nHow to think: Process capacities upward so the current item may extend its own earlier result.\n\nWhy: The transition’s lower-capacity state may already contain this item, which is legal under unlimited reuse.\n\nFailure: Using this loop for 0/1 items changes the problem. Counting sequences versus combinations also needs a separately derived loop order.\n\nCosts: O(types × capacity) time, O(capacity) space; same positive-weight and bounded-capacity contract, checked long arithmetic.\n\nExample: Assumption: Reusable type weight 2, value 3. Capacity 4. Inputs are non-null. Positions start at 0.\n\n2 | 3. One copy.\n\n4 | 6. Read the new capacity-2 result to use a second copy.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html https://usaco.guide/gold/dp-trees https://usaco.guide/gold/dp-ranges https://usaco.guide/gold/dp-bitmasks https://usaco.guide/gold/digit-dp"
+  },
+  {
+    "id": "dsa-guide-dp-variants:sequence-reconstruction",
+    "guideId": "dsa-guide-dp-variants",
+    "version": "42611a0725062e5ce089e2605e1304fc431ec18438f18a25ce805052218ce2a7",
+    "title": "DP families and reconstruction — Trace a valid answer through the DP table",
+    "url": "/dsa/thinking/dp-variants#subpattern-sequence-reconstruction",
+    "text": "Change state and loop order when the choices, dependencies or required output change.\n\nWhen: Return one longest common subsequence of two strings, not just its length.\n\nHow to think: Let length[i][j] describe suffixes. Equal characters can be taken; otherwise follow a neighbour retaining the optimum. Choose a documented tie rule.\n\nWhy: Each reconstruction step preserves the optimal remaining length, and a taken match advances both strings.\n\nFailure: A subsequence need not be contiguous. Multiple optimal answers can exist. A compressed length-only array does not directly retain this reconstruction table.\n\nCosts: O(a×b) time and space, plus returned string. Java UTF-16 code units are compared; this is not grapheme-aware text matching.\n\nExample: Assumption: Strings abc and ac. Inputs are non-null. Positions start at 0.\n\nMatch a | a. Advance both strings.\n\nSkip b; match c | ac. The result preserves order but skips a position.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html https://usaco.guide/gold/dp-trees https://usaco.guide/gold/dp-ranges https://usaco.guide/gold/dp-bitmasks https://usaco.guide/gold/digit-dp"
+  },
+  {
+    "id": "dsa-guide-dp-variants:strict-increasing-tails",
+    "guideId": "dsa-guide-dp-variants",
+    "version": "42611a0725062e5ce089e2605e1304fc431ec18438f18a25ce805052218ce2a7",
+    "title": "DP families and reconstruction — A tails summary is not the reconstructed subsequence",
+    "url": "/dsa/thinking/dp-variants#subpattern-strict-increasing-tails",
+    "text": "Change state and loop order when the choices, dependencies or required output change.\n\nWhen: Find the length of a strictly increasing subsequence.\n\nHow to think: tails[k] is the smallest possible ending value for a length k+1 subsequence. Replace its first value at least as large as the current value.\n\nWhy: A smaller ending value preserves more extension options at the same length. Lower-bound replacement keeps equal values from extending a strict sequence.\n\nFailure: The final tails array need not be one actual subsequence. Non-decreasing subsequences use a different equality boundary.\n\nCosts: O(n log(n+1)) time and O(n) space. Return 0 for empty input; reconstruction needs predecessor data.\n\nExample: Assumption: [3, 1, 2, 2], strictly increasing. Inputs are non-null. Positions start at 0.\n\n3 then 1 | [1]. 1 is a better ending value for length 1.\n\n2 then 2 | [1,2]. The equal second 2 replaces rather than extends.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html https://usaco.guide/gold/dp-trees https://usaco.guide/gold/dp-ranges https://usaco.guide/gold/dp-bitmasks https://usaco.guide/gold/digit-dp"
+  },
+  {
+    "id": "dsa-guide-dp-variants:tree-selected-state",
+    "guideId": "dsa-guide-dp-variants",
+    "version": "42611a0725062e5ce089e2605e1304fc431ec18438f18a25ce805052218ce2a7",
+    "title": "DP families and reconstruction — Worked branch: a parent decision changes child choices",
+    "url": "/dsa/thinking/dp-variants#subpattern-tree-selected-state",
+    "text": "Change state and loop order when the choices, dependencies or required output change.\n\nWhen: Choose weighted tree nodes with no selected parent-child pair; empty selection is allowed.\n\nHow to think: Return [skip, take]. Taking a node forces children skipped; skipping allows each child’s better state.\n\nWhy: Child subtrees are independent only after the current node’s selection state is fixed.\n\nFailure: Adding each child’s unrestricted best while taking the parent violates the edge restriction. General graphs with cross edges need other state.\n\nCosts: O(n) time, O(height) stack. Checked long sums; tree is acyclic with disjoint child subtrees.\n\nExample: Assumption: Root weight 4 with leaf children weights 3 and 3. Return the best value. Inputs are non-null. Positions start at 0.\n\nTake root | 4. Both children must be skipped.\n\nSkip root | 3 + 3 = 6. The children can both be selected.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html https://usaco.guide/gold/dp-trees https://usaco.guide/gold/dp-ranges https://usaco.guide/gold/dp-bitmasks https://usaco.guide/gold/digit-dp"
+  },
+  {
+    "id": "dsa-guide-dp-variants:interval-split-order",
+    "guideId": "dsa-guide-dp-variants",
+    "version": "42611a0725062e5ce089e2605e1304fc431ec18438f18a25ce805052218ce2a7",
+    "title": "DP families and reconstruction — Worked branch: choose the final split of an interval",
+    "url": "/dsa/thinking/dp-variants#subpattern-interval-split-order",
+    "text": "Change state and loop order when the choices, dependencies or required output change.\n\nWhen: Minimize scalar multiplications for a chain of compatible matrices.\n\nHow to think: cost[left][right] is the best cost for that matrix interval. Try every final split and process shorter intervals first.\n\nWhy: Every parenthesization has a final split into two independent subchains. Their optimal costs plus the final product cover that choice.\n\nFailure: Choosing the locally cheapest adjacent multiplication need not be globally optimal. Dimensions describe matrix boundaries, so n matrices require n+1 dimensions.\n\nCosts: O(n³) time, O(n²) space. At most 12 matrices and dimensions 1..1000 in this contract; zero or one matrix costs 0.\n\nExample: Assumption: Dimensions [2,3,4,2]: matrices 2×3, 3×4, 4×2. Inputs are non-null. Positions start at 0.\n\n(AB)C | 24 + 16 = 40. Intermediate result is 2×4.\n\nA(BC) | 24 + 12 = 36. Intermediate result is 3×2.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html https://usaco.guide/gold/dp-trees https://usaco.guide/gold/dp-ranges https://usaco.guide/gold/dp-bitmasks https://usaco.guide/gold/digit-dp"
+  },
+  {
+    "id": "dsa-guide-dp-variants:subset-assignment-state",
+    "guideId": "dsa-guide-dp-variants",
+    "version": "42611a0725062e5ce089e2605e1304fc431ec18438f18a25ce805052218ce2a7",
+    "title": "DP families and reconstruction — Worked branch: a mask records exactly which choices are used",
+    "url": "/dsa/thinking/dp-variants#subpattern-subset-assignment-state",
+    "text": "Change state and loop order when the choices, dependencies or required output change.\n\nWhen: Assign n jobs to n workers, one job each, minimizing a small square int cost matrix.\n\nHow to think: A mask records assigned jobs; its bit count identifies the next worker. Try each still-unassigned job.\n\nWhy: Workers are processed in fixed order, so mask plus that implied worker contains all remaining-choice information.\n\nFailure: For route problems the current endpoint also matters; a visited subset alone is generally insufficient. Masks do not make exponential states cheap.\n\nCosts: O(n×2ⁿ) time and O(2ⁿ) space. n ≤ 18; |cost| ≤ 10⁶. Empty assignment costs 0.\n\nExample: Assumption: Costs [[4,1],[2,5]], rows are worker order and columns are jobs. Inputs are non-null. Positions start at 0.\n\nworker0→job0; worker1→job1 | 9. One complete assignment.\n\nworker0→job1; worker1→job0 | 3. The better complete assignment.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html https://usaco.guide/gold/dp-trees https://usaco.guide/gold/dp-ranges https://usaco.guide/gold/dp-bitmasks https://usaco.guide/gold/digit-dp"
+  },
+  {
+    "id": "dsa-guide-dp-variants:digit-state-reference",
+    "guideId": "dsa-guide-dp-variants",
+    "version": "42611a0725062e5ce089e2605e1304fc431ec18438f18a25ce805052218ce2a7",
+    "title": "DP families and reconstruction — Reference: digit position needs tight and started meanings",
+    "url": "/dsa/thinking/dp-variants#subpattern-digit-state-reference",
+    "text": "Change state and loop order when the choices, dependencies or required output change.\n\nOptional reference branch.\n\nWhen: Count integers satisfying a digit property over ranges too large to enumerate.\n\nHow to think: A digit-DP state may include position, accumulated property, whether the prefix is still tight to the bound, and whether the number has started.\n\nWhy: Future allowed digits depend on those state fields. A small direct enumeration is a useful oracle before implementing the large-range recurrence.\n\nFailure: Leading zeros and the integer zero need explicit rules. Dropping tight can count numbers above the bound. The example below is a bounded reference, not a digit-DP implementation.\n\nCosts: This direct reference is O(bound × digits) time and O(1) extra numeric state, bound ≤ 10000. Full digit-DP teaching/practice remains outside this reference branch.\n\nExample: Assumption: Count integers 0..20 inclusive whose decimal digit sum is 2. Leading zeros do not create distinct integers. Inputs are non-null. Positions start at 0.\n\n2, 11, 20 | 3. Zero has digit sum 0, so it does not qualify here.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html https://usaco.guide/gold/dp-trees https://usaco.guide/gold/dp-ranges https://usaco.guide/gold/dp-bitmasks https://usaco.guide/gold/digit-dp"
+  },
+  {
+    "id": "dsa-guide-bits:xor-paired-counts",
+    "guideId": "dsa-guide-bits",
+    "version": "a9da73bffc33b87db1a608b3195637436f7b27241eebbe23803f1234a7028ed6",
+    "title": "Bit masks and XOR reasoning — Cancel pairs only under the exact multiplicity contract",
+    "url": "/dsa/thinking/bits#subpattern-xor-paired-counts",
+    "text": "Define every bit’s meaning and Java’s width before using a bit trick.\n\nWhen: Exactly one int occurs once and every other value occurs exactly twice.\n\nHow to think: XOR every value. Equal values cancel and zero leaves a value unchanged.\n\nWhy: XOR is associative and commutative; pair cancellation leaves the single unmatched bit pattern.\n\nFailure: Two unmatched values produce their XOR, not both values. This does not identify a majority or validate the promised frequencies.\n\nCosts: O(n) fixed-width operations and O(1) space. Nonempty input with the stated frequency promise; no mutation.\n\nExample: Assumption: [4, -2, 4]. Exactly one value is unpaired. Inputs are non-null. Positions start at 0.\n\nAll values | 4 XOR 4 XOR -2. Order can be regrouped.\n\nPairs cancel | -2. The remaining int bit pattern is -2.\n\nSources: https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.19 https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html"
+  },
+  {
+    "id": "dsa-guide-bits:fixed-width-one-bits",
+    "guideId": "dsa-guide-bits",
+    "version": "a9da73bffc33b87db1a608b3195637436f7b27241eebbe23803f1234a7028ed6",
+    "title": "Bit masks and XOR reasoning — Count set bits under Java’s fixed width",
+    "url": "/dsa/thinking/bits#subpattern-fixed-width-one-bits",
+    "text": "Define every bit’s meaning and Java’s width before using a bit trick.\n\nWhen: Count one bits in an int’s 32-bit two’s-complement representation.\n\nHow to think: Clear the lowest remaining one bit with value & (value - 1). Stop when the pattern becomes zero.\n\nWhy: Subtracting one flips the lowest one to zero and lower zeros to ones; AND removes exactly that one bit.\n\nFailure: A loop while value > 0 misses negative int patterns. Java shifts mask their distance: 1 << 32 is the same int shift as 1 << 0.\n\nCosts: O(number of one bits), at most 32 iterations, and O(1) space. Wrapping int subtraction here follows the deliberate bit-pattern operation.\n\nExample: Assumption: int value -1, represented by 32 one bits. Inputs are non-null. Positions start at 0.\n\n-1 as int | 32. Negative numeric sign does not mean no one bits.\n\nSources: https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.19 https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html"
+  },
+  {
+    "id": "dsa-guide-bits:bounded-subset-masks",
+    "guideId": "dsa-guide-bits",
+    "version": "a9da73bffc33b87db1a608b3195637436f7b27241eebbe23803f1234a7028ed6",
+    "title": "Bit masks and XOR reasoning — Map each flag to one input position",
+    "url": "/dsa/thinking/bits#subpattern-bounded-subset-masks",
+    "text": "Define every bit’s meaning and Java’s width before using a bit trick.\n\nWhen: Enumerate subsets of a small array; each bit records one selected position.\n\nHow to think: For n positions, enumerate masks 0 through 2ⁿ−1. Test bit i to decide whether position i appears.\n\nWhy: Every include/exclude decision vector has exactly one bit pattern. Mask zero represents the empty selection.\n\nFailure: n beyond the supported width wraps Java shifts. Even a valid width can create impractical exponential output; repeated values still represent different positions.\n\nCosts: O(n×2ⁿ) time/output and O(n) working output per subset. Explicit cap n ≤ 20; practical output limits may need a smaller cap.\n\nExample: Assumption: Values [6,9], mask order 0,1,2,3. Inputs are non-null. Positions start at 0.\n\n00 | []. The empty subset.\n\n01 | [6]. Bit 0 selects original position 0.\n\n11 | [6,9]. Both positions selected.\n\nSources: https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.19 https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html"
+  },
+  {
+    "id": "dsa-guide-math:remainder-gcd",
+    "guideId": "dsa-guide-math",
+    "version": "b3d9c7ef375ac5ce28756fbdf342691356508c1d6e4bd86a1c1f94346347367c",
+    "title": "Counting and basic mathematical reasoning — Preserve common divisors while shrinking the remainder",
+    "url": "/dsa/thinking/math#subpattern-remainder-gcd",
+    "text": "Derive the relationship and numeric bounds before replacing a loop with a formula.\n\nWhen: Find the nonnegative greatest common divisor of two int values.\n\nHow to think: Widen before absolute value, then replace (a,b) by (b,a mod b) until b is zero.\n\nWhy: A number divides both a and b exactly when it divides b and the remainder. The nonnegative second argument decreases.\n\nFailure: Math.abs(Integer.MIN_VALUE) still overflows as int. This contract defines gcd(0,0)=0; domain conventions must be stated.\n\nCosts: O(log(max(|a|,|b|)+1)) remainder operations and O(1) space for fixed-width inputs.\n\nExample: Assumption: Values 18 and 12. Inputs are non-null. Positions start at 0.\n\n18,12 | 6. Replace with 12,6.\n\n12,6 | 0. Return 6.\n\nSources: https://cp-algorithms.com/algebra/euclid-algorithm.html https://cp-algorithms.com/combinatorics/binomial-coefficients.html https://cp-algorithms.com/geometry/oriented-triangle-area.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.19"
+  },
+  {
+    "id": "dsa-guide-math:exact-choice-count",
+    "guideId": "dsa-guide-math",
+    "version": "b3d9c7ef375ac5ce28756fbdf342691356508c1d6e4bd86a1c1f94346347367c",
+    "title": "Counting and basic mathematical reasoning — Count choices without counting their orders",
+    "url": "/dsa/thinking/math#subpattern-exact-choice-count",
+    "text": "Derive the relationship and numeric bounds before replacing a loop with a formula.\n\nWhen: Choose k distinct positions from n, where selection order does not matter.\n\nHow to think: Use C(n,k)=C(n,n−k). Build the exact multiplicative count with BigInteger, dividing at each justified integer step.\n\nWhy: The product counts ordered selections and divides out the permutations of the chosen positions; the recurrence remains integral at every step.\n\nFailure: nᵏ counts ordered choices with reuse, a different contract. Fixed-width intermediate products can overflow even when a final result seems manageable.\n\nCosts: O(min(k,n−k)) BigInteger multiplication/division operations; bit costs depend on result size. n ≥ 0, 0 ≤ k ≤ n; empty choice count is 1.\n\nExample: Assumption: Choose 2 positions from 4, without replacement and without order. Inputs are non-null. Positions start at 0.\n\n4 × 3 / 2 | 6. Each unordered pair had two orderings.\n\nSources: https://cp-algorithms.com/algebra/euclid-algorithm.html https://cp-algorithms.com/combinatorics/binomial-coefficients.html https://cp-algorithms.com/geometry/oriented-triangle-area.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.19"
+  },
+  {
+    "id": "dsa-guide-math:exact-turn-orientation",
+    "guideId": "dsa-guide-math",
+    "version": "b3d9c7ef375ac5ce28756fbdf342691356508c1d6e4bd86a1c1f94346347367c",
+    "title": "Counting and basic mathematical reasoning — Use an exact cross-product sign for a turn",
+    "url": "/dsa/thinking/math#subpattern-exact-turn-orientation",
+    "text": "Derive the relationship and numeric bounds before replacing a loop with a formula.\n\nWhen: Classify the orientation of three points with int coordinates.\n\nHow to think: Subtract after widening. Compute (B−A)x(C−A) exactly; its sign distinguishes counterclockwise, clockwise and collinear.\n\nWhy: The signed doubled area is positive for one turn direction and negative for the other under ordinary Cartesian coordinates.\n\nFailure: Large int-coordinate differences can overflow even a long cross-product subtraction. Screen coordinates with downward y reverse visual clockwise intuition. Collinear does not alone prove a point lies on a segment.\n\nCosts: A constant number of BigInteger operations for these fixed-width coordinates; O(1) bounded-size auxiliary storage. Returns -1,0,1.\n\nExample: Assumption: Cartesian A=(0,0), B=(2,0), C=(1,3). Inputs are non-null. Positions start at 0.\n\n2 × 3 - 0 × 1 = 6 | 1: counterclockwise. A positive exact area gives the turn.\n\nSources: https://cp-algorithms.com/algebra/euclid-algorithm.html https://cp-algorithms.com/combinatorics/binomial-coefficients.html https://cp-algorithms.com/geometry/oriented-triangle-area.html https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.19"
+  },
+  {
+    "id": "dsa-guide-string-matching:kmp-border-fallback",
+    "guideId": "dsa-guide-string-matching",
+    "version": "363de00d895a37d93035aa4d405fc562c1b42c887f4fb8ee2b38c3805bd10228",
+    "title": "String matching and repeated comparisons — Reuse a shorter border after mismatch",
+    "url": "/dsa/thinking/string-matching#subpattern-kmp-border-fallback",
+    "text": "Reuse matched information while keeping positions, lengths and exact equality distinct.\n\nWhen: Find every occurrence of an exact pattern, including overlaps.\n\nHow to think: A prefix-function value is the longest proper prefix that is also a suffix ending here. On mismatch, follow shorter border lengths rather than restarting all work.\n\nWhy: A surviving border is exactly the already-matched suffix that can start another candidate. The fallback chain preserves the longest still-possible match.\n\nFailure: Prefix-function lengths are not prefix sums or text positions. Resetting to zero after every full match loses overlaps. Define the empty-pattern rule explicitly.\n\nCosts: O(text length + pattern length) time and O(pattern length) auxiliary space plus outputs. Java UTF-16 code-unit matching; empty pattern matches every boundary.\n\nExample: Assumption: Text aaaa, pattern aa. Return starting positions. Inputs are non-null. Positions start at 0.\n\n1 | 0. Fall back to border length 1.\n\n2, then 3 | 1, then 2. Do not throw away the shared suffix.\n\nSources: https://cp-algorithms.com/string/prefix-function.html https://cp-algorithms.com/string/z-function.html https://cp-algorithms.com/string/string-hashing.html"
+  },
+  {
+    "id": "dsa-guide-string-matching:z-prefix-window",
+    "guideId": "dsa-guide-string-matching",
+    "version": "363de00d895a37d93035aa4d405fc562c1b42c887f4fb8ee2b38c3805bd10228",
+    "title": "String matching and repeated comparisons — A Z value matches the prefix starting at this position",
+    "url": "/dsa/thinking/string-matching#subpattern-z-prefix-window",
+    "text": "Reuse matched information while keeping positions, lengths and exact equality distinct.\n\nWhen: Repeated prefix comparisons can reuse a known matching interval.\n\nHow to think: Keep a half-open [left,right) match window. Inside it, reuse the bounded earlier Z value; extend only beyond known coverage.\n\nWhy: Characters already inside the window agree with corresponding prefix characters. Clipping the reused length avoids claiming knowledge beyond the window.\n\nFailure: Z[i] and prefixFunction[i] describe different directions. Concatenated pattern search needs a separator absent from both inputs, or a separator-safe representation.\n\nCosts: O(n) time and O(n) output array; this contract sets Z[0]=0. Code-unit matching.\n\nExample: Assumption: Text ababa. Return the Z array with Z[0]=0. Inputs are non-null. Positions start at 0.\n\n2 | 3: aba. The matching prefix starts at position 2.\n\n4 | 1: a. The last character matches only the first prefix character.\n\nSources: https://cp-algorithms.com/string/prefix-function.html https://cp-algorithms.com/string/z-function.html https://cp-algorithms.com/string/string-hashing.html"
+  },
+  {
+    "id": "dsa-guide-string-matching:hash-filter-exact-check",
+    "guideId": "dsa-guide-string-matching",
+    "version": "363de00d895a37d93035aa4d405fc562c1b42c887f4fb8ee2b38c3805bd10228",
+    "title": "String matching and repeated comparisons — A rolling hash is a candidate filter, not equality proof",
+    "url": "/dsa/thinking/string-matching#subpattern-hash-filter-exact-check",
+    "text": "Reuse matched information while keeping positions, lengths and exact equality distinct.\n\nOptional reference branch.\n\nWhen: A compact rolling fingerprint can filter exact substring candidates.\n\nHow to think: Update the window hash by removing the outgoing character and adding the incoming one. Compare actual characters whenever fingerprints match.\n\nWhy: Equal strings have equal fingerprints under one fixed calculation. The reverse implication is not guaranteed, so exact verification preserves correctness.\n\nFailure: A fixed small modulus admits collisions. Double hashing alone is still not an exact equality proof. This is a functional string-search filter, with no security claim.\n\nCosts: This reference uses a deliberately tiny modulus to expose collisions. Worst-case O(n×m) due to exact verification; O(1) auxiliary state plus output. Empty pattern matches every boundary.\n\nExample: Assumption: Text ababa, pattern aba; deliberately small hash modulus 101, base 31. Inputs are non-null. Positions start at 0.\n\naba at 0 | 0. Hash match is checked against characters.\n\naba at 2 | 2. Overlapping candidates remain eligible.\n\nSources: https://cp-algorithms.com/string/prefix-function.html https://cp-algorithms.com/string/z-function.html https://cp-algorithms.com/string/string-hashing.html"
+  },
+  {
+    "id": "dsa-guide-range-structures:dynamic-sum-reference",
+    "guideId": "dsa-guide-range-structures",
+    "version": "7c7c384c7ff6b46e23fbda3f91ef58d74a2dfe0efef33d776bb1b613f34f171b",
+    "title": "Range queries with updates: choosing a structure — Reference: choose by updates as well as queries",
+    "url": "/dsa/thinking/range-structures#subpattern-dynamic-sum-reference",
+    "text": "Choose a range structure from its exact query, update and combine operations.\n\nOptional reference branch.\n\nReference branch: structure selection and checked baseline outputs. Full Fenwick/segment-tree implementations and independent advanced sets are outside this slice.\n\nWhen: Point values change between range-sum queries; static prefixes would become stale.\n\nHow to think: A sum Fenwick tree supports point-add and prefix sum in O(log n); an assignment first needs the difference from the old value. Compare with rebuilds or direct scans.\n\nWhy: Fenwick summaries cover prefix blocks; range subtraction works because sums have an inverse. The small code below is the direct baseline for checking outputs.\n\nFailure: A plain static prefix cannot answer updated values unchanged. A basic sum Fenwick tree is not an arbitrary range-min or range-assignment structure.\n\nCosts: Displayed baseline: O(1) assignment, O(range length) query and O(n) copied storage. A Fenwick implementation is not supplied or claimed here; full independent practice is later scope.\n\nExample: Assumption: [2,3,4]; assign position 1 to 8, then sum [0,3). Inputs are non-null. Positions start at 0.\n\nBefore assignment | 9. A static prefix describes this version.\n\nAfter assignment | 2 + 8 + 4 = 14. Use current values for the query.\n\nSources: https://cp-algorithms.com/data_structures/fenwick.html https://cp-algorithms.com/data_structures/segment_tree.html"
+  },
+  {
+    "id": "dsa-guide-range-structures:associative-summary-reference",
+    "guideId": "dsa-guide-range-structures",
+    "version": "7c7c384c7ff6b46e23fbda3f91ef58d74a2dfe0efef33d776bb1b613f34f171b",
+    "title": "Range queries with updates: choosing a structure — Reference: a segment summary needs an associative combine",
+    "url": "/dsa/thinking/range-structures#subpattern-associative-summary-reference",
+    "text": "Choose a range structure from its exact query, update and combine operations.\n\nOptional reference branch.\n\nReference branch: structure selection and checked baseline outputs. Full Fenwick/segment-tree implementations and independent advanced sets are outside this slice.\n\nWhen: Point updates and range queries require a summary such as sum, minimum or maximum.\n\nHow to think: Specify each interval summary, how two adjacent summaries combine and the empty-range identity. A segment tree stores these summaries over a hierarchy.\n\nWhy: Associative combination makes different valid interval decompositions agree. A minimum identity above all input values leaves a real minimum unchanged.\n\nFailure: Prefix minima cannot be subtracted to recover a general range minimum. Combining averages without their counts loses needed information.\n\nCosts: A standard segment tree has O(log n) point updates/queries and O(n) storage. The displayed baseline scans O(range length); Integer.MAX_VALUE is its explicit empty-range identity.\n\nExample: Assumption: [1,7,4], query minimum of half-open range [1,3). Inputs are non-null. Positions start at 0.\n\n7 and 4 | 4. The earlier 1 lies outside the query.\n\nSources: https://cp-algorithms.com/data_structures/fenwick.html https://cp-algorithms.com/data_structures/segment_tree.html"
+  },
+  {
+    "id": "dsa-guide-range-structures:range-update-contract-reference",
+    "guideId": "dsa-guide-range-structures",
+    "version": "7c7c384c7ff6b46e23fbda3f91ef58d74a2dfe0efef33d776bb1b613f34f171b",
+    "title": "Range queries with updates: choosing a structure — Reference: lazy updates must compose under a clear rule",
+    "url": "/dsa/thinking/range-structures#subpattern-range-update-contract-reference",
+    "text": "Choose a range structure from its exact query, update and combine operations.\n\nOptional reference branch.\n\nReference branch: structure selection and checked baseline outputs. Full Fenwick/segment-tree implementations and independent advanced sets are outside this slice.\n\nWhen: Whole intervals change and queries arrive between updates.\n\nHow to think: Separate add from assignment. For range-add plus sum, an interval’s sum changes by delta × length; pending additions compose by addition.\n\nWhy: A summary can be updated without visiting every leaf only when the update action and composition rule preserve its meaning.\n\nFailure: Set-then-add differs from add-then-set. A point-update tree is not automatically a correct lazy tree. Offline differences cannot answer every intervening query without reconstruction.\n\nCosts: A suitable lazy segment tree can support these scoped operations in O(log n). The displayed direct baseline is O(n) time/copy for one update/query; no lazy implementation or full advanced practice is claimed.\n\nExample: Assumption: [1,2,3], add 4 to half-open [0,2), then query total. Inputs are non-null. Positions start at 0.\n\n[5,6,3] | 14. Two affected positions add 4×2 to the old total 6.\n\nSources: https://cp-algorithms.com/data_structures/fenwick.html https://cp-algorithms.com/data_structures/segment_tree.html"
+  }
+]
