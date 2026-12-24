@@ -1,3 +1,14 @@
+## Phase 8.0 roadmap baseline
+
+Audit tooling and documentation only; no application runtime, curriculum, routes, generated catalogs or learner records changed. [Baseline, findings and research workflow](docs/content/source-notes/roadmap-phase80.md).
+
+- Read-only checker validates 9 paths / 83 steps / 557 topic-summary strings, 61 Notes and 59 sheet-topic references, matching catalog/choice projections, 83 Knowledge IDs and unchanged baseline identities/source hashes.
+- Nine pure saved-plan scenarios pass: completed split history, locked split identity/date/minutes, saved curriculum after simulated topic insertion, unique keys and no input mutation. These are synthetic fixtures, not learner trials or live-database backups.
+- External reachability: 182/182 distinct URLs respond successfully; two MDN timeouts passed their focused retry. Existing checker used, with results saved under docs/content/checks. No page-content/teaching-quality review is implied. Initial sandbox EACCES responses were environmental and excluded from resource failures.
+- Full client: 252 tests / 20 files pass. ESLint and production build/SEO pass: 103 pages / 93 indexable / zero SEO warnings; existing bundle-size warnings remain. Initial client startup was blocked by filesystem sandbox permissions; rerun outside that restriction passed.
+- Full server: 1,272 tests / 238 suites pass; zero failures, cancellations or skips. Run once at the baseline handoff; no full suite repeated for final documentation.
+- No browser suite rerun because no screens/routes changed. No paid calls, live seeds, deployment, real embeddings or external reviewer/learner validation. Full curriculum source verification follows in 8.1 using existing per-track source records.
+
 ## Phase 8 planning and execution-order update
 
 Documentation only: owner-approved next order **8 → 7 → 5 → 6**; six Phase 8 subphases and separate 8A extension reconciled with the current roadmap companion. Deferred SQL/LLD and release boundaries remain explicit. Checked modified Markdown file links, section references and diff scope/whitespace. Application tests/build/lint were not rerun because no application code, content catalog or runtime behavior changed. This entry does not claim Phase 8 implementation or learner validation.

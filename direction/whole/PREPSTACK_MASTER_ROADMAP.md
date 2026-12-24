@@ -14,7 +14,7 @@ Phase numbers identify workstreams. Ship a reviewed batch once its own prerequis
 
 **Owner-approved build order: 8 → 7 → 5 → 6.** Start Roadmaps, then Career preparation, then return to SQL and LLD/machine coding. Phases 5 and 6 are deferred, not removed. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged.
 
-Phase 8 uses only available, appropriately released material. Pending SQL/LLD work is labelled planned or served by checked external references; it must not appear as a live internal exercise. The first Phase 8 implementation slice is [8.0](../module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages). Phase 8A remains the visual-graph extension after list/link stability.
+Phase 8 uses only available, appropriately released material. Pending SQL/LLD work is labelled planned or served by checked external references; it must not appear as a live internal exercise. The [8.0 baseline](../../docs/content/source-notes/roadmap-phase80.md) is complete locally; next is 8.1 research and topic/prerequisite structure. Use roadmap → milestone → topic group → named technical topics → resources → practice → understanding check, with primary-source verification and attributed learner/interview evidence before each curriculum batch. Phase 8A remains the visual-graph extension after list/link stability.
 
 ## Phases and references
 

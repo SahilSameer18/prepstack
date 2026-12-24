@@ -1,0 +1,2286 @@
+{
+  "summary": {
+    "paths": 9,
+    "steps": 83,
+    "topicSummaries": 557,
+    "stepsWithPractice": 47,
+    "notesLinks": 61,
+    "sheetLinks": 59,
+    "resourceEntries": 218,
+    "uniqueResourceUrls": 182
+  },
+  "paths": [
+    {
+      "slug": "frontend",
+      "numericAlias": "/roadmaps/0",
+      "duration": "4–6 months",
+      "steps": [
+        {
+          "id": "internet-web-fundamentals",
+          "topics": 6,
+          "topicsHash": "20041f8aa6d992df1b30376aabf22f8bd2cfa2ad531331fa720b062fcf85d3b0",
+          "estimate": {
+            "text": "8 to 12 hours",
+            "from": 8,
+            "to": 12,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-key-flows",
+              "label": "What happens when you type a URL"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTP, HTTPS and TLS"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-dns-email",
+              "label": "DNS"
+            }
+          ],
+          "resources": [
+            "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+          ],
+          "projectHash": "2fbd56c1962f857f4cb79635985d85aa93df36dc1d45e4acf91566d15226c9da",
+          "checkpointHash": "25e6ed683ff597a7fc1e32efb477c04149e6106bbe83657ea1211a0b83c9adad"
+        },
+        {
+          "id": "html-basics",
+          "topics": 7,
+          "topicsHash": "a9b64b637e9e70351964fc9b51b0d7e94f6350aba6fd6132e5c11a3655e653e8",
+          "estimate": {
+            "text": "10 to 20 hours",
+            "from": 10,
+            "to": 20,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+            "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility"
+          ],
+          "projectHash": "7d31be9a93d7989d003f59d82b48983af0e7d0a51c1f83f7193e62b4f5267730",
+          "checkpointHash": "58707812b04c338965d4de9e82da50bbe3c2098c91edb3317f7c83064cc5131e"
+        },
+        {
+          "id": "css-advanced",
+          "topics": 7,
+          "topicsHash": "5198f3149ae3dc628f6b490f655368f983607fd61911c439f8123aba781eb468",
+          "estimate": {
+            "text": "25 to 40 hours",
+            "from": 25,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout",
+            "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox",
+            "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
+          ],
+          "projectHash": "bb05716a971a9efd0fc8acffcacbf35afecef805d33cca793fd9a36f4c976707",
+          "checkpointHash": "79b8489fb447f9b3276647326dacbcd5dc791b11756ff558a75befe8072c0c06"
+        },
+        {
+          "id": "javascript-core",
+          "topics": 7,
+          "topicsHash": "97ccad8b84460063649dfbe83aae489308918d16fa0928b1fd92d1657793a996",
+          "estimate": {
+            "text": "40 to 60 hours",
+            "from": 40,
+            "to": 60,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTP methods and status codes"
+            }
+          ],
+          "resources": [
+            "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting",
+            "https://javascript.info/"
+          ],
+          "projectHash": "9bf227e7a68e8202482faf904a603c6304b24de3d8f0b86f1048194c7c4f7390",
+          "checkpointHash": "8c0b30a5c5367286a64f994689c9a4b9e9ad4751218768443f3771b9444d60b9"
+        },
+        {
+          "id": "react-basics",
+          "topics": 7,
+          "topicsHash": "f18de20f9a75f1cb9d263ab7e54b51cd5cb42172c5ff20cbec46f1adf67640f4",
+          "estimate": {
+            "text": "25 to 40 hours",
+            "from": 25,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://react.dev/learn",
+            "https://react.dev/learn/thinking-in-react"
+          ],
+          "projectHash": "370d81b51cf417cb04fdaacc795991daa226ad98649356591eb5f1bc70b294d2",
+          "checkpointHash": "5cf0c20da1570f29d3c82a9e202fe18291276e1d0b918bcc363dce594e4dea09"
+        },
+        {
+          "id": "react-advanced",
+          "topics": 6,
+          "topicsHash": "99fac466a768b03d5e76944308cad1b59dae7196e6caaf78e288bfcd28318310",
+          "estimate": {
+            "text": "30 to 45 hours",
+            "from": 30,
+            "to": 45,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://react.dev/reference/react/hooks",
+            "https://reactrouter.com/start/data/installation",
+            "https://testing-library.com/docs/react-testing-library/intro/"
+          ],
+          "projectHash": "42be5513e8cc51fd7c2e0352eaea19b5bdbc002e7f5047a4da314d4e454d5b81",
+          "checkpointHash": "5f0bc902527233114e769fb622d1715e88715f8fa905a3159fb98a55e1c7cb5b"
+        },
+        {
+          "id": "css-frameworks",
+          "topics": 6,
+          "topicsHash": "d47275d7599d359b465f30315688638068769dd9b63bb93357526c006b4c235d",
+          "estimate": {
+            "text": "10 to 20 hours",
+            "from": 10,
+            "to": 20,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://tailwindcss.com/docs/installation",
+            "https://tailwindcss.com/docs/responsive-design",
+            "https://tailwindcss.com/docs/dark-mode"
+          ],
+          "projectHash": "54ff5ded55f37cbf4ffdcc01cdac6277d9b18b847b4137dac85fd99e95064cfd",
+          "checkpointHash": "368e23f81324466ecc12a503db971771316285ccc478c63355fb95a5acb35696"
+        },
+        {
+          "id": "nextjs",
+          "topics": 8,
+          "topicsHash": "dd64f36dad3c851b3dca68d7898f009b8265fe5de60db1d0593f93d1b228f0f0",
+          "estimate": {
+            "text": "30 to 45 hours",
+            "from": 30,
+            "to": 45,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://nextjs.org/docs/app/getting-started",
+            "https://nextjs.org/learn"
+          ],
+          "projectHash": "6dae49854be85d2fd30f3dce6f4578717a5377bc4849ef52da7bc175fb18dcf7",
+          "checkpointHash": "646bc5fe899f70e87e72d50d8fd437008dca5ea16f6a0445a48e9dad477ca80c"
+        },
+        {
+          "id": "production-deployment",
+          "topics": 6,
+          "topicsHash": "a674d77f0513535dbc49e546e369a394fb7f3bca9f149ca8271be4030070d62a",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-system-design-concepts",
+              "label": "Load balancers, proxies and CDN"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTPS and caching"
+            }
+          ],
+          "resources": [
+            "https://vercel.com/docs",
+            "https://docs.github.com/en/actions/get-started/understand-github-actions",
+            "https://web.dev/articles/vitals"
+          ],
+          "projectHash": "e324c0cb529c313e5ef0898e79454a95999117b5378ec69643136ff492e5e8a9",
+          "checkpointHash": "d0b3a63d9b1c5e499cf901d17a58938daab4ebc1f7851618dc74f50ade693156"
+        }
+      ]
+    },
+    {
+      "slug": "backend",
+      "numericAlias": "/roadmaps/1",
+      "duration": "4–5 months",
+      "steps": [
+        {
+          "id": "os-networking-basics",
+          "topics": 7,
+          "topicsHash": "6a1058962eb00617af7b1ef2a685225b43f98d0b3a7d3dcf10c41a67aeb4d6b1",
+          "estimate": {
+            "text": "10 to 15 hours",
+            "from": 10,
+            "to": 15,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-key-flows",
+              "label": "What happens when you type a URL"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-transport-layer",
+              "label": "TCP and UDP, ports"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTP, HTTPS and TLS"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-dns-email",
+              "label": "DNS"
+            },
+            {
+              "kind": "notes",
+              "target": "os:os-processes",
+              "label": "Processes"
+            }
+          ],
+          "resources": [
+            "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+            "https://nodejs.org/api/http.html"
+          ],
+          "projectHash": "f7c074d900c5c98980fae60882bdaa1c2ebf9769865d4a49e043f97e37c61813",
+          "checkpointHash": "160801702e1d1e97ffd6f8e7634704afed4c072d80d71c2fad3383be2b0e3283"
+        },
+        {
+          "id": "nodejs-fundamentals",
+          "topics": 8,
+          "topicsHash": "2c33caf92848a437454e68eddbf9856a690d797ad095db3c100c48d3319fd691",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "os:os-processes",
+              "label": "Processes"
+            }
+          ],
+          "resources": [
+            "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+            "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick",
+            "https://nodejs.org/api/stream.html"
+          ],
+          "projectHash": "a19a45e1f171469917ad928875c87471e1746e1b1b5120735ac6cf5dfa1a43ff",
+          "checkpointHash": "c82ab70edf6c59fecd62387964a8e8bf472a162e3e65a2abadd47f5e0a693416"
+        },
+        {
+          "id": "expressjs-routing",
+          "topics": 8,
+          "topicsHash": "16646c7dfe2fde365f10e28655b8a6582ce129bb41981e3a191419705fc55ecc",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTP methods and status codes"
+            }
+          ],
+          "resources": [
+            "https://expressjs.com/en/guide/routing.html",
+            "https://expressjs.com/en/guide/using-middleware.html",
+            "https://expressjs.com/en/guide/error-handling.html"
+          ],
+          "projectHash": "e41dbd53aeb808f240ab9b8e5c76c0ecc24ccfbada524ef1b6424d196e02d929",
+          "checkpointHash": "32e757cc678778f01c6014410a73c99407715c7d8305e744da81793916224681"
+        },
+        {
+          "id": "database-design",
+          "topics": 8,
+          "topicsHash": "dd85b9d29ca6cb56ab15b7149256c94241d016e082f85b479c76f0ced042e3b3",
+          "estimate": {
+            "text": "30 to 40 hours",
+            "from": 30,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-sql",
+              "label": "SQL"
+            },
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-indexing-file-organization",
+              "label": "Indexing"
+            },
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-keys-constraints",
+              "label": "Keys and constraints"
+            },
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-transactions",
+              "label": "Transactions"
+            }
+          ],
+          "resources": [
+            "https://www.mongodb.com/docs/manual/data-modeling/",
+            "https://www.mongodb.com/docs/manual/indexes/",
+            "https://mongoosejs.com/docs/guide.html"
+          ],
+          "projectHash": "8a89849ef1f9adeae6ec02d484c67f1b132aafa309e21c205ddf9d7e7ea85c3f",
+          "checkpointHash": "794de24163caba0690d04ccd246e1dabf05dce3adb9c885c963cf6d572cc6829"
+        },
+        {
+          "id": "authentication-security",
+          "topics": 8,
+          "topicsHash": "1df3fd2e1c544693228ac1c3371c8497ca9d3e48f9145034d2ac113ad5f680a2",
+          "estimate": {
+            "text": "30 to 40 hours",
+            "from": 30,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "Cookies, HTTPS and TLS"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-devices-routing-security",
+              "label": "Common attacks"
+            }
+          ],
+          "resources": [
+            "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+            "https://expressjs.com/en/advanced/best-practice-security.html",
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS"
+          ],
+          "projectHash": "aa5e06359bd2fd03ce5b1a56a803bd0fa0bf7d63866f6980750cb14d224c82e8",
+          "checkpointHash": "1e00fd9ae903c2cc790e77d504ea5dfc676bef72def7df33c93b93e6160fa0d5"
+        },
+        {
+          "id": "testing-debugging",
+          "topics": 8,
+          "topicsHash": "9410861f7b919b81906f6c9c22b7f1df77629ac37dec9694f0d387a1f293031d",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "Status codes you check in tests"
+            }
+          ],
+          "resources": [
+            "https://nodejs.org/api/test.html",
+            "https://nodejs.org/en/learn/getting-started/debugging",
+            "https://github.com/ladjs/supertest"
+          ],
+          "projectHash": "b458089566f8d9e042aacf936308a4a4a8e6c484adc314357fc15a5ce81d412d",
+          "checkpointHash": "8436c0aca659d3a19db8c6baf9cc5a7db61dd0e93cf86e32a2d3cb181a31d9b6"
+        },
+        {
+          "id": "docker-containers",
+          "topics": 8,
+          "topicsHash": "16ba584578ac84daf8b945d6760d1efdbaf6059bbfcae54bb454a84a0e96e878",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-transport-layer",
+              "label": "Ports"
+            }
+          ],
+          "resources": [
+            "https://docs.docker.com/get-started/overview/",
+            "https://docs.docker.com/reference/dockerfile/",
+            "https://docs.docker.com/compose/"
+          ],
+          "projectHash": "2685c212c1574ae1c5f1e84ea2a1c0c892c14110304b20c4088c08aa03a29fb1",
+          "checkpointHash": "c055a8c23e8057c08926a92ff6667905d0836ba5e66060cbe4ccabe0b53e18fb"
+        },
+        {
+          "id": "deployment-cloud",
+          "topics": 7,
+          "topicsHash": "c3e8c82375f7a2a578685b3c37adcc956807ae3792f497d24e48a1dca6724567",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-system-design-concepts",
+              "label": "Load balancers, proxies and CDN"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTPS and TLS"
+            }
+          ],
+          "resources": [
+            "https://docs.github.com/en/actions/get-started/understand-github-actions",
+            "https://docs.railway.com/quick-start",
+            "https://aws.amazon.com/free/"
+          ],
+          "projectHash": "eb534526156386dbb65e51a39cdffa0f02f93f3c128b739ba757bc59263aa8f5",
+          "checkpointHash": "39296c10b61a1f7528406d13edaacbc2f9419b02489bd751858aea79288dc014"
+        }
+      ]
+    },
+    {
+      "slug": "fullstack",
+      "numericAlias": "/roadmaps/2",
+      "duration": "6–8 months",
+      "steps": [
+        {
+          "id": "frontend-development",
+          "topics": 6,
+          "topicsHash": "e989684a6bcc2f1e37d7d372b06e65cecaa960c18a48dd29fc703fd715323d2f",
+          "estimate": {
+            "text": "55 to 85 hours",
+            "from": 55,
+            "to": 85,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTP methods and status codes"
+            }
+          ],
+          "resources": [
+            "https://react.dev/learn",
+            "https://vite.dev/guide/",
+            "https://fullstackopen.com/en/"
+          ],
+          "projectHash": "1e4dc374335c7c6abd35d02c401470de5ddc82b14303d5d4960da46f49016b33",
+          "checkpointHash": "3ef34e04ee24344f6717b4c9c0b09dc1108fe33898fb1a555c606ada3e2fdf55"
+        },
+        {
+          "id": "backend-api",
+          "topics": 7,
+          "topicsHash": "e26d8837046a0fe0ddba908da6efb0b2eedc2994e2c77da5655451af9eebce7a",
+          "estimate": {
+            "text": "25 to 35 hours",
+            "from": 25,
+            "to": 35,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTP methods and status codes"
+            }
+          ],
+          "resources": [
+            "https://expressjs.com/en/guide/routing.html",
+            "https://expressjs.com/en/guide/using-middleware.html",
+            "https://expressjs.com/en/guide/error-handling.html"
+          ],
+          "projectHash": "7f54dfe23f68483b866fb58bc05bd145d8a1f73959a1b292e6b06290eda2415f",
+          "checkpointHash": "2b62b0e0e3d135cb36962ac4eceff15bdfef7c50228bfacca12fbcb8665e6d16"
+        },
+        {
+          "id": "database-layer",
+          "topics": 6,
+          "topicsHash": "7a42d89a1819a097e2f32f446ce220d046f15d3d97d1839bbd7e7b4fbf42e3fe",
+          "estimate": {
+            "text": "25 to 35 hours",
+            "from": 25,
+            "to": 35,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-sql",
+              "label": "SQL"
+            },
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-indexing-file-organization",
+              "label": "Indexing"
+            }
+          ],
+          "resources": [
+            "https://www.mongodb.com/docs/manual/data-modeling/",
+            "https://mongoosejs.com/docs/guide.html",
+            "https://www.mongodb.com/docs/manual/aggregation/"
+          ],
+          "projectHash": "fd33689f745991e720aa2c0186fa2049c87be82165536d3ce025ad08bc82f7ea",
+          "checkpointHash": "883787ab6f6ddb8d8dae3f71ef48056372d96acd52ad312770cd28dcea86668c"
+        },
+        {
+          "id": "full-stack-authentication",
+          "topics": 8,
+          "topicsHash": "6fab07a59cc7e493ec127699a81ca814170d11c2c93f37727d2f3d88c84686ed",
+          "estimate": {
+            "text": "25 to 35 hours",
+            "from": 25,
+            "to": 35,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "Cookies, HTTPS and TLS"
+            }
+          ],
+          "resources": [
+            "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies",
+            "https://developers.google.com/identity/protocols/oauth2"
+          ],
+          "projectHash": "1b86d2394bb4ac25d1a1ed38996a7d28fe8d61e6212116627d897d52ab95d06b",
+          "checkpointHash": "4de018ccc20355b9ac3f8b56605cf348165c1daa5352cef77e5be9bb71044707"
+        },
+        {
+          "id": "state-management",
+          "topics": 5,
+          "topicsHash": "e76cc4e8f6300e13c2121fb1b8c1a808429d8adc268a64b9b724173ccf4eef29",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://redux.js.org/toolkit/introduction/getting-started",
+            "https://github.com/pmndrs/zustand",
+            "https://react.dev/learn/scaling-up-with-reducer-and-context"
+          ],
+          "projectHash": "e0b4568f9ef4858bbac9236f02e19c00d08a277743fa0619643d30c4c3bf1560",
+          "checkpointHash": "6c3825d9699cbcb0ad07ca04cdb239fc36711f9ce3f84de8c1ee858425f2e616"
+        },
+        {
+          "id": "file-storage-media",
+          "topics": 6,
+          "topicsHash": "44094619869422379ccaaa94c27f96bd3f827c23cab744edbcd1555e6c509e4e",
+          "estimate": {
+            "text": "10 to 20 hours",
+            "from": 10,
+            "to": 20,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file",
+            "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+            "https://cloudinary.com/documentation/upload_images"
+          ],
+          "projectHash": "8991210fcae04174c40dd3f6509d16f045adac3a39fa067857e6d5843760a1d7",
+          "checkpointHash": "094f28751bedee9457737f58d9d9e48fb1a53023984f3b4ea5d75974c33fabfc"
+        },
+        {
+          "id": "testing-debugging",
+          "topics": 5,
+          "topicsHash": "53770447d230fb16c57dfc08ec95a65bb1ed54d64cccc78c8c9df21e00a93cee",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "Status codes you check in tests"
+            }
+          ],
+          "resources": [
+            "https://testing-library.com/docs/react-testing-library/intro/",
+            "https://vitest.dev/guide/",
+            "https://learning.postman.com/docs/getting-started/overview/"
+          ],
+          "projectHash": "bec3519dfa8452ccd7587ff4b4e4ef2f4b245575c86acb539c6be767b664b229",
+          "checkpointHash": "80ffc48dbe25de843353013e77d7159d95d7cc78ad96e598dd43e23d7f7e90a0"
+        },
+        {
+          "id": "security-performance",
+          "topics": 5,
+          "topicsHash": "ac107896f3c06ad7aaf13ac3cbd44a32fc662ef446820b13825694af58dc60e4",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-devices-routing-security",
+              "label": "Common attacks"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-system-design-concepts",
+              "label": "Load balancers, proxies and CDN"
+            }
+          ],
+          "resources": [
+            "https://owasp.org/www-project-top-ten/",
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+            "https://web.dev/articles/vitals"
+          ],
+          "projectHash": "b1742fddf620ed4c1fcf144d80b723f7440a833cc55dfc1902f5d3607f854cde",
+          "checkpointHash": "6a7773cfd18b0d7a0c7806fb71cb7e1498db0a21cb51b58f8fc7d56bc14f956d"
+        },
+        {
+          "id": "deployment-scaling",
+          "topics": 6,
+          "topicsHash": "642b7522579727df00f3da0ea54ba5873ce27e2e7a4cb811b2ef16841cf38b71",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-system-design-concepts",
+              "label": "Load balancers, proxies and CDN"
+            }
+          ],
+          "resources": [
+            "https://render.com/docs/your-first-deploy",
+            "https://vercel.com/docs",
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+          ],
+          "projectHash": "6170d10f392ce07ea7054712abf6c5690c3583ffcc98834e3ff569345d3ed091",
+          "checkpointHash": "55d0f181c9bc7612cb5e0e893262926056124f61da49a9f19660d9b08dc684f6"
+        }
+      ]
+    },
+    {
+      "slug": "android",
+      "numericAlias": "/roadmaps/3",
+      "duration": "5–6 months",
+      "steps": [
+        {
+          "id": "kotlin-basics",
+          "topics": 6,
+          "topicsHash": "6c6aa40f841d6bbc8011fce49287dea51e2bdb761ee6b0936590736966146e4a",
+          "estimate": {
+            "text": "30 to 50 hours",
+            "from": 30,
+            "to": 50,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "oops:oops-basics",
+              "label": "OOP basics"
+            }
+          ],
+          "resources": [
+            "https://kotlinlang.org/docs/kotlin-tour-welcome.html",
+            "https://kotlinlang.org/docs/coroutines-guide.html"
+          ],
+          "projectHash": "278794b520b21c8087e3a8f333f00b9c5f465d867b90e81fa9744d0c2c743996",
+          "checkpointHash": "3b5fb212f5e34816d7c6c42cfe57fa8cf8e1d9d907f5c6c8bf105a9d0ab5781d"
+        },
+        {
+          "id": "android-fundamentals",
+          "topics": 6,
+          "topicsHash": "f69f88591bfd6a57a78cafdf4d56af3ebf45d964aa9d4f18e9530b3087751417",
+          "estimate": {
+            "text": "50 to 80 hours",
+            "from": 50,
+            "to": 80,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://developer.android.com/courses/android-basics-compose/course",
+            "https://developer.android.com/guide/components/activities/activity-lifecycle",
+            "https://developer.android.com/guide"
+          ],
+          "projectHash": "39ac9ad65a4ded40f2d434dab886aafc78efbcc2bcf2af67d20291f98b9b7685",
+          "checkpointHash": "93ab3bd133ed8a57a136f283bbe1cc7a5bf1714db607112c1b1e710a23a750d6"
+        },
+        {
+          "id": "modern-ui-with-compose",
+          "topics": 5,
+          "topicsHash": "d3fb16a8746d39145bf638220e526e4eda5ec2fddb0bf90a61bc39296075828b",
+          "estimate": {
+            "text": "30 to 45 hours",
+            "from": 30,
+            "to": 45,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://developer.android.com/develop/ui/compose/documentation",
+            "https://developer.android.com/develop/ui/compose/state",
+            "https://developer.android.com/develop/ui/compose/navigation"
+          ],
+          "projectHash": "2322a0297b367151fb22db31a71fbbef28ab6f743d3b3ae04d209a67acab1343",
+          "checkpointHash": "764b224d6f5679b0db247e6b30a9d4d3354062d5aa16f82d1aa81842350ffd04"
+        },
+        {
+          "id": "data-storage",
+          "topics": 5,
+          "topicsHash": "463a7dd617955a498f437410e7b0eade9c7534606aaa600e2a7b73036698bcd4",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-sql",
+              "label": "SQL"
+            },
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-keys-constraints",
+              "label": "Keys and constraints"
+            }
+          ],
+          "resources": [
+            "https://developer.android.com/training/data-storage/room",
+            "https://developer.android.com/topic/libraries/architecture/datastore",
+            "https://developer.android.com/training/data-storage"
+          ],
+          "projectHash": "f94ae1d1ff0fb9d2d4cdc077557f0ccc05de09e71709a091dea88f920b6bc1c9",
+          "checkpointHash": "05b06bd611bea3f94846f195384835898d31160ddc1a45d0b6009afd49aa0a87"
+        },
+        {
+          "id": "networking-api-calls",
+          "topics": 6,
+          "topicsHash": "791b477203e012f3692ea8c35ecdd8127889466348dd31704a2cce97d8c458a7",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTP methods and status codes"
+            }
+          ],
+          "resources": [
+            "https://developer.android.com/training/basics/network-ops/connecting",
+            "https://developer.android.com/courses/android-basics-compose/course"
+          ],
+          "projectHash": "9958a0a8af944c266b7c0543cc314c32e1dea72576d2abeadf0c04d83b51ddc3",
+          "checkpointHash": "d2c19010dcaa4cd8e2fa2ec0f5686d6b66577974f823f46fd3e27ba0fcccf0b1"
+        },
+        {
+          "id": "firebase-services",
+          "topics": 6,
+          "topicsHash": "5ddde66ec941a1b76ff3b030d001b66d367929a9bfb0c44ef53f85b3dfe5678b",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://firebase.google.com/docs/android/setup",
+            "https://firebase.google.com/docs/auth",
+            "https://firebase.google.com/docs/firestore"
+          ],
+          "projectHash": "7310531ea9d484e3239e4d9295392c6095926bce5ebe4b96bba5533223817845",
+          "checkpointHash": "28d5042225903a49890f4dd93ab11a8ae51f2971a978742f5f017879ab0d1efb"
+        },
+        {
+          "id": "testing-debugging",
+          "topics": 5,
+          "topicsHash": "7fd2b7b4dc7fedf5d2ae0b164a11c24d219f9c06aee0c5e8f4648e17f48e1d80",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://developer.android.com/training/testing",
+            "https://developer.android.com/studio/debug/logcat",
+            "https://firebase.google.com/docs/crashlytics/get-started?platform=android"
+          ],
+          "projectHash": "f67811f8f31b95c96068ca363646af435485c8c508e675e57ebc48ea6e407a8a",
+          "checkpointHash": "d912f5704a3838f15adf7a50b0f9bc2194063d1eb21f2a98ee1e6b19800464ea"
+        },
+        {
+          "id": "publishing",
+          "topics": 6,
+          "topicsHash": "68f97f98aeec28c417c7652a562cfda7e9c099556454385ec86d49dbd8bb6a8f",
+          "estimate": {
+            "text": "10 to 20 hours",
+            "from": 10,
+            "to": 20,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://developer.android.com/distribute",
+            "https://developer.android.com/studio/publish/app-signing",
+            "https://support.google.com/googleplay/android-developer/answer/14151465?hl=en&ref_topic=7072031"
+          ],
+          "projectHash": "ed1b45d9b833b426f3c762e547321f3f489475901e1f4a40af3fb1727d73c2d3",
+          "checkpointHash": "d0273508acd7b689cf1125cad78fd3406d877e633fb9aed5d8dff1a48eda6507"
+        }
+      ]
+    },
+    {
+      "slug": "data-analytics",
+      "numericAlias": "/roadmaps/4",
+      "duration": "4–6 months",
+      "steps": [
+        {
+          "id": "data-fundamentals",
+          "topics": 5,
+          "topicsHash": "2c6c73655bd9f62b864b9915b4a8f485548d708bad58b9c7db59adcd991c0e42",
+          "estimate": {
+            "text": "10 to 15 hours",
+            "from": 10,
+            "to": 15,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-introduction",
+              "label": "Databases"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Data_analysis",
+            "https://www.openintro.org/book/os/"
+          ],
+          "projectHash": "1859443d2abba84310414de6534444c5fd28d565d0888fbe117ba8d4e20cc7a5",
+          "checkpointHash": "6c6bd3a5b0a35b4bf3bc197fa03c9ebae046ef30b314d329912bc654dd3b5660"
+        },
+        {
+          "id": "spreadsheet-skills-excel",
+          "topics": 7,
+          "topicsHash": "d6a3d2cb26646a1332b086c3474b01a5dab9136b78f09dafc9327e22a3c2e5a6",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://support.microsoft.com/en-us/excel",
+            "https://support.google.com/docs/answer/6000292"
+          ],
+          "projectHash": "4cba9081b9005cdc07932827929692ff4135a87b756e962f016c386a9c5673bc",
+          "checkpointHash": "4bebe58c9856739f0c3ba0101c65b493a36e79fd4f90d386917944bcf74fcf67"
+        },
+        {
+          "id": "python-for-data-analytics",
+          "topics": 8,
+          "topicsHash": "1413b48694fccc51830ed3ce7e1e59b1882d6173b07eeb3aa8562bd75bbb8639",
+          "estimate": {
+            "text": "40 to 60 hours",
+            "from": 40,
+            "to": 60,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://docs.python.org/3/tutorial/index.html",
+            "https://numpy.org/doc/stable/user/absolute_beginners.html",
+            "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+          ],
+          "projectHash": "067183d53fa2992d94de44bd88b00240331a073109e3ffce4e323e8ba86e2e40",
+          "checkpointHash": "3ff6101ab9e64f92ebb350b423fdc89eef0517b05d84a0091788883df24b02e5"
+        },
+        {
+          "id": "data-cleaning-preprocessing",
+          "topics": 6,
+          "topicsHash": "4760ff51852c62ac882df7a7dc8d3c897f6a22643f2e969d9925cfbaf5b8f126",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+            "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+          ],
+          "projectHash": "0da26c408dca5c5f603b38dfe28df07703bb098bcadadc7b0e6b5b790e4daf46",
+          "checkpointHash": "d9a1db0704a57af935e4e259cfdc4aa70132185975ecae10a9de5e9cd5bf297c"
+        },
+        {
+          "id": "statistics-probability",
+          "topics": 7,
+          "topicsHash": "d800fd0099cc18294643a85407024f3345c04c64967cfd3083a3fe2faf1f0536",
+          "estimate": {
+            "text": "40 to 60 hours",
+            "from": 40,
+            "to": 60,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://www.openintro.org/book/os/",
+            "https://greenteapress.com/wp/think-stats-2e/"
+          ],
+          "projectHash": "8a247f83aabd1c7c155d4bd7cf9acee537e7c5e92993fa24b4c64c3ea8fc5285",
+          "checkpointHash": "c220e07189eecf7b6e586a686fa52c22325cfb4aed8a04dbff8ed7175e0c5ef8"
+        },
+        {
+          "id": "data-visualization",
+          "topics": 6,
+          "topicsHash": "878bf651e362674c60c2fac146b90765cb0f9cab5d553b11ad870bc483efff09",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://matplotlib.org/stable/users/explain/quick_start.html",
+            "https://seaborn.pydata.org/tutorial.html",
+            "https://plotly.com/python/"
+          ],
+          "projectHash": "049b02eb782a9626431fb0e719775487339ded9c45d3969b8455f8941f1027dd",
+          "checkpointHash": "afaa42fde5a096cf369e26c02a9c734abd900e51ddd7545e0d812ce0810dfd29"
+        },
+        {
+          "id": "sql-databases",
+          "topics": 6,
+          "topicsHash": "3b3b511a292690d56dd13bbef1303f8b2f272035701d6bd6e7b4a66a3954a393",
+          "estimate": {
+            "text": "25 to 40 hours",
+            "from": 25,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-sql",
+              "label": "SQL"
+            },
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-keys-constraints",
+              "label": "Keys and constraints"
+            },
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-normalization",
+              "label": "Normalization"
+            }
+          ],
+          "resources": [
+            "https://www.postgresql.org/docs/current/tutorial.html",
+            "https://sqlzoo.net/"
+          ],
+          "projectHash": "5b75ed9949367bec9a73017dede2562874c49fc6b507c9cbc99ca79054b3e5e1",
+          "checkpointHash": "0508976408e673fdf9b1a61ade3f6da1fc1b29eee5fef2903cf7540aab215b66"
+        },
+        {
+          "id": "business-analytics",
+          "topics": 5,
+          "topicsHash": "4ad0c4ab2b1899bcd12bd146d4180bf75d0f7ff55b69634a3a166b8e9eb2335f",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://docs.cloud.google.com/looker/docs/studio",
+            "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview",
+            "https://en.wikipedia.org/wiki/Performance_indicator"
+          ],
+          "projectHash": "3f01a258485cc94a93d0a9e106c4770f395f9d3c787888c476c0989896de7052",
+          "checkpointHash": "ad5260a0ff75263c598aff6aebfb9c619b74a929393e3ecb2b50d415729b2553"
+        },
+        {
+          "id": "capstone-portfolio",
+          "topics": 6,
+          "topicsHash": "eabcfe1a2986cda20f088f424abd98ae2c274822aaf0c47e816a78710841ca91",
+          "estimate": {
+            "text": "25 to 40 hours",
+            "from": 25,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://www.kaggle.com/datasets",
+            "https://github.com/public-apis/public-apis"
+          ],
+          "projectHash": "cb055287283f4074faea23c801d9b72f917ebf4d9d1fb555b4ff35bd2e356936",
+          "checkpointHash": "49eff2a24dd0c020ba857d16bcc2c2d2abbfd02d3ed91f2fb3639afd3b432097"
+        }
+      ]
+    },
+    {
+      "slug": "machine-learning",
+      "numericAlias": "/roadmaps/5",
+      "duration": "5–7 months",
+      "steps": [
+        {
+          "id": "python-basics",
+          "topics": 8,
+          "topicsHash": "30a387ff09a493003f9ee031b740dffed5b55de2b01aa78dca81c520d86534a5",
+          "estimate": {
+            "text": "30 to 45 hours",
+            "from": 30,
+            "to": 45,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "oops:oops-basics",
+              "label": "OOP basics"
+            }
+          ],
+          "resources": [
+            "https://docs.python.org/3/tutorial/index.html",
+            "https://www.py4e.com/",
+            "https://automatetheboringstuff.com/"
+          ],
+          "projectHash": "00738f46935e57714303e26ab20e30064f7597522fec6e47b841dd6aec5b9235",
+          "checkpointHash": "bc59ce8b23113817d53172e19450e68e3fb76e264c286935d072b84f24d8fb3e"
+        },
+        {
+          "id": "data-handling",
+          "topics": 8,
+          "topicsHash": "e3d2246c02865d4247fa4c9093c76cf38be51168a606baa025acec79ba246e03",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://numpy.org/doc/stable/user/absolute_beginners.html",
+            "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+          ],
+          "projectHash": "eaebba3caa39167136e7f550f19c64b66fc8b1c9025cb2496f01b3f117237319",
+          "checkpointHash": "0aead0c7fcc0a3bb32fb94ecd65ca7315a0bb96787e640898d47901755011c5a"
+        },
+        {
+          "id": "eda-visualization",
+          "topics": 6,
+          "topicsHash": "d1dc79ab0b905ce3d8e6095b2f42a6dc095673b940444404e752dcdb09190829",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://seaborn.pydata.org/tutorial.html",
+            "https://plotly.com/python/"
+          ],
+          "projectHash": "e5d0b6fdaadf64bf02729e087de380630177f1680cd78a563fb24eef15a2add0",
+          "checkpointHash": "3e573d3f94e764a9fe7f8cc8ca1cdbe1c04e3e1510bc63924a94cbc383c6201d"
+        },
+        {
+          "id": "ml-algorithms",
+          "topics": 8,
+          "topicsHash": "3ffba8de1316cffc606c2662e95706883482ad76f015148cd0f1d68f9f320be5",
+          "estimate": {
+            "text": "50 to 80 hours",
+            "from": 50,
+            "to": 80,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://scikit-learn.org/stable/user_guide.html",
+            "https://developers.google.com/machine-learning/crash-course",
+            "https://scikit-learn.org/stable/modules/clustering.html"
+          ],
+          "projectHash": "fd69011f49d019883ed1c94a8ad7b4aaec9c60b01058508ee57c426eed850147",
+          "checkpointHash": "2a4a91a1cdf1321e24d1cf476271fa751e08570c7e7c8542251f595c4f240fc8"
+        },
+        {
+          "id": "model-evaluation",
+          "topics": 6,
+          "topicsHash": "d2278d2892502d137cdd5e4ca183844b811981beb91045a11400e761aed8a943",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://scikit-learn.org/stable/modules/model_evaluation.html",
+            "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+            "https://scikit-learn.org/stable/modules/grid_search.html"
+          ],
+          "projectHash": "8676515de56d1e9a28cee3c6736ac649e404412ea1778a86c532da9a0d75c89e",
+          "checkpointHash": "1164e905801a24382dbd41b3a4588cc0f44e7df70c99e71905e50d77e1feb8d6"
+        },
+        {
+          "id": "deep-learning",
+          "topics": 6,
+          "topicsHash": "86bc6e53a56d2c897472a376c0fd7107e51d31f8d82a938906235915f61bd938",
+          "estimate": {
+            "text": "50 to 80 hours",
+            "from": 50,
+            "to": 80,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+            "https://developers.google.com/machine-learning/crash-course"
+          ],
+          "projectHash": "28f1c2f351f53eb0e38df3fc47d2cfee2db1d23095dbc9892a6c7cff702300dd",
+          "checkpointHash": "b4bfde36fb92050f76f32e5def33cc8205cf773a4e59fd9920925f85cf39adbc"
+        },
+        {
+          "id": "deployment",
+          "topics": 5,
+          "topicsHash": "b7e39cbba30965838e82e0a98b3d7bfaf8963cf1be37fe776dcb86b46bd919ec",
+          "estimate": {
+            "text": "30 to 45 hours",
+            "from": 30,
+            "to": 45,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTP methods and status codes"
+            }
+          ],
+          "resources": [
+            "https://fastapi.tiangolo.com/tutorial/",
+            "https://docs.docker.com/get-started/overview/",
+            "https://huggingface.co/docs/hub/spaces-overview"
+          ],
+          "projectHash": "16e8a05af83383c2bb1f8c1a7427faea68679179a2bd223b6fb499e6b60a6bd0",
+          "checkpointHash": "dccce435708d7e1d2d5261500aed4b645ce72c60f4629f73d4faf57c4ee37ce6"
+        },
+        {
+          "id": "monitoring-optimization",
+          "topics": 5,
+          "topicsHash": "3058545be2dbb5a715e05fde88a61568c952354cf385f534f3cd11770bedb7cd",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://mlflow.org/docs/latest/index.html",
+            "https://www.evidentlyai.com/ml-in-production/data-drift"
+          ],
+          "projectHash": "2c64ba5e964a862cc9b2c0df3f80b9cdbc39fab2be17f00fa0a09224699070d5",
+          "checkpointHash": "e3ff81df985e488fa2d74aba6b741fa30d2b19fb6e01a1f9c9b2f281d1dbb4b6"
+        },
+        {
+          "id": "capstone-project",
+          "topics": 6,
+          "topicsHash": "62d909309603893cf35805be0cf51990e25181f584c5438c858aaab1b15295cc",
+          "estimate": {
+            "text": "40 to 60 hours",
+            "from": 40,
+            "to": 60,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://www.kaggle.com/competitions",
+            "https://huggingface.co/docs/hub/spaces-overview"
+          ],
+          "projectHash": "12eb8e3110a32de6bb03bc43f14faf9250ca2b9b89403677a61b9d726e48e12a",
+          "checkpointHash": "7f2d1349971ca8cc149bc16c9db0d1eca936f096b87a19cf2f5a5b677cab72bb"
+        }
+      ]
+    },
+    {
+      "slug": "dsa",
+      "numericAlias": "/roadmaps/6",
+      "duration": "5–8 months",
+      "steps": [
+        {
+          "id": "big-o-arrays-hashing",
+          "topics": 8,
+          "topicsHash": "e8242904dfca5e02032fbcb05082996a5e24fe246540ad4831d831b8b8c8ba1e",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:arrays-hashing",
+              "label": "NeetCode 150: Arrays and hashing"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:arrays-hashing",
+              "label": "Blind 75: Arrays and hashing"
+            },
+            {
+              "kind": "sheet",
+              "target": "love-babbar:array",
+              "label": "Love Babbar: Array"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:arrays",
+              "label": "Striver A2Z: Arrays"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Big_O_notation",
+            "https://en.wikipedia.org/wiki/Hash_table",
+            "https://docs.python.org/3/builtins/time-complexity.html"
+          ],
+          "projectHash": "cb3f0b9fde8a842d064d5bc7e0bd826df00210ca4d7150c8e89546e421d3e21c",
+          "checkpointHash": "50e0c23d083b128eb565ed2ad0be8a463dbfd4be1a58319ff22f769f74315b81"
+        },
+        {
+          "id": "two-pointers-sliding-window",
+          "topics": 6,
+          "topicsHash": "882dedad266b89e802e4ec79413da3249c075511cf0f5e075976d667a35dd20d",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:two-pointers",
+              "label": "NeetCode 150: Two pointers"
+            },
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:sliding-window",
+              "label": "NeetCode 150: Sliding window"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:two-pointers",
+              "label": "Blind 75: Two pointers"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:sliding-window",
+              "label": "Blind 75: Sliding window"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:sliding-window-and-2-pointer",
+              "label": "Striver A2Z: Sliding window and two pointers"
+            }
+          ],
+          "resources": [
+            "https://cp-algorithms.com/data_structures/stack_queue_modification.html",
+            "https://docs.python.org/3/library/collections.html"
+          ],
+          "projectHash": "b6071ef8446432cc9217ff589279936462e8b456c19e55739653f331694511b5",
+          "checkpointHash": "416640e1654570bda7b9a6b67e8a05367999a17ba47fcde758f4ae2ec5272b35"
+        },
+        {
+          "id": "sorting-binary-search",
+          "topics": 7,
+          "topicsHash": "a8358e1db95c71092d47f5236d00f419d9d8fc92996c6ccdb4a73e9ac570e3cb",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:binary-search",
+              "label": "NeetCode 150: Binary search"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:binary-search",
+              "label": "Blind 75: Binary search"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:binary-search",
+              "label": "Striver A2Z: Binary search"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:sorting",
+              "label": "Striver A2Z: Sorting"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Sorting_algorithm",
+            "https://en.wikipedia.org/wiki/Binary_search",
+            "https://docs.python.org/3/library/bisect.html"
+          ],
+          "projectHash": "2458f41068b474e9e9bab318c43a7d6f0efb8d5a188ae90aa733c9bb0210a30c",
+          "checkpointHash": "fac940ae9d31950d08afed7ad03d054c7d5b549b6d8c36d4f569e7d7e1acf41f"
+        },
+        {
+          "id": "linked-lists-stacks-queues",
+          "topics": 8,
+          "topicsHash": "87f88da39e1ec2263edd9c8bc8086ba305746d4a2e210f76e7e31971ccecad0a",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:linked-list",
+              "label": "NeetCode 150: Linked list"
+            },
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:stack",
+              "label": "NeetCode 150: Stack"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:linked-list",
+              "label": "Blind 75: Linked list"
+            },
+            {
+              "kind": "sheet",
+              "target": "love-babbar:linked-list",
+              "label": "Love Babbar: Linked list"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:stack-and-queues",
+              "label": "Striver A2Z: Stacks and queues"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Linked_list",
+            "https://docs.python.org/3/library/collections.html",
+            "https://cp-algorithms.com/data_structures/stack_queue_modification.html"
+          ],
+          "projectHash": "c8b596fde69b6ce99c700349ae5aa91350e565be3e602a21f9d3df596e434fcf",
+          "checkpointHash": "731ba25d1ca0e8e84beede752116fedfd1af688619e1350bdc3db3131f5eff00"
+        },
+        {
+          "id": "recursion-backtracking",
+          "topics": 5,
+          "topicsHash": "f82d3d6ddf5fef442da5bd80623bbf35d5233f1bf23c47d7511214286acc56bb",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:backtracking",
+              "label": "NeetCode 150: Backtracking"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:backtracking",
+              "label": "Blind 75: Backtracking"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:recursion",
+              "label": "Striver A2Z: Recursion"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-sde:recursion-and-backtracking",
+              "label": "Striver SDE: Recursion and backtracking"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Backtracking",
+            "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+          ],
+          "projectHash": "215d6356b4adad1032c5dcffddcc790ec6f1b9702ef5613cb1f5cc0e12928946",
+          "checkpointHash": "b4a29de6a9a2567420ddddb7602955e63bfa93fa732c1e6dbd9bbcb4c4a86a02"
+        },
+        {
+          "id": "trees-bst",
+          "topics": 8,
+          "topicsHash": "d2141017c9583948e29d0919aa22b626ac358cfa81b3ff2f11cfc92308e8fc02",
+          "estimate": {
+            "text": "25 to 40 hours",
+            "from": 25,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:trees",
+              "label": "NeetCode 150: Trees"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:trees",
+              "label": "Blind 75: Trees"
+            },
+            {
+              "kind": "sheet",
+              "target": "love-babbar:binary-tree",
+              "label": "Love Babbar: Binary tree"
+            },
+            {
+              "kind": "sheet",
+              "target": "love-babbar:binary-search-tree",
+              "label": "Love Babbar: Binary search tree"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:binary-trees",
+              "label": "Striver A2Z: Binary trees"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:binary-search-trees",
+              "label": "Striver A2Z: Binary search trees"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Tree_traversal",
+            "https://en.wikipedia.org/wiki/Binary_search_tree",
+            "https://algs4.cs.princeton.edu/home/"
+          ],
+          "projectHash": "ee8ca5081a2b72a16209f802759f6ff4b78eed3a0162fb90aee0b5966374c8bc",
+          "checkpointHash": "e42b4a590be6240970ae1b065c093a1a7c3eac1291be4d5c4f4316864623d2fc"
+        },
+        {
+          "id": "heaps-tries",
+          "topics": 8,
+          "topicsHash": "5cb81ac4d4095ffd93bfc8656ad27a12e8c0f1354d383902e782260e13c6c65a",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:heap-priority-queue",
+              "label": "NeetCode 150: Heap and priority queue"
+            },
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:trie",
+              "label": "NeetCode 150: Trie"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:heap-priority-queue",
+              "label": "Blind 75: Heap and priority queue"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:trie",
+              "label": "Blind 75: Trie"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:heaps",
+              "label": "Striver A2Z: Heaps"
+            },
+            {
+              "kind": "sheet",
+              "target": "love-babbar:trie",
+              "label": "Love Babbar: Trie"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Binary_heap",
+            "https://docs.python.org/3/library/heapq.html",
+            "https://en.wikipedia.org/wiki/Trie"
+          ],
+          "projectHash": "37323bf4feed530981bd2f7195009ca1d56066cc5ff0172b4e3c3c817f4903a5",
+          "checkpointHash": "56f9c82b7e38566cf4d441afb8f5982579d131d1c926121885ba2cbe9a350b7e"
+        },
+        {
+          "id": "graphs-traversal",
+          "topics": 7,
+          "topicsHash": "3201293524a6f8a7714df23c7b70b62611ccb83cf9f9b932c0d78bb95452557c",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:graph",
+              "label": "NeetCode 150: Graph"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:graph",
+              "label": "Blind 75: Graph"
+            },
+            {
+              "kind": "sheet",
+              "target": "love-babbar:graph",
+              "label": "Love Babbar: Graph"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:graph",
+              "label": "Striver A2Z: Graphs"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Breadth-first_search",
+            "https://en.wikipedia.org/wiki/Depth-first_search",
+            "https://en.wikipedia.org/wiki/Topological_sorting"
+          ],
+          "projectHash": "5ab636845323810bc23348873067aa35898c1112a3de6475c1ac6e5d330a349b",
+          "checkpointHash": "45098b72c8042427a50d402053c2f5fe23f373c88d5dc8f154a7985ac002fcd0"
+        },
+        {
+          "id": "graphs-shortest-paths-mst",
+          "topics": 7,
+          "topicsHash": "d1415b584e0988ee43194d306e816f59d06b82aff903c197cee60b981d5820a8",
+          "estimate": {
+            "text": "30 to 45 hours",
+            "from": 30,
+            "to": 45,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:advanced-graphs",
+              "label": "NeetCode 150: Advanced graphs"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:graph",
+              "label": "Striver A2Z: Graphs"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-sde:graphs",
+              "label": "Striver SDE: Graphs"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm",
+            "https://en.wikipedia.org/wiki/Disjoint-set_data_structure",
+            "https://en.wikipedia.org/wiki/Kruskal%27s_algorithm"
+          ],
+          "projectHash": "8baef3c689e89d99d7747bba25b5bd41823df755d0abcd4f54991c573c9e5e83",
+          "checkpointHash": "53e3ea8c40bf72243ebc54df7a851a88aec913142e6785f2ab499bffff35b32f"
+        },
+        {
+          "id": "greedy-intervals",
+          "topics": 6,
+          "topicsHash": "e0613fe80c00f7e0bf53620d1bb0fc8eaa38b6afe3a4e4f6d9b2918c5898e9c4",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:greedy",
+              "label": "NeetCode 150: Greedy"
+            },
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:intervals",
+              "label": "NeetCode 150: Intervals"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:greedy",
+              "label": "Blind 75: Greedy"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:intervals",
+              "label": "Blind 75: Intervals"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:greedy-algorithms",
+              "label": "Striver A2Z: Greedy algorithms"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Greedy_algorithm",
+            "https://en.wikipedia.org/wiki/Interval_scheduling"
+          ],
+          "projectHash": "e8ab24ee5c259b891ebd7fae288a0bca918e1701c1f54d4534b8f657a9b9d69d",
+          "checkpointHash": "ae71cef207db2310d11f3bb8a75853eaccaf6d642545cad3e45d9b0510101b08"
+        },
+        {
+          "id": "dynamic-programming",
+          "topics": 8,
+          "topicsHash": "9df00d33d0259fee7372f25e363e282f872d4ebd511923e185f4c345f7a1e638",
+          "estimate": {
+            "text": "40 to 60 hours",
+            "from": 40,
+            "to": 60,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:1d-dynamic-programming",
+              "label": "NeetCode 150: 1D dynamic programming"
+            },
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:2d-dynamic-programming",
+              "label": "NeetCode 150: 2D dynamic programming"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:dynamic-programming",
+              "label": "Blind 75: Dynamic programming"
+            },
+            {
+              "kind": "sheet",
+              "target": "love-babbar:dynamic-programming",
+              "label": "Love Babbar: Dynamic programming"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:dynamic-programming",
+              "label": "Striver A2Z: Dynamic programming"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Dynamic_programming",
+            "https://en.wikipedia.org/wiki/Memoization",
+            "https://en.wikipedia.org/wiki/Knapsack_problem"
+          ],
+          "projectHash": "7dfb08b6b7a7b2811d190edfb3369160b3ae32299f49df53ea2582d5c8ab4ebf",
+          "checkpointHash": "bca4dbc4249fe872b9ce71f8d2ae79d397aa22abdfd15d39f7979e95a921c338"
+        },
+        {
+          "id": "bit-manipulation-math",
+          "topics": 6,
+          "topicsHash": "6912993a9b5d2e9c724cc4c61a7b0b6ec2ec498c5320f4d096467f60180e0378",
+          "estimate": {
+            "text": "10 to 20 hours",
+            "from": 10,
+            "to": 20,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:bit-manipulation",
+              "label": "NeetCode 150: Bit manipulation"
+            },
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:math-geometry",
+              "label": "NeetCode 150: Math and geometry (matrices, powers, digits)"
+            },
+            {
+              "kind": "sheet",
+              "target": "blind-75:bit-manipulation",
+              "label": "Blind 75: Bit manipulation"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:bit-manipulation",
+              "label": "Striver A2Z: Bit manipulation"
+            }
+          ],
+          "resources": [
+            "https://en.wikipedia.org/wiki/Bit_manipulation",
+            "https://visualgo.net/en"
+          ],
+          "projectHash": "52152692313dcecfe22f64cf2a65fcfecc7e7f6da140fcfaa17a15026020a666",
+          "checkpointHash": "fa493464b1bb9597782b07845735c4a264c22e5bf89a7b7e448bcce510173e83"
+        },
+        {
+          "id": "interview-practice",
+          "topics": 7,
+          "topicsHash": "dbe8009d2c47e1ac304d07ca1e32eeaf35d418a28c86f22423179f6b77a1d9df",
+          "estimate": {
+            "text": "40 to 80 hours",
+            "from": 40,
+            "to": 80,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "blind-75:arrays-hashing",
+              "label": "Blind 75: start with arrays and hashing"
+            },
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:trees",
+              "label": "NeetCode 150: Trees"
+            },
+            {
+              "kind": "sheet",
+              "target": "striver-a2z:graph",
+              "label": "Striver A2Z: Graphs"
+            }
+          ],
+          "resources": [
+            "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+            "https://algs4.cs.princeton.edu/home/",
+            "https://visualgo.net/en"
+          ],
+          "projectHash": "7f032a2103659239716bcad73512d8aca5ddb40327b58b1e8c03225e802df34e",
+          "checkpointHash": "a1c127c430edeeb786a97c6a959bae0c93a29a8a33cf4f7376d3b84dfca6042f"
+        }
+      ]
+    },
+    {
+      "slug": "java-spring",
+      "numericAlias": "/roadmaps/7",
+      "duration": "5–7 months",
+      "steps": [
+        {
+          "id": "java-language-basics",
+          "topics": 7,
+          "topicsHash": "7e9a2fe92a0c25026c07dd83a69600bcac1b622ca4a43929511d1b01c3dd54ab",
+          "estimate": {
+            "text": "40 to 60 hours",
+            "from": 40,
+            "to": 60,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "oops:oops-basics",
+              "label": "OOP basics"
+            },
+            {
+              "kind": "notes",
+              "target": "oops:oops-pillars",
+              "label": "The four pillars of OOP"
+            }
+          ],
+          "resources": [
+            "https://dev.java/learn/",
+            "https://docs.oracle.com/javase/tutorial/java/index.html"
+          ],
+          "projectHash": "16434c62cc298b7b599b43642f4c6b6a7e8b75437ea2eb3e5ee6d4ca3753e3b1",
+          "checkpointHash": "9151a332a4b6b919e582f0ae8827b05cbcd6836b58edef5e4b5f1c3da89cb211"
+        },
+        {
+          "id": "java-collections-generics-exceptions",
+          "topics": 7,
+          "topicsHash": "8e994c6f3e8409fb6cd91fe82bd21c377193c59e14e7587c36756f4c16a4c1d4",
+          "estimate": {
+            "text": "30 to 45 hours",
+            "from": 30,
+            "to": 45,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "sheet",
+              "target": "neetcode-150:arrays-hashing",
+              "label": "NeetCode 150: Arrays and hashing"
+            }
+          ],
+          "resources": [
+            "https://docs.oracle.com/javase/tutorial/collections/index.html",
+            "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html",
+            "https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html"
+          ],
+          "projectHash": "bc74cdf23b92d524aef2aa223545f35eedfa77494860c6dae64e96ab70d1c748",
+          "checkpointHash": "b51772e61754d8f7ce606d616284bcded1f1a249ca49c9e8215a24901d335748"
+        },
+        {
+          "id": "java-concurrency-basics",
+          "topics": 7,
+          "topicsHash": "e2c87448cd4d192c63cab26ee47c26d1305f30193ef51477cc402754493d04d9",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "os:os-processes",
+              "label": "Processes"
+            },
+            {
+              "kind": "notes",
+              "target": "os:os-threads",
+              "label": "Threads and multithreading"
+            },
+            {
+              "kind": "notes",
+              "target": "os:os-synchronization",
+              "label": "Synchronization"
+            },
+            {
+              "kind": "notes",
+              "target": "os:os-deadlocks",
+              "label": "Deadlocks"
+            }
+          ],
+          "resources": [
+            "https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html",
+            "https://dev.java/learn/"
+          ],
+          "projectHash": "f836e03d163a64fe7459340e5fe455cf4e558f9dea1679ca1830aaf83dbf8f4f",
+          "checkpointHash": "d4106955d19993dd1f56584511634709a3074f39f520d4459e1973f6bd314a2e"
+        },
+        {
+          "id": "build-tools-junit",
+          "topics": 7,
+          "topicsHash": "5099101c985d426e9afe12b4e82d02f1fbe2d172f601ebc0f4985e4f6b05cf20",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://maven.apache.org/guides/getting-started/index.html",
+            "https://docs.junit.org/current/user-guide/"
+          ],
+          "projectHash": "54044855bbc6dec2eb68ceb027e62acaefc504ede2d639923fbf8cfb25cebae9",
+          "checkpointHash": "7dd94a04c75025e9b7ade92682f8f93c8e3cb4c7395be3e359a17cd56c1911f2"
+        },
+        {
+          "id": "spring-core-boot",
+          "topics": 7,
+          "topicsHash": "f480d5f2297302afd3cc4380987d111bf69a6b280ef23e22f719002b48ed2253",
+          "estimate": {
+            "text": "25 to 40 hours",
+            "from": 25,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://spring.io/projects/spring-boot",
+            "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html",
+            "https://docs.spring.io/spring-boot/index.html"
+          ],
+          "projectHash": "4aac459280bcddc2451046eb5e9566f0d06c7df5b514d67c064e0055f472f051",
+          "checkpointHash": "4cffb4f68b2ebf554bc42f25711c72c53de124746d82732c7541930ba39830d2"
+        },
+        {
+          "id": "spring-rest-api",
+          "topics": 7,
+          "topicsHash": "b53ac7ff5f9cbd16f97b1d3b2699d629f6289d7b0af06bbe74aa6dff52cb2f79",
+          "estimate": {
+            "text": "25 to 40 hours",
+            "from": 25,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTP methods and status codes"
+            }
+          ],
+          "resources": [
+            "https://spring.io/guides/gs/rest-service",
+            "https://docs.spring.io/spring-boot/reference/web/servlet.html"
+          ],
+          "projectHash": "ee2a60c1b2505d3aaaf6e1a6a7dfb568e47d0c4cd75a53772ee6f04e0d771914",
+          "checkpointHash": "081ba24b7586a8189c662f073ec3592968d3f0694437787286ce27a35fd70ae2"
+        },
+        {
+          "id": "spring-data-jpa",
+          "topics": 7,
+          "topicsHash": "1ce03a69f778ece5fc23543c285787d4178a2993787e9096f7f6797b988339b3",
+          "estimate": {
+            "text": "30 to 45 hours",
+            "from": 30,
+            "to": 45,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-sql",
+              "label": "SQL"
+            },
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-keys-constraints",
+              "label": "Keys and constraints"
+            },
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-transactions",
+              "label": "Transactions"
+            },
+            {
+              "kind": "notes",
+              "target": "dbms:dbms-indexing-file-organization",
+              "label": "Indexing"
+            }
+          ],
+          "resources": [
+            "https://spring.io/guides/gs/accessing-data-jpa",
+            "https://docs.spring.io/spring-data/jpa/reference/index.html",
+            "https://docs.spring.io/spring-boot/reference/data/sql.html"
+          ],
+          "projectHash": "c57893411bb5a3fd01f83b9aa33f6b126dcfea2791889acc0245231c3b582da6",
+          "checkpointHash": "378231bb6ce9b77e731fa9f79d65ca73525dc20cac667d61c8f087bd1019ac79"
+        },
+        {
+          "id": "spring-security",
+          "topics": 7,
+          "topicsHash": "443fce512b920b56d5a29bb52db7e361304bb07654aa80e75c2fb452ab7eab84",
+          "estimate": {
+            "text": "25 to 40 hours",
+            "from": 25,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "Cookies, HTTPS and TLS"
+            }
+          ],
+          "resources": [
+            "https://spring.io/guides/gs/securing-web",
+            "https://docs.spring.io/spring-security/reference/index.html"
+          ],
+          "projectHash": "0a8acc4c091835fb1b3f6d3e19778d58fd679f22b4237c287a9af4aca9a81957",
+          "checkpointHash": "307b71b4a7154d8c29b03fe83b8800b4094cbdbaa8344b9ac27666ffb23a97d3"
+        },
+        {
+          "id": "spring-testing-docker",
+          "topics": 7,
+          "topicsHash": "ddbc4f2622f76a0abdb38feeaab6eafc4cefdce3f33b6ac55d91e168e7df4139",
+          "estimate": {
+            "text": "30 to 45 hours",
+            "from": 30,
+            "to": 45,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://docs.spring.io/spring-boot/reference/testing/index.html",
+            "https://spring.io/guides/gs/spring-boot-docker"
+          ],
+          "projectHash": "789e0b71396cbe11a390051abf516394e2d92b336124f1d599bf009802508357",
+          "checkpointHash": "524b13e6a2d3851a89b179b509e1489b8d72e2b9d1f3c7c55873808cb8d2562a"
+        }
+      ]
+    },
+    {
+      "slug": "devops-cloud",
+      "numericAlias": "/roadmaps/8",
+      "duration": "5–7 months",
+      "steps": [
+        {
+          "id": "git-github",
+          "topics": 8,
+          "topicsHash": "71ed670813d23a4c44adddd720be6639e94565553aa07fa1d554d43b6e081b28",
+          "estimate": {
+            "text": "15 to 25 hours",
+            "from": 15,
+            "to": 25,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://git-scm.com/book/en/v2",
+            "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F",
+            "https://docs.github.com/en/get-started/start-your-journey/about-github-and-git"
+          ],
+          "projectHash": "8cb84a219e8304414bdd9d1204b4b26b40968776dde55712a1e1fd70da061128",
+          "checkpointHash": "936ef5a396021f295b3d534038d84b2fd66b1a32db830d0bea71aa2c3c576ce0"
+        },
+        {
+          "id": "linux-command-line",
+          "topics": 8,
+          "topicsHash": "28cb4b7607b607e62f914b0ef23966968612bc3ee5f2f7b5185fc8fc3976e113",
+          "estimate": {
+            "text": "25 to 40 hours",
+            "from": 25,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "os:os-processes",
+              "label": "Processes"
+            }
+          ],
+          "resources": [
+            "https://labex.io/linuxjourney",
+            "https://man7.org/linux/man-pages/"
+          ],
+          "projectHash": "4ee7d7b76e0fad5072388c5ba6832ce43e3b9a99c462c7cb7107b073d64bcd79",
+          "checkpointHash": "4818a8e74ddb9c16ba9699f6b08b7eca2b844651f50804a755136a21046b1700"
+        },
+        {
+          "id": "networking-for-devops",
+          "topics": 8,
+          "topicsHash": "a8e61b79f6fe119fb14416586577311d331b9b327c075d81c44f83962d3c3f62",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-ip-addressing",
+              "label": "IP addressing, NAT and DHCP"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-subnetting",
+              "label": "Subnetting"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-dns-email",
+              "label": "DNS"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-http-https-tls",
+              "label": "HTTP, HTTPS and TLS"
+            },
+            {
+              "kind": "notes",
+              "target": "cn:cn-system-design-concepts",
+              "label": "Load balancers, proxies and CDN"
+            }
+          ],
+          "resources": [
+            "https://labex.io/linuxjourney",
+            "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+          ],
+          "projectHash": "61f48563d3665a8166413bc3779565103dcfe3e48814e530275946fa416864a7",
+          "checkpointHash": "dbebc30f7c2bd7a688d794a384c212cca3b61c9419b2073866c87d17d2ecfd9f"
+        },
+        {
+          "id": "docker-containers",
+          "topics": 7,
+          "topicsHash": "cfa74b718f3d20cbbe8b9ed8117b95a2bd011440262d6ceb79682c9475682b1f",
+          "estimate": {
+            "text": "25 to 40 hours",
+            "from": 25,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [
+            {
+              "kind": "notes",
+              "target": "cn:cn-transport-layer",
+              "label": "Ports"
+            }
+          ],
+          "resources": [
+            "https://docs.docker.com/get-started/overview/",
+            "https://docs.docker.com/engine/containers/run/",
+            "https://docs.docker.com/compose/"
+          ],
+          "projectHash": "6ad9bf25b59fcf12e5831a6cb182363041360436fb8d3ec8f794d6a45199f40c",
+          "checkpointHash": "6a1251326a7c069fc85c8ea78a522a3ffbca4a4e866e20b09fa3df14806d0a65"
+        },
+        {
+          "id": "ci-cd-github-actions",
+          "topics": 8,
+          "topicsHash": "98c09bb8025b0595bf6c117698e37fd4fca93d1b30cd08ecb577c33185e5c99c",
+          "estimate": {
+            "text": "20 to 30 hours",
+            "from": 20,
+            "to": 30,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://docs.github.com/en/actions/get-started/understand-github-actions",
+            "https://docs.github.com/en/actions/writing-workflows/quickstart",
+            "https://docs.github.com/en/actions/tutorials/build-and-test-code"
+          ],
+          "projectHash": "3b1da7d519efdf124904408e31fc961a21b472fbe7a494dcf810729a2c4177af",
+          "checkpointHash": "6fab91fb00a4f462a7ff35ace8ce2d2a9e12753cdf7bc39127ec4fa065eeae30"
+        },
+        {
+          "id": "cloud-aws-basics",
+          "topics": 7,
+          "topicsHash": "fe671d04fab38a9eba9f06383a381435c19e9e186b304e07a1bfa330c29f5b8e",
+          "estimate": {
+            "text": "30 to 45 hours",
+            "from": 30,
+            "to": 45,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+            "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+          ],
+          "projectHash": "0b23aa58893f5147bf2b4ca04c56513f2a56d93f7ddfd963c51c21503ad27b63",
+          "checkpointHash": "76bb527abab1a0c8c75479db5e170957378d16bd2285452fa8b12642e5655731"
+        },
+        {
+          "id": "kubernetes-terraform",
+          "topics": 8,
+          "topicsHash": "eb5097568fc67f6162a8b0a86f429ba1792e0a60b48e94d34edeb2e463dbd499",
+          "estimate": {
+            "text": "50 to 80 hours",
+            "from": 50,
+            "to": 80,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://kubernetes.io/docs/concepts/overview/",
+            "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+            "https://developer.hashicorp.com/terraform/intro"
+          ],
+          "projectHash": "ce16519b9d760f33f148b04d62be4dcbaf1f1cf3c4f24c033c2b593ac9528c7e",
+          "checkpointHash": "242d63e4391caecd6e8ea6570db11e6ee177ae3e9a67dc6ac4f9818482ff5fe9"
+        },
+        {
+          "id": "monitoring-reliability",
+          "topics": 7,
+          "topicsHash": "23854674dbe811086a3d335778e6fc22ea85da0b08ad4b479ebe7038455dfe0d",
+          "estimate": {
+            "text": "25 to 40 hours",
+            "from": 25,
+            "to": 40,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://prometheus.io/docs/introduction/overview/",
+            "https://grafana.com/docs/grafana/latest/getting-started/",
+            "https://sre.google/sre-book/table-of-contents/"
+          ],
+          "projectHash": "cebbe28ca7a9e627dc42b4e8eef3bd6ffda37aedcc7bc25664791af0163010b6",
+          "checkpointHash": "a5059f62df27f198bc029871ee59a539cea9c96d38710d27a3a877d929c5e31b"
+        },
+        {
+          "id": "devops-capstone",
+          "topics": 7,
+          "topicsHash": "06ebb943a4473e497819ad39d598983f24e2429224feafc142dd00aaee9d8eae",
+          "estimate": {
+            "text": "40 to 70 hours",
+            "from": 40,
+            "to": 70,
+            "unit": "hours"
+          },
+          "practice": [],
+          "resources": [
+            "https://12factor.net/",
+            "https://sre.google/sre-book/table-of-contents/"
+          ],
+          "projectHash": "2919889e2b43456e3e372fead131172cbaec8ec09a3111f86df1d10658c1150c",
+          "checkpointHash": "66b833ae166531e84d4013d43144418cd5a654eb5580c56f76c2a41ac98d1dbc"
+        }
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "client/src/data/roadmaps.js": "1fffb8e045308fa4cced77b814a06733a58200c8f12465008e7c02002ad6419c",
+    "client/src/data/planChoices.json": "3fdae43d85f3779e4d15ac07f0809962e940cafcd43c6abccd550d9598523094",
+    "client/src/pages/roadmaps/RoadmapDetail.jsx": "4d75862fada63d736f75670189a122db07655d55dcdfc19cb4228738473d50dc",
+    "client/src/pages/roadmaps/roadmapLinks.js": "7eb708b2450e5265e0ab7b7e2dfde1478d8ec5a95a26b107cdfc318e94241920",
+    "client/src/app.routes.jsx": "0057f5b86635617a7c1d0678270a3ca50f4c1bb59a44050bc79571237b3c22ed",
+    "server/src/shared/content/roadmapCatalog.json": "f8a0f4764492900d0ca57f2c0f523afc00c080690ab104260e82ac5b803361f2",
+    "server/src/modules/plan/planCatalog.json": "a726676638bc5ec35527c76e22232cb7b721a804a740871802bc190cbefa7a13",
+    "server/src/modules/plan/roadmapMilestones.js": "58b73da053422ae659b60693ddd6875f5dcf32f5b6d923fc3319aa3f6016235c",
+    "server/src/modules/plan/planGenerator.js": "8fbf3a2ec417036c857337debc4c0acc3eb36b88df2374a011529be3d3c02115",
+    "server/src/modules/plan/planAdjust.js": "ea4f715749cb3900fa88f1a223b21a8afbd16a27f94f871eee598206af02a185",
+    "server/src/modules/plan/plan.model.js": "56424797e478d12652b2382a6c2ea82874a799114f3c9569e3c008a354515aef",
+    "server/src/modules/learning/topicCatalog.json": "063d93b54d6323e3a9d70378fc0ea151971b615dd70a8ced6d3353a7aab24337",
+    "server/src/modules/learning/skillCatalog.json": "0c14e20f01ae5eb476605895b125d432d60d850134cad1378bb651ea7f20d23b",
+    "server/src/modules/knowledge/knowledge-manifest.json": "a30ca506bbb1681d876d7773eb7aa8634f8b20f6a47171995030c07498f42030"
+  }
+}

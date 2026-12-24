@@ -4,10 +4,11 @@
 
 **Owner-approved build order: 8 → 7 → 5 → 6.** Start Roadmaps, then Career preparation, then return to SQL and LLD/machine coding. Phases 5 and 6 are deferred, not removed. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged.
 
-- [x] Plan Phase 8 subphases in the [Roadmaps companion](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages). Planning only; no Phase 8 implementation is claimed.
-- [ ] **Next — 8.0:** audit all nine current paths, IDs, routes, links, estimates and saved-progress compatibility.
-- [ ] **8.1:** clarify outcomes, prerequisites, required/optional branches and content availability.
-- [ ] **8.2:** build the accessible milestone list/detail experience with clear next actions.
+- [x] Plan Phase 8 subphases in the [Roadmaps companion](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages). The plan is approved; the completed baseline and remaining implementation are tracked below.
+- [x] **8.0:** audit all nine paths / 83 steps / 557 topic summaries; record identities, estimates, resources and projections, check references and nine saved-plan preservation scenarios. [Baseline and findings](docs/content/source-notes/roadmap-phase80.md). No curriculum/UI migration.
+- [ ] **Next — 8.1:** research each curriculum batch and define clear technical topic groups, prerequisites and required/optional depth using existing source records.
+- [x] Agree the topic-group model and research-before-curriculum workflow for Phase 8 and shared-data graph/list parity for 8A. [Contract](direction/module/ROADMAP_MODULE.md#phase-8-subphases).
+- [ ] **8.2:** improve the existing accessible milestone list/detail with topic groups, technical topic previews and a clear learn/practise/check flow.
 - [ ] **8.3:** reconcile resources, practice, checkpoints and authored project briefs across all nine paths.
 - [ ] **8.4:** verify My Plan/Knowledge integration, real availability and protected history.
 - [ ] **8.5:** final content/link, responsive/accessibility, compatibility and release-preparation checks.

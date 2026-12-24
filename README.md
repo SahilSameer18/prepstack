@@ -38,7 +38,7 @@ Most people do not fail interview preparation for lack of material. They fail be
 | Deployment | [Frontend URL](https://prepstack-ss.vercel.app). This README does not confirm the deployed revision or backend availability; local verification is not a live-site check. |
 | Built locally | My Plan, accounts, sheets, Notes, roadmaps, Role Analyzer, project ideas and Knowledge Search/Ask. The latest Phase 3 Notes batch and Phase 4 DSA integration are locally verified; release limits are described below. |
 | Development preview | 35 DSA thinking guides, 125 subpatterns/decision units and 105 self-review tasks. Draft routes and content are excluded from the production client. |
-| Next approved work | **8 → 7 → 5 → 6:** Roadmaps, Career preparation, SQL, then LLD/machine coding. Phase 8 planning is complete; implementation starts with the **8.0 audit**. |
+| Next approved work | **8 → 7 → 5 → 6:** Roadmaps, Career preparation, SQL, then LLD/machine coding. Phase 8.0 audit is complete locally; next is **8.1 research and topic structure**. |
 
 The [current checklist](BUILD_CHECKLIST.md#current-execution) controls approved work; [project status](PROJECT_STATUS.md) and [verification records](TESTING.md) distinguish local completion from review, publication and deployment.
 
@@ -928,7 +928,7 @@ The rules checked on every plan: no duplicate items; nothing outside the plan wi
 
 ### Roadmap
 
-- **Phase 8 — Roadmaps:** audit the nine existing paths, clarify learning order, build accessible milestones, reconcile resources/practice, then verify My Plan/Knowledge integration and release readiness. [Six subphases](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages). Planning is complete; implementation has not started. The 8A visual graph is a separate extension after list/link stability.
+- **Phase 8 — Roadmaps:** audit the nine existing paths, clarify learning order, build accessible milestones, reconcile resources/practice, then verify My Plan/Knowledge integration and release readiness. [Six subphases](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages). The [8.0 baseline](docs/content/source-notes/roadmap-phase80.md) is complete locally; curriculum and screen changes remain ahead. Topic groups will use clear technical names, simple explanations and a learn/practise/check flow, researched before each batch. The 8A visual graph is a separate extension after list/link stability.
 - **Then 7 → 5 → 6:** Career preparation, SQL practice, then LLD/machine coding. SQL and LLD are deferred, not removed; future practice must be connected without rewriting saved progress.
 - **Release work remains separate:** required DSA review, publication approval, backup/restore readiness, Notes/Knowledge re-seeding, real embeddings and deployed checks. A My Plan learner pilot also remains pending ([kit](docs/research/STUDENT_CHECK.md)).
 - **Later phases and extensions:** Analyzer evaluation, evidence summaries, core Autopilot, grounded help and optional companion features follow the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md) and its dependencies. Historical proposals are not the current build order.
