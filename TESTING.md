@@ -1,3 +1,7 @@
+## Phase 8 expansion planning sync
+
+Documentation only. Phase 8/8A now explicitly covers nine existing paths and seven expansion candidates, with six curriculum batches, shared-foundation boundaries, FDE's optional AI prerequisite branch, conditional catalog counts and per-candidate release/disposition records. The completed 8.0 nine-path baseline and its artifacts remain unchanged. Checked Markdown file/heading links, scope/batch counts and whitespace/diff boundaries. No application tests, build, lint, provider calls or live checks were rerun; no runtime/data behavior changed. See the [current scope and batches](direction/module/ROADMAP_MODULE.md#expansion-scope-overlap-and-prerequisites).
+
 ## Phase 8.0 roadmap baseline
 
 Audit tooling and documentation only; no application runtime, curriculum, routes, generated catalogs or learner records changed. [Baseline, findings and research workflow](docs/content/source-notes/roadmap-phase80.md).
