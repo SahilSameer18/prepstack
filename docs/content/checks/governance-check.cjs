@@ -48,6 +48,7 @@ if (register.dsaThinkingLinear) {
   require('./dsa-linear-governance.cjs').checkLinearBatch(register.dsaThinkingLinear);
 }
 assert.equal(register.baselineRevision, baseline.baselineCommit, 'Baseline revision changed');
+if (register.dsaThinkingAdvanced) require('./dsa-advanced-governance.cjs').checkAdvancedBatch(register.dsaThinkingAdvanced);
 assert.equal(register.decisions.dsaFirstLanguage, 'Java', 'Owner approved Java first');
 assert.equal(register.decisions.independentReviewers, 'none available', 'Update the owner decision explicitly when reviewer availability changes');
 assert.deepEqual(register.inheritedStatus, {

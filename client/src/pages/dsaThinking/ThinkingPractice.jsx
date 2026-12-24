@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { practiceQueue } from './practiceSets';
 import SelectField from '../../components/ui/SelectField';
 import { guidePath, practicePath } from './thinkingCatalog';
 import { useThinkingContent } from './useThinkingContent';
@@ -29,7 +30,7 @@ function focusFeedback(heading) {
   heading?.focus();
 }
 
-function PracticeBody({ task, guide }) {
+function PracticeBody({ task, guide, setId }) {
   const taskHeading = useRef(null);
   const [attempt, setAttempt] = useState(() => newAttempt(task, helpForTask(task.id)));
   const [notes, setNotes] = useState('');
@@ -37,6 +38,7 @@ function PracticeBody({ task, guide }) {
   const [checked, setChecked] = useState([]);
   const taskIndex = guide.tasks.findIndex((entry) => entry.id === task.id);
   const nextTask = guide.tasks.length > 1 ? guide.tasks[(taskIndex + 1) % guide.tasks.length] : null;
+  const queue = practiceQueue(setId, task.id);
 
   function openHint() {
     setAttempt((previous) => nextHint(previous, task.hints.length));
@@ -145,11 +147,15 @@ function PracticeBody({ task, guide }) {
           <p className="text-sm leading-relaxed text-muted">{task.answer.next}</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <button type="button" onClick={retry} className="min-h-11 text-sm font-semibold text-brand">Try again with help history kept</button>
-            {nextTask && <Link to={practicePath(nextTask.id)} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand">{nextTask.title} →</Link>}
+            {queue ? (
+              queue.nextPath ? <Link to={queue.nextPath} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand">Next task in this set →</Link>
+                : <p className="text-sm text-muted">End of this set’s order. This preview does not record set completion.</p>
+            ) : nextTask && <Link to={practicePath(nextTask.id)} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand">{nextTask.title} →</Link>}
             <Link to={guidePath(guide.patternId)} className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4">Open the related guide</Link>
           </div>
         </section>
       )}
+      {queue && <Link to="/dsa/practice" className="inline-flex min-h-11 items-center text-sm text-muted">Leave this set and choose another</Link>}
       <Link to="/dsa/thinking" className="inline-flex min-h-11 items-center text-sm text-muted">Leave practice and browse guides</Link>
     </article>
   );
@@ -157,8 +163,9 @@ function PracticeBody({ task, guide }) {
 
 export default function ThinkingPractice() {
   const { taskId } = useParams();
+  const [params] = useSearchParams();
   const reply = useThinkingContent('task', taskId);
   if (reply.status !== 'ready') return <ThinkingState status={reply.status} onRetry={reply.reload} />;
   // A new task gets a clean answer field; its own same-visit help history remains.
-  return <PracticeBody key={`${reply.task.id}:${reply.task.version}`} task={reply.task} guide={reply.guide} />;
+  return <PracticeBody key={`${reply.task.id}:${reply.task.version}`} task={reply.task} guide={reply.guide} setId={params.get('set')} />;
 }

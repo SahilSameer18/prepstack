@@ -38,11 +38,12 @@ function GuideBody({ guide, pattern }) {
       <header>
         <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{guide.title}</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-fg-3">{guide.goal}</p>
+        {guide.scope && <p className="mt-4 border-l-2 border-brand pl-3 text-sm leading-relaxed text-muted">{guide.scope}</p>}
         <Link to={practicePath(guide.tasks[0].id)} className="mt-5 inline-flex min-h-11 items-center font-semibold text-brand">Try a practice task →</Link>
       </header>
       <section className="my-7 border-y border-ink/10 py-5">
         <h2 className="text-sm font-semibold">Useful before you start</h2>
-        <p className="mt-2 text-sm text-muted">Skip familiar material. Open prerequisite guides when needed; later-phase guides may still be in preparation.</p>
+        <p className="mt-2 text-sm text-muted">Skip familiar material. Open prerequisites when needed; advanced reference branches are optional.</p>
         <div className="mt-2 flex flex-wrap gap-x-5">
           {guide.prerequisites.map((id) => <Link key={id} to={guidePath(id)} className="inline-flex min-h-11 items-center text-sm text-brand">{catalog.patterns.find((entry) => entry.id === id).title}</Link>)}
         </div>
@@ -50,6 +51,13 @@ function GuideBody({ guide, pattern }) {
           {guide.terms.map((entry) => <div key={entry.term}><dt className="font-semibold text-fg">{entry.term}</dt><dd className="text-fg-3">{entry.meaning}</dd></div>)}
         </dl>
       </section>
+      {guide.supportCode && (
+        <details className="my-6 border-y border-ink/10 py-2">
+          <summary className="cursor-pointer py-4 font-semibold text-brand">Java types and helpers used below</summary>
+          <p className="mb-3 text-sm leading-relaxed text-muted">Place these shared definitions and the example methods inside one class. Examples use java.util and, where needed, java.math.BigInteger.</p>
+          <pre tabIndex={0} className="overflow-x-auto rounded-xl border border-ink/15 bg-card p-4 text-sm leading-relaxed"><code>{[guide.supportCode].flat().join('\n\n')}</code></pre>
+        </details>
+      )}
       <div className="space-y-7">
         {guide.reasoning.map((section) => (
           <section key={section.title}>

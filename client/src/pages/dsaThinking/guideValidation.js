@@ -30,12 +30,15 @@ export function assertGuide(guide, pattern) {
   check(guide.reasoning?.length === titles.length
     && guide.reasoning.every((entry, index) => entry.title === titles[index] && text(entry.text)), 'reasoning');
   checkExample(guide.example);
+  if (guide.supportCode !== undefined) check([guide.supportCode].flat().every(text), 'Java support');
+  if (guide.scope !== undefined) check(text(guide.scope), 'scope');
   if (guide.subpatterns) {
     check(list(guide.subpatterns), 'subpatterns');
     const ids = new Set();
     for (const unit of guide.subpatterns) {
       check(text(unit.id) && !ids.has(unit.id), 'subpattern identity');
       ids.add(unit.id);
+      if (unit.depth !== undefined) check(unit.depth === 'reference', 'subpattern depth');
       for (const field of ['title', 'when', 'think', 'why', 'fails', 'costs']) check(text(unit[field]), `subpattern ${field}`);
       checkExample(unit.example);
       check(text(unit.example.expected), 'subpattern expected result');

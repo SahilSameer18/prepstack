@@ -1,0 +1,182 @@
+[
+  {
+    "patternId": "linked-pointers",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-046",
+      "dev-dsa-check-047",
+      "dev-dsa-check-048"
+    ]
+  },
+  {
+    "patternId": "recursion",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-049",
+      "dev-dsa-check-050",
+      "dev-dsa-check-051"
+    ]
+  },
+  {
+    "patternId": "backtracking",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-052",
+      "dev-dsa-check-053",
+      "dev-dsa-check-054"
+    ]
+  },
+  {
+    "patternId": "tree-dfs",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-055",
+      "dev-dsa-check-056",
+      "dev-dsa-check-057"
+    ]
+  },
+  {
+    "patternId": "tree-bfs",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-058",
+      "dev-dsa-check-059",
+      "dev-dsa-check-060"
+    ]
+  },
+  {
+    "patternId": "bst",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-061",
+      "dev-dsa-check-062",
+      "dev-dsa-check-063"
+    ]
+  },
+  {
+    "patternId": "heaps",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-064",
+      "dev-dsa-check-065",
+      "dev-dsa-check-066"
+    ]
+  },
+  {
+    "patternId": "trie",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-067",
+      "dev-dsa-check-068",
+      "dev-dsa-check-069"
+    ]
+  },
+  {
+    "patternId": "graph-traversal",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-070",
+      "dev-dsa-check-071",
+      "dev-dsa-check-072"
+    ]
+  },
+  {
+    "patternId": "topological-order",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-073",
+      "dev-dsa-check-074",
+      "dev-dsa-check-075"
+    ]
+  },
+  {
+    "patternId": "dsu",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-076",
+      "dev-dsa-check-077",
+      "dev-dsa-check-078"
+    ]
+  },
+  {
+    "patternId": "shortest-paths",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-079",
+      "dev-dsa-check-080",
+      "dev-dsa-check-081"
+    ]
+  },
+  {
+    "patternId": "mst",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-082",
+      "dev-dsa-check-083",
+      "dev-dsa-check-084"
+    ]
+  },
+  {
+    "patternId": "graph-structure",
+    "phase": "4.3",
+    "taskIds": [
+      "dev-dsa-check-085",
+      "dev-dsa-check-086",
+      "dev-dsa-check-087"
+    ]
+  },
+  {
+    "patternId": "dp-state",
+    "phase": "4.4",
+    "taskIds": [
+      "dev-dsa-check-088",
+      "dev-dsa-check-089",
+      "dev-dsa-check-090"
+    ]
+  },
+  {
+    "patternId": "dp-variants",
+    "phase": "4.4",
+    "taskIds": [
+      "dev-dsa-check-091",
+      "dev-dsa-check-092",
+      "dev-dsa-check-093"
+    ]
+  },
+  {
+    "patternId": "bits",
+    "phase": "4.4",
+    "taskIds": [
+      "dev-dsa-check-094",
+      "dev-dsa-check-095",
+      "dev-dsa-check-096"
+    ]
+  },
+  {
+    "patternId": "math",
+    "phase": "4.4",
+    "taskIds": [
+      "dev-dsa-check-097",
+      "dev-dsa-check-098",
+      "dev-dsa-check-099"
+    ]
+  },
+  {
+    "patternId": "string-matching",
+    "phase": "4.4",
+    "taskIds": [
+      "dev-dsa-check-100",
+      "dev-dsa-check-101",
+      "dev-dsa-check-102"
+    ]
+  },
+  {
+    "patternId": "range-structures",
+    "phase": "4.4",
+    "taskIds": [
+      "dev-dsa-check-103",
+      "dev-dsa-check-104",
+      "dev-dsa-check-105"
+    ]
+  }
+]

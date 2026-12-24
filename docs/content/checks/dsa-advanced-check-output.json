@@ -1,0 +1,353 @@
+{
+  "phase": "4.3–4.4",
+  "status": "self-checked-development",
+  "sources": {
+    "files": [
+      "client/src/pages/dsaThinking/content/advanced/authoring.js",
+      "client/src/pages/dsaThinking/content/advanced/backtracking.js",
+      "client/src/pages/dsaThinking/content/advanced/bits.js",
+      "client/src/pages/dsaThinking/content/advanced/bst.js",
+      "client/src/pages/dsaThinking/content/advanced/dp-state.js",
+      "client/src/pages/dsaThinking/content/advanced/dp-variants.js",
+      "client/src/pages/dsaThinking/content/advanced/dsu.js",
+      "client/src/pages/dsaThinking/content/advanced/graph-structure.js",
+      "client/src/pages/dsaThinking/content/advanced/graph-traversal.js",
+      "client/src/pages/dsaThinking/content/advanced/heaps.js",
+      "client/src/pages/dsaThinking/content/advanced/javaTypes.js",
+      "client/src/pages/dsaThinking/content/advanced/linked-pointers.js",
+      "client/src/pages/dsaThinking/content/advanced/manifest.json",
+      "client/src/pages/dsaThinking/content/advanced/math.js",
+      "client/src/pages/dsaThinking/content/advanced/mst.js",
+      "client/src/pages/dsaThinking/content/advanced/range-structures.js",
+      "client/src/pages/dsaThinking/content/advanced/recursion.js",
+      "client/src/pages/dsaThinking/content/advanced/shortest-paths.js",
+      "client/src/pages/dsaThinking/content/advanced/string-matching.js",
+      "client/src/pages/dsaThinking/content/advanced/topological-order.js",
+      "client/src/pages/dsaThinking/content/advanced/tree-bfs.js",
+      "client/src/pages/dsaThinking/content/advanced/tree-dfs.js",
+      "client/src/pages/dsaThinking/content/advanced/trie.js",
+      "client/src/pages/dsaThinking/content/linear/authoring.js",
+      "client/src/pages/dsaThinking/content/linear/manifest.json",
+      "client/src/data/dsaThinkingCatalog.json",
+      "docs/content/checks/dsa-advanced-check.cjs",
+      "docs/content/checks/dsa-advanced-reference.java"
+    ],
+    "sha256": "82124775ea6df74c227366d87b9130ec20f193101796cde9c326c9fb90f70b5e"
+  },
+  "compiler": "javac 27",
+  "target": "Java 21 release target on installed JVM, not a native Java 21 runtime",
+  "guides": [
+    {
+      "id": "dsa-guide-linked-pointers",
+      "version": "development-dsa-linked-pointers-v1",
+      "sha256": "479ca252b464e3a32937b12d1de06c3e14d178379ac9649513d05b0d06b07365",
+      "subpatterns": [
+        "save-next-reverse",
+        "dummy-gap-removal",
+        "slow-fast-entry",
+        "merge-linked-frontiers"
+      ],
+      "tasks": [
+        "dev-dsa-check-046",
+        "dev-dsa-check-047",
+        "dev-dsa-check-048"
+      ]
+    },
+    {
+      "id": "dsa-guide-recursion",
+      "version": "development-dsa-recursion-v1",
+      "sha256": "fe74b7519ccde2672564c233b07f88d264ce03ef107018d1e4e8a9299c0fa819",
+      "subpatterns": [
+        "recursive-contract",
+        "divide-shrinking-region",
+        "reuse-one-half-result"
+      ],
+      "tasks": [
+        "dev-dsa-check-049",
+        "dev-dsa-check-050",
+        "dev-dsa-check-051"
+      ]
+    },
+    {
+      "id": "dsa-guide-backtracking",
+      "version": "development-dsa-backtracking-v1",
+      "sha256": "d584d06fad525aa72b80cd330157d3b167eb98ae0d315d1898f64b56cd85a848",
+      "subpatterns": [
+        "subset-choose-skip",
+        "permutation-used-choices",
+        "positive-combination-pruning",
+        "grid-path-undo"
+      ],
+      "tasks": [
+        "dev-dsa-check-052",
+        "dev-dsa-check-053",
+        "dev-dsa-check-054"
+      ]
+    },
+    {
+      "id": "dsa-guide-tree-dfs",
+      "version": "development-dsa-tree-dfs-v1",
+      "sha256": "274c27ff1d842380ebf98188e8b08135c93058fa5ff5214ec49944de8e9e818a",
+      "subpatterns": [
+        "subtree-height-diameter",
+        "root-leaf-carried-state",
+        "tree-path-gain",
+        "lowest-common-identity"
+      ],
+      "tasks": [
+        "dev-dsa-check-055",
+        "dev-dsa-check-056",
+        "dev-dsa-check-057"
+      ]
+    },
+    {
+      "id": "dsa-guide-tree-bfs",
+      "version": "development-dsa-tree-bfs-v1",
+      "sha256": "ceee3be19d8a81414bcf4dfce9e61938c788275fab37fd6a27eb8b9f20ca3524",
+      "subpatterns": [
+        "snapshot-level-size",
+        "first-real-leaf"
+      ],
+      "tasks": [
+        "dev-dsa-check-058",
+        "dev-dsa-check-059",
+        "dev-dsa-check-060"
+      ]
+    },
+    {
+      "id": "dsa-guide-bst",
+      "version": "development-dsa-bst-v1",
+      "sha256": "8a29804c0b9f94269759c51904090a65eae8b0dce11238416540bf828252a42e",
+      "subpatterns": [
+        "bst-safe-subtree",
+        "ancestor-bounds",
+        "inorder-rank"
+      ],
+      "tasks": [
+        "dev-dsa-check-061",
+        "dev-dsa-check-062",
+        "dev-dsa-check-063"
+      ]
+    },
+    {
+      "id": "dsa-guide-heaps",
+      "version": "development-dsa-heaps-v1",
+      "sha256": "9ed607c2e26744ad1020e5678381e9c7c8272bdfb77080ebfac2ae765410fbda",
+      "subpatterns": [
+        "bounded-top-k",
+        "heap-merge-frontiers",
+        "two-heap-median"
+      ],
+      "tasks": [
+        "dev-dsa-check-064",
+        "dev-dsa-check-065",
+        "dev-dsa-check-066"
+      ]
+    },
+    {
+      "id": "dsa-guide-trie",
+      "version": "development-dsa-trie-v1",
+      "sha256": "96d9f4edc3f833e99abeffa7212026842350035e30a2c73f2ea572801241c663",
+      "subpatterns": [
+        "trie-terminal-prefix",
+        "trie-wildcard-branching"
+      ],
+      "tasks": [
+        "dev-dsa-check-067",
+        "dev-dsa-check-068",
+        "dev-dsa-check-069"
+      ]
+    },
+    {
+      "id": "dsa-guide-graph-traversal",
+      "version": "development-dsa-graph-traversal-v1",
+      "sha256": "1ec31c95ba8590cafa76db60a14fb861b497bee26799c1e0031274d752b81919",
+      "subpatterns": [
+        "component-outer-loop",
+        "multi-source-grid",
+        "bipartite-colouring",
+        "state-key-inventory"
+      ],
+      "tasks": [
+        "dev-dsa-check-070",
+        "dev-dsa-check-071",
+        "dev-dsa-check-072"
+      ]
+    },
+    {
+      "id": "dsa-guide-topological-order",
+      "version": "development-dsa-topological-order-v1",
+      "sha256": "bd019c46d29aa46ea23b8c076d113bf8272af654d27a25bc54faee8da49345c5",
+      "subpatterns": [
+        "unmet-dependency-queue",
+        "active-finished-dfs"
+      ],
+      "tasks": [
+        "dev-dsa-check-073",
+        "dev-dsa-check-074",
+        "dev-dsa-check-075"
+      ]
+    },
+    {
+      "id": "dsa-guide-dsu",
+      "version": "development-dsa-dsu-v1",
+      "sha256": "20b443ebb280e4f50da2be96bb54ba7b8f0dfa9ed8a390f63f8c8c005d589d21",
+      "subpatterns": [
+        "union-connectivity",
+        "union-cycle-edge"
+      ],
+      "tasks": [
+        "dev-dsa-check-076",
+        "dev-dsa-check-077",
+        "dev-dsa-check-078"
+      ]
+    },
+    {
+      "id": "dsa-guide-shortest-paths",
+      "version": "development-dsa-shortest-paths-v1",
+      "sha256": "b65bc45f0276a41475df42586a2c13e033aa03908ccaad0031179d2b1858f0ce",
+      "subpatterns": [
+        "nonnegative-relaxation",
+        "zero-one-relaxation",
+        "negative-edge-passes",
+        "all-pairs-intermediate"
+      ],
+      "tasks": [
+        "dev-dsa-check-079",
+        "dev-dsa-check-080",
+        "dev-dsa-check-081"
+      ]
+    },
+    {
+      "id": "dsa-guide-mst",
+      "version": "development-dsa-mst-v1",
+      "sha256": "b7163b3f2935ef593c0b9cbdc05e03d12feea1fb25f9c52d293518f66f980b29",
+      "subpatterns": [
+        "kruskal-safe-join",
+        "prim-cut-frontier"
+      ],
+      "tasks": [
+        "dev-dsa-check-082",
+        "dev-dsa-check-083",
+        "dev-dsa-check-084"
+      ]
+    },
+    {
+      "id": "dsa-guide-graph-structure",
+      "version": "development-dsa-graph-structure-v1",
+      "sha256": "7243e11424e9c3d1b3cc15d11be5e143ae61181f43816f8e43fefa7cb50f969f",
+      "subpatterns": [
+        "lowlink-bridge-identity",
+        "lowlink-cut-root",
+        "mutual-reachability-reference",
+        "euler-edge-contract"
+      ],
+      "tasks": [
+        "dev-dsa-check-085",
+        "dev-dsa-check-086",
+        "dev-dsa-check-087"
+      ]
+    },
+    {
+      "id": "dsa-guide-dp-state",
+      "version": "development-dsa-dp-state-v1",
+      "sha256": "19c63da91d54cf08682353f936811105ff5d8bdf15956cec567fada38526a75b",
+      "subpatterns": [
+        "memo-complete-state",
+        "grid-dependency-order",
+        "minimum-unreachable-state"
+      ],
+      "tasks": [
+        "dev-dsa-check-088",
+        "dev-dsa-check-089",
+        "dev-dsa-check-090"
+      ]
+    },
+    {
+      "id": "dsa-guide-dp-variants",
+      "version": "development-dsa-dp-variants-v1",
+      "sha256": "42611a0725062e5ce089e2605e1304fc431ec18438f18a25ce805052218ce2a7",
+      "subpatterns": [
+        "zero-one-capacity",
+        "unbounded-capacity",
+        "sequence-reconstruction",
+        "strict-increasing-tails",
+        "tree-selected-state",
+        "interval-split-order",
+        "subset-assignment-state",
+        "digit-state-reference"
+      ],
+      "tasks": [
+        "dev-dsa-check-091",
+        "dev-dsa-check-092",
+        "dev-dsa-check-093"
+      ]
+    },
+    {
+      "id": "dsa-guide-bits",
+      "version": "development-dsa-bits-v1",
+      "sha256": "a9da73bffc33b87db1a608b3195637436f7b27241eebbe23803f1234a7028ed6",
+      "subpatterns": [
+        "xor-paired-counts",
+        "fixed-width-one-bits",
+        "bounded-subset-masks"
+      ],
+      "tasks": [
+        "dev-dsa-check-094",
+        "dev-dsa-check-095",
+        "dev-dsa-check-096"
+      ]
+    },
+    {
+      "id": "dsa-guide-math",
+      "version": "development-dsa-math-v1",
+      "sha256": "b3d9c7ef375ac5ce28756fbdf342691356508c1d6e4bd86a1c1f94346347367c",
+      "subpatterns": [
+        "remainder-gcd",
+        "exact-choice-count",
+        "exact-turn-orientation"
+      ],
+      "tasks": [
+        "dev-dsa-check-097",
+        "dev-dsa-check-098",
+        "dev-dsa-check-099"
+      ]
+    },
+    {
+      "id": "dsa-guide-string-matching",
+      "version": "development-dsa-string-matching-v1",
+      "sha256": "363de00d895a37d93035aa4d405fc562c1b42c887f4fb8ee2b38c3805bd10228",
+      "subpatterns": [
+        "kmp-border-fallback",
+        "z-prefix-window",
+        "hash-filter-exact-check"
+      ],
+      "tasks": [
+        "dev-dsa-check-100",
+        "dev-dsa-check-101",
+        "dev-dsa-check-102"
+      ]
+    },
+    {
+      "id": "dsa-guide-range-structures",
+      "version": "development-dsa-range-structures-v1",
+      "sha256": "7c7c384c7ff6b46e23fbda3f91ef58d74a2dfe0efef33d776bb1b613f34f171b",
+      "subpatterns": [
+        "dynamic-sum-reference",
+        "associative-summary-reference",
+        "range-update-contract-reference"
+      ],
+      "tasks": [
+        "dev-dsa-check-103",
+        "dev-dsa-check-104",
+        "dev-dsa-check-105"
+      ]
+    }
+  ],
+  "workedResults": 66,
+  "referenceOutput": [
+    "REFERENCE assertions: 34311",
+    "REFERENCE coverage: {Bellman nonnegative reference=1811, DAG full order=113, DSU versus graph scan=500, Dijkstra layered reference=1811, Euler edge-state enumeration=500, Floyd independent source layers=1811, GCD library reference=600, KMP direct comparison=600, Kruskal exhaustive forest=500, LCS exhaustive length=600, LCS valid reconstruction=600, LIS exhaustive subsequences=600, Prim exhaustive forest=500, SCC transitive closure=500, Z direct comparison=600, acyclic repeated values=600, all-pairs negative cycle rejection=1, ancestor BST bound=1, assignment arithmetic=1, bipartite exhaustive colouring=500, bit count library reference=600, bridge edge-removal reference=500, coin greedy counterexample=1, combination exhaustive count=91, cut vertex-removal reference=500, cycle identity=520, cycle prefix forest identity=500, cyclic order refusal=387, digit boundary arithmetic=1, directed cycle transitive closure=500, directed weights unchanged=500, every prerequisite respected=213, graph examples preserve input=500, hash exact comparison=600, heap median sort reference=1996, heap merge=600, heap rank=1996, inventory expanded-state reference=348, linked removal=1996, linked reversal=600, mask subset count=600, matrix split arithmetic=1, memo iterative reference=81, minimum has no inverse=1, missing identity=1, negative Dijkstra rejection=1, negative nonempty tree path=1, no cell reuse=1, nonbinary weight rejection=1, one-child minimum depth=1, range add arithmetic=1, reachable negative cycle rejection=1, real leaf required=1, recursive exact power=600, recursive maximum=520, recursive subset count=600, recursive sum=600, signed DAG distances=500, signed all-pairs distances=1811, topological uniqueness=485, tree diameter convention=1, tree selected state=1, trie exact wildcard boundary=600, trie string reference=600, undirected components=500, unreachable amount=1, unreachable negative cycle=1, updated sum reference=1, zero-one exhaustive choices=600, zero-one independent layers=500}"
+  ],
+  "limits": "Finite exact-code/reference checks and authored-answer arithmetic; no learner code grading, independent review, live data, paid APIs or release."
+}

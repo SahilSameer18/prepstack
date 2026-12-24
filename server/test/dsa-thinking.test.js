@@ -8,6 +8,8 @@ const { resolveActivity } = require('../src/modules/learning/learningCatalog');
 const plan = require('../src/modules/plan/planCatalog.json');
 const { loadGuides } = require('../../docs/content/checks/dsa-linear-check.cjs');
 
+const { loadGuides: loadAdvancedGuides } = require('../../docs/content/checks/dsa-advanced-check.cjs');
+
 describe('Phase 4.1–4.2 thinking references and development content', () => {
   it('keeps the client copy equal to the validated source and exposes no draft explanations', () => {
     const expected = buildThinkingCatalog();
@@ -38,10 +40,10 @@ describe('Phase 4.1–4.2 thinking references and development content', () => {
 
   it('resolves every linear-guide practice reference without publishing a new activity or changing the plan catalog', async () => {
     const before = JSON.stringify(plan);
-    const guides = await loadGuides();
-    assert.equal(guides.length, 15);
-    assert.equal(guides.flatMap((guide) => guide.subpatterns).length, 59);
-    assert.equal(new Set(guides.flatMap((guide) => guide.tasks.map((task) => task.id))).size, 45);
+    const guides = [...await loadGuides(), ...await loadAdvancedGuides()];
+    assert.equal(guides.length, 35);
+    assert.equal(guides.flatMap((guide) => guide.subpatterns).length, 125);
+    assert.equal(new Set(guides.flatMap((guide) => guide.tasks.map((task) => task.id))).size, 105);
     for (const guide of guides) {
       assert.equal(guide.status, 'development');
       assert.equal(resolveActivity({ kind: 'dsa-guide', id: guide.id }), null);

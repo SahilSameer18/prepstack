@@ -101,3 +101,8 @@ Written answers are not saved. Only non-personal help exposure stays in module m
 Use one authored family file in `client/src/pages/dsaThinking/content/linear/`. `authoring.js` supplies common structure; it does not invent explanations. `manifest.json` keeps explicit task IDs. `guideContent.js` loads only the requested family; `guideValidation.js` checks structure; `SubpatternList.jsx` reuses the trace renderer for optional variations. Keep the original 4.1 fixture unchanged for its retained source/version record. No new API, storage or evidence producer.
 
 Run `node docs/content/checks/dsa-linear-check.cjs` after edits: it compiles the exact displayed Java, checks every worked result and executes independent references. Review changed sources/conditions/trace/task prose separately. Refresh the version-bound `dsaThinkingLinear` register only after these checks; `governance-check.cjs` rejects stale source/report metadata and premature review/release claims. This does not index or publish drafts. [Scope and limitations](content/source-notes/dsa-phase42.md).
+
+
+## DSA recursive/graph/DP authoring (4.3/4.4)
+
+`content/advanced` uses the shared example renderer and keeps its own stable 046–105 task manifest. Shared Java definitions are isolated in `javaTypes.js`; importing a helper does not import another guide. `practiceSets.js` validates neutral fixed queues against known task IDs; no set completion is stored. Run `node docs/content/checks/dsa-advanced-check.cjs` and governance after edits. Reference-only branches show baseline implementations explicitly. See [scope](content/source-notes/dsa-phase4344.md).

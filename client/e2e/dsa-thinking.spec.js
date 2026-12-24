@@ -30,7 +30,7 @@ test('pattern and topic browsing share a guide and have useful empty/planned/mis
   await page.getByRole('link', { name: 'Reading a problem and tracing code', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Reading a problem and tracing code');
   await page.goto('/dsa/thinking/heaps');
-  await expect(page.getByText('This guide is being prepared.', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Heaps: Top-K, merging and two heaps');
   await page.goto('/dsa/thinking/not-a-pattern');
   await expect(page.getByRole('heading', { name: 'Material not found' })).toBeVisible();
   await page.goto('/dsa/thinking?view=topics&sheet=unknown');

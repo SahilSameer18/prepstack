@@ -32,7 +32,8 @@ export default function ThinkingIndex() {
         <p className="mb-3 font-code text-xs uppercase tracking-widest text-brand">DSA thinking and practice</p>
         <h1 className="font-display text-3xl font-bold tracking-tight sm:text-5xl">Understand the choice.</h1>
         <p className="mt-5 text-base leading-relaxed text-fg-3 sm:text-lg">Find approaches worth considering. Learn what makes them work, then try a task without the pattern label.</p>
-        <p className="mt-3 text-sm leading-relaxed text-muted">{availablePatternIds.length} guides are available in this local preview. Later-phase guides are being prepared. Topic links suggest candidates; they do not tell you the answer to every problem.</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{availablePatternIds.length} guides are available in this local preview. Advanced reference branches state their scope. Topic links suggest candidates; they do not tell you the answer to every problem.</p>
+        <Link to="/dsa/practice" className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand">Try mixed practice without labels →</Link>
       </header>
 
       <div className="my-8 space-y-5 border-y border-ink/10 py-5">

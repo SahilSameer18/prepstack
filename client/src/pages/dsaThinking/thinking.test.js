@@ -3,17 +3,30 @@ import guide from './content/developmentGuide';
 import { assertGuide } from './guideValidation';
 import { catalog, browseTopics, topicsForPattern } from './thinkingCatalog';
 import { availablePatternIds, loadGuide, loadTask } from './guideContent';
-import manifest from './content/linear/manifest.json';
+import linear from './content/linear/manifest.json';
+import advanced from './content/advanced/manifest.json';
+const manifest = [...linear, ...advanced];
 import { assistanceFor, compareAttempt, newAttempt, nextHint, retryAttempt, strongerHelp } from './practiceAttempt';
 import { helpForTask, rememberHelp } from './previewSession';
+import { practiceSets, practiceQueue } from './practiceSets';
 
 const pattern = catalog.patterns.find((entry) => entry.id === guide.patternId);
 const task = guide.tasks[0];
 
 describe('DSA thinking content and navigation', () => {
+  it('covers all tasks in neutral sets and validates query-selected queues', () => {
+    const known = new Set(manifest.flatMap(entry => entry.taskIds));
+    const covered = new Set(practiceSets.flatMap(entry => entry.taskIds));
+    expect(covered).toEqual(known);
+    for (const set of practiceSets) for (const id of set.taskIds) expect(known.has(id)).toBe(true);
+    expect(practiceQueue('invalid', 'dev-dsa-check-046')).toBeNull();
+    expect(practiceQueue('rehearsal', 'invalid')).toBeNull();
+    expect(practiceQueue('rehearsal', 'dev-dsa-check-046').nextPath).toContain('?set=rehearsal');
+    expect(practiceQueue('rehearsal', 'dev-dsa-check-088').nextPath).toBeNull();
+  });
   it('resolves shared development guides and keeps planned and missing destinations distinct', async () => {
     expect((await loadGuide(guide.patternId)).guide.id).toBe(pattern.guide);
-    expect((await loadGuide('heaps')).status).toBe('planned');
+    expect((await loadGuide('heaps')).status).toBe('ready');
     expect((await loadGuide('not-a-pattern')).status).toBe('missing');
     expect((await loadTask(task.id)).task.version).toBe(task.version);
     expect((await loadTask('not-a-task')).status).toBe('missing');
@@ -39,9 +52,9 @@ describe('DSA thinking content and navigation', () => {
       }
       expect(JSON.stringify(reply.guide)).toBe(before);
     }
-    expect(units).toBe(59);
-    expect(ids.size).toBe(45);
-    expect((await loadTask('dev-dsa-check-046')).status).toBe('missing');
+    expect(units).toBe(125);
+    expect(ids.size).toBe(105);
+    expect((await loadTask('dev-dsa-check-106')).status).toBe('missing');
   });
 
   for (const [name, mutate] of Object.entries({

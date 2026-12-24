@@ -12,6 +12,7 @@ export default function SubpatternList({ subpatterns }) {
           <details key={unit.id} id={`subpattern-${unit.id}`} className="py-2">
             <summary className="cursor-pointer py-4 font-display text-lg font-semibold text-fg">{unit.title}</summary>
             <div className="min-w-0 space-y-5 pb-6">
+              {unit.depth === 'reference' && <p className="text-sm font-semibold text-brand">Optional reference branch · Check the stated implementation scope.</p>}
               <dl className="space-y-4 text-sm leading-relaxed">
                 {Object.entries(labels).map(([key, label]) => (
                   <div key={key}><dt className="font-semibold text-fg">{label}</dt><dd className="mt-1 text-fg-3">{unit[key]}</dd></div>

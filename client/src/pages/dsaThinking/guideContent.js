@@ -1,6 +1,7 @@
 import { catalog } from './thinkingCatalog';
 import { assertGuide } from './guideValidation';
 import manifest from './content/linear/manifest.json';
+import advancedManifest from './content/advanced/manifest.json';
 
 // A mapped destination does not publish material. These authored drafts remain
 // behind the existing development-route boundary until the release checks pass.
@@ -20,8 +21,28 @@ const developmentGuides = {
   greedy: () => import('./content/linear/greedy.js'),
   'running-state': () => import('./content/linear/running-state.js'),
   'matrix-traversal': () => import('./content/linear/matrix-traversal.js'),
+  'linked-pointers': () => import('./content/advanced/linked-pointers.js'),
+  recursion: () => import('./content/advanced/recursion.js'),
+  backtracking: () => import('./content/advanced/backtracking.js'),
+  'tree-dfs': () => import('./content/advanced/tree-dfs.js'),
+  'tree-bfs': () => import('./content/advanced/tree-bfs.js'),
+  bst: () => import('./content/advanced/bst.js'),
+  heaps: () => import('./content/advanced/heaps.js'),
+  trie: () => import('./content/advanced/trie.js'),
+  'graph-traversal': () => import('./content/advanced/graph-traversal.js'),
+  'topological-order': () => import('./content/advanced/topological-order.js'),
+  dsu: () => import('./content/advanced/dsu.js'),
+  'shortest-paths': () => import('./content/advanced/shortest-paths.js'),
+  mst: () => import('./content/advanced/mst.js'),
+  'graph-structure': () => import('./content/advanced/graph-structure.js'),
+  'dp-state': () => import('./content/advanced/dp-state.js'),
+  'dp-variants': () => import('./content/advanced/dp-variants.js'),
+  bits: () => import('./content/advanced/bits.js'),
+  math: () => import('./content/advanced/math.js'),
+  'string-matching': () => import('./content/advanced/string-matching.js'),
+  'range-structures': () => import('./content/advanced/range-structures.js'),
 };
-const taskSources = new Map(manifest.flatMap((entry) => entry.taskIds.map((id) => [id, entry.patternId])));
+const taskSources = new Map([...manifest, ...advancedManifest].flatMap((entry) => entry.taskIds.map((id) => [id, entry.patternId])));
 
 export const availablePatternIds = Object.keys(developmentGuides);
 export const hasDevelopmentGuide = (patternId) => Object.hasOwn(developmentGuides, patternId);

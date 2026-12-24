@@ -45,6 +45,9 @@ const ThinkingGuide = import.meta.env.DEV
 const ThinkingPractice = import.meta.env.DEV
   ? lazy(() => import("./pages/dsaThinking/ThinkingPractice"))
   : null;
+const ThinkingPracticeSets = import.meta.env.DEV
+  ? lazy(() => import("./pages/dsaThinking/ThinkingPracticeSets"))
+  : null;
 const thinkingRoutes = import.meta.env.DEV
   ? [
       {
@@ -53,6 +56,7 @@ const thinkingRoutes = import.meta.env.DEV
           { path: "/dsa/thinking", element: <ThinkingIndex /> },
           { path: "/dsa/thinking/:patternId", element: <ThinkingGuide /> },
           { path: "/dsa/practice/:taskId", element: <ThinkingPractice /> },
+          { path: "/dsa/practice", element: <ThinkingPracticeSets /> },
         ],
       },
     ]
