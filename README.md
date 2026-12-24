@@ -31,7 +31,16 @@ Most people do not fail interview preparation for lack of material. They fail be
 
 **Free.** Reading (sheets, notes, roadmaps, the plan preview) needs no account; saving a plan and progress needs a login.
 
-**Status:** live at [prepstack-ss.vercel.app](https://prepstack-ss.vercel.app) and in active development. Current work: Knowledge Engine (semantic search & Ask PrepStack) built and benchmarked locally; DebugLab is the next implementation priority. Workspace verification does not mean these changes are deployed. The Role Analyzer benchmark remains separate work (see [Roadmap](#deployment-notes-and-roadmap)).
+**Project status**
+
+| Scope | Current state |
+|---|---|
+| Deployment | [Frontend URL](https://prepstack-ss.vercel.app). This README does not confirm the deployed revision or backend availability; local verification is not a live-site check. |
+| Built locally | My Plan, accounts, sheets, Notes, roadmaps, Role Analyzer, project ideas and Knowledge Search/Ask. The latest Phase 3 Notes batch and Phase 4 DSA integration are locally verified; release limits are described below. |
+| Development preview | 35 DSA thinking guides, 125 subpatterns/decision units and 105 self-review tasks. Draft routes and content are excluded from the production client. |
+| Next approved work | **8 → 7 → 5 → 6:** Roadmaps, Career preparation, SQL, then LLD/machine coding. Phase 8 planning is complete; implementation starts with the **8.0 audit**. |
+
+The [current checklist](BUILD_CHECKLIST.md#current-execution) controls approved work; [project status](PROJECT_STATUS.md) and [verification records](TESTING.md) distinguish local completion from review, publication and deployment.
 
 ## Product Tour
 
@@ -76,6 +85,8 @@ Candidates scatter their preparation across disconnected tools: LeetCode or a sh
 
 ## Features
 
+The descriptions below cover the repository implementation. Use the status table above for deployment and preview limits; they are not a claim that every feature or content revision is currently available on the live site.
+
 ### My Plan
 
 The planner is free to preview and needs a login to save. You pick a goal (big-tech SDE, placements, a role roadmap), a sheet, the weeks you have and the hours you can study, and the server builds a day-by-day plan.
@@ -118,11 +129,17 @@ Paste a job description and add your resume (PDF or pasted text). You get a repo
 - **Industry Sheets:** Tracks Blind 75, NeetCode 150, Striver A2Z, Striver SDE, and Love Babbar 450. Problems link to their practice pages; the Striver sheets also show his video lecture and article beside each problem. Filter by difficulty, hide solved problems, search, and continue from your next unsolved problem.
 - **Live Sync:** Problem completions toggle asynchronously, instantly refreshing dashboard metrics.
 
+**DSA thinking guides — local development preview:** 35 guide families cover 125 subpatterns/decision units, with 105 neutral self-review tasks. They explain topic-to-pattern mapping, when to use a pattern, how to think, why it works and when it fails, in simple English with Java examples. They are not full DSA lectures or a hosted code judge.
+
+Phase 4.5 connects these guides to all 87 sheet topics, all 13 DSA roadmap steps and eligible My Plan task dialogs. Saved progress, review dates, scheduling and Today's single Start button are preserved. Practice self-reviews are unsaved and do not create verified learning evidence. Independent DSA review and approved live publication remain pending. See the [integration and release handoff](docs/content/source-notes/dsa-phase45.md).
+
 ### CS Fundamentals Library & Semantic Search
 
-- **Notes written from sources:** Five Markdown subjects contain **66 sections / 467 topics**: DBMS 10/76, OS 11/84, Networks 10/70, Java OOP 12/76 and System Design 23/161 (11 foundations and 12 cases). Lessons use simple English, examples, failure cases, interview questions and five-question quizzes; 127 diagrams support the explanations. [Phase 3 verification](TESTING.md#phase-37-final-subject-integration) distinguishes executed examples/models from conceptual checks. Historical last-checked dates are display metadata; independent review and approved live publication of the revised batches remain pending.
-- **Semantic search (`Ctrl+K` & `/notes`):** The 66 CS notes sections, 9 roadmaps and 50 behavioral questions are chunked into **666** self-contained pieces (`chunker.js`, v2; all 660 pre-Phase-3.5 IDs retained), embedded with `gemini-embedding-001` (`768` dims, normalized), and indexed in MongoDB Atlas `$vectorSearch`. Client-side page matching stays instant; semantic search fires only after a `450 ms` pause (or `Enter`) on 4+ characters, with `AbortController`, a 15-minute query-embedding cache and zero LLM generation calls. If Atlas or the embedding budget is unavailable, search falls back seamlessly to an in-memory `(1 + cosine) / 2` scan or MongoDB `$text` keyword search.
+- **Notes written from sources:** The local corpus contains five Markdown subjects with **66 sections / 467 topics**: DBMS 10/76, OS 11/84, Networks 10/70, Java OOP 12/76 and System Design 23/161 (11 foundations and 12 cases). Lessons use simple English, examples, failure cases, interview questions and five-question quizzes; 127 diagrams support the explanations. [Phase 3 verification](TESTING.md#phase-37-final-subject-integration) distinguishes executed examples/models from conceptual checks. The owner confirms a teacher reviewed all latest Phase 3 notes on **23 December 2026**; see the [review scope and limits](docs/content/source-notes/phase3-integration.md#owner-confirmed-teacher-content-review). Formal per-topic source/execution sign-off and approved live publication remain separate gates. Historical last-checked dates are display metadata.
+- **Semantic search (`Ctrl+K` & `/notes`):** The 66 CS notes sections, 9 roadmaps and 50 behavioral questions are chunked into **666** self-contained pieces (`chunker.js`, v2; all 660 pre-Phase-3.5 IDs retained). The embedding pipeline uses `gemini-embedding-001` (`768` dims, normalized) and MongoDB Atlas `$vectorSearch` after approved ingestion. Client-side page matching stays instant; semantic search fires only after a `450 ms` pause (or `Enter`) on 4+ characters, with `AbortController`, a 15-minute query-embedding cache and zero LLM generation calls. If Atlas or the embedding budget is unavailable, search falls back seamlessly to an in-memory `(1 + cosine) / 2` scan or MongoDB `$text` keyword search.
   Phases 3.1–3.7 refreshed the local corpus and verified disposable DBMS/OS/CN/OOP/HLD ingestion, keyword retrieval and idempotent replay, including stale/missing case-study chunks and the exact CN/OS integration corrections. The 12 system-design case walkthroughs/ladders join the 11 foundation cases and earlier four-subject material in retrievable topic chunks. All 666 current IDs remain stable. Live notes/Knowledge re-seeding remains part of approved publication; see the [re-sync procedure](docs/content/source-notes/phase3-integration.md#knowledge-and-live-release).
+
+Phase 4 adds a **separate 791-chunk local preview manifest** (666 default + 125 DSA units). Draft retrieval requires an explicit development/test opt-in and is blocked in production. Disposable integration uses synthetic vectors to check ingestion, replay, retrieval and citation handling; it does not establish real embedding quality or update Atlas. The default manifest remains 666 chunks; real embedding/publication work is pending. [Preview commands and limits](docs/content/source-notes/dsa-phase45.md#artifacts-and-local-checks).
 
 ### STAR Resume & Behavioral Hub
 
@@ -211,8 +228,6 @@ flowchart LR
 
 _The Role Analyzer path: the resume PDF is read in memory, contact details are removed, the text goes to the AI, and the reply is checked again by code. The resume itself is never stored._
 
-_The Role Analyzer path: the resume PDF is read in memory, contact details are removed, the text goes to the AI, and the reply is checked again by code. The resume itself is never stored._
-
 ### Request Lifecycle
 
 ```mermaid
@@ -290,6 +305,7 @@ sequenceDiagram
 
 ```text
 prepstack/
+├── direction/                   # Current master roadmap, module research/plans and historical proposals
 ├── docs/                        # Technical notes, plans, research, content sources and README screenshots
 ├── PROJECT_STATUS.md            # What is done, what is left, and the build order
 ├── CLAUDE.md                    # Rules for AI agents working on the project
@@ -323,6 +339,7 @@ prepstack/
     │   │   ├── problem-notes/   # Saved problem notes and allowed choices
     │   │   ├── notes/           # CS notes, validators, content and notes seed
     │   │   ├── knowledge/       # Semantic search, chunker, embedder, retriever and manifest
+    │   │   ├── learning/        # Shared skill/topic identities, evidence records and trusted planner evidence
     │   │   ├── ai/              # AI provider chain and shared provider budgets
     │   │   ├── project/         # Generated project ideas
     │   │   ├── usage/           # Usage API
@@ -839,7 +856,7 @@ With Redis on, cached public reads can show content up to about 15 minutes old a
 | Script | Description |
 |---|---|
 | `npm run dev` | Launches the dev server |
-| `npm run build` | Builds the bundle, then writes one HTML page per route (title, description, share tags, and for notes sections, sheets, roadmaps and the behavioral guide the real text), `sitemap.xml` (91 pages, 64 of them notes sections) and `robots.txt`, and fails if any SEO check fails |
+| `npm run build` | Builds the bundle, then writes one HTML page per route (title, description, share tags, and for notes sections, sheets, roadmaps and the behavioral guide the real text), `sitemap.xml` and `robots.txt` (latest recorded build: 103 pages / 93 indexable, including 66 notes sections; development-only DSA routes/content excluded), and fails if any SEO check fails |
 | `npm run build:app` | Plain Vite build only (no SEO step) |
 | `npm run lint` | Analyzes code style with ESLint |
 | `npm run preview` | Previews the production bundle |
@@ -852,9 +869,11 @@ With Redis on, cached public reads can show content up to about 15 minutes old a
 
 | Suite | Count | How to run |
 |---|---|---|
-| Server (`node:test` + `supertest` + in-memory MongoDB) | **1214 tests** | `cd server && npm test` |
-| Client unit tests (Vitest, no browser) | **222 tests** in 18 files | `cd client && npm test` |
-| Browser flows (Playwright) | **34 flows** in 4 files | `cd client && npm run test:browser` |
+| Server (`node:test` + `supertest` + in-memory MongoDB) | Latest full run: **1,272 passed / 238 suites** | `cd server && npm test` |
+| Client unit tests (Vitest, no browser) | Latest full run: **252 passed / 20 files** | `cd client && npm test` |
+| Browser flows (Playwright) | Phase 4.5: **14 distinct Chrome journeys passed**, including a corrected-wait focused rerun | `cd client && npm run test:browser` |
+
+These are saved results from the [Phase 4.5 verification](TESTING.md#phase-45-dsa-integration), not checks rerun for this README. Browser runs target different slices; the 14 journeys are not the entire browser suite. Latest lint/build/SEO checks passed with zero SEO warnings; existing bundle-size warnings remain. Physical phones, Safari/Firefox, live Atlas and real DSA embeddings were not verified by those checks.
 
 The server tests need no real keys and no network: the AI providers, Google sign-in, email and Redis are faked (Redis by `ioredis-mock`, which runs the real Lua scripts, and a small fake with its own clock in `server/test/helpers/fake-redis.js`). They cover auth and sessions (refresh rotation, replay defence, revocation, attack-style races and cross-site requests), the DSA, notes and project APIs, account deletion, the per-account login lock, password reset by email, rate limits, the AI provider chain and budget, the session cache, My plan (including generated scenarios and simulated student lives), the Role Analyzer (score maths, quote checking, closed skill list, PDF checks, privacy rules), and an architecture test that fails when a module imports one it should not. Two Redis checks need the real service and are opt-in: `npm run test:redis-live` and `npm run measure:cache`.
 
@@ -909,11 +928,10 @@ The rules checked on every plan: no duplicate items; nothing outside the plan wi
 
 ### Roadmap
 
-- A two-week study of My plan with students ([kit](docs/research/STUDENT_CHECK.md)).
-- A labelled benchmark for the Role Analyzer ([method and runner](docs/research/ANALYZER_BENCHMARK.md)).
-- Readiness by topic (which topics you can re-solve without hints), and a LeetCode auto-sync extension.
-- An AI job queue (BullMQ) for the AI features, then hardening.
-- More notes: low-level design and deeper sections for each subject.
+- **Phase 8 — Roadmaps:** audit the nine existing paths, clarify learning order, build accessible milestones, reconcile resources/practice, then verify My Plan/Knowledge integration and release readiness. [Six subphases](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages). Planning is complete; implementation has not started. The 8A visual graph is a separate extension after list/link stability.
+- **Then 7 → 5 → 6:** Career preparation, SQL practice, then LLD/machine coding. SQL and LLD are deferred, not removed; future practice must be connected without rewriting saved progress.
+- **Release work remains separate:** required DSA review, publication approval, backup/restore readiness, Notes/Knowledge re-seeding, real embeddings and deployed checks. A My Plan learner pilot also remains pending ([kit](docs/research/STUDENT_CHECK.md)).
+- **Later phases and extensions:** Analyzer evaluation, evidence summaries, core Autopilot, grounded help and optional companion features follow the [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md) and its dependencies. Historical proposals are not the current build order.
 
 ## Project Documentation
 
@@ -923,6 +941,11 @@ See the [docs index](docs/README.md) for implementation notes, research, and pla
 |---|---|
 | [PROJECT_STATUS.md](PROJECT_STATUS.md) | What is done, what is left, and the build order |
 | [BUILD_CHECKLIST.md](BUILD_CHECKLIST.md) | The ordered to-do list |
+| [direction/whole/PREPSTACK_MASTER_ROADMAP.md](direction/whole/PREPSTACK_MASTER_ROADMAP.md) | Current phase dependencies, approved feature allocation and execution order |
+| [direction/whole/MODULE_IMPLEMENTATION_PLANS.md](direction/whole/MODULE_IMPLEMENTATION_PLANS.md) | Shared implementation contracts and module sequencing |
+| [direction/module/ROADMAP_MODULE.md](direction/module/ROADMAP_MODULE.md) | Phase 8 scope, six subphases and separate 8A extension |
+| [docs/plans/DSA_LESSONS_PLAN.md](docs/plans/DSA_LESSONS_PLAN.md) | Phase 4 thinking-guide scope, subphases and release gates |
+| [docs/content/source-notes/dsa-phase45.md](docs/content/source-notes/dsa-phase45.md) | Local DSA integrations, Knowledge preview commands and release/rollback handoff |
 | [TESTING.md](TESTING.md) | What is tested, how, and what is not covered |
 | [docs/ENGINEERING.md](docs/ENGINEERING.md) | More engineering details behind the highlights above |
 | [docs/plans/MY_PLAN_PLAN.md](docs/plans/MY_PLAN_PLAN.md) | How My plan works and why |
