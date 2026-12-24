@@ -110872,5 +110872,31 @@
     "progressMigration": false,
     "independentReview": "pending",
     "release": "hold"
+  },
+  "roadmapCurriculum": {
+    "phase": "8.1",
+    "status": "local-structure-self-checked-not-published",
+    "curriculum": "docs/content/roadmap-curriculum.json",
+    "contentHash": "0cdaeb3d6ddf1c2c99214e138c361463eb8ce655a93ca0c20eaf9ec50e78d5de",
+    "sourceNotes": "docs/content/source-notes/roadmap-phase81.md",
+    "expansionResearch": "docs/content/source-notes/roadmap-expansion-phase81.md",
+    "existingPaths": 9,
+    "candidatePaths": 7,
+    "existingMilestones": 83,
+    "candidateMilestones": 44,
+    "topicGroups": 272,
+    "namedTopicEntries": 1135,
+    "sourceRecords": 49,
+    "sharedDraftFoundations": 15,
+    "progressMigration": false,
+    "runtimeConsumption": false,
+    "knowledgePublication": false,
+    "checks": {
+      "structure": "passed",
+      "selfReview": "passed",
+      "independentReview": "pending",
+      "release": "hold"
+    },
+    "limits": "Curriculum design/source scopes and synthetic structural tests only; exact per-group resource/exercise/rubric execution is 8.3 work. Current runtime wording corrections remain explicitly assigned to 8.3."
   }
 }

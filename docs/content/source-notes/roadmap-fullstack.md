@@ -65,3 +65,33 @@ Status: read by us; two AI reviewers (not an outside reader) read the steps agai
 
 ## Terms of use
 MDN: Creative Commons. Wikipedia: CC BY-SA 4.0. OWASP: CC BY-SA 4.0. Python docs: PSF licence. scikit-learn: BSD. FastAPI: MIT. Other sites: copyright notices with no open licence; we restate and link, we do not copy.
+
+## Phase 8.1 research — 24 December 2026 (UTC)
+
+This dated addendum supersedes broad topic-summary presentation decisions, not the historical execution/review records above. It records curriculum design research, not a new lesson release, independent review or measured learner outcome.
+
+### Primary sources read for this batch
+
+- **P05 — [Full Stack Open general information](https://fullstackopen.com/en/part0/general_info/)**: Prerequisites, cumulative exercises and debugging/help guidance; not course completion.
+- **P06 — [Thinking in React](https://react.dev/learn/thinking-in-react)**: Component hierarchy, state selection and data flow; no sample execution.
+- **P07 — [React Effects guidance](https://react.dev/learn/you-might-not-need-an-effect)**: External-system synchronization versus derived state/event handling; not an API-version compatibility check.
+- **P15 — [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html)**: Query/join/aggregate/constraint/transaction/window-function outline; not exhaustive SQL coverage.
+- **P20 — [GitHub Actions concepts](https://docs.github.com/en/actions/get-started/understand-github-actions)**: Events, jobs, steps, runners, workflows and dependencies; no CI execution.
+- **P25 — [Express security checklist](https://expressjs.com/en/security/)**: Application responsibility, HTTP/Node prerequisites and security checklist; original old resource redirected here.
+
+### Resulting curriculum decisions
+
+- State the programming/web/Git entry bridge: framework setup alone is not a zero-to-programming path.
+- Reuse Frontend/Backend foundations while making cross-layer state, authorization and debugging the distinct outcomes.
+- Keep MERN identity intact; a relational alternative is an explicit branch rather than a silent replacement of MongoDB.
+
+The [Full Stack MERN draft](../roadmap-curriculum.json) uses design key `fullstack` and retains every current milestone ID. Named group topics, explicit prerequisites, entry bridges, optional depth and experienced follow-ups are in that single structured overlay. Sources support the stated scope, not every linked site in full; exact group-level resource assignments, original exercises and rubric execution are Phase 8.3 work. Existing estimates are preserved, not newly calibrated.
+
+Learner/practical evidence and research limits are separated in the [Phase 8.1 synthesis](roadmap-phase81.md#learner-and-interview-evidence). Public reports guide emphasis; no survey/interview-frequency or employer-readiness claim is inferred. Existing teacher review of Notes does not review this new roadmap draft.
+
+Additional exact wording checks (same access date):
+
+- **P34 — [OpenID Connect explained](https://openid.net/developers/how-connect-works/)**: Authentication layer on OAuth 2.0 and ID-token role; not a complete provider integration or security proof.
+- **P38 — [MDN Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)**: Secure, HttpOnly and SameSite attributes including Lax/Strict/None behavior and limits; no browser compatibility test.
+
+The structured overlay records wording corrections for 8.3; unchanged runtime summaries are not claimed fixed by this research phase.

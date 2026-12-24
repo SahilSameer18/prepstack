@@ -7,9 +7,9 @@
 - [x] Plan Phase 8 subphases in the [Roadmaps companion](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages). The plan is approved; the completed baseline and remaining implementation are tracked below.
 - [x] **8.0:** audit all nine paths / 83 steps / 557 topic summaries; record identities, estimates, resources and projections, check references and nine saved-plan preservation scenarios. [Baseline and findings](docs/content/source-notes/roadmap-phase80.md). No curriculum/UI migration.
 - [x] Expand Phase 8/8A planning to nine existing paths plus seven named candidates; reconcile overlap/prerequisites and [batches A–F](direction/module/ROADMAP_MODULE.md#delivery-batches). Candidates are not implemented or released.
-- [ ] **Next — 8.1:** research batches A–F, record all seven candidate dispositions and shared prerequisites, and define clear topic groups/depth using existing source records.
+- [x] **8.1:** research all nine existing paths and seven candidates; record 127 milestone goals / 272 topic groups, entry bridges, required/optional depth, candidate dispositions and explicit prerequisites. [Research/structure handoff](docs/content/source-notes/roadmap-phase81.md). Draft only; runtime/progress unchanged.
 - [x] Agree the topic-group model and research-before-curriculum workflow for Phase 8 and shared-data graph/list parity for 8A. [Contract](direction/module/ROADMAP_MODULE.md#phase-8-subphases).
-- [ ] **8.2:** improve the existing accessible milestone list/detail with topic groups, technical topic previews and a clear learn/practise/check flow.
+- [ ] **Next — 8.2:** implement the shared accessible topic-group/list/detail contract using the unpublished curriculum structure and stable identities; exact activity authoring and release stay in 8.3–8.5.
 - [ ] **8.3:** upgrade all nine paths and develop qualifying expansion entries in the approved batches, with precise resources, practice, checkpoints and original briefs.
 - [ ] **8.4:** verify My Plan/Knowledge integration, real availability and protected history.
 - [ ] **8.5:** reconcile all nine existing paths and seven candidate dispositions; complete content/link, responsive/accessibility, compatibility and release-preparation checks per ready batch.

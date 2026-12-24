@@ -57,3 +57,32 @@ CS50 licence text; Node test-runner page tail; Docker workshop parts; Helmet lic
 
 ## Terms of use
 MDN: Creative Commons (version not named). OWASP: CC BY-SA 4.0. RFCs: IETF Trust. Node.js, Express, Jest, MongoDB, Docker, Railway, Render, GitHub pages: copyright notices, no open licence stated; we restate and link, we do not copy. express-rate-limit and supertest: MIT.
+
+## Phase 8.1 research — 24 December 2026 (UTC)
+
+This dated addendum supersedes broad topic-summary presentation decisions, not the historical execution/review records above. It records curriculum design research, not a new lesson release, independent review or measured learner outcome.
+
+### Primary sources read for this batch
+
+- **P03 — [Node.js prerequisites](https://nodejs.org/learn/getting-started/how-much-javascript-do-you-need-to-know-to-use-nodejs)**: Language prerequisites and asynchronous JavaScript list.
+- **P04 — [Node.js introduction](https://nodejs.org/learn/getting-started/introduction-to-nodejs)**: Runtime introduction, HTTP example and learning navigation; no local example execution.
+- **P15 — [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html)**: Query/join/aggregate/constraint/transaction/window-function outline; not exhaustive SQL coverage.
+- **P19 — [Docker container concepts](https://docs.docker.com/learn/content/what-is-a-container/)**: Container/image/process distinction and portability context; no container run.
+- **P25 — [Express security checklist](https://expressjs.com/en/security/)**: Application responsibility, HTTP/Node prerequisites and security checklist; original old resource redirected here.
+
+### Resulting curriculum decisions
+
+- Add an explicit JavaScript language/async bridge before Node/Express. The Node prerequisite guide is not a substitute for teaching programming.
+- Keep API contracts/validation separate from persistence, access control and operations. Retain SQL fundamentals alongside document-model trade-offs.
+- Practice failure handling, ownership and idempotency; deeper distributed tooling is optional, not proof of senior readiness.
+
+The [Backend Development draft](../roadmap-curriculum.json) uses design key `backend` and retains every current milestone ID. Named group topics, explicit prerequisites, entry bridges, optional depth and experienced follow-ups are in that single structured overlay. Sources support the stated scope, not every linked site in full; exact group-level resource assignments, original exercises and rubric execution are Phase 8.3 work. Existing estimates are preserved, not newly calibrated.
+
+Learner/practical evidence and research limits are separated in the [Phase 8.1 synthesis](roadmap-phase81.md#learner-and-interview-evidence). Public reports guide emphasis; no survey/interview-frequency or employer-readiness claim is inferred. Existing teacher review of Notes does not review this new roadmap draft.
+
+Additional exact wording checks (same access date):
+
+- **P34 — [OpenID Connect explained](https://openid.net/developers/how-connect-works/)**: Authentication layer on OAuth 2.0 and ID-token role; not a complete provider integration or security proof.
+- **P38 — [MDN Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)**: Secure, HttpOnly and SameSite attributes including Lax/Strict/None behavior and limits; no browser compatibility test.
+
+The structured overlay records wording corrections for 8.3; unchanged runtime summaries are not claimed fixed by this research phase.

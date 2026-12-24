@@ -22,3 +22,24 @@ From general knowledge, not from a page we read (flagged in SOURCES.md): @PostMa
 
 ## Terms of use
 Oracle, Broadcom/Spring, Apache Maven, JUnit: copyright notices or the licences named above; we restate and link, we do not copy.
+
+## Phase 8.1 research — 24 December 2026 (UTC)
+
+This dated addendum supersedes broad topic-summary presentation decisions, not the historical execution/review records above. It records curriculum design research, not a new lesson release, independent review or measured learner outcome.
+
+### Primary sources read for this batch
+
+- **P11 — [Dev.java learning catalog](https://dev.java/learn/)**: Language, API, build/runtime and concurrency topic navigation; not a Java certification.
+- **P12 — [Spring REST guide](https://spring.io/guides/gs/rest-service/)**: Controller/DTO/request example and build prerequisites; no guide execution.
+- **P13 — [Spring Data JPA guide](https://spring.io/guides/gs/accessing-data-jpa/)**: Entity/repository persistence example and prerequisites; no SQL performance verification.
+- **P15 — [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html)**: Query/join/aggregate/constraint/transaction/window-function outline; not exhaustive SQL coverage.
+
+### Resulting curriculum decisions
+
+- Separate Java/OOP, collections/exceptions, concurrency, build/test tools and Spring application layers.
+- Give Spring persistence a SQL bridge and distinguish DTO/controller contracts from entity/repository concerns.
+- Keep concurrent-API depth optional and test authorization/persistence boundaries; the learning catalog is not proof of a fully verified course.
+
+The [Java & Spring Boot draft](../roadmap-curriculum.json) uses design key `java-spring` and retains every current milestone ID. Named group topics, explicit prerequisites, entry bridges, optional depth and experienced follow-ups are in that single structured overlay. Sources support the stated scope, not every linked site in full; exact group-level resource assignments, original exercises and rubric execution are Phase 8.3 work. Existing estimates are preserved, not newly calibrated.
+
+Learner/practical evidence and research limits are separated in the [Phase 8.1 synthesis](roadmap-phase81.md#learner-and-interview-evidence). Public reports guide emphasis; no survey/interview-frequency or employer-readiness claim is inferred. Existing teacher review of Notes does not review this new roadmap draft.

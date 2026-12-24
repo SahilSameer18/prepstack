@@ -60,3 +60,25 @@ Status: read by us; two AI reviewers (not an outside reader) read the steps agai
 
 ## Terms of use
 MDN: Creative Commons. Wikipedia: CC BY-SA 4.0. OWASP: CC BY-SA 4.0. Python docs: PSF licence. scikit-learn: BSD. FastAPI: MIT. Other sites: copyright notices with no open licence; we restate and link, we do not copy.
+
+## Phase 8.1 research — 24 December 2026 (UTC)
+
+This dated addendum supersedes broad topic-summary presentation decisions, not the historical execution/review records above. It records curriculum design research, not a new lesson release, independent review or measured learner outcome.
+
+### Primary sources read for this batch
+
+- **P14 — [pandas introductory tutorials](https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html)**: Tabular input, selection, joins, aggregation, reshape and time-series topic navigation.
+- **P16 — [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)**: Model/data/evaluation/production curriculum overview; no ML benchmark run.
+- **P17 — [Google ML prerequisites](https://developers.google.com/machine-learning/crash-course/prereqs-and-prework)**: Python/NumPy/pandas and mathematical prework; optional calculus distinguished.
+- **P18 — [scikit-learn common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html)**: Inconsistent preprocessing and leakage sections; pipeline/split-before-fit guidance.
+- **P27 — [Python tutorial](https://docs.python.org/3/tutorial/)**: Language outline and explicit prior-programming assumption; do not offer this alone as a complete absolute-beginner bridge.
+
+### Resulting curriculum decisions
+
+- State Python/NumPy/pandas and maths bridges. The official Python tutorial itself assumes previous programming.
+- Keep dataset split/leakage guidance before fitted preprocessing; make model baselines, appropriate validation and error analysis explicit.
+- Deep learning is optional for the baseline classical-ML route; deployment does not require finishing deep learning.
+
+The [Machine Learning draft](../roadmap-curriculum.json) uses design key `machine-learning` and retains every current milestone ID. Named group topics, explicit prerequisites, entry bridges, optional depth and experienced follow-ups are in that single structured overlay. Sources support the stated scope, not every linked site in full; exact group-level resource assignments, original exercises and rubric execution are Phase 8.3 work. Existing estimates are preserved, not newly calibrated.
+
+Learner/practical evidence and research limits are separated in the [Phase 8.1 synthesis](roadmap-phase81.md#learner-and-interview-evidence). Public reports guide emphasis; no survey/interview-frequency or employer-readiness claim is inferred. Existing teacher review of Notes does not review this new roadmap draft.

@@ -61,3 +61,33 @@ Status: read by us; two AI reviewers (not an outside reader) read the steps agai
 
 ## Terms of use
 MDN: Creative Commons. Wikipedia: CC BY-SA 4.0. OWASP: CC BY-SA 4.0. Python docs: PSF licence. scikit-learn: BSD. FastAPI: MIT. Other sites: copyright notices with no open licence; we restate and link, we do not copy.
+
+## Phase 8.1 research — 24 December 2026 (UTC)
+
+This dated addendum supersedes broad topic-summary presentation decisions, not the historical execution/review records above. It records curriculum design research, not a new lesson release, independent review or measured learner outcome.
+
+### Primary sources read for this batch
+
+- **P14 — [pandas introductory tutorials](https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html)**: Tabular input, selection, joins, aggregation, reshape and time-series topic navigation.
+- **P15 — [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html)**: Query/join/aggregate/constraint/transaction/window-function outline; not exhaustive SQL coverage.
+- **P17 — [Google ML prerequisites](https://developers.google.com/machine-learning/crash-course/prereqs-and-prework)**: Python/NumPy/pandas and mathematical prework; optional calculus distinguished.
+- **P24 — [Microsoft PivotTables](https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data)**: Data organization and pivot-summary workflow; product/version access differs, no paid spreadsheet required.
+- **P27 — [Python tutorial](https://docs.python.org/3/tutorial/)**: Language outline and explicit prior-programming assumption; do not offer this alone as a complete absolute-beginner bridge.
+- **P32 — [NIST statistical comparisons introduction](https://www.itl.nist.gov/div898/handbook/prc/section1/prc1.htm)**: Scope: statistical tests, confidence intervals, assumptions and interpretation. No numerical examples executed.
+
+### Resulting curriculum decisions
+
+- Organise questions/data grain, preparation, statistics, SQL and communication separately.
+- Make SQL joins/window functions and uncertainty/causation visible; require SQL before business-analysis checkpoints that use it.
+- Preserve current step order/IDs while explicit prerequisites allow SQL independently after data fundamentals; spreadsheet product choice is not the learning outcome.
+
+The [Data Analytics draft](../roadmap-curriculum.json) uses design key `data-analytics` and retains every current milestone ID. Named group topics, explicit prerequisites, entry bridges, optional depth and experienced follow-ups are in that single structured overlay. Sources support the stated scope, not every linked site in full; exact group-level resource assignments, original exercises and rubric execution are Phase 8.3 work. Existing estimates are preserved, not newly calibrated.
+
+Learner/practical evidence and research limits are separated in the [Phase 8.1 synthesis](roadmap-phase81.md#learner-and-interview-evidence). Public reports guide emphasis; no survey/interview-frequency or employer-readiness claim is inferred. Existing teacher review of Notes does not review this new roadmap draft.
+
+Additional exact wording checks (same access date):
+
+- **P36 — [NIST statistical tests](https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm)**: Hypothesis-test framing and assumptions; not executed statistical examples.
+- **P37 — [NIST confidence intervals](https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm)**: Repeated-procedure interpretation of confidence intervals; not a probability claim about a fixed unknown parameter.
+
+The structured overlay records wording corrections for 8.3; unchanged runtime summaries are not claimed fixed by this research phase.

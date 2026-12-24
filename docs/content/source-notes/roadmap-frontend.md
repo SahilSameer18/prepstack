@@ -62,3 +62,32 @@ Status: read by us; two AI reviewers (not an outside reader) read the steps agai
 
 ## Terms of use
 MDN: Creative Commons. Wikipedia: CC BY-SA 4.0. OWASP: CC BY-SA 4.0. Python docs: PSF licence. scikit-learn: BSD. FastAPI: MIT. Other sites: copyright notices with no open licence; we restate and link, we do not copy.
+
+## Phase 8.1 research — 24 December 2026 (UTC)
+
+This dated addendum supersedes broad topic-summary presentation decisions, not the historical execution/review records above. It records curriculum design research, not a new lesson release, independent review or measured learner outcome.
+
+### Primary sources read for this batch
+
+- **P01 — [MDN Curriculum](https://developer.mozilla.org/en-US/curriculum/)**: Module outline: web standards, HTML/CSS/JS, accessibility, Git and extensions; not every linked chapter.
+- **P02 — [MDN JavaScript fundamentals](https://developer.mozilla.org/en-US/curriculum/core/javascript-fundamentals/)**: JavaScript topic outline and learning outcomes; source selection, not executed exercises.
+- **P06 — [Thinking in React](https://react.dev/learn/thinking-in-react)**: Component hierarchy, state selection and data flow; no sample execution.
+- **P07 — [React Effects guidance](https://react.dev/learn/you-might-not-need-an-effect)**: External-system synchronization versus derived state/event handling; not an API-version compatibility check.
+- **P23 — [TypeScript Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)**: Basic types, arrays/objects, functions and unions; not full advanced type-system coverage.
+- **P26 — [Next.js React Foundations](https://nextjs.org/learn/react-foundations)**: HTML/CSS/JS prerequisites and progression through React to framework use; no requirement that all frontend roles use Next.js.
+
+### Resulting curriculum decisions
+
+- Replace broad JavaScript summaries with nine explicit groups; keep variables/types, scope/closures, DOM/events and asynchronous work distinct.
+- Separate React state/derived values from Effects. Add accessibility/testing and a TypeScript bridge without making every optional framework a beginner prerequisite.
+- CSS Frameworks and Next.js are optional branches in this draft, not prerequisites for basic production delivery.
+
+The [Frontend Development draft](../roadmap-curriculum.json) uses design key `frontend` and retains every current milestone ID. Named group topics, explicit prerequisites, entry bridges, optional depth and experienced follow-ups are in that single structured overlay. Sources support the stated scope, not every linked site in full; exact group-level resource assignments, original exercises and rubric execution are Phase 8.3 work. Existing estimates are preserved, not newly calibrated.
+
+Learner/practical evidence and research limits are separated in the [Phase 8.1 synthesis](roadmap-phase81.md#learner-and-interview-evidence). Public reports guide emphasis; no survey/interview-frequency or employer-readiness claim is inferred. Existing teacher review of Notes does not review this new roadmap draft.
+
+Additional exact wording checks (same access date):
+
+- **P35 — [Web Vitals](https://web.dev/articles/vitals)**: Loading/interactivity/layout-stability metrics and lab/field distinction; no app performance measurement.
+
+The structured overlay records wording corrections for 8.3; unchanged runtime summaries are not claimed fixed by this research phase.

@@ -56,3 +56,23 @@ Status: read by us; two AI reviewers (not an outside reader) read the steps agai
 
 ## Terms of use
 MDN: Creative Commons. Wikipedia: CC BY-SA 4.0. OWASP: CC BY-SA 4.0. Python docs: PSF licence. scikit-learn: BSD. FastAPI: MIT. Other sites: copyright notices with no open licence; we restate and link, we do not copy.
+
+## Phase 8.1 research — 24 December 2026 (UTC)
+
+This dated addendum supersedes broad topic-summary presentation decisions, not the historical execution/review records above. It records curriculum design research, not a new lesson release, independent review or measured learner outcome.
+
+### Primary sources read for this batch
+
+- **P08 — [Android Basics with Compose](https://developer.android.com/courses/android-basics-compose/course)**: Course units and prerequisite descriptions, state/testing/storage/network progression; no emulator run.
+- **P09 — [Android architecture recommendations](https://developer.android.com/topic/architecture/recommendations)**: Layered architecture, UI/data separation and recommendation levels; adapt to app needs.
+- **P10 — [Kotlin coroutines basics](https://kotlinlang.org/docs/coroutines-basics.html)**: Suspension, concurrency and coroutine scope examples; no execution.
+
+### Resulting curriculum decisions
+
+- Separate Kotlin language, coroutine basics and Android lifecycle before complex UI/data work.
+- Make state hoisting, recomposition, ViewModel/repository boundaries, offline errors and lifecycle-aware cancellation visible.
+- Firebase is optional; local persistence/networking and a local APK route remain useful without managed services or store fees.
+
+The [Android Development draft](../roadmap-curriculum.json) uses design key `android` and retains every current milestone ID. Named group topics, explicit prerequisites, entry bridges, optional depth and experienced follow-ups are in that single structured overlay. Sources support the stated scope, not every linked site in full; exact group-level resource assignments, original exercises and rubric execution are Phase 8.3 work. Existing estimates are preserved, not newly calibrated.
+
+Learner/practical evidence and research limits are separated in the [Phase 8.1 synthesis](roadmap-phase81.md#learner-and-interview-evidence). Public reports guide emphasis; no survey/interview-frequency or employer-readiness claim is inferred. Existing teacher review of Notes does not review this new roadmap draft.

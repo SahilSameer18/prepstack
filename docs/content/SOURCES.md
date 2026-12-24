@@ -1,5 +1,7 @@
 # Sources
 
+Phase 8.1: [research synthesis, scope and limits](source-notes/roadmap-phase81.md), [seven expansion records](source-notes/roadmap-expansion-phase81.md) and the nine existing roadmap source-note addenda. The [unpublished curriculum](roadmap-curriculum.json) binds 49 primary-source records to clear topic groups and prerequisite bridges; scopes distinguish indexes/overviews from exact technical readings. Learner/interview reports guide emphasis, not frequency or readiness scores. Local structure only; independent review/publication held.
+
 Phase 4.5: [integration, preservation, Knowledge export and release handoff](source-notes/dsa-phase45.md). Reuses the version-bound 35-guide/125-unit content without new technical lesson claims. The default 666 chunks remain unchanged; 125 draft units join only the separate 791-chunk local preview. Independent review/publication remain held.
 
 Phases 4.3/4.4: [research, source limits and coverage](source-notes/dsa-phase4344.md), [exact Java check](checks/dsa-advanced-check.cjs) and [results](checks/dsa-advanced-check-output.json). 20 new families, 66 variations, 60 unsaved tasks; independent review/release held.

@@ -2,7 +2,7 @@
 
 **Prepared for:** Sahil Sameer Siddique, PrepStack  
 **Date:** 21 December 2026 (IST)  
-**Revision:** 1.5 — nine existing paths, seven expansion candidates and prerequisite-led batches
+**Revision:** 1.6 — Phase 8.1 researched curriculum and prerequisite structure
 
 **Scope:** Phase 8 Roadmaps and supporting research for later releases  
 **Repository:** [SahilSameer18/prepstack](https://github.com/SahilSameer18/prepstack) · [Live PrepStack](https://prepstack-ss.vercel.app)
@@ -913,6 +913,8 @@ The current screen already has expandable milestones and topic summaries. Improv
 **Compatibility before topic restructuring:** current planner milestone IDs include positional topic numbers. Preserve existing roadmap/step IDs, numeric route aliases, saved curriculum snapshots, split parts, completed/locked items and evidence identities. New topic-group IDs must be stable and mapped deliberately; never derive saved progress from a topic's new display position. The list, future graph, planner and Knowledge projections must agree on destinations and release availability. Do not force the current 4–8 topic-string validation rule onto the new group model; change its contract deliberately in later subphases with compatibility checks.
 
 **Phase 8.0 complete locally:** the audit records the existing inventory and compatibility baseline only; no curriculum, UI or saved progress changed. Research-driven syllabus changes begin in 8.1; topic-level screens follow in 8.2/8.3. [Audit and baseline](../../docs/content/source-notes/roadmap-phase80.md).
+
+**Phase 8.1 complete locally:** all nine existing paths and seven candidates have a [researched draft structure](../../docs/content/source-notes/roadmap-phase81.md): 127 milestone goals, 272 topic groups, 15 shared draft foundations and explicit prerequisite/depth choices. The [single overlay](../../docs/content/roadmap-curriculum.json) is not consumed by the app, planner or Knowledge. Sources, graph references/cycles, legacy identities and register/release boundaries are self-checked; this is not verified teaching effectiveness or publication. Six current-summary corrections are assigned to 8.3. Next: 8.2 shared presentation; exact group activities/resources remain 8.3 work.
 
 | Subphase | What we build or check | Why / exit evidence |
 |---|---|---|

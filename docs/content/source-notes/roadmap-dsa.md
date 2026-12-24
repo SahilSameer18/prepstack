@@ -48,3 +48,22 @@ MIT OpenCourseWare 6.006 Spring 2020 (course home only; the lecture list was not
 
 ## Not read or unverified
 Lecture titles of MIT 6.006; the full tails of several Wikipedia pages; Dijkstra's binary-heap bound is [S]; linked-list cycle remark is [S]; no outside reader.
+
+## Phase 8.1 research — 24 December 2026 (UTC)
+
+This dated addendum supersedes broad topic-summary presentation decisions, not the historical execution/review records above. It records curriculum design research, not a new lesson release, independent review or measured learner outcome.
+
+### Primary sources read for this batch
+
+- **P21 — [MIT 6.006 syllabus](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/)**: Programming/discrete-math prerequisites and algorithm coverage; adapt concepts, do not copy course or require Python for Java-first PrepStack.
+- **P22 — [Microsoft technical interviews](https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing)**: Problem solving, design, coding, testing and role-specific scope; one employer guide, not interview-frequency evidence.
+
+### Resulting curriculum decisions
+
+- Keep Java-first pattern reasoning rather than a full lecture course; use the existing Phase 4 technical/source work as retained evidence.
+- Explicitly require recursion/backtracking before trees and recursive graph/DP reasoning; keep invariant/counterexample/complexity explanations visible.
+- New wording and graph edges are a draft overlay. Sheet solves, review ladders and positional saved-plan identities remain untouched.
+
+The [DSA & Problem Solving draft](../roadmap-curriculum.json) uses design key `dsa` and retains every current milestone ID. Named group topics, explicit prerequisites, entry bridges, optional depth and experienced follow-ups are in that single structured overlay. Sources support the stated scope, not every linked site in full; exact group-level resource assignments, original exercises and rubric execution are Phase 8.3 work. Existing estimates are preserved, not newly calibrated.
+
+Learner/practical evidence and research limits are separated in the [Phase 8.1 synthesis](roadmap-phase81.md#learner-and-interview-evidence). Public reports guide emphasis; no survey/interview-frequency or employer-readiness claim is inferred. Existing teacher review of Notes does not review this new roadmap draft.
