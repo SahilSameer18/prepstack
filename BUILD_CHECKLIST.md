@@ -2,6 +2,18 @@
 
 ## Current execution
 
+**Owner-approved build order: 8 → 7 → 5 → 6.** Start Roadmaps, then Career preparation, then return to SQL and LLD/machine coding. Phases 5 and 6 are deferred, not removed. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged.
+
+- [x] Plan Phase 8 subphases in the [Roadmaps companion](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages). Planning only; no Phase 8 implementation is claimed.
+- [ ] **Next — 8.0:** audit all nine current paths, IDs, routes, links, estimates and saved-progress compatibility.
+- [ ] **8.1:** clarify outcomes, prerequisites, required/optional branches and content availability.
+- [ ] **8.2:** build the accessible milestone list/detail experience with clear next actions.
+- [ ] **8.3:** reconcile resources, practice, checkpoints and authored project briefs across all nine paths.
+- [ ] **8.4:** verify My Plan/Knowledge integration, real availability and protected history.
+- [ ] **8.5:** final content/link, responsive/accessibility, compatibility and release-preparation checks.
+- [ ] **8A extension:** visual graph after the list/links are stable; retain list parity and separate checks.
+- [ ] Continue **7 → 5 → 6** after the core Phase 8 work; deferred modules remain visible as planned.
+
 - [x] Reconcile planning links and status after the move into `direction/`.
 - [x] Implement Google confirmation, email verification, and session-only retries. See the [auth rollout](docs/HANDOFF.md#auth-rollout).
 - [x] Start Phase 0 on revision `ce533ae`. Record the [local baseline](docs/research/PHASE_0_BASELINE.md), content and route inventory, automated checks, isolated restore and cost controls.

@@ -1,3 +1,7 @@
+## Phase 8 planning and execution-order update
+
+Documentation only: owner-approved next order **8 → 7 → 5 → 6**; six Phase 8 subphases and separate 8A extension reconciled with the current roadmap companion. Deferred SQL/LLD and release boundaries remain explicit. Checked modified Markdown file links, section references and diff scope/whitespace. Application tests/build/lint were not rerun because no application code, content catalog or runtime behavior changed. This entry does not claim Phase 8 implementation or learner validation.
+
 ## Phase 4.5 DSA integration
 
 Local integration complete; independent review/live publication held. [Scope and release/backup/rollback handoff](docs/content/source-notes/dsa-phase45.md).

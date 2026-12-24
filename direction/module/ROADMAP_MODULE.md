@@ -2,13 +2,14 @@
 
 **Prepared for:** Sahil Sameer Siddique, PrepStack  
 **Date:** 21 December 2026 (IST)  
-**Revision:** 1.2 — clarifies the first release, pilot order and My Plan estimates  
+**Revision:** 1.3 — owner-approved build order and Phase 8 subphases
+
 **Scope:** Phase 8 Roadmaps and supporting research for later releases  
 **Repository:** [SahilSameer18/prepstack](https://github.com/SahilSameer18/prepstack) · [Live PrepStack](https://prepstack-ss.vercel.app)
 
 The [master roadmap](../whole/PREPSTACK_MASTER_ROADMAP.md) sets the build order. The [build checklist](../../BUILD_CHECKLIST.md#current-execution) records approved work. This companion gives Phase 8 a proposed first release and retains the research for later decisions.
 
-**First release.** Start with the existing Backend roadmap and one fully reviewed milestone, such as database indexes. Show what to learn first, link verified notes and practice, and send learners to the existing My Plan preview with the supported Backend goal. Keep the roadmap readable without an account and use the existing sign-in flow for saving a plan. Preserve all nine roadmaps, their existing links and saved progress. Test the Backend flow with learners before upgrading the other paths.
+**Current implementation scope.** Upgrade all nine existing paths through the six subphases in [section 15](#15-implementation-sequencing-and-work-packages). Backend can be the first internal integration example; a single-milestone learner pilot is not a mandatory pause before drafting the rest. Keep reading public, reuse the supported My Plan preview/save flows, preserve IDs/progress and link only available material under its release gates. Learner feedback and independent review remain separate evidence; do not claim them from local tests.
 
 **Later releases.** Phase 8A can add the visual graph after the list and links are stable. New career tracks and cross-module integrations each need their own evidence, prerequisites and approval.
 
@@ -270,7 +271,7 @@ The upgraded catalog should organize content as **career paths**, **skill paths*
 
 ### 6.2 Functional requirements
 
-These requirements cover the full module vision. The first release and later work are described in [section 15.1](#151-suggested-release-slices).
+These requirements cover the full module vision. The current subphases and later work are described in [section 15](#15-implementation-sequencing-and-work-packages).
 
 | ID | Requirement |
 |---|---|
@@ -897,33 +898,32 @@ Practical exercises use local/disposable controlled environments. No server exec
 
 ## 15. Implementation sequencing and work packages
 
-Phase 8 uses the baseline, safeguards and shared contracts from the master roadmap. Build the first slice with released content. Confirm the scope in the build checklist before implementation.
+**Owner-approved build order: 8 → 7 → 5 → 6.** Start Roadmaps, then Career preparation, then return to SQL and LLD/machine coding. Phases 5 and 6 are deferred, not removed. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged.
 
-| Work package | Outcome | Dependency | Acceptance / risk |
-|---|---|---|---|
-| R0 — baseline | SHA/file map, nine-track inventory, route/ID map, progress/schema/API/test and performance snapshots | Master Phase 0; owner access | Reproducible manifest, existing regressions documented |
-| R1 — reconcile/governance | Adopt project authority hierarchy; trace IDs; reviewer, source/claim/evidence/depth policies | R0, phases 1/2 | No conflict with existing governance; approval |
-| R2 — reconcile content IDs | Reuse Phase 2 contracts and map the pilot's existing IDs, aliases and prerequisites | R1 | Stable IDs, prerequisite and compatibility checks |
-| R3 — prepare Backend pilot | Map the existing path and review one complete milestone with prerequisites, notes, practice and a checkpoint | R2, content coverage audit | Existing steps preserved and required resources verified |
-| R4 — catalog and detail UX | Keep public routes and add the accessible milestone list and direct activity links | R3, design review | Keyboard, screen reader and mobile task checks |
-| R5 — My Plan preview | Open the existing builder with the supported Backend goal and use its availability, preview, omissions and confirmation flow | R4 | Existing plan and history stay intact through preview; save and retry behavior verified |
-| R6 — learner pilot and acceptance | Observe learners finding the next step, previewing real availability and recovering from a missed week | R5 | Resolve blockers, record findings and reviewer signoff, verify rollback and record owner approval |
-| R7 — existing-track rollout | Apply the proven approach to the other eight paths in small batches | R6 | Retain routes, IDs and progress, and verify sources, content and search for each path |
-| R8 — evidence and role integration | Add reviewed evidence and confirmed Role Analyzer mappings when shared contracts and relevant features ship | R7, master phases 2A, 10A and 10D as applicable | Ownership, repeatable saves, accurate evidence and verified skill mapping |
-| R9 — expansion Wave A | Review Data Engineering, QA and AI App Engineering as individual release candidates | R7 and each candidate's demand, prerequisite and review gates | New role rationale, source-reviewed core and capstone |
-| R10 — cross-module later | Link released DebugLab and simulation activities and add deeper curriculum when available | R7, master phases 11A and 12A for their links, phases 13–14 for deeper curriculum | Released dependencies and existing shared contracts |
-| R11 — expansion Wave B | FDE (after shared backend/applied AI/integration/deployment prerequisites), security foundations, platform/SRE, MLOps; specialized content and safe exercises | R9/appropriate master dependencies | Specialist safety/technical review; FDE practitioner review and simulated customer capstone; safe local resources |
-| R12 — integrated validation | All supported paths, cross-module journeys, migration, accessibility, security/cost and rollback | Master Phase 15 | Release gates; real pilot evidence and residual limitations |
+The owner requested this execution change after Phase 4.5. The following six subphases are the current Phase 8 implementation plan. They replace the earlier R0–R7 Backend-first rollout sequence; the research examples and later expansion ideas elsewhere in this companion remain references, not extra work silently added to Phase 8.
 
-The Backend learner pilot comes before rollout to the other paths. Phase 8A follows the stable list and link release. Waves A and B and the later integrations have independent approval and release gates.
+### Phase 8 subphases
 
-### 15.1 Suggested release slices
+| Subphase | What we build or check | Why / exit evidence |
+|---|---|---|
+| **8.0 — Inspect and protect the current paths** | Audit all nine paths, current step counts/IDs, aliases, routes, topic links, sources, project/checkpoint content, time estimates and planner projections. Capture a reproducible baseline and saved-plan fixtures. | Know what is actually correct, missing or confusing before changing it. No lost progress, silent ID changes or guessed migration. Previously documented counts are baselines to verify, not assumed current facts. |
+| **8.1 — Make the learning order clear** | Reconcile existing outcomes and prerequisites. Distinguish required foundations, optional depth and stack alternatives. Give each step a plain goal and an appropriate next action; reuse shared skill IDs where mapped. Validate prerequisite cycles and missing references. | A learner can understand what comes first and why. No unsupported readiness score, fake evidence mapping or forced completion of familiar material. Preserve existing estimates unless a justified, explicitly checked correction is needed. |
+| **8.2 — Build understandable milestone screens** | Improve the existing public roadmap list/detail screens with a readable vertical milestone list, concise outcomes, prerequisite explanations, available learning/practice links and honest empty/planned states. Reuse existing theme/components. Keep the existing sign-in flow for saves. | Reduce confusion without adding another dashboard. Keyboard, mobile and screen-reader behavior work; readable without login and no signed-out personal API calls. Build the list before a visual graph. |
+| **8.3 — Make every path actionable** | Review all nine paths in small batches. Link exact available CS Notes, DSA guides and practice destinations; repair discarded topic precision. Supply original project briefs usable without AI and clear checkpoints for implementation/explanation. Record missing material individually. | Each milestone has a useful learning/practice/checkpoint route. Backend may be the first internal integration example; it is not a required single-milestone pilot pause before drafting the other eight paths. No full JS/TS or Backend course rewrite from phases 13/14. |
+| **8.4 — Connect planning and discovery safely** | Use the existing supported My Plan goals, capacity preview, omissions and confirmation flow. Test save/retry, returning users, changed scope, missed days and saved split/completed/locked items. Reconcile available Knowledge/SEO projections and stable source links; keep draft/release gates. | The roadmap leads into a realistic schedule without replacing an existing plan silently or changing history. No second calendar, automatic AI plan mutation, duplicated completion/evidence store, extra Today controls or invented support for all nine planner goals. Unmapped goals get an honest fallback. |
+| **8.5 — Finish verification and release preparation** | Reconcile all nine path inventories, links, prerequisites, content/source status, estimate arithmetic and project/checkpoint expectations. Run focused checks during work and full server/client/build/lint plus responsive/browser checks at integration. Record rollback, limits and review/publication status. | Concrete local acceptance evidence and a clear handoff. Learner feedback can refine the result and remains pending when unavailable; it is not claimed from automated checks. Independent review and approved live release remain separate gates. |
 
-- **First release.** Upgrade the existing Backend path with an accessible milestone list and one fully reviewed milestone. Guests can see prerequisites and open released notes and practice. Use the existing My Plan preview and save flow.
-- **Existing paths.** After the learner pilot, upgrade the other eight paths in batches and check existing links and progress after each batch.
-- **Later scope.** Track the visual map in Phase 8A. Evaluate new paths and integrations separately using the research and release gates in this document.
+### Visual graph — Phase 8A
 
-Record the approved slice, baseline commit, affected files and dependencies in the existing project records. Verify sources, accessibility and progress compatibility. Document a rollback for migrations and estimate the effort after reviewing the affected files.
+The visual graph remains included in the wider roadmap scope. Build it after the milestone list, prerequisite model and exact links are stable. The graph and accessible list must use the same data and destinations, show no false completion and preserve mobile/keyboard navigation. It has its own implementation/checks; it is not a prerequisite for the core 8.0–8.5 list-and-link work. The owner's top-level order remains **8 → 7 → 5 → 6**; this plan does not silently start 8A or make it a new blocker before Phase 7.
+
+### Deferrals and release boundaries
+
+- SQL (5) and LLD/machine coding (6) retain their complete agreed scope and return after Career (7). Existing related Notes remain usable; the deferred exercise libraries do not become available merely because a roadmap links their topic.
+- Use checked external resources where appropriate. Otherwise show planned/unavailable internal material honestly, without dead links or completion controls for nonexistent activities.
+- Phase 7 later supplies deeper resume, behavioral and project-defense resources. Phase 8 can use current available career references and attach later approved resources without remaking the paths.
+- DebugLab/simulations integrate after their own activities ship. New career tracks, expansion waves, full skill/evidence inference and adaptive behavior retain their original approval/dependency boundaries.
+- Research/source reading and simple-English review precede changed curriculum claims. Preserve the nine paths, stable IDs, saved solves/reviews and My Plan Today. Deferred dependencies do not justify weaker content or unsupported claims.
 
 ## 16. Testing, acceptance criteria and learner validation
 

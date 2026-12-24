@@ -1,6 +1,8 @@
 # Module Implementation Plans
 Version 3.1 | Shared foundation implemented locally; later quantities remain coverage targets
 
+**Owner-approved build order: 8 → 7 → 5 → 6.** Start Roadmaps, then Career preparation, then return to SQL and LLD/machine coding. Phases 5 and 6 are deferred, not removed. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged. See the [Phase 8 subphases](../module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages).
+
 ## Common contract
 For each module: inventory exact files and IDs at baseline; reconcile prior plan; write original content; implement additive changes; verify claims/examples; test compatibility, accessibility and cost; record review and rollback. Do not infer missing content from headings alone. Use existing renderer, catalog and planner wherever possible. File paths below are previously inspected or proposed, not a current exhaustive repository map.
 

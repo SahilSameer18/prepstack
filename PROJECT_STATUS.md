@@ -1,5 +1,7 @@
 # PrepStack project status
 
+**Owner-approved build order: 8 → 7 → 5 → 6.** Start Roadmaps, then Career preparation, then return to SQL and LLD/machine coding. Phases 5 and 6 are deferred, not removed. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged. **Next: plan approved; implementation starts with Phase 8.0 audit and preservation baseline.** [Subphases](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages).
+
 **Phase 4.5 complete locally:** connected 35 DSA guides to all 87 sheet topics, all 13 DSA roadmap steps and eligible My Plan task dialogs. Knowledge has a gated 125-unit export and a separate 791-chunk preview manifest; the published 666-chunk corpus remains unchanged. Search/Ask preview, citations, replay and gate isolation are verified using disposable data and synthetic vectors. Saved progress, Today and scheduling are preserved. Independent review and approved live publication/real embeddings remain pending. [Integration/release handoff](docs/content/source-notes/dsa-phase45.md) · [Verification](TESTING.md#phase-45-dsa-integration).
 
 **Teacher content review, 23 December 2026:** the owner confirms review of every note in the latest local Phase 3 material. Recorded without the reviewer’s identity at the owner’s request; [review scope and limits](docs/content/source-notes/phase3-integration.md#owner-confirmed-teacher-content-review). Live publication remains separate.

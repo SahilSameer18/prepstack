@@ -12,6 +12,10 @@ Phase numbers identify workstreams. Ship a reviewed batch once its own prerequis
 
 **Current Phase 4 slice:** 4.0 audit/mapping and 4.1 shared development experience are complete locally. [4.1 source/implementation record](../../docs/content/source-notes/dsa-phase41.md) and [verification](../../TESTING.md#phase-41-shared-dsa-guide-and-practice-experience) distinguish the working fixture from published curriculum. Phase 4.2 is complete locally: [15 families / 59 subpatterns / 45 tasks](../../docs/content/source-notes/dsa-phase42.md), with verified Java/reference, browser and preservation checks. These remain development drafts. Phases 4.3/4.4 are also complete locally: [coverage](../../docs/content/source-notes/dsa-phase4344.md). [Phase 4.5](../../docs/content/source-notes/dsa-phase45.md) is complete locally; review and approved live release remain held. The six subphases remain 4.0–4.5; no full lecture library.
 
+**Owner-approved build order: 8 → 7 → 5 → 6.** Start Roadmaps, then Career preparation, then return to SQL and LLD/machine coding. Phases 5 and 6 are deferred, not removed. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged.
+
+Phase 8 uses only available, appropriately released material. Pending SQL/LLD work is labelled planned or served by checked external references; it must not appear as a live internal exercise. The first Phase 8 implementation slice is [8.0](../module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages). Phase 8A remains the visual-graph extension after list/link stability.
+
 ## Phases and references
 
 | Phase | Dependency | Deliverable / exit evidence | Initial planning window | Plans and evidence |
