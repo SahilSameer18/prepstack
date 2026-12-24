@@ -7,7 +7,7 @@ import ProgressRing from "../../pages/DsaSheets/components/ProgressRing";
 const LETTERS = ["A", "B", "C", "D"];
 
 // A short multiple-choice quiz. Pick an answer to see whether it was right and why; the score shows when every question is answered.
-const Quiz = ({ quiz, onComplete, disabled = false }) => {
+const Quiz = ({ quiz, onComplete, disabled = false, showSummary = true }) => {
   const [picks, setPicks] = useState(() => emptyPicks(quiz));
   const score = scoreQuiz(quiz, picks);
   const calm = useReducedMotion();
@@ -69,7 +69,7 @@ const Quiz = ({ quiz, onComplete, disabled = false }) => {
         );
       })}
 
-      {score.done && (
+      {score.done && showSummary && (
         <div className="surface-card fade-in flex flex-wrap items-center justify-between gap-4 border-brand/25 p-5">
           <div className="flex items-center gap-4">
             <ProgressRing size={84} percentage={Math.round((score.correct / score.total) * 100)} solved={score.correct} total={score.total} />

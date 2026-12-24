@@ -67,6 +67,16 @@ const logoSize = fs.existsSync(path.join(DIST, 'logo.png')) ? fs.statSync(path.j
 if (logoSize > 100 * 1024) warn(`logo.png is ${(logoSize / 1024) | 0} KB`);
 if (!SITE_URL.startsWith('https://')) fail(`SITE_URL must be https (got ${SITE_URL})`);
 
+// A development guide is not reviewed release content. Catch an accidental
+// import even if a route or a future bundler change makes its code reachable.
+const assets = path.join(DIST, 'assets');
+for (const file of fs.readdirSync(assets).filter((name) => name.endsWith('.js'))) {
+  const code = fs.readFileSync(path.join(assets, file), 'utf8');
+  if (code.includes('development-dsa-pair-v1') || code.includes('dev-dsa-check-001')) {
+    fail(`development DSA fixture leaked into production asset: ${file}`);
+  }
+}
+
 for (const w of warnings) console.warn('seo-check warning:', w);
 if (errors.length) { console.error(`\nseo-check FAILED (${errors.length}):`); for (const e of errors) console.error('  - ' + e); process.exit(1); }
 console.log(`seo-check passed: ${allPages.length} pages, ${indexablePages.length} indexable, ${warnings.length} warnings`);

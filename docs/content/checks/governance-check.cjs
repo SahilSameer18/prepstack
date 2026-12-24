@@ -19,6 +19,31 @@ const oneOf = (value, allowed, label) => assert.ok(allowed.includes(value), `Inv
 const byId = items => new Map(items.map(item => [item.id, item]));
 
 assert.equal(register.schemaVersion, 1, 'Unsupported register version');
+// Development guides are tracked separately from the released Notes inventory.
+// A source edit invalidates the recorded self-check; it never grants release.
+if (register.dsaThinkingPreparation) {
+  const preparation = register.dsaThinkingPreparation;
+  assert.equal(preparation.phase, '4.1');
+  assert.equal(preparation.status, 'development-only');
+  exists(preparation.sourceNotes);
+  unique(preparation.guides.map(guide => guide.id), 'development guide');
+  for (const guide of preparation.guides) {
+    exists(guide.sourceFile);
+    assert.equal(guide.sourceSha256, hash(read(guide.sourceFile).toString().replace(/\r\n/g, '\n')), 'Development guide checks are stale');
+    assert.ok(guide.version && guide.claims.length, 'Missing guide version or claims');
+    unique(guide.claims.map(claim => claim.id), 'development claim');
+    for (const claim of guide.claims) {
+      assert.ok(claim.fields.length && claim.sources.length, 'Missing development claim coverage');
+      assert.equal(claim.sourceCheck, 'supported');
+      for (const url of claim.sources) assert.equal(new URL(url).protocol, 'https:');
+    }
+    assert.equal(guide.checks.selfReview, 'passed');
+    assert.equal(guide.checks.execution, 'passed');
+    assert.equal(guide.checks.independentReview, 'pending');
+    assert.equal(guide.checks.release, 'hold');
+    exists(guide.checks.evidence);
+  }
+}
 assert.equal(register.baselineRevision, baseline.baselineCommit, 'Baseline revision changed');
 assert.equal(register.decisions.dsaFirstLanguage, 'Java', 'Owner approved Java first');
 assert.equal(register.decisions.independentReviewers, 'none available', 'Update the owner decision explicitly when reviewer availability changes');

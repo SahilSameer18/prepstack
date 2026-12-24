@@ -1,0 +1,1184 @@
+{
+  "patterns": [
+    {
+      "id": "foundations",
+      "guide": "dsa-guide-foundations",
+      "title": "Reading a problem and tracing code",
+      "phase": "4.2",
+      "prerequisites": []
+    },
+    {
+      "id": "hashing",
+      "guide": "dsa-guide-hashing",
+      "title": "Hash maps and frequency counts",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "prefix-difference",
+      "guide": "dsa-guide-prefix-difference",
+      "title": "Prefix sums and difference arrays",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "sorting-selection",
+      "guide": "dsa-guide-sorting-selection",
+      "title": "Sorting, merging and selection",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "inward-pointers",
+      "guide": "dsa-guide-inward-pointers",
+      "title": "Two pointers moving towards each other",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations",
+        "sorting-selection"
+      ]
+    },
+    {
+      "id": "read-write-pointers",
+      "guide": "dsa-guide-read-write-pointers",
+      "title": "Read and write pointers",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "fixed-window",
+      "guide": "dsa-guide-fixed-window",
+      "title": "Fixed-size sliding window",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "variable-window",
+      "guide": "dsa-guide-variable-window",
+      "title": "Variable-size sliding window",
+      "phase": "4.2",
+      "prerequisites": [
+        "fixed-window",
+        "hashing"
+      ]
+    },
+    {
+      "id": "binary-search",
+      "guide": "dsa-guide-binary-search",
+      "title": "Binary search: positions and answers",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations",
+        "sorting-selection"
+      ]
+    },
+    {
+      "id": "stack-queue",
+      "guide": "dsa-guide-stack-queue",
+      "title": "Stacks, queues and simulation",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "monotonic-stack-deque",
+      "guide": "dsa-guide-monotonic-stack-deque",
+      "title": "Monotonic stacks and deques",
+      "phase": "4.2",
+      "prerequisites": [
+        "stack-queue",
+        "fixed-window"
+      ]
+    },
+    {
+      "id": "intervals-sweep",
+      "guide": "dsa-guide-intervals-sweep",
+      "title": "Intervals and sweep-line events",
+      "phase": "4.2",
+      "prerequisites": [
+        "sorting-selection"
+      ]
+    },
+    {
+      "id": "greedy",
+      "guide": "dsa-guide-greedy",
+      "title": "Greedy choices and their justification",
+      "phase": "4.2",
+      "prerequisites": [
+        "sorting-selection"
+      ]
+    },
+    {
+      "id": "running-state",
+      "guide": "dsa-guide-running-state",
+      "title": "Running state: best segments and majority candidates",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "matrix-traversal",
+      "guide": "dsa-guide-matrix-traversal",
+      "title": "Matrix traversal and coordinate changes",
+      "phase": "4.2",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "linked-pointers",
+      "guide": "dsa-guide-linked-pointers",
+      "title": "Linked-list pointers, reversal and merging",
+      "phase": "4.3",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "recursion",
+      "guide": "dsa-guide-recursion",
+      "title": "Recursion and call-stack reasoning",
+      "phase": "4.3",
+      "prerequisites": [
+        "foundations",
+        "stack-queue"
+      ]
+    },
+    {
+      "id": "backtracking",
+      "guide": "dsa-guide-backtracking",
+      "title": "Backtracking: choose, explore, undo",
+      "phase": "4.3",
+      "prerequisites": [
+        "recursion"
+      ]
+    },
+    {
+      "id": "tree-dfs",
+      "guide": "dsa-guide-tree-dfs",
+      "title": "Tree DFS and subtree summaries",
+      "phase": "4.3",
+      "prerequisites": [
+        "recursion"
+      ]
+    },
+    {
+      "id": "tree-bfs",
+      "guide": "dsa-guide-tree-bfs",
+      "title": "Tree BFS and level-order processing",
+      "phase": "4.3",
+      "prerequisites": [
+        "stack-queue"
+      ]
+    },
+    {
+      "id": "bst",
+      "guide": "dsa-guide-bst",
+      "title": "Binary search tree navigation",
+      "phase": "4.3",
+      "prerequisites": [
+        "tree-dfs",
+        "binary-search"
+      ]
+    },
+    {
+      "id": "heaps",
+      "guide": "dsa-guide-heaps",
+      "title": "Heaps: Top-K, merging and two heaps",
+      "phase": "4.3",
+      "prerequisites": [
+        "sorting-selection"
+      ]
+    },
+    {
+      "id": "trie",
+      "guide": "dsa-guide-trie",
+      "title": "Tries and prefix queries",
+      "phase": "4.3",
+      "prerequisites": [
+        "hashing",
+        "tree-dfs"
+      ]
+    },
+    {
+      "id": "graph-traversal",
+      "guide": "dsa-guide-graph-traversal",
+      "title": "Graph and grid DFS/BFS",
+      "phase": "4.3",
+      "prerequisites": [
+        "stack-queue",
+        "recursion"
+      ]
+    },
+    {
+      "id": "topological-order",
+      "guide": "dsa-guide-topological-order",
+      "title": "Topological order and dependencies",
+      "phase": "4.3",
+      "prerequisites": [
+        "graph-traversal"
+      ]
+    },
+    {
+      "id": "dsu",
+      "guide": "dsa-guide-dsu",
+      "title": "Disjoint set union (DSU)",
+      "phase": "4.3",
+      "prerequisites": [
+        "foundations",
+        "graph-traversal"
+      ]
+    },
+    {
+      "id": "shortest-paths",
+      "guide": "dsa-guide-shortest-paths",
+      "title": "Choosing a shortest-path method",
+      "phase": "4.3",
+      "prerequisites": [
+        "graph-traversal",
+        "heaps"
+      ]
+    },
+    {
+      "id": "mst",
+      "guide": "dsa-guide-mst",
+      "title": "Minimum spanning trees (MST)",
+      "phase": "4.3",
+      "prerequisites": [
+        "dsu",
+        "heaps",
+        "greedy"
+      ]
+    },
+    {
+      "id": "graph-structure",
+      "guide": "dsa-guide-graph-structure",
+      "title": "Graph structure: components, bridges and edge visits",
+      "phase": "4.3",
+      "prerequisites": [
+        "graph-traversal",
+        "topological-order"
+      ]
+    },
+    {
+      "id": "dp-state",
+      "guide": "dsa-guide-dp-state",
+      "title": "Dynamic programming (DP): state and transitions",
+      "phase": "4.4",
+      "prerequisites": [
+        "recursion"
+      ]
+    },
+    {
+      "id": "dp-variants",
+      "guide": "dsa-guide-dp-variants",
+      "title": "DP families and reconstruction",
+      "phase": "4.4",
+      "prerequisites": [
+        "dp-state"
+      ]
+    },
+    {
+      "id": "bits",
+      "guide": "dsa-guide-bits",
+      "title": "Bit masks and XOR reasoning",
+      "phase": "4.4",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "math",
+      "guide": "dsa-guide-math",
+      "title": "Counting and basic mathematical reasoning",
+      "phase": "4.4",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "string-matching",
+      "guide": "dsa-guide-string-matching",
+      "title": "String matching and repeated comparisons",
+      "phase": "4.4",
+      "prerequisites": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "range-structures",
+      "guide": "dsa-guide-range-structures",
+      "title": "Range queries with updates: choosing a structure",
+      "phase": "4.4",
+      "prerequisites": [
+        "prefix-difference",
+        "recursion",
+        "bits"
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "slug": "blind-75",
+      "title": "Blind 75 DSA Sheet",
+      "topics": [
+        {
+          "id": "arrays-hashing",
+          "title": "Arrays & Hashing",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "hashing",
+            "prefix-difference",
+            "sorting-selection",
+            "heaps"
+          ]
+        },
+        {
+          "id": "two-pointers",
+          "title": "Two Pointers",
+          "step": "two-pointers-sliding-window",
+          "patterns": [
+            "inward-pointers",
+            "read-write-pointers"
+          ]
+        },
+        {
+          "id": "sliding-window",
+          "title": "Sliding Window",
+          "step": "two-pointers-sliding-window",
+          "patterns": [
+            "fixed-window",
+            "variable-window",
+            "monotonic-stack-deque"
+          ]
+        },
+        {
+          "id": "stack",
+          "title": "Stack",
+          "step": "linked-lists-stacks-queues",
+          "patterns": [
+            "stack-queue"
+          ]
+        },
+        {
+          "id": "binary-search",
+          "title": "Binary Search",
+          "step": "sorting-binary-search",
+          "patterns": [
+            "binary-search"
+          ]
+        },
+        {
+          "id": "linked-list",
+          "title": "Linked List",
+          "step": "linked-lists-stacks-queues",
+          "patterns": [
+            "linked-pointers"
+          ]
+        },
+        {
+          "id": "trees",
+          "title": "Trees",
+          "step": "trees-bst",
+          "patterns": [
+            "tree-dfs",
+            "tree-bfs",
+            "bst",
+            "backtracking"
+          ]
+        },
+        {
+          "id": "heap-priority-queue",
+          "title": " Heap/Priority Queue",
+          "step": "heaps-tries",
+          "patterns": [
+            "heaps"
+          ]
+        },
+        {
+          "id": "backtracking",
+          "title": "Backtracking",
+          "step": "recursion-backtracking",
+          "patterns": [
+            "backtracking"
+          ]
+        },
+        {
+          "id": "trie",
+          "title": "Trie",
+          "step": "heaps-tries",
+          "patterns": [
+            "trie"
+          ]
+        },
+        {
+          "id": "graph",
+          "title": "Graph",
+          "step": "graphs-traversal",
+          "patterns": [
+            "graph-traversal",
+            "topological-order",
+            "dsu"
+          ]
+        },
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic Programming",
+          "step": "dynamic-programming",
+          "patterns": [
+            "dp-state",
+            "dp-variants"
+          ]
+        },
+        {
+          "id": "2-d-dynamic-programming",
+          "title": "2-D Dynamic Programming",
+          "step": "dynamic-programming",
+          "patterns": [
+            "dp-state",
+            "dp-variants"
+          ]
+        },
+        {
+          "id": "greedy",
+          "title": "Greedy",
+          "step": "greedy-intervals",
+          "patterns": [
+            "greedy",
+            "running-state"
+          ]
+        },
+        {
+          "id": "intervals",
+          "title": "Intervals",
+          "step": "greedy-intervals",
+          "patterns": [
+            "intervals-sweep",
+            "greedy",
+            "heaps"
+          ]
+        },
+        {
+          "id": "math-geometry",
+          "title": "Math & Geometry",
+          "step": "bit-manipulation-math",
+          "patterns": [
+            "math",
+            "matrix-traversal"
+          ]
+        },
+        {
+          "id": "bit-manipulation",
+          "title": "Bit Manipulation",
+          "step": "bit-manipulation-math",
+          "patterns": [
+            "bits"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "neetcode-150",
+      "title": "NeetCode 150 DSA Sheet",
+      "topics": [
+        {
+          "id": "arrays-hashing",
+          "title": "Arrays & Hashing",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "hashing",
+            "prefix-difference",
+            "sorting-selection",
+            "heaps"
+          ]
+        },
+        {
+          "id": "two-pointers",
+          "title": "Two Pointers",
+          "step": "two-pointers-sliding-window",
+          "patterns": [
+            "inward-pointers",
+            "read-write-pointers"
+          ]
+        },
+        {
+          "id": "sliding-window",
+          "title": "Sliding Window",
+          "step": "two-pointers-sliding-window",
+          "patterns": [
+            "fixed-window",
+            "variable-window",
+            "monotonic-stack-deque"
+          ]
+        },
+        {
+          "id": "stack",
+          "title": "Stack",
+          "step": "linked-lists-stacks-queues",
+          "patterns": [
+            "stack-queue",
+            "monotonic-stack-deque"
+          ]
+        },
+        {
+          "id": "binary-search",
+          "title": "Binary Search",
+          "step": "sorting-binary-search",
+          "patterns": [
+            "binary-search"
+          ]
+        },
+        {
+          "id": "linked-list",
+          "title": "Linked List",
+          "step": "linked-lists-stacks-queues",
+          "patterns": [
+            "linked-pointers"
+          ]
+        },
+        {
+          "id": "trees",
+          "title": "Trees",
+          "step": "trees-bst",
+          "patterns": [
+            "tree-dfs",
+            "tree-bfs",
+            "bst",
+            "backtracking"
+          ]
+        },
+        {
+          "id": "heap-priority-queue",
+          "title": "Heap / Priority Queue",
+          "step": "heaps-tries",
+          "patterns": [
+            "heaps"
+          ]
+        },
+        {
+          "id": "backtracking",
+          "title": "Backtracking",
+          "step": "recursion-backtracking",
+          "patterns": [
+            "backtracking"
+          ]
+        },
+        {
+          "id": "trie",
+          "title": "Trie",
+          "step": "heaps-tries",
+          "patterns": [
+            "trie"
+          ]
+        },
+        {
+          "id": "graph",
+          "title": "Graph",
+          "step": "graphs-traversal",
+          "patterns": [
+            "graph-traversal",
+            "topological-order",
+            "dsu",
+            "shortest-paths"
+          ]
+        },
+        {
+          "id": "advanced-graphs",
+          "title": "Advanced Graphs",
+          "step": "graphs-shortest-paths-mst",
+          "patterns": [
+            "shortest-paths",
+            "mst",
+            "dsu",
+            "topological-order"
+          ]
+        },
+        {
+          "id": "1d-dynamic-programming",
+          "title": "1D Dynamic Programming",
+          "step": "dynamic-programming",
+          "patterns": [
+            "dp-state",
+            "dp-variants"
+          ]
+        },
+        {
+          "id": "2d-dynamic-programming",
+          "title": "2D Dynamic Programming",
+          "step": "dynamic-programming",
+          "patterns": [
+            "dp-state",
+            "dp-variants"
+          ]
+        },
+        {
+          "id": "greedy",
+          "title": "Greedy",
+          "step": "greedy-intervals",
+          "patterns": [
+            "greedy",
+            "running-state"
+          ]
+        },
+        {
+          "id": "intervals",
+          "title": "Intervals",
+          "step": "greedy-intervals",
+          "patterns": [
+            "intervals-sweep",
+            "greedy",
+            "heaps"
+          ]
+        },
+        {
+          "id": "math-geometry",
+          "title": "Math & Geometry",
+          "step": "bit-manipulation-math",
+          "patterns": [
+            "math",
+            "matrix-traversal"
+          ]
+        },
+        {
+          "id": "bit-manipulation",
+          "title": "Bit Manipulation",
+          "step": "bit-manipulation-math",
+          "patterns": [
+            "bits"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "striver-sde",
+      "title": "Striver SDE Sheet",
+      "topics": [
+        {
+          "id": "arrays",
+          "title": "Arrays",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "foundations",
+            "hashing",
+            "prefix-difference",
+            "inward-pointers",
+            "read-write-pointers",
+            "sorting-selection",
+            "running-state",
+            "matrix-traversal",
+            "range-structures"
+          ]
+        },
+        {
+          "id": "hashing",
+          "title": "Hashing",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "hashing",
+            "prefix-difference"
+          ]
+        },
+        {
+          "id": "binary-search",
+          "title": "Binary Search",
+          "step": "sorting-binary-search",
+          "patterns": [
+            "binary-search"
+          ]
+        },
+        {
+          "id": "sliding-window-and-two-pointers",
+          "title": "Sliding Window and Two Pointers",
+          "step": "two-pointers-sliding-window",
+          "patterns": [
+            "inward-pointers",
+            "read-write-pointers",
+            "fixed-window",
+            "variable-window",
+            "prefix-difference"
+          ]
+        },
+        {
+          "id": "recursion-and-backtracking",
+          "title": "Recursion and Backtracking",
+          "step": "recursion-backtracking",
+          "patterns": [
+            "recursion",
+            "backtracking"
+          ]
+        },
+        {
+          "id": "linked-list",
+          "title": "Linked List",
+          "step": "linked-lists-stacks-queues",
+          "patterns": [
+            "linked-pointers"
+          ]
+        },
+        {
+          "id": "stack-and-queues",
+          "title": "Stack and Queues",
+          "step": "linked-lists-stacks-queues",
+          "patterns": [
+            "stack-queue",
+            "monotonic-stack-deque"
+          ]
+        },
+        {
+          "id": "greedy-algorithms",
+          "title": "Greedy Algorithms",
+          "step": "greedy-intervals",
+          "patterns": [
+            "greedy",
+            "intervals-sweep"
+          ]
+        },
+        {
+          "id": "heaps",
+          "title": "Heaps",
+          "step": "heaps-tries",
+          "patterns": [
+            "heaps"
+          ]
+        },
+        {
+          "id": "binary-trees",
+          "title": "Binary Trees",
+          "step": "trees-bst",
+          "patterns": [
+            "tree-dfs",
+            "tree-bfs"
+          ]
+        },
+        {
+          "id": "binary-search-trees",
+          "title": "Binary Search Trees",
+          "step": "trees-bst",
+          "patterns": [
+            "bst",
+            "tree-dfs"
+          ]
+        },
+        {
+          "id": "graphs",
+          "title": "Graphs",
+          "step": "graphs-traversal",
+          "patterns": [
+            "graph-traversal",
+            "topological-order",
+            "dsu",
+            "shortest-paths",
+            "mst",
+            "graph-structure"
+          ]
+        },
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic Programming",
+          "step": "dynamic-programming",
+          "patterns": [
+            "dp-state",
+            "dp-variants"
+          ]
+        },
+        {
+          "id": "tries",
+          "title": "Tries",
+          "step": "heaps-tries",
+          "patterns": [
+            "trie"
+          ]
+        },
+        {
+          "id": "strings",
+          "title": "Strings",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "string-matching"
+          ]
+        },
+        {
+          "id": "bit-manipulation",
+          "title": "Bit Manipulation",
+          "step": "bit-manipulation-math",
+          "patterns": [
+            "bits"
+          ]
+        },
+        {
+          "id": "mathematics",
+          "title": "Mathematics",
+          "step": "bit-manipulation-math",
+          "patterns": [
+            "math"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "striver-a2z",
+      "title": "Striver A2Z DSA Sheet",
+      "topics": [
+        {
+          "id": "beginner-problem",
+          "title": "Beginner Problems",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "foundations",
+            "recursion",
+            "hashing",
+            "math"
+          ]
+        },
+        {
+          "id": "sorting",
+          "title": "Sorting",
+          "step": "sorting-binary-search",
+          "patterns": [
+            "sorting-selection"
+          ]
+        },
+        {
+          "id": "arrays",
+          "title": "Arrays",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "foundations",
+            "hashing",
+            "prefix-difference",
+            "inward-pointers",
+            "read-write-pointers",
+            "sorting-selection",
+            "running-state",
+            "matrix-traversal",
+            "range-structures"
+          ]
+        },
+        {
+          "id": "hashing",
+          "title": "Hashing",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "hashing",
+            "prefix-difference"
+          ]
+        },
+        {
+          "id": "binary-search",
+          "title": "Binary Search",
+          "step": "sorting-binary-search",
+          "patterns": [
+            "binary-search"
+          ]
+        },
+        {
+          "id": "strings-basic-and-medium",
+          "title": "Strings (Basic and Medium)",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "inward-pointers",
+            "hashing",
+            "variable-window"
+          ]
+        },
+        {
+          "id": "recursion",
+          "title": "Recursion",
+          "step": "recursion-backtracking",
+          "patterns": [
+            "recursion",
+            "backtracking"
+          ]
+        },
+        {
+          "id": "linked-list",
+          "title": "Linked-List",
+          "step": "linked-lists-stacks-queues",
+          "patterns": [
+            "linked-pointers"
+          ]
+        },
+        {
+          "id": "bit-manipulation",
+          "title": "Bit Manipulation",
+          "step": "bit-manipulation-math",
+          "patterns": [
+            "bits"
+          ]
+        },
+        {
+          "id": "greedy-algorithms",
+          "title": "Greedy Algorithms",
+          "step": "greedy-intervals",
+          "patterns": [
+            "greedy",
+            "intervals-sweep"
+          ]
+        },
+        {
+          "id": "sliding-window-and-2-pointer",
+          "title": "Sliding Window / 2 Pointer",
+          "step": "two-pointers-sliding-window",
+          "patterns": [
+            "inward-pointers",
+            "read-write-pointers",
+            "fixed-window",
+            "variable-window",
+            "prefix-difference"
+          ]
+        },
+        {
+          "id": "stack-and-queues",
+          "title": "Stack / Queues",
+          "step": "linked-lists-stacks-queues",
+          "patterns": [
+            "stack-queue",
+            "monotonic-stack-deque"
+          ]
+        },
+        {
+          "id": "binary-trees",
+          "title": "Binary Trees",
+          "step": "trees-bst",
+          "patterns": [
+            "tree-dfs",
+            "tree-bfs"
+          ]
+        },
+        {
+          "id": "binary-search-trees",
+          "title": "Binary Search Trees",
+          "step": "trees-bst",
+          "patterns": [
+            "bst",
+            "tree-dfs"
+          ]
+        },
+        {
+          "id": "heaps",
+          "title": "Heaps",
+          "step": "heaps-tries",
+          "patterns": [
+            "heaps"
+          ]
+        },
+        {
+          "id": "graph",
+          "title": "Graphs",
+          "step": "graphs-traversal",
+          "patterns": [
+            "graph-traversal",
+            "topological-order",
+            "dsu",
+            "shortest-paths",
+            "mst",
+            "graph-structure"
+          ]
+        },
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic Programming",
+          "step": "dynamic-programming",
+          "patterns": [
+            "dp-state",
+            "dp-variants"
+          ]
+        },
+        {
+          "id": "tries",
+          "title": "Tries",
+          "step": "heaps-tries",
+          "patterns": [
+            "trie"
+          ]
+        },
+        {
+          "id": "strings-advanced-algo",
+          "title": "Strings (Advanced Algo)",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "string-matching"
+          ]
+        },
+        {
+          "id": "maths",
+          "title": "Maths",
+          "step": "bit-manipulation-math",
+          "patterns": [
+            "math"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "love-babbar",
+      "title": "Love Babbar DSA Sheet",
+      "topics": [
+        {
+          "id": "array",
+          "title": "Array",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "foundations",
+            "hashing",
+            "prefix-difference",
+            "inward-pointers",
+            "read-write-pointers",
+            "sorting-selection",
+            "running-state",
+            "matrix-traversal",
+            "range-structures"
+          ]
+        },
+        {
+          "id": "matrix",
+          "title": "Matrix",
+          "step": "bit-manipulation-math",
+          "patterns": [
+            "matrix-traversal",
+            "binary-search",
+            "heaps",
+            "monotonic-stack-deque",
+            "prefix-difference"
+          ]
+        },
+        {
+          "id": "string",
+          "title": "String",
+          "step": "big-o-arrays-hashing",
+          "patterns": [
+            "hashing",
+            "inward-pointers",
+            "variable-window",
+            "string-matching",
+            "backtracking",
+            "dp-variants"
+          ]
+        },
+        {
+          "id": "searching-sorting",
+          "title": "Searching & Sorting",
+          "step": "sorting-binary-search",
+          "patterns": [
+            "sorting-selection",
+            "binary-search",
+            "inward-pointers"
+          ]
+        },
+        {
+          "id": "linked-list",
+          "title": "Linked List",
+          "step": "linked-lists-stacks-queues",
+          "patterns": [
+            "linked-pointers"
+          ]
+        },
+        {
+          "id": "stacks-queues",
+          "title": "Stacks & Queues",
+          "step": "linked-lists-stacks-queues",
+          "patterns": [
+            "stack-queue",
+            "monotonic-stack-deque"
+          ]
+        },
+        {
+          "id": "binary-tree",
+          "title": "Binary Tree",
+          "step": "trees-bst",
+          "patterns": [
+            "tree-dfs",
+            "tree-bfs"
+          ]
+        },
+        {
+          "id": "binary-search-tree",
+          "title": "Binary Search Tree",
+          "step": "trees-bst",
+          "patterns": [
+            "bst",
+            "tree-dfs"
+          ]
+        },
+        {
+          "id": "greedy",
+          "title": "Greedy",
+          "step": "greedy-intervals",
+          "patterns": [
+            "greedy",
+            "intervals-sweep",
+            "heaps"
+          ]
+        },
+        {
+          "id": "backtracking",
+          "title": "Backtracking",
+          "step": "recursion-backtracking",
+          "patterns": [
+            "backtracking"
+          ]
+        },
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic Programming",
+          "step": "dynamic-programming",
+          "patterns": [
+            "dp-state",
+            "dp-variants"
+          ]
+        },
+        {
+          "id": "heap",
+          "title": "Heap",
+          "step": "heaps-tries",
+          "patterns": [
+            "heaps"
+          ]
+        },
+        {
+          "id": "graph",
+          "title": "Graph",
+          "step": "graphs-traversal",
+          "patterns": [
+            "graph-traversal",
+            "topological-order",
+            "dsu",
+            "shortest-paths",
+            "mst",
+            "graph-structure",
+            "backtracking",
+            "dp-variants"
+          ]
+        },
+        {
+          "id": "trie",
+          "title": "Trie",
+          "step": "heaps-tries",
+          "patterns": [
+            "trie"
+          ]
+        },
+        {
+          "id": "bit-manipulation",
+          "title": "Bit Manipulation",
+          "step": "bit-manipulation-math",
+          "patterns": [
+            "bits"
+          ]
+        }
+      ]
+    }
+  ]
+}

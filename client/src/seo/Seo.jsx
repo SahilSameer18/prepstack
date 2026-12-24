@@ -21,7 +21,10 @@ const RouteSeo = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const page = pageFor(pathname);
+    const isThinkingPreview = import.meta.env.DEV && /^\/dsa\/(thinking|practice)(\/|$)/.test(pathname);
+    const page = isThinkingPreview
+      ? { path: pathname, title: 'DSA thinking and practice | PrepStack', description: 'Development preview of DSA thinking and practice.', noindex: true }
+      : pageFor(pathname);
     const url = page.path ? absoluteUrl(page.path) : null;
 
     document.title = page.title;

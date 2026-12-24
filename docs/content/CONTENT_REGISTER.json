@@ -109747,5 +109747,77 @@
       "evidence": "docs/content/source-notes/phase3-integration.md",
       "limitations": "Content review is owner-attested. No direct reviewer report, independent source re-fetch or independent runtime rerun is asserted. Formal per-topic release gates remain separate."
     }
+  },
+  "dsaThinkingPreparation": {
+    "phase": "4.1",
+    "status": "development-only",
+    "recordedAt": "2026-12-24",
+    "sourceNotes": "docs/content/source-notes/dsa-phase41.md",
+    "meaning": "Version-bound self-checks of one original development fixture, outside the CS Notes topic inventory. No published activity or learner evidence is created.",
+    "guides": [
+      {
+        "id": "dsa-guide-inward-pointers",
+        "version": "development-dsa-pair-v1",
+        "sourceFile": "client/src/pages/dsaThinking/content/developmentGuide.js",
+        "hashFormat": "SHA-256 of UTF-8 source with CRLF normalized to LF",
+        "sourceSha256": "f604304072ab25914f48552c823cce2562d93799f5fbf5e1fcfb2e939615833b",
+        "claims": [
+          {
+            "id": "DSA41-001",
+            "fields": [
+              "reasoning",
+              "baseline"
+            ],
+            "sources": [
+              "https://usaco.guide/silver/two-pointers"
+            ],
+            "sourceCheck": "supported"
+          },
+          {
+            "id": "DSA41-002",
+            "fields": [
+              "example.code",
+              "example.codeNote"
+            ],
+            "sources": [
+              "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6",
+              "https://usaco.guide/silver/two-pointers"
+            ],
+            "sourceCheck": "supported"
+          },
+          {
+            "id": "DSA41-003",
+            "fields": [
+              "example.trace",
+              "partial",
+              "tasks[0]"
+            ],
+            "sources": [
+              "https://usaco.guide/silver/two-pointers"
+            ],
+            "sourceCheck": "supported"
+          },
+          {
+            "id": "DSA41-004",
+            "fields": [
+              "tasks[1]",
+              "terms"
+            ],
+            "sources": [
+              "https://usaco.guide/silver/two-pointers"
+            ],
+            "sourceCheck": "supported"
+          }
+        ],
+        "checks": {
+          "selfReview": "passed",
+          "execution": "passed",
+          "independentReview": "pending",
+          "release": "hold",
+          "evidence": "docs/content/checks/dsa-guide-check-output.txt",
+          "scope": "Exact Java 21-targeted method, local reference comparisons, trace/task arithmetic and source-read conceptual reasoning. No learner code or measured learning outcome is verified."
+        }
+      }
+    ]
   }
 }

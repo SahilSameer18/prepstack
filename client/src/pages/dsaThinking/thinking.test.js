@@ -1,0 +1,105 @@
+import { describe, expect, it } from 'vitest';
+import guide from './content/developmentGuide';
+import { assertGuide } from './guideValidation';
+import { catalog, browseTopics, topicsForPattern } from './thinkingCatalog';
+import { loadGuide, loadTask } from './guideContent';
+import { assistanceFor, compareAttempt, newAttempt, nextHint, retryAttempt, strongerHelp } from './practiceAttempt';
+import { helpForTask, rememberHelp } from './previewSession';
+
+const pattern = catalog.patterns.find((entry) => entry.id === guide.patternId);
+const task = guide.tasks[0];
+
+describe('DSA thinking content and navigation', () => {
+  it('resolves one shared development guide and keeps planned and missing destinations distinct', async () => {
+    expect((await loadGuide(guide.patternId)).guide.id).toBe(pattern.guide);
+    expect((await loadGuide('hashing')).status).toBe('planned');
+    expect((await loadGuide('not-a-pattern')).status).toBe('missing');
+    expect((await loadTask(task.id)).task.version).toBe(task.version);
+    expect((await loadTask('not-a-task')).status).toBe('missing');
+  });
+
+  it('keeps all topic destinations bidirectional and search/filter reads non-mutating', () => {
+    const before = JSON.stringify(catalog);
+    expect(browseTopics()).toHaveLength(87);
+    for (const sheet of catalog.sheets) for (const topic of sheet.topics) {
+      for (const id of topic.patterns) {
+        expect(topicsForPattern(id).some((entry) => entry.sheet === sheet.slug && entry.id === topic.id)).toBe(true);
+      }
+    }
+    expect(browseTopics({ sheet: 'blind-75', topic: 'two-pointers' })).toHaveLength(1);
+    expect(browseTopics({ query: '  TWO POINTERS ' }).length).toBeGreaterThan(0);
+    expect(browseTopics({ sheet: 'unknown' })).toEqual([]);
+    expect(browseTopics({ topic: 'unknown' })).toEqual([]);
+    expect(JSON.stringify(catalog)).toBe(before);
+  });
+
+  it('puts prerequisites before their dependents without changing the roadmap', () => {
+    for (const [index, entry] of catalog.patterns.entries()) {
+      for (const id of entry.prerequisites) expect(catalog.patterns.findIndex((candidate) => candidate.id === id)).toBeLessThan(index);
+    }
+  });
+
+  const mutations = {
+    identity: (data) => { data.id = 'invented'; },
+    version: (data) => { data.version = ''; },
+    release: (data) => { data.status = 'published'; },
+    prerequisite: (data) => { data.prerequisites.pop(); },
+    reasoning: (data) => { data.reasoning.pop(); },
+    trace: (data) => { data.example.trace.steps[0].focus = [100]; },
+    columns: (data) => { data.example.trace.steps[0].cells.pop(); },
+    partial: (data) => { data.partial.answer = 10; },
+    source: (data) => { data.sources[0].url = 'javascript:alert(1)'; },
+    practice: (data) => { data.practice[0].ref.kind = 'invented'; },
+    duplicateTask: (data) => { data.tasks.push(structuredClone(data.tasks[0])); },
+    rubric: (data) => { data.tasks[0].answer.rubric = []; },
+  };
+  it('accepts the complete fixture', () => expect(assertGuide(guide, pattern)).toBe(guide));
+  for (const [name, mutate] of Object.entries(mutations)) {
+    it(`rejects an invalid ${name}`, () => {
+      const changed = structuredClone(guide);
+      mutate(changed);
+      expect(() => assertGuide(changed, pattern)).toThrow('Invalid thinking guide');
+    });
+  }
+});
+
+describe('self-check provenance and help exposure', () => {
+  it('defaults to unknown exposure and records no test-checked or mastery claim', () => {
+    const attempt = newAttempt(task);
+    expect(assistanceFor(attempt)).toBe('unknown');
+    expect(attempt.method).toBe('self-reported');
+    expect(attempt).not.toHaveProperty('score');
+    expect(attempt).not.toHaveProperty('outcome');
+    expect(assistanceFor({ ...attempt, priorExposure: 'first-time' })).toBe('independent');
+  });
+
+  it('reveals bounded hints without mutating state or allowing weaker help claims', () => {
+    const first = newAttempt(task);
+    let next = first;
+    for (let index = 0; index < 20; index += 1) next = nextHint(next, task.hints.length);
+    expect(next.hintCount).toBe(task.hints.length);
+    expect(assistanceFor(next)).toBe('hinted');
+    expect(first.hintCount).toBe(0);
+    expect(strongerHelp('solution-seen', 'hinted')).toBe('solution-seen');
+  });
+
+  it('freezes pre-feedback assistance but retains solution exposure on retries', () => {
+    const compared = compareAttempt(newAttempt(task));
+    expect(compared.assistanceAtComparison).toBe('unknown');
+    expect(compared.help).toBe('solution-seen');
+    expect(compareAttempt(compared)).toBe(compared);
+    expect(nextHint(compared, 4)).toBe(compared);
+    const retried = retryAttempt(task, compared);
+    expect(retried.reviewed).toBe(false);
+    expect(assistanceFor({ ...retried, priorExposure: 'first-time' })).toBe('solution-seen');
+  });
+
+  it('keeps separate task exposure in memory across route remounts', () => {
+    const id = 'unit-only-preview-task';
+    expect(helpForTask(id)).toBe('none');
+    rememberHelp([id], 'solution-seen');
+    rememberHelp([id], 'hinted');
+    expect(helpForTask(id)).toBe('solution-seen');
+    expect(helpForTask('unit-only-other-task')).toBe('none');
+  });
+});

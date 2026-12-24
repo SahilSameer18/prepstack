@@ -1,0 +1,7 @@
+Phase 4.1 development guide — exact-code self-check
+Guide: dsa-guide-inward-pointers / development-dsa-pair-v1
+Compiler: javac 27; --release 21; installed JVM (not a native Java 21 runtime)
+All 3 authored trace rows and practice arithmetic checked
+Java reference comparisons: 22316
+Unsorted counterexample: unsafe movement misses the existing pair, as explained
+No learner code, production integration or learning-gain claim is tested here.

@@ -1,5 +1,7 @@
 # Sources
 
+Phase 4.1, 24 December 2026: [research/source and implementation record](source-notes/dsa-phase41.md), [exact Java/trace checker](checks/dsa-guide-check.cjs) and [output](checks/dsa-guide-check-output.txt). One version-bound development fixture is tracked separately in the content register; its independent review and release remain held. No new Notes subject, live seed or embedding.
+
 Phase 4.0, 23 December 2026: [five-sheet audit, source/access observations and topic/pattern mapping](dsa/README.md). This is unpublished preparation with source-reading limits, not a new verified Notes subject. All seed data and existing Notes/Knowledge content remain unchanged.
 
 ## Current audit tracking

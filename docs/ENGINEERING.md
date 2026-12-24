@@ -84,3 +84,13 @@ Phase 3.6 revises the 12 existing cases / 84 topics for 0–4 YOE without adding
 ## Phase 3 final integration
 
 The read-only [integration checker](content/checks/phase3-integration-check.cjs) reconciles current topic identities, registered dispositions, actual planning estimates, Knowledge text/IDs, reading order and links between five subjects, nine roadmaps and five sheets. Existing catalog construction validates the three-skill seed DAG/resources; it does not establish full skill coverage. New saved-history regressions exercise all 66 Notes sections without changing completed/split/locked records or upgrading old self-reports to checked competence. Targeted disposable ingestion restores the exact CN HTTP and OS memory-rule corrections, plus missing topics, checks corpus version/retrieval and embeds zero on replay. Synthetic embeddings test sync mechanics; no live corpus was changed. [Verification](../TESTING.md#phase-37-final-subject-integration) separates the initial full run from the corrected-fixture Knowledge rerun. No API, schema, dependency or progress migration changed.
+
+## DSA thinking preview (Phase 4.1)
+
+Development routes: /dsa/thinking, /dsa/thinking/:patternId and /dsa/practice/:taskId. The shared experience is in client/src/pages/dsaThinking. Format validation, async loading, reference navigation, practice provenance and rendering have separate files. Reuse current Quiz/SelectField and theme tokens; no dependency, API or persistence model was added. The guide fixture is development-only and production bundles are checked for its markers.
+
+Run node server/scripts/export-dsa-thinking.js after an approved topic/pattern mapping change. Its generated client catalog contains reference metadata only, checked against the existing sheets and roadmap. A mapped destination does not publish an activity or explanation. The original 4.0 map remains planning-only.
+
+Written answers are not saved. Only non-personal help exposure stays in module memory, because MainLayout remounts route content. Reloading defaults prior exposure to unknown. Retries cannot remove known hint/solution exposure. Comparison and rubric selections remain self-reported, never test-checked learner evidence. No account data was introduced; existing deletion semantics are unchanged. Reviewed evidence/scheduling/Knowledge integration remains in 4.5.
+
+[Source, format and release limits](content/source-notes/dsa-phase41.md). [Verification](../TESTING.md#phase-41-shared-dsa-guide-and-practice-experience).
