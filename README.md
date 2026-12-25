@@ -1,5 +1,9 @@
 # PrepStack
 
+## Current learner-experience review
+
+The local 8.2 Roadmap preview is preserved. Before broad changes, the owner is reviewing [DSA, Notes and Roadmap prose samples/screens](docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals). This is documentation/proposal work, not an implemented redesign or live release. [BUILD_CHECKLIST.md](BUILD_CHECKLIST.md#current-execution) owns the next approval and execution order. Existing features, technical depth, Java-first curriculum, protected user data and publication gates remain intact.
+
 <div align="center">
 
 [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)

@@ -1,7 +1,15 @@
 # PrepStack — Dashboard v2 corrective implementation plan
 
-**Target:** Phase 10D, with separately approved maintenance fixes earlier.  
-**Baseline:** repository revision `ff3468552bb18aa31af689c638e8be3ad1c1fdd5`.  
+## Consolidated authority and approval boundary
+
+**Projects scope reconciliation:** the standalone Quick Idea/Blueprint slice does not require workspace tracking, GitHub monitoring, milestone imports or evidence synchronisation. Prior workspace/import designs remain deferred research, not deleted scope or working functionality. Existing saved ideas, contextual links and role-roadmap project tasks remain supported. Any later workspace/import slice needs an explicit phase-entry decision and its own acceptance checks; it cannot become a dependency of the standalone generator.
+
+Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
+
+Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
+
+**Target:** Phase 10D, with separately approved maintenance fixes earlier.
+**Baseline:** repository revision `ff3468552bb18aa31af689c638e8be3ad1c1fdd5`.
 **Status:** proposed corrective companion; not an implementation report.
 
 ## 1. Agent execution contract

@@ -1,5 +1,9 @@
 # PrepStack Roadmap Module — Phase 8 Research and Implementation Companion
 
+## Current execution and refinement boundary
+
+The owner approved documentation consolidation on 25 December 2026. [Current execution](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist. The [Teaching & Learner Experience Fix](../../docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md) is the proposed educational standard; samples/screens and implementation await approval. Keep existing scope, technical depth, IDs and functionality. Each module works independently; integrations require a concrete learner benefit. Shared infrastructure is not compulsory progress/personal-data exchange. My Plan owns scheduling. Separate technical verification, content review, learner-experience validation and publication; preserve dated evidence without treating a local test pass as a comprehension or release pass.
+
 **Prepared for:** Sahil Sameer Siddique, PrepStack  
 **Date:** 21 December 2026 (IST)  
 **Revision:** 1.8 — Phase 8.2 local presentation preview
@@ -903,6 +907,8 @@ Practical exercises use local/disposable controlled environments. No server exec
 The owner requested this execution change after Phase 4.5. The following six subphases are the current Phase 8 implementation plan. They replace the earlier R0–R7 Backend-first rollout sequence; the research examples and later expansion ideas elsewhere in this companion remain references, not extra work silently added to Phase 8.
 
 ### Phase 8 subphases
+
+The following structure is internal curriculum metadata, not a requirement to expose four navigation levels. Reuse the 8.2 preview. Remaining 8.3 authoring/8.4 integration must provide one canonical learner-facing path with exact available resources. Preview replacement is clearly labelled; graph/list share one curriculum and preserved anchors/progress.
 
 **Owner-approved learning structure:** roadmap → milestone → topic groups → named technical topics → learning resources → practice → understanding check. Keep simple English without hiding technical terms behind vague descriptions. For example, JavaScript groups can distinguish variables/data types, control flow, functions/scope, arrays/objects, DOM, events, asynchronous work, APIs/error handling and debugging. This is an illustrative structure, not a verified final syllabus or a fixed group count for every milestone.
 

@@ -1,8 +1,16 @@
 # PrepStack — Ecosystem Integration Master Plan
 
-**Version:** 1.0 | **Date:** 25 December 2026  
-**Status:** Owner-endorsed product principles; proposed implementation specification, not implemented.  
-**Placement:** Cross-phase coordination companion; main delivery Phase 10D, final validation Phase 15.  
+## Consolidated authority and approval boundary
+
+**Projects scope reconciliation:** the standalone Quick Idea/Blueprint slice does not require workspace tracking, GitHub monitoring, milestone imports or evidence synchronisation. Prior workspace/import designs remain deferred research, not deleted scope or working functionality. Existing saved ideas, contextual links and role-roadmap project tasks remain supported. Any later workspace/import slice needs an explicit phase-entry decision and its own acceptance checks; it cannot become a dependency of the standalone generator.
+
+Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
+
+Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
+
+**Version:** 1.0 | **Date:** 25 December 2026
+**Status:** Owner-approved documentation consolidation; detailed educational standard, screens and implementation remain proposed.
+**Placement:** Cross-phase coordination companion; main delivery Phase 10D, final validation Phase 15.
 **Repository baseline:** `ff3468552bb18aa31af689c638e8be3ad1c1fdd5` (previous ecosystem audit). Local work may be newer.
 
 ## 1. Executive decision
@@ -116,7 +124,7 @@ Unlisted connections are not automatically authorized. The graph of module depen
 
 Keep the existing modular monolith. React views use feature APIs and common UI primitives; Express modules expose narrow application interfaces; MongoDB collections retain logical owners; Redis supports existing cache, locks and budget mechanisms. No direct writes into another module's private collections. Avoid deep imports of private internals. Do not turn `shared` into a dumping ground for domain logic.
 
-Introduce an allowlisted dependency map using existing project conventions. Start with a lightweight static import check and contract tests rather than a new framework. Existing exceptions are documented and reduced incrementally. A read projection may aggregate bounded owner-scoped results, but cannot become a second source of truth. Do not require a separate graph database, Kafka, microservices, second RAG stack, orchestration framework or paid observability platform.
+Extend the existing allowlisted dependency map in server/test/architecture.test.js using current conventions. Start with a lightweight static import check and contract tests rather than a new framework. Existing exceptions are documented and reduced incrementally. A read projection may aggregate bounded owner-scoped results, but cannot become a second source of truth. Do not require a separate graph database, Kafka, microservices, second RAG stack, orchestration framework or paid observability platform.
 
 Prefer synchronous in-process owner interfaces for simple reads and atomic operations. For durable cross-module side effects, reuse existing transactions where supported; if asynchronous delivery is justified, persist an outbox alongside the committed write, process idempotently, bound retries, surface failed delivery and reconcile. Never emit a successful completion before the authoritative write commits. Do not claim exactly-once delivery; ensure duplicate-safe effects. No new queue/broker until a measured need and owner approval.
 
@@ -267,4 +275,4 @@ Use existing unit/integration/e2e suites; add contract and dependency checks. Ba
 
 A learner can enter any released module, understand its purpose, complete meaningful work and optionally continue elsewhere without confusion. My Plan alone coordinates daily preparation. Dashboard summarizes. Knowledge discovers and explains. Shared identity and evidence support consistent interpretation without erasing domain differences. Core learning survives optional AI failures. New modules join existing contracts rather than adding competing systems.
 
-This file incorporates the prior ecosystem audit, the owner-endorsed separation principles, a fresh external architecture/learning interoperability research pass, and a local inventory of the existing corrective documents. It is not a fresh exhaustive repository audit, full reread of every companion, live performance test, independent learner study or implementation. Baseline findings must be revalidated at current local HEAD. No repository changes, new infrastructure, template generation or deployments were performed. DSA Sheets and Behavioral & HR standalone audits remain intentionally skipped; their existing contracts and regression obligations remain in scope for integration.
+This file incorporates the prior ecosystem audit, the owner-confirmed independent-module direction, a fresh external architecture/learning interoperability research pass, and a local inventory of the existing corrective documents. It is not a fresh exhaustive repository audit, full reread of every companion, live performance test, independent learner study or implementation. Baseline findings must be revalidated at current local HEAD. No repository changes, new infrastructure, template generation or deployments were performed. DSA Sheets and Behavioral & HR standalone audits remain intentionally skipped; their existing contracts and regression obligations remain in scope for integration.

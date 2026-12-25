@@ -1,5 +1,9 @@
 # PrepStack — Role Analyzer & Career Tools Research Companion
 
+## Current execution and refinement boundary
+
+The owner approved documentation consolidation on 25 December 2026. [Current execution](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist. The [Teaching & Learner Experience Fix](../../docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md) is the proposed educational standard; samples/screens and implementation await approval. Keep existing scope, technical depth, IDs and functionality. Each module works independently; integrations require a concrete learner benefit. Shared infrastructure is not compulsory progress/personal-data exchange. My Plan owns scheduling. Separate technical verification, content review, learner-experience validation and publication; preserve dated evidence without treating a local test pass as a comprehension or release pass.
+
 **Research cut-off:** 21 December 2026, Asia/Kolkata
 
 **Version:** 1.1 | **Owner:** Sahil / PrepStack | **Status:** Phase 10A research and implementation companion
@@ -35,7 +39,7 @@ Public feedback was sampled to identify testable failure modes, not to estimate 
 
 Coverage: nine direct or closely overlapping products, one adjacent behavioral preparation product, two ATS documentation sources, and a public-feedback ledger. There was no paid-account comparative test, recruiter interview, production model evaluation, representative user survey or live PrepStack code audit. Feature availability, pricing, provider models and regional access require verification during implementation. Exact prices and free quotas are deliberately excluded from product decisions because they change and were not comprehensively tested.
 
-The baseline below describes the supplied project documentation. This revision also checked the local [Analyzer scorer](../../server/src/modules/analyzer/analyzer.service.js:226) and [input validator](../../server/src/modules/analyzer/analyzer.validators.js). Treat reported limits and deployed behavior as items to verify when establishing the release baseline.
+The baseline below describes the supplied project documentation. This revision also checked the local [Analyzer scorer](../../server/src/modules/analyzer/analyzer.service.js) and [input validator](../../server/src/modules/analyzer/analyzer.validators.js). Treat reported limits and deployed behavior as items to verify when establishing the release baseline.
 
 ## 3. Where the documented PrepStack module stands
 

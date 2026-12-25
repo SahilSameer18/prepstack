@@ -1,5 +1,11 @@
 # PrepStack — DSA Thinking Fix
 
+## Consolidated authority and approval boundary
+
+Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
+
+Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
+
 **Detailed redesign and implementation plan | Proposed v1.0**
 
 ## 1. Executive summary
@@ -27,6 +33,8 @@ DSA Thinking should feel like a patient teacher explaining a problem on paper, n
 | Publication | Local preview and review gates | Explicit release checks, no false publication claims |
 
 ## 3. Non-negotiable rules
+
+Preserve topic → candidate patterns → recognition clues → reasoning → why it works → failure cases → practice, in both browsing directions. A topic or keyword never guarantees the solution. Keep guide learning separate from neutral independent tasks. All 35 family destinations remain protected; review does not imply rewriting every family. A local navigation entry labelled “DSA Thinking · Preview” must make the draft discoverable without typing a URL; production navigation follows publication approval. Do not turn these guides into full DSA courses.
 
 - Do not delete existing correct material merely to shorten a page. Move advanced detail into a clearly labelled deeper section and maintain a coverage ledger.
 - Do not rename stable pattern, task, topic, roadmap or Knowledge IDs without a migration and compatibility tests.
@@ -74,7 +82,7 @@ Write in natural, simple English. Prefer active voice and one idea per sentence.
 
 Do not replace precise terms with misleading analogies. For example, explain that a window is a consecutive part of an array, not an arbitrary group. Explain worst-case and expected complexity separately. Define index, subarray, substring, distinct, nonnegative and other prerequisites when first needed.
 
-### Mandatory lesson sequence
+### Author checklist — not a compulsory lesson sequence
 
 1. **What you will learn:** one concrete outcome.
 2. **Understand the problem:** input, output, tiny example, constraints in plain English.
@@ -216,7 +224,7 @@ Offer a self-review checklist: correct output, assumptions, explanation, edge ca
 | practiceAttempt.js / previewSession.js | Preserve assistance semantics; regression tests |
 | practiceSets.js | Preserve neutral task IDs and hidden pattern labels |
 | thinkingCatalog.js / catalog JSON | Add validated grouping/prerequisite metadata without ID changes |
-| content/linear and content/advanced | Rewrite all guide families with coverage ledger |
+| content/linear and content/advanced | Review every guide family; retain clear material and improve demonstrated gaps using the existing register |
 | authoring helpers | Add optional structured beginner fields and validation |
 | Search, Knowledge, My Plan, sheets, roadmaps | Verify compatibility; no unrelated redesign |
 
@@ -286,12 +294,12 @@ Custom-input algorithm engines, persistent attempt evidence, adaptive spaced rep
 
 ## 19. Release and rollback
 
-Use a dedicated branch. Commit baseline audit, schema changes, pilot content, UI and each migration batch separately. Keep existing routes and IDs. Run tests and inspect preview deployment before publication. Follow PrepStack's existing content governance and independent-review gates. If rollout causes regressions, revert the affected batch or use an existing supported preview mechanism; do not erase learner progress. Update project status, content register, source notes and release documentation only with verified results.
+Use a dedicated branch. Keep baseline evidence, schema changes, pilot content and UI reviewable separately; the owner alone stages and commits. Keep existing routes and IDs. Run tests and inspect preview deployment before publication. Follow PrepStack's existing content governance and independent-review gates. If rollout causes regressions, revert the affected batch or use an existing supported preview mechanism; do not erase learner progress. Update project status, content register, source notes and release documentation only with verified results.
 
 ## 20. Definition of done
 
 The redesign is done when all guide families are accounted for, beginners can follow the pilot lessons, technical checks pass, content is preserved, navigation is clear, practice remains honest, integrations are intact, and publication is explicitly approved. The primary success metric is understanding and transfer, not number of pages, animations or completed tasks.
 
-**First implementation action:** audit the current repository and rendered experience, then rewrite Foundations, Sliding Window and DP as pilots. Do not rewrite all 35 guides before validating the teaching approach.
+**First implementation action:** audit the current repository and rendered experience, then use the approved corrective sample scope from BUILD_CHECKLIST.md. Do not start a bulk rewrite. Do not rewrite all 35 guides before validating the teaching approach.
 
 **Planning limitations:** This document uses prior targeted source inspection and the agreed redesign direction. It does not claim a fresh exhaustive repository audit, live usability testing, external research completion, executed Java tests or any repository modification. Research and verification are explicit implementation gates. Proposed grouping, timing and usability targets require validation.

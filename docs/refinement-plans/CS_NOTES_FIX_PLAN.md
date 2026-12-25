@@ -1,6 +1,12 @@
 # PrepStack — CS Notes Learning Experience Refinement
 
-**Proposed corrective workstream: Phase 3.8**  
+## Consolidated authority and approval boundary
+
+Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
+
+Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
+
+**Proposed corrective workstream: Phase 3.8**
 **Product principle:** Simple to understand. Deep enough for interviews. Practical enough for real engineering.
 
 ## 1. Executive summary
@@ -13,14 +19,14 @@ The source audit identified early technical jargon, mixed beginner and advanced 
 
 The inspected revision was `ff3468552bb18aa31af689c638e8be3ad1c1fdd5`. The owner subsequently reported reaching Phase 8.2 or 8.3. **Do not assume Phase 5 is still next or restart completed phases.** Before implementation, inspect HEAD, BUILD_CHECKLIST.md, TESTING.md, the master roadmap and actual runtime. Record completed, in-progress, blocked and pending work.
 
-Preserve the original 16 master phases. Phase 3.8 is a proposed corrective subphase; Phase 4.6 is a proposed DSA refinement label, subject to checking the existing six-subphase contract. If that contract prohibits an additional subphase, use a linked corrective workstream instead. Roadmaps refinement belongs within Phase 8 (proposed 8.3R). Phase 9 owns shared content UX.
+Preserve the original 16 master phases. Phase 3.8 is an optional label for corrective work, not an additional master phase; DSA corrective work is unnumbered; preserve exactly 4.0–4.5. Do not introduce Phase 4.6. Roadmaps corrections belong within existing 8.3/8.4/8.5; no 8.3R phase is added. Phase 9 owns shared content UX.
 
 Recommended order from the actual current checkpoint:
 
 1. Finish or safely checkpoint the current Phase 8.2/8.3 work; do not discard it.
 2. Establish the shared teaching standard and baseline protection manifest.
-3. Implement the previously planned Roadmaps UX correction at the appropriate Phase 8 checkpoint.
-4. Pilot CS Notes refinement (3.8) and DSA Thinking refinement (4.6 or equivalent corrective workstream), reusing shared components.
+3. Prepare and obtain approval for the DSA, Notes and Roadmap examples/screens linked in the educational standard; preserve the completed 8.2 checkpoint.
+4. After approval, improve two DSA guide samples, two Notes samples and one Roadmap step in a narrow corrective batch; reuse existing components and keep all other content available.
 5. Resolve critical learning blockers and pass compatibility checks before advancing dependent learning UX work.
 6. Continue remaining Phase 9 work; complete noncritical content refinement in controlled batches. Preserve the original Phase 10–15 dependencies.
 
@@ -41,7 +47,7 @@ Baseline inventory from Phase 3 records: 66 lessons, 467 topics, 330 quiz questi
 
 ## 4. Phase 3.8.0 — Full content audit
 
-Create a per-topic ledger with stable ID, subject, lesson, prerequisites, accuracy, readability, depth, example quality, diagram association, interview readiness, follow-up quality, practical relevance, duplication, source status and disposition. Assign Keep, Simplify, Restructure, Deepen or Correct (multiple actions if needed). Record before/after evidence. Prioritize incorrect or misleading content and foundational blockers. Do not rewrite clear content merely for consistency.
+Extend the existing content register with a per-topic review with stable ID, subject, lesson, prerequisites, accuracy, readability, depth, example quality, diagram association, interview readiness, follow-up quality, practical relevance, duplication, source status and disposition. Assign Keep, Simplify, Restructure, Deepen or Correct (multiple actions if needed). Record before/after evidence. Prioritize incorrect or misleading content and foundational blockers. Do not rewrite clear content merely for consistency.
 
 Research before rewriting: inspect existing Phase 3 source notes, claim register, governance and relevant module research. Verify disputed technical claims against authoritative documentation (e.g. PostgreSQL, MySQL, Java language specification, HTTP RFCs and appropriate OS references). Research worked examples, active recall and progressive disclosure; record sources and limitations. No unsupported interview-frequency statistics.
 
@@ -61,7 +67,7 @@ Example: explain a repeated payment click before defining idempotence as the sam
 
 ## 6. Phase 3.8.2 — Lesson structure
 
-Use one canonical topic identity with three progressive layers:
+Use one canonical topic identity and one coherent default explanation. The following are authoring concerns, not mandatory tabs, separate articles or visible layers:
 
 1. **Understand (default):** simple definition, motivation, familiar example, basic mechanism and useful visual.
 2. **Go deeper:** internal working, practical implementation, code, limitations, failure cases and trade-offs.
@@ -108,7 +114,7 @@ Implement six pilots, test with beginners, revise the renderer and teaching stan
 
 ## 12. Phase 3.8.8 — Verification and release
 
-Proposed directional learner pilot: 5–8 consenting beginners, with tasks to find the starting point, explain a concept and solve a related scenario. Targets: 90% identify where to start, 80% explain the basic concept, 75% solve a simple transfer scenario. Report actual counts and limitations; small samples are not population-wide evidence. Rework failures before expanding.
+Proposed directional learner pilot: 5–8 consenting beginners, with tasks to find the starting point, explain a concept and solve a related scenario. Targets: 90% identify where to start, 80% explain the basic concept, 75% solve a simple transfer scenario. Report actual counts and limitations; small samples are not population-wide evidence. Rework repeated comprehension failures before broad rollout; record unavailable human validation as pending.
 
 Engineering gates: 100% existing identities preserved or explicitly migrated; zero broken existing integrations; zero unresolved critical technical errors in release scope; verify quiz behavior, guest/auth paths, Knowledge indexing, Roadmaps/My Plan links, code examples, diagrams, responsive layouts and accessibility. Record actual tests in TESTING.md. Independent human review and owner publication approval remain separate gates. Preserve backup and rollback procedures.
 

@@ -1,5 +1,9 @@
 # PrepStack direction
 
+## Refinement documents and approval
+
+The [twelve corrective companions](../docs/refinement-plans/) support the existing roadmap; they are not twelve parallel implementation queues. The [educational standard and sample screens](../docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) await owner review. Only [Current execution](../BUILD_CHECKLIST.md#current-execution) authorises the next implementation slice. Main phases remain 0–15; independent modules, optional handoffs, free-tier operation and preserved progress remain requirements.
+
 - **What do we do next?** [Current execution](../BUILD_CHECKLIST.md#current-execution).
 - **What is built and verified?** [Project status](../PROJECT_STATUS.md) and [test evidence](../TESTING.md).
 - **What are we building toward?** [Product charter](whole/PREPSTACK_PRODUCT_CHARTER.md) and [master roadmap](whole/PREPSTACK_MASTER_ROADMAP.md).

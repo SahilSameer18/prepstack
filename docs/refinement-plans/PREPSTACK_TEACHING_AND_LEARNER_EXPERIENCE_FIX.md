@@ -1,9 +1,15 @@
 # PrepStack — Teaching & Learner Experience Fix
 
-**Version 1.0 · 25 December 2026 · Agent-ready corrective companion**  
-**Owner:** Sahil Sameer Siddique / PrepStack  
-**Purpose:** Turn the existing eleven active corrective plans into a genuinely understandable learning experience.  
-**Baseline:** repository snapshot `ff3468552bb18aa31af689c638e8be3ad1c1fdd5`; verify the owner's newer local work before editing.  
+## Consolidated authority and approval boundary
+
+Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](#reviewable-content-and-screen-proposals) are not implemented UI.
+
+Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
+
+**Version 1.1 · 25 December 2026 · Consolidated educational proposal**
+**Owner:** Sahil Sameer Siddique / PrepStack
+**Purpose:** Turn the existing eleven active corrective plans into a genuinely understandable learning experience.
+**Baseline:** repository snapshot `ff3468552bb18aa31af689c638e8be3ad1c1fdd5`; verify the owner's newer local work before editing.
 **Status:** Research-backed design proposal with tested algorithm examples, not an implemented or learner-validated release.
 
 ---
@@ -40,7 +46,7 @@ This document is the missing **experience-quality and teaching acceptance contra
 
 ### 1.1 What was examined
 
-Fresh targeted inspection in this session: actual Notes Markdown, DSA guide and UI source, roadmap runtime data and unpublished 8.1 curriculum, existing research ledgers and relevant sections of the eleven active corrective companions plus the original superseded AI Projects plan. Existing audited architecture and tests remain useful. This is not a new line-by-line audit of the whole repository.
+The supplied version reported targeted inspection at its pinned snapshot: actual Notes Markdown, DSA guide and UI source, roadmap runtime data and unpublished 8.1 curriculum, existing research ledgers and relevant sections of the eleven active corrective companions plus the original superseded AI Projects plan. Existing audited architecture and tests remain useful. This is not a new line-by-line audit of the whole repository.
 
 | Observation | Evidence at pinned snapshot | Interpretation / confidence |
 |---|---|---|
@@ -56,7 +62,7 @@ Fresh targeted inspection in this session: actual Notes Markdown, DSA guide and 
 
 ### 1.2 New research — evidence to decision
 
-Access date: 25 December 2026. The sources below were consulted via retrieved article/guide text, abstracts or documented excerpts, not every cited paper's full text. No novel learner experiment was conducted. Strong general educational evidence does not prove that any particular PrepStack interface works.
+Access date: 25 December 2026. The sources below were consulted via retrieved article/guide text, abstracts or documented excerpts, not every cited paper's full text. No novel learner experiment was conducted. The consolidation does not independently reproduce the supplied historical audit counts. Strong general educational evidence does not prove that any particular PrepStack interface works.
 
 | ID / source | What it supports | Concrete application and limit |
 |---|---|---|
@@ -140,6 +146,8 @@ Correctness, privacy, preserved identity and accessibility blockers cannot be av
 
 ### 3.1 Current problem and smallest fix
 
+Preserve topic → candidate patterns → recognition clues → reasoning → why it works → when it fails → practice in both browsing directions. This remains a thinking-guide product, not a full DSA lecture course.
+
 `fixed-window.js` already correctly recognizes that negative values do not break fixed-length sum updates, that initial best must come from a real window, and that removal from frequency maps must respect duplicate counts. Keep those strengths. The guide's opening still asks a beginner to maintain an aggregate over a block before the learner has seen why the operation helps; the renderer can hide the example after several explanation sections.
 
 Change the renderer and a small lesson sample together. Do not just reorder headings and leave the reasoning gaps. Use a focused default example followed by a short conclusion, with Java, deeper variants and reference details accessible in context. Author/reviewer may use all fifteen prior checklist items when pertinent; **they are not a mandatory flow**.
@@ -205,19 +213,7 @@ First calculate the sum of the first complete group. Store it as the best sum. F
 
 Contract: non-null int array, 1 ≤ k ≤ length. Invalid input throws IllegalArgumentException. Return the largest sum, not the indices.
 
-```java
-static long maxWindowSum(int[] a, int k) {
-    if (a == null || k < 1 || k > a.length) throw new IllegalArgumentException();
-    long sum = 0;
-    for (int i = 0; i < k; i++) sum += a[i];
-    long best = sum;
-    for (int right = k; right < a.length; right++) {
-        sum = sum - a[right - k] + a[right];
-        best = Math.max(best, sum);
-    }
-    return best;
-}
-```
+> Code implementation is intentionally omitted from this documentation review at the owner’s request. Existing Java-first curriculum and its verification remain unchanged.
 
 Why `right - k`? When right reaches index 3 and k = 3, item 0 leaves. When right reaches index 4, item 1 leaves. The formula always identifies the old group's first item.
 
@@ -269,24 +265,7 @@ Why does that cover all possibilities? Every solution to a positive amount has a
 
 What if coins are [4,6] and the target is 5? No solution, not zero coins. Use a separate unreachable marker. Under the exercise contract (positive int coin values, amount between 0 and 10,000, non-null coins), amount+1 is a safe marker because any reachable amount uses at most that amount of coins.
 
-```java
-static int minCoins(int[] coins, int amount) {
-    if (amount < 0 || amount > 10000) throw new IllegalArgumentException();
-    for (int c : coins) if (c <= 0) throw new IllegalArgumentException();
-    int impossible = amount + 1;
-    int[] best = new int[amount + 1];
-    Arrays.fill(best, impossible);
-    best[0] = 0;
-    for (int s = 1; s <= amount; s++) {
-        for (int c : coins) {
-            if (c <= s && best[s - c] != impossible) {
-                best[s] = Math.min(best[s], best[s - c] + 1);
-            }
-        }
-    }
-    return best[amount] == impossible ? -1 : best[amount];
-}
-```
+> Code implementation is intentionally omitted from this documentation review at the owner’s request. Existing Java-first curriculum and its verification remain unchanged.
 
 Time O(amount × number of coin types + amount) including initialization for an empty list; space O(amount + 1). Arrays.fill requires java.util.Arrays. This is pseudo-polynomial in numeric amount, not necessarily polynomial in bit length. Coins are reusable; a one-use restriction would change state/transition or update order.
 
@@ -309,15 +288,9 @@ When a learner is stuck, offer only the relevant next form of help:
 
 Hints should not force arbitrary minutes of struggling. Let learners explicitly reveal the solution when needed and label the attempt accordingly. Preserve existing self-report and local preview semantics. No AI grader or live evidence producer just to ship the UI pilot.
 
-### 3.6 Actual verification in this document
+### 3.6 Verification boundary for these proposals
 
-Executed the two Java methods shown above in a temporary Java source-file test harness using OpenJDK 21.0.13.1 (no repo modification).
-
-- Fixed window: 5,000 deterministic-seed random int-array comparisons against direct enumeration.
-- Minimum coins: 1,000 deterministic-seed random coin/amount comparisons against breadth-first search on reachable sums.
-- Six explicit assertions: positive illustrative window, all-negative window, sum of two Integer.MAX_VALUE values, greedy-failure coin case, unreachable amount and zero amount with empty coins.
-- Result: **6,006 comparisons/assertions passed**. Seed 20261225. No assertion for invalid/null input was executed in that harness; add contract rejection tests at implementation.
-- These are checks of sample algorithm methods only, not the existing application's Java corpus, browser trace, UI, or learning effectiveness. Preserve and rerun the project's own checks.
+This consolidation adds no Java examples or harnesses. Earlier reported 6,006 Java comparisons belong to the supplied version’s historical claims; they were not independently reproduced here and do not verify the revised prose or screens. Existing curriculum code/tests remain unchanged. Arithmetic in the worked examples is checked separately; no UI, comprehension or publication pass follows from that check. Any code changes in later implementation require the repository’s normal executable checks.
 
 ### 3.7 DSA pilot gate
 
@@ -437,6 +410,8 @@ Do not create duplicate micro-courses or reauthor 467 topics just because a new 
 ## 5. Priority 0/1 — Roadmaps: direction, not another curriculum viewer
 
 ### 5.1 Resolve the hierarchy
+
+Keep one default roadmap destination per role/path. The existing and replacement development versions must be labelled separately during transition; approved replacement uses canonical routes, old anchors and progress. A graph/list switch is an alternative view of the same curriculum. DSA Thinking needs a discoverable local Preview entry; neither repair requires waiting for a broad navigation redesign.
 
 Internal structure (path → milestone → group → topic/activity) can be retained for prerequisites, reuse and precise integration. Do not force a learner to learn four labels just to find where to start. A proposed default:
 
@@ -616,7 +591,7 @@ Preserve everything not explicitly narrowed by this proposal. Owner approves pre
 | Companion | Keep | What this document changes / where to apply |
 |---|---|---|
 | CS_NOTES_FIX_PLAN.md | Depth, correctness, protected IDs, examples/review | Three layers are content organization only. One default coherent explanation, optional deeper/interview blocks. Selective pilot before 3.8 rollout. |
-| dsa thinking fix.md (also encoded filename) | Java-first reasoning, examples, trace, variations, checks | Fifteen-item author checklist, not forced sequence/screens. Concrete core example before abstract guide; neutral practice separate. 4R/4.6 only as approved corrective label. |
+| dsa thinking fix.md (also encoded filename) | Java-first reasoning, examples, trace, variations, checks | Fifteen-item author checklist, not forced sequence/screens. Concrete core example before abstract guide; neutral practice separate. unnumbered DSA corrective work only as approved corrective label. |
 | ROADMAP_UX_REFINEMENT.md | Single data, accessible paths, legacy compatibility | Step hierarchy is internal where unnecessary; do not duplicate 8.2/8.3 work. One actionable expanded step; graph 8A only. |
 | MY_PLAN_FLAGSHIP_FIX_PLAN.md | Correctness, deterministic scheduling, Today, recovery, evidence | Split plan-choice/omission/next-action usability from adaptation. Main 10D. Defer project imports. |
 | GLOBAL_NAVIGATION_ONBOARDING_DASHBOARD_FIX.md | Shared destinations, accessibility, clear route architecture | Category labels tested, not mandated; dashboard v2 governs personal overview. Homepage/broad onboarding remains deferred unless approved. |
@@ -715,7 +690,9 @@ Add regressions: fixed-size sum negatives, k=1/k=n, invalid k, int overflow, DP 
 
 ## 12. Execution sequence — preserve original 16 phases
 
-This is the suggested order for owner confirmation. It reconciles prior advice to complete corrective CS/DSA work with the user's actual Phase 8 progress. **Safely checkpoint or finish the current focused Phase 8 slice first, don't abandon uncommitted work.** No major phase numbers added or renumbered; follow owner-approved 8 → 7 → 5 → 6 for the main roadmap. The corrective labels 3.8, 4R/4.6 and 8.3R are optional existing work-package names, not new major phases.
+Only [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) owns execution status/order. The table below explains phase placement, not a competing task queue. Content/screen review is the immediate gate; no product implementation is authorised by documentation consolidation.
+
+This is the suggested order for owner confirmation. It reconciles prior advice to complete corrective CS/DSA work with the user's actual Phase 8 progress. **Safely checkpoint or finish the current focused Phase 8 slice first, don't abandon uncommitted work.** No major phase numbers added or renumbered; follow owner-approved 8 → 7 → 5 → 6 for the main roadmap. Use unnumbered corrective work; keep DSA subphases exactly 4.0–4.5 and Roadmap subphases 8.0–8.5. No extra master phase is introduced.
 
 | When | Work | Exit and stop boundary |
 |---|---|---|
@@ -754,6 +731,62 @@ The work is done when a learner can **find their starting point, understand the 
 
 ### Final limitations
 
-The additional research is scoped to teaching, programming education, navigation, and representative technical accuracy. Only specific repo samples, relevant source notes and corrective sections were inspected afresh; no exhaustive new fact-check of every lesson or every companion section. Existing study/user research was reused with its limitations. The two sample Java methods passed 6,006 comparisons/assertions in the isolated harness; no full app tests, live deployment, SQL engine experiment, actual learner study, independent technical review or implementation was performed in this turn. Architecture and UX proposals are not measured results. Verify newer local changes and existing publication gates. This file neither replaces the eleven active plans nor claims a user-approved new scope until Sahil approves the implementation slice.
+The additional research is scoped to teaching, programming education, navigation, and representative technical accuracy. Only specific repo samples, relevant source notes and corrective sections were inspected afresh; no exhaustive new fact-check of every lesson or every companion section. Existing study/user research was reused with its limitations. The supplied version reported 6,006 checks of earlier Java samples; this consolidation does not reproduce or reuse that result as current evidence; no full app tests, live deployment, SQL engine experiment, actual learner study, independent technical review or implementation was performed in this turn. Architecture and UX proposals are not measured results. Verify newer local changes and existing publication gates. This file neither replaces the eleven active plans nor claims a user-approved new scope until Sahil approves the implementation slice.
 
 **PrepStack: powerful in depth; easy to understand; independent modules; clean optional integration.**
+
+
+## Reviewable content and screen proposals
+
+These are complete small learner-facing samples for approval, not shipped screens or evidence of learner comprehension. [Open the static screen proposal](learner-experience-preview.html). It makes no API calls, writes no progress, runs no AI and does not change production routes. Screen copy is a review snapshot; the curriculum remains the canonical content source.
+
+### DSA Thinking — learning an approach
+
+**Find the largest sum of three neighbouring numbers.** Assume basic arrays and addition. You have `[2, 4, 1, 7, 3, 5]`. Choose exactly three consecutive numbers: they must be next to each other. Find the largest sum.
+
+Start by checking every group: `[2,4,1] = 7`, `[4,1,7] = 12`, `[1,7,3] = 11`, `[7,3,5] = 15`. The answer is 15. That straightforward approach is correct.
+
+The first two groups share 4 and 1. Instead of adding them again, keep the old sum, subtract the number leaving, and add the number entering: `7 − 2 + 7 = 12`. Next: `12 − 4 + 3 = 11`. Finally: `11 − 1 + 5 = 15`. Keep the largest sum seen.
+
+This is a **fixed-size sliding window**. It works because every move removes exactly one old value and includes exactly one new value, so the stored sum still describes the current group. We scan the array once and keep only a few numbers: O(n) time and O(1) extra space. This explanation assumes valid group size; negative values are allowed. Start the best sum with the first real group, not zero.
+
+**When to consider it:** candidates are consecutive and have exactly the same length, and the needed information can be updated as items leave/enter. A maximum within each group needs different bookkeeping; an arbitrary-length problem needs new reasoning.
+
+**Try:** for `[3,-1,6,2,-4,5]`, find the best group of exactly two. Explain each update before revealing the answer. Answer, hidden in the proposed screen: sums 2, 5, 8, −2, 1; best 8. This is supported practice after a worked example, not proof of an independent solve. Topic links can expose the pattern while learning; independent prompts must not.
+
+Screen: breadcrumb → plain goal → visible worked example and trace → one Try action → optional why/cost/counterexamples and existing code reference. No compulsory wizard, fifteen headings or pattern-list wall. The existing DP example in section 3.4 is the second prose-only sample; its changed question and prerequisites stay available. Implementation remains outside this review.
+
+### CS Notes — why use a database index?
+
+Your app needs the student with roll number 42. If the database has no useful alternative access path, it may check table rows to find a match. With many records, that can be expensive.
+
+An **index** is an extra search structure. Like a book index, it helps find where relevant information is stored. In a simplified example, an ordered key `42` points to the matching row. Actual database storage differs; later details explain that.
+
+When the database uses a suitable index, it can locate the match without scanning the entire table. Creating an index does not guarantee its use: a small table or a query returning most rows may be cheaper to scan. The **query planner** compares estimated costs. Indexes also take storage and may need maintenance when data changes.
+
+**Check:** a report reads almost every customer. Must the index that helps a single-email lookup help this report? No. Reading much of the table can make a scan cheaper; inspect the actual query and plan. A four-row drawing cannot establish real timing or I/O counts.
+
+Screen: breadcrumb → question-led title → familiar lookup → inline key-to-row diagram → mechanism and nearby caveat → one Check action → optional B+ trees/composite indexes/interview depth. Preserve existing questions, quizzes, anchors and technical detail. Section 4.3 supplies the second sample, deadlock, without replacing its neighbouring topics.
+
+### Roadmaps — Backend / Database Design
+
+**Outcome:** store related data, retrieve it correctly and explain an index trade-off. This is guidance, not a second Notes course.
+
+Show one ordered path. Selecting Database Design opens: Relational foundations; Application persistence; MongoDB and Mongoose. Each group exposes clear technical topics rather than another full roadmap.
+
+For **Indexes and query plans**, show: “Understand how a database finds rows and why an index has a cost.” Offer the exact available Indexing Notes topic; label a section-only link honestly if topic precision is unavailable. Then: “Compare a single-customer lookup with an all-customers report. Explain where an index might help and why.”
+
+Finish with the existing broader checkpoint and project brief. Return to the same roadmap position. My Plan is an optional secondary handoff through an existing supported preview; no automatic scheduling. Missing resources are labelled; future SQL exercises do not appear as live actions.
+
+Screen: breadcrumb → role/outcome → one compact step navigation → selected step and topic rows → one useful learning action. Mobile shows the selected step with a clear path/back control. One canonical path; graph deferred to 8A. Existing milestone effort is not reassigned merely because UI rows change.
+
+### Evidence and approval state
+
+| Dimension | Current status | Required evidence |
+|---|---|---|
+| Technical verification | Documentation/prototype checks only; existing app checks retain their historical scope | Relevant checks and preserved IDs/routes before implementing/releasing each batch |
+| Content review | Proposed samples; existing teacher review belongs to its recorded prior version | Review the edited claims and retain sources/technical caveats |
+| Learner-experience validation | Pending; static screens are not real-user validation | Owner sample review, real-interface walkthroughs after implementation, honest pending status if learners unavailable |
+| Publication | Not authorised by this task | Existing independent-review, release, backup/rollback and explicit owner-approval gates |
+
+No broad implementation until the owner approves these examples/screens and the immediate corrective scope in BUILD_CHECKLIST.md. Readability changes preserve technical depth; serious correctness repairs are triaged separately and do not wait for a broad 10D redesign.

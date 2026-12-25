@@ -1,7 +1,13 @@
 # PrepStack — Roadmap UX Refinement
 
-**Proposed phase:** 8.3R — Learner Experience Refinement  
-**Scope:** Roadmap module, with integration boundaries for My Plan and Knowledge  
+## Consolidated authority and approval boundary
+
+Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
+
+Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
+
+**Placement:** remaining authoring in 8.3, compatible integration in 8.4 and verification in 8.5; no extra numbered phase
+**Scope:** Roadmap module, with integration boundaries for My Plan and Knowledge
 **Status:** Proposed corrective plan; verify current implementation before execution.
 
 ## 1. Product philosophy
@@ -20,7 +26,7 @@ Prefer clarity over feature visibility. Complexity belongs in the backend, not i
 
 The earlier review identified a main milestone list and a desktop Steps sidebar displaying the same milestones in RoadmapDetail.jsx. This is presentation duplication, not necessarily duplicated data. The roadmap upgrade plan also describes list and graph views, Explore, My Path, Interview Focus, topic details and My Plan integration.
 
-The owner reports work completed through approximately Phase 8.2 or 8.3. The exact current completion state has not been reverified for this document. Inspect the current branch and implementation before changing anything. Do not assume the earlier UI still exists unchanged.
+The current checklist records 8.2 complete locally and 8.3 pending. Its development preview already has one milestone navigation, selected content, topic groups and deep links. Production still uses the earlier presentation. Inspect the current branch and implementation before changing anything. Do not assume the earlier UI still exists unchanged.
 
 ### Preserve
 - Completed Phase 8.0–8.3 work wherever implemented and correct.
@@ -56,7 +62,7 @@ Roadmaps catalogue
       -> Create or open My Plan
 ```
 
-One curriculum, one set of stable identities, one authoritative progress model. Multiple presentations are allowed only when they serve distinct learner needs. Never show two full milestone lists together.
+One curriculum, one set of stable identities, one authoritative progress model. Multiple presentations are allowed only when they serve distinct learner needs. Do not show two competing full learning paths together. Offer one default learner-facing roadmap per role/path. Keep replacement previews explicitly separated during development; transition through canonical routes with old anchors/progress preserved. Graph/list are views of the same curriculum, not separate roadmaps.
 
 ## 5. Roadmaps catalogue
 
@@ -205,7 +211,7 @@ Use a small formative test with 3–5 learners if available, including beginners
 
 ## 15. Placement in the master plan
 
-Suggested label: Phase 8.3R — Learner Experience Refinement. If 8.3 is still in progress, fold the applicable tasks into 8.2/8.3 instead of creating redundant work. If 8.3 is complete, run the corrective phase before expanding 8.4/8A, subject to actual dependencies. Preserve completed research and implementation; do not reset phase status without evidence.
+Fold remaining corrections into 8.3/8.4/8.5. Preserve the technically verified 8.2 preview and its history. The corrective screen review comes first under BUILD_CHECKLIST.md; it is not authorisation to rebuild navigation or publish draft curricula. 8A follows stable list/link behaviour.
 
 ## Final directive
 

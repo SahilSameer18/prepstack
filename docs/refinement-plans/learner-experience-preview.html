@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PrepStack — proposed learning screens</title>
+  <style>
+    :root{color-scheme:light;--ink:#20211f;--muted:#62655e;--line:#dedfd8;--paper:#f8f8f4;--brand:#925900}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 system-ui,sans-serif}
+    a{color:var(--brand);text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+    .review{padding:12px 5%;background:#edece3;border-bottom:1px solid var(--line);font-size:14px}
+    header{max-width:1180px;margin:auto;padding:22px 28px;display:flex;align-items:center;gap:32px;border-bottom:1px solid var(--line)}
+    .brand{font-size:23px;font-weight:750;letter-spacing:-1px}.brand span{color:var(--brand)}nav{display:flex;flex-wrap:wrap;gap:8px 24px}nav a{padding:8px 0;font-size:15px}
+    main{max-width:1180px;margin:auto;padding:40px 28px 80px}.screen{display:none}.screen:target{display:block}main:not(:has(.screen:target)) #dsa{display:block}
+    .crumb,.eyebrow{font-size:14px;color:var(--muted)}.eyebrow{margin-top:28px;font-weight:650}h1,h2,h3{line-height:1.2;letter-spacing:-.035em}h1{font-size:clamp(30px,4vw,46px);max-width:850px;margin:14px 0 18px}h2{font-size:25px;margin-top:40px}h3{font-size:19px}
+    p{margin:16px 0}article{max-width:760px}.intro{font-size:20px;color:#484c43;max-width:760px}.input{font:600 22px/1.6 ui-monospace,monospace;letter-spacing:.04em;padding:18px 24px;background:#eeeee6;border-radius:8px;overflow-wrap:anywhere}
+    .example{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:24px 0}
+    table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{padding-left:0}tr:last-child td{border-bottom:0}
+    .equation{font-size:24px;font-weight:600;letter-spacing:.01em}.note{border-left:3px solid #b3873d;padding-left:18px;color:#4a4e44}
+    details{margin:22px 0;border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:650;padding:8px 0;min-height:44px}.primary{color:var(--brand)}
+    .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px}.path{font-size:15px}.path ol{padding:0;list-style:none}.path li{padding:12px 16px;border-left:2px solid var(--line)}.path .selected{border-color:var(--brand);background:#efede3;font-weight:650}.path small{display:block;color:var(--muted)}
+    .group{padding:18px 0;border-bottom:1px solid var(--line)}.group h3{margin:0 0 8px}.group p{margin:5px 0;color:var(--muted)}.action{display:inline-block;padding:10px 18px;background:#925900;color:#fff;border-radius:6px;text-decoration:none;margin:8px 0}
+    .footer{font-size:14px;color:var(--muted);margin-top:45px;border-top:1px solid var(--line);padding-top:18px}.mobile-path{display:none}.diagram{padding:20px;background:#eeeee6;border-radius:8px}.diagram strong{display:block;font-size:21px}
+    @media(max-width:720px){body{font-size:16px}header{padding:16px 20px;display:block}nav{margin-top:10px;gap:4px 20px}main{padding:25px 20px 60px}.layout{display:block}.path{display:none}.mobile-path{display:block}.intro{font-size:18px}.input{font-size:18px;padding:14px}th,td{padding:10px 6px}.review{padding:10px 20px}}
+  </style>
+</head>
+<body>
+  <div class="review">Screen proposals for owner review · No account, AI, progress writes or live product changes. These are reading-flow proposals, not a finished visual redesign.</div>
+  <header><div class="brand">Prep<span>Stack</span></div><nav aria-label="Choose a screen proposal"><a href="#dsa">DSA Thinking</a><a href="#notes">CS Notes</a><a href="#roadmap">Roadmap</a></nav></header>
+  <main>
+    <section class="screen" id="dsa" aria-labelledby="dsa-title">
+      <article>
+        <div class="crumb">DSA Thinking · learning an approach</div>
+        <h1 id="dsa-title">Find the largest sum of three neighbouring numbers.</h1>
+        <p class="intro">Choose exactly three numbers next to each other. Find the group with the largest sum.</p>
+        <p class="input">2 &nbsp; 4 &nbsp; 1 &nbsp; 7 &nbsp; 3 &nbsp; 5</p>
+        <p>Start with the obvious approach: add every possible group of three. You cannot skip a number.</p>
+        <div class="example"><table><caption class="eyebrow">Check each group</caption><thead><tr><th scope="col">Three neighbouring numbers</th><th scope="col">Sum</th></tr></thead><tbody><tr><td>2 + 4 + 1</td><td>7</td></tr><tr><td>4 + 1 + 7</td><td>12</td></tr><tr><td>1 + 7 + 3</td><td>11</td></tr><tr><td>7 + 3 + 5</td><td>15</td></tr></tbody></table></div>
+        <p>The answer is <strong>15</strong>. This approach works.</p>
+        <h2>What are we calculating twice?</h2>
+        <p>The first two groups both contain 4 and 1. Keep their sum instead of adding those values again.</p>
+        <div class="diagram" aria-label="Moving from the first group to the second"><strong>[2, 4, 1] → [4, 1, 7]</strong>2 leaves · 4 and 1 stay · 7 enters</div>
+        <p class="equation">New sum = 7 − 2 + 7 = 12</p>
+        <p>Move again: 12 − 4 + 3 = 11. Move once more: 11 − 1 + 5 = 15. Keep the largest sum seen.</p>
+        <p>We call this a <strong>fixed-size sliding window</strong>: a group of the same length moves along the array.</p>
+        <p class="note">Use it when candidates are consecutive and have exactly the same length, and the information you need can be updated as values leave and enter. Negative numbers are allowed. Start with the first real sum, not zero.</p>
+        <details class="primary"><summary>Try it: find the best pair</summary><p>For <strong>[3, −1, 6, 2, −4, 5]</strong>, find the largest sum of exactly two adjacent values. Explain each change before opening the answer.</p><details><summary>Compare your reasoning</summary><p>The sums are 2, 5, 8, −2 and 1. The best is <strong>8</strong>, from 6 and 2. This is practice after an example; it is not proof of an independent solve.</p></details></details>
+        <details><summary>Why the update works—and its cost</summary><p>Only one value leaves and one enters. Subtracting and adding those values keeps the stored sum equal to the current group. Every complete group is considered.</p><p>We scan the array once: O(n) time. Only a few numbers are stored: O(1) extra space. The group size must be at least one and no larger than the array.</p></details>
+        <details><summary>When this approach needs to change</summary><p>The largest value inside each group needs different bookkeeping. A task that lets you choose any group length needs new reasoning. Do not select an algorithm from a keyword alone.</p></details>
+        <p class="footer">Existing topic-to-pattern browsing and deeper references remain available in the proposed product. Independent practice uses a neutral prompt without these pattern clues. No Java examples in this review.</p>
+      </article>
+    </section>
+    <section class="screen" id="notes" aria-labelledby="notes-title">
+      <article>
+        <div class="crumb">CS Notes / DBMS / Indexing</div>
+        <h1 id="notes-title">Why use a database index?</h1>
+        <p class="intro">Your app needs the student whose roll number is 42. How can the database find that student?</p>
+        <p>If there is no useful alternative access path, the database may check table rows for a match. With many records, checking rows can be expensive.</p>
+        <h2>A separate way to find the row</h2>
+        <p>A book index points you to relevant pages. A database <strong>index</strong> is a search structure that can help locate matching data.</p>
+        <div class="diagram"><strong>Index key 42 → matching student row</strong>A simplified illustration—not a measured database access plan.</div>
+        <p>When the database uses a suitable index, it may find the match without scanning the whole table. Actual index and row storage differs between database designs.</p>
+        <h2>Why not index everything?</h2>
+        <p>Indexes take storage. Changes to rows may also require index maintenance.</p>
+        <p>An index is not always the fastest option. A small table—or a report reading most rows—may be cheaper to scan. The <strong>query planner</strong> compares estimated costs and chooses a way to run the query.</p>
+        <p class="note">Creating an index does not guarantee it will be used. A toy example cannot establish real timing or an exact number of disk reads.</p>
+        <details class="primary"><summary>Check: would an index help both queries?</summary><p>One endpoint finds a customer by email. Another reads nearly all customers for a report. Must the same index help both?</p><details><summary>Compare your explanation</summary><p>No. Finding a small number of matching rows can suit an index. Fetching most rows may make a table scan cheaper. Inspect the actual query, database version, statistics and execution plan.</p></details></details>
+        <details><summary>Go deeper: B+ trees and composite indexes</summary><p>The existing deeper explanations remain reachable. They explain how index keys are organised, why column order matters and what changes on writes. They are not duplicated into another beginner article.</p></details>
+        <p class="footer">Proposed layout keeps the relevant diagram beside the explanation. Existing quizzes, interview questions, sources, topic identities and saved progress remain protected.</p>
+      </article>
+    </section>
+    <section class="screen" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="crumb">Roadmaps / Backend Development</div><h1 id="roadmap-title">Build backend skills, one clear step at a time.</h1>
+      <p class="intro">Know what to learn, why it matters and where to begin. This path does not require a study plan.</p>
+      <details class="mobile-path"><summary>Learning path · Database Design selected</summary><ol><li>Internet and web foundations</li><li>Node.js fundamentals</li><li>APIs</li><li><strong>Database Design</strong></li><li>Security</li></ol><p>Illustrative excerpt of the existing path. Full curriculum and order are preserved.</p></details>
+      <div class="layout">
+        <aside class="path" aria-label="Learning path excerpt"><p class="eyebrow">LEARNING PATH</p><ol><li>Internet and web foundations</li><li>Node.js fundamentals</li><li>APIs</li><li class="selected">Database Design<small>Current step</small></li><li>Security</li></ol><small>Illustrative excerpt; remaining existing steps stay available.</small></aside>
+        <article><p class="eyebrow">CURRENT STEP</p><h2>Database Design</h2><p>Store related data, retrieve it correctly and explain when an index helps.</p><p class="crumb">Existing milestone effort stays unchanged. Review exact prerequisites before authoring new activities.</p>
+          <div class="group"><h3>Relational foundations</h3><p>Tables, keys, SQL, joins, constraints and transactions.</p></div>
+          <div class="group"><h3>Application persistence</h3><p>Schema design, migrations, indexes, query plans and connections.</p><h3>Start with indexes and query plans</h3><p>Understand how the database finds rows and why an index has a cost.</p><a class="action" href="#notes">Read the indexing example</a><p class="crumb">Prototype link. Product implementation must resolve the exact existing Notes destination.</p><p><strong>Then try:</strong> compare a single-customer lookup with an all-customers report. Explain where an index might help and why.</p></div>
+          <div class="group"><h3>MongoDB and Mongoose</h3><p>Documents, relationships, aggregation, validation and indexes.</p></div>
+          <h2>Check the whole step</h2><p>For a small app, explain a data model, one query, a constraint and an index trade-off. The existing broader project brief and checkpoints remain reachable.</p>
+          <details><summary>Optional: organise this work in My Plan</summary><p>Use a supported planning preview only if you choose. Nothing is scheduled here; an existing plan is never replaced silently. Unsupported goals receive an honest explanation.</p></details>
+          <p class="footer">One learner-facing roadmap per path. A replacement preview stays clearly separate until release; any future graph uses the same curriculum and identities. No second scheduler or progress system.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

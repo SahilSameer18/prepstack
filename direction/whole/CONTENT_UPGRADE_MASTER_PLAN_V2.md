@@ -1,4 +1,9 @@
 # Content Upgrade Master Plan v2
+
+## Consolidated execution and teaching boundary
+
+The owner approved documentation consolidation on 25 December 2026. [Current execution](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist. The [Teaching & Learner Experience Fix](../../docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md) is the proposed educational standard; samples/screens and implementation await approval. Keep existing scope, technical depth, IDs and functionality. Each module works independently; integrations require a concrete learner benefit. Shared infrastructure is not compulsory progress/personal-data exchange. My Plan owns scheduling. Separate technical verification, content review, learner-experience validation and publication; preserve dated evidence without treating a local test pass as a comprehension or release pass.
+
 2026-12-21 | Revision 3 | Proposed | Upgrade, not rebuild
 
 ## Executive decision
@@ -66,7 +71,7 @@ Evidence labels: H = historical repository observation, C = public competitor ca
 | F01 | C: Planly personalized plans and recovery; Grind 75 simplicity | preserve scheduler, improve quick start and explainable recovery | scenario comparison and usability pilot |
 | F02 | C: AlgoMonster diagnostic/submission feedback; Educative adaptive paths | objective evidence adapters, optional diagnostics | delayed recall and transfer tests |
 | F03 | U: forgetting, revision backlog, work constraints | workload-aware review, temporary availability, maintenance mode conditional | backlog and capacity metrics |
-| F04 | C: CodeCrafters tests, Frontend Mentor briefs, roadmap.sh projects | optional project blueprint and milestone workspace | quality benchmark, acceptance tests |
+| F04 | C: CodeCrafters tests, Frontend Mentor briefs, roadmap.sh projects | standalone project blueprint first; milestone workspace retained as deferred scope | quality benchmark, acceptance tests |
 | F05 | U: resume matching inconsistencies and keyword fixation | separate resume evidence, competency, coverage and performance | held-out analyzer benchmark |
 | F06 | U: roadmap overwhelm and unclear depth | role/skill/interview views, priority and next action | graph/mobile task tests |
 | F07 | H: RAG retrieval benchmarks, citation checks | answer-level support evaluation and versioned index | fresh held-out corpus |
@@ -78,7 +83,7 @@ Reference entry points for rechecking: https://takeuforward.org/ ; https://algo.
 ## Authority and integration
 Reconcile the [2027 strategy and learner research](../before/README.md), the existing My Plan and UI plans, `TESTING.md`, and the research benchmarks. Record each decision as retain/extend/conflict/defer, with owner and source. Use [Current execution](../../BUILD_CHECKLIST.md#current-execution) for the approved slice and the [master roadmap](PREPSTACK_MASTER_ROADMAP.md) for phase dependencies. The seven documents govern this upgrade only after approval. Module plans F01–F09 and roadmap subphases add flagship work without changing the final JS/TS then backend ordering.
 
-One shared registry, one scheduler, one evidence contract, one retrieval pipeline, one AI budget authority. Analyzer proposes requirements; user confirms priorities; planner owns dates and feasibility; project workspace owns milestones; assessment owns evidence; dashboard presents state. Private user records never enter shared index. No automatic resume rewriting or plan mutation. Project generation can use skill IDs and selected role gaps with consent, not raw resumes by default.
+One shared registry, one scheduler, one evidence contract, one retrieval pipeline, one AI budget authority. Analyzer proposes requirements; user confirms priorities; planner owns dates and feasibility; a separately approved future workspace would own its milestones; assessment owns evidence; dashboard presents state. Private user records never enter shared index. No automatic resume rewriting or plan mutation. Project generation can use skill IDs and selected role gaps with consent, not raw resumes by default.
 
 ## Companion documents
 - [PREPSTACK_PRODUCT_CHARTER.md](PREPSTACK_PRODUCT_CHARTER.md)

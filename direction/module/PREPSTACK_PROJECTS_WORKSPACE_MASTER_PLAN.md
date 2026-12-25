@@ -1,10 +1,14 @@
 # PrepStack — Projects & Project Workspace Master Plan
 
+## Current execution and refinement boundary
+
+The owner approved documentation consolidation on 25 December 2026. [Current execution](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist. The [Teaching & Learner Experience Fix](../../docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md) is the proposed educational standard; samples/screens and implementation await approval. Keep existing scope, technical depth, IDs and functionality. Each module works independently; integrations require a concrete learner benefit. Shared infrastructure is not compulsory progress/personal-data exchange. My Plan owns scheduling. Separate technical verification, content review, learner-experience validation and publication; preserve dated evidence without treating a local test pass as a comprehension or release pass.
+
 **Version 1.1 | Research date: 21 December 2026 | Owner: Sahil / PrepStack**
 **Status:** Phase 10B research and implementation companion. Scope is proposed.
 **Companions:** [Master roadmap](../whole/PREPSTACK_MASTER_ROADMAP.md), [Roadmaps](ROADMAP_MODULE.md), [My Plan](MY_PLAN_MODULE.md) and [Practice & Skill Assessment](PREPSTACK_PRACTICE_SKILL_ASSESSMENT_MASTER_PLAN.md).
 
-The [current execution checklist](../../BUILD_CHECKLIST.md#current-execution) records approved work. Phase 10B starts with the existing generator, one reviewed blueprint and a private workspace. Optional scheduling follows when the planner adapter is ready.
+The [current execution checklist](../../BUILD_CHECKLIST.md#current-execution) records approved work. Phase 10B’s initial proposal preserves the generator and adds reviewed/on-demand blueprints, saved history and export. Private workspace, milestone tracking, GitHub monitoring and planner imports are retained as deferred scope, with a separate phase-entry decision; none is a dependency of standalone use.
 
 > Help a learner choose a project they can realistically finish, build and test it in stages, explain their decisions, and retain honest evidence of what they did. The workspace makes the next step and the remaining uncertainty visible.
 
@@ -35,7 +39,7 @@ The [current execution checklist](../../BUILD_CHECKLIST.md#current-execution) re
 
 ### 1.1 Build the missing journey around the generator
 
-PrepStack already documents an AI project-idea generator. Extend the path from that idea into **a versioned brief → a few meaningful milestones → a working artifact and tests → feedback → explanation and a truthful case study**. Keep manual/custom projects and reviewed blueprints usable without paid AI. Link the work to the existing planner and assessment contract.
+PrepStack already documents an AI project-idea generator. Extend the path from that idea into **a versioned brief → a few meaningful milestones → a working artifact and tests → feedback → explanation and a truthful case study**. Keep manual/custom projects and reviewed blueprints usable without paid AI. Retain planner/assessment integration designs as deferred options; the standalone generator/blueprint does not require them.
 
 The workspace should be a learning coordination surface, not a second calendar or a mandatory cloud IDE. Learners can code locally and attach appropriate references and outcomes. My Plan remains responsible for dates, capacity, reviews, recovery and confirmed schedule changes. Assessment remains responsible for interpreting evidence. A finished checklist, a GitHub URL and a deployment screenshot each support different claims; none alone proves independent skill.
 
@@ -287,6 +291,8 @@ Learner interest matters, and a familiar CRUD or UI project may be appropriate. 
 
 ## 8. Workspace UX and learner journeys
 
+**Deferred scope:** retain this research; implementation is outside the standalone idea/blueprint slice and needs its own approved phase entry.
+
 ### 8.1 Information architecture
 
 Reuse the existing Projects section. Distinguish **Ideas**, **My workspaces** and **Reviewed blueprints** without making three separate products. Saved old ideas remain intact. Default personal workspace has Overview, Milestones, Evidence & feedback and Case study; decisions/blockers live near the relevant milestone rather than in obligatory extra tabs. Use My Plan link for scheduling.
@@ -377,6 +383,8 @@ Define: no saved idea, legacy idea without structured brief, no reviewed match, 
 
 ## 9. Milestones, scope changes and My Plan integration
 
+**Deferred scope:** retain this research; implementation is outside the standalone idea/blueprint slice and needs its own approved phase entry.
+
 ### 9.1 Decomposition policy
 
 Milestones should produce something inspectable: a contract/sample result, minimal working flow, negative tests, durable state, demo/defense. “Learn React”, “finish backend” and “make production ready” are too vague. Limit initial core to a few milestones, with optional depth collapsed. A milestone can have meaningful parts if dependency and acceptance remain clear; don't chop a 45-minute coherent debugging task into fake 5-minute ticks just to fit.
@@ -410,6 +418,8 @@ Blueprint update never silently alters a learner's active brief. Offer a reviewe
 ---
 
 ## 10. Feedback, assessment and proof of work
+
+**Deferred scope:** retain this research; implementation is outside the standalone idea/blueprint slice and needs its own approved phase entry.
 
 ### 10.1 Criterion rubric
 

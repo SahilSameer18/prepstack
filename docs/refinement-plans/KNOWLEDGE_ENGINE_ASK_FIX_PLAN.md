@@ -1,5 +1,11 @@
 # PrepStack — Knowledge Engine & Ask PrepStack corrective implementation plan
 
+## Consolidated authority and approval boundary
+
+Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
+
+Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
+
 **Owner:** Sahil / PrepStack | **Date:** 25 December 2026 | **Target:** Phase 10C, with maintenance and later integration gates | **Baseline:** `ff3468552bb18aa31af689c638e8be3ad1c1fdd5`
 
 ## 0. Agent execution contract
@@ -42,7 +48,7 @@ K01, K03, K07, K08 are straightforward maintenance candidates. K02/K06/K10 are r
 
 ## 3. User experience and language constitution
 
-One global search entry and contextual Ask entry. Search is fast, public, useful without AI. Ask is explicit, not automatically triggered by typing or opening a lesson. Show current scope in plain language: e.g. “Searching PrepStack's CS notes”. Default answer short and direct, familiar example, technical term after intuition, one relevant next action. Use progressive disclosure for detail, interview answer, code and sources. Avoid jargon such as vector score, RAG, embeddings, retrieval mode in normal learner UI. No mandatory mode questionnaire. Avoid forced chat, animations, multiple competing buttons or full-screen interruption. Preserve reading position and focus when returning from sources. Do not invent a learning activity when none exists.
+One global search entry and optional contextual Ask entry. Global Navigation owns destination metadata and palette interaction; this companion owns retrieval, grounded answers and corpus eligibility. Reuse one implementation of the search-race fix. Search is fast, public, useful without AI. Ask is explicit, not automatically triggered by typing or opening a lesson. Show current scope in plain language: e.g. “Searching PrepStack's CS notes”. Default answer short and direct, familiar example, technical term after intuition, one relevant next action. Use progressive disclosure for detail, interview answer, code and sources. Avoid jargon such as vector score, RAG, embeddings, retrieval mode in normal learner UI. No mandatory mode questionnaire. Avoid forced chat, animations, multiple competing buttons or full-screen interruption. Preserve reading position and focus when returning from sources. Do not invent a learning activity when none exists.
 
 Proposed example (illustrative, not verified corpus output): “An index is like the index at the back of a book. It helps the database find matching rows without necessarily scanning every row. Indexes also require storage and maintenance when data changes.” Link each material claim to a supporting reviewed passage. Optional deeper view explains query optimizer, selectivity and B-tree where supported. Interview view gives a concise standalone answer and one follow-up. A check asks why not index every column; use authored activity or explicitly ungraded reflection. Never mark mastery from viewing answer.
 
@@ -75,7 +81,7 @@ Use existing activity registry and shared evidence contract from Phase 2A/other 
 | Roadmaps | Concept/milestone IDs, link to reviewed lesson, no duplicate curriculum |
 | SQL/LLD | Verified query/design activities; no hosted execution introduced here |
 | Role Analyzer | Explicit selected skill gap only; no raw resume/report by default |
-| Project Workspace | Selected public engineering concept or approved activity; private project data excluded |
+| Projects | No required connection in the standalone idea/blueprint slice; private briefs excluded from the shared corpus |
 | My Plan | Read current activity context with authorization; propose valid activity, preview and confirm in existing scheduler; never mutate schedule from Ask |
 | DebugLab/Simulations | Later verified activities; help restrictions, post-attempt feedback, no hidden solution leakage |
 | Dashboard | Link to existing search/Ask; no competing AI recommendations or scheduler |

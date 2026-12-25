@@ -1,9 +1,15 @@
 # PrepStack — My Plan Flagship Fix & Integration Plan
 
-**Revision:** 1.0 · 25 December 2026  
-**Status:** Recommendation for owner approval; no implementation or publication authorized by this document  
-**Audited revision:** `ff3468552bb18aa31af689c638e8be3ad1c1fdd5` (`main`)  
-**Scope:** Existing My Plan, the learning loop, and its integration with the 16-phase PrepStack master roadmap  
+## Consolidated authority and approval boundary
+
+Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
+
+Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
+
+**Revision:** 1.0 · 25 December 2026
+**Status:** Recommendation for owner approval; no implementation or publication authorized by this document
+**Audited revision:** `ff3468552bb18aa31af689c638e8be3ad1c1fdd5` (`main`)
+**Scope:** Existing My Plan, the learning loop, and its integration with the 16-phase PrepStack master roadmap
 **Product principle:** My Plan is the heart and brain of PrepStack. A learner should never need to figure out the preparation system before they can start preparing.
 
 ---
@@ -26,7 +32,7 @@ This file is not a new seventeenth phase. Use its work packages at the checkpoin
 | Current Phase 8.2/8.3 checkpoint | MP-R0, MP-R1 | Reconcile current HEAD/local work; repair confirmed capacity and evidence defects |
 | Before continuing content refinement | MP-R2 | Establish a lightweight common teaching/activity contract; no large migration |
 | CS Notes / DSA Thinking corrective slices | MP-R2 | Pilot and refine exact learning units using the existing two fix files |
-| Current Phase 8.2/8.3 or 8.3R | Roadmap UX fix | Consolidate duplicate roadmap presentation and improve learning flow |
+| Current Phase 8.2/8.3 or 8.3 corrective work | Roadmap UX fix | Consolidate duplicate roadmap presentation and improve learning flow |
 | Phase 8.4, then 8.5 | MP-R3 | Verify actual roadmap coverage, handoff, availability and preservation |
 | Phases 7 → 5 → 6 | MP-R2 | Author activities to the common contract while completing approved curriculum |
 | Phase 9 | MP-R4 | Common study-task experience and navigation; accessibility |
@@ -36,17 +42,9 @@ This file is not a new seventeenth phase. Use its work packages at the checkpoin
 
 **Critical distinction:** Execute immediate correctness and contract work now. Do not implement every future My Plan feature during Phase 8. Phase 10D remains the flagship intelligence upgrade.
 
-### Order of all four corrective files
+### Corrective order and scope
 
-1. **MY_PLAN_FLAGSHIP_FIX_PLAN.md — MP-R0, MP-R1 and MP-R2 contract only.** Save a clean checkpoint of current Phase 8 work. Fix confirmed critical defects on a separate, reviewable slice. Agree the learning/activity contract for the content producers.
-2. **CS_NOTES_FIX_PLAN.md.** Establish the shared simple-English teaching standard, audit and pilot CS Notes, preserve identities and quiz semantics, create usable activity definitions. Batch remaining changes by learning risk.
-3. **dsa thinking fix.md.** Apply the same teaching standard to DSA Thinking, particularly example-first reasoning, conditional applicability, graduated hints and independent practice. Preserve the existing six Phase 4 subphases (4.0–4.5); use a linked corrective workstream instead of inventing Phase 4.6.
-4. **ROADMAP_UX_REFINEMENT.md.** Apply the roadmap-specific fix at the actual Phase 8 checkpoint, reuse corrected content/activities and finish Phase 8.4/8.5 verification.
-5. Return to **this file** at Phase 8.4, Phase 9, Phase 10D and later gates as shown above.
-
-The earlier CS Notes document suggested a roadmap-first correction after the shared standard. This recommendation deliberately prefers CS Notes and DSA pilots before the final roadmap integration because those modules supply the learning units. If Phase 8.2/8.3 is already in progress, safely finish/checkpoint that independent work; do not roll it back. Roadmap presentation fixes can be finished at that checkpoint, but final integration (8.4) must consume verified activity contracts. Do not hold all later work for minor editorial polish, but do block release on critical correctness/learning blockers. Owner decides the actual sequence.
-
-The owner-approved master order remains **8 → 7 → 5 → 6** after the maintenance/refinement checkpoint. Preserve numeric labels 0–15. Full Phase 10D adaptive work remains at Phase 10D, after its dependencies.
+Use BUILD_CHECKLIST.md as the single sequence. First review the complete DSA, Notes and Roadmap examples/screens in the educational standard. After owner approval, implement one bounded corrective batch, then apply the accepted approach selectively and resume 8.3 → 8.4 → 8.5. The main order remains 8 → 7 → 5 → 6, followed by existing downstream dependencies. Do not require a full Notes/DSA rewrite before Roadmap authoring can continue. Reproduce critical planner defects separately; correctness maintenance need not wait for the 10D redesign. Broad adaptive work remains in 10D.
 
 ### Non-negotiable requirements
 
@@ -318,7 +316,7 @@ Shared contract pilot: choose one Notes unit (e.g., transactions), one DSA unit 
 
 ## 5. MP-R3 — Roadmap coverage and integration
 
-**Placement:** Phase 8.4 (presentation work may begin during 8.2/8.3R). Verify at 8.5 before the shared graph extension 8A.
+**Placement:** Phase 8.4 (presentation work may begin during 8.2/8.3 corrective work). Verify at 8.5 before the shared graph extension 8A.
 
 ### 5.1 Exact problem
 
@@ -361,7 +359,7 @@ For existing active plan: offer open current or preview changes/import only when
 - Starred/History: preserve routes, existing records, read-only semantics and practice access.
 - Study task: open exact selected activity, instructions and return context.
 - Future skill evidence detail: opt-in drill-down outside Today (Phase 10D).
-- Dashboard: default My Plan when an active plan exists, no competing recommended daily queue; canonical entry links should route user to current plan or building flow without confusing duplication.
+- Dashboard: proposed default Overview with one authoritative next action; active-plan users continue through the canonical My Plan study route. Preserve old dashboard tab URLs. Overview is pending screen approval, not a second workspace or scheduler.
 
 ### 6.2 Opened activity layout (illustrative)
 
@@ -402,7 +400,7 @@ Each adapter uses the shared Phase 2A identity and evidence contracts and only s
 | Phase/module | Permitted input | My Plan output / boundary |
 |---|---|---|
 | 10A Role Analyzer | Explicitly chosen approved role requirements, gaps and refs; preserve existing report import | Preview relevant tasks and feasibility; do not silently share raw resume or regrade it; unsupported gaps labelled |
-| 10B Projects | User-approved practical milestones and objective/checks | Import through existing preview; completion vs evidence distinct; no auto schedule growth |
+| 10B Projects | No new planner input in the standalone idea/blueprint slice | Existing role-roadmap project tasks remain supported. Workspace and milestone-import research is retained as deferred scope; no new adapter is required for standalone Projects. |
 | 10C Knowledge / Ask | Selected activity ref/version, approved corpus, minimal consented context | Specific grounded help, source links, assistance label; no answers leaking into active assessment; deterministic fallback |
 | Dashboard | Authoritative planner projection, active plan status | Open exact current action; no second independent recommendation system |
 
@@ -543,7 +541,7 @@ Keep the original 0–15 labels, the existing master plan, owner-approved order 
 | 8 / 8A Roadmaps | 8.2/8.3 UX, 8.4 integration including full scope, 8.5 verification; 8A graph after parity | No draft/disconnected routes or silent curriculum changes |
 | 9 Content UX | One understandable opened task experience; shared accessible renderer | Usability and preserved content/navigation |
 | 10A Analyzer | Confirmed role-gap suggestions/import | Benchmark and consent |
-| 10B Projects | Verified milestone imports | Scoped practice and evidence |
+| 10B Projects | Standalone ideas and blueprints; optional workspace/import work deferred | Preserve existing project records and role-roadmap tasks; no mandatory cross-module dependency |
 | 10C Knowledge | Grounded selected-task help | Citation, answer gating and fallback |
 | 10D My Plan | Learner profile, scheduler improvements, clarity/recovery, evidence/typed review, Autopilot | All selected correctness, learner and evidence gates |
 | 11 / 11A DebugLab | Approved debugging cases propose activities; verified results adapter | 2A + 10D evidence contract + v5 gates; prototype separate |

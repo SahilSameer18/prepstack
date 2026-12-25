@@ -22,6 +22,8 @@ Research: [learner feedback and competitive findings](../research/DSA_THINKING_U
 
 ## 2. Learner experience
 
+Corrective work is unnumbered; exactly 4.0–4.5 remain. Give local DSA Thinking a discoverable Preview entry; production navigation follows publication approval. Teaching checklists are author aids, not compulsory sections. Preserve topic-to-pattern mapping, recognition/derivation/why/failure/practice and all existing IDs. Approve learner-facing samples before a bulk change; do not require a full course rewrite.
+
 A learner opens a guide independently or from a relevant sheet/roadmap. A short prerequisite check or self-selection helps them choose supported learning versus independent practice; experienced users can skip elementary help.
 
 The guide compares plausible approaches, explains their assumptions, works through a small example, then asks the learner to supply a missing decision. It leads to existing practice problems and a fresh variation. Labels and hints can be revealed during learning; independent checks hide the intended pattern. Learners may consult necessary prerequisites rather than being forced through every guide.

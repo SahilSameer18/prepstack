@@ -1,5 +1,9 @@
 # Notes template
 
+## Teaching and presentation boundary
+
+This file defines the current supported storage/parser shape, not a compulsory reading order or a mandate for repeated visible labels. Use the [proposed educational standard](../refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template): coherent examples, explained terms, nearby relevant diagrams, optional deeper detail and visible essential assumptions. Preserve current parser/schema/quiz contracts until an additive change is separately approved. Do not impose historical word-count/layout targets as proof of readability. Existing heading-derived anchors need preserved aliases if headings change. Extend the current register rather than creating a competing topic ledger.
+
 Every notes section (one topic area, for example "Deadlocks" in OS) follows this shape. The same shape every time means the page can be built from data, the reading time is computed, and the analyzer, the roadmaps and the DSA sheets can link to a section by its id.
 
 This file describes the **data format that exists since stage 2**. The rules are enforced by `server/src/modules/notes/notes.validators.js` (tests: `server/test/content-ids.test.js`); a notes data file that breaks them stops the seed before it touches the database.

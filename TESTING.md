@@ -1,5 +1,24 @@
 ## Phase 8.2 topic-group presentation
 
+## Documentation consolidation — 25 December 2026
+
+Scope: reconcile existing direction/module/refinement documents, propose one execution queue in [BUILD_CHECKLIST.md](BUILD_CHECKLIST.md#current-execution), and prepare [learner-facing prose/screens](docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals). No client/server application source, curriculum source, Java examples/harnesses, dependencies, database, provider configuration, deployed routes or learner records changed. No new master plan. Product implementation and publication remain pending owner approval. The twelve supplied companions retain historical research limits; their old test claims were not independently rerun here.
+
+Verification from the repository root:
+
+```powershell
+python docs/content/checks/refinement-docs-check.py
+node docs/content/checks/refinement-screens-check.cjs
+git diff --check
+```
+
+- The documentation checker covers all 12 refinements and the changed authority/status documents: existing local links/anchors, one execution reference, the approval gate, four separate status dimensions, no Java sample fences in the current teaching proposal, and displayed fixed-window/pair arithmetic. It checks documentation integrity, not technical correctness of every historical claim. One pre-existing relative source link with a `:226` suffix was corrected to its actual source file.
+- Static HTML prototype only: nine Chromium viewport/screen cases (DSA, Notes and Roadmap at 320, 390 and 1440 CSS px); no page overflow; one visible screen; nine keyboard-operated disclosures; Roadmap → Notes and browser Back; zero page runtime errors and zero external HTTP requests. Initial test selected a hidden mobile disclosure at desktop; the checker was corrected to select visible controls, then all nine cases passed. This was a check-selector correction, not a product defect.
+- Six [proposal screenshots](docs/screenshots/refinement-proposals/) were captured at 390/1440 widths. DSA desktop and Roadmap mobile screenshots were visually inspected. These are reading-flow proposals, not an approved final theme or a claim of real-phone, screen-reader, Safari/Firefox or learner validation.
+- No full application suites/build/lint were run: app/runtime/dependency sources are unchanged. Existing application test counts remain historical. No live seeding, embeddings, paid calls, deployment, staging, commit or push.
+
+Status is separate: documentation/prototype technical checks recorded; proposed edited-content review pending; owner screen/scope approval and learner-experience validation pending; publication not authorised. Prior teacher review remains attached to its recorded content version.
+
 [Scope and release limits](docs/content/source-notes/roadmap-phase82.md). Development-only `/roadmaps/preview` routes cover all 16 drafts and retain the nine production paths. No planner/catalog/evidence/Notes/Knowledge data or saved history migration. Exact group activities/resources remain 8.3 work.
 
 - Full client: **258 tests / 21 files pass**. ESLint and production build/SEO pass: **103 pages / 93 indexable / zero SEO warnings**. Preview marker/candidate content is absent from production assets; existing bundle-size considerations remain.

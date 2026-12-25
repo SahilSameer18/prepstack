@@ -1,9 +1,15 @@
 # PrepStack — Resume Guide v2 corrective plan
 
+## Consolidated authority and approval boundary
+
+Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
+
+Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
+
 **Implementation:** Phase 7 | **Status:** Proposed implementation specification | **Audited revision:** ff3468552bb18aa31af689c638e8be3ad1c1fdd5
 
 ## 1. Purpose and scope
-Transform the static guide into a free, standalone Software Engineering Resume Handbook and Practical Toolkit. Teach users to identify, demonstrate and communicate real engineering abilities. Prioritize the editable template library and complete resume examples separated by years of experience (YOE), as explicitly approved by the product owner. No mandatory AI, resume upload, account creation or My Plan integration for the educational experience; any access-policy change requires approval. Preserve the original 16-phase roadmap. Role Analyzer remains the job-specific analysis tool in Phase 10A.
+Transform the static guide into a free, standalone Software Engineering Resume Handbook and Practical Toolkit. Teach users to identify, demonstrate and communicate real engineering abilities. Prioritize the editable template library and complete resume examples separated by years of experience (YOE), as explicitly approved by the product owner. No mandatory AI, resume upload or My Plan integration. Preserve the current protected Resume Guide route in this consolidation; public access is a separate proposed policy change requiring approval, not an implicit requirement. Preserve the original 16-phase roadmap. Role Analyzer remains the job-specific analysis tool in Phase 10A.
 
 ## 2. Existing implementation and research
 Read AGENTS.md and current repository instructions first. Reconcile `direction/whole/PREPSTACK_MASTER_ROADMAP.md`, `MODULE_IMPLEMENTATION_PLANS.md`, `PREPSTACK_PRODUCT_CHARTER.md`, `direction/module/PREPSTACK_ROLE_ANALYZER_CAREER_MASTER_PLAN.md`, and `docs/content/SOURCES.md`. Phase 7 already calls for preserving the 11 instructional topics, Rahul Kumar example, checklist and before/after examples, adding fictional backend 2.5 YOE and frontend/full-stack 2 YOE resumes, and improving engineering evidence. The companion defers full resume editing and fact-bank workflows pending validation.

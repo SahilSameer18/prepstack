@@ -1,5 +1,9 @@
 # Review checklist for notes
 
+## Learner experience and status
+
+Use [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) for execution and the [educational standard](../refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md) for teaching review. Before bulk changes, show complete learner-facing samples and screen proposals to the owner. Separately record: technical checks, exact-version content review, learner-experience validation and publication. Check a beginner can follow the reasoning, find the entry/next action and return without memorising URLs; technical tests do not establish comprehension. Keep essential caveats in the core explanation, and deeper material accessible. Retain prior review scope; do not transfer old sign-off to rewritten content.
+
 Use before publication and material updates. The [governance standard](../../direction/whole/CONTENT_GOVERNANCE_STANDARD.md) governs this checklist. Track scope, versions, claims, corrections and stage effort in [CONTENT_REGISTER.json](CONTENT_REGISTER.json); retain primary references in [SOURCES.md](SOURCES.md).
 
 Owner decision, 22 December 2026: Java first for DSA; no independent reviewers are available. Continue technical checking and drafting across the full curriculum. Keep human review pending. Phase 1 setup can finish, while publication of new or materially changed technical content remains on hold until required review and owner approval. AI self-review never fills the outside-reader box.

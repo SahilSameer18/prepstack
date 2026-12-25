@@ -1,8 +1,14 @@
 # PrepStack — Global Navigation, Onboarding & Dashboard Fix
 
-**Status:** Proposed corrective companion, 25 December 2026  
-**Baseline:** GitHub commit `ff3468552bb18aa31af689c638e8be3ad1c1fdd5`  
-**Owner principle:** Make everything easy to understand. Nobody should feel confused or lost.  
+## Consolidated authority and approval boundary
+
+Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
+
+Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
+
+**Status:** Proposed corrective companion, 25 December 2026
+**Baseline:** GitHub commit `ff3468552bb18aa31af689c638e8be3ad1c1fdd5`
+**Owner principle:** Make everything easy to understand. Nobody should feel confused or lost.
 **Execution:** Phase 9 navigation/content experience; Phase 10C search; Phase 10D dashboard; separately approved homepage/onboarding work. Small correctness repairs may be done earlier.
 
 ## 1. Executive decision
@@ -80,6 +86,8 @@ These sources support design principles, not proof that the proposed four-catego
 
 ### Release-aware navigation map
 
+Local development must expose “DSA Thinking · Preview” through a clear menu entry; keep it absent from production until approved publication. Preserve existing access policy, and separate developer preview entry points from canonical learner routes.
+
 | Destination | Group | Existing route / release rule |
 |---|---|---|
 | My Plan | Primary | `/my-plan` preview; authenticated study uses existing route |
@@ -88,7 +96,7 @@ These sources support design principles, not proof that the proposed four-catego
 | DSA Thinking | Learn | `/dsa/thinking` only after approved publication |
 | DSA Sheets | Practice | `/dsa` |
 | Role Analyzer | Career | `/analyzer`, protected |
-| AI Projects / future Project Workspace | Career | `/ai-projects`, protected; preserve aliases if renamed |
+| AI Project Ideas / Blueprint | Career | `/ai-projects`, protected; preserve aliases if renamed |
 | Behavioral Prep | Career | `/behavioral` |
 | Resume Guide | Career | `/resume`, protected |
 | Dashboard | Account or explicit Home entry | `/dashboard`, protected; test discoverability |
@@ -149,14 +157,14 @@ Separate greeting classification from next-step eligibility. A confirmed no-plan
 
 ## 8. Dashboard design (Phase 10D)
 
-Dashboard is a read-oriented overview, not another planner. Preserve the existing embedded MyPlanStudy until a migration decision is approved. Canonical study workspace should own task execution, completion, review, recovery and plan settings. Dashboard can link to that workspace or embed the same component, but cannot maintain separate task state or independently schedule anything.
+Dashboard is a read-oriented overview, not another planner. Preserve the existing embedded MyPlanStudy until a migration decision is approved. Canonical study workspace should own task execution, completion, review, recovery and plan settings. The proposed Dashboard Overview links to that workspace; preserve legacy embedded access during migration until approved replacement passes checks. Do not add a second workspace, task state or scheduler.
 
 ### Proposed hierarchy
 
 1. Greeting and one authoritative next action.
 2. Current preparation summary: scheduled/completed activities, due reviews and time, only where data is reliable.
 3. Continue learning: verified recent activity or explicitly saved destination; omit if no trustworthy history.
-4. Optional attention items: role gaps, project milestones, evidence requiring reinforcement, each with a clear source and link.
+4. Optional attention items: selected role gaps, saved ideas and evidence requiring reinforcement, each with a clear source and link.
 5. Detailed DSA, projects and reports views remain available; do not delete useful existing metrics.
 
 Example (illustrative, not actual user data): Today's study session — 3 activities, 75 minutes — Continue studying. This week — 8 of 12 scheduled activities. Reviews due — 3. Recent learning — Database Transactions. The Dashboard should not equate completion with mastery.
@@ -238,7 +246,7 @@ Confirm exact paths and current architecture at execution. Prefer additive chang
 | Phases 11–14 | Register released modules | Each module passes its own publication gate |
 | Phase 15 | Full ecosystem journey validation | Cross-module regression, learner comparison and cost review |
 
-Do not execute all sections now. The owner has chosen to defer the My Plan flagship work to 10D. Preserve approved master execution order and complete one active implementation slice at a time. Proposed effort: baseline/correctness 2–4 focused days; Phase 9 navigation 4–7; Phase 10C search refinement 2–4 beyond existing scope; Phase 10D dashboard 4–7; separately approved onboarding 3–6; final verification 3–5. These are planning estimates, not additive commitments or deadlines; avoid double-counting existing phase work.
+Do not execute all sections now. Major My Plan work remains in 10D. Repair module discoverability and confusing replacement entry points within the approved corrective slice; they do not wait for the Phase 9 taxonomy redesign. Preserve approved master execution order and complete one active implementation slice at a time. Proposed effort: baseline/correctness 2–4 focused days; Phase 9 navigation 4–7; Phase 10C search refinement 2–4 beyond existing scope; Phase 10D dashboard 4–7; separately approved onboarding 3–6; final verification 3–5. These are planning estimates, not additive commitments or deadlines; avoid double-counting existing phase work.
 
 ## 15. Verification matrix
 

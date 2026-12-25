@@ -2,6 +2,29 @@
 
 ## Current execution
 
+### Documentation consolidation and next approval
+
+This section is the sole execution checklist. Other plan checklists describe acceptance/scope; they do not authorise parallel work. Documentation consolidation was approved on 25 December 2026. Product code, curriculum rollout, seeding and publication are not authorised by that approval.
+
+- [x] Reconcile the existing master/module/refinement requirements while preserving sixteen phases, scope history and working functionality. Record validation evidence in TESTING.md.
+- [x] Prepare [complete prose examples and screen proposals](docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) for DSA Thinking, CS Notes and Roadmaps. No Java examples or harnesses in this task; existing Java-first curriculum remains unchanged.
+- [ ] **Next decision — owner approval:** review the samples/screens and the bounded corrective scope below. Do not begin broad implementation before this decision.
+- [ ] After approval, improve the DSA learning flow on fixed-window and DP samples; Notes on indexing and deadlock; Roadmaps on Backend/Database Design. Preserve full existing content, IDs, quiz semantics, code, progress and routes. Apply KEEP/targeted-change decisions rather than a blanket rewrite.
+- [ ] Include basic local DSA Preview discovery and clearly separated Roadmap replacement entry points in that approved slice. These repairs do not wait for Phase 9. Keep production draft gates intact.
+- [ ] Verify the actual implemented reading/navigation flow, relevant regressions and content correctness; record unavailable human validation as pending. Show the reviewed result before selective expansion.
+- [ ] Apply the accepted teaching approach to demonstrated gaps in controlled batches; resume 8.3 authoring → 8.4 optional supported handoffs → 8.5 verification. Do not block all Roadmaps on rewriting every Note/DSA guide.
+- [ ] Continue the approved main order **8 → 7 → 5 → 6 → 9 → 10A → 10B → 10C → 10D → 11 → 12 → 13 → 14 → 15**, respecting original dependencies. 8A is the existing graph extension after stable Phase 8 list/links, with its own release checks. Extensions retain their existing gates; no new master phase is added.
+
+**Immediate scope exclusions:** no new roadmap/curriculum expansion beyond already approved scope, broad homepage/nav redesign, Project Workspace/import adapter, planner redesign, AI feature, new progress/evidence store, paid service, database change or live publication. Reproduce critical existing correctness defects separately; do not postpone them solely for 10D. Later workspace/import research is retained as deferred scope and cannot become a dependency of standalone Projects.
+
+| Status dimension | Meaning | Current corrective state |
+|---|---|---|
+| Technical verification | Exact checks run for the stated revision/scope | Documentation/prototype checks only; historical app checks keep their recorded limits |
+| Content review | Review of the exact edited material and sources | Proposed samples; prior teacher review remains scoped to its recorded version |
+| Learner-experience validation | Observed reading, navigation and application | Owner screen/sample approval and later implemented journeys pending; no simulated learner pass |
+| Publication | Approved release and applicable live checks | Not authorised; existing independent-review/release gates remain |
+
+
 **Owner-approved build order: 8 → 7 → 5 → 6.** Start Roadmaps, then Career preparation, then return to SQL and LLD/machine coding. Phases 5 and 6 are deferred, not removed. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged.
 
 - [x] Plan Phase 8 subphases in the [Roadmaps companion](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages). The plan is approved; the completed baseline and remaining implementation are tracked below.
@@ -10,7 +33,7 @@
 - [x] **8.1:** research all nine existing paths and seven candidates; record 127 milestone goals / 272 topic groups, entry bridges, required/optional depth, candidate dispositions and explicit prerequisites. [Research/structure handoff](docs/content/source-notes/roadmap-phase81.md). Draft only; runtime/progress unchanged.
 - [x] Agree the topic-group model and research-before-curriculum workflow for Phase 8 and shared-data graph/list parity for 8A. [Contract](direction/module/ROADMAP_MODULE.md#phase-8-subphases).
 - [x] **8.2 complete locally:** development-only topic-group/list/detail preview, bridges, glossary, native mobile picker, stable deep links and honest pending activities. [Handoff and verification limits](docs/content/source-notes/roadmap-phase82.md). 1,272 server / 258 client tests, 15 distinct Chrome cases, all-127-milestone tour, lint/build/SEO and preservation checks pass; no live publication.
-- [ ] **Next — 8.3:** upgrade all nine paths and develop qualifying expansion entries in the approved batches, with precise resources, practice, checkpoints and original briefs.
+- [ ] **After the corrective approval gate — 8.3:** upgrade all nine paths and develop qualifying expansion entries in the approved batches, with precise resources, practice, checkpoints and original briefs.
 - [ ] **8.4:** verify My Plan/Knowledge integration, real availability and protected history.
 - [ ] **8.5:** reconcile all nine existing paths and seven candidate dispositions; complete content/link, responsive/accessibility, compatibility and release-preparation checks per ready batch.
 - [ ] **8A extension:** visual graph after the list/links are stable; retain list parity and separate checks.
