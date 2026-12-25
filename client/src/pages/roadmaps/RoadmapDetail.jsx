@@ -127,6 +127,13 @@ const RoadmapDetail = () => {
             Back to roadmaps
           </Link>
 
+          {import.meta.env.DEV && (
+            <aside className="mb-6 rounded-xl border border-ink/15 bg-card p-4" aria-label="Curriculum preview">
+              <p className="text-sm leading-relaxed text-fg-3">A clearer topic structure for this path is being reviewed.</p>
+              <Link to={`/roadmaps/preview/${roadmap.slug}${hash}`} className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand">Preview topic groups <ArrowRight aria-hidden="true" /></Link>
+            </aside>
+          )}
+
           {/* ── Header ── */}
           <div className="mb-12 min-w-0">
             <p className="font-code text-xs uppercase tracking-[0.14em] text-muted">Roadmap · {roadmap.steps.length} steps · {roadmap.duration}</p>

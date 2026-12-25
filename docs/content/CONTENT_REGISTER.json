@@ -110898,5 +110898,23 @@
       "release": "hold"
     },
     "limits": "Curriculum design/source scopes and synthetic structural tests only; exact per-group resource/exercise/rubric execution is 8.3 work. Current runtime wording corrections remain explicitly assigned to 8.3."
+  },
+  "roadmapPresentation": {
+    "phase": "8.2",
+    "status": "local-preview-verified",
+    "sourceNotes": "docs/content/source-notes/roadmap-phase82.md",
+    "projection": "client/src/data/roadmapPreview.json",
+    "projectionHash": "65988c7f3159c526e2b3ace7e06b545ec2f32caf78b7c490559de7b479cca495",
+    "paths": 16,
+    "milestones": 127,
+    "topicGroups": 272,
+    "developmentPreviewConsumption": true,
+    "productionConsumption": false,
+    "progressMigration": false,
+    "newPlannerGoals": false,
+    "checks": {
+      "independentReview": "pending",
+      "release": "hold"
+    }
   }
 }

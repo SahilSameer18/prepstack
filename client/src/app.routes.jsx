@@ -17,6 +17,13 @@ const Notes = lazy(() => import("./pages/csNotes/Notes"));
 const NotesDetail = lazy(() => import("./pages/csNotes/NotesDetail"));
 const Roadmap = lazy(() => import("./pages/roadmaps/Roadmap"));
 const RoadmapDetail = lazy(() => import("./pages/roadmaps/RoadmapDetail"));
+// Unreviewed topic structures are local previews, never a production curriculum release.
+const RoadmapPreviewIndex = import.meta.env.DEV
+  ? lazy(() => import("./pages/roadmaps/RoadmapPreviewIndex"))
+  : null;
+const RoadmapPreviewDetail = import.meta.env.DEV
+  ? lazy(() => import("./pages/roadmaps/RoadmapPreviewDetail"))
+  : null;
 const AIProjectIdeas = lazy(() => import("./pages/project/AIProjectIdeas"));
 const Analyzer = lazy(() => import("./pages/analyzer/Analyzer"));
 const AnalyzerReport = lazy(() => import("./pages/analyzer/AnalyzerReport"));
@@ -107,6 +114,14 @@ export const router = createBrowserRouter([
       {
         path: "/roadmaps",
         element: <Roadmap />,
+      },
+      {
+        path: "/roadmaps/preview",
+        element: import.meta.env.DEV ? <RoadmapPreviewIndex /> : <NotFound />,
+      },
+      {
+        path: "/roadmaps/preview/:slug",
+        element: import.meta.env.DEV ? <RoadmapPreviewDetail /> : <NotFound />,
       },
       {
         path: "/roadmaps/:slug",

@@ -41,6 +41,14 @@ const Roadmap = () => (
         </p>
       </div>
 
+      {import.meta.env.DEV && (
+        <aside className="mb-8 rounded-xl border border-ink/15 bg-card p-5" aria-label="Curriculum preview">
+          <p className="font-semibold text-fg">Explore clearer topic groups</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted">Preview the revised structure and new candidate paths. These drafts are being reviewed.</p>
+          <Link to="/roadmaps/preview" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand">Browse roadmap previews <ArrowRight aria-hidden="true" /></Link>
+        </aside>
+      )}
+
       <div className="border-t border-ink">
         {roadmaps.map((r, i) => <Reveal key={r.slug} y={10} delay={Math.min(i, 5) * 0.05}><RoadmapRow r={r} index={i} /></Reveal>)}
       </div>

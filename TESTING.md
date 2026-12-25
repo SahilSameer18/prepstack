@@ -1,3 +1,18 @@
+## Phase 8.2 topic-group presentation
+
+[Scope and release limits](docs/content/source-notes/roadmap-phase82.md). Development-only `/roadmaps/preview` routes cover all 16 drafts and retain the nine production paths. No planner/catalog/evidence/Notes/Knowledge data or saved history migration. Exact group activities/resources remain 8.3 work.
+
+- Full client: **258 tests / 21 files pass**. ESLint and production build/SEO pass: **103 pages / 93 indexable / zero SEO warnings**. Preview marker/candidate content is absent from production assets; existing bundle-size considerations remain.
+- First targeted Chrome run: **14 cases pass**, including five viewport widths (320/390/768/1024/1440), keyboard Enter/Space/focus, deep links/history, malformed/unknown routes, scrolled mobile touch toggle, candidate/FDE AI distinction, saved-plan equality and four retained DSA/My Plan integration cases.
+- Focused follow-up: **3 browser cases pass**, including the new all-16-path/all-127-milestone tour (first disclosure per milestone, overflow and runtime-error checks), updated metadata/FDE checks and the final 320px layout. **15 distinct Chrome cases pass across both runs**; the two repeated cases are not counted twice. Dark-theme phone output was also visually inspected. Full server: **1,272 tests / 238 suites pass**, zero failures/cancellations/skips. The single full run emitted a Node MaxListenersExceededWarning; it was not diagnosed in this presentation phase. No full suites were repeated for final docs.
+- Visually inspected phone (390px) and desktop (1440px) full-page screenshots. Mobile is Chrome emulation; physical phones, Safari and Firefox remain unchecked. No new external resource-quality audit, paid provider call, live seed, deployment or real embedding check.
+- Unit export check initially matched a topic string named evidence instead of a field; narrowed it to JSON keys. Five other focused unit cases already passed, and the corrected final full client run passes all six new cases. Removed a wrapped standalone ellipsis after screenshot review and added preview-specific noindex/title metadata; focused browser checks cover those refinements.
+- Governance and 539 local file/heading links pass; original content-register records remain unchanged apart from the separate presentation batch. Data export is deterministic. Draft curriculum validator and the new presentation compatibility unit preserve 12 original protected sources; only app.routes.jsx/RoadmapDetail.jsx intentionally add DEV-only entry points. Historical 8.1 strict hashes are retained rather than overwritten. Original nine pure saved-plan fixtures remain the preservation check.
+
+## Phase 8 execution-plan refresh
+
+Documentation only: marked 8.0/8.1 complete locally and 8.2 next/not started in the phase table; added the bounded 8.2 implementation/acceptance checklist and kept 8.3–8.5/8A pending. Clarified the difference between existing nine-path planner coverage and unimplemented candidate goals. Verified local links/anchors and diff whitespace; no application tests/build/lint rerun. No application or curriculum artifact changed.
+
 ## Phase 8.1 roadmap research and topic structure
 
 Local draft only: [scope, sources, curriculum and limitations](docs/content/source-notes/roadmap-phase81.md). Nine existing paths plus seven candidates, 83 retained / 44 proposed milestones, 272 groups and 1,135 topic entries (not unique skills or shipped lessons). Forty-nine primary-source records (48 URLs) have explicit reading scopes; ten public reports guide emphasis, not technical verification or outcomes. No runtime consumer, curriculum seed, planner identity, estimate, evidence record or Knowledge manifest changed.

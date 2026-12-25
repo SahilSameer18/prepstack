@@ -9,8 +9,8 @@
 - [x] Expand Phase 8/8A planning to nine existing paths plus seven named candidates; reconcile overlap/prerequisites and [batches A–F](direction/module/ROADMAP_MODULE.md#delivery-batches). Candidates are not implemented or released.
 - [x] **8.1:** research all nine existing paths and seven candidates; record 127 milestone goals / 272 topic groups, entry bridges, required/optional depth, candidate dispositions and explicit prerequisites. [Research/structure handoff](docs/content/source-notes/roadmap-phase81.md). Draft only; runtime/progress unchanged.
 - [x] Agree the topic-group model and research-before-curriculum workflow for Phase 8 and shared-data graph/list parity for 8A. [Contract](direction/module/ROADMAP_MODULE.md#phase-8-subphases).
-- [ ] **Next — 8.2:** implement the shared accessible topic-group/list/detail contract using the unpublished curriculum structure and stable identities; exact activity authoring and release stay in 8.3–8.5.
-- [ ] **8.3:** upgrade all nine paths and develop qualifying expansion entries in the approved batches, with precise resources, practice, checkpoints and original briefs.
+- [x] **8.2 complete locally:** development-only topic-group/list/detail preview, bridges, glossary, native mobile picker, stable deep links and honest pending activities. [Handoff and verification limits](docs/content/source-notes/roadmap-phase82.md). 1,272 server / 258 client tests, 15 distinct Chrome cases, all-127-milestone tour, lint/build/SEO and preservation checks pass; no live publication.
+- [ ] **Next — 8.3:** upgrade all nine paths and develop qualifying expansion entries in the approved batches, with precise resources, practice, checkpoints and original briefs.
 - [ ] **8.4:** verify My Plan/Knowledge integration, real availability and protected history.
 - [ ] **8.5:** reconcile all nine existing paths and seven candidate dispositions; complete content/link, responsive/accessibility, compatibility and release-preparation checks per ready batch.
 - [ ] **8A extension:** visual graph after the list/links are stable; retain list parity and separate checks.

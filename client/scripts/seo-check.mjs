@@ -75,6 +75,9 @@ for (const file of fs.readdirSync(assets).filter((name) => name.endsWith('.js'))
   if (/development-dsa-|dev-dsa-check-\d+/.test(code)) {
     fail(`development DSA fixture leaked into production asset: ${file}`);
   }
+  if (/development-roadmap-curriculum|fde-01/.test(code)) {
+    fail(`unpublished roadmap curriculum leaked into production asset: ${file}`);
+  }
 }
 
 for (const w of warnings) console.warn('seo-check warning:', w);

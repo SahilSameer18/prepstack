@@ -113,3 +113,8 @@ Run `node docs/content/checks/dsa-linear-check.cjs` after edits: it compiles the
 `dsaThinkingLinks.js` resolves topic-level candidate links from existing IDs. `ThinkingLinks.jsx` is reused in open sheet topics, DSA roadmap steps and task-dialog help; production hides draft links. Deep Knowledge anchors open the referenced disclosure. Global search emits a shared help-opened event; mounted practice records conservative memory-only assistance. No new completion/evidence store or scheduler activity.
 
 `export-dsa-knowledge.cjs` generates shared server content, excluding neutral tasks/hints/answers. The chunker adds it only with an explicit build option; `--dsa-preview` writes a separate manifest. `knowledge.sources.js` permits retrieval only when NODE_ENV is development/test and DSA_THINKING_PREVIEW=true; production and an unset environment fail closed. Ask cache keys include preview state. The normal seed stays unchanged. See [verification/release limits](content/source-notes/dsa-phase45.md).
+
+
+## Roadmap topic preview — Phase 8.2
+
+`node server/scripts/export-roadmap-preview.cjs` generates the development presentation projection from the version-bound draft curriculum. The client unit test rejects export drift and permits only the two intentional presentation changes among the 14 original protected sources. Existing roadmap/step IDs, planner data, scheduling, evidence and Knowledge remain unchanged. Conditional lazy routes keep new preview pages/data out of production; the production SEO check also rejects draft markers in assets. Public reading needs no personal API. Native mobile selection and URL-fragment disclosures select reading state only. [Architecture, commands and release limits](content/source-notes/roadmap-phase82.md).

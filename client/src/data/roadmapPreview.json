@@ -1,0 +1,5466 @@
+{
+  "marker": "development-roadmap-curriculum-v1",
+  "glossary": {
+    "DOM": "Document Object Model: the browser representation of a page.",
+    "API": "Application Programming Interface: a defined way for programs to communicate.",
+    "CLI": "Command-line interface: controlling tools by typing commands.",
+    "JSON": "A text format for structured data.",
+    "CI/CD": "Continuous integration and delivery: repeatable checks and release steps.",
+    "Closure": "A function retaining access to the scope where it was created.",
+    "Invariant": "A condition that stays true while an algorithm runs.",
+    "Idempotency": "Repeating an operation has the same intended effect as applying it once.",
+    "RAG": "Retrieval-augmented generation: finding context before generating an answer.",
+    "SLI": "Service-level indicator: a measurement of service behavior.",
+    "SLO": "Service-level objective: a target for a service indicator.",
+    "Provenance": "A record of where data or an artifact came from.",
+    "ETL": "Extract, transform and load: collecting data, changing it and storing the result."
+  },
+  "paths": [
+    {
+      "slug": "frontend",
+      "title": "Frontend Development",
+      "goal": "Build an accessible, tested browser application and explain how its state and network requests work.",
+      "candidate": false,
+      "entryRequirements": [
+        {
+          "title": "Computer basics",
+          "bridge": "Editor, browser and terminal setup precede the first milestone."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "MDN Curriculum",
+          "url": "https://developer.mozilla.org/en-US/curriculum/"
+        },
+        {
+          "title": "MDN JavaScript fundamentals",
+          "url": "https://developer.mozilla.org/en-US/curriculum/core/javascript-fundamentals/"
+        },
+        {
+          "title": "Thinking in React",
+          "url": "https://react.dev/learn/thinking-in-react"
+        },
+        {
+          "title": "React Effects guidance",
+          "url": "https://react.dev/learn/you-might-not-need-an-effect"
+        },
+        {
+          "title": "TypeScript Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "title": "Next.js React Foundations",
+          "url": "https://nextjs.org/learn/react-foundations"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "internet-web-fundamentals",
+          "title": "Internet & Web Fundamentals",
+          "goal": "After this step you can explain, in simple words, how a web page gets from a server to your screen.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "web-and-browser",
+              "title": "Web and browser",
+              "topics": [
+                "Clients and servers",
+                "URLs",
+                "DNS",
+                "HTTP and HTTPS",
+                "Packets and transport overview"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "working-environment",
+              "title": "Working environment",
+              "topics": [
+                "Editor",
+                "Browser DevTools",
+                "Terminal",
+                "Git basics"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "html-basics",
+          "title": "HTML Basics",
+          "goal": "After this step you can build a well-structured page with headings, links, images, tables and forms that people using screen readers can also use.",
+          "depth": "required",
+          "prerequisites": [
+            "internet-web-fundamentals"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "semantic-html",
+              "title": "Semantic HTML",
+              "topics": [
+                "Document structure",
+                "Headings",
+                "Landmarks",
+                "Lists",
+                "Links and images",
+                "Paragraphs",
+                "HTML validation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "accessible-forms",
+              "title": "Accessible forms",
+              "topics": [
+                "Labels",
+                "Input types",
+                "Validation",
+                "Tables and captions"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "css-advanced",
+          "title": "CSS Advanced",
+          "goal": "After this step you can lay out a page with Flexbox and Grid so that it looks right on both a phone and a laptop.",
+          "depth": "required",
+          "prerequisites": [
+            "html-basics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "css-foundations",
+              "title": "CSS foundations",
+              "topics": [
+                "Selectors",
+                "Cascade and specificity",
+                "Box model",
+                "Units",
+                "Typography"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "layout-and-responsiveness",
+              "title": "Layout and responsiveness",
+              "topics": [
+                "Flexbox",
+                "Grid",
+                "Media queries",
+                "Overflow",
+                "Responsive images"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "javascript-core",
+          "title": "JavaScript Core",
+          "goal": "After this step you can write JavaScript that reacts to clicks, changes the page and loads data from a server.",
+          "depth": "required",
+          "prerequisites": [
+            "html-basics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "variables-and-data-types",
+              "title": "Variables and data types",
+              "topics": [
+                "let and const",
+                "Primitive types",
+                "Type conversion",
+                "Equality"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "control-flow",
+              "title": "Control flow",
+              "topics": [
+                "Operators",
+                "if and switch",
+                "Loops",
+                "break and continue"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "functions-and-scope",
+              "title": "Functions and scope",
+              "topics": [
+                "Parameters",
+                "Return values",
+                "Arrow functions",
+                "Scope",
+                "Hoisting",
+                "Closures"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "arrays-and-objects",
+              "title": "Arrays and objects",
+              "topics": [
+                "Array methods",
+                "Object properties",
+                "Destructuring",
+                "Spread and rest",
+                "Reference behavior"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "dom-manipulation",
+              "title": "DOM manipulation",
+              "topics": [
+                "Selecting elements",
+                "Updating content",
+                "Classes and styles",
+                "Creating and removing elements"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "events-and-forms",
+              "title": "Events and forms",
+              "topics": [
+                "Event listeners",
+                "Event objects",
+                "Bubbling",
+                "Delegation",
+                "Default behavior"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "asynchronous-javascript",
+              "title": "Asynchronous JavaScript",
+              "topics": [
+                "Callbacks",
+                "Promises",
+                "async/await",
+                "Event loop basics"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "apis-and-errors",
+              "title": "APIs and errors",
+              "topics": [
+                "Fetch API",
+                "JSON",
+                "HTTP response checks",
+                "try/catch",
+                "Loading and error states"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "debugging-and-modules",
+              "title": "Debugging and modules",
+              "topics": [
+                "Console",
+                "Breakpoints",
+                "Call stacks",
+                "Imports and exports"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "react-basics",
+          "title": "React Basics",
+          "goal": "After this step you can build a small app from components that remember and show changing data.",
+          "depth": "required",
+          "prerequisites": [
+            "javascript-core"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "components-and-data",
+              "title": "Components and data",
+              "topics": [
+                "JSX",
+                "Props",
+                "Component composition",
+                "Lists and keys"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "interactive-state",
+              "title": "Interactive state",
+              "topics": [
+                "Event handlers",
+                "useState",
+                "Controlled forms",
+                "Derived values",
+                "Lifting state"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "react-advanced",
+          "title": "React Advanced",
+          "goal": "After this step you can share data across a React app, move between pages, and test a component the way a user would use it.",
+          "depth": "required",
+          "prerequisites": [
+            "react-basics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "effects-and-shared-logic",
+              "title": "Effects and shared logic",
+              "topics": [
+                "Synchronization",
+                "Cleanup",
+                "Dependency arrays",
+                "Custom hooks",
+                "useRef"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "application-structure",
+              "title": "Application structure",
+              "topics": [
+                "Routing",
+                "Context and reducers",
+                "Error boundaries",
+                "Component tests"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "typescript-bridge",
+              "title": "TypeScript bridge",
+              "topics": [
+                "Object and function types",
+                "Unions",
+                "Narrowing",
+                "Typed props"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            },
+            {
+              "id": "performance",
+              "title": "Performance",
+              "topics": [
+                "Measuring renders",
+                "Memoization trade-offs",
+                "Code splitting"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "css-frameworks",
+          "title": "CSS Frameworks",
+          "goal": "After this step you can style a responsive page with Tailwind CSS, including a dark mode.",
+          "depth": "optional",
+          "prerequisites": [
+            "css-advanced"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "framework-choice",
+              "title": "Framework choice",
+              "topics": [
+                "Utility classes",
+                "Component libraries",
+                "Design tokens",
+                "Semantic markup"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            },
+            {
+              "id": "using-a-framework",
+              "title": "Using a framework",
+              "topics": [
+                "Responsive variants",
+                "Focus states",
+                "Theme customization",
+                "Removing unused styles"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "nextjs",
+          "title": "Next.js",
+          "goal": "After this step you can build a multi-page Next.js app that loads data on the server and can be put online.",
+          "depth": "optional",
+          "prerequisites": [
+            "react-basics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "rendering-and-routing",
+              "title": "Rendering and routing",
+              "topics": [
+                "App routing",
+                "Server and client boundaries",
+                "Rendering strategies",
+                "Navigation"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            },
+            {
+              "id": "application-delivery",
+              "title": "Application delivery",
+              "topics": [
+                "Data fetching",
+                "Forms and mutations",
+                "Caching boundaries",
+                "Metadata",
+                "Deployment choices",
+                "Route handlers",
+                "Revalidation"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "production-deployment",
+          "title": "Production & Deployment",
+          "goal": "After this step you can put a site online, run automatic checks on every change, and measure how fast it feels to visitors.",
+          "depth": "required",
+          "prerequisites": [
+            "html-basics",
+            "css-advanced",
+            "javascript-core",
+            "react-basics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "quality-checks",
+              "title": "Quality checks",
+              "topics": [
+                "Accessibility",
+                "Keyboard flows",
+                "Browser testing",
+                "Performance measurement",
+                "Core Web Vitals: LCP/INP/CLS",
+                "Lab versus field measurements"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "release-basics",
+              "title": "Release basics",
+              "topics": [
+                "Production builds",
+                "Configuration",
+                "Secrets boundaries",
+                "Static hosting",
+                "Error monitoring"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "backend",
+      "title": "Backend Development",
+      "goal": "Build and operate a validated API with data integrity, access checks, tests and a recovery path.",
+      "candidate": false,
+      "entryRequirements": [
+        {
+          "title": "Programming foundations",
+          "bridge": "JavaScript bridge in nodejs-fundamentals; no prior DOM or React course required."
+        },
+        {
+          "title": "Git and reproducible work",
+          "bridge": "Short Git/CLI bridge; reuse DevOps git-github where suitable."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "Node.js prerequisites",
+          "url": "https://nodejs.org/learn/getting-started/how-much-javascript-do-you-need-to-know-to-use-nodejs"
+        },
+        {
+          "title": "Node.js introduction",
+          "url": "https://nodejs.org/learn/getting-started/introduction-to-nodejs"
+        },
+        {
+          "title": "PostgreSQL tutorial",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+        },
+        {
+          "title": "Docker container concepts",
+          "url": "https://docs.docker.com/learn/content/what-is-a-container/"
+        },
+        {
+          "title": "Express security checklist",
+          "url": "https://expressjs.com/en/security/"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "os-networking-basics",
+          "title": "OS & Networking Basics",
+          "goal": "After this step you can explain, in simple words, what happens between typing a web address and seeing the page.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "runtime-foundations",
+              "title": "Runtime foundations",
+              "topics": [
+                "Processes and threads",
+                "Memory",
+                "Files and permissions",
+                "CLI and Git"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "network-foundations",
+              "title": "Network foundations",
+              "topics": [
+                "DNS",
+                "TCP",
+                "HTTP requests and responses",
+                "TLS",
+                "Ports",
+                "Sockets",
+                "TCP versus UDP"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "nodejs-fundamentals",
+          "title": "Node.js Fundamentals",
+          "goal": "After this step you can explain how Node.js serves many people with a single worker, and write programs that read files without freezing.",
+          "depth": "required",
+          "prerequisites": [
+            "os-networking-basics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "javascript-bridge",
+              "title": "JavaScript bridge",
+              "topics": [
+                "Functions and scope",
+                "Arrays and objects",
+                "Promises",
+                "async/await",
+                "Modules"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "node-runtime",
+              "title": "Node runtime",
+              "topics": [
+                "npm and lockfiles",
+                "Environment variables",
+                "File I/O",
+                "Event loop",
+                "Streams basics",
+                "Buffers and encodings",
+                "CommonJS versus ES modules"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "expressjs-routing",
+          "title": "Express.js & Routing",
+          "goal": "After this step you can build a web API with Express where each address does one job and all errors are handled in one place.",
+          "depth": "required",
+          "prerequisites": [
+            "nodejs-fundamentals"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "http-endpoints",
+              "title": "HTTP endpoints",
+              "topics": [
+                "Routes",
+                "Methods and status codes",
+                "Parameters",
+                "JSON",
+                "Middleware"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "application-boundaries",
+              "title": "Application boundaries",
+              "topics": [
+                "Input validation",
+                "Controllers and services",
+                "Error handling",
+                "Pagination",
+                "API contracts"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "database-design",
+          "title": "Database Design",
+          "goal": "After this step you can decide how to store related data, make searches fast with indexes, and write basic queries in MongoDB and SQL.",
+          "depth": "required",
+          "prerequisites": [
+            "nodejs-fundamentals"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "relational-foundations",
+              "title": "Relational foundations",
+              "topics": [
+                "Tables and keys",
+                "SQL queries",
+                "Joins",
+                "Constraints",
+                "Transactions"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "application-persistence",
+              "title": "Application persistence",
+              "topics": [
+                "Schema design",
+                "Migrations",
+                "Indexes and query plans",
+                "Connections",
+                "Document-model trade-offs"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "mongodb-and-mongoose",
+              "title": "MongoDB and Mongoose",
+              "topics": [
+                "CRUD",
+                "Embedding versus references",
+                "Aggregation",
+                "Schema validation",
+                "Document indexes"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "authentication-security",
+          "title": "Authentication & Security",
+          "goal": "After this step you can add sign-in to an API and say what each protection (hashing, cookies, headers, limits) guards against.",
+          "depth": "required",
+          "prerequisites": [
+            "expressjs-routing",
+            "database-design"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "identity-and-access",
+              "title": "Identity and access",
+              "topics": [
+                "Authentication versus authorization",
+                "Sessions and cookies",
+                "Password hashing libraries",
+                "Ownership checks",
+                "OAuth 2.0 versus OpenID Connect",
+                "JWT purpose and limits"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "web-defenses",
+              "title": "Web defenses",
+              "topics": [
+                "Input validation",
+                "CSRF",
+                "CORS",
+                "Injection prevention",
+                "Secrets and rate limits"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "testing-debugging",
+          "title": "Testing & Debugging",
+          "goal": "After this step you can write tests that check your API automatically, and use the Node.js debugger to find a bug.",
+          "depth": "required",
+          "prerequisites": [
+            "expressjs-routing"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "automated-checks",
+              "title": "Automated checks",
+              "topics": [
+                "Unit tests",
+                "Integration tests",
+                "Fixtures",
+                "Negative cases",
+                "Test isolation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "investigation",
+              "title": "Investigation",
+              "topics": [
+                "Structured logs",
+                "Breakpoints",
+                "Reproduction steps",
+                "Failure handling",
+                "Regression tests"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "docker-containers",
+          "title": "Docker & Containers",
+          "goal": "After this step you can pack an API into an image, run it as a container, and start it together with a database using one command.",
+          "depth": "required",
+          "prerequisites": [
+            "expressjs-routing"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "container-basics",
+              "title": "Container basics",
+              "topics": [
+                "Images and containers",
+                "Dockerfile",
+                "Build context",
+                "Ports and volumes"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "local-services",
+              "title": "Local services",
+              "topics": [
+                "Compose",
+                "Environment configuration",
+                "Database persistence",
+                "Health checks",
+                "Non-root processes"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "deployment-cloud",
+          "title": "Deployment & Cloud",
+          "goal": "After this step you can put an API on the internet from GitHub, keep secrets out of your code, and run your tests automatically on every push.",
+          "depth": "required",
+          "prerequisites": [
+            "authentication-security",
+            "testing-debugging",
+            "docker-containers"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "release-and-recovery",
+              "title": "Release and recovery",
+              "topics": [
+                "CI checks",
+                "Configuration",
+                "Database migrations",
+                "Deployment",
+                "Rollback"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "operating-an-api",
+              "title": "Operating an API",
+              "topics": [
+                "Timeouts",
+                "Retry and idempotency",
+                "Logs and metrics",
+                "Backups",
+                "Graceful shutdown"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "scale-follow-up",
+              "title": "Scale follow-up",
+              "topics": [
+                "Caching",
+                "Queues",
+                "Load balancing",
+                "Capacity measurement"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fullstack",
+      "title": "Full Stack MERN",
+      "goal": "Integrate a browser, API and database into a tested application with clear cross-layer boundaries.",
+      "candidate": false,
+      "entryRequirements": [
+        {
+          "title": "Programming foundations",
+          "bridge": "Use the Frontend JavaScript core bridge; do not present Vite setup as a programming course."
+        },
+        {
+          "title": "Git and reproducible work",
+          "bridge": "Use the Git foundation; no need to finish DevOps."
+        },
+        {
+          "title": "Web foundations",
+          "bridge": "Use Frontend web/HTML/CSS basics before the React slice."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "Full Stack Open general information",
+          "url": "https://fullstackopen.com/en/part0/general_info/"
+        },
+        {
+          "title": "Thinking in React",
+          "url": "https://react.dev/learn/thinking-in-react"
+        },
+        {
+          "title": "React Effects guidance",
+          "url": "https://react.dev/learn/you-might-not-need-an-effect"
+        },
+        {
+          "title": "PostgreSQL tutorial",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+        },
+        {
+          "title": "GitHub Actions concepts",
+          "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+        },
+        {
+          "title": "Express security checklist",
+          "url": "https://expressjs.com/en/security/"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "frontend-development",
+          "title": "Frontend Development",
+          "goal": "After this step you can build the screens of an app in React that load data from an API.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "programming-and-browser-bridge",
+              "title": "Programming and browser bridge",
+              "topics": [
+                "JavaScript functions and async work",
+                "Semantic HTML",
+                "CSS layout",
+                "DOM events"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "react-application",
+              "title": "React application",
+              "topics": [
+                "Components",
+                "State and forms",
+                "Routing",
+                "Accessible UI",
+                "Vite project setup"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "backend-api",
+          "title": "Backend API",
+          "goal": "After this step you can build a set of web addresses (an API) with Express that the front end can ask for data.",
+          "depth": "required",
+          "prerequisites": [
+            "frontend-development"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "service-contracts",
+              "title": "Service contracts",
+              "topics": [
+                "HTTP methods and status codes",
+                "Resource design",
+                "Request validation",
+                "Pagination"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "api-implementation",
+              "title": "API implementation",
+              "topics": [
+                "Node modules and async I/O",
+                "Express middleware",
+                "Error responses",
+                "Logging"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "database-layer",
+          "title": "Database Layer",
+          "goal": "After this step you can store your app's data in MongoDB, choose between embedding and linking, and ask questions across many records.",
+          "depth": "required",
+          "prerequisites": [
+            "backend-api"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "document-storage",
+              "title": "Document storage",
+              "topics": [
+                "MongoDB collections and documents",
+                "Schema validation",
+                "CRUD",
+                "Indexes",
+                "Mongoose models",
+                "Aggregation",
+                "Embedding versus references"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "data-integrity",
+              "title": "Data integrity",
+              "topics": [
+                "Relationships",
+                "Atomic updates",
+                "Transaction boundaries",
+                "Query performance"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "relational-alternative",
+              "title": "Relational alternative",
+              "topics": [
+                "PostgreSQL tables",
+                "SQL joins",
+                "Constraints",
+                "Migration trade-offs"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "full-stack-authentication",
+          "title": "Full Stack Authentication",
+          "goal": "After this step you can add sign-in to a full stack app and explain how the site remembers who you are.",
+          "depth": "required",
+          "prerequisites": [
+            "backend-api",
+            "database-layer"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "session-flow",
+              "title": "Session flow",
+              "topics": [
+                "Login and logout",
+                "Cookies and sessions",
+                "Expiry and renewal",
+                "Protected API access",
+                "Password hashing libraries",
+                "OAuth 2.0 versus OpenID Connect",
+                "JWT purpose and limits"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "authorization-and-privacy",
+              "title": "Authorization and privacy",
+              "topics": [
+                "Ownership checks",
+                "CSRF boundaries",
+                "CORS configuration",
+                "Sensitive data handling"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "state-management",
+          "title": "State Management",
+          "goal": "After this step you can keep shared data in one place and choose between Context, Redux Toolkit and Zustand.",
+          "depth": "required",
+          "prerequisites": [
+            "frontend-development",
+            "backend-api"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "client-versus-server-state",
+              "title": "Client versus server state",
+              "topics": [
+                "Local state",
+                "Shared UI state",
+                "Remote data cache",
+                "Loading and error states"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "correct-updates",
+              "title": "Correct updates",
+              "topics": [
+                "Form validation",
+                "Cancellation",
+                "Stale responses",
+                "Optimistic updates and rollback"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "state-library-choices",
+              "title": "State library choices",
+              "topics": [
+                "Context and reducer",
+                "Redux Toolkit",
+                "Zustand",
+                "Choosing the smallest suitable tool"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "file-storage-media",
+          "title": "File Storage & Media",
+          "goal": "After this step you can let users upload files and store them in the cloud instead of on your own server.",
+          "depth": "required",
+          "prerequisites": [
+            "backend-api",
+            "full-stack-authentication"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "upload-boundaries",
+              "title": "Upload boundaries",
+              "topics": [
+                "File types and sizes",
+                "Authorization",
+                "Streaming",
+                "Safe filenames"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "storage-lifecycle",
+              "title": "Storage lifecycle",
+              "topics": [
+                "Metadata",
+                "Private access",
+                "Orphan cleanup",
+                "Local storage core",
+                "Object storage concepts"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "testing-debugging",
+          "title": "Testing & Debugging",
+          "goal": "After this step you can write tests for components and API routes and try an API by hand.",
+          "depth": "required",
+          "prerequisites": [
+            "frontend-development",
+            "backend-api",
+            "database-layer"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "cross-layer-diagnosis",
+              "title": "Cross-layer diagnosis",
+              "topics": [
+                "Browser network panel",
+                "API logs",
+                "Database inspection",
+                "Error reproduction"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "automated-confidence",
+              "title": "Automated confidence",
+              "topics": [
+                "Unit and API tests",
+                "Component tests",
+                "End-to-end flows",
+                "Isolated fixtures"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "security-performance",
+          "title": "Security & Performance",
+          "goal": "After this step you can name the main web security risks and use caching and speed measurements to make an app faster.",
+          "depth": "required",
+          "prerequisites": [
+            "full-stack-authentication",
+            "database-layer"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "security-review",
+              "title": "Security review",
+              "topics": [
+                "Injection prevention",
+                "Output handling",
+                "Cookie settings",
+                "Dependency hygiene"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "measured-performance",
+              "title": "Measured performance",
+              "topics": [
+                "Query plans",
+                "Pagination",
+                "Bundle size",
+                "Caching",
+                "Request limits"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "deployment-scaling",
+          "title": "Deployment & Scaling",
+          "goal": "After this step you can deploy the front end and the back end, use HTTPS, and explain in simple words what changes when more people use the app.",
+          "depth": "required",
+          "prerequisites": [
+            "testing-debugging",
+            "security-performance"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "reproducible-delivery",
+              "title": "Reproducible delivery",
+              "topics": [
+                "Configuration",
+                "CI checks",
+                "Container builds",
+                "Migrations",
+                "Rollback"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "operations-and-project-defense",
+              "title": "Operations and project defense",
+              "topics": [
+                "Logs and metrics",
+                "Backups",
+                "Failure drill",
+                "Architecture trade-offs"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "distributed-follow-up",
+              "title": "Distributed follow-up",
+              "topics": [
+                "Queues",
+                "Horizontal scaling",
+                "Cache consistency",
+                "Capacity limits"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "android",
+      "title": "Android Development",
+      "goal": "Build a lifecycle-aware, accessible Android app with local data and resilient network behavior.",
+      "candidate": false,
+      "entryRequirements": [
+        {
+          "title": "Computer basics",
+          "bridge": "Confirm Android Studio/emulator hardware; Kotlin basics are taught in the path."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "Android Basics with Compose",
+          "url": "https://developer.android.com/courses/android-basics-compose/course"
+        },
+        {
+          "title": "Android architecture recommendations",
+          "url": "https://developer.android.com/topic/architecture/recommendations"
+        },
+        {
+          "title": "Kotlin coroutines basics",
+          "url": "https://kotlinlang.org/docs/coroutines-basics.html"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "kotlin-basics",
+          "title": "Kotlin Basics",
+          "goal": "After this step you can write small Kotlin programs with functions, classes and coroutines.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "kotlin-language",
+              "title": "Kotlin language",
+              "topics": [
+                "Variables and types",
+                "Control flow",
+                "Functions",
+                "Null safety"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "data-and-behavior",
+              "title": "Data and behavior",
+              "topics": [
+                "Classes",
+                "Collections",
+                "Lambdas",
+                "Exceptions"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "coroutines-bridge",
+              "title": "Coroutines bridge",
+              "topics": [
+                "suspend functions",
+                "Coroutine scopes",
+                "Cancellation",
+                "Concurrency versus parallelism"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "android-fundamentals",
+          "title": "Android Fundamentals",
+          "goal": "After this step you can build a simple Android app with several screens and explain what happens when a screen opens, hides or closes.",
+          "depth": "required",
+          "prerequisites": [
+            "kotlin-basics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "application-basics",
+              "title": "Application basics",
+              "topics": [
+                "Android Studio",
+                "Gradle project",
+                "Emulator",
+                "App components",
+                "App resources"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "lifecycle-and-architecture",
+              "title": "Lifecycle and architecture",
+              "topics": [
+                "Activity lifecycle",
+                "ViewModel",
+                "UI and data layers",
+                "State restoration"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "modern-ui-with-compose",
+          "title": "Modern UI with Compose",
+          "goal": "After this step you can build screens with Compose, keep their state correctly and move between them.",
+          "depth": "required",
+          "prerequisites": [
+            "android-fundamentals"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "compose-ui",
+              "title": "Compose UI",
+              "topics": [
+                "Composables",
+                "Modifiers",
+                "Layouts",
+                "Lists and keys",
+                "Material components"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "state-and-navigation",
+              "title": "State and navigation",
+              "topics": [
+                "Recomposition",
+                "State hoisting",
+                "Events",
+                "Navigation",
+                "Lifecycle-aware collection",
+                "remember and rememberSaveable"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "accessible-adaptive-ui",
+              "title": "Accessible adaptive UI",
+              "topics": [
+                "Semantics",
+                "Touch targets",
+                "Screen sizes",
+                "Font scaling",
+                "UI tests"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "data-storage",
+          "title": "Data Storage",
+          "goal": "After this step you can save app data on the phone with Room and keep settings with DataStore.",
+          "depth": "required",
+          "prerequisites": [
+            "android-fundamentals"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "local-persistence",
+              "title": "Local persistence",
+              "topics": [
+                "Room entities and DAOs",
+                "SQL basics",
+                "Migrations",
+                "DataStore",
+                "Scoped storage"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "data-flow",
+              "title": "Data flow",
+              "topics": [
+                "Repository",
+                "Coroutines and Flow",
+                "Offline state",
+                "Error handling"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "networking-api-calls",
+          "title": "Networking & API Calls",
+          "goal": "After this step you can load data from a web API in your app without freezing the screen, and show errors.",
+          "depth": "required",
+          "prerequisites": [
+            "kotlin-basics",
+            "android-fundamentals"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "http-integration",
+              "title": "HTTP integration",
+              "topics": [
+                "Requests and JSON",
+                "Serialization",
+                "API contracts",
+                "Permissions",
+                "Retrofit and OkHttp"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "resilient-loading",
+              "title": "Resilient loading",
+              "topics": [
+                "Suspend calls",
+                "Cancellation",
+                "Timeouts",
+                "Retry decisions",
+                "UI loading states"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "firebase-services",
+          "title": "Firebase Services",
+          "goal": "After this step you can add sign-in and a cloud database to an Android app with Firebase.",
+          "depth": "optional",
+          "prerequisites": [
+            "networking-api-calls"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "managed-service-branch",
+              "title": "Managed-service branch",
+              "topics": [
+                "Firebase setup",
+                "Authentication",
+                "Firestore",
+                "Security rules"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            },
+            {
+              "id": "service-limits",
+              "title": "Service limits",
+              "topics": [
+                "Emulator testing",
+                "Offline behavior",
+                "Quotas",
+                "Data privacy",
+                "Non-Firebase alternatives"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "testing-debugging",
+          "title": "Testing & Debugging",
+          "goal": "After this step you can write tests for your app, read Logcat to find problems and see crashes from real users.",
+          "depth": "required",
+          "prerequisites": [
+            "modern-ui-with-compose",
+            "data-storage",
+            "networking-api-calls"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "testable-app-logic",
+              "title": "Testable app logic",
+              "topics": [
+                "Unit tests",
+                "Fakes",
+                "ViewModel tests",
+                "Coroutine testing"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "device-behavior",
+              "title": "Device behavior",
+              "topics": [
+                "Compose UI tests",
+                "Lifecycle cases",
+                "Network failures",
+                "Logcat and debugger"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "publishing",
+          "title": "Publishing",
+          "goal": "After this step you can sign your app and know what Google Play needs before you can publish it.",
+          "depth": "required",
+          "prerequisites": [
+            "testing-debugging"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "release-preparation",
+              "title": "Release preparation",
+              "topics": [
+                "Signing and secrets",
+                "Build variants",
+                "Permissions",
+                "Privacy disclosures"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "distribution-choices",
+              "title": "Distribution choices",
+              "topics": [
+                "Local APK",
+                "Accessibility checks",
+                "Crash diagnosis",
+                "Store policy and fee awareness"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "data-analytics",
+      "title": "Data Analytics",
+      "goal": "Answer a clear business question with reproducible queries, suitable statistics and an honest explanation.",
+      "candidate": false,
+      "entryRequirements": [
+        {
+          "title": "Computer basics",
+          "bridge": "Basic file/tabular handling; use free spreadsheet alternatives if Excel is unavailable."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "pandas introductory tutorials",
+          "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+        },
+        {
+          "title": "PostgreSQL tutorial",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+        },
+        {
+          "title": "Google ML prerequisites",
+          "url": "https://developers.google.com/machine-learning/crash-course/prereqs-and-prework"
+        },
+        {
+          "title": "Microsoft PivotTables",
+          "url": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
+        },
+        {
+          "title": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        },
+        {
+          "title": "NIST statistical comparisons introduction",
+          "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc1.htm"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "data-fundamentals",
+          "title": "Data Fundamentals",
+          "goal": "After this step you can explain what data analysis is, list its steps, and name common mistakes that give wrong answers.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "data-and-questions",
+              "title": "Data and questions",
+              "topics": [
+                "Rows and columns",
+                "Data types",
+                "Units and grain",
+                "Business questions"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "quality-and-ethics",
+              "title": "Quality and ethics",
+              "topics": [
+                "Missing values",
+                "Duplicates",
+                "Provenance",
+                "Personal data",
+                "Reproducibility"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "spreadsheet-skills-excel",
+          "title": "Spreadsheet Skills (Excel)",
+          "goal": "After this step you can clean a table, use formulas and PivotTables, and make a chart in a spreadsheet.",
+          "depth": "required",
+          "prerequisites": [
+            "data-fundamentals"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "spreadsheet-basics",
+              "title": "Spreadsheet basics",
+              "topics": [
+                "Tables",
+                "Cell references",
+                "Formulas",
+                "Sorting and filtering"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "analysis-workflow",
+              "title": "Analysis workflow",
+              "topics": [
+                "Lookups",
+                "Pivot tables",
+                "Charts",
+                "Validation",
+                "Free-tool alternatives"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "python-for-data-analytics",
+          "title": "Python for Data Analytics",
+          "goal": "After this step you can load a table in pandas, filter it, group it and combine tables.",
+          "depth": "required",
+          "prerequisites": [
+            "data-fundamentals"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "python-bridge",
+              "title": "Python bridge",
+              "topics": [
+                "Variables",
+                "Conditions and loops",
+                "Functions",
+                "Lists and dictionaries",
+                "Files"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "tabular-analysis",
+              "title": "Tabular analysis",
+              "topics": [
+                "DataFrames",
+                "Selection",
+                "Grouping",
+                "Joins",
+                "Reading CSV files",
+                "NumPy arrays",
+                "Notebooks"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "data-cleaning-preprocessing",
+          "title": "Data Cleaning & Preprocessing",
+          "goal": "After this step you can find and fix missing values, duplicates and odd values in a table with pandas.",
+          "depth": "required",
+          "prerequisites": [
+            "python-for-data-analytics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "cleaning-decisions",
+              "title": "Cleaning decisions",
+              "topics": [
+                "Types and dates",
+                "Missing data",
+                "Duplicates",
+                "Outliers",
+                "Validation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "repeatable-preparation",
+              "title": "Repeatable preparation",
+              "topics": [
+                "Transform functions",
+                "Merge cardinality",
+                "Data dictionary",
+                "Audit trail"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "statistics-probability",
+          "title": "Statistics & Probability",
+          "goal": "After this step you can describe data with numbers, read common distributions, and explain what a hypothesis test and a correlation do and do not tell you.",
+          "depth": "required",
+          "prerequisites": [
+            "data-fundamentals"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "descriptive-statistics",
+              "title": "Descriptive statistics",
+              "topics": [
+                "Distributions",
+                "Center and spread",
+                "Sampling",
+                "Conditional probability"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "reasoning-with-uncertainty",
+              "title": "Reasoning with uncertainty",
+              "topics": [
+                "Confidence intervals",
+                "Hypothesis tests",
+                "Effect size",
+                "Correlation versus causation",
+                "Null hypothesis and p-values",
+                "Linear regression"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "data-visualization",
+          "title": "Data Visualization",
+          "goal": "After this step you can pick the right chart for a question and make it with Matplotlib, Seaborn or Plotly.",
+          "depth": "required",
+          "prerequisites": [
+            "statistics-probability",
+            "data-cleaning-preprocessing"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "choosing-charts",
+              "title": "Choosing charts",
+              "topics": [
+                "Comparisons",
+                "Trends",
+                "Distributions",
+                "Axes and scales",
+                "Matplotlib",
+                "Seaborn",
+                "Plotly"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "communicating-findings",
+              "title": "Communicating findings",
+              "topics": [
+                "Accessible colors",
+                "Labels",
+                "Context",
+                "Dashboard layout",
+                "Limitations"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "sql-databases",
+          "title": "SQL & Databases",
+          "goal": "After this step you can write SQL to filter, join, group and summarise data from several tables.",
+          "depth": "required",
+          "prerequisites": [
+            "data-fundamentals"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "relational-querying",
+              "title": "Relational querying",
+              "topics": [
+                "SELECT and filtering",
+                "Joins",
+                "GROUP BY",
+                "NULL handling"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "analytical-sql",
+              "title": "Analytical SQL",
+              "topics": [
+                "Subqueries and CTEs",
+                "Window functions",
+                "Date aggregation",
+                "Duplicate-safe totals",
+                "Views"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "business-analytics",
+          "title": "Business Analytics",
+          "goal": "After this step you can choose useful KPIs, build a simple dashboard, and explain results to people who do not work with data.",
+          "depth": "required",
+          "prerequisites": [
+            "statistics-probability",
+            "sql-databases"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "decision-metrics",
+              "title": "Decision metrics",
+              "topics": [
+                "KPI definitions",
+                "Funnels",
+                "Cohorts",
+                "Segmentation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "experiments-and-trade-offs",
+              "title": "Experiments and trade-offs",
+              "topics": [
+                "A/B test design",
+                "Confounding",
+                "Metric interpretation",
+                "Recommendation writing"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "capstone-portfolio",
+          "title": "Capstone & Portfolio",
+          "goal": "After this step you can run a full analysis from a question to a dashboard and present it on GitHub.",
+          "depth": "required",
+          "prerequisites": [
+            "data-visualization",
+            "business-analytics",
+            "data-cleaning-preprocessing"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "independent-analysis",
+              "title": "Independent analysis",
+              "topics": [
+                "Question and data contract",
+                "Cleaning",
+                "SQL or pandas analysis",
+                "Validation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "evidence-and-communication",
+              "title": "Evidence and communication",
+              "topics": [
+                "Reproducible notebook",
+                "Charts",
+                "Findings",
+                "Limitations",
+                "Stakeholder explanation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "machine-learning",
+      "title": "Machine Learning",
+      "goal": "Build a leakage-safe evaluated baseline, explain errors and serve a small reproducible model.",
+      "candidate": false,
+      "entryRequirements": [
+        {
+          "title": "Programming foundations",
+          "bridge": "Python bridge and practice before pandas/model APIs; Python tutorial assumes prior programming."
+        },
+        {
+          "title": "Maths and data reasoning",
+          "bridge": "Algebra, vectors, probability and statistics bridge before model/evaluation work."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "pandas introductory tutorials",
+          "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+        },
+        {
+          "title": "Google ML Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course"
+        },
+        {
+          "title": "Google ML prerequisites",
+          "url": "https://developers.google.com/machine-learning/crash-course/prereqs-and-prework"
+        },
+        {
+          "title": "scikit-learn common pitfalls",
+          "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+        },
+        {
+          "title": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "python-basics",
+          "title": "Python Basics",
+          "goal": "After this step you can write Python programs with loops, functions, lists, dictionaries and classes.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "programming-bridge",
+              "title": "Programming bridge",
+              "topics": [
+                "Python control flow",
+                "Functions",
+                "Collections",
+                "Modules",
+                "Environments"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "maths-and-arrays",
+              "title": "Maths and arrays",
+              "topics": [
+                "NumPy arrays",
+                "Shapes and broadcasting",
+                "Algebra",
+                "Vectors and matrices",
+                "Probability basics"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "data-handling",
+          "title": "Data Handling",
+          "goal": "After this step you can load, clean and reshape data so that a model can learn from it.",
+          "depth": "required",
+          "prerequisites": [
+            "python-basics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "honest-dataset-splits",
+              "title": "Honest dataset splits",
+              "topics": [
+                "Target and features",
+                "Train-validation-test split",
+                "Group and time boundaries",
+                "Leakage"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "preprocessing-pipelines",
+              "title": "Preprocessing pipelines",
+              "topics": [
+                "Missing data",
+                "Encoding",
+                "Scaling",
+                "Fitting only on training data"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "eda-visualization",
+          "title": "EDA & Visualization",
+          "goal": "After this step you can explore a data set with charts and find patterns, links between columns and unusual values.",
+          "depth": "required",
+          "prerequisites": [
+            "data-handling"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "understanding-data",
+              "title": "Understanding data",
+              "topics": [
+                "Distributions",
+                "Missingness",
+                "Outliers",
+                "Class imbalance"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "exploratory-checks",
+              "title": "Exploratory checks",
+              "topics": [
+                "Plots",
+                "Feature-target relationships",
+                "Sampling bias",
+                "Training-data exploration"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "ml-algorithms",
+          "title": "ML Algorithms",
+          "goal": "After this step you can train a basic model with scikit-learn and explain what kind of problem each common algorithm solves.",
+          "depth": "required",
+          "prerequisites": [
+            "data-handling",
+            "eda-visualization"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "baselines-and-supervised-learning",
+              "title": "Baselines and supervised learning",
+              "topics": [
+                "Dummy baseline",
+                "Linear regression",
+                "Logistic regression",
+                "Trees"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "training-decisions",
+              "title": "Training decisions",
+              "topics": [
+                "Loss",
+                "Regularization",
+                "Hyperparameters",
+                "Overfitting",
+                "Learning curves"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "unsupervised-branch",
+              "title": "Unsupervised branch",
+              "topics": [
+                "Clustering",
+                "Dimensionality reduction",
+                "Distance and scaling"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "model-evaluation",
+          "title": "Model Evaluation",
+          "goal": "After this step you can pick the right score for a problem and tune a model without fooling yourself.",
+          "depth": "required",
+          "prerequisites": [
+            "ml-algorithms"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "validation-design",
+              "title": "Validation design",
+              "topics": [
+                "Cross-validation",
+                "Group/time splits",
+                "Holdout protection",
+                "Pipeline validation",
+                "Grid and random search"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "useful-metrics",
+              "title": "Useful metrics",
+              "topics": [
+                "Precision and recall",
+                "Confusion matrix",
+                "Regression error",
+                "Class imbalance",
+                "Error analysis",
+                "F1 score"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "deep-learning",
+          "title": "Deep Learning",
+          "goal": "After this step you can explain how a neural network learns and train a small one with PyTorch.",
+          "depth": "optional",
+          "prerequisites": [
+            "model-evaluation"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "neural-network-foundations",
+              "title": "Neural-network foundations",
+              "topics": [
+                "Layers",
+                "Activations",
+                "Backpropagation idea",
+                "Optimization",
+                "Overfitting"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            },
+            {
+              "id": "practical-training",
+              "title": "Practical training",
+              "topics": [
+                "Small models",
+                "Validation",
+                "Regularization",
+                "Compute limits",
+                "Framework choice",
+                "PyTorch tensors and data loaders",
+                "CNN/transformer overview"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "deployment",
+          "title": "Deployment",
+          "goal": "After this step you can wrap a model in a web API with FastAPI and run it in a Docker container.",
+          "depth": "required",
+          "prerequisites": [
+            "model-evaluation"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "serving-a-model",
+              "title": "Serving a model",
+              "topics": [
+                "Input schemas",
+                "Preprocessing parity",
+                "Serialization safety",
+                "Batch versus API prediction",
+                "FastAPI and Pydantic branch"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "release-checks",
+              "title": "Release checks",
+              "topics": [
+                "Fixed evaluation data",
+                "Dependency versions",
+                "Latency checks",
+                "Rollback",
+                "Documentation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "monitoring-optimization",
+          "title": "Monitoring & Tracking",
+          "goal": "After this step you can explain data drift, track experiments, and decide when a model needs retraining.",
+          "depth": "required",
+          "prerequisites": [
+            "deployment"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "operational-feedback",
+              "title": "Operational feedback",
+              "topics": [
+                "Data quality",
+                "Prediction errors",
+                "Drift indicators",
+                "Privacy"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "controlled-improvements",
+              "title": "Controlled improvements",
+              "topics": [
+                "Experiment tracking",
+                "Reproducible seeds",
+                "Versioned artifacts",
+                "Retraining decisions",
+                "MLflow tracking"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "capstone-project",
+          "title": "Capstone Project",
+          "goal": "After this step you can run a machine learning project from a question to a working demo and explain every choice you made.",
+          "depth": "required",
+          "prerequisites": [
+            "model-evaluation",
+            "deployment",
+            "monitoring-optimization"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "independent-modeling",
+              "title": "Independent modeling",
+              "topics": [
+                "Problem and baseline",
+                "Data provenance",
+                "Leakage-safe pipeline",
+                "Error analysis"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "defense-and-reproducibility",
+              "title": "Defense and reproducibility",
+              "topics": [
+                "Evaluation report",
+                "Small local service",
+                "Model limitations",
+                "Reproduction steps"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dsa",
+      "title": "DSA & Problem Solving",
+      "goal": "Recognize useful patterns, derive and test a solution, explain its invariant and transfer it to an unseen variant.",
+      "candidate": false,
+      "entryRequirements": [
+        {
+          "title": "Programming foundations",
+          "bridge": "Java-first functions, collections and loops bridge; recursion is taught before recursive structures."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "MIT 6.006 syllabus",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/"
+        },
+        {
+          "title": "Microsoft technical interviews",
+          "url": "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "big-o-arrays-hashing",
+          "title": "Big O, Arrays and Hash Tables",
+          "goal": "After this step you can say how fast a piece of code grows as its input grows, and use arrays and hash tables to solve search and counting problems.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "problem-reasoning",
+              "title": "Problem reasoning",
+              "topics": [
+                "Inputs and constraints",
+                "Brute force",
+                "Invariant",
+                "Time and space complexity"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "arrays-and-hashing",
+              "title": "Arrays and hashing",
+              "topics": [
+                "Frequency maps",
+                "Sets",
+                "Prefix sums",
+                "Subarray reasoning",
+                "Collision awareness",
+                "Strings",
+                "Amortized analysis"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "two-pointers-sliding-window",
+          "title": "Two Pointers and Sliding Window",
+          "goal": "After this step you can use two pointers and a sliding window to solve list problems in a single pass.",
+          "depth": "required",
+          "prerequisites": [
+            "big-o-arrays-hashing"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "two-pointers",
+              "title": "Two pointers",
+              "topics": [
+                "Sorted pair search",
+                "Opposite ends",
+                "Read-write pointers",
+                "Invariants"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "sliding-windows",
+              "title": "Sliding windows",
+              "topics": [
+                "Fixed windows",
+                "Variable windows",
+                "Frequency state",
+                "When shrinking is valid"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "sorting-binary-search",
+          "title": "Sorting and Binary Search",
+          "goal": "After this step you can choose a sorting method, explain what makes a sort stable, and use binary search correctly, including on an answer range.",
+          "depth": "required",
+          "prerequisites": [
+            "big-o-arrays-hashing"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "ordering",
+              "title": "Ordering",
+              "topics": [
+                "Comparators",
+                "Stable sorting",
+                "Merge reasoning",
+                "Sorting trade-offs"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "binary-search",
+              "title": "Binary search",
+              "topics": [
+                "Sorted search",
+                "Boundaries",
+                "Monotone predicate",
+                "Answer-space search",
+                "Overflow-safe midpoint"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "linked-lists-stacks-queues",
+          "title": "Linked Lists, Stacks and Queues",
+          "goal": "After this step you can build and use a linked list, a stack and a queue, and say what each one costs.",
+          "depth": "required",
+          "prerequisites": [
+            "big-o-arrays-hashing"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "linked-structures",
+              "title": "Linked structures",
+              "topics": [
+                "Pointer updates",
+                "Reversal",
+                "Fast and slow pointers",
+                "Dummy nodes"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "stacks-and-queues",
+              "title": "Stacks and queues",
+              "topics": [
+                "LIFO and FIFO",
+                "Monotonic stack",
+                "Deque",
+                "Traversal support"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "recursion-backtracking",
+          "title": "Recursion and Backtracking",
+          "goal": "After this step you can write a recursive function and use backtracking to list all the ways to build an answer.",
+          "depth": "required",
+          "prerequisites": [
+            "big-o-arrays-hashing"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "recursion-foundations",
+              "title": "Recursion foundations",
+              "topics": [
+                "Base case",
+                "Smaller subproblem",
+                "Call stack",
+                "Return values"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "backtracking",
+              "title": "Backtracking",
+              "topics": [
+                "Decision tree",
+                "Choose-explore-undo",
+                "State restoration",
+                "Pruning",
+                "Duplicate handling"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "trees-bst",
+          "title": "Trees and Binary Search Trees",
+          "goal": "After this step you can walk through a tree in four ways and use a binary search tree, and you know when it becomes slow.",
+          "depth": "required",
+          "prerequisites": [
+            "recursion-backtracking",
+            "linked-lists-stacks-queues"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "tree-traversal",
+              "title": "Tree traversal",
+              "topics": [
+                "Recursive DFS",
+                "Iterative DFS",
+                "BFS",
+                "Subtree reasoning"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "search-trees",
+              "title": "Search trees",
+              "topics": [
+                "BST invariant",
+                "Bounds",
+                "Search and insertion",
+                "Lowest common ancestor"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "heaps-tries",
+          "title": "Heaps and Tries",
+          "goal": "After this step you can use a heap as a priority queue and a trie to store and search words.",
+          "depth": "required",
+          "prerequisites": [
+            "trees-bst"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "heaps",
+              "title": "Heaps",
+              "topics": [
+                "Priority queue",
+                "Top K",
+                "Repeated best choice",
+                "Merge K streams"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "tries",
+              "title": "Tries",
+              "topics": [
+                "Prefix tree",
+                "Insert and lookup",
+                "Prefix search",
+                "Memory trade-offs"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "graphs-traversal",
+          "title": "Graphs: Walking Through a Network",
+          "goal": "After this step you can store a graph and walk through it with breadth-first and depth-first search.",
+          "depth": "required",
+          "prerequisites": [
+            "recursion-backtracking",
+            "linked-lists-stacks-queues"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "graph-modeling",
+              "title": "Graph modeling",
+              "topics": [
+                "Adjacency lists",
+                "Directed and undirected edges",
+                "Visited state"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "traversal-and-dependencies",
+              "title": "Traversal and dependencies",
+              "topics": [
+                "BFS",
+                "DFS",
+                "Components",
+                "Cycle detection",
+                "Topological order"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "graphs-shortest-paths-mst",
+          "title": "Graphs: Shortest Paths and Spanning Trees",
+          "goal": "After this step you can find cheapest routes with Dijkstra, join groups with union-find, and build a minimum spanning tree with Kruskal.",
+          "depth": "required",
+          "prerequisites": [
+            "graphs-traversal",
+            "heaps-tries"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "path-selection",
+              "title": "Path selection",
+              "topics": [
+                "Unweighted BFS",
+                "Dijkstra assumptions",
+                "Negative edges",
+                "Relaxation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "connecting-components",
+              "title": "Connecting components",
+              "topics": [
+                "Disjoint-set union",
+                "Kruskal",
+                "Prim",
+                "Cut reasoning"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "greedy-intervals",
+          "title": "Greedy Methods and Intervals",
+          "goal": "After this step you can tell when a greedy method is correct, and solve interval problems such as scheduling the most meetings.",
+          "depth": "required",
+          "prerequisites": [
+            "sorting-binary-search"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "greedy-reasoning",
+              "title": "Greedy reasoning",
+              "topics": [
+                "Local choice",
+                "Exchange argument",
+                "Counterexamples",
+                "Sorting criteria"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "interval-patterns",
+              "title": "Interval patterns",
+              "topics": [
+                "Merge intervals",
+                "Overlap detection",
+                "Scheduling",
+                "Sweep-line events"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic Programming",
+          "goal": "After this step you can spot a dynamic programming problem, write it with memoization or a table, and say its cost.",
+          "depth": "required",
+          "prerequisites": [
+            "recursion-backtracking"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "state-and-recurrence",
+              "title": "State and recurrence",
+              "topics": [
+                "Subproblem meaning",
+                "Transitions",
+                "Base cases",
+                "Memoization"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "tabulation-and-transfer",
+              "title": "Tabulation and transfer",
+              "topics": [
+                "Evaluation order",
+                "Knapsack choices",
+                "Sequence DP",
+                "Grid DP",
+                "Space optimization",
+                "LIS",
+                "Counting and feasibility states"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "bit-manipulation-math",
+          "title": "Bit Tricks and Maths",
+          "goal": "After this step you can use bit operations to solve small problems, for example checking whether a number is a power of two.",
+          "depth": "required",
+          "prerequisites": [
+            "big-o-arrays-hashing"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "bit-reasoning",
+              "title": "Bit reasoning",
+              "topics": [
+                "Masks",
+                "Shifts",
+                "XOR",
+                "Fixed-width behavior"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "maths-patterns",
+              "title": "Maths patterns",
+              "topics": [
+                "GCD",
+                "Modular arithmetic",
+                "Counting",
+                "Overflow checks",
+                "Prime-number basics"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "interview-practice",
+          "title": "Putting It Together: Interview Practice",
+          "goal": "After this step you can pick the right method for a new problem, explain your thinking aloud, and say the time and space cost of your answer.",
+          "depth": "required",
+          "prerequisites": [
+            "two-pointers-sliding-window",
+            "sorting-binary-search",
+            "linked-lists-stacks-queues",
+            "recursion-backtracking",
+            "trees-bst",
+            "heaps-tries",
+            "graphs-traversal",
+            "graphs-shortest-paths-mst",
+            "greedy-intervals",
+            "dynamic-programming",
+            "bit-manipulation-math"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "independent-solving",
+              "title": "Independent solving",
+              "topics": [
+                "Clarify requirements",
+                "Derive baseline",
+                "Explain invariant",
+                "Test boundaries"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "transfer-and-review",
+              "title": "Transfer and review",
+              "topics": [
+                "Mixed patterns",
+                "Unseen variation",
+                "Complexity explanation",
+                "Hint reflection",
+                "Delayed retry"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "java-spring",
+      "title": "Java & Spring Boot",
+      "goal": "Build a tested Java/Spring API with persistence, authorization and a reproducible release.",
+      "candidate": false,
+      "entryRequirements": [
+        {
+          "title": "Computer basics",
+          "bridge": "Java installation/editor bridge; no Spring knowledge expected at entry."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "Dev.java learning catalog",
+          "url": "https://dev.java/learn/"
+        },
+        {
+          "title": "Spring REST guide",
+          "url": "https://spring.io/guides/gs/rest-service/"
+        },
+        {
+          "title": "Spring Data JPA guide",
+          "url": "https://spring.io/guides/gs/accessing-data-jpa/"
+        },
+        {
+          "title": "PostgreSQL tutorial",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "java-language-basics",
+          "title": "Java Language Basics",
+          "goal": "After this step you can write Java programs with classes, interfaces and inheritance, and explain the main ideas of object-oriented programming.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "language-foundations",
+              "title": "Language foundations",
+              "topics": [
+                "Types",
+                "Control flow",
+                "Methods",
+                "Arrays",
+                "Strings"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "object-oriented-design",
+              "title": "Object-oriented design",
+              "topics": [
+                "Classes",
+                "Encapsulation",
+                "Interfaces",
+                "Inheritance",
+                "Composition",
+                "Constructors",
+                "Packages",
+                "Annotations"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "java-collections-generics-exceptions",
+          "title": "Collections, Generics and Exceptions",
+          "goal": "After this step you can choose the right collection, write code that works with many types, and handle errors with exceptions.",
+          "depth": "required",
+          "prerequisites": [
+            "java-language-basics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "collections-and-types",
+              "title": "Collections and types",
+              "topics": [
+                "List and Set",
+                "Map",
+                "equals and hashCode",
+                "Generics",
+                "ArrayList",
+                "HashMap",
+                "Generic bounds and wildcards"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "reliable-code",
+              "title": "Reliable code",
+              "topics": [
+                "Checked and unchecked exceptions",
+                "try-with-resources",
+                "Lambdas",
+                "Streams basics"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "java-concurrency-basics",
+          "title": "Concurrency Basics",
+          "goal": "After this step you can start threads, protect shared data with synchronization, and explain deadlock.",
+          "depth": "required",
+          "prerequisites": [
+            "java-collections-generics-exceptions"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "concurrency-foundations",
+              "title": "Concurrency foundations",
+              "topics": [
+                "Threads",
+                "Shared state",
+                "Race conditions",
+                "Synchronization",
+                "Visibility",
+                "Deadlock and starvation",
+                "Thread start and join"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "concurrent-apis",
+              "title": "Concurrent APIs",
+              "topics": [
+                "Executors",
+                "Futures",
+                "Concurrent collections",
+                "Virtual threads",
+                "Cancellation"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "build-tools-junit",
+          "title": "Maven and JUnit",
+          "goal": "After this step you can create a Maven project, add libraries to it, build it and write automatic tests with JUnit.",
+          "depth": "required",
+          "prerequisites": [
+            "java-language-basics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "reproducible-builds",
+              "title": "Reproducible builds",
+              "topics": [
+                "Maven lifecycle",
+                "Dependencies",
+                "Project structure",
+                "Configuration"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "testing-basics",
+              "title": "Testing basics",
+              "topics": [
+                "JUnit assertions",
+                "Fixtures",
+                "Parameterized tests",
+                "Test isolation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "spring-core-boot",
+          "title": "Spring Core and Spring Boot",
+          "goal": "After this step you can create a Spring Boot project, explain what dependency injection is, and run your app.",
+          "depth": "required",
+          "prerequisites": [
+            "java-language-basics",
+            "build-tools-junit"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "spring-foundations",
+              "title": "Spring foundations",
+              "topics": [
+                "Dependency injection",
+                "Beans",
+                "Configuration",
+                "Boot auto-configuration"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "application-structure",
+              "title": "Application structure",
+              "topics": [
+                "Controllers and services",
+                "Profiles",
+                "Validation boundaries",
+                "Logging"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "spring-rest-api",
+          "title": "Building a REST API with Spring MVC",
+          "goal": "After this step you can build a REST API with Spring Boot that returns JSON and uses the right status codes.",
+          "depth": "required",
+          "prerequisites": [
+            "spring-core-boot"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "http-contract",
+              "title": "HTTP contract",
+              "topics": [
+                "REST resources",
+                "Methods and status codes",
+                "JSON DTOs",
+                "Request validation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "api-behavior",
+              "title": "API behavior",
+              "topics": [
+                "Exception handling",
+                "Pagination",
+                "Controller tests",
+                "API documentation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "spring-data-jpa",
+          "title": "Databases with Spring Data JPA",
+          "goal": "After this step you can save and read data from a database with Spring Data JPA and set up a database connection.",
+          "depth": "required",
+          "prerequisites": [
+            "spring-core-boot"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "sql-bridge",
+              "title": "SQL bridge",
+              "topics": [
+                "Tables and constraints",
+                "Joins",
+                "Transactions",
+                "Indexes"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "persistence-mapping",
+              "title": "Persistence mapping",
+              "topics": [
+                "Entities",
+                "Repositories",
+                "Relationships",
+                "Fetch behavior",
+                "Migration planning",
+                "Connection pooling",
+                "Query methods"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "spring-security",
+          "title": "Securing the App with Spring Security",
+          "goal": "After this step you can add sign-in to a Spring Boot app, store passwords safely and explain what the main protections do.",
+          "depth": "required",
+          "prerequisites": [
+            "spring-rest-api",
+            "spring-data-jpa"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "access-boundaries",
+              "title": "Access boundaries",
+              "topics": [
+                "Authentication",
+                "Authorization",
+                "Ownership checks",
+                "Password encoders"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "web-protection",
+              "title": "Web protection",
+              "topics": [
+                "Security filter chain",
+                "Sessions and cookies",
+                "CSRF",
+                "Security tests"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "spring-testing-docker",
+          "title": "Testing and Packaging with Docker",
+          "goal": "After this step you can write tests for a Spring Boot app and run it in a Docker container.",
+          "depth": "required",
+          "prerequisites": [
+            "spring-rest-api",
+            "spring-data-jpa",
+            "spring-security"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "integrated-checks",
+              "title": "Integrated checks",
+              "topics": [
+                "Unit and web tests",
+                "Database integration tests",
+                "Failure cases",
+                "Testcontainers when Docker is available"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "packaging-and-operation",
+              "title": "Packaging and operation",
+              "topics": [
+                "Container image",
+                "Configuration",
+                "Health endpoints",
+                "Logs",
+                "Rollback"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "devops-cloud",
+      "title": "DevOps & Cloud",
+      "goal": "Build, test, deploy and investigate a small service with versioned configuration and recovery instructions.",
+      "candidate": false,
+      "entryRequirements": [
+        {
+          "title": "Computer basics",
+          "bridge": "Terminal/files bridge, then Linux/networking before containers and optional orchestration."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "Docker container concepts",
+          "url": "https://docs.docker.com/learn/content/what-is-a-container/"
+        },
+        {
+          "title": "GitHub Actions concepts",
+          "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+        },
+        {
+          "title": "CNCF Platforms White Paper",
+          "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/"
+        },
+        {
+          "title": "Linux user-command manual introduction",
+          "url": "https://man7.org/linux/man-pages/man1/intro.1.html"
+        },
+        {
+          "title": "Google SRE monitoring chapter",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "git-github",
+          "title": "Git and GitHub",
+          "goal": "After this step you can save your work with Git, work on branches, and share code on GitHub.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "version-control",
+              "title": "Version control",
+              "topics": [
+                "Commits",
+                "Branches",
+                "Merges",
+                "Conflict resolution"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "team-workflow",
+              "title": "Team workflow",
+              "topics": [
+                "Pull requests",
+                "Reviews",
+                "Tags",
+                "Reverting changes",
+                "Secret hygiene"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "linux-command-line",
+          "title": "Linux and the Command Line",
+          "goal": "After this step you can move around a Linux system, work with files and permissions, and manage programs from the command line.",
+          "depth": "required",
+          "prerequisites": [
+            "git-github"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "working-in-linux",
+              "title": "Working in Linux",
+              "topics": [
+                "Files and paths",
+                "Permissions",
+                "Processes",
+                "Services"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "automation-and-diagnosis",
+              "title": "Automation and diagnosis",
+              "topics": [
+                "Shell scripts",
+                "Pipes",
+                "Environment variables",
+                "Logs",
+                "Exit codes"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "networking-for-devops",
+          "title": "Networking for DevOps",
+          "goal": "After this step you can explain addresses, ports, DNS and HTTP, and the parts of a cloud network.",
+          "depth": "required",
+          "prerequisites": [
+            "linux-command-line"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "service-connectivity",
+              "title": "Service connectivity",
+              "topics": [
+                "DNS",
+                "IP and ports",
+                "TCP",
+                "HTTP and TLS",
+                "Subnets",
+                "Load balancers",
+                "CDN concepts"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "diagnosis",
+              "title": "Diagnosis",
+              "topics": [
+                "Name resolution",
+                "Connection checks",
+                "Reverse proxies",
+                "Firewall concepts"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "docker-containers",
+          "title": "Docker and Containers",
+          "goal": "After this step you can build an image, run containers with ports, volumes and settings, and start several containers together with Compose.",
+          "depth": "required",
+          "prerequisites": [
+            "linux-command-line",
+            "networking-for-devops"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "packaging",
+              "title": "Packaging",
+              "topics": [
+                "Images and layers",
+                "Dockerfile",
+                "Build context",
+                "Non-root user",
+                "BuildKit",
+                ".dockerignore",
+                "Registries"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "running-services",
+              "title": "Running services",
+              "topics": [
+                "Port mapping",
+                "Volumes",
+                "Networks",
+                "Compose",
+                "Container logs"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "ci-cd-github-actions",
+          "title": "Automatic Checks with GitHub Actions",
+          "goal": "After this step you can write a workflow that builds and tests your code automatically on every push.",
+          "depth": "required",
+          "prerequisites": [
+            "git-github",
+            "docker-containers"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "pipeline-foundations",
+              "title": "Pipeline foundations",
+              "topics": [
+                "Workflow events",
+                "Jobs and steps",
+                "Runners",
+                "Artifacts"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "safe-delivery",
+              "title": "Safe delivery",
+              "topics": [
+                "Automated tests",
+                "Least-privilege permissions",
+                "Secrets",
+                "Deployment gates",
+                "Rollback"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "cloud-aws-basics",
+          "title": "Cloud Basics with AWS",
+          "goal": "After this step you can explain the main AWS services (IAM, EC2 and S3), start a server, store files and control who can do what.",
+          "depth": "required",
+          "prerequisites": [
+            "networking-for-devops"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "cloud-concepts",
+              "title": "Cloud concepts",
+              "topics": [
+                "Compute and storage",
+                "Identity and access",
+                "Network boundaries",
+                "Shared responsibility"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "aws-branch",
+              "title": "AWS branch",
+              "topics": [
+                "IAM",
+                "EC2 and S3 concepts",
+                "Billing alerts",
+                "Resource cleanup",
+                "Local alternatives"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "kubernetes-terraform",
+          "title": "Kubernetes and Terraform",
+          "goal": "After this step you can explain what Kubernetes and Terraform are for and run a first example of each.",
+          "depth": "optional",
+          "prerequisites": [
+            "docker-containers",
+            "cloud-aws-basics"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "kubernetes-branch",
+              "title": "Kubernetes branch",
+              "topics": [
+                "Pods",
+                "Deployments",
+                "Services",
+                "Configuration",
+                "Health probes"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            },
+            {
+              "id": "terraform-branch",
+              "title": "Terraform branch",
+              "topics": [
+                "Providers",
+                "Resources",
+                "State",
+                "Plan and apply",
+                "Drift",
+                "Cost boundaries"
+              ],
+              "depth": "optional",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "monitoring-reliability",
+          "title": "Monitoring and Reliability",
+          "goal": "After this step you can collect metrics, draw a dashboard, and explain what monitoring, alerts and post-incident reviews are for.",
+          "depth": "required",
+          "prerequisites": [
+            "networking-for-devops",
+            "docker-containers"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "observability",
+              "title": "Observability",
+              "topics": [
+                "Logs",
+                "Metrics",
+                "Traces",
+                "Useful alerts",
+                "Prometheus/PromQL branch",
+                "Grafana dashboards"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "reliability-basics",
+              "title": "Reliability basics",
+              "topics": [
+                "SLIs and SLOs",
+                "Timeouts",
+                "Retry and idempotency",
+                "Incident review",
+                "Backup recovery"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "devops-capstone",
+          "title": "Capstone: Ship an App End to End",
+          "goal": "After this step you can take an app from code on GitHub to a running, tested and monitored service, and explain each part.",
+          "depth": "required",
+          "prerequisites": [
+            "ci-cd-github-actions",
+            "monitoring-reliability"
+          ],
+          "proposedCheck": null,
+          "groups": [
+            {
+              "id": "delivery-project",
+              "title": "Delivery project",
+              "topics": [
+                "Versioned app",
+                "Automated tests",
+                "Container build",
+                "Reproducible local deployment",
+                "Twelve-factor principles"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "operational-handover",
+              "title": "Operational handover",
+              "topics": [
+                "Dashboard",
+                "Failure drill",
+                "Rollback",
+                "Runbook",
+                "Cost and security limits"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "data-engineering",
+      "title": "Data Engineering",
+      "goal": "Build a repeatable data pipeline that validates input, handles re-runs and serves a clear data contract.",
+      "candidate": true,
+      "entryRequirements": [
+        {
+          "title": "Programming foundations",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Git and reproducible work",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Relational data",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "Apache Airflow: Building a Simple Data Pipeline",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/pipeline.html"
+        },
+        {
+          "title": "PostgreSQL tutorial",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "de-01",
+          "title": "Data contracts and storage",
+          "goal": "Define a synthetic order schema; reject malformed rows and explain why.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": "Define a synthetic order schema; reject malformed rows and explain why.",
+          "groups": [
+            {
+              "id": "records-and-formats",
+              "title": "Records and formats",
+              "topics": [
+                "CSV",
+                "JSON",
+                "types",
+                "nulls"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "relational-storage",
+              "title": "Relational storage",
+              "topics": [
+                "keys",
+                "constraints",
+                "transactions"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "de-02",
+          "title": "Batch ingestion",
+          "goal": "Repeat an import; prove the target has no extra duplicates.",
+          "depth": "required",
+          "prerequisites": [
+            "de-01"
+          ],
+          "proposedCheck": "Repeat an import; prove the target has no extra duplicates.",
+          "groups": [
+            {
+              "id": "source-reading",
+              "title": "Source reading",
+              "topics": [
+                "files",
+                "HTTP pagination",
+                "validation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "safe-loading",
+              "title": "Safe loading",
+              "topics": [
+                "staging",
+                "idempotency (safe repeats)",
+                "retries"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "de-03",
+          "title": "Transform and model",
+          "goal": "State what one output row means; reconcile a daily summary with input.",
+          "depth": "required",
+          "prerequisites": [
+            "de-02"
+          ],
+          "proposedCheck": "State what one output row means; reconcile a daily summary with input.",
+          "groups": [
+            {
+              "id": "sql-transformations",
+              "title": "SQL transformations",
+              "topics": [
+                "joins",
+                "grouping",
+                "cleaning"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "consumer-models",
+              "title": "Consumer models",
+              "topics": [
+                "grain",
+                "dimensions",
+                "facts"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "de-04",
+          "title": "Incremental processing",
+          "goal": "Add a late record; reprocess a date without corrupting prior output.",
+          "depth": "required",
+          "prerequisites": [
+            "de-03"
+          ],
+          "proposedCheck": "Add a late record; reprocess a date without corrupting prior output.",
+          "groups": [
+            {
+              "id": "change-handling",
+              "title": "Change handling",
+              "topics": [
+                "watermarks",
+                "late data",
+                "upsert"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "recovery",
+              "title": "Recovery",
+              "topics": [
+                "checkpoints",
+                "restart",
+                "backfill"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "de-05",
+          "title": "Orchestrate and observe",
+          "goal": "Simulate a missing input and identify the failed dependency.",
+          "depth": "required",
+          "prerequisites": [
+            "de-04"
+          ],
+          "proposedCheck": "Simulate a missing input and identify the failed dependency.",
+          "groups": [
+            {
+              "id": "dependencies",
+              "title": "Dependencies",
+              "topics": [
+                "task order",
+                "schedules",
+                "retry policy"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "quality",
+              "title": "Quality",
+              "topics": [
+                "freshness",
+                "null/uniqueness checks",
+                "lineage"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "de-06",
+          "title": "Pipeline capstone",
+          "goal": "Deliver a local Python/PostgreSQL pipeline and independently handle one schema change.",
+          "depth": "required",
+          "prerequisites": [
+            "de-05"
+          ],
+          "proposedCheck": "Deliver a local Python/PostgreSQL pipeline and independently handle one schema change.",
+          "groups": [
+            {
+              "id": "reproducibility",
+              "title": "Reproducibility",
+              "topics": [
+                "scripts",
+                "configuration",
+                "fixtures"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "consumer-handoff",
+              "title": "Consumer handoff",
+              "topics": [
+                "contract",
+                "runbook",
+                "limitations"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "qa-test-automation",
+      "title": "QA Engineering & Test Automation",
+      "goal": "Design risk-based checks, automate useful tests and explain release risks using reproducible evidence.",
+      "candidate": true,
+      "entryRequirements": [
+        {
+          "title": "Programming foundations",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Web foundations",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "HTTP API integration",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "Playwright: Best Practices",
+          "url": "https://playwright.dev/docs/best-practices"
+        },
+        {
+          "title": "ISTQB CTFL overview",
+          "url": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "qa-01",
+          "title": "Risk and test design",
+          "goal": "Build a signup test matrix; explain untested risks.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": "Build a signup test matrix; explain untested risks.",
+          "groups": [
+            {
+              "id": "requirements",
+              "title": "Requirements",
+              "topics": [
+                "acceptance criteria",
+                "test oracle",
+                "risk"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "input-design",
+              "title": "Input design",
+              "topics": [
+                "boundaries",
+                "equivalence classes",
+                "negative cases"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "qa-02",
+          "title": "Coding and unit checks",
+          "goal": "Test a price rule; show a wrong result causes a meaningful failure.",
+          "depth": "required",
+          "prerequisites": [
+            "qa-01"
+          ],
+          "proposedCheck": "Test a price rule; show a wrong result causes a meaningful failure.",
+          "groups": [
+            {
+              "id": "test-code",
+              "title": "Test code",
+              "topics": [
+                "assertions",
+                "fixtures",
+                "setup/teardown"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "determinism",
+              "title": "Determinism",
+              "topics": [
+                "isolated state",
+                "clock/data control"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "qa-03",
+          "title": "API checks",
+          "goal": "Check a disposable local API with allowed and denied users.",
+          "depth": "required",
+          "prerequisites": [
+            "qa-02"
+          ],
+          "proposedCheck": "Check a disposable local API with allowed and denied users.",
+          "groups": [
+            {
+              "id": "protocol",
+              "title": "Protocol",
+              "topics": [
+                "HTTP methods/status",
+                "JSON schema"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "access-and-errors",
+              "title": "Access and errors",
+              "topics": [
+                "authentication",
+                "authorization",
+                "validation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "qa-04",
+          "title": "Browser automation",
+          "goal": "Automate a local task flow without arbitrary sleeps.",
+          "depth": "required",
+          "prerequisites": [
+            "qa-03"
+          ],
+          "proposedCheck": "Automate a local task flow without arbitrary sleeps.",
+          "groups": [
+            {
+              "id": "user-interactions",
+              "title": "User interactions",
+              "topics": [
+                "roles/labels",
+                "locators",
+                "navigation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "synchronization",
+              "title": "Synchronization",
+              "topics": [
+                "web-first assertions",
+                "waits",
+                "isolation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "qa-05",
+          "title": "Failure diagnosis and CI",
+          "goal": "Reproduce a state-leak failure and explain the repair.",
+          "depth": "required",
+          "prerequisites": [
+            "qa-04"
+          ],
+          "proposedCheck": "Reproduce a state-leak failure and explain the repair.",
+          "groups": [
+            {
+              "id": "diagnosis",
+              "title": "Diagnosis",
+              "topics": [
+                "traces",
+                "screenshots",
+                "failure artifacts"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "execution",
+              "title": "Execution",
+              "topics": [
+                "local runner",
+                "CI job",
+                "flaky-test investigation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "qa-06",
+          "title": "Test strategy capstone",
+          "goal": "Submit tests and a release recommendation supported by failures and gaps.",
+          "depth": "required",
+          "prerequisites": [
+            "qa-05"
+          ],
+          "proposedCheck": "Submit tests and a release recommendation supported by failures and gaps.",
+          "groups": [
+            {
+              "id": "coverage-choices",
+              "title": "Coverage choices",
+              "topics": [
+                "unit/integration/E2E",
+                "regression scope"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "reporting",
+              "title": "Reporting",
+              "topics": [
+                "defect reproduction",
+                "severity/risk",
+                "limits"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ai-application-engineering",
+      "title": "AI Application Engineering",
+      "goal": "Build and evaluate a bounded AI-powered application with explicit failure, privacy and cost limits.",
+      "candidate": true,
+      "entryRequirements": [
+        {
+          "title": "Programming foundations",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "HTTP API integration",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Git and reproducible work",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Testing foundations",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "Google ML Crash Course: Introduction to Large Language Models",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        },
+        {
+          "title": "Hugging Face Evaluate: A quick tour",
+          "url": "https://huggingface.co/docs/evaluate/main/en/a_quick_tour"
+        },
+        {
+          "title": "OWASP LLM prompt injection",
+          "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "ai-app-01",
+          "title": "Models and task boundaries",
+          "goal": "Classify fixed mock answers as supported, unsupported or unusable.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": "Classify fixed mock answers as supported, unsupported or unusable.",
+          "groups": [
+            {
+              "id": "model-concepts",
+              "title": "Model concepts",
+              "topics": [
+                "tokens",
+                "context",
+                "generated output"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "task-design",
+              "title": "Task design",
+              "topics": [
+                "uncertainty",
+                "failure cases",
+                "non-AI baseline"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "ai-app-02",
+          "title": "Safe application interface",
+          "goal": "Reject malformed mock output; show a useful provider-failure state.",
+          "depth": "required",
+          "prerequisites": [
+            "ai-app-01"
+          ],
+          "proposedCheck": "Reject malformed mock output; show a useful provider-failure state.",
+          "groups": [
+            {
+              "id": "contracts",
+              "title": "Contracts",
+              "topics": [
+                "structured output",
+                "schema validation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "resilience",
+              "title": "Resilience",
+              "topics": [
+                "timeout",
+                "rate-limit handling",
+                "fallback"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "ai-app-03",
+          "title": "Retrieval foundations",
+          "goal": "Search a local public corpus and identify the expected source.",
+          "depth": "required",
+          "prerequisites": [
+            "ai-app-02"
+          ],
+          "proposedCheck": "Search a local public corpus and identify the expected source.",
+          "groups": [
+            {
+              "id": "search",
+              "title": "Search",
+              "topics": [
+                "documents",
+                "chunking",
+                "keyword baseline"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "answer-support",
+              "title": "Answer support",
+              "topics": [
+                "source attribution",
+                "missing context",
+                "abstention"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "ai-app-04",
+          "title": "Evaluation",
+          "goal": "Compare two configurations on held-out authored cases; explain metric limits.",
+          "depth": "required",
+          "prerequisites": [
+            "ai-app-03"
+          ],
+          "proposedCheck": "Compare two configurations on held-out authored cases; explain metric limits.",
+          "groups": [
+            {
+              "id": "dataset",
+              "title": "Dataset",
+              "topics": [
+                "reference cases",
+                "separate development/check sets"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "measures",
+              "title": "Measures",
+              "topics": [
+                "retrieval relevance",
+                "answer support",
+                "error analysis"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "ai-app-05",
+          "title": "Bounded workflows",
+          "goal": "Use a mock read-only tool and reject an out-of-scope action.",
+          "depth": "required",
+          "prerequisites": [
+            "ai-app-04"
+          ],
+          "proposedCheck": "Use a mock read-only tool and reject an out-of-scope action.",
+          "groups": [
+            {
+              "id": "tool-contracts",
+              "title": "Tool contracts",
+              "topics": [
+                "input validation",
+                "permitted actions"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "trust-boundaries",
+              "title": "Trust boundaries",
+              "topics": [
+                "untrusted text",
+                "authorization",
+                "human approval"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "ai-app-06",
+          "title": "Operate and defend",
+          "goal": "Deliver local retrieval plus mock generation; demonstrate missing-context and outage behavior.",
+          "depth": "required",
+          "prerequisites": [
+            "ai-app-05"
+          ],
+          "proposedCheck": "Deliver local retrieval plus mock generation; demonstrate missing-context and outage behavior.",
+          "groups": [
+            {
+              "id": "operations",
+              "title": "Operations",
+              "topics": [
+                "request logs",
+                "budgets",
+                "cache",
+                "latency"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "responsible-delivery",
+              "title": "Responsible delivery",
+              "topics": [
+                "privacy",
+                "regressions",
+                "limitations"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cybersecurity-foundations",
+      "title": "Cybersecurity Foundations",
+      "goal": "Review defensive controls and investigate synthetic security events with clear evidence and uncertainty.",
+      "candidate": true,
+      "entryRequirements": [
+        {
+          "title": "Linux and processes",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Web foundations",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "NIST: NICE Framework Resource Center",
+          "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center"
+        },
+        {
+          "title": "OWASP: Logging Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "title": "Express security checklist",
+          "url": "https://expressjs.com/en/security/"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "cyber-01",
+          "title": "Systems and network bridge",
+          "goal": "Explain a local request path and identify its trust boundaries.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": "Explain a local request path and identify its trust boundaries.",
+          "groups": [
+            {
+              "id": "host-basics",
+              "title": "Host basics",
+              "topics": [
+                "users",
+                "permissions",
+                "processes",
+                "services"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "network-flow",
+              "title": "Network flow",
+              "topics": [
+                "IP",
+                "DNS",
+                "HTTP",
+                "TLS purpose"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "cyber-02",
+          "title": "Assets and risk",
+          "goal": "Review a fictional support service and justify a small control set.",
+          "depth": "required",
+          "prerequisites": [
+            "cyber-01"
+          ],
+          "proposedCheck": "Review a fictional support service and justify a small control set.",
+          "groups": [
+            {
+              "id": "risk-framing",
+              "title": "Risk framing",
+              "topics": [
+                "asset",
+                "threat",
+                "impact",
+                "control"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "access-design",
+              "title": "Access design",
+              "topics": [
+                "least privilege",
+                "authentication",
+                "authorization"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "cyber-03",
+          "title": "Defensive application review",
+          "goal": "Repair an intentionally incorrect local permission check.",
+          "depth": "required",
+          "prerequisites": [
+            "cyber-02"
+          ],
+          "proposedCheck": "Repair an intentionally incorrect local permission check.",
+          "groups": [
+            {
+              "id": "input-configuration",
+              "title": "Input/configuration",
+              "topics": [
+                "validation",
+                "dependency updates",
+                "secrets"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "access-checks",
+              "title": "Access checks",
+              "topics": [
+                "role policy",
+                "denied actions",
+                "audit events"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "cyber-04",
+          "title": "Security logging",
+          "goal": "Inspect synthetic events; exclude secrets while retaining useful context.",
+          "depth": "required",
+          "prerequisites": [
+            "cyber-03"
+          ],
+          "proposedCheck": "Inspect synthetic events; exclude secrets while retaining useful context.",
+          "groups": [
+            {
+              "id": "event-design",
+              "title": "Event design",
+              "topics": [
+                "timestamp",
+                "action",
+                "outcome",
+                "correlation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "data-protection",
+              "title": "Data protection",
+              "topics": [
+                "redaction",
+                "access",
+                "retention"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "cyber-05",
+          "title": "Triage and response",
+          "goal": "Explain competing causes for a synthetic alert and what evidence is missing.",
+          "depth": "required",
+          "prerequisites": [
+            "cyber-04"
+          ],
+          "proposedCheck": "Explain competing causes for a synthetic alert and what evidence is missing.",
+          "groups": [
+            {
+              "id": "investigation",
+              "title": "Investigation",
+              "topics": [
+                "hypothesis",
+                "timeline",
+                "false positives"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "response",
+              "title": "Response",
+              "topics": [
+                "containment proposal",
+                "recovery",
+                "escalation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "cyber-06",
+          "title": "Defensive capstone",
+          "goal": "Submit a fictional incident timeline, safe recovery plan and verification evidence.",
+          "depth": "required",
+          "prerequisites": [
+            "cyber-05"
+          ],
+          "proposedCheck": "Submit a fictional incident timeline, safe recovery plan and verification evidence.",
+          "groups": [
+            {
+              "id": "control-verification",
+              "title": "Control verification",
+              "topics": [
+                "configuration review",
+                "backup check"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "communication",
+              "title": "Communication",
+              "topics": [
+                "incident note",
+                "mitigation",
+                "residual risk"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "platform-sre",
+      "title": "Platform Engineering & SRE",
+      "goal": "Improve a local service delivery workflow and investigate reliability using user-relevant measurements.",
+      "candidate": true,
+      "entryRequirements": [
+        {
+          "title": "Linux and processes",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "HTTP API integration",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Deployment and recovery",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "Google SRE Book: Service Level Objectives",
+          "url": "https://sre.google/sre-book/service-level-objectives/"
+        },
+        {
+          "title": "CNCF Platforms White Paper",
+          "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/"
+        },
+        {
+          "title": "Docker container concepts",
+          "url": "https://docs.docker.com/learn/content/what-is-a-container/"
+        },
+        {
+          "title": "GitHub Actions concepts",
+          "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+        },
+        {
+          "title": "Google SRE monitoring chapter",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "platform-sre-01",
+          "title": "Service operation bridge",
+          "goal": "Diagnose a disposable service that fails at startup.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": "Diagnose a disposable service that fails at startup.",
+          "groups": [
+            {
+              "id": "runtime",
+              "title": "Runtime",
+              "topics": [
+                "process",
+                "port",
+                "configuration",
+                "health"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "dependencies",
+              "title": "Dependencies",
+              "topics": [
+                "service map",
+                "DNS",
+                "storage",
+                "failure path"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "platform-sre-02",
+          "title": "Repeatable delivery",
+          "goal": "Reproduce a local release and restore the prior artifact.",
+          "depth": "required",
+          "prerequisites": [
+            "platform-sre-01"
+          ],
+          "proposedCheck": "Reproduce a local release and restore the prior artifact.",
+          "groups": [
+            {
+              "id": "build-release",
+              "title": "Build/release",
+              "topics": [
+                "tests",
+                "artifacts",
+                "environment configuration"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "recovery",
+              "title": "Recovery",
+              "topics": [
+                "promotion",
+                "rollback",
+                "secrets boundary"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "platform-sre-03",
+          "title": "Platform as a product",
+          "goal": "Give a peer a local service template; record setup obstacles honestly.",
+          "depth": "required",
+          "prerequisites": [
+            "platform-sre-02"
+          ],
+          "proposedCheck": "Give a peer a local service template; record setup obstacles honestly.",
+          "groups": [
+            {
+              "id": "developer-workflow",
+              "title": "Developer workflow",
+              "topics": [
+                "template",
+                "documentation",
+                "paved path"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "usability",
+              "title": "Usability",
+              "topics": [
+                "safe defaults",
+                "feedback",
+                "escape hatch"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "platform-sre-04",
+          "title": "User-centered reliability",
+          "goal": "Define a target and explain what its measurements omit.",
+          "depth": "required",
+          "prerequisites": [
+            "platform-sre-03"
+          ],
+          "proposedCheck": "Define a target and explain what its measurements omit.",
+          "groups": [
+            {
+              "id": "measurements",
+              "title": "Measurements",
+              "topics": [
+                "SLI",
+                "latency",
+                "error rate",
+                "time window"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "targets",
+              "title": "Targets",
+              "topics": [
+                "SLO",
+                "error budget",
+                "trade-offs"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "platform-sre-05",
+          "title": "Observe and respond",
+          "goal": "Simulate one dependency outage; document diagnosis and recovery.",
+          "depth": "required",
+          "prerequisites": [
+            "platform-sre-04"
+          ],
+          "proposedCheck": "Simulate one dependency outage; document diagnosis and recovery.",
+          "groups": [
+            {
+              "id": "signals",
+              "title": "Signals",
+              "topics": [
+                "logs",
+                "metrics",
+                "traces",
+                "actionable alert"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "incident-work",
+              "title": "Incident work",
+              "topics": [
+                "runbook",
+                "escalation",
+                "postmortem"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "platform-sre-06",
+          "title": "Operational capstone",
+          "goal": "Operate a local service and improve one repeated operational task.",
+          "depth": "required",
+          "prerequisites": [
+            "platform-sre-05"
+          ],
+          "proposedCheck": "Operate a local service and improve one repeated operational task.",
+          "groups": [
+            {
+              "id": "automation",
+              "title": "Automation",
+              "topics": [
+                "repeated task",
+                "checks",
+                "safe failure"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "delivery-evidence",
+              "title": "Delivery evidence",
+              "topics": [
+                "incident report",
+                "platform feedback",
+                "limits"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mlops-ml-engineering",
+      "title": "MLOps / ML Engineering",
+      "goal": "Deliver an evaluated ML system with traceable artifacts, a serving contract and a controlled recovery path.",
+      "candidate": true,
+      "entryRequirements": [
+        {
+          "title": "ML evaluation",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Data pipeline foundations",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "HTTP API integration",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Deployment and recovery",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "MLflow: ML Experiment Tracking",
+          "url": "https://mlflow.org/docs/latest/ml/tracking/"
+        },
+        {
+          "title": "scikit-learn common pitfalls",
+          "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "mlops-mle-01",
+          "title": "Evaluated baseline",
+          "goal": "Explain an optimistic score caused by leaked preprocessing; propose a clean comparison.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": "Explain an optimistic score caused by leaked preprocessing; propose a clean comparison.",
+          "groups": [
+            {
+              "id": "model-work",
+              "title": "Model work",
+              "topics": [
+                "task",
+                "baseline",
+                "metric",
+                "error analysis"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "data-safety",
+              "title": "Data safety",
+              "topics": [
+                "split strategy",
+                "leakage",
+                "fitted preprocessing"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "mlops-mle-02",
+          "title": "Reproducible training",
+          "goal": "Re-run a small CPU model and document remaining variation.",
+          "depth": "required",
+          "prerequisites": [
+            "mlops-mle-01"
+          ],
+          "proposedCheck": "Re-run a small CPU model and document remaining variation.",
+          "groups": [
+            {
+              "id": "inputs",
+              "title": "Inputs",
+              "topics": [
+                "data snapshot",
+                "code/config",
+                "random seed"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "outputs",
+              "title": "Outputs",
+              "topics": [
+                "environment",
+                "metrics",
+                "artifacts",
+                "provenance"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "mlops-mle-03",
+          "title": "Experiment selection",
+          "goal": "Compare candidates without selecting on final test outcomes.",
+          "depth": "required",
+          "prerequisites": [
+            "mlops-mle-02"
+          ],
+          "proposedCheck": "Compare candidates without selecting on final test outcomes.",
+          "groups": [
+            {
+              "id": "tracking",
+              "title": "Tracking",
+              "topics": [
+                "runs",
+                "parameters",
+                "model/version metadata"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "selection",
+              "title": "Selection",
+              "topics": [
+                "validation evidence",
+                "limitations",
+                "untouched test set"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "mlops-mle-04",
+          "title": "Serving contract",
+          "goal": "Serve a local model and reject invalid input clearly.",
+          "depth": "required",
+          "prerequisites": [
+            "mlops-mle-03"
+          ],
+          "proposedCheck": "Serve a local model and reject invalid input clearly.",
+          "groups": [
+            {
+              "id": "inference",
+              "title": "Inference",
+              "topics": [
+                "batch/online",
+                "schema",
+                "preprocessing parity"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "application-behavior",
+              "title": "Application behavior",
+              "topics": [
+                "latency",
+                "errors",
+                "integration tests"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "mlops-mle-05",
+          "title": "Pipeline and release",
+          "goal": "Reject a failing candidate and identify the artifact currently served.",
+          "depth": "required",
+          "prerequisites": [
+            "mlops-mle-04"
+          ],
+          "proposedCheck": "Reject a failing candidate and identify the artifact currently served.",
+          "groups": [
+            {
+              "id": "automation",
+              "title": "Automation",
+              "topics": [
+                "data/model tests",
+                "validation gate",
+                "artifact"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "operations",
+              "title": "Operations",
+              "topics": [
+                "deployment version",
+                "rollback",
+                "runbook"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "mlops-mle-06",
+          "title": "Monitoring and capstone",
+          "goal": "Simulate changed inputs; explain why drift alone does not prove quality loss.",
+          "depth": "required",
+          "prerequisites": [
+            "mlops-mle-05"
+          ],
+          "proposedCheck": "Simulate changed inputs; explain why drift alone does not prove quality loss.",
+          "groups": [
+            {
+              "id": "signals",
+              "title": "Signals",
+              "topics": [
+                "input quality",
+                "drift",
+                "delayed labels",
+                "errors"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "investigation",
+              "title": "Investigation",
+              "topics": [
+                "model vs system fault",
+                "recovery/retraining decision"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "forward-deployed-engineering",
+      "title": "Forward Deployed Engineering",
+      "goal": "Turn a customer problem into a scoped, implemented integration with evaluation, deployment and handover.",
+      "candidate": true,
+      "entryRequirements": [
+        {
+          "title": "Programming foundations",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Git and reproducible work",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "HTTP API integration",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Relational data",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Testing foundations",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Deployment and recovery",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        },
+        {
+          "title": "Problem framing and handover",
+          "bridge": "Use the relevant shared foundation or existing path slice; whole-path completion is not required."
+        }
+      ],
+      "backgroundReading": [
+        {
+          "title": "Palantir: A Day in the Life of a Forward Deployed Software Engineer",
+          "url": "https://blog.palantir.com/a-day-in-the-life-of-a-palantir-forward-deployed-software-engineer-45ef2de257b1"
+        },
+        {
+          "title": "GOV.UK Service Manual: How the discovery phase works",
+          "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works"
+        },
+        {
+          "title": "Microsoft technical interviews",
+          "url": "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "fde-01",
+          "title": "Discover the problem",
+          "goal": "Use an original fictional client packet; define the problem before the tool.",
+          "depth": "required",
+          "prerequisites": [],
+          "proposedCheck": "Use an original fictional client packet; define the problem before the tool.",
+          "groups": [
+            {
+              "id": "user-context",
+              "title": "User context",
+              "topics": [
+                "workflow",
+                "stakeholders",
+                "pain point"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "evidence",
+              "title": "Evidence",
+              "topics": [
+                "assumptions",
+                "constraints",
+                "baseline",
+                "acceptance criteria"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "fde-02",
+          "title": "Scope and design",
+          "goal": "Defend a small design and state excluded work.",
+          "depth": "required",
+          "prerequisites": [
+            "fde-01"
+          ],
+          "proposedCheck": "Defend a small design and state excluded work.",
+          "groups": [
+            {
+              "id": "technical-scope",
+              "title": "Technical scope",
+              "topics": [
+                "API/data contracts",
+                "dependencies"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "decisions",
+              "title": "Decisions",
+              "topics": [
+                "alternatives",
+                "feasibility",
+                "risk",
+                "delivery slices"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "fde-03",
+          "title": "Integrate systems",
+          "goal": "Connect two local mock services; handle duplicates and denied access.",
+          "depth": "required",
+          "prerequisites": [
+            "fde-02"
+          ],
+          "proposedCheck": "Connect two local mock services; handle duplicates and denied access.",
+          "groups": [
+            {
+              "id": "interfaces",
+              "title": "Interfaces",
+              "topics": [
+                "HTTP",
+                "mapping",
+                "schema validation"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "reliability",
+              "title": "Reliability",
+              "topics": [
+                "auth/permissions",
+                "retries",
+                "idempotency"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "fde-04",
+          "title": "Implement the workflow",
+          "goal": "Deliver a useful non-AI flow; AI branch adds support/abstention checks.",
+          "depth": "required",
+          "prerequisites": [
+            "fde-03"
+          ],
+          "proposedCheck": "Deliver a useful non-AI flow; AI branch adds support/abstention checks.",
+          "groups": [
+            {
+              "id": "product-behavior",
+              "title": "Product behavior",
+              "topics": [
+                "UI/API flow",
+                "deterministic rules"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "conventional-workflow",
+              "title": "Conventional integration",
+              "topics": [
+                "Workflow rules",
+                "Form and API flow",
+                "Validation",
+                "Failure handling"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "ai-workflow",
+              "title": "AI-focused workflow",
+              "topics": [
+                "Retrieval",
+                "Structured output",
+                "Answer support",
+                "Abstention",
+                "Evaluation"
+              ],
+              "depth": "optional",
+              "prerequisites": [
+                "AI application foundations"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fde-05",
+          "title": "Evaluate outcomes",
+          "goal": "Report measured case outcomes without fabricated business savings.",
+          "depth": "required",
+          "prerequisites": [
+            "fde-04"
+          ],
+          "proposedCheck": "Report measured case outcomes without fabricated business savings.",
+          "groups": [
+            {
+              "id": "acceptance",
+              "title": "Acceptance",
+              "topics": [
+                "baseline comparison",
+                "independent cases"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "constraints",
+              "title": "Constraints",
+              "topics": [
+                "observed latency",
+                "cost accounting",
+                "failure quality"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "fde-06",
+          "title": "Roll out safely",
+          "goal": "Perform a disposable failure-and-recovery drill when implemented.",
+          "depth": "required",
+          "prerequisites": [
+            "fde-05"
+          ],
+          "proposedCheck": "Perform a disposable failure-and-recovery drill when implemented.",
+          "groups": [
+            {
+              "id": "delivery",
+              "title": "Delivery",
+              "topics": [
+                "config",
+                "tests",
+                "local release",
+                "rollback"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "operation",
+              "title": "Operation",
+              "topics": [
+                "logs",
+                "alerts",
+                "incident/runbook"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "fde-07",
+          "title": "Communicate and hand over",
+          "goal": "Explain one change to technical and nontechnical audiences.",
+          "depth": "required",
+          "prerequisites": [
+            "fde-06"
+          ],
+          "proposedCheck": "Explain one change to technical and nontechnical audiences.",
+          "groups": [
+            {
+              "id": "change-management",
+              "title": "Change management",
+              "topics": [
+                "ambiguity",
+                "revised scope",
+                "trade-offs"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "adoption",
+              "title": "Adoption",
+              "topics": [
+                "demo",
+                "operator guide",
+                "known limits"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        },
+        {
+          "id": "fde-08",
+          "title": "Delivery capstone and defense",
+          "goal": "Deliver a synthetic support-workflow integration, then solve a fresh permission/data change.",
+          "depth": "required",
+          "prerequisites": [
+            "fde-07"
+          ],
+          "proposedCheck": "Deliver a synthetic support-workflow integration, then solve a fresh permission/data change.",
+          "groups": [
+            {
+              "id": "ownership",
+              "title": "Ownership",
+              "topics": [
+                "end-to-end evidence",
+                "maintained integration"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            },
+            {
+              "id": "transfer",
+              "title": "Transfer",
+              "topics": [
+                "new client request",
+                "diagnosis",
+                "handover"
+              ],
+              "depth": "required",
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
