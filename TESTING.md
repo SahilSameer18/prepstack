@@ -1,3 +1,34 @@
+## Navigation phase 4 — 26 December 2026
+
+**Local technical verification complete.** Four confirmed behaviour gaps were repaired while preserving normal navbar styling and animations:
+
+1. Native search keeps ownership of Escape/pointer/focus while open; its originating navigation link stays mounted and receives focus after closing search, on desktop and mobile.
+2. Tabbing outside navigation closes the mobile drawer without trapping or pulling back focus.
+3. Reduced-motion preference disables drawer height, account movement and hamburger rotation; normal hover/active highlights, spring panels and theme animation remain unchanged. Safe-area bottom padding is present.
+4. Successful sign-out could race the protected-page redirect and land on login instead of Home. The existing hook now accepts an optional callback, run only after server confirmation and before clearing the local user. Navbar and Profile navigate with the existing flushSync ordering. A failed request preserves the session and never calls that success callback.
+
+Final checks actually run:
+
+| Check | Result |
+|---|---|
+| Full client logic suite: `cd client; node node_modules/vitest/vitest.mjs run --configLoader runner` | **262 passed / 22 files** |
+| Full client lint: `cd client; node node_modules/eslint/bin/eslint.js .` | Passed |
+| Targeted server auth suite: `cd server; node --test --test-force-exit test/auth.test.js` | **70 passed**, including session revocation, cookies, refresh and access boundaries |
+| `cd client; node node_modules/@playwright/test/cli.js test e2e/navigation.spec.js e2e/theme.spec.js --reporter=line --max-failures=1` | **20 passed**: 16 navigation/account cases and four existing theme cases |
+| `cd client; node node_modules/vite/bin/vite.js build --configLoader runner` followed by `node scripts/prerender.mjs` and `node scripts/seo-check.mjs` | Passed: **103 prerendered pages / 93 indexable URLs / zero SEO warnings**; existing bundle-size warning remains |
+| `cd client; node scripts/check-navigation-release.mjs` against the final production build | Passed: desktop/mobile Upcoming text, no unpublished working Thinking links, search exclusions/legacy alias and four direct preview-route gates; zero page errors |
+| `node --check client/scripts/check-navigation-release.mjs` | Passed |
+
+Browser coverage: 320/390/768/1024/1280/1366/1440 CSS px plus 844×390 landscape and 1280×320 short desktop. Checks include click/touch and second-tap close; keyboard Enter/Tab/Escape and focus return; modal search over both desktop/mobile navigation; one active disclosure; outside clicks and page stability; scrolled menu containment; resize/breakpoint transitions; header/footer/search entry paths; correct Thinking versus Sheets active links; Back/refresh; public reading and protected Career tools; login return with query/hash; signed-in Dashboard/Profile; maximum-length usernames; mobile/desktop sign-out failures and retry; Profile sign-out; reduced motion; light/dark theme switching and persistence. These are targeted navigation journeys, not an exhaustive full-site browser audit.
+
+The permanent production checker serves the build on local port 5176 and closes its server/browser in `finally`. All external and API requests are blocked/intercepted. It verifies `/dsa/thinking`, `/dsa/thinking/fixed-window`, `/dsa/practice` and `/roadmaps/preview` render NotFound; Upcoming tools do not become search results. Browser suites use the existing disposable API/database/email/AI harness on 3100/5175. No Atlas, paid embedding/API, seed or deployment ran.
+
+Visual inspection: five real local captures at `.tmp/navigation-n4-desktop-dark.png`, `.tmp/navigation-n4-desktop-light.png`, `.tmp/navigation-n4-mobile-dark.png`, `.tmp/navigation-n4-mobile-landscape.png` and `.tmp/navigation-n4-account-desktop.png`. Desktop/mobile dark/light, portrait/landscape, signed-in and long-name layouts were inspected. Screenshots retain the original UI and are temporary review artifacts, not publication approval.
+
+Failure history: the first four extra cases confirmed modal Escape, mobile blur and reduced-motion failures; short viewport/breakpoint containment passed. The expanded 18-case run then found the protected-page sign-out race (17 passed / one failed). It was fixed in both sign-out callers; a final 20-case run passed. One intermediate run was stopped before completion to correct a new Profile test's tab selector; it is not counted as a pass. No unrelated full suite was repeated after checks passed. Documentation references/authority and patch whitespace are checked last with `python docs/content/checks/refinement-docs-check.py` and `git diff --check`.
+
+Limits: local Chrome with emulated touch/viewport sizes, not physical-device, Safari/Firefox or screen-reader validation. No deployed or real-student validation is claimed. The full server suite was not needed for unchanged server code; only auth was rerun for the sign-out workflow. Broad content/onboarding/dashboard redesign and independent-review/publication gates remain unchanged. N4 local completion does not deploy the website or publish draft Thinking content.
+
 ## Phase 8.2 topic-group presentation
 
 ## Navigation phases 2 and 3 — 26 December 2026

@@ -6,7 +6,7 @@ Documentation consolidation approved by the owner, 25 December 2026. Product imp
 
 Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
 
-**Status:** Navigation N2/N3 implemented and narrowly verified locally, 26 December 2026; final owner UI/release checks and the broader onboarding/dashboard proposals remain pending
+**Status:** Navigation N1–N4 technically complete locally, 26 December 2026; owner review/publication, live/device checks and broader onboarding/dashboard proposals remain pending
 **Baseline:** GitHub commit `ff3468552bb18aa31af689c638e8be3ad1c1fdd5`
 **Owner principle:** Make everything easy to understand. Nobody should feel confused or lost.
 **Execution:** current navigation update N1–N4 in BUILD_CHECKLIST.md; remaining shared content experience in Phase 9, retrieval in 10C and dashboard in 10D. Homepage/onboarding redesign remains separate.
@@ -119,7 +119,7 @@ SQL and LLD are complete teaching-and-practice modules, not question banks. Phas
 
 ### Release-aware navigation map
 
-Use the single table above for desktop, mobile, footer subsets and local search. Phase 1 changed documentation only. N2/N3 are now implemented locally: header/mobile entry points, footer/search alignment and verified existing sign-in return behaviour. [Verification](../../TESTING.md#navigation-phases-2-and-3--26-december-2026) records focused tests and screenshot inspection. Retain the original hover/active and dropdown movement; the added nested mobile height animation was removed after owner feedback. Phase 4 retains final owner/release verification. Only available entries carry working destinations. Retain current route guards and production draft gates.
+Use the single table above for desktop, mobile, footer subsets and local search. Phase 1 changed documentation only. N2/N3 are now implemented locally: header/mobile entry points, footer/search alignment and verified existing sign-in return behaviour. [Verification](../../TESTING.md#navigation-phases-2-and-3--26-december-2026) records focused tests and screenshot inspection. Retain the original hover/active and dropdown movement; the added nested mobile height animation was removed after owner feedback. N4 local verification is now complete: [final results and limits](../../TESTING.md#navigation-phase-4--26-december-2026). Owner review/publication and live/device checks remain separate. Only available entries carry working destinations. Retain current route guards and production draft gates.
 
 ### Desktop behavior
 
@@ -313,6 +313,6 @@ Pin latest commit, inventory routes and screenshot baseline. Work on a dedicated
 
 ## 19. Limitations and open decisions
 
-The original research proposal used a source audit and external usability/accessibility references; it did not include a learner experiment or authenticated competitor benchmark. Navigation N1 fixed the destination map. N2/N3 now have local code, seven Chrome journeys (including an authenticated return flow) and inspected desktop/mobile screenshots, recorded in [TESTING.md](../../TESTING.md#navigation-phases-2-and-3--26-december-2026). This evidence covers navigation only. Final owner review, physical-device/cross-browser checks, live deployment and learner validation remain pending. Broader onboarding, dashboard redesign and a mobile bottom bar are outside this implementation. No production data changed.
+The original research proposal used a source audit and external usability/accessibility references; it did not include a learner experiment or authenticated competitor benchmark. Navigation N1 fixed the destination map. N2/N3 implemented it; N4 completed local verification and four behaviour fixes. [TESTING.md](../../TESTING.md#navigation-phase-4--26-december-2026) records 20 Chrome journeys, client/auth tests, production-bundle gates and inspected screenshots. This evidence covers navigation only. Owner review, physical-device/cross-browser/screen-reader checks, live deployment and learner validation remain pending. Broader onboarding, dashboard redesign and a mobile bottom bar are outside this implementation. No production data changed.
 
 **Permanent principle: Powerful underneath. Simple on the surface.**

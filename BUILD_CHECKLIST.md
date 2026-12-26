@@ -2,14 +2,15 @@
 
 ## Current execution
 
-### Navigation update — phases 2 and 3 implemented locally
+### Navigation update — all four phases complete locally
 
-Owner started navigation phase 1 on 25 December 2026 and approved the navigation mockup and N2/N3 implementation on 26 December. N2/N3 are implemented and narrowly verified locally; the broader teaching/screen approval gate remains pending. These four navigation phases do not renumber the sixteen master phases.
+Owner started navigation phase 1 on 25 December 2026 and approved the navigation mockup and N2/N3 implementation on 26 December. N1–N4 are technically complete locally as of 26 December; the broader teaching/screen approval gate remains pending. These four navigation phases do not renumber the sixteen master phases.
 
 - [x] **N1 — Navigation map:** inspect existing route/access definitions and finalise the [single destination map](docs/refinement-plans/GLOBAL_NAVIGATION_ONBOARDING_DASHBOARD_FIX.md#navigation-phase-1--final-map). DSA groups Thinking/Sheets; Learn groups Notes/Roadmaps and upcoming SQL, LLD & Machine Coding, JS/TS and Backend Engineering; Practice groups upcoming DebugLab/Interview Simulations; Career retains its four existing tools. Keep Dashboard directly reachable when signed in.
 - [x] **N2 — Desktop/mobile navigation:** implement the final map, local Thinking Preview entry, descriptive Upcoming sections, correct active states and reliable dropdown behaviour. Preserve route guards, production gates, theme and existing URLs. No onboarding/dashboard/content redesign.
 - [x] **N3 — Consistent entry points:** align existing footer/local search destinations and auth return behaviour. Upcoming tools must not become working search results or dead links. Preserve legal/contact links; no new personal-data integration or AI call.
-- [ ] **N4 — Focused verification:** check the affected navigation tests, desktop/mobile entry paths, keyboard/focus, active states, signed-in/out access and production preview isolation. No full server suite or unrelated full-project testing for this navigation slice. N2/N3 focused checks and local screenshot inspection are recorded in [TESTING.md](TESTING.md#navigation-phases-2-and-3--26-december-2026). Final owner review of the implemented navigation and deployed/device verification remain before release.
+- [x] **N4 — Focused verification:** completed desktop/mobile/landscape, keyboard/focus, modal search, scrolling/breakpoints, active states, signed-in/out, sign-out failure/retry, reduced motion, theme and real production-bundle isolation checks. Fixed four confirmed behaviour gaps without changing normal styling/motion. [Final verification](TESTING.md#navigation-phase-4--26-december-2026): 20 browser journeys, 262 client tests, 70 auth tests, lint, production build/SEO and local release checks pass. No unrelated full server suite.
+- [ ] **Publication:** owner review of the implemented UI, approved deployment and live/device checks. N4 local technical completion does not publish DSA drafts or approve the broader content/onboarding/dashboard proposals.
 
 **Availability decision:** use one Upcoming heading per applicable menu, without launch links or invented future URLs. DSA Thinking is a working Preview locally and an Upcoming text entry in production until approved publication. SQL and LLD include explanatory teaching material and exercises; they belong under Learn, with practice reached inside each module. No duplicate module homes.
 

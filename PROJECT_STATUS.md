@@ -1,5 +1,12 @@
 # PrepStack project status
 
+## Navigation phase 4 — technically complete locally
+
+26 December 2026: all four navigation slices are complete locally. Final audit fixed search/modal Escape and focus restoration, mobile keyboard exit, reduced-motion drawer/account/icon movement, and a successful sign-out redirect race on protected pages. Sign-out now invokes an optional navigation callback after server confirmation and before clearing local user state; both navbar and Profile use the existing flushSync navigation pattern. Failed sign-out retains the user and supports retry. Added safe-area bottom padding without changing normal layout or the existing spring/hover/icon/theme style.
+
+[Verification](TESTING.md#navigation-phase-4--26-december-2026): **20 Chrome browser journeys, all 262 client tests, 70 server authentication tests, full client lint, production build, prerender and SEO checks pass**. Real production-bundle checks verify desktop/mobile Upcoming text, search exclusion/aliases and four direct preview-route gates, with external/API requests intercepted. Five local screenshots were inspected across dark/light desktop, mobile/landscape and signed-in long-name layouts. The build retains its existing large-chunk warning. No full server suite, live publication, Atlas write, provider call or dependency change. Real phones, Safari/Firefox, screen-reader and deployed checks are not claimed. Owner review/deployment remain separate; [Current execution](BUILD_CHECKLIST.md#current-execution) tracks these and the unchanged teaching approval gate.
+
+
 ## Navigation phases 2 and 3 — implemented locally
 
 26 December 2026: implemented the owner-approved navigation map and visual proposal. Desktop disclosures and mobile accordions share the existing destination registry: My Plan, DSA, Learn, Practice and Career. Dashboard is directly reachable when signed in. Local Thinking Preview is discoverable in the header, footer and local search; production keeps it as Upcoming text without a link. Other Upcoming modules remain non-interactive descriptions. Project Ideas retains `/ai-projects` and its old search alias. Existing protected-route/login return handling is verified without changing access policy.

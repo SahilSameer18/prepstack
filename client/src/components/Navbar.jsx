@@ -33,7 +33,7 @@ const Navbar = () => {
       {hovered === name && (
         <motion.span aria-hidden="true" layoutId={calm ? undefined : "navbarHover"}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          transition={SPRING.smooth} className="absolute inset-0 -z-10 rounded-lg bg-ink/[0.06]" />
+          transition={calm ? { duration: 0 } : SPRING.smooth} className="absolute inset-0 -z-10 rounded-lg bg-ink/[0.06]" />
       )}
     </AnimatePresence>
   );
@@ -56,8 +56,7 @@ const Navbar = () => {
   const logout = async () => {
     setIsLoggingOut(true);
     try {
-      await handleLogout();
-      navigate('/');
+      await handleLogout(() => navigate('/', { replace: true, flushSync: true }));
     } catch (error) {
       toast.error(error.message);
     } finally {
@@ -77,6 +76,8 @@ const Navbar = () => {
   useEffect(() => {
     const closeOnEscape = (event) => {
       if (event.key !== 'Escape') return;
+      // A native modal handles its own Escape. Never close its navigation opener underneath it.
+      if (event.defaultPrevented || event.target.closest('dialog[open]')) return;
       if (openGroup) {
         const container = document.getElementById(`navigation-${mobileOpen ? "mobile" : "desktop"}-${openGroup.toLowerCase()}`)?.parentElement;
         setOpenGroup(null);
@@ -91,6 +92,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handler = (e) => {
+      if (e.target.closest('dialog[open]')) return;
       if (navigationRef.current && !navigationRef.current.contains(e.target)) closeNavigation();
       if (userRef.current && !userRef.current.contains(e.target)) setUserMenuOpen(false);
     };
@@ -106,7 +108,12 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav ref={navigationRef} aria-label="Main navigation" className={`fixed top-0 w-full z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${scrolled ? 'bg-canvas/80 border-ink/[0.08]' : 'bg-canvas/60 border-transparent'}`}>
+    <nav ref={navigationRef} aria-label="Main navigation"
+      onBlur={event => {
+        if (event.relatedTarget?.closest('dialog[open]')) return;
+        if (!event.currentTarget.contains(event.relatedTarget)) closeNavigation();
+      }}
+      className={`fixed top-0 w-full z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${scrolled ? 'bg-canvas/80 border-ink/[0.08]' : 'bg-canvas/60 border-transparent'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
 
@@ -122,7 +129,7 @@ const Navbar = () => {
           <div className="hidden xl:flex items-center gap-1" onPointerLeave={() => setHovered(null)}>
             <NavLink to="/my-plan" onPointerEnter={hoverIn("/my-plan")} className={({ isActive }) => `relative flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium transition-colors duration-300 ${isActive ? "text-brand" : "text-fg-3 hover:text-fg"}`}>
               {({ isActive }) => <>
-                {isActive && <motion.span aria-hidden="true" layoutId={calm ? undefined : "navbarActiveIndicator"} className="absolute inset-0 -z-10 rounded-lg bg-brand/12" transition={SPRING.smooth} />}
+                {isActive && <motion.span aria-hidden="true" layoutId={calm ? undefined : "navbarActiveIndicator"} className="absolute inset-0 -z-10 rounded-lg bg-brand/12" transition={calm ? { duration: 0 } : SPRING.smooth} />}
                 {!isActive && hoverPill("/my-plan")}
                 My Plan
               </>}
@@ -140,7 +147,10 @@ const Navbar = () => {
             <ThemeToggle />
             {user && <NavLink to="/dashboard" className={({ isActive }) => `rounded-lg border border-ink/[0.1] px-3 py-2.5 text-sm ${isActive ? "text-brand" : "text-fg-3 hover:text-fg"}`}>Dashboard</NavLink>}
             {user ? (
-              <div className="relative" ref={userRef} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setUserMenuOpen(false); }}>
+              <div className="relative" ref={userRef} onBlur={(e) => {
+                if (e.relatedTarget?.closest('dialog[open]')) return;
+                if (!e.currentTarget.contains(e.relatedTarget)) setUserMenuOpen(false);
+              }}>
                 <button
                   type="button"
                   aria-label="Account navigation"
@@ -171,10 +181,10 @@ const Navbar = () => {
                   {userMenuOpen && (
                     <motion.div
                       id="navbar-account"
-                      initial={{ opacity: 0, y: -6, scale: 0.96 }}
+                      initial={calm ? false : { opacity: 0, y: -6, scale: 0.96 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -6, scale: 0.96 }}
-                      transition={SPRING.smooth}
+                      exit={calm ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.96 }}
+                      transition={calm ? { duration: 0 } : SPRING.smooth}
                       style={{ transformOrigin: "top right" }}
                       className="absolute right-0 top-[calc(100%+8px)] w-48 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto bg-card border border-ink/[0.1] rounded-xl shadow-[0_20px_50px_color-mix(in_srgb,var(--shadow)_85%,transparent)] overflow-hidden backdrop-blur-2xl"
                     >
@@ -241,11 +251,11 @@ const Navbar = () => {
           >
             <AnimatePresence mode="wait">
               {mobileOpen ? (
-                <motion.span key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
+                <motion.span key="close" initial={calm ? false : { rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={calm ? { opacity: 0 } : { rotate: 90, opacity: 0 }} transition={{ duration: calm ? 0 : 0.15 }}>
                   <X />
                 </motion.span>
               ) : (
-                <motion.span key="open" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
+                <motion.span key="open" initial={calm ? false : { rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={calm ? { opacity: 0 } : { rotate: -90, opacity: 0 }} transition={{ duration: calm ? 0 : 0.15 }}>
                   <List />
                 </motion.span>
               )}
@@ -260,11 +270,11 @@ const Navbar = () => {
         {mobileOpen && (
           <motion.div
             id="navbar-mobile"
-            initial={{ opacity: 0, height: 0 }}
+            initial={calm ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={SPRING.smooth}
-            className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-canvas/98 backdrop-blur-2xl border-t border-ink/[0.08]"
+            exit={calm ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={calm ? { duration: 0 } : SPRING.smooth}
+            className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-canvas/98 pb-[env(safe-area-inset-bottom)] backdrop-blur-2xl border-t border-ink/[0.08]"
           >
             <div className="px-5 py-4 space-y-1" onClick={event => { if (event.target.closest("a")) closeNavigation(); }}>
               <NavLink to="/my-plan" onClick={closeNavigation} className={({ isActive }) => `flex min-h-11 items-center rounded-lg px-3 text-sm font-medium ${isActive ? "bg-brand/10 text-brand" : "text-fg-3"}`}>My Plan</NavLink>

@@ -46,6 +46,8 @@ export default function NavigationGroup({ group, open, onToggle, onClose, mobile
 
   return (
     <div className={mobile ? "" : "relative"} onBlur={event => {
+      // Search temporarily owns focus; keep its opener mounted for focus restoration.
+      if (event.relatedTarget?.closest('dialog[open]')) return;
       if (!event.currentTarget.contains(event.relatedTarget)) onClose();
     }}>
       <button type="button" aria-expanded={open} aria-controls={id} onClick={onToggle} onPointerEnter={onPointerEnter}

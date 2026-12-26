@@ -15,8 +15,7 @@ const SignOutCard = () => {
   const logout = async () => {
     setIsLoggingOut(true);
     try {
-      await handleLogout();
-      navigate('/');
+      await handleLogout(() => navigate('/', { replace: true, flushSync: true }));
     } catch (error) {
       toast.error(error.message);
     } finally {

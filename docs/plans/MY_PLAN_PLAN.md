@@ -1,5 +1,7 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**Navigation N4 compatibility, 26 December 2026:** final navigation checks and focus/reduced-motion/sign-out repairs are complete locally. Builder/study routes, Today, task IDs, saved progress, review dates and scheduling code are unchanged. [Verification](../../TESTING.md#navigation-phase-4--26-december-2026) records client/browser tests and 70 existing authentication tests; the planner/full server suite was not rerun for this navigation scope. Publication remains separate.
+
 **Navigation N2/N3 compatibility, 26 December 2026:** global menus, footer and local destination search are updated; My Plan's builder/study URLs, sign-in return logic, saved progress and scheduling remain unchanged. Today receives no new content or controls. [Focused verification](../../TESTING.md#navigation-phases-2-and-3--26-december-2026); no planner or server suite was rerun for this navigation-only slice.
 
 **Phase 4.5 compatibility:** optional DSA thinking references now appear inside Task options using stable saved refs. No tasks, evidence, completions, review dates, estimates or scheduler rules change. Today keeps its single Start and no extra guide controls. Browser verification compares saved plan items before/after help. [Handoff](../content/source-notes/dsa-phase45.md).

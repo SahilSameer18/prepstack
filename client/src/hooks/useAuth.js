@@ -21,11 +21,13 @@ export const useAuth = () => {
     }
   };
 
-  const handleLogout = async () => {
+  const handleLogout = async (onSignedOut) => {
     try {
       if (setIsLoggingOut) setIsLoggingOut(true);
       
       await signOut(logout); // only a confirmed sign-out may continue to the success path
+      // Leave protected pages before clearing the user, so their guard cannot win the redirect.
+      await onSignedOut?.();
       setUser(null);
     } finally {
       if (setIsLoggingOut) setIsLoggingOut(false);
