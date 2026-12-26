@@ -1,20 +1,50 @@
 import { roadmaps } from "./roadmaps";
 
+// Match the route's release gate: preview builds made with `vite build` are production too.
+export const NAVIGATION_GROUPS = [
+  { name: "DSA", links: [
+    { label: "DSA Thinking", to: import.meta.env.DEV ? "/dsa/thinking" : undefined, preview: import.meta.env.DEV, description: "Learn how to approach a problem", aliases: "patterns problem solving" },
+    { label: "DSA Sheets", to: "/dsa", description: "Practise curated problems" },
+  ] },
+  { name: "Learn", links: [
+    { label: "CS Notes", to: "/notes" },
+    { label: "Roadmaps", to: "/roadmaps" },
+    { label: "SQL", description: "Learn SQL and practise queries" },
+    { label: "LLD & Machine Coding", description: "Learn design and build small applications" },
+    { label: "JavaScript & TypeScript", description: "Learn language and development foundations" },
+    { label: "Backend Engineering", description: "Learn how backend systems work" },
+  ] },
+  { name: "Practice", links: [
+    { label: "DebugLab", description: "Practise finding and fixing bugs" },
+    { label: "Interview Simulations", description: "Rehearse interview scenarios" },
+  ] },
+  { name: "Career", links: [
+    { label: "Role Analyzer", to: "/analyzer" },
+    { label: "Project Ideas", to: "/ai-projects", aliases: "AI projects" },
+    { label: "Behavioral Prep", to: "/behavioral" },
+    { label: "Resume Guide", to: "/resume" },
+  ] },
+];
+
+// Sheets must not also appear active while reading Thinking or doing its practice.
+export function isDestinationActive(pathname, destination) {
+  if (destination === "/dsa") {
+    return (pathname === "/dsa" || pathname.startsWith("/dsa/")) &&
+      !/^\/dsa\/(thinking|practice)(\/|$)/.test(pathname);
+  }
+  if (destination === "/dsa/thinking" && /^\/dsa\/practice(\/|$)/.test(pathname)) return true;
+  return pathname === destination || pathname.startsWith(destination + "/");
+}
+
 // Every page someone might want to reach, so a few letters find it (the 404 "Jump to" box and the Ctrl+K box share this list).
 export const DESTINATIONS = [
   { label: "My plan", to: "/my-plan" },
-  { label: "DSA sheets", to: "/dsa" },
+  ...NAVIGATION_GROUPS.flatMap(group => group.links.filter(link => link.to)),
   ...[["Blind 75", "blind-75"], ["NeetCode 150", "neetcode-150"], ["Striver SDE", "striver-sde"], ["Striver A2Z", "striver-a2z"], ["Love Babbar", "love-babbar"]]
     .map(([name, slug]) => ({ label: `DSA sheet: ${name}`, to: `/dsa/${slug}` })),
-  { label: "CS notes", to: "/notes" },
   ...[["Operating Systems", "os"], ["DBMS", "dbms"], ["Computer Networks", "cn"], ["OOP in Java", "oops"], ["System Design", "hld"]]
     .map(([name, slug]) => ({ label: `Notes: ${name}`, to: `/notes/${slug}` })),
-  { label: "Roadmaps", to: "/roadmaps" },
   ...roadmaps.map((r) => ({ label: `Roadmap: ${r.title}`, to: `/roadmaps/${r.slug}` })),
-  { label: "Role Analyzer", to: "/analyzer" },
-  { label: "AI projects", to: "/ai-projects" },
-  { label: "Behavioral prep", to: "/behavioral" },
-  { label: "Resume guide", to: "/resume" },
   { label: "Dashboard", to: "/dashboard" },
   { label: "Profile", to: "/profile" },
   { label: "Privacy policy", to: "/privacy" },
@@ -24,5 +54,5 @@ export const DESTINATIONS = [
 // Words typed -> the matching pages (every word must appear in the label)
 export const matchDestinations = (query, limit = 6) => {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  return words.length ? DESTINATIONS.filter((d) => words.every((w) => d.label.toLowerCase().includes(w))).slice(0, limit) : [];
+  return words.length ? DESTINATIONS.filter((d) => words.every((w) => `${d.label} ${d.aliases || ""}`.toLowerCase().includes(w))).slice(0, limit) : [];
 };

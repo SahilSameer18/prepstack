@@ -6,7 +6,7 @@ Documentation consolidation approved by the owner, 25 December 2026. Product imp
 
 Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
 
-**Status:** Navigation phase 1 map finalised, 25 December 2026; navigation implementation and the broader onboarding/dashboard proposals remain pending
+**Status:** Navigation N2/N3 implemented and narrowly verified locally, 26 December 2026; final owner UI/release checks and the broader onboarding/dashboard proposals remain pending
 **Baseline:** GitHub commit `ff3468552bb18aa31af689c638e8be3ad1c1fdd5`
 **Owner principle:** Make everything easy to understand. Nobody should feel confused or lost.
 **Execution:** current navigation update N1–N4 in BUILD_CHECKLIST.md; remaining shared content experience in Phase 9, retrieval in 10C and dashboard in 10D. Homepage/onboarding redesign remains separate.
@@ -119,7 +119,7 @@ SQL and LLD are complete teaching-and-practice modules, not question banks. Phas
 
 ### Release-aware navigation map
 
-Use the single table above for desktop, mobile, footer subsets and local search. Phase 1 changes documentation only. Phase 2 implements the header/mobile entry points; phase 3 aligns footer/search and return behaviour; phase 4 verifies the affected navigation. Only available entries carry working destinations. Retain current route guards and production draft gates.
+Use the single table above for desktop, mobile, footer subsets and local search. Phase 1 changed documentation only. N2/N3 are now implemented locally: header/mobile entry points, footer/search alignment and verified existing sign-in return behaviour. [Verification](../../TESTING.md#navigation-phases-2-and-3--26-december-2026) records focused tests and screenshot inspection. Retain the original hover/active and dropdown movement; the added nested mobile height animation was removed after owner feedback. Phase 4 retains final owner/release verification. Only available entries carry working destinations. Retain current route guards and production draft gates.
 
 ### Desktop behavior
 
@@ -313,6 +313,6 @@ Pin latest commit, inventory routes and screenshot baseline. Work on a dedicated
 
 ## 19. Limitations and open decisions
 
-This is a researched implementation proposal based on the prior source audit and external usability/accessibility references. No fresh authenticated browser session, competitor hands-on benchmark, live mobile screenshots, executed tests or learner experiment was completed for this document. Navigation phase 1 now fixes the destination map and direct signed-in Dashboard entry. Visual behaviour still needs implementation checks and learner validation; tab history, broader onboarding and the Dashboard redesign remain later decisions. A mobile bottom bar is outside the four-phase update. The source baseline may lag local changes. No repository files or production data were modified.
+The original research proposal used a source audit and external usability/accessibility references; it did not include a learner experiment or authenticated competitor benchmark. Navigation N1 fixed the destination map. N2/N3 now have local code, seven Chrome journeys (including an authenticated return flow) and inspected desktop/mobile screenshots, recorded in [TESTING.md](../../TESTING.md#navigation-phases-2-and-3--26-december-2026). This evidence covers navigation only. Final owner review, physical-device/cross-browser checks, live deployment and learner validation remain pending. Broader onboarding, dashboard redesign and a mobile bottom bar are outside this implementation. No production data changed.
 
 **Permanent principle: Powerful underneath. Simple on the surface.**

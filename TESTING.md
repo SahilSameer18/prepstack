@@ -1,5 +1,24 @@
 ## Phase 8.2 topic-group presentation
 
+## Navigation phases 2 and 3 — 26 December 2026
+
+Scope: approved desktop/mobile navigation, existing footer/local search and auth return checks. No route guard, curriculum, scheduler, API, dependency, database or provider configuration changed. New navigation metadata lives in existing `destinations.js`; one shared disclosure component renders both screen sizes. Existing hover/active highlights, dropdown spring movement, icons, search pill, theme and account animations remain. Desktop opacity uses 120ms; inner mobile groups have no added height spring. Hidden desktop panels do not open with mobile groups.
+
+Checks actually run:
+
+- `cd client; npx vitest run --configLoader runner src/data/destinations.test.js src/utils/reportLinks.test.js`: **10 passed**. Checks active route boundaries, upcoming exclusion, aliases, production Thinking exclusion and existing content links.
+- `cd client; npx vitest run --configLoader runner src/components/analyzer/planProgress.test.js -t 'only permits internal login destinations'`: **1 passed / 27 deliberately skipped**. Existing safe internal return handling remains unchanged.
+- Changed-file ESLint: Navbar, NavigationGroup, Footer, destinations and the two new test files — **passed**.
+- `cd client; npx playwright test e2e/navigation.spec.js --reporter=line --max-failures=1`: final run **7 passed**. Chrome desktop at 1440/1366 and emulated touch at 320/390/768/1024: click/second-tap toggle, one open group, no header displacement or horizontal overflow, ordinary keyboard links, Escape/focus return, outside click, Upcoming rows without actions, header/footer/search Thinking entry, refresh/Back, correct active links, protected Resume sign-in return and directly reachable signed-in Dashboard/Profile.
+- Production application compilation: `cd client; node node_modules/vite/bin/vite.js build --configLoader runner`. Application bundle only; SEO/prerender and unrelated suites are outside scope. The existing large-chunk warning remains.
+- Local screenshots `.tmp/navigation-desktop.png`, `.tmp/navigation-mobile.png` and `.tmp/navigation-light.png` were captured and visually inspected. These are real local UI captures, not the generated proposal. They are temporary review artifacts, not published assets.
+- Documentation links/authority and patch whitespace: `python docs/content/checks/refinement-docs-check.py`; `git diff --check`.
+
+Initial browser attempts exposed two selector problems (an outside click beneath the fixed header and an exact search name after restoring the search pill). A later mobile assertion also exposed hidden duplicate dropdown rendering; the panel state was scoped to the visible navigation surface and the assertion scoped to the mobile panel. The final seven-case rerun passed. The first default Vitest attempt was blocked by sandbox config bundling; the runner loader avoided that filesystem limitation. Browser runs used the existing disposable database/email/AI harness, with semantic search intercepted in the navigation case; no Atlas or paid embedding call ran.
+
+Limits: no complete client/server suite, SEO/prerender, full-site audit, real phone, Safari/Firefox, screen-reader session, learner comprehension claim or live deployment. Final owner review of the restored motion and N4 release checks remain pending. Existing content-review/publication gates are unchanged.
+
+
 ## Navigation phase 1 — destination map, 25 December 2026
 
 Documentation-only map finalisation. Inspected `Navbar.jsx`, `Footer.jsx`, `destinations.js`, local route definitions and Phase 5/6 module scope. Recorded the canonical groups, exact existing routes, protected/public access, development-only Thinking availability and descriptive Upcoming entries. SQL and LLD retain explanations, worked material and exercises under Learn; they are not practice-only question banks. Future URLs are intentionally unassigned. No application code, routes, auth policy, data, UI or deployed feature availability changed.

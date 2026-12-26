@@ -1,22 +1,26 @@
 import { Link } from "react-router-dom";
 import { Envelope, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
 import LogoMark from "./ui/LogoMark";
+import { NAVIGATION_GROUPS } from "../data/destinations";
 
 const COLUMNS = [
   {
     title: "Learn",
     links: [
       { name: "My plan", url: "/my-plan" },
+      ...NAVIGATION_GROUPS.find(group => group.name === "DSA").links
+        .filter(link => link.label === "DSA Thinking")
+        .map(link => ({ name: link.label, url: link.to, preview: link.preview })),
       { name: "DSA Sheets", url: "/dsa" },
       { name: "CS Notes", url: "/notes" },
       { name: "Roadmaps", url: "/roadmaps" },
     ],
   },
   {
-    title: "Tools",
+    title: "Career",
     links: [
       { name: "Role Analyzer", url: "/analyzer" },
-      { name: "AI Projects", url: "/ai-projects" },
+      { name: "Project Ideas", url: "/ai-projects" },
       { name: "Behavioral Prep", url: "/behavioral" },
       { name: "Resume Guide", url: "/resume" },
     ],
@@ -81,9 +85,9 @@ const Footer = () => (
             <ul className="space-y-1">
               {column.links.map((link) => (
                 <li key={link.name}>
-                  <Link to={link.url} className="inline-block py-2 text-sm text-muted transition-colors hover:text-brand sm:py-1">
-                    {link.name}
-                  </Link>
+                  {link.url ? <Link to={link.url} className="inline-block py-2 text-sm text-muted transition-colors hover:text-brand sm:py-1">
+                    {link.name}{link.preview && <span className="ml-2 text-xs text-brand">Preview</span>}
+                  </Link> : <span className="inline-block py-2 text-sm text-muted sm:py-1">{link.name} <span className="ml-2 text-xs">Upcoming</span></span>}
                 </li>
               ))}
             </ul>

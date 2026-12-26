@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-import { ArrowRight, BookOpenText, CaretDown, ChatCircle, Code, Cpu, FileText, List, MapTrifold, SignOut, SquaresFour, Target, User, X } from "@phosphor-icons/react";
-import { NavLink, Link, useNavigate } from "react-router-dom";
+import { ArrowRight, CaretDown, List, SignOut, SquaresFour, User, X } from "@phosphor-icons/react";
+import { NavLink, Link, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import toast from "react-hot-toast";
 import { useAuth } from "../hooks/useAuth";
@@ -8,39 +8,50 @@ import { InlineSpinner } from "../components/ui/Skeletons";
 import LogoMark from "./ui/LogoMark";
 import ThemeToggle from "./ui/ThemeToggle";
 import SearchButton from "./ui/SearchButton";
+import NavigationGroup from "./NavigationGroup";
+import { NAVIGATION_GROUPS } from "../data/destinations";
 import { SPRING } from "../utils/motion";
 
 const Navbar = () => {
 
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [exploreOpen, setExploreOpen] = useState(false);
-  const exploreRef = useRef();
+  const [openGroup, setOpenGroup] = useState(null);
+  const navigationRef = useRef();
   const userRef = useRef();
   const mobileToggleRef = useRef();
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { user, handleLogout } = useAuth();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
-  // The hover highlight slides between the desktop links. Mouse only; with reduced motion it just fades.
   const [hovered, setHovered] = useState(null);
   const calm = useReducedMotion();
   const hoverIn = (name) => (event) => { if (event.pointerType === "mouse") setHovered(name); };
   const hoverPill = (name) => (
     <AnimatePresence>
       {hovered === name && (
-        <motion.span
-          aria-hidden="true"
-          layoutId={calm ? undefined : "navbarHover"}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={SPRING.smooth}
-          className="absolute inset-0 -z-10 rounded-lg bg-ink/[0.06]"
-        />
+        <motion.span aria-hidden="true" layoutId={calm ? undefined : "navbarHover"}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          transition={SPRING.smooth} className="absolute inset-0 -z-10 rounded-lg bg-ink/[0.06]" />
       )}
     </AnimatePresence>
   );
+  const closeNavigation = () => {
+    setOpenGroup(null);
+    setMobileOpen(false);
+    setUserMenuOpen(false);
+  };
+
+  const toggleGroup = (name) => {
+    setUserMenuOpen(false);
+    setOpenGroup(current => current === name ? null : name);
+  };
+
+  // Back/forward and redirects close menus too, not just clicks on menu links.
+  useEffect(() => {
+    closeNavigation();
+  }, [location]);
 
   const logout = async () => {
     setIsLoggingOut(true);
@@ -66,39 +77,36 @@ const Navbar = () => {
   useEffect(() => {
     const closeOnEscape = (event) => {
       if (event.key !== 'Escape') return;
-      if (exploreOpen) { setExploreOpen(false); exploreRef.current?.querySelector('button')?.focus(); }
+      if (openGroup) {
+        const container = document.getElementById(`navigation-${mobileOpen ? "mobile" : "desktop"}-${openGroup.toLowerCase()}`)?.parentElement;
+        setOpenGroup(null);
+        container?.querySelector('button')?.focus();
+      }
       else if (userMenuOpen) { setUserMenuOpen(false); userRef.current?.querySelector('button')?.focus(); }
       else if (mobileOpen) { setMobileOpen(false); mobileToggleRef.current?.focus(); }
     };
     document.addEventListener('keydown', closeOnEscape);
     return () => document.removeEventListener('keydown', closeOnEscape);
-  }, [exploreOpen, userMenuOpen, mobileOpen]);
+  }, [openGroup, userMenuOpen, mobileOpen]);
 
   useEffect(() => {
     const handler = (e) => {
-      if (exploreRef.current && !exploreRef.current.contains(e.target)) setExploreOpen(false);
+      if (navigationRef.current && !navigationRef.current.contains(e.target)) closeNavigation();
       if (userRef.current && !userRef.current.contains(e.target)) setUserMenuOpen(false);
     };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    document.addEventListener("pointerdown", handler);
+    return () => document.removeEventListener("pointerdown", handler);
   }, []);
 
-  const mainLinks = [
-    { name: 'My plan', path: '/my-plan', icon: <Target /> },
-    { name: "DSA Sheets", path: "/dsa", icon: <Code /> },
-    { name: "Roadmaps", path: "/roadmaps", icon: <MapTrifold /> },
-    { name: "Role Analyzer", path: "/analyzer", icon: <Target /> },
-  ];
-
-  const exploreLinks = [
-    { name: "CS Notes", path: "/notes", icon: <BookOpenText />, desc: "OS, DBMS, Networks, OOPs & System Design" },
-    { name: "AI Projects", path: "/ai-projects", icon: <Cpu />, desc: "Project ideas for your resume" },
-    { name: "Behavioral Prep", path: "/behavioral", icon: <ChatCircle />, desc: "HR & soft skills questions" },
-    { name: "Resume Guide", path: "/resume", icon: <FileText />, desc: "Build an ATS-ready resume" },
-  ];
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const close = () => closeNavigation();
+    desktop.addEventListener('change', close);
+    return () => desktop.removeEventListener('change', close);
+  }, []);
 
   return (
-    <nav className={`fixed top-0 w-full z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${scrolled ? 'bg-canvas/80 border-ink/[0.08]' : 'bg-canvas/60 border-transparent'}`}>
+    <nav ref={navigationRef} aria-label="Main navigation" className={`fixed top-0 w-full z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${scrolled ? 'bg-canvas/80 border-ink/[0.08]' : 'bg-canvas/60 border-transparent'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
 
@@ -110,96 +118,27 @@ const Navbar = () => {
             </span>
           </NavLink>
 
-          {/* ── Desktop Nav ── */}
+          {/* The same group component renders desktop disclosures and mobile accordions. */}
           <div className="hidden xl:flex items-center gap-1" onPointerLeave={() => setHovered(null)}>
-            {mainLinks.map((link) => (
-              <NavLink
-                key={link.path}
-                to={link.path}
-                onPointerEnter={hoverIn(link.path)}
-                className={({ isActive }) =>
-                  `relative flex items-center px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-300 ${
-                    isActive ? "text-brand" : "text-fg-3 hover:text-fg"
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    {isActive && (
-                      <motion.div
-                        layoutId="navbarActiveIndicator"
-                        className="absolute inset-0 bg-brand/12 rounded-lg -z-10"
-                        transition={SPRING.smooth}
-                      />
-                    )}
-                    {!isActive && hoverPill(link.path)}
-                    <span>{link.name}</span>
-                  </>
-                )}
-              </NavLink>
+            <NavLink to="/my-plan" onPointerEnter={hoverIn("/my-plan")} className={({ isActive }) => `relative flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium transition-colors duration-300 ${isActive ? "text-brand" : "text-fg-3 hover:text-fg"}`}>
+              {({ isActive }) => <>
+                {isActive && <motion.span aria-hidden="true" layoutId={calm ? undefined : "navbarActiveIndicator"} className="absolute inset-0 -z-10 rounded-lg bg-brand/12" transition={SPRING.smooth} />}
+                {!isActive && hoverPill("/my-plan")}
+                My Plan
+              </>}
+            </NavLink>
+            {NAVIGATION_GROUPS.map(group => (
+              <NavigationGroup key={group.name} group={group} open={!mobileOpen && openGroup === group.name}
+                onToggle={() => toggleGroup(group.name)} onClose={() => setOpenGroup(null)}
+                onPointerEnter={hoverIn(group.name)} hoverHighlight={hoverPill(group.name)} />
             ))}
-
-            {/* Explore Dropdown */}
-            <div className="relative" ref={exploreRef} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setExploreOpen(false); }}>
-              <button
-                type="button"
-                aria-expanded={exploreOpen}
-                aria-controls="navbar-explore"
-                onClick={() => setExploreOpen(!exploreOpen)}
-                onPointerEnter={hoverIn("explore")}
-                className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-300 ${exploreOpen ? "text-fg bg-ink/[0.08]" : "text-fg-3 hover:text-fg"}`}
-              >
-                {!exploreOpen && hoverPill("explore")}
-                Explore
-                <motion.span animate={{ rotate: exploreOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
-                  <CaretDown className="text-xs" />
-                </motion.span>
-              </button>
-
-              <AnimatePresence>
-                {exploreOpen && (
-                  <motion.div
-                    id="navbar-explore"
-                    initial={{ opacity: 0, y: -6, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -6, scale: 0.96 }}
-                    transition={SPRING.smooth}
-                    style={{ transformOrigin: "top center" }}
-                    className="absolute top-[calc(100%+8px)] left-1/2 -translate-x-1/2 w-72 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto bg-card border border-ink/[0.1] rounded-2xl shadow-[0_20px_50px_color-mix(in_srgb,var(--shadow)_85%,transparent)] overflow-hidden backdrop-blur-2xl"
-                  >
-                    <div className="px-4 py-3 border-b border-ink/[0.06]">
-                      <p className="text-xs font-ui text-muted font-semibold uppercase tracking-wider">More Resources</p>
-                    </div>
-                    <div className="p-2 space-y-0.5">
-                      {exploreLinks.map((link) => (
-                        <NavLink
-                          key={link.path}
-                          to={link.path}
-                          onClick={() => setExploreOpen(false)}
-                          className={({ isActive }) =>
-                            `flex items-start gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group ${isActive ? "bg-brand/10 text-fg" : "hover:bg-ink/[0.04]"}`
-                          }
-                        >
-                          <div className="w-7 h-7 rounded-lg bg-ink/[0.05] border border-ink/[0.08] flex items-center justify-center text-muted group-hover:text-brand group-hover:bg-brand/10 transition-all flex-shrink-0 mt-0.5">
-                            {link.icon}
-                          </div>
-                          <div>
-                            <div className="text-sm font-medium text-fg-2 group-hover:text-fg transition-colors">{link.name}</div>
-                            <div className="text-xs text-muted">{link.desc}</div>
-                          </div>
-                        </NavLink>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
           </div>
 
           {/* ── Desktop CTA ── */}
           <div className="hidden xl:flex items-center gap-2">
             <SearchButton />
             <ThemeToggle />
+            {user && <NavLink to="/dashboard" className={({ isActive }) => `rounded-lg border border-ink/[0.1] px-3 py-2.5 text-sm ${isActive ? "text-brand" : "text-fg-3 hover:text-fg"}`}>Dashboard</NavLink>}
             {user ? (
               <div className="relative" ref={userRef} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setUserMenuOpen(false); }}>
                 <button
@@ -207,7 +146,7 @@ const Navbar = () => {
                   aria-label="Account navigation"
                   aria-expanded={userMenuOpen}
                   aria-controls="navbar-account"
-                  onClick={() => setUserMenuOpen(!userMenuOpen)}
+                  onClick={() => { setOpenGroup(null); setUserMenuOpen(!userMenuOpen); }}
                   className="flex items-center gap-2 px-3 py-2 rounded-lg bg-ink/[0.05] border border-ink/[0.08] text-sm text-fg-3 hover:text-fg hover:bg-ink/[0.08] hover:border-ink/[0.15] transition-all"
                 >
                   <div className="w-6 h-6 rounded-full bg-brand flex items-center justify-center overflow-hidden">
@@ -298,7 +237,7 @@ const Navbar = () => {
             aria-controls="navbar-mobile"
             aria-label="Toggle Navigation Menu"
             className="w-11 h-11 flex items-center justify-center rounded-xl text-fg-3 hover:text-fg hover:bg-ink/[0.06] transition-colors"
-            onClick={() => setMobileOpen(!mobileOpen)}
+            onClick={() => { setOpenGroup(null); setMobileOpen(!mobileOpen); }}
           >
             <AnimatePresence mode="wait">
               {mobileOpen ? (
@@ -325,21 +264,13 @@ const Navbar = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={SPRING.smooth}
-            className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-canvas/98 backdrop-blur-2xl border-t border-ink/[0.08]"
+            className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-canvas/98 backdrop-blur-2xl border-t border-ink/[0.08]"
           >
-            <div className="px-5 py-4 space-y-1">
-              {[...mainLinks, ...exploreLinks].map((link) => (
-                <NavLink
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-4 py-3 min-h-[44px] rounded-xl text-sm font-medium transition-all ${isActive ? "text-brand bg-brand/10" : "text-fg-3 hover:text-fg hover:bg-ink/[0.04]"}`
-                  }
-                >
-                  <span className="text-base text-muted">{link.icon}</span>
-                  {link.name}
-                </NavLink>
+            <div className="px-5 py-4 space-y-1" onClick={event => { if (event.target.closest("a")) closeNavigation(); }}>
+              <NavLink to="/my-plan" onClick={closeNavigation} className={({ isActive }) => `flex min-h-11 items-center rounded-lg px-3 text-sm font-medium ${isActive ? "bg-brand/10 text-brand" : "text-fg-3"}`}>My Plan</NavLink>
+              {NAVIGATION_GROUPS.map(group => (
+                <NavigationGroup key={group.name} group={group} mobile open={mobileOpen && openGroup === group.name}
+                  onToggle={() => toggleGroup(group.name)} onClose={() => setOpenGroup(null)} />
               ))}
               <div className="pt-3 pb-1 border-t border-ink/[0.06] mt-2">
                 {user ? (

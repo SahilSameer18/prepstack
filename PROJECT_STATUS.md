@@ -1,8 +1,10 @@
 # PrepStack project status
 
-## Navigation phase 1 — documentation only
+## Navigation phases 2 and 3 — implemented locally
 
-25 December 2026: owner started the four-phase navigation update. The [final destination map](docs/refinement-plans/GLOBAL_NAVIGATION_ONBOARDING_DASHBOARD_FIX.md#navigation-phase-1--final-map) covers all current, preview and upcoming core modules, preserves existing URLs/access and distinguishes SQL/LLD teaching from their exercises. N1 is documented and source-checked; N2 navbar/mobile implementation has not started. [Current execution](BUILD_CHECKLIST.md#current-execution) owns the sequence. No app, route, curriculum, database or deployment changed. Earlier screen proposals remain unapproved; learner validation and publication remain pending.
+26 December 2026: implemented the owner-approved navigation map and visual proposal. Desktop disclosures and mobile accordions share the existing destination registry: My Plan, DSA, Learn, Practice and Career. Dashboard is directly reachable when signed in. Local Thinking Preview is discoverable in the header, footer and local search; production keeps it as Upcoming text without a link. Other Upcoming modules remain non-interactive descriptions. Project Ideas retains `/ai-projects` and its old search alias. Existing protected-route/login return handling is verified without changing access policy.
+
+The existing sliding hover/active highlights, spring dropdown movement, menu icons, search pill, theme and account controls are preserved. Removed the added nested mobile height spring and hidden duplicate panel animation; desktop opacity reaches full visibility in 120ms while retaining the original spring movement. [Focused verification](TESTING.md#navigation-phases-2-and-3--26-december-2026): seven Chrome journeys at 320/390/768/1024/1366/1440 widths, eleven selected logic tests, changed-file lint and production application compilation. Dark/light desktop and dark mobile screenshots were inspected. No full server/client suite, seed, paid provider call or deployment. Final owner review, physical-device/cross-browser and deployed checks remain pending; broad teaching samples and onboarding/dashboard redesign remain unapproved. [Current execution](BUILD_CHECKLIST.md#current-execution) owns the next decision.
 
 ## Current documentation and approval checkpoint
 
