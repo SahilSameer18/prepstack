@@ -1,5 +1,6 @@
 import { CaretDown } from '@phosphor-icons/react';
 import { topicDefinitions } from './roadmapPreview';
+import TopicActivity from './TopicActivity';
 
 // A disclosure is reading/navigation only. Avoid checkmarks that look like saved completion.
 export default function TopicGroups({ milestone, selectedGroup, glossary, onToggle, compact = false }) {
@@ -43,7 +44,7 @@ export default function TopicGroups({ milestone, selectedGroup, glossary, onTogg
                   {definitions.map(([term, meaning]) => <div key={term}><dt className="font-semibold text-fg">{term}</dt><dd className="mt-0.5 text-fg-3">{meaning}</dd></div>)}
                 </dl>
               )}
-              {!compact && <p className="mt-5 text-sm leading-relaxed text-muted">Learning links and practice for this group are being reviewed. Milestone resources and checks are listed below.</p>}
+              <TopicActivity activity={group.activity} />
             </div>
           </div>
         );

@@ -6,15 +6,59 @@ import { fileURLToPath } from 'node:url';
 import preview from '../../data/roadmapPreview.json';
 import curriculum from '../../../../docs/content/roadmap-curriculum.json';
 import baseline from '../../../../docs/content/checks/roadmap-phase80-baseline.json';
+import activities from '../../../../docs/content/roadmap-activities.json';
 import { allPages } from '../../seo/pages';
 import { previewFragment, resolvePreviewSelection, topicDefinitions } from './roadmapPreview';
 
 const require = createRequire(import.meta.url);
 const { render, target } = require('../../../../server/scripts/export-roadmap-preview.cjs');
 const { validate } = require('../../../../docs/content/checks/roadmap-phase81-check.cjs');
+const { validateActivities } = require('../../../../docs/content/checks/roadmap-activities-check.cjs');
 const frontend = preview.paths.find(path => path.slug === 'frontend');
 
 describe('unpublished roadmap presentation', () => {
+  it('exports all 272 authored group activities and 44 candidate projects without changing identities', () => {
+    expect(validateActivities(activities, curriculum)).toMatchObject({ paths: 16, groups: 272, candidateProjects: 44 });
+    for (const path of preview.paths) {
+      for (const step of path.milestones) {
+        for (const group of step.groups) {
+          expect(group.activity).toEqual(activities.paths[path.slug][`${step.id}/${group.id}`]);
+        }
+        if (path.candidate) expect(step.project).toEqual(activities.candidateProjects[path.slug][step.id]);
+      }
+    }
+  });
+
+  it('rejects unsafe links, missing coverage and false publication/progress claims', () => {
+    for (const mutate of [
+      copy => { copy.paths.frontend['javascript-core/functions-and-scope'].learn.href = 'javascript:alert(1)'; },
+      copy => { delete copy.paths.frontend['javascript-core/functions-and-scope']; },
+      copy => { copy.review.publication = 'published'; },
+      copy => { copy.review.progressWrites = true; },
+      copy => { copy.candidateProjects['data-engineering']['de-01'].estimate = 1; },
+      copy => { copy.candidateProjects['forward-deployed-engineering']['fde-04'].deliverables.push('Optional AI is now required'); },
+    ]) {
+      const copy = structuredClone(activities);
+      mutate(copy);
+      expect(() => validateActivities(copy, curriculum)).toThrow();
+    }
+  });
+
+  it('keeps self-checks ungraded, corrections explicit and FDE AI optional', () => {
+    expect(Object.keys(activities.clarifications)).toHaveLength(6);
+    expect(activities.clarifications['dsa/dynamic-programming']).toMatch(/number of ways/);
+    for (const group of preview.paths.flatMap(path => path.milestones.flatMap(step => step.groups))) {
+      expect(group.activity.evaluation).toBe('manual-self-check');
+      expect(group.activity).not.toHaveProperty('score');
+      expect(group.activity).not.toHaveProperty('doneAt');
+    }
+    const step = preview.paths.find(path => path.slug === 'forward-deployed-engineering').milestones.find(step => step.id === 'fde-04');
+    expect(step.groups.find(group => group.id === 'ai-workflow').depth).toBe('optional');
+    expect(step.project.brief).toMatch(/conventional.*optional/);
+    expect(step.project.optionalDeliverables).toHaveLength(1);
+    expect(step.project.deliverables.join(' ')).not.toMatch(/retrieval|structured output/i);
+  });
+
   it('matches its checked draft export without introducing progress or evidence fields', () => {
     validate(curriculum);
     expect(fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n')).toBe(render());

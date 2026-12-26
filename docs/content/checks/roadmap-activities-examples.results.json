@@ -1,0 +1,8 @@
+{
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "activitySha256": "30917b6e651eed7c66d423cc63057b21aacc75ec8e11db2c886d7fee9aea6455",
+  "runtime": "Python standard library and SQLite; synthetic fixtures; no external services",
+  "scope": "Representative contract checks only; not all 272 activities or 44 projects executed"
+}

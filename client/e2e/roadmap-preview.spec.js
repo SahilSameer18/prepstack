@@ -43,7 +43,7 @@ for (const [theme, width] of [['dark', 1440], ['light', 1440], ['dark', 390]]) {
 test('catalogue exposes exactly the nine current paths without competing previews', async ({ page }) => {
   await page.goto('/roadmaps');
   await expect(page.getByRole('heading', { name: 'Choose what you want to build.' })).toBeVisible();
-  await expect(page.locator('main a[href^="/roadmaps/"]')).toHaveCount(9);
+  await expect(page.locator('main a[href^="/roadmaps/"]:not([href="/roadmaps/preview"])')).toHaveCount(9);
   await expect(page.getByText('Browse roadmap previews')).toHaveCount(0);
   await page.getByRole('link', { name: /Frontend Development.*Explore roadmap/ }).click();
   await expect(page.getByRole('heading', { name: 'Internet & Web Fundamentals', exact: true })).toBeVisible();
@@ -113,9 +113,10 @@ test('mobile milestone picker and touch toggles stay in place after scrolling', 
   await context.close();
 });
 
-test('all 16 previews retain explicit candidate status and FDE AI is optional', async ({ page }) => {
-  await page.goto('/roadmaps/preview');
-  await expect(page.locator('main a[href^="/roadmaps/preview/"]')).toHaveCount(16);
+test('seven new path previews retain explicit candidate status and FDE AI is optional', async ({ page }) => {
+  await page.goto('/roadmaps');
+  await page.getByRole('link', { name: 'Review new roadmaps', exact: true }).click();
+  await expect(page.locator('main a[href^="/roadmaps/preview/"]')).toHaveCount(7);
   await expect(page).toHaveTitle('Roadmap topic preview | PrepStack');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
@@ -128,33 +129,63 @@ test('all 16 previews retain explicit candidate status and FDE AI is optional', 
   await page.getByRole('button', { name: /^Conventional integration/ }).click();
   await expect(page.getByText('Workflow rules', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Conventional integration/ })).not.toContainText('Optional');
+  const requiredChecks = page.getByRole('heading', { name: 'Check your understanding', exact: true }).locator('..');
+  await expect(requiredChecks).not.toContainText('Evaluate support and abstention');
+  await page.getByText('Optional extension', { exact: true }).click();
+  await expect(page.getByRole('region', { name: 'Milestone resources and checks' }).getByText('Evaluate support and abstention; keep the conventional workflow usable.', { exact: true })).toBeVisible();
 });
 
-test('all nine paths and 83 existing steps retain content and working topics', async ({ page }, testInfo) => {
-  test.setTimeout(180000);
+test('all 16 paths, 127 steps and 272 activities render with working reading links', async ({ page }, testInfo) => {
+  test.setTimeout(300000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('prepstack-theme', 'dark'));
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   let visited = 0;
-  for (const [index, path] of paths.filter(path => !path.candidate).entries()) {
+  let activities = 0;
+  for (const [index, path] of paths.entries()) {
     await page.setViewportSize({ width: index % 2 ? 390 : 1440, height: 900 });
     for (const milestone of path.milestones) {
-      await page.goto(`/roadmaps/${path.slug}#${milestone.id}`);
+      await page.goto(`/roadmaps/${path.candidate ? 'preview/' : ''}${path.slug}#${milestone.id}`);
       await expect(page.getByRole('heading', { name: milestone.title, exact: true, level: 2 })).toBeVisible();
-      const first = page.locator('button[aria-controls]').filter({ hasText: milestone.groups[0].title }).first();
-      await first.click();
-      await expect(first).toHaveAttribute('aria-expanded', 'true');
+      for (const group of milestone.groups) {
+        const button = page.locator(`[id="${milestone.id}/${group.id}"]`);
+        await button.click();
+        await expect(button).toHaveAttribute('aria-expanded', 'true');
+        const panel = page.locator(`[id="${milestone.id}/${group.id}-content"]`);
+        await expect(panel.getByText(group.activity.practice, { exact: true })).toBeVisible();
+        await expect(panel.getByText(group.activity.check, { exact: true })).toBeVisible();
+        await expect(panel.locator('a').filter({ hasText: group.activity.learn.label })).toHaveAttribute('href', group.activity.learn.href);
+        activities++;
+      }
+      if (path.candidate) await expect(page.getByText(milestone.project.brief, { exact: true })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       visited++;
     }
   }
-  expect(visited).toBe(83);
+  expect(visited).toBe(127);
+  expect(activities).toBe(272);
   expect(errors).toEqual([]);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.goto('/roadmaps/preview/forward-deployed-engineering#fde-04/ai-workflow');
   await expect(page.getByText('Before this group: AI application foundations.', { exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('fde-dark.png'), fullPage: true });
+});
+
+test('six teaching corrections appear without changing original saved curriculum sources', async ({ page }) => {
+  for (const [path, step, expected] of [
+    ['frontend', 'react-advanced', /synchronize with external systems/],
+    ['backend', 'authentication-security', /OpenID Connect adds an identity layer/],
+    ['fullstack', 'full-stack-authentication', /SameSite limits/],
+    ['data-analytics', 'statistics-probability', /not the probability that the null is true/],
+    ['dsa', 'dynamic-programming', /number of ways/],
+    ['dsa', 'sorting-binary-search', /follow-ups need recursion/],
+  ]) {
+    await page.goto(`/roadmaps/${path}#${step}`);
+    await expect(page.getByRole('complementary', { name: 'Important distinction' })).toContainText(expected);
+    await page.getByText('Step overview', { exact: true }).click();
+    await expect(page.getByText(/if nothing was going on|stops other sites from sending your cookie|best answer is built from best answers/)).toHaveCount(0);
+  }
 });
 
 test('legacy links, unknown fragments, unknown candidates and reduced motion are safe', async ({ page }) => {

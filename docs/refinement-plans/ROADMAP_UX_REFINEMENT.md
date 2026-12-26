@@ -8,7 +8,7 @@ Preserve the sixteen phases, existing functionality, content depth, IDs and hist
 
 **Placement:** remaining authoring in 8.3, compatible integration in 8.4 and verification in 8.5; no extra numbered phase
 **Scope:** Roadmap module, with integration boundaries for My Plan and Knowledge
-**Status:** Owner approved the visual concept and delivery phase 2 on 26 December 2026. Catalogue/navigation implementation is technically complete locally; delivery phases 3–4, actual-screen acceptance and publication remain pending. [Verification](../../TESTING.md#roadmaps-delivery-phase-2--26-december-2026).
+**Status:** Owner approved the concept and delivery phases 2–3 on 26 December 2026. Catalogue/navigation and all-path local activity authoring are implemented. Delivery 4 integration/release preparation, actual-screen acceptance, full specialist project execution/review and publication remain pending. [Current verification](../../TESTING.md#roadmaps-delivery-phase-3--26-december-2026).
 
 ## 1. Product philosophy
 
@@ -218,6 +218,8 @@ Fold remaining corrections into 8.3/8.4/8.5. Preserve the technically verified 8
 Make PrepStack powerful underneath and simple on the surface. Do not add a view, button, tab or workflow merely because it is technically possible. Every visible element must help the learner understand, act or progress. When two elements serve the same purpose, consolidate them. When a feature is advanced, reveal it only when it becomes useful.
 
 ## Four delivery phases — owner review sequence
+
+**Current update:** delivery 3 local authoring/reader integration is complete: 272 activities, 44 candidate project briefs, six teaching corrections and seven discoverable DEV candidates. Original roadmap/planner/Knowledge sources remain unchanged. Scope is authored guidance and representative checks, not execution of all specialist projects. Delivery 4 is the next approval decision. The initial approval sequence below is retained as history.
 
 These are delivery batches over the existing Phase 8/8A plan, not a renumbering of completed 8.0–8.2 work or a replacement master roadmap. The owner approved [this concept](roadmap-approved-design.png) and authorised delivery phase 2. Phases 1–2 are now complete locally; BUILD_CHECKLIST.md remains the execution authority for further work.
 

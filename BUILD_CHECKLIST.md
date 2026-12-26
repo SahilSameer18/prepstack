@@ -2,6 +2,16 @@
 
 ## Current execution
 
+### Roadmaps — delivery phase 3 local authoring complete
+
+26 December 2026: owner authorised delivery 3. All **16 local paths / 127 milestones / 272 group activities** now have source-attributed reading, original manual practice and self-checks; **44 candidate milestone project briefs** have deliverables, checks, rubric and free/local tool policy. All seven candidates are reachable through **Review new roadmaps** in DEV. FDE AI and its project checks stay optional. Six teaching clarifications/corrected overview entries are local only. No publication, new planner goals or saved-progress change.
+
+- [x] Author and wire the existing nine paths and candidate batches C–F; validate complete identities/resources and required versus optional work.
+- [x] Check all 127 steps/272 activities in the browser; preserve original source/snapshots, dates, IDs, estimates and the published corpus. [Evidence](TESTING.md#roadmaps-delivery-phase-3--26-december-2026).
+- [ ] **Next approval: delivery 4 integration/release preparation.** Tool-specific project execution, independent/specialist review, actual learner/device validation and publication remain separate. Original 8.3 release checks and 8.4–8.5/8A are not silently marked complete. Notes stays on hold.
+
+The delivery-2 checkpoint below is historical. The current owner decision is delivery 4; no paid API, seed, dependency or live service change occurred.
+
 ### Roadmaps — delivery phase 2 complete locally
 
 26 December 2026: the owner approved the [design concept](docs/refinement-plans/roadmap-approved-design.png) and authorised delivery phase 2. The [four delivery phases](docs/refinement-plans/ROADMAP_UX_REFINEMENT.md#four-delivery-phases--owner-review-sequence) sit over the original 8.0–8.5/8A scope; they do not renumber it.

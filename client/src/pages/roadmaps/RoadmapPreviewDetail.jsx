@@ -82,6 +82,7 @@ export default function RoadmapPreviewDetail() {
           <p className="mb-2 text-sm text-muted">Milestone {roadmap.milestones.indexOf(milestone) + 1} of {roadmap.milestones.length}{milestone.depth === 'optional' ? ' · Optional' : ' · Required'}</p>
           <h2 id={milestone.id} tabIndex={-1} className="scroll-mt-24 font-display text-3xl font-semibold tracking-tight text-fg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">{milestone.title}</h2>
           <p className="mt-3 text-base leading-relaxed text-fg-3">{milestone.goal}</p>
+          {milestone.clarification && <aside aria-label="Important distinction" className="mt-5 rounded-lg border-l-2 border-brand bg-brand/5 px-4 py-3 text-sm leading-relaxed text-fg-3">{milestone.clarification}</aside>}
           {milestone.prerequisites.length > 0 && (
             <div className="mt-5">
               <h3 className="text-sm font-semibold text-fg">Know this first</h3>

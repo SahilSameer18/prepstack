@@ -36,6 +36,7 @@ export default function Roadmap() {
             );
           })}
         </div>
+        {import.meta.env.DEV && <aside className="mt-8 border-t border-ink/15 pt-5 text-sm leading-relaxed text-muted">Seven additional paths now have local reading, practice and project drafts. <Link to="/roadmaps/preview" className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand">Review new roadmaps <ArrowRight aria-hidden="true" /></Link> They are not published or available as study-plan goals.</aside>}
       </div>
     </div>
   );

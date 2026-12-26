@@ -110900,11 +110900,11 @@
     "limits": "Curriculum design/source scopes and synthetic structural tests only; exact per-group resource/exercise/rubric execution is 8.3 work. Current runtime wording corrections remain explicitly assigned to 8.3."
   },
   "roadmapPresentation": {
-    "phase": "8.2",
-    "status": "local-preview-verified",
-    "sourceNotes": "docs/content/source-notes/roadmap-phase82.md",
+    "phase": "8.3-local-authoring",
+    "status": "local-preview-activities-verified",
+    "sourceNotes": "docs/content/source-notes/roadmap-phase81.md",
     "projection": "client/src/data/roadmapPreview.json",
-    "projectionHash": "65988c7f3159c526e2b3ace7e06b545ec2f32caf78b7c490559de7b479cca495",
+    "projectionHash": "912e1de404929fe334132784881a6a6d434daf244d43da372460b27d49b5f5b0",
     "paths": 16,
     "milestones": 127,
     "topicGroups": 272,
@@ -110915,6 +110915,42 @@
     "checks": {
       "independentReview": "pending",
       "release": "hold"
-    }
+    },
+    "phase82ProjectionHash": "65988c7f3159c526e2b3ace7e06b545ec2f32caf78b7c490559de7b479cca495"
+  },
+  "roadmapActivities": {
+    "phase": "Roadmaps delivery 3 / original 8.3 authoring",
+    "status": "authored-and-wired-locally-not-published",
+    "source": "docs/content/roadmap-activities.json",
+    "sha256": "30917b6e651eed7c66d423cc63057b21aacc75ec8e11db2c886d7fee9aea6455",
+    "projection": "client/src/data/roadmapPreview.json",
+    "sourceNotes": "docs/content/source-notes/roadmap-phase81.md",
+    "expansionResearch": "docs/content/source-notes/roadmap-expansion-phase81.md",
+    "paths": 16,
+    "existingPaths": 9,
+    "candidatePaths": 7,
+    "milestones": 127,
+    "groupActivities": 272,
+    "candidateProjectBriefs": 44,
+    "corrections": 6,
+    "sourceRecords": 81,
+    "technicalCompletion": "Authored mappings, schema/export/UI checks and representative local examples; not every tool-specific project executed.",
+    "checks": {
+      "client": 269,
+      "serverLinksAndCatalog": 19,
+      "browserCases": 16,
+      "browserMilestones": 127,
+      "browserActivities": 272,
+      "representativePythonSqlite": 10,
+      "rejectedStructuralMutations": 7
+    },
+    "contentReview": "Source scopes recorded; technical self-check. Full chapter/tool execution and specialist independent review not claimed.",
+    "independentReview": "pending",
+    "learnerExperienceValidation": "pending",
+    "publication": "hold",
+    "runtime": "Development preview only; existing production topics and planner catalogs unchanged.",
+    "progressMigration": false,
+    "plannerGoalExpansion": false,
+    "knowledgePublication": false
   }
 }

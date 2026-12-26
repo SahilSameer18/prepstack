@@ -1,5 +1,25 @@
 # Phase 8.1 — research and curriculum structure
 
+## Delivery 3 authoring update — 26 December 2026
+
+The historical research and draft counts below are retained. [Authored activity data](../roadmap-activities.json) now supplies **272 group reading/practice/self-check entries across 16 paths / 127 milestones**, **44 candidate milestone project briefs**, required/optional project boundaries and six explicit teaching clarifications/corrected local overviews. This is local authoring and UI integration, not a claim that every project was executed or that the curriculum is published. Existing nine-path data, IDs, estimates, resource/project bodies and saved-plan authority remain unchanged; corrected overview wording is in the DEV overlay only. Phase 4 must reconcile release projections before publication.
+
+Source records in the activity data contain **81 attributed entries** reused from the earlier research and fresh 26 December checks. They record actual access scope, including indexes versus full sections, redirects and tool/version limits. Fresh reads covered MDN's JavaScript/function/HTML/layout learning structure, React external-system Effects, Node event-loop navigation, Express error handling, MongoDB modeling, Kotlin/Android state/layout guidance, Python/pandas, PostgreSQL tutorials, TypeScript, Next.js, Docker, Git/GitHub, Maven/JUnit, Spring Security, LibreOffice pivots, Matplotlib/PyTorch entry guides, OWASP upload controls and the [expanded specialist references](roadmap-expansion-phase81.md). Links are not copied lessons or evidence that every linked chapter was read. New exercises and project briefs are PrepStack-authored; they are not copied vendor exercises.
+
+Additional precise references checked after the expansion review:
+
+| Source | Scope and limit |
+| --- | --- |
+| [Microsoft Learn: fact tables](https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-fact-tables) | Visible measures, dimension-key and grain explanations despite an authorization banner. Concepts only; use local tables. Fabric is not required. |
+| [Microsoft Learn: incremental loading](https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-overview) | Visible watermark/change-tracking overview despite an authorization banner. Azure implementation is not assigned; local fixtures are the core. |
+| [Airflow backfill](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html) | Reprocessing past logical dates and dry-run/concurrency scope. Optional tool, no DAG or destructive tutorial reset run. |
+| [Google ML monitoring](https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring) | Input/feature validation, serving skew and real-world outcomes. No model-training or monitoring deployment claimed. |
+| [NIST CSF](https://www.nist.gov/cyberframework) | Risk-management framework and quick-start entry points; not a professional qualification. |
+
+Corrections are now explicit in the local reader: Effects synchronize external systems; OAuth/OpenID Connect/token purposes differ; SameSite is not a complete CSRF/access policy; statistical inference needs a stated model and assumptions; DP includes counting/feasibility; recursive sorting/heapsort follow their prerequisites. Legacy source text and saved snapshots have not been silently migrated. Independent review and release remain held.
+
+The [read-only validator](../checks/roadmap-activities-check.cjs) checks complete identities, source attribution, safe reading links, manual/ungraded status, required versus optional deliverables, 44 projects, six corrections and seven rejected corruptions. [Representative examples](../checks/roadmap-activities-examples.py) run ten Python/SQLite checks; [versioned results](../checks/roadmap-activities-examples.results.json) explicitly do not certify all projects or toolchains. No Java examples, paid API, cloud provisioning, new scheduler, progress store or production Knowledge ingestion was added. [Current test evidence](../../../TESTING.md#roadmaps-delivery-phase-3--26-december-2026) distinguishes automated rendering/compatibility from content/human/publication review.
+
 Research access: **24 December 2026 (UTC)**. Local research and structural self-check complete for nine existing roadmaps and seven expansion candidates. No revised roadmap screens, new live routes, full courses, exercises, planner goals, progress migration or Knowledge publication are claimed. Independent review and approved publication remain pending. [Scope and batches](../../../direction/module/ROADMAP_MODULE.md#delivery-batches).
 
 ## Deliverables and authority

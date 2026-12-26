@@ -551,6 +551,8 @@ takeUforward marks each problem basic, core or pro. 108 A2Z and 69 SDE problems 
 
 ## My Plan optional learning checks — 23 Nov 2026
 
+Roadmaps delivery 3, 26 December 2026: the separate [roadmap activity source registry](roadmap-activities.json) records 81 source IDs, URLs, access dates and actual reading scopes for 272 local reading/practice mappings and 44 candidate project briefs. [Existing-path research and limits](source-notes/roadmap-phase81.md#delivery-3-authoring-update--26-december-2026) and [specialist source checks](source-notes/roadmap-expansion-phase81.md) explain reuse, redirects, restricted pages, versions and representative execution. All exercises are original manual practice; references are linked rather than copied. Index reads are not full-course verification, and local authoring is not independent review or publication. No roadmap source body, planner catalogue or published Knowledge content changed.
+
 | Product instruction | Primary source read | What comes from it | What remains our design |
 |---|---|---|---|
 | Foundation function exercise | [MDN JavaScript Guide: Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions), read 23 Nov 2026 | Functions take inputs and return/use results; the page is the linked language reference | The language-neutral occurrence-counting exercise, edge-case prompts, manual outcome choices and repair variant are original practice instructions. The exercise can be written in the learner's preferred language; MDN is a JavaScript reference, not a multi-language lesson. |

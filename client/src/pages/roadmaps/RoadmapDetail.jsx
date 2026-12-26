@@ -22,10 +22,15 @@ export default function RoadmapDetail() {
   const roadmap = roadmaps.find(path => path.slug === slug) || (/^\d+$/.test(slug) ? roadmaps[Number(slug)] : null);
   const draft = draftPaths.find(path => path.slug === roadmap?.slug);
   // Original steps remain authoritative for order, links and learning content.
-  const selection = roadmap && resolvePreviewSelection({ milestones: roadmap.steps.map(step => ({
-    ...step,
-    groups: draft?.milestones.find(item => item.id === step.id)?.groups || [],
-  })) }, hash);
+  const selection = roadmap && resolvePreviewSelection({ milestones: roadmap.steps.map(step => {
+    const authored = draft?.milestones.find(item => item.id === step.id);
+    return {
+      ...step,
+      topics: step.topics?.map((topic, index) => authored?.topicCorrections?.[index] || topic),
+      groups: authored?.groups || [],
+      clarification: authored?.clarification,
+    };
+  }) }, hash);
   const step = selection?.milestone;
   const group = selection?.group;
   const stepId = step?.id;
@@ -59,6 +64,17 @@ export default function RoadmapDetail() {
           <h1 className="sr-only font-display text-3xl font-bold tracking-[-0.035em] text-fg lg:not-sr-only lg:text-5xl">{roadmap.title}</h1>
           <p className="mt-3 hidden max-w-3xl text-base leading-relaxed text-fg-3 lg:block">{roadmap.desc}</p>
           <p className="mt-3 hidden text-sm leading-relaxed text-muted lg:block">{roadmap.steps.length} steps · {roadmap.level} · {roadmap.duration}</p>
+          {draft && (
+            <details className="mt-4 max-w-3xl text-sm leading-relaxed text-fg-3">
+              <summary className="min-h-11 cursor-pointer py-3 font-semibold text-fg">Before you begin</summary>
+              <p className="mb-3 text-muted">Review the foundations you need. You do not have to complete every related roadmap.</p>
+              <dl className="space-y-3">
+                {draft.entryRequirements.map(entry => <div key={entry.title}><dt className="font-semibold">{entry.title}</dt><dd className="mt-1">{entry.bridge}</dd></div>)}
+              </dl>
+              <p className="mb-2 mt-4 font-semibold text-fg">Optional depth</p>
+              <ul className="list-disc space-y-2 pl-5">{draft.optionalDepth.map(item => <li key={item}>{item}</li>)}</ul>
+            </details>
+          )}
         </Reveal>
         <div className="mt-7 border-t border-ink/15 pt-7 lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-9 xl:gap-12">
           <RoadmapSteps steps={roadmap.steps} selected={step} onFollow={follow} />
@@ -66,6 +82,7 @@ export default function RoadmapDetail() {
             <h2 id={step.id} tabIndex={-1} className="scroll-mt-28 font-display text-2xl font-semibold tracking-tight text-fg outline-none sm:text-3xl"><span aria-hidden="true" className="mr-2 text-muted">{String(index + 1).padStart(2, '0')} /</span>{step.title}</h2>
             <p className="mt-3 text-base leading-relaxed text-fg-3">{step.goal || step.desc}</p>
             {step.time && <p className="mt-3 text-sm text-muted">Estimated study time: {step.time}</p>}
+            {step.clarification && <aside aria-label="Important distinction" className="mt-5 rounded-lg border-l-2 border-brand bg-brand/5 px-4 py-3 text-sm leading-relaxed text-fg-3">{step.clarification}</aside>}
             <h3 className="mb-3 mt-7 text-lg font-semibold text-fg">Topics in this step</h3>
             {step.groups.length > 0 ? (
               <TopicGroups compact milestone={step} selectedGroup={group} glossary={glossary} onToggle={id => {

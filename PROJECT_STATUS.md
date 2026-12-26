@@ -1,5 +1,11 @@
 # PrepStack project status
 
+## Roadmaps — delivery phase 3 local authoring and reader integration
+
+26 December 2026: added 272 source-attributed reading/practice/self-check entries across 16 local paths / 127 milestones and 44 candidate project briefs with required/optional deliverables, manual checks, rubric and free/local tool policy. Seven candidates are discoverable through **Review new roadmaps** in DEV; their directory no longer duplicates the nine current paths. FDE AI stays optional. Six local clarifications/corrected overviews address Effects, identity/token/cookie distinctions, statistics, DP and sorting prerequisites. Existing nine-path source data, 83 IDs, estimates, resources, saved plans, scheduler and published Knowledge sources are unchanged. Drafts/corrections remain excluded from production; no new planner goals or completion writes.
+
+[Verification](TESTING.md#roadmaps-delivery-phase-3--26-december-2026): 269 client tests, 19 server link/catalog checks, 16 distinct browser cases (127 milestones / 272 activities), nine plan-compatibility scenarios, ten representative Python/SQLite checks, seven rejected structural mutations, lint/build/SEO, governance and production isolation. Source registry: 81 records with explicit access scope, not certification of every linked chapter or toolchain. Full specialist project execution, independent/learner/real-device review and publication remain pending. Delivery 4 is next when authorised; 8A remains separate. No provider, Atlas seed, embedding or dependency change.
+
 ## Roadmaps — delivery phase 2 complete locally
 
 26 December 2026: implemented the owner-approved catalogue/detail/mobile direction. Nine existing paths use two-column desktop cards, one numbered step sidebar and selected content, compact topic disclosures and an inline mobile All steps control. Existing current-path preview links redirect to canonical paths in development; candidate review stays isolated. Original data and all 83 step IDs, topic summaries, resources, practice/checkpoint/project bodies, numeric links and scheduling/progress sources are unchanged. The shared navbar/theme/Reveal motion is retained. Original topics remain available under Step overview when local draft groups are shown.
