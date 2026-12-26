@@ -2,6 +2,17 @@
 
 ## Current execution
 
+### Navigation update — phase 1 of 4
+
+Owner started navigation phase 1 on 25 December 2026. This is the active **documentation-only** slice; the broader teaching/screen approval gate below remains pending. These four navigation phases do not renumber the sixteen master phases.
+
+- [x] **N1 — Navigation map:** inspect existing route/access definitions and finalise the [single destination map](docs/refinement-plans/GLOBAL_NAVIGATION_ONBOARDING_DASHBOARD_FIX.md#navigation-phase-1--final-map). DSA groups Thinking/Sheets; Learn groups Notes/Roadmaps and upcoming SQL, LLD & Machine Coding, JS/TS and Backend Engineering; Practice groups upcoming DebugLab/Interview Simulations; Career retains its four existing tools. Keep Dashboard directly reachable when signed in.
+- [ ] **N2 — Desktop/mobile navigation:** implement the final map, local Thinking Preview entry, descriptive Upcoming sections, correct active states and reliable dropdown behaviour. Preserve route guards, production gates, theme and existing URLs. No onboarding/dashboard/content redesign.
+- [ ] **N3 — Consistent entry points:** align existing footer/local search destinations and auth return behaviour. Upcoming tools must not become working search results or dead links. Preserve legal/contact links; no new personal-data integration or AI call.
+- [ ] **N4 — Focused verification:** check the affected navigation tests, desktop/mobile entry paths, keyboard/focus, active states, signed-in/out access and production preview isolation. No full server suite or unrelated full-project testing for this navigation slice. Record results and review the actual UI before release.
+
+**Availability decision:** use one Upcoming heading per applicable menu, without launch links or invented future URLs. DSA Thinking is a working Preview locally and an Upcoming text entry in production until approved publication. SQL and LLD include explanatory teaching material and exercises; they belong under Learn, with practice reached inside each module. No duplicate module homes.
+
 ### Documentation consolidation and next approval
 
 This section is the sole execution checklist. Other plan checklists describe acceptance/scope; they do not authorise parallel work. Documentation consolidation was approved on 25 December 2026. Product code, curriculum rollout, seeding and publication are not authorised by that approval.

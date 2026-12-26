@@ -1,5 +1,9 @@
 # Handoff: how to continue PrepStack with a different AI agent
 
+## Active navigation checkpoint
+
+25 December 2026: navigation phase 1 is documentation-only and complete. Use the [final map](refinement-plans/GLOBAL_NAVIGATION_ONBOARDING_DASHBOARD_FIX.md#navigation-phase-1--final-map) and [N1–N4 execution checklist](../BUILD_CHECKLIST.md#current-execution). N2 desktop/mobile implementation is next when requested; no product code is changed by N1. Keep local Thinking Preview discoverable in the proposed map; production shows descriptive Upcoming text until release approval. SQL and LLD have teaching plus exercises under Learn. Do not start a Dashboard/onboarding redesign or apply the unapproved earlier screen proposals.
+
 ## Documentation consolidation checkpoint
 
 **Documentation consolidation, 25 December 2026:** the existing plans have been reconciled; no application code or curriculum has been changed. [Current execution](../BUILD_CHECKLIST.md#current-execution) is authoritative. [Educational standard, complete prose samples and screen proposals](refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) remain proposed and await owner approval. No Java examples/harnesses were added; existing Java-first curriculum is unchanged. Technical verification, content review, learner-experience validation and publication are tracked separately. Previous technical completions remain historical evidence, not comprehension/publication approval. Product implementation pauses at the screen/scope decision; preserve the 8.2 checkpoint and original phase dependencies.

@@ -1,5 +1,11 @@
 ## Phase 8.2 topic-group presentation
 
+## Navigation phase 1 — destination map, 25 December 2026
+
+Documentation-only map finalisation. Inspected `Navbar.jsx`, `Footer.jsx`, `destinations.js`, local route definitions and Phase 5/6 module scope. Recorded the canonical groups, exact existing routes, protected/public access, development-only Thinking availability and descriptive Upcoming entries. SQL and LLD retain explanations, worked material and exercises under Learn; they are not practice-only question banks. Future URLs are intentionally unassigned. No application code, routes, auth policy, data, UI or deployed feature availability changed.
+
+Verification: run `python docs/content/checks/refinement-docs-check.py` for local documentation links/anchors and authority checks, and `git diff --check` for patch whitespace. Compare route references with `client/src/app.routes.jsx`. No application, browser, server-suite, build or lint run is required for this documentation-only phase; no UI/accessibility/learner validation is claimed. Navigation N2–N4 remain pending in BUILD_CHECKLIST.md. No staging, commit, provider call, seed or deployment.
+
 ## Documentation consolidation — 25 December 2026
 
 Scope: reconcile existing direction/module/refinement documents, propose one execution queue in [BUILD_CHECKLIST.md](BUILD_CHECKLIST.md#current-execution), and prepare [learner-facing prose/screens](docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals). No client/server application source, curriculum source, Java examples/harnesses, dependencies, database, provider configuration, deployed routes or learner records changed. No new master plan. Product implementation and publication remain pending owner approval. The twelve supplied companions retain historical research limits; their old test claims were not independently rerun here.

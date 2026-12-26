@@ -1,5 +1,9 @@
 # PrepStack project status
 
+## Navigation phase 1 — documentation only
+
+25 December 2026: owner started the four-phase navigation update. The [final destination map](docs/refinement-plans/GLOBAL_NAVIGATION_ONBOARDING_DASHBOARD_FIX.md#navigation-phase-1--final-map) covers all current, preview and upcoming core modules, preserves existing URLs/access and distinguishes SQL/LLD teaching from their exercises. N1 is documented and source-checked; N2 navbar/mobile implementation has not started. [Current execution](BUILD_CHECKLIST.md#current-execution) owns the sequence. No app, route, curriculum, database or deployment changed. Earlier screen proposals remain unapproved; learner validation and publication remain pending.
+
 ## Current documentation and approval checkpoint
 
 **Documentation consolidation, 25 December 2026:** the existing plans have been reconciled; no application code or curriculum has been changed. [Current execution](BUILD_CHECKLIST.md#current-execution) is authoritative. [Educational standard, complete prose samples and screen proposals](docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) remain proposed and await owner approval. No Java examples/harnesses were added; existing Java-first curriculum is unchanged. Technical verification, content review, learner-experience validation and publication are tracked separately. Previous technical completions remain historical evidence, not comprehension/publication approval. Product implementation pauses at the screen/scope decision; preserve the 8.2 checkpoint and original phase dependencies.

@@ -6,10 +6,10 @@ Documentation consolidation approved by the owner, 25 December 2026. Product imp
 
 Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
 
-**Status:** Proposed corrective companion, 25 December 2026
+**Status:** Navigation phase 1 map finalised, 25 December 2026; navigation implementation and the broader onboarding/dashboard proposals remain pending
 **Baseline:** GitHub commit `ff3468552bb18aa31af689c638e8be3ad1c1fdd5`
 **Owner principle:** Make everything easy to understand. Nobody should feel confused or lost.
-**Execution:** Phase 9 navigation/content experience; Phase 10C search; Phase 10D dashboard; separately approved homepage/onboarding work. Small correctness repairs may be done earlier.
+**Execution:** current navigation update N1–N4 in BUILD_CHECKLIST.md; remaining shared content experience in Phase 9, retrieval in 10C and dashboard in 10D. Homepage/onboarding redesign remains separate.
 
 ## 1. Executive decision
 
@@ -74,40 +74,56 @@ These sources support design principles, not proof that the proposed four-catego
 
 ## 5. Target information architecture
 
-| Area | Learner question | Responsibility |
-|---|---|---|
-| My Plan | What should I do next? | Daily tasks, reviews, recovery, scheduling |
-| Learn | What should I understand? | Roadmaps, CS Notes, DSA Thinking and verified curricula |
-| Practice | Can I apply it? | DSA Sheets, verified exercises, DebugLab and simulations |
-| Career | How do I prepare for a role? | Role Analyzer, projects, behavioral and resume |
-| Search | Where is this concept? | Local destinations and verified Knowledge results |
-| Dashboard | Where do I stand? | Summary and links to authoritative next actions |
-| Account | How do I manage my account? | Profile, theme, security, sign out |
+### Navigation phase 1 — final map
+
+The owner started phase 1 of the four-part navigation update on 25 December 2026. This section owns the destination map. [Current execution](../../BUILD_CHECKLIST.md#current-execution) alone tracks implementation. These navigation phases are small delivery slices, not replacements for the sixteen master phases. The earlier Learn/Practice/Career-only arrangement is superseded by this map; current and future DSA destinations stay together.
+
+Desktop: **My Plan · DSA · Learn · Practice · Career · Search**, plus a direct **Dashboard** entry when signed in and **Account** (or existing sign-in controls). Mobile uses the same order and labels in the existing menu. The logo retains its Home destination. No new global sidebar or mobile bottom bar in this update.
+
+| Area | Destination | Short description | Existing route | Availability / access |
+|---|---|---|---|---|
+| My Plan | My Plan | Organise preparation around your available time | `/my-plan`; study at `/my-plan/study` | Public builder/preview; personal study requires sign-in |
+| DSA | DSA Thinking | Learn how to approach unfamiliar coding problems | `/dsa/thinking` | Local development: **Preview** link. Production: text under **Upcoming**, without a link, until publication is approved |
+| DSA | DSA Sheets | Find practice problems and track your progress | `/dsa` | Existing public reading route; saving progress requires sign-in |
+| Learn | CS Notes | Understand OS, DBMS, Networks, Java OOP and System Design | `/notes` | Existing public route |
+| Learn | Roadmaps | Find what to learn and in which order | `/roadmaps` | Existing public route; replacement previews remain local and clearly separate |
+| Learn | SQL | Learn SQL through explanations, worked queries and exercises | Not assigned | **Upcoming** |
+| Learn | LLD & Machine Coding | Learn design concepts, study cases and practise implementation | Not assigned | **Upcoming** |
+| Learn | JavaScript & TypeScript | Build language and development foundations | Not assigned | **Upcoming** |
+| Learn | Backend Engineering | Learn backend mechanisms and engineering decisions | Not assigned | **Upcoming**; distinguish this future curriculum from the existing Backend roadmap |
+| Practice | DebugLab | Practise finding and fixing bugs | Not assigned | **Upcoming** |
+| Practice | Interview Simulations | Rehearse interview scenarios | Not assigned | **Upcoming** |
+| Career | Role Analyzer | Compare a job description with your resume evidence | `/analyzer` | Existing protected route |
+| Career | Project Ideas | Find a worthwhile project and an approach to building it | `/ai-projects` | Existing protected route; blueprint upgrade remains later scope |
+| Career | Behavioral Prep | Prepare clear answers about your experiences | `/behavioral` | Existing public route |
+| Career | Resume Guide | Present your genuine experience clearly | `/resume` | Existing protected route; no access-policy change |
+| Dashboard | Dashboard | Return to your work and saved material | `/dashboard` | Direct entry when signed in; existing dashboard remains unchanged |
+| Account | Profile | Manage your profile and account | `/profile` | Existing protected route; preserve theme, security and sign-out controls |
+| Search | Search | Find available modules and published content | Existing search control | No separate route or automatic AI call is added |
+
+“Existing route” means confirmed in the local route definitions, not a fresh live-site verification. Guides, sheet details, Notes subjects/sections, individual Roadmaps, saved ideas and reports retain their existing nested URLs. Existing `/dsa/thinking/:patternId`, `/dsa/practice` and `/dsa/practice/:taskId` routes remain unchanged. Independent DSA practice belongs to DSA Thinking, not a duplicate entry under Practice.
+
+### Learning and practice within SQL and LLD
+
+SQL and LLD are complete teaching-and-practice modules, not question banks. Phase 5 retains the existing eight DBMS SQL topics and plans 14 learning modules plus 25 initial exercises. Phase 6 plans 12 explanatory guides, eight case studies and ten machine-coding assignments. These are future deliverables, not published counts. Their single navigation homes are under **Learn**; exercises and assignments are reached within the respective module. Do not duplicate the whole module under Practice. Preserve the approved Phase 5/6 content depth and scope.
+
+### Upcoming and preview rules
+
+- Group unreleased destinations under one **Upcoming** heading within the relevant menu, with short visible descriptions. Do not repeat badges on every future row, promise dates or use “Planned” in learner-facing navigation.
+- Upcoming rows are descriptive text, not links, disabled launch buttons, `#` targets or invented routes. The Practice menu itself can open to show its Upcoming section even before a practice module is released.
+- Local DSA Thinking has a working Preview entry. Its production route currently renders NotFound; never expose that as a working link. The eventual publication must enable route, navigation, search eligibility and metadata together under the existing release gates.
+- Navigation is public; protected destinations continue through the existing sign-in/return flow. Do not request private data just to display the menu.
+- Upcoming entries are not selectable working results in command search or the 404 destination list. Future routes are chosen when those modules are implemented. Footer updates preserve legal, social and contact destinations.
+- Preserve canonical links and saved data. Navigation grouping never implies progress synchronisation or mandatory module integration. Project Ideas stays independently useful; My Plan owns all scheduling.
+- Active highlights distinguish DSA Thinking/practice from DSA Sheets, and keep Roadmaps separate. Visiting `/dsa/thinking/...` must not highlight DSA Sheets merely because both start with `/dsa`.
 
 ### Release-aware navigation map
 
-Local development must expose “DSA Thinking · Preview” through a clear menu entry; keep it absent from production until approved publication. Preserve existing access policy, and separate developer preview entry points from canonical learner routes.
-
-| Destination | Group | Existing route / release rule |
-|---|---|---|
-| My Plan | Primary | `/my-plan` preview; authenticated study uses existing route |
-| Roadmaps | Learn | `/roadmaps` |
-| CS Notes | Learn | `/notes` |
-| DSA Thinking | Learn | `/dsa/thinking` only after approved publication |
-| DSA Sheets | Practice | `/dsa` |
-| Role Analyzer | Career | `/analyzer`, protected |
-| AI Project Ideas / Blueprint | Career | `/ai-projects`, protected; preserve aliases if renamed |
-| Behavioral Prep | Career | `/behavioral` |
-| Resume Guide | Career | `/resume`, protected |
-| Dashboard | Account or explicit Home entry | `/dashboard`, protected; test discoverability |
-| SQL, LLD, JS/TS, Backend | Learn / Practice | Register actual released routes only |
-| DebugLab, simulations | Practice | Register after relevant phase gates |
-
-SQL or LLD can appear as contextual links from both Learn and Practice, but must point to canonical content/activity identities. Avoid duplicated pages. Use plain labels and one-sentence descriptions. Test whether learners recognize Learn/Practice/Career and whether Projects belongs in Career or Practice; change labels if task tests show confusion.
+Use the single table above for desktop, mobile, footer subsets and local search. Phase 1 changes documentation only. Phase 2 implements the header/mobile entry points; phase 3 aligns footer/search and return behaviour; phase 4 verifies the affected navigation. Only available entries carry working destinations. Retain current route guards and production draft gates.
 
 ### Desktop behavior
 
-- Keep brand, My Plan, Learn, Practice, Career, search and account controls. Dashboard must remain easy to reach; compare a direct Dashboard link with a clearly labeled account/home destination.
+- Keep brand, My Plan, DSA, Learn, Practice, Career, search and account controls. Show Dashboard directly when signed in; do not hide it only inside the account menu.
 - Disclosure menus show only relevant released links. Use ordinary links, `aria-expanded`, `aria-controls`, active route state and Escape/focus restoration.
 - One menu open at a time. Close on route changes and outside interaction; no hover-only access.
 - Do not use a permanent global sidebar unless usability tests justify it. A module may have its own contextual sidebar without repeating global navigation.
@@ -115,7 +131,7 @@ SQL or LLD can appear as contextual links from both Learn and Practice, but must
 
 ### Mobile behavior
 
-Retain the existing hamburger as the baseline. Prototype a compact five-destination bar (Home, My Plan, Learn, Practice, Career) only as an alternative. Compare task completion, accidental taps and reading space. Do not ship both full navigation systems simultaneously. Account and search remain reachable. Respect safe-area insets, zoom, landscape and keyboard overlays. In focused study, minimize chrome without trapping users; offer explicit exit and preserve progress. Prefer 44px touch targets and readable text; never rely on icons alone.
+Retain the existing hamburger and mirror the final map above. A future bottom bar is separate research, outside this four-phase update. Account, search and signed-in Dashboard remain reachable. Respect safe-area insets, zoom, landscape and keyboard overlays. In focused study, minimize chrome without trapping users; offer explicit exit and preserve progress. Prefer 44px touch targets and readable text; never rely on icons alone.
 
 ## 6. Shared destination registry
 
@@ -297,6 +313,6 @@ Pin latest commit, inventory routes and screenshot baseline. Work on a dedicated
 
 ## 19. Limitations and open decisions
 
-This is a researched implementation proposal based on the prior source audit and external usability/accessibility references. No fresh authenticated browser session, competitor hands-on benchmark, live mobile screenshots, executed tests or learner experiment was completed for this document. The navigation taxonomy, mobile bottom bar, dashboard entry placement, tab history policy and broader onboarding timing require validation or owner approval. The source baseline may lag local changes. No repository files or production data were modified.
+This is a researched implementation proposal based on the prior source audit and external usability/accessibility references. No fresh authenticated browser session, competitor hands-on benchmark, live mobile screenshots, executed tests or learner experiment was completed for this document. Navigation phase 1 now fixes the destination map and direct signed-in Dashboard entry. Visual behaviour still needs implementation checks and learner validation; tab history, broader onboarding and the Dashboard redesign remain later decisions. A mobile bottom bar is outside the four-phase update. The source baseline may lag local changes. No repository files or production data were modified.
 
 **Permanent principle: Powerful underneath. Simple on the surface.**
