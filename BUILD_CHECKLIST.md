@@ -2,6 +2,20 @@
 
 ## Current execution
 
+### Phase 8A — interactive visual roadmap complete locally
+
+The owner approved the desktop/mobile concept, authorised implementation for all sixteen paths, then authorised design refinement using Taste and Anthropic frontend guidance. The owner explicitly limited further testing.
+
+- [x] Use one content projection for Map and Read steps; preserve the original 127 milestone IDs, all topic IDs, old fragments and numeric aliases.
+- [x] Implement connected core/optional routes, actual prerequisite labels, topic previews, desktop detail and mobile inline expansion across all 16 paths.
+- [x] Refine the plain-box presentation: compact desktop route, responsive branch lanes, clearer type/surfaces, meaningful selection and existing-theme motion.
+- [x] Verify focused map/reader/history/progress journeys, final desktop/mobile layouts, source preservation, lint and production build. [Evidence](TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026). No repeated full suites after the owner's scope change.
+- [x] Update existing plans/status/README/handoff; no new master plan or curriculum duplication.
+- [ ] Owner reviews the final live UI locally and pushes/deploys when ready. No agent commit/push/deployment.
+- [ ] Physical phones, other browsers, screen-reader and actual learner review remain unverified. Wider skill-graph personalisation/editing is outside this approved map scope.
+
+Older Phase 8A proposal/next-approval statements below are historical. My Plan alone retains scheduling authority; next module order remains **8 → 7 → 5 → 6**.
+
 ### Roadmaps — approved learner correction complete locally
 
 26 December 2026: owner approved the revised screens and all-sixteen audit corrections, then excluded added downloads/local API starter features.
@@ -12,7 +26,7 @@
 - [x] Remove the rejected downloadable starter feature. No additional runner/download features without discussion.
 - [x] Complete server/client suites, browser and production checks, content/example checks, lint/build and documentation. [Results](TESTING.md#roadmap-learner-correction--26-december-2026).
 - [ ] Owner deploys the revision and refreshes Knowledge separately using the [release procedure](docs/HANDOFF.md#production-release-steps).
-- [ ] Independent specialist/learner/physical-device validation remains separate. Agree on further Phase 8A scope before more implementation.
+- [ ] Independent specialist/learner/physical-device validation remains separate. The approved Phase 8A map is now implemented; agree on any additional scope before further implementation.
 
 Older checkpoints below are historical. The sixteen master phases and module scope remain intact.
 

@@ -1,3 +1,23 @@
+## Phase 8A interactive visual roadmaps — 26 December 2026
+
+UI-only implementation across **16 paths / 127 milestones / 290 topic groups**, followed by owner-authorised design refinement. The owner requested no further broad suites; the broad browser run was stopped and is not counted as a pass.
+
+| Check actually run | Result and scope |
+|---|---|
+| Final focused roadmap unit tests | **13 passed**. Includes all-sixteen exact-once node coverage, original content/identity checks, optional/indirect/cyclic reference handling, display numbering and old/new URL mode behavior. |
+| Focused browser journeys | **4 passed**: saved-plan item equality after map/reader use; selected topic, refresh, Back/Forward and keyboard focus; DSA desktop light 1440px and mobile-layout dark 390px with Frontend optional-branch navigation. |
+| Final layout and surface/button recheck | **2 passed**: updated desktop geometry, mobile layout, prerequisite display, no horizontal overflow, existing amber button gradient and final captures. The same two cases were also rerun after the surface-depth adjustment. These repeat two of the four distinct focused journeys, not six unique journeys. |
+| Touched-file lint | Passed on the final changed roadmap components and browser specification. |
+| Final production build/prerender/SEO | Passed: **252 pages / 136 indexable / zero SEO warnings**. Existing large-bundle and JSON import-attribute warnings remain non-blocking. |
+| Earlier required suites in this phase | Server **1,273 passed / 238 suites**; client **273 passed / 22 files**; full client lint passed before final visual refinement. No repeat full suites after the owner's instruction. |
+| Earlier initial-layout browser smoke | **7 passed** at 320/390/768/1024/1440px, both themes and reduced motion, before the final visual redesign. This is historical coverage, not a claim those widths were all rechecked on the final styling. |
+
+Actual final desktop light and mobile-layout dark screenshots were inspected. Captures are under `.tmp/browser-results/roadmap-preview-DSA-visual-e06e7-map-lane-in-light-at-1440px/` and `roadmap-preview-DSA-visual-8e886-l-map-lane-in-dark-at-390px/`; each contains a full-page and `-viewport.png` capture. The final UI separates the inset map, raised selected node and detail surface using existing tokens. Open step and the active view reuse the existing amber-specular-button treatment. The desktop overview routes through bounded peer nodes; keyboard/DOM order remains the original sequence. Mobile keeps a straight core path and separate optional extensions. All sixteen records use the same tested component/model; no claim of a final browser click-through of every one of the 127 nodes or 290 activities.
+
+Failure accounting: first browser smoke caught a case-insensitive Windows import collision between `RoadmapMap.jsx` and `roadmapMap.js`; renaming the pure helper to `roadmapMapModel.js` fixed it. A strict zero-duration test conflicted with the existing global 0.01ms reduced-motion rule; the assertion now checks the equivalent near-zero duration. The focused rerun passed seven cases. Visual review then corrected number wrapping, empty branch-lane space, mobile branch placement and plain-box styling. The later 45-case broad run was interrupted by the owner before completion; it is not a 45-case pass.
+
+Original curriculum/activity/reading exports, nine planner catalogues, navbar, global CSS/motion and all server source remain unchanged. No dependency, source-content mutation, evidence/progress write, live API/provider call, Atlas change, Knowledge regeneration or deployment; browser API calls use disposable local test data. Physical phones, other browsers, screen-reader behavior, learner comprehension and final owner visual acceptance remain unverified.
+
 ## Roadmap learner correction — 26 December 2026
 
 Owner-approved implementation and final bug fixes, not a live deployment. Coverage: **16 paths / 127 milestones / 290 groups / 1,231 topic entries**; all 272 original group IDs and original planner identities retained.

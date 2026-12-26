@@ -1,5 +1,21 @@
 # PrepStack — Roadmap UX Refinement
 
+## Phase 8A — approved visual map and refinement
+
+**26 December 2026:** Phase 8A is implemented locally for all **16 roadmaps / 127 existing milestones / 290 topic groups** using the same content, routes and IDs. Bare roadmap routes open Map; Read steps opens the existing reader. Legacy fragment-only URLs still open their original step/topic directly. Selecting a node never changes saved progress.
+
+The owner approved the map/detail desktop and inline-detail mobile concept, then requested a more distinctive presentation and explicitly authorised design changes. Taste and [Anthropic frontend-design guidance](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) informed the refinement: real roadmap content, intentional hierarchy, restrained surfaces, meaningful motion and no decorative dashboard metrics. The existing PrepStack type, amber palette and navbar remain authoritative.
+
+Desktop uses a compact connected route for paths without optional branches and a core route with a separate branch lane where branches exist. Mobile keeps one vertical core path, details beneath the selection and optional extensions in a separate section. Topic previews and descriptions come from existing authored data. Solid connections mean suggested reading order; the detail panel lists actual prerequisites. No false completion, lock, mastery or progress state is shown.
+
+**Owner follow-up:** the owner found the initial UI flat, including the button. The final refinement separates map/node/detail surfaces, adds restrained selected-node elevation, and reuses PrepStack's existing amber button highlight/hover/press treatment. Global styles and navbar are unchanged.
+
+The four approved slices are complete locally: **8A.1** screen/interaction agreement; **8A.2** shared map projection and component; **8A.3** existing reader/URL/history/focus integration; **8A.4** focused verification and documentation. This is the approved interactive reading map, not a new personalised skill graph, curriculum editor or progress system.
+
+The owner authorised refinement after rejecting the first plain-box presentation and requested limited testing. Navbar, global CSS/animations, curriculum, planner catalogues, saved progress and Knowledge content are unchanged. No package, backend, AI call, database write, deployment or embedding refresh is needed for this UI-only change. Independent learner/physical-device review and owner acceptance of the final look remain separate.
+
+[Actual checks](../../TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026) and [Current execution](../../BUILD_CHECKLIST.md#current-execution) supersede older Phase 8A proposal/approval wording below.
+
 ## Current direction — approved and implemented locally
 
 **26 December 2026:** the owner approved the revised desktop/mobile screens and all-sixteen content corrections. Owner-approved correction is complete locally: **16 roadmaps / 127 steps / 290 topic groups / 1,231 named topic entries**. The connected step path, visible topics, entry guidance and Learn / Do / Check tasks replace the confusing presentation. All original 272 group IDs and 83 original milestone IDs remain; the nine planner catalogues, saved progress, Today, navbar and animations are preserved. Seven expansion readers remain reading paths, not new planner goals.
@@ -8,7 +24,7 @@ The owner rejected the added downloads/local API starter feature; it is removed.
 
 The [research audit](../content/source-notes/roadmap-learner-audit.md) records the original 272-group / 1,135-entry baseline; current coverage is 290 groups / 1,231 entries. [Final verification](../../TESTING.md#roadmap-learner-correction--26-december-2026) records checks and limits. [Current execution](../../BUILD_CHECKLIST.md#current-execution) remains authoritative.
 
-**Implementation amendment:** supplied inputs below mean small inline fictional assumptions or official resources, not generated downloadable fixtures, starter applications, services or runners. No Java code examples were added. Manual outcomes are not automatic grades or saved completion. The connected reader is implemented; broader Phase 8A graph work needs a separate scope discussion. Earlier proposal/approval wording below records the design rationale and is superseded by this checkpoint.
+**Implementation amendment:** supplied inputs below mean small inline fictional assumptions or official resources, not generated downloadable fixtures, starter applications, services or runners. No Java code examples were added. Manual outcomes are not automatic grades or saved completion. The connected reader is implemented; additional graph features beyond the implemented Phase 8A reading map need a separate scope discussion. Earlier proposal/approval wording below records the design rationale and is superseded by this checkpoint.
 
 ## Consolidated authority and approval boundary
 

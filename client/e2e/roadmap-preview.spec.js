@@ -217,6 +217,9 @@ test('saved plan items are unchanged after reading a preview', async ({ page }) 
   const before = (await created.json()).data.plan;
   await page.goto(frontend + '/functions-and-scope');
   await expect(page.getByRole('button', { name: 'Functions and scope', exact: true }).getByText(/Parameters.*Return values.*Closures/)).toBeVisible();
+  await page.getByRole('navigation', { name: 'Roadmap view' }).getByRole('link', { name: 'Map', exact: true }).click();
+  await page.getByRole('button', { name: 'React Basics', exact: true }).click();
+  await page.getByRole('region', { name: 'Selected step' }).filter({ visible: true }).getByRole('link', { name: 'Open step', exact: true }).click();
   const after = await page.request.get('http://localhost:3100/api/plan');
   expect((await after.json()).data.plan.items).toEqual(before.items);
 });
@@ -227,7 +230,7 @@ test('first visits show topics and a real start; normal step clicks do not force
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('prepstack-theme', 'light'));
-  await page.goto('/roadmaps/java-spring');
+  await page.goto('/roadmaps/java-spring?view=read');
   await expect(page.getByText('Start here:', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Setup and first run', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Decisions and loops', exact: true })).toBeVisible();
@@ -246,7 +249,7 @@ test('first visits show topics and a real start; normal step clicks do not force
   await page.goto('/roadmaps/frontend#react-advanced');
   await page.getByRole('link', { name: /Next core step.*Production/ }).click();
   await expect(page).toHaveURL(/#production-deployment$/);
-  await page.goto('/roadmaps/data-engineering');
+  await page.goto('/roadmaps/data-engineering?view=read');
   await expect(page.getByRole('button', { name: 'Types and missing values', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Your first task', exact: true })).toBeVisible();
   await expect(page.locator('a[download]')).toHaveCount(0);
@@ -254,10 +257,140 @@ test('first visits show topics and a real start; normal step clicks do not force
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.screenshot({ path: testInfo.outputPath('data-desktop-dark.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/roadmaps/java-spring');
+  await page.goto('/roadmaps/java-spring?view=read');
   await expect(page.getByRole('heading', { name: 'Your first task', exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('java-mobile-light.png'), fullPage: true });
-  await page.goto('/roadmaps/data-engineering');
+  await page.goto('/roadmaps/data-engineering?view=read');
   await expect(page.getByRole('heading', { name: 'Your first task', exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('data-mobile-light.png'), fullPage: true });
 });
+
+test('visual map covers all 16 roadmaps and selects every existing step without progress writes', async ({ page }) => {
+  test.setTimeout(300000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const errors = [];
+  const writes = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => {
+    if (request.method() !== 'GET' && /\/api\/(plan|learning|sheets)/.test(request.url())) writes.push(request.url());
+  });
+  let visited = 0;
+  for (const [index, path] of paths.entries()) {
+    await page.setViewportSize({ width: index % 2 ? 390 : 1440, height: 900 });
+    await page.goto(`/roadmaps/${path.slug}`);
+    const map = page.getByRole('navigation', { name: 'Visual learning path', exact: true });
+    await expect(map.getByRole('button')).toHaveCount(path.milestones.length);
+    for (const step of path.milestones) {
+      const node = map.getByRole('button', { name: step.title, exact: true });
+      await node.click();
+      await expect(node).toHaveAttribute('aria-pressed', 'true');
+      const summary = page.locator('section[aria-label="Selected step"]:visible');
+      await expect(summary.getByRole('heading', { name: step.title, exact: true })).toBeVisible();
+      await expect(summary.getByRole('link', { name: 'Open step', exact: true })).toHaveAttribute('href', `/roadmaps/${path.slug}?view=read#${step.id}`);
+      if (index % 2 && step.groups.length > 3) await summary.locator('summary').click();
+      for (const group of step.groups) {
+        await expect(summary.getByRole('link').filter({ hasText: group.title })).toHaveAttribute('href', `/roadmaps/${path.slug}?view=read#${step.id}/${group.id}`);
+      }
+      const prerequisiteTitles = step.prerequisites.map(id => path.milestones.find(item => item.id === id)?.title || id);
+      for (const title of prerequisiteTitles) await expect(summary.getByText('Before this:', { exact: true }).locator('..')).toContainText(title);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      visited++;
+    }
+  }
+  expect(visited).toBe(127);
+  expect(errors).toEqual([]);
+  expect(writes).toEqual([]);
+});
+
+for (const [theme, width] of [['light', 320], ['dark', 390], ['light', 768], ['dark', 1024], ['light', 1440], ['dark', 1440]]) {
+  test(`visual map is readable and keyboard accessible in ${theme} at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.addInitScript(value => localStorage.setItem('prepstack-theme', value), theme);
+    await page.goto('/roadmaps/frontend');
+    const map = page.getByRole('navigation', { name: 'Visual learning path', exact: true });
+    const node = map.getByRole('button', { name: 'JavaScript Core', exact: true });
+    await node.focus();
+    await page.keyboard.press('Enter');
+    await expect(node).toBeFocused();
+    await expect(node).toHaveAttribute('aria-expanded', 'true');
+    const summary = page.locator('section[aria-label="Selected step"]:visible');
+    await expect(summary.getByText('Before this:', { exact: true }).locator('..')).toHaveText('Before this: HTML Basics.');
+    await expect(summary.getByRole('link', { name: /Variables and data types/ })).toBeVisible();
+    if (width < 1024) {
+      const nodeBox = await node.boundingBox();
+      const detailBox = await summary.boundingBox();
+      expect(detailBox.y).toBeGreaterThan(nodeBox.y);
+      await summary.locator('summary').click();
+      await expect(summary.getByRole('link', { name: /Debugging and modules/ })).toBeVisible();
+      await summary.locator('summary').click();
+      await expect(summary.getByRole('link', { name: /Debugging and modules/ })).not.toBeVisible();
+    } else {
+      const nodeBox = await node.boundingBox();
+      expect((await summary.boundingBox()).x).toBeGreaterThan(nodeBox.x + nodeBox.width);
+      await expect(summary.getByRole('link', { name: /Debugging and modules/ })).toBeVisible();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    // The global reduced-motion rule uses 0.01ms rather than literal zero.
+    expect(await node.evaluate(element => parseFloat(getComputedStyle(element).transitionDuration))).toBeLessThanOrEqual(0.001);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(page.getByRole('heading', { level: 1 }).locator('..')).toHaveCSS('opacity', '1');
+    await page.screenshot({ path: testInfo.outputPath(`visual-map-${theme}-${width}.png`), fullPage: true });
+  });
+}
+
+test('map selection survives refresh, reading, Back and Forward with stable topic URLs', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/roadmaps/frontend?campaign=student');
+  const map = page.getByRole('navigation', { name: 'Visual learning path', exact: true });
+  await page.evaluate(() => window.scrollTo({ top: 120, behavior: 'instant' }));
+  const before = await page.evaluate(() => scrollY);
+  await map.getByRole('button', { name: 'JavaScript Core', exact: true }).click();
+  expect(Math.abs(await page.evaluate(() => scrollY) - before)).toBeLessThanOrEqual(2);
+  await expect(page).toHaveURL(/campaign=student&view=map#javascript-core$/);
+  await page.reload();
+  await expect(map.getByRole('button', { name: 'JavaScript Core', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('section[aria-label="Selected step"]:visible').getByRole('link', { name: /Functions and scope/ }).click();
+  await expect(page).toHaveURL(/campaign=student&view=read#javascript-core\/functions-and-scope$/);
+  await expect(page.getByRole('button', { name: 'Functions and scope', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('heading', { name: 'Your task', exact: true })).toBeFocused();
+  await page.goBack();
+  await expect(map.getByRole('button', { name: 'JavaScript Core', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.goForward();
+  await expect(page.getByRole('button', { name: 'Functions and scope', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('navigation', { name: 'Roadmap view' }).getByRole('link', { name: 'Map', exact: true }).click();
+  await expect(map.getByRole('button', { name: 'JavaScript Core', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('navigation', { name: 'Roadmap view' }).getByRole('link', { name: 'Read steps', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Functions and scope', exact: true })).toHaveAttribute('aria-expanded', 'true');
+});
+
+for (const [theme, width] of [['light', 1440], ['dark', 390]]) {
+  test(`DSA visual refinement uses its full map lane in ${theme} at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(value => localStorage.setItem('prepstack-theme', value), theme);
+    await page.goto('/roadmaps/dsa');
+    const map = page.getByRole('navigation', { name: 'Visual learning path' });
+    const first = map.getByRole('button', { name: 'Big O, Arrays and Hash Tables', exact: true });
+    await expect(first).toHaveAttribute('aria-pressed', 'true');
+    await expect(first).toContainText('Problem reasoning');
+    const summary = page.locator('section[aria-label="Selected step"]:visible');
+    await expect(summary.getByRole('link', { name: /Problem reasoning/ })).toContainText(/Read the problem/);
+    await expect(summary.getByRole('link', { name: 'Open step', exact: true })).toHaveCSS('background-image', /linear-gradient/);
+    const nodeBox = await first.boundingBox();
+    const mapBox = await map.boundingBox();
+    if (width >= 1024) {
+      const second = await map.getByRole('button', { name: 'Two Pointers and Sliding Window', exact: true }).boundingBox();
+      expect(second.x).toBeGreaterThan(nodeBox.x + nodeBox.width);
+      expect((second.x + second.width - nodeBox.x) / mapBox.width).toBeGreaterThan(.9);
+    } else expect(nodeBox.width / mapBox.width).toBeGreaterThan(.8);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.screenshot({ path: testInfo.outputPath(`dsa-studio-${theme}-${width}.png`), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath(`dsa-studio-${theme}-${width}-viewport.png`) });
+    await page.goto('/roadmaps/frontend');
+    await page.getByRole('navigation', { name: 'Visual learning path' }).getByRole('button', { name: 'CSS Frameworks', exact: true }).click();
+    await expect(page.locator('section[aria-label="Selected step"]:visible').getByText('Before this:', { exact: true }).locator('..')).toContainText('CSS: Basics and Layouts');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}

@@ -110917,7 +110917,23 @@
       "independentReview": "pending",
       "release": "owner-approved-for-production"
     },
-    "phase82ProjectionHash": "65988c7f3159c526e2b3ace7e06b545ec2f32caf78b7c490559de7b479cca495"
+    "phase82ProjectionHash": "65988c7f3159c526e2b3ace7e06b545ec2f32caf78b7c490559de7b479cca495",
+    "visualMap": {
+      "phase": "8A",
+      "date": "2026-12-26",
+      "technicalStatus": "complete-locally-owner-authorised-refinement",
+      "paths": 16,
+      "milestones": 127,
+      "topicGroups": 290,
+      "contentMutation": false,
+      "progressWrites": false,
+      "knowledgeTextChanged": false,
+      "dependenciesAdded": false,
+      "deployment": "owner-managed-not-verified",
+      "learnerValidation": "pending",
+      "independentReview": "pending",
+      "evidence": "TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026"
+    }
   },
   "roadmapActivities": {
     "phase": "Roadmaps delivery 3 / original 8.3 authoring",

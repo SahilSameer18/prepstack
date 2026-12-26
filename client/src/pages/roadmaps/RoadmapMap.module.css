@@ -1,0 +1,276 @@
+.workspace {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+  overflow-anchor: none;
+}
+
+.canvas,
+.summary {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.canvas {
+  padding: 1.25rem 1rem;
+  background: color-mix(in srgb, var(--inset) 25%, var(--canvas));
+}
+.canvasHeading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem 1rem;
+  margin-bottom: 1.75rem;
+}
+.canvasHeading h2 { color: var(--fg); font-size: 1rem; font-weight: 600; }
+.canvasHeading > span { color: var(--muted); font-size: .75rem; }
+.path { max-width: 38rem; margin-inline: auto; padding: 0; list-style: none; }
+.row { position: relative; padding-bottom: 1.75rem; }
+.row:last-child { padding-bottom: 0; }
+
+/* The spine is suggested reading order, not an invented prerequisite edge. */
+.row:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  pointer-events: none;
+}
+.row:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  bottom: .7rem;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--muted);
+  border-bottom: 1px solid var(--muted);
+  transform: rotate(45deg);
+}
+
+.coreNode { position: relative; z-index: 1; }
+.node {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) 1rem;
+  width: 100%;
+  min-height: 5rem;
+  align-items: start;
+  gap: .75rem;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 19%, transparent);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--fg);
+  font-size: .9375rem;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow) 10%, transparent);
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+  overflow-wrap: anywhere;
+}
+.node:hover {
+  border-color: color-mix(in srgb, var(--brand) 65%, transparent);
+  background: color-mix(in srgb, var(--brand) 3%, var(--card));
+}
+.selectedNode {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 5%, var(--elevated));
+  box-shadow: inset 3px 0 0 var(--brand), 0 8px 20px -12px color-mix(in srgb, var(--shadow) 35%, transparent);
+}
+.number {
+  display: flex;
+  min-height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 50%;
+  color: var(--fg-3);
+  font-size: .75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.selectedNode .number {
+  border-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  background: color-mix(in srgb, var(--brand) 12%, var(--card));
+  color: var(--fg);
+}
+.nodeText { min-width: 0; }
+.nodeTitle { display: block; font-weight: 600; }
+.nodeTopics {
+  display: block;
+  margin-top: .4rem;
+  color: var(--fg-3);
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+.nodeArrow { align-self: center; color: var(--muted); opacity: 0; }
+.selectedNode .nodeArrow,
+.node:hover .nodeArrow,
+.node:focus-visible .nodeArrow { opacity: 1; }
+.start { display: inline-block; margin-top: .5rem; color: var(--brand); font-size: .6875rem; font-weight: 600; }
+.optionalNode { grid-template-columns: minmax(0, 1fr) 1rem; }
+
+.branches {
+  display: none;
+  position: relative;
+  z-index: 1;
+  border: 1px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+  border-radius: 12px;
+  background: var(--card);
+}
+.mobileBranches {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+  border-radius: 12px;
+  background: var(--card);
+}
+.optionalHint { margin: 0 0 1rem; color: var(--fg-3); font-size: .8125rem; line-height: 1.6; }
+.branchLabel { margin: 0 0 .75rem; color: var(--fg-3); font-size: .75rem; }
+.branchList { display: grid; gap: .75rem; padding: 0; margin: 0; list-style: none; }
+.branchList .node { padding: .75rem; font-size: .8125rem; }
+.branchList .nodeTopics { font-size: .75rem; }
+.mobileDetails { margin-top: .75rem; }
+.desktopDetails { display: none; }
+
+.summary {
+  padding: 1.25rem;
+  background: color-mix(in srgb, var(--elevated) 55%, var(--card));
+  box-shadow: 0 12px 28px -22px color-mix(in srgb, var(--shadow) 35%, transparent);
+  overflow-wrap: anywhere;
+}
+.selectedLabel { margin: 0 0 1rem; color: var(--brand); font-size: .75rem; font-weight: 600; }
+.summaryTitle {
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+.goal { margin-top: 1rem; color: var(--fg-3); font-size: .9375rem; line-height: 1.75; }
+.prerequisites { margin-top: 1rem; color: var(--fg-3); font-size: .8125rem; line-height: 1.7; }
+.prerequisites strong { color: var(--fg); font-weight: 600; }
+.topicsTitle {
+  margin: 1.5rem 0 .5rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  padding-top: 1.25rem;
+  color: var(--fg);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.topics { margin: 0; padding: 0; list-style: none; }
+.topicLink {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: baseline;
+  gap: .75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  padding: .85rem 0;
+  color: var(--fg);
+  font-size: .875rem;
+  line-height: 1.5;
+  text-underline-offset: 4px;
+}
+.topicLink:hover .topicTitle { text-decoration: underline; }
+.topicLink > span:first-child { min-width: 1rem; color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.topicTitle { display: block; font-weight: 500; }
+.topicSummary { display: block; margin-top: .35rem; color: var(--fg-3); font-size: .8125rem; line-height: 1.65; }
+.topicLink small { margin-left: .5rem; color: var(--muted); font-size: .75rem; }
+.moreTopics > summary {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  color: var(--fg-3);
+  font-size: .875rem;
+  cursor: pointer;
+  list-style: none;
+}
+.moreTopics > summary::-webkit-details-marker { display: none; }
+.moreTopics[open] > summary svg { transform: rotate(180deg); }
+.openStep {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: 1.5rem;
+  border-radius: 8px;
+  padding: .85rem 1rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.openHint { margin-top: .75rem; color: var(--muted); font-size: .75rem; line-height: 1.6; }
+.legend { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 2rem; color: var(--fg-3); font-size: .75rem; }
+.legend > span { display: inline-flex; align-items: center; gap: .5rem; }
+.legend i { display: inline-block; width: 1.25rem; border-top: 1px solid currentColor; }
+.legend .dashed { border-top-style: dashed; }
+.legendNote { margin-top: .5rem; color: var(--muted); font-size: .75rem; line-height: 1.6; }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .canvas { padding: 2rem; }
+  .path { max-width: 32rem; }
+}
+
+@media (min-width: 1024px) {
+  .workspace { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1.5rem; }
+  .canvas { padding: 1.75rem; }
+  .summary { padding: 1.75rem; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .coreNode { grid-column: 1; }
+  /* A bounded route gives long, branch-free paths an overview without a canvas
+     library. DOM order stays 01, 02, 03 for keyboard and screen readers. */
+  .routeCanvas .path { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.75rem; max-width: none; }
+  .routeCanvas .row { grid-row: var(--map-row); padding-bottom: 0; }
+  .routeCanvas .row:nth-child(4n + 1),
+  .routeCanvas .row:nth-child(4n + 4) { grid-column: 1; }
+  .routeCanvas .row:nth-child(4n + 2),
+  .routeCanvas .row:nth-child(4n + 3) { grid-column: 2; }
+  .routeCanvas .coreNode, .routeCanvas .node { height: 100%; }
+  .routeCanvas .row:not(:last-child)::after { top: 50%; bottom: auto; left: 100%; width: 1.75rem; height: 0; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); }
+  .routeCanvas .row:not(:last-child)::before { top: calc(50% - 2.5px); bottom: auto; left: calc(100% + .6rem); transform: rotate(-45deg); }
+  .routeCanvas .row:nth-child(4n + 3):not(:last-child)::after { left: auto; right: 100%; }
+  .routeCanvas .row:nth-child(4n + 3):not(:last-child)::before { left: auto; right: calc(100% + .6rem); transform: rotate(135deg); }
+  .routeCanvas .row:nth-child(even):not(:last-child)::after { top: 100%; left: 50%; width: 0; height: 2rem; border-top: 0; border-left: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); }
+  .routeCanvas .row:nth-child(even):not(:last-child)::before { top: calc(100% + .7rem); left: calc(50% - 2.5px); transform: rotate(45deg); }
+  /* Reserve a branch lane only on paths that actually contain branches. */
+  .branchingCanvas .path { max-width: none; }
+  .branchingCanvas .row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 1.25rem; }
+  .branchingCanvas .row:not(:last-child)::after { left: calc((100% - 1.25rem) / 3); }
+  .branchingCanvas .row:not(:last-child)::before { left: calc((100% - 1.25rem) / 3 - 2.5px); }
+  .branches { display: block; grid-column: 2; padding: .75rem; }
+  .branches::before {
+    content: '';
+    position: absolute;
+    width: 1.25rem;
+    top: 2.25rem;
+    left: calc(-1.25rem - 1px);
+    border-top: 1px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+  }
+  .desktopDetails { display: block; position: sticky; top: 6rem; }
+  .mobileDetails, .mobileBranches { display: none; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .node:hover { transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .node, .openStep { transition: none; }
+  .node:active, .openStep:active { transform: none; }
+}
+@media (forced-colors: active) {
+  .selectedNode { outline: 2px solid Highlight; outline-offset: 2px; }
+}

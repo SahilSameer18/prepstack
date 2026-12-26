@@ -1,5 +1,15 @@
 # PrepStack Roadmap Module — Phase 8 Research and Implementation Companion
 
+## Phase 8A — interactive reading map complete locally
+
+**26 December 2026:** Phase 8A is implemented locally for all **16 roadmaps / 127 existing milestones / 290 topic groups** using the same content, routes and IDs. Bare roadmap routes open Map; Read steps opens the existing reader. Legacy fragment-only URLs still open their original step/topic directly. Selecting a node never changes saved progress.
+
+Desktop uses a compact connected route for paths without optional branches and a core route with a separate branch lane where branches exist. Mobile keeps one vertical core path, details beneath the selection and optional extensions in a separate section. Topic previews and descriptions come from existing authored data. Solid connections mean suggested reading order; the detail panel lists actual prerequisites. No false completion, lock, mastery or progress state is shown.
+
+The owner authorised refinement after rejecting the first plain-box presentation and requested limited testing. Navbar, global CSS/animations, curriculum, planner catalogues, saved progress and Knowledge content are unchanged. No package, backend, AI call, database write, deployment or embedding refresh is needed for this UI-only change. Independent learner/physical-device review and owner acceptance of the final look remain separate.
+
+[Current execution](../../BUILD_CHECKLIST.md#current-execution) and [verification](../../TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026) define this delivery. Wider shared skill graphs, personalised evidence overlays and roadmap editing are not silently included. The sixteen phases and existing top-level build order remain intact.
+
 ## Current learner correction — 26 December 2026
 
 Owner-approved correction is complete locally: **16 roadmaps / 127 steps / 290 topic groups / 1,231 named topic entries**. The connected step path, visible topics, entry guidance and Learn / Do / Check tasks replace the confusing presentation. All original 272 group IDs and 83 original milestone IDs remain; the nine planner catalogues, saved progress, Today, navbar and animations are preserved. Seven expansion readers remain reading paths, not new planner goals.
@@ -999,7 +1009,7 @@ Batches are curriculum groups within 8.1–8.5, not new numbered phases or six e
 
 ### Visual graph — Phase 8A
 
-The visual graph remains included in the wider roadmap scope. Build it after the milestone list, prerequisite model and exact links are stable. The graph and accessible list must use the same milestone/topic-group identities, prerequisite relationships, resources and availability states. This applies to all nine existing entries and each expansion candidate as it qualifies; draft or blocked candidates are not presented as completed learning paths. Opening a node reveals the same named topics, learn/practise/check content and destinations as the list; do not duplicate the curriculum. Keep the overview readable rather than rendering every subtopic at once. Show no false completion and preserve mobile/keyboard navigation. It has its own implementation/checks; it is not a prerequisite for the core 8.0–8.5 list-and-link work. The owner's top-level order remains **8 → 7 → 5 → 6**; this plan does not silently start 8A or make it a new blocker before Phase 7.
+The owner-approved interactive reading map is implemented locally across all sixteen published readers. It shares the same milestone/topic-group identities, resources, prerequisites and reader destinations; it is not a duplicate curriculum or progress store. Desktop routes adapt to actual optional branches; mobile uses an ordered path with inline selected-step detail. Existing fragment bookmarks remain reader links, and no login or personal API is required for public exploration. [Verification and limits](../../TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026) distinguish focused checks from broader learner/device validation. The owner's approved scope does not require pan/zoom, a graph library, new persistence or personalised skill scoring. Additional graph features need discussion. The top-level order remains **8 → 7 → 5 → 6**.
 
 ### Deferrals and release boundaries
 

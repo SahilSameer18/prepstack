@@ -11,6 +11,7 @@ import { roadmapCatalog } from '../../data/roadmapCatalog';
 import { roadmaps } from '../../data/roadmaps';
 import { allPages } from '../../seo/pages';
 import { nextCoreItem, previewFragment, resolvePreviewSelection, topicDefinitions } from './roadmapPreview';
+import { buildMapRows, coreStepNumber, isMapView, roadmapViewSearch } from './roadmapMapModel';
 
 const require = createRequire(import.meta.url);
 const { render, target } = require('../../../../server/scripts/export-roadmap-preview.cjs');
@@ -19,6 +20,45 @@ const { validateActivities } = require('../../../../docs/content/checks/roadmap-
 const frontend = preview.paths.find(path => path.slug === 'frontend');
 
 describe('approved roadmap reading and topic tasks', () => {
+  it('maps every existing step exactly once and anchors optional branches to recorded prerequisites', () => {
+    for (const path of roadmapCatalog) {
+      const before = JSON.stringify(path);
+      const rows = buildMapRows(path.steps);
+      const mapped = rows.flatMap(row => [row.step.id, ...row.branches.map(step => step.id)]);
+      expect(mapped.sort()).toEqual(path.steps.map(step => step.id).sort());
+      expect(rows.map(row => row.step.id)).toEqual(path.steps.filter(step => step.depth !== 'optional').map(step => step.id));
+      expect(rows.map(row => row.number)).toEqual(rows.map((_, index) => index + 1));
+      expect(JSON.stringify(path)).toBe(before);
+    }
+    const rows = buildMapRows(roadmapCatalog.find(path => path.slug === 'frontend').steps);
+    expect(rows.find(row => row.step.id === 'css-advanced').branches.map(step => step.id)).toEqual(['css-frameworks']);
+    expect(rows.find(row => row.step.id === 'react-basics').branches.map(step => step.id)).toEqual(['nextjs']);
+    expect(coreStepNumber(roadmapCatalog[0].steps, 'production-deployment')).toBe(7);
+    expect(coreStepNumber(roadmapCatalog[0].steps, 'nextjs')).toBeNull();
+  });
+
+  it('handles indirect optional prerequisites without mutating or looping over cycles', () => {
+    const steps = [
+      { id: 'a', prerequisites: [] },
+      { id: 'b', prerequisites: ['a'] },
+      { id: 'extra', depth: 'optional', prerequisites: ['b'] },
+      { id: 'follow-up', depth: 'optional', prerequisites: ['extra'] },
+      { id: 'unlinked', depth: 'optional', prerequisites: ['unknown'] },
+    ];
+    expect(buildMapRows(steps)[1].branches.map(step => step.id)).toEqual(['extra', 'follow-up', 'unlinked']);
+    steps[2].prerequisites = ['follow-up'];
+    expect(buildMapRows(steps).flatMap(row => row.branches)).toHaveLength(3);
+  });
+
+  it('keeps old fragment readers and explicit view URLs compatible', () => {
+    expect(isMapView('', '')).toBe(true);
+    expect(isMapView('', '#javascript-core')).toBe(false);
+    expect(isMapView('?view=map', '#javascript-core')).toBe(true);
+    expect(isMapView('?view=read', '')).toBe(false);
+    expect(isMapView('?view=unknown', '#javascript-core')).toBe(false);
+    expect(roadmapViewSearch('?campaign=student&view=map', 'read')).toBe('?campaign=student&view=read');
+    expect(roadmapViewSearch('?view=map&view=read', 'read')).toBe('?view=read');
+  });
   it('exports all 290 authored group activities and 44 candidate projects without losing original identities', () => {
     expect(validateActivities(activities, curriculum)).toMatchObject({ paths: 16, groups: 290, candidateProjects: 44 });
     for (const path of preview.paths) {

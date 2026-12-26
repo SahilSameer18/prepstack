@@ -1,5 +1,19 @@
 # Handoff: how to continue PrepStack with a different AI agent
 
+## Phase 8A map handoff — 26 December 2026
+
+Phase 8A is implemented locally for all **16 roadmaps / 127 existing milestones / 290 topic groups** using the same content, routes and IDs. Bare roadmap routes open Map; Read steps opens the existing reader. Legacy fragment-only URLs still open their original step/topic directly. Selecting a node never changes saved progress.
+
+Implementation: `client/src/pages/roadmaps/RoadmapMap.jsx`, its scoped CSS module and pure `roadmapMapModel.js`; `RoadmapDetail.jsx` owns route selection and map/reader focus. Distinct helper/component filenames avoid case-insensitive Windows module resolution collisions. Core display numbering skips optional branches; stable milestone IDs and original planner order never change.
+
+`?view=map#step-id` explicitly retains a map selection across refresh/Back; `?view=read#step-id/topic-id` opens the existing task. Fragment-only bookmarks remain readers. Explicit Open step/topic actions focus and scroll to their reading target; normal map selection preserves the viewport. Map-to-reader-to-map restores the in-session map position.
+
+Desktop uses a compact connected route for paths without optional branches and a core route with a separate branch lane where branches exist. Mobile keeps one vertical core path, details beneath the selection and optional extensions in a separate section. Topic previews and descriptions come from existing authored data. Solid connections mean suggested reading order; the detail panel lists actual prerequisites. No false completion, lock, mastery or progress state is shown.
+
+The owner authorised refinement after rejecting the first plain-box presentation and requested limited testing. Navbar, global CSS/animations, curriculum, planner catalogues, saved progress and Knowledge content are unchanged. No package, backend, AI call, database write, deployment or embedding refresh is needed for this UI-only change. Independent learner/physical-device review and owner acceptance of the final look remain separate.
+
+[Focused verification](../TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026). Earlier roadmap Knowledge release steps below still apply to the previous content release; this presentation-only change leaves all 835 chunk identities and indexed text unchanged. Do not reseed or call embeddings solely for Phase 8A.
+
 ## Current roadmap checkpoint — 26 December 2026
 
 Owner-approved correction is complete locally: **16 roadmaps / 127 steps / 290 topic groups / 1,231 named topic entries**. The connected step path, visible topics, entry guidance and Learn / Do / Check tasks replace the confusing presentation. All original 272 group IDs and 83 original milestone IDs remain; the nine planner catalogues, saved progress, Today, navbar and animations are preserved. Seven expansion readers remain reading paths, not new planner goals.
@@ -22,7 +36,7 @@ Only after checking the reported change count against the current provider's fre
 
 The existing vector index requires no schema change for these sources. Check its availability in Atlas; `npm run knowledge:index` is available if it was never created. Confirm public keyword/semantic retrieval and authenticated Ask citations for one DSA guide and a new roadmap search result. Ask uses Notes and DSA guides; roadmap search results do not become Ask sources. Verify sign-in, save/progress and sign-out against the deployed services. These live checks remain owner-run, not claimed as local results.
 
-The seven expansion roadmaps are public reading, not new My Plan goals. My Plan retains its existing nine-path catalogue and frozen saved snapshots. SQL/LLD/DebugLab and other unbuilt modules remain Upcoming. Phase 8A is the next design discussion, not implemented by this release.
+The seven expansion roadmaps are public reading, not new My Plan goals. My Plan retains its existing nine-path catalogue and frozen saved snapshots. SQL/LLD/DebugLab and other unbuilt modules remain Upcoming. The approved Phase 8A presentation is implemented locally in the newer checkpoint above; additional graph features need a scope discussion.
 
 [Verification](../TESTING.md#production-publication-readiness--26-december-2026) · [Current checklist](../BUILD_CHECKLIST.md#current-execution)
 
