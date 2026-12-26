@@ -1,5 +1,11 @@
 # PrepStack — Role Analyzer & Career Tools Research Companion
 
+**Phase 7 evidence update:** [Resume outcome research/resources](../../docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#outcome-research-and-owner-resources--phase-70-addendum) guide clear, honest writing for 0–4 YOE. No named-template advantage, ATS score or PrepStack hiring uplift is established. The three remaining subphases are 7.1 Resume, 7.2 Behavioral/project defense and 7.3 integration; this does not change Phase 10A Analyzer scope or approve persistence/coding.
+
+## Phase 7 preparation checkpoint — 26 December 2026
+
+Phase 7.0 research/current-Resume inspection and six desktop/mobile proposals are prepared in the [Resume refinement](../../docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-70-checkpoint--research-and-ui-proposals-complete). Owner confirmed **0–4 software YOE**, exactly four full examples, **3–4 YOE guidance only**, and Story Bank storage decision deferred to 7.2. Career has four slices, 7.0–7.3; UI approval precedes 7.1 coding. This adds no Analyzer implementation, fact-bank persistence or mandatory cross-module workflow. The Phase 10A research below retains its separate dependencies and evaluation requirements.
+
 ## Current execution and refinement boundary
 
 The owner approved documentation consolidation on 25 December 2026. [Current execution](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist. The [Teaching & Learner Experience Fix](../../docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md) is the proposed educational standard; samples/screens and implementation await approval. Keep existing scope, technical depth, IDs and functionality. Each module works independently; integrations require a concrete learner benefit. Shared infrastructure is not compulsory progress/personal-data exchange. My Plan owns scheduling. Separate technical verification, content review, learner-experience validation and publication; preserve dated evidence without treating a local test pass as a comprehension or release pass.

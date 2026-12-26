@@ -1,5 +1,13 @@
 # Sources
 
+## Resume Guide Phase 7.0 sources — 26 December 2026
+
+**Outcome-research addendum:** [RG70-16–21 and resource limits](../refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#outcome-research-and-owner-resources--phase-70-addendum) record Jake's and Pragmatic Engineer's templates, the randomized writing-assistance experiment (8% relative hiring increase in its marketplace), the study-specific recruiter result, and interviewing.io's survey/individual case. MIT's explanation is not independent replication. No template superiority or PrepStack hiring uplift is established. TIH, the Docs/Word adaptation and community wiki have explicit review limits. No third-party assets copied; existing original-template scope remains.
+
+[RG70-01–RG70-15](../refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#18-research-ledger-and-decisions) record directly read institution/employer/ATS/design/provider pages and two public software-work questions. The ledger separates provider descriptions, dated practitioner advice and anecdotal feedback; indexed-only Harvard/MIT/Lever/Reddit access is explicitly limited. No recruiter interview, paid comparison, copied templates or comprehensive Indian-market study.
+
+Research guides 7.1 corrections to absolute parsing/Analyzer claims, optional Analyzer use, honest metrics, 0–4 YOE guidance and format verification. Existing Resume text/PDF is unchanged, not newly certified. Older unverified Resume rows below are historical baseline, not implemented corrections. Taste and [Anthropic frontend design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) guide presentation, not hiring efficacy.
+
 ## Roadmap implementation addendum — 26 December 2026
 
 The owner-approved audit corrections now use **66 curriculum / 96 activity source records**, 290 topic groups and 1,231 topic entries. Original research scope/limits remain recorded below. Sources support scoped readings, not certification of every project or chapter. Inline fictional inputs are identified as exercise assumptions; the rejected download/local API starter feature is excluded. [Verification](../../TESTING.md#roadmap-learner-correction--26-december-2026) separates structural/example checks, pending independent review and live ingestion.

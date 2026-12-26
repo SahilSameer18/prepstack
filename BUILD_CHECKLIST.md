@@ -2,6 +2,21 @@
 
 ## Current execution
 
+### Phase 7.0 — Resume research and UI proposals prepared
+
+26 December 2026: owner authorised research/current-guide audit/docs and multiple screens before coding. Confirmed **0–4 YOE**, **four full examples**, **3–4 guidance only**, Story Bank storage decision deferred to 7.2.
+
+- [x] Inspect current source/access/anchors, isolated built-bundle desktop/mobile views and actual checklist PDF download/text extraction; no live personal account/provider.
+- [x] Record sources, scoped feedback and corrections in the [existing Resume plan](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#18-research-ledger-and-decisions) and source register.
+- [x] Prepare [six desktop/mobile boards](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#six-reviewable-boards--twelve-proposed-screen-states) with written corrections; no new application UI/download assets implemented.
+- [x] Reconcile master status with completed-local 8A and four Career slices 7.0–7.3; retain 8 → 7 → 5 → 6.
+- [x] Check links/assets and unchanged application hashes. [Evidence](TESTING.md#phase-70-resume-research-and-ui-proposals--26-december-2026). No full suites/build/seed for preparation-only work.
+- [ ] **Next decision — owner approval:** UI direction with written corrections before 7.1 coding.
+
+Outcome research and owner resources are reconciled in the [existing Resume plan](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#outcome-research-and-owner-resources--phase-70-addendum). Remaining work stays **7.1 Resume → 7.2 Behavioral/project defense → 7.3 integration**. Teach clear factual writing, honest outcomes and brief application guidance; no proven-template or hiring-uplift claim. Documentation approval does not approve coding or publication.
+
+Existing Resume Guide remains unchanged. Story persistence, expanded Analyzer work and auth-policy changes are unapproved by this slice. Older checkpoints below remain history.
+
 ### Phase 8A — interactive visual roadmap complete locally
 
 The owner approved the desktop/mobile concept, authorised implementation for all sixteen paths, then authorised design refinement using Taste and Anthropic frontend guidance. The owner explicitly limited further testing.

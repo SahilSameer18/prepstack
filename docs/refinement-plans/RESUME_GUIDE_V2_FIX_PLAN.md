@@ -1,12 +1,19 @@
 # PrepStack — Resume Guide v2 corrective plan
 
+## Phase 7.0 checkpoint — research and UI proposals complete
+
+**26 December 2026; baseline `d76610e`.** Owner authorised research, existing-guide inspection, docs and multiple screen proposals before application coding. Audience: **CSE/BCA students, switchers and software developers with 0–4 YOE**. Keep exactly **four complete examples**; add **3–4 YOE guidance only**, not a fifth resume. Story Bank storage is unapproved until Phase 7.2. Preserve current access, IDs/content, navbar and animations; Analyzer stays optional.
+
+Four delivery slices are **7.0–7.3**. Sections 17–20 below contain the fresh baseline, source ledger, six desktop/mobile boards and entry criteria. New resume/template assets and UI are not implemented. [Current execution](../../BUILD_CHECKLIST.md#current-execution) owns work; [verification](../../TESTING.md#phase-70-resume-research-and-ui-proposals--26-december-2026) separates observations from proposals. **Next approval: UI direction before 7.1 coding.**
+
+
 ## Consolidated authority and approval boundary
 
 Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
 
 Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
 
-**Implementation:** Phase 7 | **Status:** Proposed implementation specification | **Audited revision:** ff3468552bb18aa31af689c638e8be3ad1c1fdd5
+**Implementation:** Phase 7 | **Status:** 7.0 research/screens complete; 7.1 coding awaits UI approval | **Audited revision:** ff3468552bb18aa31af689c638e8be3ad1c1fdd5
 
 ## 1. Purpose and scope
 Transform the static guide into a free, standalone Software Engineering Resume Handbook and Practical Toolkit. Teach users to identify, demonstrate and communicate real engineering abilities. Prioritize the editable template library and complete resume examples separated by years of experience (YOE), as explicitly approved by the product owner. No mandatory AI, resume upload or My Plan integration. Preserve the current protected Resume Guide route in this consolidation; public access is a separate proposed policy change requiring approval, not an implicit requirement. Preserve the original 16-phase roadmap. Role Analyzer remains the job-specific analysis tool in Phase 10A.
@@ -35,14 +42,13 @@ Provide an experience filter independent of role. Suggested bands are navigation
 | Student / no internship | Coursework, projects, genuine contributions | Student with two projects |
 | Fresher / 0–1 YOE | Internships, projects, technical fundamentals | Preserve Rahul Kumar; backend, frontend, full-stack variants |
 | 1–3 YOE | Professional delivery, testing, reliability, individual contribution | Backend 2.5 YOE; frontend/full-stack 2 YOE |
-| 3–5 YOE | Ownership, design decisions, delivery and trade-offs | Experienced engineer |
-| 5+ YOE | Scope, architecture, mentoring and organizational impact where genuine | Later reviewed senior example |
-| Career switcher | Transferable experience and evidence of new skills | Career-transition example |
+| 3–4 YOE | Actual ownership, scope, decisions and trade-offs | Guidance only; adapt the nearest correctly labelled example |
+| Career switcher within 0–4 software YOE | Transferable experience and relevant work | Adapt the four core examples; new full examples need later approval |
 
 Do not infer leadership from years alone. Show suggested section order: education and projects may lead for students; relevant experience usually leads for experienced candidates; summaries optional and specific. Role filters: SDE intern, backend, frontend, full-stack, Java/Spring Boot, data engineering, AI application development and DevOps. Add role variants incrementally after review. Avoid multiplying every role by every experience band without meaningful differences.
 
 ## 6. Complete annotated resume library (flagship)
-Launch with the existing fresher, student without internship, backend 2.5 YOE and frontend/full-stack 2 YOE examples; then add fresher role variants, Java/Spring, data, AI, DevOps, experienced and switcher examples. Each entry must include stable ID, fictional label, role, experience band, full resume, rationale for section order, annotated bullets, evidence needed to support claims, common mistakes, interview follow-ups, template reference and review date. Show clean resume and annotated teaching views separately. Provide copy/download where appropriate. No claim that examples secured real offers. Use a single versioned content source for rendered and downloadable examples where feasible.
+Launch with exactly four complete examples: existing Rahul fresher, student without internship, backend 2.5 YOE and frontend/full-stack 2 YOE. Owner confirmed 3–4 YOE guidance only; further full examples require a later scope decision. Retain existing role guidance. Each entry must include stable ID, fictional label, role, experience band, full resume, rationale for section order, annotated bullets, evidence needed to support claims, common mistakes, interview follow-ups, template reference and review date. Show clean resume and annotated teaching views separately. Provide copy/download where appropriate. No claim that examples secured real offers. Use a single versioned content source for rendered and downloadable examples where feasible.
 
 ## 7. Free editable template library (flagship)
 Build three original, restrained, single-column families: Classic (student/fresher), Engineering (professional technical experience), Professional (experienced engineers). Provide filters by experience and role; templates are flexible, not mandatory. Each template has a real rendered preview, editable DOCX, LaTeX source, sample PDF and plain text/Markdown where feasible. Use original or appropriately licensed assets; document licenses. Prefer static reviewed downloads, no paid dependency, no remote font requirement, no full resume editor. Include clear placeholders, instructions to remove unused sections, and a filled fictional example. Keep visual polish in typography, spacing and alignment rather than graphics that interfere with reading order.
@@ -69,21 +75,24 @@ Premium, restrained visual design consistent with PrepStack. Prioritize readable
 ## 13. Integration and boundaries
 Role Analyzer: optional JD-specific handoff; no duplicate analyzer. Behavioral & HR: optional links to defending genuine experiences. AI Project Ideas: optional guidance on presenting completed projects. Knowledge Engine: published reviewed content only, subject to Phase 10C contracts. No mandatory My Plan integration or Dashboard resume tracker. No full resume editor, ATS scoring engine, resume database, auto-apply, paid marketplace, cover-letter factory or mandatory AI. Do not introduce a new backend service for static educational content.
 
-## 14. Implementation sequence
-| Slice | Deliverable and exit gate |
-|---|---|
-| RG-R0 | Inventory current content, tests, source references and routes; record baseline |
-| RG-R1 | Correct absolute/misleading guidance; preserve existing useful content |
-| RG-R2 | Career-stage and role navigation with clear defaults |
-| RG-R3 | Engineering evidence curriculum and reviewed examples |
-| RG-R4 | YOE-separated annotated resume library; launch four core examples |
-| RG-R5 | Local bullet worksheet and authored exercises |
-| RG-R6 | Three template families with actual editable downloads and verified previews |
-| RG-R7 | Interactive checklist and tested PDF export |
-| RG-R8 | Premium responsive UI, accessibility and performance refinement |
-| RG-R9 | Content review, learner pilot, regression and release gate |
+## 14. Implementation sequence — four subphases
 
-Prioritize RG-R4 and RG-R6 as product differentiators, while respecting their content and navigation prerequisites. Ship in reviewable slices. Do not expand all example combinations before the core library is validated. Major work belongs to Phase 7; Phase 10A Analyzer remains separate.
+Phase 7.0 is completed preparation. The **three remaining implementation subphases** are:
+
+1. **7.1 — Help learners make a clear resume.** Implement the approved handbook/screens, four annotated examples, three original template families, fact-based bullet worksheet and 17-item checklist. Add short application guidance within Fundamentals: follow instructions, use genuine referrals where available and write respectful, relevant outreach. Analyzer stays optional. Apply section 18's research rules; no hiring promises or mandatory numbers.
+2. **7.2 — Help learners explain their work.** Improve behavioral and project-defense practice with clear examples and relevant follow-ups. Preserve the existing 50 question IDs and review additions for duplication. Decide Story Bank storage with the owner before adding personal persistence. No paid AI requirement.
+3. **7.3 — Check the experience and prepare release.** Verify actual template editing/export, PDF text and reading order, protected access, old links, mobile, keyboard and preserved functionality. Update sources/docs. Record technical completion, content review, learner validation and publication separately; deployment stays with the owner.
+
+The existing numbering and scope below remain intact. Documentation approval does not approve application coding; the proposed UI still awaits owner approval.
+
+| Subphase | Complete scope | Exit |
+|---|---|---|
+| **7.0** | Research, current-guide/PDF/access baseline, inventory and six desktop/mobile boards; no application coding | Findings and owner decisions recorded; UI approval remains separate |
+| **7.1** | Complete Resume Guide: corrections, eight destinations, four annotated resumes, engineering-work guidance, three template families, local worksheet/exercises, checklist/PDF | Real content/assets and formats verified; preserved routes/content and approved UI |
+| **7.2** | Original behavioral/story practice and 15-area project-defense scope; preserve 50 questions and reconcile up to 15 additions | IDs/client-server parity and factual practice; settle storage before personal persistence |
+| **7.3** | Final integration, actual format editing/export checks, responsive/keyboard/privacy review and docs | Technical/content/learner/publication status separated; owner deploys |
+
+RG-R0–RG-R9 remain internal acceptance references, not ten separate phases: R0 maps to 7.0, R1–R8 to 7.1, R9 to 7.3. Prioritise examples/templates in 7.1. Complete one end-to-end original template workflow, then all three families; do not silently stop at one sample. Use focused checks for small changes.
 
 ## 15. Testing and acceptance
 - Existing guide, anchors, checklist download and Analyzer link continue working.
@@ -97,6 +106,127 @@ Prioritize RG-R4 and RG-R6 as product differentiators, while respecting their co
 - Release gate: zero known critical factual, privacy, broken-download or clipping defects. Record unresolved lower-priority issues and rollback path. Keep existing guide available until replacement passes checks.
 
 ## 16. Agent handoff and audit limitations
+
+This section records the earlier drafting baseline. The dated 7.0 checkpoint and sections 17–20 supersede its no-fresh-audit statement; they do not claim new application implementation, template creation or learner validation.
 Before implementation, inspect current HEAD/local changes and instructions; reconcile this corrective companion with approved Phase 7 plans. Preserve stable IDs and existing content, free-core access and privacy. Do not silently change roadmap, auth policy or unrelated modules. Ask for approval on conflicts. Do not stage, commit, push or deploy unless explicitly authorized. Report changed files, actual tests and results, screenshots/preview checks, remaining limitations and next slice.
 
 This plan is based on the prior source audit at the stated revision and the approved direction emphasizing templates and YOE-separated examples. No fresh live visual audit, checklist rendering, template creation, test execution or comprehensive Indian recruitment-market study was performed when authoring this file. The proposed examples, formats and pilot targets are implementation requirements, not completed assets or measured results. No repository code was modified.
+
+## 17. Current-guide audit — 26 December 2026
+
+Inspected source at `d76610e` and the built production bundle using isolated Chrome, a synthetic session and intercepted API/external requests. No live account, real resume, provider or database. Temporary audit evidence: `.tmp/phase70-resume-audit/`; preservation hashes are retained in the content register.
+
+| Baseline | Observed |
+|---|---|
+| Instructional content | Five basic IDs: `one-page`, `bullet-formula`, `file-format`, `ats`, `links-profiles`; six section IDs: `contact`, `education`, `skills`, `experience`, `projects`, `honors`. Preserve all 11 |
+| Examples/roles | 13 section-level weak/strong pairs, one fictional Rahul resume, four role variants: SDE intern, Backend, Frontend, Data |
+| Navigation | Six outline anchors: `basics`, `sections`, `roles`, `example`, `habits`, `tools`; outline visible at 1440px, absent at 390px |
+| Checklist/export | 17 items: Content 6, Format 5, Before I send 6. Actual PDF download succeeded; parser extracted one page and all three group titles |
+| Assets | Existing checklist PDF export and two external tools, Overleaf/FlowCV. No internal editable resume-template library |
+| Access/geometry | Signed-out `/resume` redirected to login with returnTo; signed-in synthetic desktop light 1440px/mobile-layout dark 390px rendered without sampled horizontal overflow |
+| Analyzer links | One header CTA is mounted initially; six additional section links mount on expansion. Do not describe seven initially visible CTAs |
+| Format tooling | Word executable detected, not launched/validated. No `pdflatex`, `xelatex`, `libreoffice` or `soffice` found on PATH; no installations |
+
+### Corrections and retained material
+
+| Finding | Planned 7.1 action |
+|---|---|
+| Full example is late and collapsed; no template library | Make Examples/Templates initial task choices; retain existing useful teaching |
+| Mobile has no local outline | Add a clear section menu with keyboard/focus/Back behavior |
+| File-format text says software cannot read unselectable text | Explain selection as an initial check, OCR variation and PrepStack's specific parser limitations separately |
+| Skills section says Analyzer never suggests unsupported skills | Describe safeguards and limits; document support is not verified competence |
+| Bullet ladder can imply numbers are necessary | Give a strong qualitative outcome as well as genuinely measured examples; label fiction and measurement assumptions |
+| Checklist makes Analyzer compulsory | Replace that required item with a useful self-check; put Analyzer outside as optional feedback |
+| Experienced guidance is thin | Add 3–4 YOE ownership/scope/trade-offs without a fifth example or inferred management experience |
+| Font/bullet/project counts look prescriptive | Present conventions with context, readability checks and employer/campus instructions taking precedence |
+| Fictional contacts/metrics need care | Preserve Rahul identity/useful content; use safe contact placeholders and verify any corrected chronology/arithmetic |
+| Old source ledger marks claims unverified | Fresh research guides corrections; it does not certify unchanged wording or independent review |
+
+## 18. Research ledger and decisions
+
+Inspected on **26 December 2026**. Provider pages establish public descriptions, not measured accuracy. Forum questions are self-reports, not surveys or hiring evidence. No paid competitor/editor account, recruiter interview, template copying or comprehensive Indian-market study. Use original content and assets.
+
+| ID | Source | Evidence | Decision / limit |
+|---|---|---|---|
+| RG70-01 | [MIT CAPD: writing about skills](https://capd.mit.edu/resources/resumes-writing-about-your-skills/) | Institutional guidance | Context, action and outcome; numbers where grounded. Teach fact-to-bullet reasoning, not a mandatory percentage. |
+| RG70-02 | [Yale technical resume sample](https://ocs.yale.edu/resources/stemconnect-technical-resume-sample/) | Institutional guidance | Adapt sections to relevant work; summaries are optional. US guidance is not a universal Indian placement rule. |
+| RG70-03 | [Greenhouse unsuccessful resume parse](https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse) | ATS vendor documentation | Columns, graphics and complex headers can affect parsing. Extraction behavior does not establish a hiring score. |
+| RG70-04 | [Microsoft how we hire](https://careers.microsoft.com/v2/global/en/hiring-tips) | Employer guidance | Represent experience honestly and explain relevant examples. Do not convert one employer policy into a universal hiring formula. |
+| RG70-05 | [IIT Madras public placement rules](https://placement.iitm.ac.in/students) | Indian institutional guidance | Institution-specific formats and genuine details can be required. Follow the learner's own campus rules, not IITM rules universally. |
+| RG70-06 | [Engineering resume accomplishments](https://jacobian.org/2020/may/8/engineering-resume-accomplishments/) | First-person practitioner, 2020 | Engineering results can be difficult to measure or attribute. Teach individual contribution and meaningful outcomes; dated advice is not a market survey. |
+| RG70-07 | [FlowCV](https://flowcv.com/) | Provider-described workflow | Template previews and clear export actions are useful references. No editor/account/paid-tier hands-on comparison. |
+| RG70-08 | [Reactive Resume](https://rxresu.me/) | Provider-described workflow | Make formats discoverable. Do not import its builder, tracking and AI scope into this handbook. |
+| RG70-09 | [Overleaf resume gallery](https://www.overleaf.com/latex/templates/tagged/cv) | Gallery inspected | Preview plus editable-source discovery; licenses and layouts vary. Create original templates rather than copy gallery assets. |
+| RG70-10 | [JSON Resume schema](https://jsonresume.org/schema) | Schema documentation | Separate content from rendering and keep sections optional. Reference only: no dependency or replacement schema approved. |
+| RG70-11 | [NN/g progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/) | UX guidance | Common tasks first; deeper explanation on demand. Do not bury the example/template entry behind many accordions. |
+| RG70-12 | [W3C reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) | Accessibility guidance | Readable reflow and text equivalents for paper previews. Static concepts do not prove accessibility. |
+| RG70-13 | [Anthropic frontend design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) | Public design instructions | Subject-led composition, readable type and purposeful motion within existing PrepStack brand and owner constraints. |
+| RG70-14 | [Quantifying software contributions](https://workplace.stackexchange.com/questions/143735/resume-how-to-quantify-my-contributions-as-a-software-engineer) | Public discussion, 2019 | A self-reported 2.5-YOE engineer asks about unmeasured impact and team attribution. A concrete teaching case, not a prevalence estimate. |
+| RG70-15 | [Numeric detail without data](https://workplace.stackexchange.com/questions/200818/how-do-i-add-kpis-and-numeric-detail-to-my-resume-when-i-have-no-such-data) | Public discussion, 2025 | Short engagements and unfinished work create metrics difficulty. Teach delivered scope and honest outcomes; replies are not standards. |
+
+Limited-access leads are **not** counted as fully reviewed: [Harvard](https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/), [MIT sample library](https://capd.mit.edu/resources/sample-resumes/) and [Lever](https://help.lever.co/s/article/Understanding-Resume-Parsing) yielded indexed material but direct opens failed or showed a CSS shell. Two Reddit metrics discussions ([EngineeringResumes](https://www.reddit.com/r/EngineeringResumes/comments/1omwxi2/), [cscareerquestions](https://www.reddit.com/r/cscareerquestions/comments/1pu6fax/)) were index-only; no full-thread/consensus claim. Prefer directly read MIT/Yale/Greenhouse evidence for corresponding guidance.
+
+**Synthesis:** teach actual contribution, method and defensible purpose/outcome. Measurements help when real; do not manufacture impact or attribute team growth to one person. Distinguish local tests from production results. Campus/employer rules override general templates. Add original follow-ups about decisions, tests and limits; never label them confirmed company questions. Use simple English while retaining correct engineering terms.
+
+### Outcome research and owner resources — Phase 7.0 addendum
+
+The following findings extend this research ledger. They guide 7.1; no application content or downloads changed.
+
+| ID | Source and evidence | Decision / limit |
+|---|---|---|
+| RG70-16 | [Jake's Resume](https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs), [author repository](https://github.com/jakegut/resume): inspected template/source, MIT license identified | Suggested external starting point for 0–2 YOE, not an eligibility rule or outcome study. Attribute the original; retain required license notices if adapting. Exports still need verification. |
+| RG70-17 | [Pragmatic Engineer template](https://blog.pragmaticengineer.com/the-pragmatic-engineers-resume-template/): practitioner article, Google Docs/Word options | Suggested external starting point for 2–4 YOE, not a strict cutoff. Link to the original; redistribution permission was not established. No paid editor required. |
+| RG70-18 | [Writing-assistance experiment](https://www.nber.org/papers/w30886): randomized field experiment with nearly half a million jobseekers in an online contract-work marketplace | Reported hiring probability increased 8% relative to control, not eight percentage points. Supports clarity checks; does not establish template superiority, PrepStack efficacy or the same effect in Indian software hiring. |
+| RG70-19 | [MIT Sloan explanation](https://mitsloan.mit.edu/ideas-made-to-matter/job-seekers-ai-boosted-resumes-more-likely-to-be-hired): institutional account of RG70-18 | The same experiment, not independent replication. Explains spelling/grammar assistance; does not require generative AI or prove grammar alone caused every effect. |
+| RG70-20 | [Who gets an interview?](https://blog.learningcollider.org/who-gets-an-interview-9746640a066b): research-team account, 76 recruiters, over 1,000 engineers' resumes, platform interview outcomes | The reported 55% result is study-specific screening/prediction accuracy. Do not present it as every recruiter's accuracy, an individual's hiring chance or a universal coin-flip benchmark. Rejection alone does not establish lack of ability. |
+| RG70-21 | [interviewing.io job-search guide](https://interviewing.io/blog/how-to-get-in-the-door-at-top-companies-part-1): approximately 500 survey responses, mainly 4+ YOE, plus an individual before/after case | Warm referrals ranked highest overall in self-reports. Junior hiring-manager outreach is author advice, not a junior-specific experimental result. A principal engineer's reported 8× interview increase is uncontrolled, not an expected result for 0–4 YOE. |
+
+**Simple teaching rules for 0–4 YOE:** choose a readable template quickly; put relevant work early; explain what you did, how and the actual result; check spelling, grammar, dates, links and the exported document. Projects and internships count without a famous college/employer. Honest qualitative outcomes are valid; never invent metrics or claim team results as personal achievements. Follow employer/campus instructions. Selectable PDF text is an initial check; inspect extraction and reading order too. Keep application guidance short and avoid spam/referral promises. Keep research statistics attributed, not promotional predictions.
+
+**Resource limits:** [Tech Interview Handbook's resume guide](https://www.techinterviewhandbook.org/resume/) was inspected through indexed guidance; the direct page did not load. Fully review relevant passages before adopting specific advice. [Jake's Docs/Word adaptation](https://readableresume.com/jakes-resume-template) did not load: downloads, fidelity and reuse terms remain unverified. [r/EngineeringResumes](https://www.reddit.com/r/EngineeringResumes/) and its [wiki](https://www.reddit.com/r/EngineeringResumes/wiki/index/) are community-feedback resources, not controlled outcome evidence; the wiki was not fully reviewed in this update. Do not label limited-access resources as tested assets or fully verified sources.
+
+No reviewed evidence establishes that one named template increases interviews. External templates complement the **three original template families and four complete examples**; they do not replace that approved scope. The 0–2 / 2–4 split is a flexible recommendation. Keep 3–4 YOE guidance only, not a fifth example or assumed management duties.
+
+## 19. Delivery inventory and proposed UI
+
+- **Four full examples:** preserve Rahul fresher; student without internship (include BCA context); backend 2.5 YOE; frontend/full-stack 2 YOE. New names are proposed, not extra approved personas. No fifth example for 3–4 YOE.
+- **3–4 guidance:** show ownership, scope, decisions and trade-offs from actual work. Offer the nearest correctly labelled example; never relabel 2.5 as 4 YOE or create an empty-filter dead end.
+- **Three original families:** Classic (student/fresher), Engineering (technical work), Professional (ownership/delivery within 0–4). Flexible layouts, not eligibility gates.
+- **Formats:** DOCX, LaTeX source, PDF sample; text/Markdown where feasible, with a matching versioned content source. Verify edit/export, short/long replacements, text order, fonts, links, page breaks, clipping and print readability. Word binary detection is not validation; obtain an approved available compiler before claiming LaTeX execution. Preserve the requirement and report blockers instead of removing formats or publishing fake links.
+- **Engineering work:** performance, reliability, tests, scalability, security, architecture, data, concurrency, delivery/DevOps, maintainability, business rules and individual contribution, proportionate to 0–4 YOE.
+- **Worksheet:** deterministic editable draft, entered facts only, optional measurement, copy/reset. Transient page state; no AI call, account saving or factual-verification claim.
+- **Checklist:** 17 meaningful checks with corrected wording and preserved coverage/PDF. Interactive state is transient by default; no persistence assumed.
+
+**Design read:** a practical career handbook/workbench, not a marketing hero or AI editor. Apply Taste app-screen guidance and Anthropic frontend design within existing PrepStack Geist typography, warm light/neutral dark tokens, layered paper/detail surfaces and amber-specular controls. Preserve navbar/theme/Reveal/Accordion motion and reduced-motion behavior; no new animation library.
+
+Eight local destinations: fundamentals, resume sections, write better bullets, show engineering work, role guides, examples, templates, final checklist. First view has one primary example action, a template choice and quiet fundamentals entry. Experience selection changes guidance, not skill status/job eligibility. Role filters stay independent and imply only available reviewed material.
+
+Desktop uses a quiet local sidebar and useful preview/annotation. Mobile uses one section menu and reflowing reading text, not tiny scaled A4 prose. Keep `/resume` protected; prefer additive section/example/filter query state inside the existing route with reload/Back support. Preserve all six old anchors: `#example` reaches Rahul, and habits/tools retain their meaningful content. No display-derived progress IDs.
+
+### Six reviewable boards — twelve proposed screen states
+
+Generated **layout concepts**, not implemented screenshots, reviewed resumes or verified downloads.
+
+| Board | Image | Views |
+|---|---|---|
+| 1 | [Overview](resume-phase70/01-overview.png) | Desktop + mobile |
+| 2 | [Four-example library](resume-phase70/02-example-library.png) | Desktop + mobile |
+| 3 | [Annotated resume](resume-phase70/03-annotated-example.png) | Desktop + mobile |
+| 4 | [Template library/detail](resume-phase70/04-template-library.png) | Desktop + mobile |
+| 5 | [Bullet worksheet](resume-phase70/05-bullet-worksheet.png) | Desktop + mobile |
+| 6 | [Checklist/PDF](resume-phase70/06-final-checklist.png) | Desktop + mobile |
+
+**Written corrections override incidental generated text:** keep navbar/page theme coherent (board 02 has a light navbar over a dark page); standardise local labels/components; preserve Rahul and the four-example inventory. Generated names/dates/wording and board numbering are not canonical. In particular, do not copy the annotated board's dates as evidence of 2.5 YOE: author/check a consistent fictional timeline. Template previews reuse approved personas or placeholders. Keep all 17 checklist items despite the illustrated subset. The mobile explanation must remain readable. These corrections accompany layout approval.
+
+## 20. Status, entry gate and verification
+
+| Dimension | Phase 7.0 result |
+|---|---|
+| Technical | Existing source/bundle/PDF baseline recorded; no application implementation |
+| Content review | Source-led correction plan; no independent certification of all old/new content or fictional metrics |
+| Learner experience | Six desktop/mobile concepts; no learner study, real-device or accessibility certification |
+| Publication | Existing guide unchanged; new assets/UI await approval and 7.1 implementation |
+
+Story Bank persistence is **unapproved until 7.2**, per owner reply. No story collection/account field or resume archive now. Behavioral/project defense remains 7.2; Analyzer scoring/report changes remain 10A. No Knowledge regeneration, seed or embedding needed for this planning work.
+
+**7.1 entry:** owner approves UI with written corrections; recheck working tree and preserve IDs/access/anchors/PDF/useful content; implement Resume only. Verify exact claims, fictional timelines and numbers during authoring. Use focused content/helper/format/mobile/keyboard/privacy checks, then justified integration checks; do not repeat full suites after small edits. Separate independent review and deployment from technical results, and leave commit/push/deployment to the owner.

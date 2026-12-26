@@ -1,5 +1,13 @@
 # PrepStack project status
 
+## Phase 7.0 Resume research and screens — 26 December 2026
+
+Research update: [outcome findings and resource limits](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#outcome-research-and-owner-resources--phase-70-addendum) are recorded. Three remaining implementation subphases: 7.1 Resume, 7.2 Behavioral/project defense, 7.3 integration. The 0–4 YOE scope and pending UI approval remain; no application changes or new effectiveness claims.
+
+Research/baseline and six desktop/mobile proposals are prepared; application implementation has not started. Owner confirmed **0–4 YOE**, **four core examples**, **3–4 guidance only** and **Story Bank storage decision at 7.2**. [Resume plan](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md) records sources, corrections, asset inventory and four delivery slices. No new template/example files are shipping.
+
+Baseline: five basics + six sections, 13 weak/strong pairs, four role variants, one complete Rahul example and 17 checklist items. Isolated Chrome sampled 1440px light / 390px dark, protected access and actual PDF download; one-page extractable output. [Evidence/limits](TESTING.md#phase-70-resume-research-and-ui-proposals--26-december-2026). No app code, provider/database, Knowledge or deployment change; no full suites/build for docs/images-only work. **Next approval: proposed UI before 7.1.** Independent review, learner validation and actual template format verification remain separate.
+
 ## Phase 8A interactive visual roadmaps — 26 December 2026
 
 Phase 8A is implemented locally for all **16 roadmaps / 127 existing milestones / 290 topic groups** using the same content, routes and IDs. Bare roadmap routes open Map; Read steps opens the existing reader. Legacy fragment-only URLs still open their original step/topic directly. Selecting a node never changes saved progress.

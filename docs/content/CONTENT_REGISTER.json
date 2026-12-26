@@ -111003,5 +111003,133 @@
       "liveDeployment": "not-run",
       "liveKnowledgeSeed": "not-run"
     }
+  },
+  "resumeGuidePreparation": {
+    "phase": "7.0",
+    "date": "2026-12-26",
+    "baselineRevision": "d76610e",
+    "status": "research-and-proposals-prepared-awaiting-owner-ui-approval",
+    "plan": "docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md",
+    "evidence": "TESTING.md#phase-70-resume-research-and-ui-proposals--26-december-2026",
+    "ownerDecisions": {
+      "softwareYoe": "0–4",
+      "coreCompleteExamples": 4,
+      "threeToFourYoe": "guidance only; no fifth example",
+      "storyBankStorage": "unapproved; decide in 7.2",
+      "templateFamilies": [
+        "Classic",
+        "Engineering",
+        "Professional"
+      ]
+    },
+    "sourceHashes": {
+      "client/src/data/resumeGuide.js": "992df7f7ab95c443ba1049c24660800a81b2153aeb5a801934300cf7cec5a94b",
+      "client/src/pages/Resume.jsx": "5da6f1cb746cf2fe4640a250f621e8b7ee748e96637e9cec1dffcbf1e6272133",
+      "client/src/components/pdf/ResumeChecklistPDF.jsx": "d54545df7ee0f8fae36863220ff4ffa2c000a460dd6344596f79ba21e5fd2dea",
+      "client/src/utils/exportResumeChecklistPdf.js": "281dfe0c91380f2f1d49334163d77bff6d60a7a5dafd3731a391d6140e62f76b",
+      "client/src/app.routes.jsx": "554c8dd1c83150f3f198bc8f5fe62a3a7b2003fa78a3445423306a1686334254"
+    },
+    "sourceIds": [
+      "RG70-01",
+      "RG70-02",
+      "RG70-03",
+      "RG70-04",
+      "RG70-05",
+      "RG70-06",
+      "RG70-07",
+      "RG70-08",
+      "RG70-09",
+      "RG70-10",
+      "RG70-11",
+      "RG70-12",
+      "RG70-13",
+      "RG70-14",
+      "RG70-15",
+      "RG70-16",
+      "RG70-17",
+      "RG70-18",
+      "RG70-19",
+      "RG70-20",
+      "RG70-21"
+    ],
+    "baseline": {
+      "basicIds": [
+        "one-page",
+        "bullet-formula",
+        "file-format",
+        "ats",
+        "links-profiles"
+      ],
+      "sectionIds": [
+        "contact",
+        "education",
+        "skills",
+        "experience",
+        "projects",
+        "honors"
+      ],
+      "weakStrongPairs": 13,
+      "roles": [
+        "SDE intern",
+        "Backend",
+        "Frontend",
+        "Data"
+      ],
+      "completeExamples": 1,
+      "checklistItems": 17,
+      "outlineAnchors": [
+        "basics",
+        "sections",
+        "roles",
+        "example",
+        "habits",
+        "tools"
+      ],
+      "signedOutDestination": "/login?returnTo=%2Fresume"
+    },
+    "boards": [
+      {
+        "slug": "01-overview",
+        "title": "Overview",
+        "path": "docs/refinement-plans/resume-phase70/01-overview.png",
+        "sha256": "8d8873ee649a9478b04ca68fa048b403dd713af62f4dae35b0cd1ea6a3c0db60"
+      },
+      {
+        "slug": "02-example-library",
+        "title": "Four-example library",
+        "path": "docs/refinement-plans/resume-phase70/02-example-library.png",
+        "sha256": "484ef1353af95c7d44ac76946357f807cc6e1a73ae76f8c6fbc62e99409e3306"
+      },
+      {
+        "slug": "03-annotated-example",
+        "title": "Annotated resume",
+        "path": "docs/refinement-plans/resume-phase70/03-annotated-example.png",
+        "sha256": "6c2215fd7a60711caaa58a4de815c69fde392e936ff5b05dd91f27c40027b940"
+      },
+      {
+        "slug": "04-template-library",
+        "title": "Template library/detail",
+        "path": "docs/refinement-plans/resume-phase70/04-template-library.png",
+        "sha256": "fe285dbd0c933ca656caeb2edd0fd561f8f79cb1c2b39b14a3d64f7552d6cc4b"
+      },
+      {
+        "slug": "05-bullet-worksheet",
+        "title": "Bullet worksheet",
+        "path": "docs/refinement-plans/resume-phase70/05-bullet-worksheet.png",
+        "sha256": "474a39c05d53d7e1f43ec4128de36719523c733419879ac41a03b2e01c0a3480"
+      },
+      {
+        "slug": "06-final-checklist",
+        "title": "Checklist/PDF",
+        "path": "docs/refinement-plans/resume-phase70/06-final-checklist.png",
+        "sha256": "23869482e6567cd123a01214804ffff5a5e2f18b11d214dbdd9225dc8b3951f7"
+      }
+    ],
+    "applicationCodeChanged": false,
+    "contentRewritten": false,
+    "independentReview": "pending",
+    "learnerValidation": "not-run",
+    "publication": "existing-guide-unchanged; proposed assets not built",
+    "knowledgeChanged": false
   }
 }

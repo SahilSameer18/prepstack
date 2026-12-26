@@ -6,6 +6,8 @@ The owner approved all implemented content for production. The release build now
 
 **Phase 8A, local UI:** all sixteen paths now offer an interactive map and the same Read steps reader. Existing content/progress remain intact. No new service, AI call or Knowledge reseed is required for this UI change. [Focused checks and screenshots](TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026). Final visual acceptance and deployed availability remain owner-verified.
 
+**Phase 7.0 preparation:** Resume research/baseline and six desktop/mobile concepts are in the [Resume plan](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md). Audience 0–4 YOE; four examples and three template families are planned for 7.1, not implemented downloads. UI approval precedes coding; the existing guide/access remain unchanged.
+
 <div align="center">
 
 [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)

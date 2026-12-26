@@ -1,5 +1,17 @@
 # Handoff: how to continue PrepStack with a different AI agent
 
+## Phase 7.0 handoff — 26 December 2026
+
+Research update: Resume plan's outcome addendum records RG70-16–21 and access limits. The 8% increase is relative and marketplace-specific; the recruiter result, survey and individual case are not learner predictions. External templates complement the three original families. Remaining work is 7.1 → 7.2 → 7.3 after UI approval; no coding is authorised by this docs-only update.
+
+Read [Resume Guide v2](refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md), sections 17–20. Research/baseline and six UI boards are prepared; owner UI approval precedes 7.1 coding. Four Career slices: 7.0 research, 7.1 Resume, 7.2 Behavioral/project defense, 7.3 integration. Main order 8 → 7 → 5 → 6.
+
+Owner: **0–4 YOE**, four full examples (Rahul fresher, student without internship, backend 2.5, frontend/full-stack 2), **3–4 guidance only**, three template families; Story Bank persistence unapproved until 7.2. Keep `/resume` protected and Analyzer optional. No AI/backend requirement for the handbook/worksheet.
+
+Concepts: `docs/refinement-plans/resume-phase70/`; written corrections override generated sample dates/personas/theme artifacts. They are not implementation or reviewed resume assets. Preserve Rahul/IDs/anchors and all 17 checklist checks. Source hashes: `CONTENT_REGISTER.json` → `resumeGuidePreparation`. Temporary audit evidence: `.tmp/phase70-resume-audit/`.
+
+[Verification](../TESTING.md#phase-70-resume-research-and-ui-proposals--26-december-2026) is scoped. Word executable presence is not edit/export validation; TeX tools were not on PATH. Verify real formats in 7.1, never fake compiler results. No application/source-content, auth, personal storage, Knowledge, deployment or provider change.
+
 ## Phase 8A map handoff — 26 December 2026
 
 Phase 8A is implemented locally for all **16 roadmaps / 127 existing milestones / 290 topic groups** using the same content, routes and IDs. Bare roadmap routes open Map; Read steps opens the existing reader. Legacy fragment-only URLs still open their original step/topic directly. Selecting a node never changes saved progress.

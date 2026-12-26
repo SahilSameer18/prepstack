@@ -538,6 +538,8 @@ These are targeted quality fixes, not additional feature expansion. Use original
 
 ### 8.1 Resume Guide v2 (Phase 7)
 
+**Owner-confirmed 26 December scope:** 0–4 YOE; exactly four full examples and three template families. Provide 3–4 YOE guidance only, not a fifth resume. [Phase 7.0 research and screen proposals](RESUME_GUIDE_V2_FIX_PLAN.md#phase-70-checkpoint--research-and-ui-proposals-complete) are prepared; owner UI approval is required before 7.1 coding. Story Bank storage remains unapproved until 7.2. The staged workflow below establishes quality without removing the full approved library.
+
 Keep the complete career-stage examples and editable template library, prioritized by quality. Start with a small complete fresher example and an experienced (e.g. 2–3 YOE backend) example; retain previous example. Label fictional examples; do not inflate YOE. Add remaining experience groups after pilot/approved scope. Each example should annotate **why** a bullet belongs at that career stage, which parts are genuine proof and what must be replaced.
 
 Actual writing comparison (fictional):

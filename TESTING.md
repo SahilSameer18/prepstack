@@ -1,3 +1,21 @@
+## Phase 7.0 Resume research and UI proposals — 26 December 2026
+
+Outcome-research addendum is documentation-only: plan, sources, register, execution/status and handoff references updated. Local documentation links, register JSON/source IDs, patch whitespace and unchanged client/server source were checked. No app suites, lint/build, seeds, embeddings or runtime changes for this update. External-resource access limits remain recorded; this check does not establish download fidelity or resume outcomes.
+
+Preparation-only at `d76610e`; owner decisions and sources in the [existing Resume plan](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-70-checkpoint--research-and-ui-proposals-complete).
+
+| Actual inspection/check | Result / limit |
+|---|---|
+| Source inventory | Five basic + six section IDs; 13 weak/strong pairs; four role variants; one full example; six outline anchors; 17 checklist items |
+| Isolated production-bundle Chrome | `/resume` guest → login with returnTo; synthetic signed-in 1440px light / 390px dark rendered; all API/external calls intercepted, no live account/database |
+| Responsive baseline | No sampled document overflow; outline visible on desktop, absent on mobile. Not a full responsive/keyboard suite |
+| Actual checklist download | Download succeeded; existing `pdf-parse` 2.4.5 extracted one page, all three group titles and the current required Analyzer item. No ATS/hiring accuracy or visual PDF-clipping claim |
+| Tool inventory | Word executable found, not launched/validated. TeX/LibreOffice tools absent from PATH; nothing installed |
+| UI proposals | Six generated 1536×1024 PNGs, each desktop/mobile; not browser-verified implementations or real template downloads |
+| Planning verification | Local Markdown links/authority, PNG headers/dimensions/hashes, application-source hashes and patch whitespace checked |
+
+Temporary baseline/PDF/captures: `.tmp/phase70-resume-audit/`. Source hashes are retained in the content register. No server/client suites, build/lint, Knowledge regeneration, seeds/embeddings, paid API, deployment or app coding for this docs/images-only slice. Source inspection/two widths do not prove full accessibility, learner comprehension or template Word/LaTeX/PDF compatibility. Independent review and learner validation remain pending; owner UI approval precedes 7.1. Unrelated `.claude/settings.local.json` preserved.
+
 ## Phase 8A interactive visual roadmaps — 26 December 2026
 
 UI-only implementation across **16 paths / 127 milestones / 290 topic groups**, followed by owner-authorised design refinement. The owner requested no further broad suites; the broad browser run was stopped and is not counted as a pass.
