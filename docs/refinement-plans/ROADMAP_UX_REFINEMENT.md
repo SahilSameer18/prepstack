@@ -8,7 +8,7 @@ Preserve the sixteen phases, existing functionality, content depth, IDs and hist
 
 **Placement:** remaining authoring in 8.3, compatible integration in 8.4 and verification in 8.5; no extra numbered phase
 **Scope:** Roadmap module, with integration boundaries for My Plan and Knowledge
-**Status:** Proposed corrective plan; verify current implementation before execution.
+**Status:** Owner approved the visual concept and delivery phase 2 on 26 December 2026. Catalogue/navigation implementation is technically complete locally; delivery phases 3–4, actual-screen acceptance and publication remain pending. [Verification](../../TESTING.md#roadmaps-delivery-phase-2--26-december-2026).
 
 ## 1. Product philosophy
 
@@ -216,3 +216,59 @@ Fold remaining corrections into 8.3/8.4/8.5. Preserve the technically verified 8
 ## Final directive
 
 Make PrepStack powerful underneath and simple on the surface. Do not add a view, button, tab or workflow merely because it is technically possible. Every visible element must help the learner understand, act or progress. When two elements serve the same purpose, consolidate them. When a feature is advanced, reveal it only when it becomes useful.
+
+## Four delivery phases — owner review sequence
+
+These are delivery batches over the existing Phase 8/8A plan, not a renumbering of completed 8.0–8.2 work or a replacement master roadmap. The owner approved [this concept](roadmap-approved-design.png) and authorised delivery phase 2. Phases 1–2 are now complete locally; BUILD_CHECKLIST.md remains the execution authority for further work.
+
+| Delivery phase | Scope | Approval / exit |
+| --- | --- | --- |
+| 1 — Design approval | Reconcile the current screens and show branded catalogue, desktop detail/sidebar and mobile concepts with real curriculum text. | Owner approves the screens; generated concept images do not establish implemented behavior, accessibility or responsive correctness. |
+| 2 — Catalogue and navigation | Implement approved screens for the nine existing paths; consolidate duplicate learner entry points and preserve routes/anchors. | Focused navigation, keyboard and layout checks with actual screenshots. |
+| 3 — Curriculum and expansion batches | Complete actionable topic/resource/project/checkpoint authoring for existing paths and develop the seven expansion candidates in the module companion's prerequisite-led batches C–F. Preserve optional scheduling and truthful availability. | Per-path source/content/link/compatibility records; unsupported planner goals stay unavailable. Candidates are published individually only after verification and release approval. |
+| 4 — Integration and release preparation | Verify the complete delivered scope, responsive states, history/progress compatibility and supported integrations; reconcile docs and publication status. | Required final checks and a precise release handoff. Unready entries remain explicitly pending. |
+
+The seven candidates remain in scope: Data Engineering and QA/Test Automation first; AI Application Engineering next; priority Forward Deployed Engineering after its relevant software foundations (AI branch after AI foundations); Cybersecurity Foundations, Platform/SRE and MLOps/ML Engineering follow their own prerequisites. This is authoring order, not a claim of mandatory whole-roadmap prerequisites. See [delivery batches](../../direction/module/ROADMAP_MODULE.md#delivery-batches).
+
+Phase 8A's visual graph remains approved future scope over the same curriculum; the current design approval concerns the default list/detail experience. Review its presentation after list/link stability. Do not silently remove it, make it the default, or treat it as a second curriculum or an automatic blocker before Phase 7.
+
+## UI reference research — awaiting owner review
+
+This section records the research before design approval; it is not publication approval. The owner subsequently approved [the concept](roadmap-approved-design.png) and the catalogue/navigation implementation in delivery phase 2. An earlier unapproved HTML exploration was moved to `.tmp/roadmap-ui-prototype-unapproved.html`; it is not the approved design or production code.
+
+### Evidence and limits
+
+Public first-party page content, exposed controls and indexed design references were inspected. Live browser inspection was unavailable; competitor layout at specific widths, animation, sticky positioning and mobile interaction were not verified. Pinterest search and idea pages could not be accessed. Do not claim Pinterest findings or measured usability improvements. Gallery descriptions express their authors' intentions, not demonstrated learner outcomes.
+
+| Reference | Observed information / reference purpose | PrepStack recommendation (not a competitor fact) |
+| --- | --- | --- |
+| [roadmap.sh catalogue](https://roadmap.sh/roadmaps/) and [Frontend](https://roadmap.sh/frontend) | Catalogue separates role, skill and beginner destinations; detail exposes a purpose and progress action. Interactive map behavior was not verified. | Make choosing a path easy; do not require beginners to interpret a large dependency graph first. |
+| [Master.dev paths](https://master.dev/learn/) and [Beginner](https://master.dev/learn/beginner/) | Frontend Masters URLs redirected here during research. Paths describe outcomes and durations; detail separates ordered core coursework from optional electives and explains transitions. | Explain readiness, order and optional depth. Course duration is not a job-readiness promise. |
+| [Codecademy catalogue](https://www.codecademy.com/catalog) and [Front-End Engineer](https://www.codecademy.com/learn/paths/front-end-engineer-career-path) | Comparable level/time/type metadata; detail exposes prerequisites and a numbered syllabus with explicit expansion. | Use a small metadata set and progressive disclosure; nine paths do not need a large filter system. |
+| [Scrimba Frontend path](https://scrimba.com/frontend-path-c0j) | Audience, build outcomes and module purposes are explicit. Public content includes lesson titles and module metadata. | State what learners will build and why each step matters. Only show completion counts backed by real tracking. |
+| [Neoteric Pathways on Dribbble](https://dribbble.com/shots/16936683-eLearning-Pathways-Dark-Theme-UI-by-Neoteric) | Indexed dark catalogue and path-detail references. | Explore restrained surfaces and a clear path/content hierarchy; do not copy unrelated global navigation or cosmetic progress. |
+| [Imad Oualla Roadmap LMS](https://dribbble.com/shots/26256219-Roadmap-LMS-Dashboard) | Indexed visual roadmap dashboard reference. | Explore numbered sequencing; badges, points and a large canvas are not required for PrepStack. |
+| [SkillUp by Victor](https://dribbble.com/shots/26419238-SkillUp-Clean-Minimal-Course-Dashboard-UI) | Course dashboard concept with sidebar and progress emphasis. | Compare spacing and hierarchy without copying statistics panels that do not help choose or follow a path. |
+| [Cadence by Muhammad Bilal](https://dribbble.com/shots/27682863-Learning-Path-Dashboard-for-a-Design-Course-Platform) | Author describes distinct current, completed and upcoming path states. | Give the selected step a clear visual state. Do not infer completion or lock optional topics without a product rule. |
+| [Metalab: Pitch](https://www.metalab.com/work/pitch) and [research process](https://www.metalab.com/blog/ux-research-how-why) | Product/brand case and a research process that starts with understanding the user problem. | Seek a cohesive, recognizable product rather than imitate a studio's marketing site. |
+| [Instrument services](https://www.instrument.com/services) | Brand, marketing and product are distinct offerings linked through a brand system. | Keep PrepStack's identity consistent while giving learning screens a quieter density than promotional pages. |
+| [Clay portfolio](https://clay.global/work) | Work spans branding, websites and digital product design systems. | Treat catalogue, detail and mobile as one designed system; the portfolio is not evidence for a particular educational sidebar. |
+| [Work & Co](https://work.co/) | Homepage uses an explicit introduction and index to its work/services. | Explore editorial hierarchy and direct labels; do not transplant an agency homepage into a curriculum. |
+| [W3C disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | Buttons toggle content with Enter/Space and expose expanded state. | Use semantic controls for topic groups and the mobile step picker; verify focus and visibility during implementation. |
+
+### Proposed visual direction
+
+**A crafted learning library, followed by a focused curriculum workspace.** Preserve PrepStack's amber identity, existing fonts and useful motion. Proposed measurements below are design starting points, not verified accessibility or usability results.
+
+- **Catalogue:** compact introductory heading, a plain explanation and a small numbered path motif. Bring actual paths into the first viewport. Group the nine existing paths under simple headings without hiding them behind tabs. Use a consistent two-column desktop card grid, one column on phones. Each card has the role, one concrete outcome, readiness, a few representative technologies and one Explore action. Avoid invented estimates, decorative charts and a wall of Coming soon cards. Keep seven expansion candidates unpublished.
+- **Path detail:** short title/outcome/readiness header; one ordered step navigator at left and the selected step at right. A numbered vertical connector can provide orientation without a zoomable graph. Do not repeat the entire path in a right sidebar or in the main panel.
+- **Step content:** a concrete goal, named topic groups and precise technical topics. For example, JavaScript Core contains Variables and data types, Control flow, Functions and scope, Arrays and objects, DOM, Events and forms, Async JavaScript, APIs and errors, and Debugging and modules. Show concise topic previews; expand a group for its full scope. Keep verified step-wide resources clearly labelled as step resources until group-specific associations are authored. End with checks and the existing mini-project, progressively disclosed where lengthy.
+- **Sidebar:** approximately 260–280px wide on a desktop, text labels beside step numbers, amber selection plus a non-colour indicator. Expand only the selected step's topic groups. No duplicated global navigation and no decorative checkmarks. Keep all learning steps available; reading a page must not mean completing it.
+- **Mobile/tablet:** collapse the side column when content becomes cramped, not by device name alone. Use a labelled All steps control with the current position; reveal an inline ordered list and return to selected content on selection. Preserve the same content order and stable links. No tiny graph, hover-only navigation or stacked sticky bars.
+- **Typography and surfaces:** retain current Geist; start with roughly 16px body text and comfortable line height, visible secondary text, subtle borders and restrained corner rounding. Keep the reading column around 65–75 characters where appropriate. Do not use tiny uppercase labels as the main explanation.
+- **Motion:** retain the established navigation animation; use short selection/disclosure transitions and a reduced-motion alternative. No scroll hijacking, automatic camera movement or delays before content becomes usable.
+- **Truthful actions:** Explore roadmap, Open resource and View next step are safe presentation actions. Continue learning needs a reliable saved location. My Plan is an optional scheduling handoff and remains the only scheduler. Do not add a competing Start button to every topic.
+
+### Next review artifact
+
+The catalogue/desktop/mobile concept was shown and approved. Delivery phase 2 implements that direction with real preserved content, the actual existing navbar/theme/Reveal motion, one sidebar, native mobile All steps control and compact group disclosures. Current-path preview URLs alias the canonical detail in DEV. Draft groups stay DEV-only; production renders original topic text until delivery 3 verifies its replacement. All 83 existing steps and source bodies remain intact. See the [actual checks and screenshot paths](../../TESTING.md#roadmaps-delivery-phase-2--26-december-2026). Owner acceptance of implemented screens and publication remain separate from concept approval. Next: author precise destinations and develop the seven candidate batches in delivery phase 3 when authorised.

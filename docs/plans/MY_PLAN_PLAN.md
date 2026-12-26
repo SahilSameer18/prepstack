@@ -1,5 +1,7 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**Roadmaps presentation compatibility, 26 December 2026:** catalogue/detail/navigation are updated locally without altering roadmap source IDs, planner catalogues, saved items, dates, Today or scheduling. Existing resource and project destinations remain read-only links; no automatic plan creation or completion. [Focused evidence](../../TESTING.md#roadmaps-delivery-phase-2--26-december-2026) includes exact saved frontend-plan item equality before/after reading. Candidate paths do not gain planner support from this work.
+
 **Navigation N4 compatibility, 26 December 2026:** final navigation checks and focus/reduced-motion/sign-out repairs are complete locally. Builder/study routes, Today, task IDs, saved progress, review dates and scheduling code are unchanged. [Verification](../../TESTING.md#navigation-phase-4--26-december-2026) records client/browser tests and 70 existing authentication tests; the planner/full server suite was not rerun for this navigation scope. Publication remains separate.
 
 **Navigation N2/N3 compatibility, 26 December 2026:** global menus, footer and local destination search are updated; My Plan's builder/study URLs, sign-in return logic, saved progress and scheduling remain unchanged. Today receives no new content or controls. [Focused verification](../../TESTING.md#navigation-phases-2-and-3--26-december-2026); no planner or server suite was rerun for this navigation-only slice.

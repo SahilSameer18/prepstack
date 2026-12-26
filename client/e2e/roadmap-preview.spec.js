@@ -3,7 +3,51 @@ import fs from 'node:fs';
 
 const paths = JSON.parse(fs.readFileSync(new URL('../src/data/roadmapPreview.json', import.meta.url), 'utf8')).paths;
 
-const frontend = '/roadmaps/preview/frontend#javascript-core';
+const frontend = '/roadmaps/frontend#javascript-core';
+
+for (const [theme, width] of [['dark', 1440], ['light', 1440], ['dark', 390]]) {
+  test(`approved presentation and original resources work in ${theme} at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(value => localStorage.setItem('prepstack-theme', value), theme);
+    await page.goto('/roadmaps');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    await expect(page.getByRole('heading', { level: 1 }).locator('..')).toHaveCSS('opacity', '1');
+    await expect(page.getByRole('link', { name: /Frontend Development.*Explore roadmap/ }).locator('..')).toHaveCSS('opacity', '1');
+    await page.screenshot({ path: testInfo.outputPath(`catalogue-${theme}-${width}.png`) });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+
+    await page.goto(frontend + '/functions-and-scope');
+    await expect(page.getByRole('button', { name: 'Functions and scope', exact: true })).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('heading', { level: 1 }).locator('..')).toHaveCSS('opacity', '1');
+    // Capture the page from its top, rather than place the fixed navbar halfway
+    // down a full-page image after the deep-link scroll.
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.screenshot({ path: testInfo.outputPath(`detail-${theme}-${width}.png`), fullPage: true });
+    await page.getByText('Check your understanding', { exact: true }).click();
+    await expect(page.getByText('Use the browser\'s developer tools to find why a script fails.', { exact: true })).toBeVisible();
+    await page.getByText('Mini-project', { exact: true }).click();
+    await expect(page.getByRole('link', { name: 'Generate an idea with Frontend' })).toHaveAttribute('href', '/ai-projects?stack=Frontend');
+    await expect(page.getByRole('link', { name: /The Modern JavaScript Tutorial/ })).toHaveAttribute('href', 'https://javascript.info/');
+    await page.getByText('Step overview', { exact: true }).click();
+    await expect(page.getByText('Variables, numbers, text, lists and objects', { exact: true })).toBeVisible();
+    await page.getByRole('link', { name: /Next step.*React Basics/ }).click();
+    await expect(page.getByRole('heading', { name: 'React Basics', exact: true })).toBeFocused();
+    await page.goBack();
+    await expect(page.getByRole('heading', { name: 'JavaScript Core', exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Functions and scope', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  });
+}
+
+test('catalogue exposes exactly the nine current paths without competing previews', async ({ page }) => {
+  await page.goto('/roadmaps');
+  await expect(page.getByRole('heading', { name: 'Choose what you want to build.' })).toBeVisible();
+  await expect(page.locator('main a[href^="/roadmaps/"]')).toHaveCount(9);
+  await expect(page.getByText('Browse roadmap previews')).toHaveCount(0);
+  await page.getByRole('link', { name: /Frontend Development.*Explore roadmap/ }).click();
+  await expect(page.getByRole('heading', { name: 'Internet & Web Fundamentals', exact: true })).toBeVisible();
+});
 
 for (const width of [320, 390, 768, 1024, 1440]) {
   test(`topic groups remain readable at ${width}px`, async ({ page }, testInfo) => {
@@ -20,7 +64,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     await expect(page.getByText('A function retaining access to the scope where it was created.', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: /^Arrays and objects/ }).click();
     await expect(functions).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.getByText('Reference behavior', { exact: true })).toBeVisible();
+    await expect(page.getByText(/Array methods.*Reference behavior/)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     expect(await page.getByRole('main').count()).toBe(1);
     expect(writes).toEqual([]);
@@ -38,7 +82,7 @@ test('keyboard disclosure, prerequisite navigation and direct links work', async
   await expect(functions).toBeFocused();
   await page.keyboard.press('Space');
   await expect(functions).toHaveAttribute('aria-expanded', 'true');
-  const first = page.getByRole('link', { name: 'HTML Basics', exact: true }).last();
+  const first = page.getByRole('link', { name: 'HTML Basics', exact: true });
   await first.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'HTML Basics', exact: true })).toBeFocused();
@@ -50,8 +94,14 @@ test('mobile milestone picker and touch toggles stay in place after scrolling', 
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();
   await page.goto(frontend);
-  await page.getByLabel('Choose a milestone').selectOption('react-advanced');
+  const picker = page.getByText(/^All steps/);
+  await picker.tap();
+  await picker.tap();
+  await expect(page.getByRole('link', { name: 'React Advanced', exact: true })).not.toBeVisible();
+  await picker.tap();
+  await page.getByRole('link', { name: 'React Advanced', exact: true }).tap();
   await expect(page.getByRole('heading', { name: 'React Advanced', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'React Advanced', exact: true })).toBeFocused();
   const button = page.getByRole('button', { name: /^TypeScript bridge/ });
   await button.scrollIntoViewIfNeeded();
   await button.tap();
@@ -80,17 +130,17 @@ test('all 16 previews retain explicit candidate status and FDE AI is optional', 
   await expect(page.getByRole('button', { name: /^Conventional integration/ })).not.toContainText('Optional');
 });
 
-test('every path and all 127 milestones render with working topic disclosures', async ({ page }, testInfo) => {
+test('all nine paths and 83 existing steps retain content and working topics', async ({ page }, testInfo) => {
   test.setTimeout(180000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('prepstack-theme', 'dark'));
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   let visited = 0;
-  for (const [index, path] of paths.entries()) {
+  for (const [index, path] of paths.filter(path => !path.candidate).entries()) {
     await page.setViewportSize({ width: index % 2 ? 390 : 1440, height: 900 });
     for (const milestone of path.milestones) {
-      await page.goto(`/roadmaps/preview/${path.slug}#${milestone.id}`);
+      await page.goto(`/roadmaps/${path.slug}#${milestone.id}`);
       await expect(page.getByRole('heading', { name: milestone.title, exact: true, level: 2 })).toBeVisible();
       const first = page.locator('button[aria-controls]').filter({ hasText: milestone.groups[0].title }).first();
       await first.click();
@@ -99,7 +149,7 @@ test('every path and all 127 milestones render with working topic disclosures', 
       visited++;
     }
   }
-  expect(visited).toBe(127);
+  expect(visited).toBe(83);
   expect(errors).toEqual([]);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.goto('/roadmaps/preview/forward-deployed-engineering#fde-04/ai-workflow');
@@ -110,10 +160,10 @@ test('every path and all 127 milestones render with working topic disclosures', 
 test('legacy links, unknown fragments, unknown candidates and reduced motion are safe', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/roadmaps/0#javascript-core');
-  const preview = page.getByRole('link', { name: 'Preview topic groups', exact: true });
-  await expect(preview).toHaveAttribute('href', '/roadmaps/preview/frontend#javascript-core');
-  await preview.click();
   await expect(page.getByRole('heading', { name: 'JavaScript Core', exact: true })).toBeVisible();
+  await page.goto('/roadmaps/preview/frontend#javascript-core/functions-and-scope');
+  await expect(page).toHaveURL(/\/roadmaps\/frontend#javascript-core\/functions-and-scope$/);
+  await expect(page.getByRole('button', { name: 'Functions and scope', exact: true })).toHaveAttribute('aria-expanded', 'true');
   await page.goto('/roadmaps/preview/frontend#%E0%A4%A');
   await expect(page.getByRole('heading', { name: 'Internet & Web Fundamentals', exact: true })).toBeVisible();
   await page.goto('/roadmaps/preview/missing');
@@ -132,7 +182,7 @@ test('saved plan items are unchanged after reading a preview', async ({ page }) 
   expect(created.status()).toBe(201);
   const before = (await created.json()).data.plan;
   await page.goto(frontend + '/functions-and-scope');
-  await expect(page.getByText('Closures', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Parameters.*Return values.*Closures/)).toBeVisible();
   const after = await page.request.get('http://localhost:3100/api/plan');
   expect((await after.json()).data.plan.items).toEqual(before.items);
 });

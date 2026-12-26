@@ -1,59 +1,42 @@
-import React from "react";
-import { ArrowRight } from "@phosphor-icons/react";
-import { Link } from "react-router-dom";
-import { roadmaps } from "../../data/roadmaps.js";
-import PageBackdrop from "../../components/ui/PageBackdrop";
-import Reveal from "../../components/ui/Reveal";
+import { ArrowRight, BracketsCurly, ChartBar, Cloud, Code, Cpu, DeviceMobile, HardDrives, Stack, Coffee } from '@phosphor-icons/react';
+import { Link } from 'react-router-dom';
+import { roadmaps } from '../../data/roadmaps';
+import Reveal from '../../components/ui/Reveal';
 
-// One roadmap as a line: its name and path, how long it takes, its level, and how many steps it has.
-const RoadmapRow = ({ r, index }) => (
-  <Link
-    to={`/roadmaps/${r.slug}`}
-    className="group grid grid-cols-[32px_1fr_auto] items-center gap-x-5 gap-y-2 border-b border-ink/[0.1] py-6 transition-colors hover:bg-ink/[0.02] sm:grid-cols-[40px_1fr_190px_80px_24px] sm:gap-x-6"
-  >
-    <span className="font-code text-sm text-muted">{String(index + 1).padStart(2, "0")}</span>
-    <div className="min-w-0">
-      <h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-xl font-bold tracking-tight text-fg sm:text-2xl">
-        {r.title}
-        {r.recommended && <span className="rounded-full border border-brand/30 px-2.5 py-0.5 font-ui text-xs font-semibold text-brand">Core track</span>}
-      </h2>
-      <p className="mt-1 text-sm leading-relaxed text-muted sm:text-base">{r.desc}</p>
-    </div>
-    <ArrowRight aria-hidden="true" className="justify-self-end text-brand transition-transform duration-200 group-hover:translate-x-1 sm:order-last" />
-    <div className="col-start-2 sm:col-start-auto">
-      <p className="font-code text-sm text-fg">{r.duration}</p>
-      <p className="text-sm text-muted">{r.level}</p>
-    </div>
-    <span className="col-start-2 font-code text-sm text-fg-3 sm:col-start-auto sm:text-right">{r.steps.length} steps</span>
-  </Link>
-);
+const icons = { frontend: Code, backend: HardDrives, fullstack: Stack, android: DeviceMobile, 'data-analytics': ChartBar, 'machine-learning': Cpu, dsa: BracketsCurly, 'java-spring': Coffee, 'devops-cloud': Cloud };
+// Presentation order follows the approved catalogue; source/planner order is untouched.
+const catalogue = ['frontend', 'backend', 'fullstack', 'java-spring', 'dsa', 'android', 'data-analytics', 'machine-learning', 'devops-cloud']
+  .map(slug => roadmaps.find(roadmap => roadmap.slug === slug));
 
-const Roadmap = () => (
-  <div className="relative">
-    <PageBackdrop />
-    <div className="relative z-10 mx-auto max-w-6xl px-4 pb-12 text-left sm:px-6">
-      <div className="mb-10 pt-2">
-        <h1 className="font-display text-4xl font-black leading-[1.04] tracking-[-0.04em] text-fg sm:text-5xl lg:text-6xl">
-          Learning roadmaps.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          Step-by-step paths for the skills interviews and first jobs ask for. Each step says what to learn, how long it takes, what to practise and how to know you are done.
-        </p>
-      </div>
-
-      {import.meta.env.DEV && (
-        <aside className="mb-8 rounded-xl border border-ink/15 bg-card p-5" aria-label="Curriculum preview">
-          <p className="font-semibold text-fg">Explore clearer topic groups</p>
-          <p className="mt-1 text-sm leading-relaxed text-muted">Preview the revised structure and new candidate paths. These drafts are being reviewed.</p>
-          <Link to="/roadmaps/preview" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand">Browse roadmap previews <ArrowRight aria-hidden="true" /></Link>
-        </aside>
-      )}
-
-      <div className="border-t border-ink">
-        {roadmaps.map((r, i) => <Reveal key={r.slug} y={10} delay={Math.min(i, 5) * 0.05}><RoadmapRow r={r} index={i} /></Reveal>)}
+export default function Roadmap() {
+  return (
+    <div className="relative">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-16 text-left sm:px-6">
+        <Reveal onLoad y={10}>
+          <h1 className="max-w-4xl font-display text-4xl font-bold leading-[1.1] tracking-[-0.035em] text-fg sm:text-5xl">Choose what you want to build.</h1>
+          <p className="mt-4 text-base leading-relaxed text-fg-3 sm:text-lg">Clear topics. A sensible order. Resources to get started.</p>
+          <p className="mb-6 mt-7 border-t border-ink/15 pt-5 text-sm text-fg-3">{roadmaps.length} learning paths · Free to explore</p>
+        </Reveal>
+        <div className="grid gap-4 md:grid-cols-2">
+          {catalogue.map((roadmap, index) => {
+            const Icon = icons[roadmap.slug];
+            return (
+              <Reveal key={roadmap.slug} y={10} delay={Math.min(index, 5) * 0.05} className="h-full">
+                <Link to={`/roadmaps/${roadmap.slug}`} className="group relative flex h-full flex-col rounded-xl border border-ink/20 bg-card p-5 transition-colors hover:border-brand/50 hover:bg-brand/[0.025] sm:p-6">
+                  <span aria-hidden="true" className="absolute right-5 top-5 font-code text-3xl tracking-tight text-muted/35">{String(index + 1).padStart(2, '0')}</span>
+                  <Icon aria-hidden="true" size={30} className="mb-4 text-brand" />
+                  <h2 className="pr-10 font-display text-xl font-semibold tracking-tight text-fg sm:text-2xl">{roadmap.title}</h2>
+                  <p className="mb-5 mt-2 text-sm leading-relaxed text-fg-3 sm:text-base">{roadmap.desc}</p>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ink/10 pt-4 text-sm">
+                    <span className="text-muted">{roadmap.steps.length} steps · {roadmap.level}</span>
+                    <span className="inline-flex min-h-8 items-center gap-2 font-semibold text-brand">Explore roadmap <ArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transform-none" /></span>
+                  </div>
+                </Link>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </div>
-  </div>
-);
-
-export default Roadmap;
+  );
+}

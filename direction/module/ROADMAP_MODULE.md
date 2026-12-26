@@ -933,6 +933,10 @@ The current screen already has expandable milestones and topic summaries. Improv
 
 <a id="next-implementation--phase-82"></a>
 
+### Approved presentation correction — 26 December 2026
+
+The owner approved the [catalogue/detail/mobile concept](../../docs/refinement-plans/roadmap-approved-design.png) and delivery phase 2. Its implementation is complete locally: nine-card catalogue, one step navigator with selected content, inline mobile step disclosure and preserved original content/routes/progress. Existing-path DEV preview links now alias canonical paths; candidate review remains gated. Production uses original topic text in the new layout and excludes unpublished group/candidate metadata. [Four delivery phases](../../docs/refinement-plans/ROADMAP_UX_REFINEMENT.md#four-delivery-phases--owner-review-sequence) organise the remaining work without renumbering 8.0–8.5/8A. [Focused verification](../../TESTING.md#roadmaps-delivery-phase-2--26-december-2026) is current; the earlier 8.2 counts below remain historical. Delivery 3 covers actionability and candidate batches; actual-screen acceptance, content review and publication are separate. No new planner goal, progress store or curriculum publication was introduced.
+
 ### Phase 8.2 implementation handoff
 
 Use the completed [8.1 structure and source handoff](../../docs/content/source-notes/roadmap-phase81.md); do not restart the nine-path audit or silently expand into full activity authoring. This slice is now implemented locally as a development-only preview; see the [handoff and verification](../../docs/content/source-notes/roadmap-phase82.md). The next implementation slice is 8.3.

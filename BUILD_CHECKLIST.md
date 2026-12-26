@@ -2,6 +2,18 @@
 
 ## Current execution
 
+### Roadmaps — delivery phase 2 complete locally
+
+26 December 2026: the owner approved the [design concept](docs/refinement-plans/roadmap-approved-design.png) and authorised delivery phase 2. The [four delivery phases](docs/refinement-plans/ROADMAP_UX_REFINEMENT.md#four-delivery-phases--owner-review-sequence) sit over the original 8.0–8.5/8A scope; they do not renumber it.
+
+- [x] **Delivery 1:** research and owner approval of catalogue, desktop path/sidebar and mobile direction.
+- [x] **Delivery 2:** nine-card catalogue, one selected-step workspace, numbered sidebar, mobile All steps disclosure, compact topic groups, old current-path preview aliases, preserved original topics/resources/projects and stable reading URLs. Navbar/theme/Reveal animations retained; flat roadmap surfaces follow the approved concept.
+- [x] Focused verification: 20 client tests, 19 server link/catalog tests, 15 distinct browser cases including all 83 existing steps, saved-plan item comparison, dark/light and 320–1440px layouts, lint, production build/prerender/SEO and production draft isolation. [Evidence and limits](TESTING.md#roadmaps-delivery-phase-2--26-december-2026).
+- [ ] **Delivery 3:** actionable curriculum/resources and seven candidate authoring batches C–F. Existing draft topic groups remain DEV-only; production uses original topic text in the new layout. Candidate publication/planner support is not implied by preview availability.
+- [ ] **Delivery 4:** complete-scope integration/release preparation after delivery 3; human/real-device review and live publication remain separate.
+
+Next: owner review of actual local screens, then delivery 3 when authorised. Existing 8.3–8.5 and 8A remain pending; Notes remains on hold. No live seed, paid request, dependency or scheduling/progress change.
+
 ### DSA Thinking — presentation correction complete locally
 
 26 December 2026: owner approved the topic-first proposal and end-to-end implementation, then requested a closer visual match. The corrected implementation retains two desktop columns, the intended spacing/approach rows, two initial desktop groups and one initial mobile group. [Existing corrective plan](docs/refinement-plans/dsa%2520thinking%2520fix.md#7-topic-first-organization-and-presentation) and [verification](TESTING.md#dsa-thinking-topic-first-presentation--26-december-2026) record this scope. No new master plan or authored-content rewrite.

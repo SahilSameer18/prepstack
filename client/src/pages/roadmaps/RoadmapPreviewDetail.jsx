@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowLeft } from '@phosphor-icons/react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import preview from '../../data/roadmapPreview.json';
 import { roadmaps } from '../../data/roadmaps';
 import NotFound from '../NotFound';
@@ -36,6 +36,8 @@ export default function RoadmapPreviewDetail() {
   }, [hash, milestone, selectedGroup]);
 
   if (!roadmap) return <NotFound />;
+  // Existing paths have one learner-facing presentation; retain old draft links as aliases.
+  if (!roadmap.candidate) return <Navigate to={`/roadmaps/${slug}${hash}`} replace />;
   const original = roadmaps.find(path => path.slug === slug)?.steps.find(step => step.id === milestone.id);
   const chooseMilestone = (id, moveFocus = false) => {
     focusHeading.current = moveFocus;

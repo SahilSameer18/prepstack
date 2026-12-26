@@ -1,0 +1,49 @@
+import { ArrowRight, ArrowSquareOut } from '@phosphor-icons/react';
+import { Link } from 'react-router-dom';
+import ThinkingLinks from '../../components/dsa/ThinkingLinks';
+import { practiceLink, projectLink } from './roadmapLinks';
+
+// These are existing step-wide destinations, not newly authored topic exercises.
+export default function RoadmapStepResources({ step, isDsa }) {
+  return (
+    <section aria-label="Resources and practice" className="mt-8 space-y-7 border-t border-ink/15 pt-6">
+      {step.resources?.length > 0 && (
+        <div>
+          <h3 className="text-lg font-semibold text-fg">Resources for this step</h3>
+          <ul className="mt-3 divide-y divide-ink/10">
+            {step.resources.map(resource => (
+              <li key={resource.url}><a href={resource.url} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-between gap-4 py-3 text-sm leading-relaxed text-fg-3 transition-colors hover:text-brand">
+                <span>{resource.label}<span className="sr-only"> (opens in a new tab)</span></span><ArrowSquareOut aria-hidden="true" className="shrink-0" />
+              </a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {step.practice?.length > 0 && (
+        <div>
+          <h3 className="mb-2 text-base font-semibold text-fg">Practice for this step</h3>
+          <ul>{step.practice.map(entry => {
+            const link = practiceLink(entry);
+            return <li key={entry.target}><Link to={link.path} className="inline-flex min-h-11 items-center gap-2 py-2 text-sm text-brand">{link.label}<ArrowRight aria-hidden="true" className="shrink-0" /></Link></li>;
+          })}</ul>
+        </div>
+      )}
+      {isDsa && <ThinkingLinks step={step.id} />}
+      <div className="divide-y divide-ink/15 border-y border-ink/15">
+        {step.checkpoint?.length > 0 && (
+          <details className="py-1">
+            <summary className="cursor-pointer py-4 font-semibold text-fg">Check your understanding</summary>
+            <ul className="list-disc space-y-3 pb-5 pl-5 text-base leading-relaxed text-fg-3">{step.checkpoint.map(check => <li key={check}>{check}</li>)}</ul>
+          </details>
+        )}
+        {step.project && (
+          <details className="py-1">
+            <summary className="cursor-pointer py-4 font-semibold text-fg">Mini-project</summary>
+            <p className="pb-3 text-base leading-relaxed text-fg-3">{step.project.brief}</p>
+            <Link to={projectLink(step.project)} className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand">Generate an idea with {step.project.stack}<ArrowRight aria-hidden="true" /></Link>
+          </details>
+        )}
+      </div>
+    </section>
+  );
+}
