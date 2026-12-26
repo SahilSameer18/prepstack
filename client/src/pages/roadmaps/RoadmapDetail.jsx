@@ -4,84 +4,116 @@ import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-route
 import { roadmapCatalog, roadmapGlossary } from '../../data/roadmapCatalog';
 import Reveal from '../../components/ui/Reveal';
 import TopicGroups from './TopicGroups';
+import TopicActivity from './TopicActivity';
 import RoadmapSteps from './RoadmapSteps';
 import RoadmapStepResources from './RoadmapStepResources';
-import { previewFragment, resolvePreviewSelection } from './roadmapPreview';
+import { nextCoreItem, previewFragment, resolvePreviewSelection, topicDefinitions } from './roadmapPreview';
+
+function focusReading(id, scroll = false) {
+  const target = document.getElementById(id);
+  // Normal selection keeps the viewport still. Only an explicit jump action
+  // (Open first task) requests scrolling; keyboard focus must not cause a jump.
+  if (scroll) target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  target?.focus({ preventScroll: true });
+}
 
 export default function RoadmapDetail() {
   const { slug } = useParams();
   const { hash } = useLocation();
   const navigate = useNavigate();
   const intent = useRef(null);
-  // Numeric aliases existed only for the original nine paths; do not invent new ones.
+  // Numeric aliases belong to the original source order, not the reading order.
   const legacyIndex = /^\d+$/.test(slug) ? Number(slug) : -1;
   const roadmap = roadmapCatalog.find(path => path.slug === slug) || (legacyIndex >= 0 && legacyIndex < 9 ? roadmapCatalog[legacyIndex] : null);
   const selection = roadmap && resolvePreviewSelection({ milestones: roadmap.steps }, hash);
   const step = selection?.milestone;
-  const group = selection?.group;
+  const group = selection?.group || step?.groups.find(item => item.depth !== 'optional') || step?.groups[0];
   const stepId = step?.id;
   const groupId = group?.id;
-  const index = roadmap?.steps.findIndex(item => item.id === stepId) ?? -1;
+  const taskId = `${stepId}/${groupId}-task`;
 
   useEffect(() => {
     const action = intent.current;
     intent.current = null;
-    if (!stepId || action === 'group') return;
-    if (hash || action === 'step') {
-      const target = document.getElementById(groupId ? `${stepId}/${groupId}` : stepId);
-      target?.scrollIntoView({ block: 'start', behavior: 'instant' });
-      if (action === 'step') target?.focus({ preventScroll: true });
-    }
-  }, [hash, stepId, groupId]);
+    if (!stepId) return;
+    if (action === 'jump-task') focusReading(taskId, true);
+    else if (action === 'task') focusReading(taskId);
+    else if (action === 'step') focusReading(stepId);
+    else if (hash) document.getElementById(selection?.group ? `${stepId}/${groupId}` : stepId)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, [hash, stepId, groupId, taskId, selection?.group]);
 
   if (!roadmap) return <Navigate to="/roadmaps" replace />;
-  const next = roadmap.steps[index + 1];
-  const follow = () => {
-    intent.current = 'step';
-    // Selecting the current step also returns keyboard/mobile focus to its content.
-    document.getElementById(step.id)?.focus({ preventScroll: true });
+  const index = roadmap.steps.findIndex(item => item.id === stepId);
+  const nextStep = nextCoreItem(roadmap.steps, stepId);
+  const nextGroup = nextCoreItem(step.groups, groupId);
+  const firstStep = roadmap.steps[0];
+  const firstGroup = firstStep.groups.find(item => item.depth !== 'optional') || firstStep.groups[0];
+  const definitions = topicDefinitions(group, roadmapGlossary);
+  const followStep = () => { intent.current = 'step'; };
+  const selectGroup = id => {
+    if (id === groupId) return focusReading(taskId);
+    intent.current = 'task';
+    navigate({ hash: previewFragment(stepId, id) });
+  };
+  const startTask = () => {
+    if (stepId === firstStep.id && groupId === firstGroup.id) focusReading(taskId, true);
+    else intent.current = 'jump-task';
   };
 
   return (
     <div className="relative">
-      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-16 text-left sm:px-6">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 text-left sm:px-6">
         <Reveal onLoad y={10}>
           <Link to="/roadmaps" className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg"><ArrowLeft aria-hidden="true" />Roadmaps <span aria-hidden="true">/</span><span className="text-fg-3">{roadmap.title}</span></Link>
-          <h1 className="sr-only font-display text-3xl font-bold tracking-[-0.035em] text-fg lg:not-sr-only lg:text-5xl">{roadmap.title}</h1>
-          <p className="mt-3 hidden max-w-3xl text-base leading-relaxed text-fg-3 lg:block">{roadmap.desc}</p>
-          <p className="mt-3 hidden text-sm leading-relaxed text-muted lg:block">{roadmap.steps.length} steps{roadmap.level ? ` · ${roadmap.level}` : ''}{roadmap.duration ? ` · ${roadmap.duration}` : ''}</p>
-          {roadmap.entryRequirements && (
-            <details className="mt-4 max-w-3xl text-sm leading-relaxed text-fg-3">
-              <summary className="min-h-11 cursor-pointer py-3 font-semibold text-fg">Before you begin</summary>
-              <p className="mb-3 text-muted">Review the foundations you need. You do not have to complete every related roadmap.</p>
-              <dl className="space-y-3">
-                {roadmap.entryRequirements.map(entry => <div key={entry.title}><dt className="font-semibold">{entry.title}</dt><dd className="mt-1">{entry.bridge}</dd></div>)}
-              </dl>
-              <p className="mb-2 mt-4 font-semibold text-fg">Optional depth</p>
-              <ul className="list-disc space-y-2 pl-5">{roadmap.optionalDepth.map(item => <li key={item}>{item}</li>)}</ul>
-              {!roadmap.planningSupported && <p className="mt-4 text-muted">You can follow this path here. Scheduling this path in My Plan is not available yet.</p>}
-            </details>
-          )}
+          <h1 className="font-display text-3xl font-bold tracking-[-0.035em] text-fg sm:text-4xl lg:text-5xl">{roadmap.title}</h1>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-fg-3">{roadmap.guidance.outcome}</p>
+          <p className="mt-2 text-sm leading-relaxed text-fg-3">{roadmap.guidance.audience}</p>
+          {index === 0 && <div className="mb-6 mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 rounded-lg border border-brand/30 border-l-4 border-l-brand bg-brand/[0.06] px-4 py-2 text-sm leading-relaxed">
+            <p className="text-fg"><strong>Start here:</strong> {roadmap.guidance.startLabel}</p>
+            <Link to={{ hash: previewFragment(firstStep.id, firstGroup.id) }} onClick={startTask} className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-brand">Open first task<ArrowRight aria-hidden="true" /></Link>
+          </div>}
         </Reveal>
-        <div className="mt-7 border-t border-ink/15 pt-7 lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-9 xl:gap-12">
-          <RoadmapSteps steps={roadmap.steps} selected={step} onFollow={follow} />
-          <article className="min-w-0">
-            <h2 id={step.id} tabIndex={-1} className="scroll-mt-28 font-display text-2xl font-semibold tracking-tight text-fg outline-none sm:text-3xl"><span aria-hidden="true" className="mr-2 text-muted">{String(index + 1).padStart(2, '0')} /</span>{step.title}</h2>
-            <p className="mt-3 text-base leading-relaxed text-fg-3">{step.goal || step.desc}</p>
-            {step.time && <p className="mt-3 text-sm text-muted">Estimated study time: {step.time}</p>}
-            {step.clarification && <aside aria-label="Important distinction" className="mt-5 rounded-lg border-l-2 border-brand bg-brand/5 px-4 py-3 text-sm leading-relaxed text-fg-3">{step.clarification}</aside>}
-            <h3 className="mb-3 mt-7 text-lg font-semibold text-fg">Topics in this step</h3>
-            {step.groups.length > 0 ? (
-              <TopicGroups compact milestone={step} selectedGroup={group} glossary={roadmapGlossary} onToggle={id => {
-                intent.current = 'group';
-                navigate({ hash: previewFragment(step.id, id) }, { replace: true });
-              }} />
-            ) : <ul className="divide-y divide-ink/10 border-y border-ink/15">{step.topics?.map(topic => <li key={topic} className="py-3 text-base leading-relaxed text-fg-3">{topic}</li>)}</ul>}
-            <details className="mt-4 text-sm text-muted"><summary className="cursor-pointer py-3">Step overview</summary><p className="mb-3 leading-relaxed">{step.desc}</p>{step.groups.length > 0 && <ul className="list-disc space-y-2 pb-3 pl-5 leading-relaxed">{step.topics?.map(topic => <li key={topic}>{topic}</li>)}</ul>}</details>
-            <RoadmapStepResources key={step.id} step={step} isDsa={roadmap.slug === 'dsa'} />
-            {next && <Link to={{ hash: previewFragment(next.id) }} onClick={follow} className="mt-7 flex min-h-12 items-center justify-between gap-4 rounded-xl border border-ink/20 px-4 py-3 text-sm font-semibold text-fg transition-colors hover:border-brand/50"><span><span className="mb-1 block text-xs font-normal text-muted">Next step</span>{next.title}</span><ArrowRight aria-hidden="true" className="shrink-0 text-brand" /></Link>}
+        <div className="mt-6 lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start lg:gap-6 xl:gap-8">
+          <RoadmapSteps steps={roadmap.steps} selected={step} onFollow={followStep} />
+          <article className="min-w-0 rounded-xl border border-ink/20 bg-card p-4 [overflow-anchor:none] sm:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-2">
+              <h2 id={stepId} tabIndex={-1} className="scroll-mt-28 font-display text-2xl font-semibold tracking-tight text-fg outline-none sm:text-3xl"><span aria-hidden="true" className="mr-2 text-muted">{String(index + 1).padStart(2, '0')} /</span>{step.title}</h2>
+              <span className="pt-1 text-xs leading-relaxed text-muted">Viewing step {index + 1} of {roadmap.steps.length}</span>
+            </div>
+            {step.depth === 'optional' && <p className="mt-2 text-sm font-semibold text-brand">Optional branch — continue here when it helps your goal.</p>}
+            <p className="mt-3 text-base leading-relaxed text-fg-3">{step.goal}</p>
+            {step.clarification && <aside aria-label="Important distinction" className="mt-4 rounded-lg border-l-2 border-brand bg-brand/5 px-4 py-3 text-sm leading-relaxed text-fg-3">{step.clarification}</aside>}
+            <h3 className="mb-3 mt-6 text-lg font-semibold text-fg">Learn in this order</h3>
+            <TopicGroups milestone={step} selectedGroup={group} onSelect={selectGroup} />
+            {step.groups.map(item => <section key={item.id} id={`${stepId}/${item.id}-content`} hidden={item.id !== groupId}
+              aria-label={`${item.title} task`} className="mt-6 border-t border-ink/15 pt-5">
+              {item.id === groupId && <>
+                {group.prerequisites.length > 0 && <p className="mb-4 text-sm leading-relaxed text-fg-3">Before this topic: {group.prerequisites.join(', ')}. Use the foundation links below if you need a refresher.</p>}
+                <TopicActivity activity={group.activity} first={stepId === firstStep.id && groupId === firstGroup.id} headingId={taskId} />
+                {nextGroup && <Link to={{ hash: previewFragment(stepId, nextGroup.id) }} onClick={() => { intent.current = 'task'; }} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand/40 px-4 py-2 text-sm font-semibold text-brand">Next topic: {nextGroup.title}<ArrowRight aria-hidden="true" /></Link>}
+                {definitions.length > 0 && <details className="mt-4 text-sm leading-relaxed"><summary className="min-h-11 cursor-pointer py-3 font-semibold text-fg">Terms in this topic</summary><dl className="space-y-3 text-fg-3">{definitions.map(([term, meaning]) => <div key={term}><dt className="font-semibold text-fg">{term}</dt><dd>{meaning}</dd></div>)}</dl></details>}
+              </>}
+            </section>)}
+            <details className="mt-5 border-t border-ink/15 pt-2 text-sm leading-relaxed text-muted">
+              <summary className="min-h-11 cursor-pointer py-3 font-semibold text-fg">Step overview</summary>
+              <p className="mb-3">Earlier overview and reference material are retained here. Follow the current task above for the local core; hosted services and provider-specific extensions are optional.</p>
+              <p className="mb-3">{step.desc}</p>
+              {step.time && <p className="mb-3">Earlier study-time guide: {step.time}. This is not a calibrated completion promise.</p>}
+              <ul className="list-disc space-y-2 pb-3 pl-5">{step.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
+            </details>
+            <RoadmapStepResources key={stepId} step={step} isDsa={roadmap.slug === 'dsa'} />
+            {nextStep && <Link to={{ hash: previewFragment(nextStep.id) }} onClick={followStep} className="mt-6 flex min-h-12 items-center justify-between gap-4 rounded-lg border border-ink/20 px-4 py-3 text-sm font-semibold text-fg transition-colors hover:border-brand/50"><span><span className="mb-1 block text-xs font-normal text-muted">Next core step</span>{nextStep.title}</span><ArrowRight aria-hidden="true" className="shrink-0 text-brand" /></Link>}
           </article>
         </div>
+        <details className="mt-6 max-w-3xl text-sm leading-relaxed text-fg-3">
+          <summary className="min-h-11 cursor-pointer py-3 font-semibold text-fg">Foundation help and optional depth</summary>
+          <p className="mb-3">Review only the knowledge you need. You do not have to finish every related roadmap.</p>
+          <ul className="list-disc space-y-2 pl-5">{roadmap.guidance.bridges.map(bridge => <li key={bridge.href}><Link to={bridge.href} className="inline-flex min-h-11 items-center gap-2 text-brand underline underline-offset-4">{bridge.label}<ArrowRight aria-hidden="true" /></Link></li>)}</ul>
+          <dl className="mt-3 space-y-3">{roadmap.entryRequirements.map(entry => <div key={entry.title}><dt className="font-semibold text-fg">{entry.title}</dt><dd>{entry.bridge}</dd></div>)}</dl>
+          <p className="mb-2 mt-4 font-semibold text-fg">Optional depth</p>
+          <ul className="list-disc space-y-2 pl-5">{roadmap.optionalDepth.map(item => <li key={item}>{item}</li>)}</ul>
+          {!roadmap.planningSupported && <p className="mt-4 text-muted">This is a reading path. Scheduling this path in My Plan is not available yet.</p>}
+        </details>
       </div>
     </div>
   );

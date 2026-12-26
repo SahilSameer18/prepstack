@@ -22,3 +22,9 @@ export function topicDefinitions(group, glossary) {
   return Object.entries(glossary).filter(([term]) =>
     words.includes(term.toLowerCase()) || words.includes(`${term.toLowerCase()}s`));
 }
+
+// Optional branches stay explorable without interrupting the core route.
+export function nextCoreItem(items, currentId) {
+  const index = items.findIndex(item => item.id === currentId);
+  return index < 0 ? null : items.slice(index + 1).find(item => item.depth !== 'optional') || null;
+}

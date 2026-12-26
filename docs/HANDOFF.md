@@ -1,5 +1,15 @@
 # Handoff: how to continue PrepStack with a different AI agent
 
+## Current roadmap checkpoint — 26 December 2026
+
+Owner-approved correction is complete locally: **16 roadmaps / 127 steps / 290 topic groups / 1,231 named topic entries**. The connected step path, visible topics, entry guidance and Learn / Do / Check tasks replace the confusing presentation. All original 272 group IDs and 83 original milestone IDs remain; the nine planner catalogues, saved progress, Today, navbar and animations are preserved. Seven expansion readers remain reading paths, not new planner goals.
+
+Sources: `docs/content/roadmap-curriculum.json` and `roadmap-activities.json`; generated reading exports remain separate from planner catalogues. `pathGuidance` supplies audience, outcome and first action; a fallback supports older exports. Normal step/topic selection preserves scroll and uses focus without scrolling; only explicit task jumps and initial deep links scroll.
+
+The owner rejected the added downloads/local API starter feature; it is removed. Do not add such features without discussion. Ordinary manual practice and official resources remain. Independent specialist review, learner comprehension, physical-device review and live deployment are separate; local checks do not prove those outcomes.
+
+[Final checks](../TESTING.md#roadmap-learner-correction--26-december-2026) pass locally. The 835 Knowledge IDs are stable, but changed roadmap text can require incremental embeddings. Follow the dry-run procedure below after deployment; no Atlas write or embedding call was made here. Older release/design checkpoints below are historical.
+
 ## Production release steps
 
 26 December 2026: the owner approved all implemented DSA Thinking and Roadmaps content for production. Public readers now have 16 roadmaps, 127 steps and 272 activities, plus 35 guides, 125 DSA decision units and 105 manual tasks. Older DEV-only/publication-hold entries below are historical. Independent review is not claimed. The owner will push to GitHub and use the existing Vercel/Render auto-deployments; no new hosting service or deployment was created.

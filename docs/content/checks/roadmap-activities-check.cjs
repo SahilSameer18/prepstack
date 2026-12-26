@@ -23,11 +23,35 @@ function validateActivities(activities, curriculum = read('docs/content/roadmap-
   const guides = new Set(read('client/src/data/dsaThinkingCatalog.json').patterns.map(item => `/dsa/thinking/${item.id}`));
   const prompts = new Set();
   for (const route of curriculum.paths) {
+    const guidance = activities.pathGuidance?.[route.id];
+    assert.ok(guidance?.outcome && guidance.audience && guidance.startLabel, `entry guidance: ${route.id}`);
+    assert.ok(!Object.hasOwn(guidance, 'packet'), 'owner excluded downloadable starter files');
+    const [startStep, startGroup] = guidance.start.split('/');
+    assert.equal(startStep, route.milestones[0].id, `start step: ${route.id}`);
+    const first = route.milestones[0].groups.find(group => group.depth !== 'optional');
+    assert.equal(startGroup, first.id, `start group: ${route.id}`);
+    assert.ok(activities.paths[route.id][guidance.start].instructions?.length >= 2, `first task needs steps: ${route.id}`);
+    for (const bridge of guidance.bridges) {
+      assert.ok(bridge.label && bridge.href.startsWith('/') && !bridge.href.startsWith('//'), `unsafe bridge: ${route.id}`);
+      const [pathname, fragment] = bridge.href.split('#');
+      if (pathname.startsWith('/roadmaps/')) {
+        const target = curriculum.paths.find(path => path.id === pathname.split('/')[2]);
+        assert.ok(target && (!fragment || target.milestones.some(step => step.id === fragment)), `missing bridge: ${bridge.href}`);
+      } else assert.ok(guides.has(pathname), `missing guide bridge: ${bridge.href}`);
+    }
+    if (guidance.readingOrder) {
+      const ids = route.milestones.map(step => step.id);
+      assert.deepEqual([...guidance.readingOrder].sort(), [...ids].sort(), `reading order: ${route.id}`);
+      for (const step of route.milestones) for (const needed of step.prerequisites) {
+        assert.ok(guidance.readingOrder.indexOf(needed) < guidance.readingOrder.indexOf(step.id), `reading prerequisite: ${step.id}`);
+      }
+    }
     const groups = route.milestones.flatMap(step => step.groups.map(group => `${step.id}/${group.id}`));
     const authored = activities.paths[route.id];
     assert.deepEqual(Object.keys(authored).sort(), groups.sort(), `coverage: ${route.id}`);
     for (const [key, activity] of Object.entries(authored)) {
       assert.equal(activity.evaluation, 'manual-self-check');
+      assert.ok(activity.summary?.length >= 25, `plain explanation: ${route.id}/${key}`);
       assert.ok(activity.practice.length >= 35 && activity.check.length >= 35, `empty activity: ${route.id}/${key}`);
       assert.ok(!prompts.has(activity.practice), `duplicate practice: ${route.id}/${key}`);
       prompts.add(activity.practice);
@@ -40,6 +64,9 @@ function validateActivities(activities, curriculum = read('docs/content/roadmap-
         assert.ok(activity.sourceRefs.some(id => sources.get(id).url === activity.learn.href), `unattributed destination: ${key}`);
       }
     }
+    for (const key of activities.learnerCorrection.previousGroupIds[route.id]) assert.ok(authored[key], `lost original group: ${route.id}/${key}`);
+    const topics = new Set(route.milestones.flatMap(step => step.groups.flatMap(group => group.topics)));
+    for (const topic of activities.learnerCorrection.previousTopicEntries[route.id]) assert.ok(topics.has(topic), `lost topic: ${route.id}/${topic}`);
     if (route.status === 'expansion-curriculum-candidate') {
       const projects = activities.candidateProjects[route.id];
       assert.deepEqual(Object.keys(projects), route.milestones.map(step => step.id), `projects: ${route.id}`);
@@ -83,6 +110,9 @@ if (require.main === module) {
     copy => { copy.review.progressWrites = true; },
     copy => { delete copy.candidateProjects['data-engineering']['de-01']; },
     copy => { delete copy.clarifications['dsa/dynamic-programming']; },
+    copy => { delete copy.pathGuidance['java-spring'].outcome; },
+    copy => { copy.pathGuidance.backend.packet = { files: [] }; },
+    copy => { copy.paths.frontend['javascript-core/functions-and-scope'].summary = ''; },
   ];
   for (const mutate of mutations) {
     const copy = structuredClone(activities);

@@ -39,6 +39,7 @@ export default function RoadmapStepResources({ step, isDsa }) {
         {step.project && (
           <details className="py-1">
             <summary className="cursor-pointer py-4 font-semibold text-fg">Mini-project</summary>
+            <p className="pb-3 text-sm leading-relaxed text-muted">Step-wide project reference. Follow the current tasks first; hosted services and provider-specific extensions are optional.</p>
             <p className="pb-3 text-base leading-relaxed text-fg-3">{step.project.brief}</p>
             {step.project.deliverables && <ul className="list-disc space-y-2 pb-4 pl-5 text-sm leading-relaxed text-fg-3">{step.project.deliverables.map(item => <li key={item}>{item}</li>)}</ul>}
             {step.project.optionalDeliverables?.length > 0 && <details className="mb-4"><summary className="cursor-pointer py-3 font-semibold text-fg">Optional extension</summary><ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-fg-3">{[...step.project.optionalDeliverables, ...step.project.optionalChecks].map(item => <li key={item}>{item}</li>)}</ul></details>}

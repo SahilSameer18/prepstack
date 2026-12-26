@@ -1,3 +1,31 @@
+## Roadmap learner correction — 26 December 2026
+
+Owner-approved implementation and final bug fixes, not a live deployment. Coverage: **16 paths / 127 milestones / 290 groups / 1,231 topic entries**; all 272 original group IDs and original planner identities retained.
+
+| Check actually run | Result |
+|---|---|
+| Full server `npm test` | **1,273 passed / 238 suites**, zero failed/skipped. Disposable data and mocked paid providers. |
+| Full client Vitest | **270 passed / 22 files**; final focused content/export rerun **10 passed**. |
+| Playwright roadmap, DSA integration and navigation | **37 distinct cases pass across runs**: full run 36/37; one ambiguous text locator corrected, then saved-plan comparison and enhanced scroll case both passed. Not a claim of one clean 37-case run. |
+| Browser coverage | All 16 paths / 127 milestones / 290 activities, 320/390/768/1024/1440px, light/dark, keyboard, reduced motion, legacy fragments, optional progression and saved-plan equality. Ordinary step selection checked at scroll 0 and 120. |
+| Production release scripts | Content release: 16 roadmaps / 35 guides / 105 tasks. Navigation release: desktop/mobile, search and six direct routes. API/external traffic blocked; no page errors. |
+| Client lint and production build/prerender/SEO | Passed; **252 pages / 136 indexable URLs / zero SEO warnings**. Existing large chunks and JSON import-attribute build warning remain non-blocking. |
+| Curriculum/activity validators | Passed: 66 curriculum and 96 activity source records; **10 rejected mutations each**; 11 protected planner/history sources. |
+| Existing Python/SQLite example checks | **16 passed**; tests the stated data, calculations and recovery assumptions. Not execution of every activity or specialist toolchain. |
+| Governance | Five batches / 66 sections / 467 Notes topics / 2,198 claims checked. One existing independent-review correction remains open. |
+
+The reported missing `outcome` crash is handled by older-export guidance fallback. Step/topic selection focuses without forced scrolling; explicit Open first task and initial deep links still scroll. The owner-rejected download/local API starter feature was removed from source, projections and UI. No saved completion or new planner support is inferred from manual checks.
+
+Final captures: `.tmp/browser-results/roadmap-preview-first-visi-ee9a9-icks-do-not-force-scrolling/` contains Java desktop/mobile light, Data Engineering desktop dark and mobile light. Actual Frontend light desktop was visually inspected during the full run; responsive geometry and interactions were checked automatically across all paths. Physical phones, Safari/Firefox, screen readers, learner comprehension, all 44 specialist project executions and independent review are not claimed.
+
+Knowledge reading exports/manifests are rebuilt with **835 stable chunk IDs**, updated roadmap text and unchanged planner catalogues. No live Atlas seed, embedding call, deployment or paid service. Owner must dry-run the deployed Knowledge refresh before incremental ingestion. Documentation-only finishing does not rerun the full suites.
+
+## Roadmap research and written direction — 26 December 2026
+
+Research/Markdown only, not an application release. Inspected all sixteen curriculum entries and current reading adapter/projection: **127 milestones / 272 groups / 1,135 named topic entries** (83/183 for original paths; 44/89 for expansions). Counts reconcile with the per-path audit inventory. Read current topic-disclosure/selection/resource/navigation code to identify hidden coverage, absent step-wide resources on new paths, optional-step Next behavior and unsupported completion assumptions. Fresh primary-source access/scopes and limits are recorded in [the evidence report](docs/content/source-notes/roadmap-learner-audit.md).
+
+Revised the existing UX plan and current execution/status/handoff references; no application code, source/generated JSON, dependencies, tests, database or live settings changed. Checked current local Markdown links, per-path inventory totals and `git diff --check`; verified tracked changes remain Markdown only and left the unrelated `.claude/settings.local.json` untouched. Full server/client/build/browser suites were not rerun because no executable behavior changed. No Java sample execution, independent review, actual learner study, API/provider call, deployment or live ingestion is claimed. The wireframe and correction order are proposed for owner approval, not implemented UI.
+
 ## Production publication readiness — 26 December 2026
 
 **Scope:** owner-approved production code for all implemented DSA Thinking and Roadmaps content. No live deployment, Atlas write, embedding request, new dependency or paid service. The deployed revision/provider configuration was not inspected. Owner approval is recorded separately from pending independent review.

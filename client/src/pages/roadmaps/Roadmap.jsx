@@ -26,7 +26,8 @@ export default function Roadmap() {
                   <span aria-hidden="true" className="absolute right-5 top-5 font-code text-3xl tracking-tight text-muted/35">{String(index + 1).padStart(2, '0')}</span>
                   <Icon aria-hidden="true" size={30} className="mb-4 text-brand" />
                   <h2 className="pr-10 font-display text-xl font-semibold tracking-tight text-fg sm:text-2xl">{roadmap.title}</h2>
-                  <p className="mb-5 mt-2 text-sm leading-relaxed text-fg-3 sm:text-base">{roadmap.desc}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-fg-3 sm:text-base">{roadmap.desc}</p>
+                  <p className="mb-5 mt-3 text-sm leading-relaxed text-muted">{roadmap.audience}</p>
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ink/10 pt-4 text-sm">
                     <span className="text-muted">{roadmap.stepCount} steps{roadmap.level ? ` · ${roadmap.level}` : ''}</span>
                     <span className="inline-flex min-h-8 items-center gap-2 font-semibold text-brand">Explore roadmap <ArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transform-none" /></span>

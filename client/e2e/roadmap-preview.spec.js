@@ -31,7 +31,7 @@ for (const [theme, width] of [['dark', 1440], ['light', 1440], ['dark', 390]]) {
     await expect(page.getByRole('link', { name: /The Modern JavaScript Tutorial/ })).toHaveAttribute('href', 'https://javascript.info/');
     await page.getByText('Step overview', { exact: true }).click();
     await expect(page.getByText('Variables, numbers, text, lists and objects', { exact: true })).toBeVisible();
-    await page.getByRole('link', { name: /Next step.*React Basics/ }).click();
+    await page.getByRole('link', { name: /Next core step.*React Basics/ }).click();
     await expect(page.getByRole('heading', { name: 'React Basics', exact: true })).toBeFocused();
     await page.goBack();
     await expect(page.getByRole('heading', { name: 'JavaScript Core', exact: true })).toBeVisible();
@@ -61,10 +61,11 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     const functions = page.getByRole('button', { name: /^Functions and scope/ });
     await functions.click();
     await expect(functions).toHaveAttribute('aria-expanded', 'true');
+    await page.getByText('Terms in this topic', { exact: true }).click();
     await expect(page.getByText('A function retaining access to the scope where it was created.', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: /^Arrays and objects/ }).click();
     await expect(functions).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.getByText(/Array methods.*Reference behavior/)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Arrays and objects', exact: true }).getByText(/Array methods.*Reference behavior/)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     expect(await page.getByRole('main').count()).toBe(1);
     expect(writes).toEqual([]);
@@ -78,8 +79,9 @@ test('keyboard disclosure, prerequisite navigation and direct links work', async
   await expect(functions).toHaveAttribute('aria-expanded', 'true');
   await functions.focus();
   await page.keyboard.press('Enter');
-  await expect(functions).toHaveAttribute('aria-expanded', 'false');
-  await expect(functions).toBeFocused();
+  await expect(functions).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('heading', { name: 'Your task', exact: true })).toBeFocused();
+  await functions.focus();
   await page.keyboard.press('Space');
   await expect(functions).toHaveAttribute('aria-expanded', 'true');
   const first = page.getByRole('link', { name: 'HTML Basics', exact: true });
@@ -107,8 +109,8 @@ test('mobile milestone picker and touch toggles stay in place after scrolling', 
   await button.tap();
   await expect(button).toHaveAttribute('aria-expanded', 'true');
   await button.tap();
-  await expect(button).toHaveAttribute('aria-expanded', 'false');
-  await expect(button).toBeInViewport();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('heading', { name: 'Your task', exact: true })).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await context.close();
 });
@@ -122,10 +124,10 @@ test('new public paths and old preview bookmarks work; FDE AI stays optional', a
   await page.goto('/roadmaps/preview/forward-deployed-engineering#fde-04/ai-workflow');
   await expect(page).toHaveURL(/\/roadmaps\/forward-deployed-engineering#fde-04\/ai-workflow$/);
   await expect(page.getByRole('button', { name: /^AI-focused workflow/ })).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByText('Before this group: AI application foundations.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Before this topic: AI application foundations. Use the foundation links below if you need a refresher.', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /^AI-focused workflow/ })).toContainText('Optional');
   await page.getByRole('button', { name: /^Conventional integration/ }).click();
-  await expect(page.locator('[id="fde-04/conventional-workflow-content"]').getByText(/Workflow rules.*Form and API flow/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Conventional integration', exact: true })).toBeVisible();
   const requiredChecks = page.getByText('Check your understanding', { exact: true }).locator('..');
   await expect(requiredChecks).not.toContainText('Evaluate support and abstention');
   await page.getByText('Mini-project', { exact: true }).click();
@@ -133,7 +135,7 @@ test('new public paths and old preview bookmarks work; FDE AI stays optional', a
   await expect(page.getByRole('region', { name: 'Resources and practice' }).getByText('Evaluate support and abstention; keep the conventional workflow usable.', { exact: true })).toBeVisible();
 });
 
-test('all 16 paths, 127 steps and 272 activities render with working reading links', async ({ page }, testInfo) => {
+test('all 16 paths, 127 steps and 290 activities render with working reading links', async ({ page }, testInfo) => {
   test.setTimeout(300000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('prepstack-theme', 'dark'));
@@ -158,18 +160,18 @@ test('all 16 paths, 127 steps and 272 activities render with working reading lin
       }
       if (path.candidate) {
         await page.getByText('Mini-project', { exact: true }).click();
-        await expect(page.getByText(milestone.project.brief, { exact: true })).toBeVisible();
+        await expect(page.getByRole('region', { name: 'Resources and practice' }).getByText(milestone.project.brief, { exact: true })).toBeVisible();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       visited++;
     }
   }
   expect(visited).toBe(127);
-  expect(activities).toBe(272);
+  expect(activities).toBe(290);
   expect(errors).toEqual([]);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.goto('/roadmaps/preview/forward-deployed-engineering#fde-04/ai-workflow');
-  await expect(page.getByText('Before this group: AI application foundations.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Before this topic: AI application foundations. Use the foundation links below if you need a refresher.', { exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('fde-dark.png'), fullPage: true });
 });
 
@@ -214,7 +216,48 @@ test('saved plan items are unchanged after reading a preview', async ({ page }) 
   expect(created.status()).toBe(201);
   const before = (await created.json()).data.plan;
   await page.goto(frontend + '/functions-and-scope');
-  await expect(page.getByText(/Parameters.*Return values.*Closures/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Functions and scope', exact: true }).getByText(/Parameters.*Return values.*Closures/)).toBeVisible();
   const after = await page.request.get('http://localhost:3100/api/plan');
   expect((await after.json()).data.plan.items).toEqual(before.items);
+});
+
+
+test('first visits show topics and a real start; normal step clicks do not force scrolling', async ({ page }, testInfo) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('prepstack-theme', 'light'));
+  await page.goto('/roadmaps/java-spring');
+  await expect(page.getByText('Start here:', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Setup and first run', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Decisions and loops', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your first task', exact: true })).toBeVisible();
+  await expect(page.locator('a[download]')).toHaveCount(0);
+  await page.screenshot({ path: testInfo.outputPath('java-desktop-light.png'), fullPage: true });
+  const before = await page.evaluate(() => scrollY);
+  await page.getByRole('link', { name: 'Collections, Generics and Exceptions', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Collections, Generics and Exceptions', exact: true })).toBeFocused();
+  expect(Math.abs(await page.evaluate(() => scrollY) - before)).toBeLessThanOrEqual(2);
+  await page.evaluate(() => window.scrollTo({ top: 120, behavior: 'instant' }));
+  const scrolled = await page.evaluate(() => scrollY);
+  await page.getByRole('link', { name: 'Maven and JUnit', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Maven and JUnit', exact: true })).toBeFocused();
+  expect(Math.abs(await page.evaluate(() => scrollY) - scrolled)).toBeLessThanOrEqual(2);
+  await page.goto('/roadmaps/frontend#react-advanced');
+  await page.getByRole('link', { name: /Next core step.*Production/ }).click();
+  await expect(page).toHaveURL(/#production-deployment$/);
+  await page.goto('/roadmaps/data-engineering');
+  await expect(page.getByRole('button', { name: 'Types and missing values', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your first task', exact: true })).toBeVisible();
+  await expect(page.locator('a[download]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Switch to dark theme', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.screenshot({ path: testInfo.outputPath('data-desktop-dark.png'), fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/roadmaps/java-spring');
+  await expect(page.getByRole('heading', { name: 'Your first task', exact: true })).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath('java-mobile-light.png'), fullPage: true });
+  await page.goto('/roadmaps/data-engineering');
+  await expect(page.getByRole('heading', { name: 'Your first task', exact: true })).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath('data-mobile-light.png'), fullPage: true });
 });

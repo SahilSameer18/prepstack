@@ -10,7 +10,7 @@ import activities from '../../../../docs/content/roadmap-activities.json';
 import { roadmapCatalog } from '../../data/roadmapCatalog';
 import { roadmaps } from '../../data/roadmaps';
 import { allPages } from '../../seo/pages';
-import { previewFragment, resolvePreviewSelection, topicDefinitions } from './roadmapPreview';
+import { nextCoreItem, previewFragment, resolvePreviewSelection, topicDefinitions } from './roadmapPreview';
 
 const require = createRequire(import.meta.url);
 const { render, target } = require('../../../../server/scripts/export-roadmap-preview.cjs');
@@ -18,9 +18,9 @@ const { validate } = require('../../../../docs/content/checks/roadmap-phase81-ch
 const { validateActivities } = require('../../../../docs/content/checks/roadmap-activities-check.cjs');
 const frontend = preview.paths.find(path => path.slug === 'frontend');
 
-describe('unpublished roadmap presentation', () => {
-  it('exports all 272 authored group activities and 44 candidate projects without changing identities', () => {
-    expect(validateActivities(activities, curriculum)).toMatchObject({ paths: 16, groups: 272, candidateProjects: 44 });
+describe('approved roadmap reading and topic tasks', () => {
+  it('exports all 290 authored group activities and 44 candidate projects without losing original identities', () => {
+    expect(validateActivities(activities, curriculum)).toMatchObject({ paths: 16, groups: 290, candidateProjects: 44 });
     for (const path of preview.paths) {
       for (const step of path.milestones) {
         for (const group of step.groups) {
@@ -101,7 +101,7 @@ describe('unpublished roadmap presentation', () => {
 
   it('preserves planner/history sources while publishing a separate reading catalogue', () => {
     expect(roadmapCatalog).toHaveLength(16);
-    expect(roadmapCatalog.slice(0, 9).map(path => [path.slug, path.steps.map(step => step.id)])).toEqual(roadmaps.map(path => [path.slug, path.steps.map(step => step.id)]));
+    expect(roadmapCatalog.slice(0, 9).map(path => [path.slug, path.steps.map(step => step.id).sort()])).toEqual(roadmaps.map(path => [path.slug, path.steps.map(step => step.id).sort()]));
     expect(roadmapCatalog.filter(path => path.planningSupported)).toHaveLength(9);
     // Reading routes and the Knowledge manifest deliberately change at release.
     // All underlying planner/evidence/identity sources remain byte-protected.
@@ -112,5 +112,21 @@ describe('unpublished roadmap presentation', () => {
       const text = fs.readFileSync(location, 'utf8').replace(/\r\n/g, '\n');
       expect(createHash('sha256').update(JSON.stringify(text)).digest('hex'), file).toBe(expected);
     }
+  });
+
+  it('keeps optional branches out of the core next action and exposes a concrete start for every path', () => {
+    const frontend = roadmapCatalog.find(path => path.slug === 'frontend');
+    expect(nextCoreItem(frontend.steps, 'react-advanced').id).toBe('production-deployment');
+    expect(nextCoreItem(frontend.steps, 'missing')).toBeNull();
+    expect(nextCoreItem(frontend.steps, 'production-deployment')).toBeNull();
+    for (const path of roadmapCatalog) {
+      const group = path.steps[0].groups.find(group => group.depth !== 'optional');
+      expect(path.guidance.start).toBe(`${path.steps[0].id}/${group.id}`);
+      expect(group.activity.instructions.length).toBeGreaterThanOrEqual(2);
+      expect(path.guidance.audience.length).toBeGreaterThan(15);
+    }
+    const java = roadmapCatalog.find(path => path.slug === 'java-spring');
+    expect(java.steps.findIndex(step => step.id === 'build-tools-junit')).toBeLessThan(java.steps.findIndex(step => step.id === 'spring-core-boot'));
+    expect(java.steps.at(-1).id).toBe('java-concurrency-basics');
   });
 });

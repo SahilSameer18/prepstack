@@ -17,6 +17,7 @@ function buildRoadmapPreview() {
       slug: item.id,
       title: item.title,
       goal: item.goal,
+      guidance: activities.pathGuidance[item.id],
       candidate: item.status === 'expansion-curriculum-candidate',
       optionalDepth: item.optionalDepth,
       experiencedFollowUps: item.experiencedFollowUps,

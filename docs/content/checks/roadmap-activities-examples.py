@@ -95,6 +95,76 @@ class LocalExamples(unittest.TestCase):
         self.assertEqual(good / len(statuses), target)
         self.assertEqual(len(statuses) * (1 - target), 1)
 
+    def test_stated_orders_account_for_every_input(self):
+        # Assumed rows published in the first Analytics / Data Engineering task.
+        rows = [(101, 10), (102, 20), (101, 10), (103, -5), (None, 8)]
+        accepted, rejected, repeats = {}, [], 0
+        for key, amount in rows:
+            if key is None or amount < 0:
+                rejected.append((key, amount))
+            elif key in accepted:
+                repeats += 1
+            else:
+                accepted[key] = amount
+        self.assertEqual((len(accepted), repeats, len(rejected)), (2, 1, 2))
+        self.assertEqual(sum(accepted.values()), 30)
+        self.assertEqual(len(accepted) + repeats + len(rejected), len(rows))
+
+    def test_stated_delete_late_change_and_checkpoint_commit_together(self):
+        with database() as connection:
+            load_batch(connection, [('101', 10), ('102', 20)])
+            connection.execute('CREATE TABLE checkpoint (sequence INTEGER)')
+            connection.execute('INSERT INTO checkpoint VALUES (0)')
+            connection.commit()
+            with self.assertRaises(RuntimeError):
+                with connection:
+                    connection.execute('UPDATE orders SET amount=25 WHERE id=?', ('102',))
+                    connection.execute('UPDATE checkpoint SET sequence=1')
+                    raise RuntimeError('Assumed failure before commit')
+            self.assertEqual(connection.execute('SELECT sum(amount) FROM orders').fetchone()[0], 30)
+            self.assertEqual(connection.execute('SELECT sequence FROM checkpoint').fetchone()[0], 0)
+            with connection:
+                connection.execute('UPDATE orders SET amount=25 WHERE id=?', ('102',))
+                connection.execute('DELETE FROM orders WHERE id=?', ('101',))
+                connection.execute('INSERT INTO orders VALUES (?, ?)', ('104', 12))
+                connection.execute('UPDATE checkpoint SET sequence=3')
+            self.assertEqual(connection.execute('SELECT * FROM orders ORDER BY id').fetchall(), [('102', 25), ('104', 12)])
+            self.assertEqual(connection.execute('SELECT sum(amount) FROM orders').fetchone()[0], 37)
+            self.assertEqual(connection.execute('SELECT sequence FROM checkpoint').fetchone()[0], 3)
+
+    def test_additive_column_keeps_old_consumer_projection(self):
+        with database() as connection:
+            load_batch(connection, [('102', 25), ('104', 12)])
+            old = connection.execute('SELECT id, amount FROM orders ORDER BY id').fetchall()
+            connection.execute("ALTER TABLE orders ADD COLUMN currency TEXT NOT NULL DEFAULT 'USD'")
+            self.assertEqual(connection.execute('SELECT id, amount FROM orders ORDER BY id').fetchall(), old)
+            self.assertEqual(connection.execute('SELECT DISTINCT currency FROM orders').fetchall(), [('USD',)])
+
+    def test_published_baseline_mean_and_validation_error(self):
+        train, validation = [2, 4, 6], [4, 6]
+        prediction = sum(train) / len(train)
+        error = sum((value - prediction) ** 2 for value in validation) / len(validation)
+        self.assertEqual((prediction, error), (4, 2))
+
+    def test_delayed_outcomes_do_not_count_missing_labels_as_correct(self):
+        predictions = {'p1': ('A', 4), 'p2': ('B', 4), 'p3': ('B', 4)}
+        outcomes = {'p1': 4, 'p2': 8}
+        errors = {key: (predictions[key][1] - actual) ** 2 for key, actual in outcomes.items()}
+        self.assertEqual(errors, {'p1': 0, 'p2': 16})
+        self.assertEqual(set(predictions) - set(outcomes), {'p3'})
+
+    def test_age_rule_boundaries_are_expected_behavior_not_claimed_observations(self):
+        def expected(text):
+            try:
+                value = float(text)
+            except ValueError:
+                return 'invalid'
+            if value < 0 or not value.is_integer():
+                return 'invalid'
+            return 'eligible' if value >= 18 else 'ineligible'
+        self.assertEqual([expected(value) for value in ['', '17', '18', '19', '18.5']],
+                         ['invalid', 'ineligible', 'eligible', 'eligible', 'invalid'])
+
     def test_log_fixture_has_no_credentials(self):
         event = {'action': 'read', 'outcome': 'denied', 'correlation': 'synthetic-request'}
         forbidden = {'password', 'token', 'cookie', 'secret'}
@@ -108,7 +178,7 @@ if __name__ == '__main__':
     record = {'tests': result.testsRun, 'failures': len(result.failures), 'errors': len(result.errors),
               'activitySha256': hashlib.sha256(source.read_bytes()).hexdigest(),
               'runtime': 'Python standard library and SQLite; synthetic fixtures; no external services',
-              'scope': 'Representative contract checks only; not all 272 activities or 44 projects executed'}
+              'scope': 'Representative checks and stated numerical examples; not all 290 activities or 44 projects executed'}
     Path(__file__).with_suffix('.results.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(record, indent=2))
     raise SystemExit(not result.wasSuccessful())

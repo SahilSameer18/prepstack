@@ -2,6 +2,20 @@
 
 ## Current execution
 
+### Roadmaps — approved learner correction complete locally
+
+26 December 2026: owner approved the revised screens and all-sixteen audit corrections, then excluded added downloads/local API starter features.
+
+- [x] Implement the connected path, visible ordered topics, audience/outcome, concrete first task, optional/core progression and scoped content corrections across all sixteen readers.
+- [x] Preserve original content/identities/progress, nine planner catalogues, navbar and animations. Retain all original 272 group IDs; add 18 focused groups.
+- [x] Fix undefined guidance and unwanted scrolling on step/topic selection; verify explicit task jumps, old links and mobile keyboard behavior.
+- [x] Remove the rejected downloadable starter feature. No additional runner/download features without discussion.
+- [x] Complete server/client suites, browser and production checks, content/example checks, lint/build and documentation. [Results](TESTING.md#roadmap-learner-correction--26-december-2026).
+- [ ] Owner deploys the revision and refreshes Knowledge separately using the [release procedure](docs/HANDOFF.md#production-release-steps).
+- [ ] Independent specialist/learner/physical-device validation remains separate. Agree on further Phase 8A scope before more implementation.
+
+Older checkpoints below are historical. The sixteen master phases and module scope remain intact.
+
 ### Production release preparation — owner approved
 
 26 December 2026: the owner approved all implemented content for publication and authorised production readiness. This is the current execution decision; older draft-hold and next-approval statements below describe earlier checkpoints.
@@ -13,7 +27,7 @@
 - [x] Update the content register and release handoff; record owner approval separately from pending independent review.
 - [ ] Owner pushes/deploys the approved revision. No agent deployment/commit/push is requested.
 - [ ] Refresh the live Knowledge collection using the [dry-run and ingestion procedure](docs/HANDOFF.md#production-release-steps); no automatic embedding on startup.
-- [ ] Discuss and approve **Phase 8A visual roadmap** before coding. Other master phases retain their existing scope/order.
+- [ ] Discuss any further **Phase 8A** graph work after reviewing the implemented connected reader. Other master phases retain their existing scope/order.
 
 ### Roadmaps — delivery phase 3 local authoring complete
 

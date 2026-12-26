@@ -1,5 +1,15 @@
 # PrepStack project status
 
+## Roadmap learner correction — 26 December 2026
+
+Owner-approved correction is complete locally: **16 roadmaps / 127 steps / 290 topic groups / 1,231 named topic entries**. The connected step path, visible topics, entry guidance and Learn / Do / Check tasks replace the confusing presentation. All original 272 group IDs and 83 original milestone IDs remain; the nine planner catalogues, saved progress, Today, navbar and animations are preserved. Seven expansion readers remain reading paths, not new planner goals.
+
+Fixed the reported undefined `outcome` crash and prevented ordinary step/topic clicks from forcing the page downward; explicit task jumps and initial deep links retain scrolling. Server **1,273**, client **270**, and **37 distinct browser cases** pass across the full run and targeted rerun; lint, production build and release checks pass. [Verification](TESTING.md#roadmap-learner-correction--26-december-2026). Knowledge exports retain 835 stable chunk IDs with updated roadmap text; live refresh remains owner-run.
+
+The owner rejected the added downloads/local API starter feature; it is removed. Do not add such features without discussion. Ordinary manual practice and official resources remain. Independent specialist review, learner comprehension, physical-device review and live deployment are separate; local checks do not prove those outcomes.
+
+Earlier dated checkpoints below are historical; [Current execution](BUILD_CHECKLIST.md#current-execution) owns the next decision.
+
 ## Production publication readiness — 26 December 2026
 
 The owner explicitly reviewed and approved publication of all implemented content, then requested production readiness. This checkpoint supersedes older development-only/publication-hold instructions for the implemented DSA Thinking and Roadmaps readers. Approval does not claim independent review or a live deployment.

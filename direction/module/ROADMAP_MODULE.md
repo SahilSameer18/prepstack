@@ -1,5 +1,13 @@
 # PrepStack Roadmap Module — Phase 8 Research and Implementation Companion
 
+## Current learner correction — 26 December 2026
+
+Owner-approved correction is complete locally: **16 roadmaps / 127 steps / 290 topic groups / 1,231 named topic entries**. The connected step path, visible topics, entry guidance and Learn / Do / Check tasks replace the confusing presentation. All original 272 group IDs and 83 original milestone IDs remain; the nine planner catalogues, saved progress, Today, navbar and animations are preserved. Seven expansion readers remain reading paths, not new planner goals.
+
+The owner rejected the added downloads/local API starter feature; it is removed. Do not add such features without discussion. Ordinary manual practice and official resources remain. Independent specialist review, learner comprehension, physical-device review and live deployment are separate; local checks do not prove those outcomes.
+
+[Current execution](../../BUILD_CHECKLIST.md#current-execution) and [final evidence](../../TESTING.md#roadmap-learner-correction--26-december-2026) supersede earlier proposal/pending statements. The approved connected reader is implemented. Broader Phase 8A graph scope is not silently marked complete; discuss any further visual work before coding.
+
 ## Current publication checkpoint — 26 December 2026
 
 Owner-approved production code now exposes all 16 roadmap readers, 127 milestones and 272 activities. The seven expansions are no longer development-only candidates in the UI; they remain unsupported as My Plan goals. Planner snapshots, original IDs and scheduling are unchanged. Historical candidate/draft labels below explain authoring provenance, not a current reader gate. Independent specialist review is pending and is not implied by owner publication approval. [Current checklist](../../BUILD_CHECKLIST.md#current-execution), [verification](../../TESTING.md#production-publication-readiness--26-december-2026), and [deployment/Knowledge steps](../../docs/HANDOFF.md#production-release-steps) distinguish code readiness from live deployment. Next: plan Phase 8A visual navigation without a duplicate curriculum or progress store.

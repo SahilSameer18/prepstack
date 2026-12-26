@@ -2,7 +2,7 @@
 
 ## Current release status
 
-The owner approved all implemented content for production. The release build now includes **16 roadmap readers / 127 steps / 272 topic activities** and **35 DSA Thinking guides / 125 decision units / 105 manual practice tasks**, with public navigation and direct links. Existing My Plan schedules and progress remain intact; seven expansion readers are not new planner goals. [Verification](TESTING.md#production-publication-readiness--26-december-2026) records local release checks. The owner handles deployment; the deployed revision and live backend are not verified here. Knowledge has an updated **835-chunk manifest** and needs a separate [live database refresh](docs/HANDOFF.md#production-release-steps). Independent review is not implied by publication approval. [Current checklist](BUILD_CHECKLIST.md#current-execution) owns the next step: discuss Phase 8A visual roadmaps.
+The owner approved all implemented content for production. The release build now includes **16 roadmap readers / 127 steps / 290 topic activities** and **35 DSA Thinking guides / 125 decision units / 105 manual practice tasks**, with public navigation and direct links. Existing My Plan schedules and progress remain intact; seven expansion readers are not new planner goals. [Verification](TESTING.md#production-publication-readiness--26-december-2026) records local release checks. The owner handles deployment; the deployed revision and live backend are not verified here. Knowledge has an updated **835-chunk manifest** and needs a separate [live database refresh](docs/HANDOFF.md#production-release-steps). Independent review is not implied by publication approval. [Current checklist](BUILD_CHECKLIST.md#current-execution) tracks owner deployment, Knowledge refresh and any further agreed Phase 8A work.
 
 <div align="center">
 
@@ -42,7 +42,7 @@ Most people do not fail interview preparation for lack of material. They fail be
 | Deployment | [Frontend URL](https://prepstack-ss.vercel.app). This README does not confirm the deployed revision or backend availability; local verification is not a live-site check. |
 | Built locally | My Plan, accounts, sheets, Notes, roadmaps, Role Analyzer, project ideas and Knowledge Search/Ask. The latest Phase 3 Notes batch and Phase 4 DSA integration are locally verified; release limits are described below. |
 | Production build | 16 roadmap readers and 35 DSA Thinking guides with 105 manual practice tasks. Public routes, navigation and SEO are enabled. Reading/practice does not imply automatic grading or saved task completion. |
-| Next work | Owner deployment and the separate Knowledge refresh, then plan **Phase 8A visual roadmaps** before coding. Main module order remains **8 → 7 → 5 → 6**. SQL, LLD and other unbuilt modules remain Upcoming. |
+| Next work | Owner deployment and the separate Knowledge refresh, then discuss further **Phase 8A** scope; the approved connected reader is implemented. Main module order remains **8 → 7 → 5 → 6**. SQL, LLD and other unbuilt modules remain Upcoming. |
 
 The [current checklist](BUILD_CHECKLIST.md#current-execution) controls approved work; [project status](PROJECT_STATUS.md) and [verification records](TESTING.md) distinguish local completion from review, publication and deployment.
 
@@ -875,11 +875,11 @@ With Redis on, cached public reads can show content up to about 15 minutes old a
 
 | Suite | Count | How to run |
 |---|---|---|
-| Server (`node:test` + `supertest` + in-memory MongoDB) | Latest full run: **1,272 passed / 238 suites** | `cd server && npm test` |
-| Client unit tests (Vitest, no browser) | Latest full run: **252 passed / 20 files** | `cd client && npm test` |
-| Browser flows (Playwright) | Phase 4.5: **14 distinct Chrome journeys passed**, including a corrected-wait focused rerun | `cd client && npm run test:browser` |
+| Server (`node:test` + `supertest` + in-memory MongoDB) | Latest full run: **1,273 passed / 238 suites** | `cd server && npm test` |
+| Client unit tests (Vitest, no browser) | Latest full run: **270 passed / 22 files** | `cd client && npm test` |
+| Browser flows (Playwright) | Roadmap release: **37 distinct Chrome cases passed across full and targeted runs** | `cd client && npm run test:browser` |
 
-These are saved results from the [Phase 4.5 verification](TESTING.md#phase-45-dsa-integration), not checks rerun for this README. Browser runs target different slices; the 14 journeys are not the entire browser suite. Latest lint/build/SEO checks passed with zero SEO warnings; existing bundle-size warnings remain. Physical phones, Safari/Firefox, live Atlas and real DSA embeddings were not verified by those checks.
+These are saved results from the [roadmap learner correction](TESTING.md#roadmap-learner-correction--26-december-2026). The full browser run passed 36/37; after correcting an ambiguous test locator, the saved-plan and enhanced scroll cases both passed. Lint/build/SEO passed; existing bundle/import warnings remain. Physical phones, Safari/Firefox, live Atlas and embeddings were not verified.
 
 The server tests need no real keys and no network: the AI providers, Google sign-in, email and Redis are faked (Redis by `ioredis-mock`, which runs the real Lua scripts, and a small fake with its own clock in `server/test/helpers/fake-redis.js`). They cover auth and sessions (refresh rotation, replay defence, revocation, attack-style races and cross-site requests), the DSA, notes and project APIs, account deletion, the per-account login lock, password reset by email, rate limits, the AI provider chain and budget, the session cache, My plan (including generated scenarios and simulated student lives), the Role Analyzer (score maths, quote checking, closed skill list, PDF checks, privacy rules), and an architecture test that fails when a module imports one it should not. Two Redis checks need the real service and are opt-in: `npm run test:redis-live` and `npm run measure:cache`.
 

@@ -358,6 +358,127 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
       "accessedAt": "2026-12-24",
       "readScope": "Secure, HttpOnly and SameSite attributes including Lax/Strict/None behavior and limits; no browser compatibility test."
+    },
+    {
+      "id": "R8A-82",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started",
+      "title": "MDN: Getting started",
+      "accessedAt": "2026-12-26",
+      "readScope": "Use the environment and first-website sections. Start with a local file; the core task does not need hosting."
+    },
+    {
+      "id": "R8A-83",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics",
+      "title": "MDN: CSS styling basics",
+      "accessedAt": "2026-12-26",
+      "readScope": "Start with selectors, the cascade and the box model before the separate layout material."
+    },
+    {
+      "id": "R8A-84",
+      "url": "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+      "title": "Node.js: Your first service",
+      "accessedAt": "2026-12-26",
+      "readScope": "Read the application example and its explanation of requests and non-blocking I/O. Use the supplied service to inspect the process."
+    },
+    {
+      "id": "R8A-85",
+      "url": "https://www.postgresql.org/docs/current/indexes-examine.html",
+      "title": "PostgreSQL: Examining index usage",
+      "accessedAt": "2026-12-26",
+      "readScope": "Inspect EXPLAIN and the warnings about unrealistic tiny test data. A toy query does not establish production speed."
+    },
+    {
+      "id": "R8A-86",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+      "title": "MDN: HTTP request methods",
+      "accessedAt": "2026-12-26",
+      "readScope": "Use method semantics alongside the concrete notes request/response contract. Keep validation and errors explicit."
+    },
+    {
+      "id": "R8A-87",
+      "url": "https://dev.java/learn/first-steps/first-java-code/",
+      "title": "Dev.java: Your first Java code",
+      "accessedAt": "2026-12-26",
+      "readScope": "Follow Getting Started with Java: JDK setup, first run and ordinary errors. Use a release supported by your later Spring tools."
+    },
+    {
+      "id": "R8A-88",
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository",
+      "title": "Pro Git: Start a repository",
+      "accessedAt": "2026-12-26",
+      "readScope": "Use the existing-directory example in a new local practice folder. Do not initialise or reset your existing project."
+    },
+    {
+      "id": "R8A-89",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing/Introduction",
+      "title": "MDN: Planning browser tests",
+      "accessedAt": "2026-12-26",
+      "readScope": "Read the testing workflow and who/what you test. The practice packet supplies the exact age requirement and expected results."
+    },
+    {
+      "id": "R8A-90",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "title": "MDN: Form validation",
+      "accessedAt": "2026-12-26",
+      "readScope": "Use built-in and script validation explanations to compare invalid, below-boundary, boundary and above-boundary cases."
+    },
+    {
+      "id": "R8A-91",
+      "url": "https://playwright.dev/docs/intro",
+      "title": "Playwright: Install and run one test",
+      "accessedAt": "2026-12-26",
+      "readScope": "Use a separate test project, run the supplied first test and inspect its report before building a larger suite."
+    },
+    {
+      "id": "R8A-92",
+      "url": "https://playwright.dev/docs/trace-viewer-intro",
+      "title": "Playwright: Trace viewer",
+      "accessedAt": "2026-12-26",
+      "readScope": "Record a failed run and inspect its actions, DOM snapshots and network information. A retry alone is not a repair."
+    },
+    {
+      "id": "R8A-93",
+      "url": "https://playwright.dev/docs/ci",
+      "title": "Playwright: Continuous integration",
+      "accessedAt": "2026-12-26",
+      "readScope": "Follow dependency/browser setup and the test command. Run the equivalent checks locally before using an optional hosted runner."
+    },
+    {
+      "id": "R8A-94",
+      "url": "https://developers.google.com/machine-learning/crash-course/llm",
+      "title": "Google: Language-model concepts",
+      "accessedAt": "2026-12-26",
+      "readScope": "Read the definitions of tokens and context. Use the bounded mock packet; this application path does not require the full ML course."
+    },
+    {
+      "id": "R8A-95",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "title": "OWASP: Authentication controls",
+      "accessedAt": "2026-12-26",
+      "readScope": "Read reauthentication, account recovery and MFA guidance for the fictional risk review. Use established implementations rather than building credential primitives."
+    },
+    {
+      "id": "R8A-96",
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "title": "Google SRE: Handling overload",
+      "accessedAt": "2026-12-26",
+      "readScope": "Read the resource-limit and degraded-service ideas. The local drill is bounded and is not a production capacity benchmark."
+    },
+    {
+      "id": "RMLMONITOR",
+      "title": "Google: Monitoring ML pipelines",
+      "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "readScope": "Data/feature checks, training-serving skew, real-world outcomes and model monitoring. No model training or monitoring system executed.",
+      "accessedAt": "2026-12-26",
+      "reuse": "Link only; no source text copied."
+    },
+    {
+      "id": "E3-12",
+      "title": "GOV.UK discovery",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+      "readScope": "Problem definition, assumptions, users, constraints, scope and success measures. Supports the fictional client brief, acceptance criteria and baseline in `fde-01` and `fde-05`.",
+      "limitations": "Public-service process adapted to a small simulation; its typical phase duration is not a learner estimate. This is delivery guidance, not evidence of universal FDE hiring requirements.",
+      "accessedAt": "2026-12-26"
     }
   ],
   "foundations": [
@@ -702,7 +823,8 @@
             "P06",
             "P07",
             "P23",
-            "P26"
+            "P26",
+            "R8A-82"
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
@@ -758,7 +880,7 @@
         },
         {
           "id": "css-advanced",
-          "title": "CSS Advanced",
+          "title": "CSS: Basics and Layouts",
           "legacyStepId": "css-advanced",
           "legacyTopicsHash": "5198f3149ae3dc628f6b490f655368f983607fd61911c439f8123aba781eb468",
           "estimatePolicy": "retain-existing",
@@ -797,7 +919,8 @@
             "P06",
             "P07",
             "P23",
-            "P26"
+            "P26",
+            "R8A-83"
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
@@ -1267,7 +1390,8 @@
             "P04",
             "P15",
             "P19",
-            "P25"
+            "P25",
+            "R8A-84"
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
@@ -1292,7 +1416,10 @@
                 "Arrays and objects",
                 "Promises",
                 "async/await",
-                "Modules"
+                "Modules",
+                "Variables and types",
+                "Conditions and loops",
+                "Error basics"
               ]
             },
             {
@@ -1319,7 +1446,7 @@
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
-          "goal": "After this step you can explain how Node.js serves many people with a single worker, and write programs that read files without freezing."
+          "goal": "Write small Node programs and explain how asynchronous I/O differs from blocking JavaScript work."
         },
         {
           "id": "expressjs-routing",
@@ -1419,7 +1546,8 @@
             "P04",
             "P15",
             "P19",
-            "P25"
+            "P25",
+            "R8A-85"
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
@@ -1684,7 +1812,9 @@
                 "JavaScript functions and async work",
                 "Semantic HTML",
                 "CSS layout",
-                "DOM events"
+                "DOM events",
+                "Variables and decisions refresher",
+                "Request/response trace"
               ]
             },
             {
@@ -1751,7 +1881,8 @@
             "P07",
             "P15",
             "P20",
-            "P25"
+            "P25",
+            "R8A-86"
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
@@ -1922,7 +2053,7 @@
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
-          "goal": "After this step you can keep shared data in one place and choose between Context, Redux Toolkit and Zustand."
+          "goal": "Keep local and remote state clear, then choose one suitable shared-state approach when needed."
         },
         {
           "id": "file-storage-media",
@@ -1969,7 +2100,7 @@
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
-          "goal": "After this step you can let users upload files and store them in the cloud instead of on your own server."
+          "goal": "Validate an upload and manage private local file data; choose hosted object storage only as an optional extension."
         },
         {
           "id": "testing-debugging",
@@ -2191,7 +2322,7 @@
             {
               "id": "coroutines-bridge",
               "title": "Coroutines bridge",
-              "depth": "required",
+              "depth": "optional",
               "topics": [
                 "suspend functions",
                 "Coroutine scopes",
@@ -2207,7 +2338,7 @@
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
-          "goal": "After this step you can write small Kotlin programs with functions, classes and coroutines."
+          "goal": "Run a simple Kotlin program and use values, functions and classes before returning to asynchronous work."
         },
         {
           "id": "android-fundamentals",
@@ -2386,6 +2517,17 @@
                 "Retry decisions",
                 "UI loading states"
               ]
+            },
+            {
+              "id": "coroutines-and-cancellation",
+              "title": "Coroutines and cancellation",
+              "topics": [
+                "suspend functions",
+                "Coroutine scopes",
+                "Cancellation",
+                "Concurrency versus parallelism"
+              ],
+              "depth": "required"
             }
           ],
           "sourceRefs": [
@@ -2482,7 +2624,7 @@
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
-          "goal": "After this step you can write tests for your app, read Logcat to find problems and see crashes from real users."
+          "goal": "Test app logic and device behavior, then use logs to diagnose a reproducible local failure."
         },
         {
           "id": "publishing",
@@ -2589,6 +2731,18 @@
                 "Personal data",
                 "Reproducibility"
               ]
+            },
+            {
+              "id": "small-query-bridge",
+              "title": "A first table query",
+              "topics": [
+                "Rows and columns",
+                "SELECT",
+                "Filtering",
+                "Joins",
+                "Totals"
+              ],
+              "depth": "required"
             }
           ],
           "sourceRefs": [
@@ -3039,7 +3193,10 @@
                 "Functions",
                 "Collections",
                 "Modules",
-                "Environments"
+                "Environments",
+                "Variables and assignment",
+                "Basic data types",
+                "Reading a first error"
               ]
             },
             {
@@ -3349,7 +3506,7 @@
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
-          "goal": "After this step you can wrap a model in a web API with FastAPI and run it in a Docker container."
+          "goal": "Load a trusted local model with validated inputs; add an API and container only after local inference works."
         },
         {
           "id": "monitoring-optimization",
@@ -4070,16 +4227,69 @@
           "prerequisites": [],
           "groups": [
             {
+              "id": "setup-and-first-run",
+              "title": "Setup and first run",
+              "topics": [
+                "JDK",
+                "Editor",
+                "Terminal",
+                "First run",
+                "Reading errors"
+              ],
+              "depth": "required"
+            },
+            {
               "id": "language-foundations",
-              "title": "Language foundations",
+              "title": "Variables and types",
               "depth": "required",
               "topics": [
+                "Types",
+                "Variables",
+                "Primitive values",
+                "Reference values",
+                "Operators"
+              ],
+              "previousTopics": [
                 "Types",
                 "Control flow",
                 "Methods",
                 "Arrays",
                 "Strings"
               ]
+            },
+            {
+              "id": "decisions-and-loops",
+              "title": "Decisions and loops",
+              "topics": [
+                "Control flow",
+                "if and switch",
+                "Loops",
+                "Stopping conditions"
+              ],
+              "depth": "required"
+            },
+            {
+              "id": "methods",
+              "title": "Methods",
+              "topics": [
+                "Methods",
+                "Parameters",
+                "Return values",
+                "Scope"
+              ],
+              "depth": "required"
+            },
+            {
+              "id": "arrays-and-strings",
+              "title": "Arrays and strings",
+              "topics": [
+                "Arrays",
+                "Strings",
+                "Indexes",
+                "Iteration",
+                "Empty input"
+              ],
+              "depth": "required"
             },
             {
               "id": "object-oriented-design",
@@ -4101,11 +4311,12 @@
             "P11",
             "P12",
             "P13",
-            "P15"
+            "P15",
+            "R8A-87"
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
-          "goal": "After this step you can write Java programs with classes, interfaces and inheritance, and explain the main ideas of object-oriented programming."
+          "goal": "Run a small program first, then learn how to store values, choose actions and organise code into methods and objects."
         },
         {
           "id": "java-collections-generics-exceptions",
@@ -4362,7 +4573,10 @@
                 "Fetch behavior",
                 "Migration planning",
                 "Connection pooling",
-                "Query methods"
+                "Query methods",
+                "N+1 query checks",
+                "Transaction failure",
+                "Migration artifact"
               ]
             }
           ],
@@ -4508,6 +4722,17 @@
           "prerequisites": [],
           "groups": [
             {
+              "id": "local-workspace",
+              "title": "A local work folder",
+              "topics": [
+                "Terminal",
+                "Files and paths",
+                "Git setup",
+                "First commit"
+              ],
+              "depth": "required"
+            },
+            {
               "id": "version-control",
               "title": "Version control",
               "depth": "required",
@@ -4536,7 +4761,8 @@
             "P20",
             "P29",
             "P31",
-            "P33"
+            "P33",
+            "R8A-88"
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
@@ -4772,7 +4998,7 @@
           ],
           "action": "Read the topic groups, follow the relevant source, then attempt the milestone checkpoint. Exact group resources/practice are authored and verified in 8.3.",
           "depth": "required",
-          "goal": "After this step you can explain the main AWS services (IAM, EC2 and S3), start a server, store files and control who can do what."
+          "goal": "Explain compute, storage and access boundaries with a local resource plan; real cloud provisioning is an optional branch."
         },
         {
           "id": "kubernetes-terraform",
@@ -4966,7 +5192,7 @@
       "milestones": [
         {
           "id": "de-01",
-          "title": "Data contracts and storage",
+          "title": "Files and tables",
           "legacyStepId": null,
           "estimatePolicy": "unestimated-until-practice-authored",
           "depth": "required",
@@ -4977,10 +5203,26 @@
           ],
           "groups": [
             {
+              "id": "input-and-tools",
+              "title": "Understand the input",
+              "topics": [
+                "Python file handling",
+                "Local database setup",
+                "Synthetic inputs"
+              ],
+              "depth": "required"
+            },
+            {
               "id": "records-and-formats",
-              "title": "Records and formats",
+              "title": "CSV and JSON",
               "depth": "required",
               "topics": [
+                "CSV",
+                "JSON",
+                "Records",
+                "Field names"
+              ],
+              "previousTopics": [
                 "CSV",
                 "JSON",
                 "types",
@@ -4988,23 +5230,72 @@
               ]
             },
             {
+              "id": "types-and-missing-values",
+              "title": "Types and missing values",
+              "topics": [
+                "types",
+                "nulls",
+                "Numeric conversion",
+                "Validation rules"
+              ],
+              "depth": "required"
+            },
+            {
               "id": "relational-storage",
-              "title": "Relational storage",
+              "title": "Tables and keys",
               "depth": "required",
               "topics": [
+                "keys",
+                "Primary keys",
+                "Foreign keys",
+                "Row identity"
+              ],
+              "previousTopics": [
                 "keys",
                 "constraints",
                 "transactions"
               ]
+            },
+            {
+              "id": "constraints",
+              "title": "Constraints",
+              "topics": [
+                "constraints",
+                "Uniqueness",
+                "References",
+                "Rejected writes"
+              ],
+              "depth": "required"
+            },
+            {
+              "id": "transactions",
+              "title": "Transactions",
+              "topics": [
+                "transactions",
+                "Commit",
+                "Rollback",
+                "Checkpoint boundary"
+              ],
+              "depth": "required"
+            },
+            {
+              "id": "rejection-report",
+              "title": "A rejection report",
+              "topics": [
+                "Rejection reasons",
+                "Input reconciliation",
+                "Duplicate policy"
+              ],
+              "depth": "required"
             }
           ],
           "proposedCheck": "Define a synthetic order schema; reject malformed rows and explain why.",
           "activityStatus": "proposed-not-executed",
-          "goal": "Define a synthetic order schema; reject malformed rows and explain why."
+          "goal": "Read a small input, explain its fields and store valid records with clear rejection reasons."
         },
         {
           "id": "de-02",
-          "title": "Batch ingestion",
+          "title": "Load data safely",
           "legacyStepId": null,
           "estimatePolicy": "unestimated-until-practice-authored",
           "depth": "required",
@@ -5043,7 +5334,7 @@
         },
         {
           "id": "de-03",
-          "title": "Transform and model",
+          "title": "Model useful tables",
           "legacyStepId": null,
           "estimatePolicy": "unestimated-until-practice-authored",
           "depth": "required",
@@ -5082,7 +5373,7 @@
         },
         {
           "id": "de-04",
-          "title": "Incremental processing",
+          "title": "Handle changes",
           "legacyStepId": null,
           "estimatePolicy": "unestimated-until-practice-authored",
           "depth": "required",
@@ -5101,7 +5392,10 @@
               "topics": [
                 "watermarks",
                 "late data",
-                "upsert"
+                "upsert",
+                "Event time versus import order",
+                "Deletion policy",
+                "Consumer-compatible schema changes"
               ]
             },
             {
@@ -5111,7 +5405,9 @@
               "topics": [
                 "checkpoints",
                 "restart",
-                "backfill"
+                "backfill",
+                "Checkpoint advancement after commit",
+                "Reconciliation after restart"
               ]
             }
           ],
@@ -5121,7 +5417,7 @@
         },
         {
           "id": "de-05",
-          "title": "Orchestrate and observe",
+          "title": "Check the pipeline",
           "legacyStepId": null,
           "estimatePolicy": "unestimated-until-practice-authored",
           "depth": "required",
@@ -5160,7 +5456,7 @@
         },
         {
           "id": "de-06",
-          "title": "Pipeline capstone",
+          "title": "Deliver and recover",
           "legacyStepId": null,
           "estimatePolicy": "unestimated-until-practice-authored",
           "depth": "required",
@@ -5245,7 +5541,9 @@
           "prerequisites": [],
           "sourceRefs": [
             "X2",
-            "P28"
+            "P28",
+            "R8A-89",
+            "R8A-90"
           ],
           "groups": [
             {
@@ -5255,7 +5553,9 @@
               "topics": [
                 "acceptance criteria",
                 "test oracle",
-                "risk"
+                "risk",
+                "Unit, API and browser test purposes",
+                "Requirement review"
               ]
             },
             {
@@ -5267,6 +5567,17 @@
                 "equivalence classes",
                 "negative cases"
               ]
+            },
+            {
+              "id": "exploratory-review",
+              "title": "Requirement review and exploration",
+              "topics": [
+                "Static review",
+                "Ambiguous rules",
+                "Exploratory charter",
+                "Observed versus expected"
+              ],
+              "depth": "required"
             }
           ],
           "proposedCheck": "Build a signup test matrix; explain untested risks.",
@@ -5284,7 +5595,8 @@
           ],
           "sourceRefs": [
             "X2",
-            "P28"
+            "P28",
+            "R8A-91"
           ],
           "groups": [
             {
@@ -5399,7 +5711,9 @@
           ],
           "sourceRefs": [
             "X2",
-            "P28"
+            "P28",
+            "R8A-92",
+            "R8A-93"
           ],
           "groups": [
             {
@@ -5519,7 +5833,8 @@
           "sourceRefs": [
             "X3",
             "X4",
-            "P30"
+            "P30",
+            "R8A-94"
           ],
           "groups": [
             {
@@ -5529,7 +5844,9 @@
               "topics": [
                 "tokens",
                 "context",
-                "generated output"
+                "generated output",
+                "Embedding versus keyword retrieval",
+                "Generated output limits"
               ]
             },
             {
@@ -5559,7 +5876,8 @@
           "sourceRefs": [
             "X3",
             "X4",
-            "P30"
+            "P30",
+            "R8A-94"
           ],
           "groups": [
             {
@@ -5580,6 +5898,18 @@
                 "rate-limit handling",
                 "fallback"
               ]
+            },
+            {
+              "id": "prompt-response-controls",
+              "title": "Prompt and response controls",
+              "topics": [
+                "Task instruction",
+                "Context",
+                "Untrusted content",
+                "Output limits",
+                "Sampling controls"
+              ],
+              "depth": "required"
             }
           ],
           "proposedCheck": "Reject malformed mock output; show a useful provider-failure state.",
@@ -5875,7 +6205,8 @@
           "sourceRefs": [
             "X5",
             "X6",
-            "P25"
+            "P25",
+            "R8A-95"
           ],
           "groups": [
             {
@@ -5897,6 +6228,18 @@
                 "denied actions",
                 "audit events"
               ]
+            },
+            {
+              "id": "account-session-review",
+              "title": "Accounts and session controls",
+              "topics": [
+                "Account lifecycle",
+                "Session expiry",
+                "Logout",
+                "Reauthentication",
+                "MFA and recovery"
+              ],
+              "depth": "required"
             }
           ],
           "proposedCheck": "Repair an intentionally incorrect local permission check.",
@@ -6248,7 +6591,8 @@
             "P29",
             "P19",
             "P20",
-            "P33"
+            "P33",
+            "R8A-96"
           ],
           "groups": [
             {
@@ -6271,6 +6615,17 @@
                 "escalation",
                 "postmortem"
               ]
+            },
+            {
+              "id": "overload-restoration",
+              "title": "Slow dependencies and data recovery",
+              "topics": [
+                "Timeouts",
+                "Degraded responses",
+                "Bounded work",
+                "Backup restoration"
+              ],
+              "depth": "required"
             }
           ],
           "proposedCheck": "Simulate one dependency outage; document diagnosis and recovery.",
@@ -6587,7 +6942,8 @@
           "sourceRefs": [
             "X8",
             "X9",
-            "P18"
+            "P18",
+            "RMLMONITOR"
           ],
           "groups": [
             {
@@ -6609,6 +6965,17 @@
                 "model vs system fault",
                 "recovery/retraining decision"
               ]
+            },
+            {
+              "id": "slice-outcome-evaluation",
+              "title": "Slices and delayed outcomes",
+              "topics": [
+                "Prediction identity",
+                "Outcome linkage",
+                "Slice metrics",
+                "Missing labels"
+              ],
+              "depth": "required"
             }
           ],
           "proposedCheck": "Simulate changed inputs; explain why drift alone does not prove quality loss.",
@@ -6950,7 +7317,8 @@
           "sourceRefs": [
             "X10",
             "X11",
-            "P22"
+            "P22",
+            "E3-12"
           ],
           "groups": [
             {
@@ -6972,6 +7340,17 @@
                 "operator guide",
                 "known limits"
               ]
+            },
+            {
+              "id": "product-feedback",
+              "title": "Field-to-product feedback",
+              "topics": [
+                "User observation",
+                "Customer request",
+                "Reusable product need",
+                "Decision record"
+              ],
+              "depth": "required"
             }
           ],
           "proposedCheck": "Explain one change to technical and nontechnical audiences.",

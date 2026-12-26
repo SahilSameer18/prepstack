@@ -1,5 +1,13 @@
 # Sources
 
+## Roadmap implementation addendum — 26 December 2026
+
+The owner-approved audit corrections now use **66 curriculum / 96 activity source records**, 290 topic groups and 1,231 topic entries. Original research scope/limits remain recorded below. Sources support scoped readings, not certification of every project or chapter. Inline fictional inputs are identified as exercise assumptions; the rejected download/local API starter feature is excluded. [Verification](../../TESTING.md#roadmap-learner-correction--26-december-2026) separates structural/example checks, pending independent review and live ingestion.
+
+## Roadmap learner audit — 26 December 2026
+
+[All-sixteen roadmap evidence and source scopes](source-notes/roadmap-learner-audit.md): current coverage, entry bridges, resource/activity mismatches, exact correction references, and learning-path/disclosure/reflow research. Recommendations support the existing [Roadmap UX Refinement](../refinement-plans/ROADMAP_UX_REFINEMENT.md), not a new curriculum release or independent review claim. No authored content, manifest, embedding or saved-progress mutation in this research task.
+
 ## Current publication record — 26 December 2026
 
 Owner approval releases the implemented DSA guides and all 16 roadmap readers in production code. Existing research/source scopes remain as recorded; approval is not an independent technical-review claim. The [content register](CONTENT_REGISTER.json) records approval separately from pending review. The public Knowledge manifest is now 835 chunks, including 125 DSA units and all 127 roadmap steps. Historical 666/791 counts and DEV-only restrictions below describe earlier revisions. Live ingestion/embedding remains separate: [release handoff](../HANDOFF.md#production-release-steps).

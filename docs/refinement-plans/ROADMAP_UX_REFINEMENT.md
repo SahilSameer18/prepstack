@@ -1,225 +1,226 @@
 # PrepStack — Roadmap UX Refinement
 
-## Current release decision — 26 December 2026
+## Current direction — approved and implemented locally
 
-The owner reviewed and approved publication of all implemented paths. Delivery 4 production-code integration is complete locally: all 16 paths share the canonical directory/detail reader; preview URLs are aliases. Existing planner data/progress remain intact. Earlier DEV-only and publication-hold requirements below are superseded for this approved release. Independent review/toolchain execution and deployed availability are separate, unclaimed checks. [Current execution](../../BUILD_CHECKLIST.md#current-execution) and [verification](../../TESTING.md#production-publication-readiness--26-december-2026) govern the next step: discuss Phase 8A visuals before implementation.
+**26 December 2026:** the owner approved the revised desktop/mobile screens and all-sixteen content corrections. Owner-approved correction is complete locally: **16 roadmaps / 127 steps / 290 topic groups / 1,231 named topic entries**. The connected step path, visible topics, entry guidance and Learn / Do / Check tasks replace the confusing presentation. All original 272 group IDs and 83 original milestone IDs remain; the nine planner catalogues, saved progress, Today, navbar and animations are preserved. Seven expansion readers remain reading paths, not new planner goals.
+
+The owner rejected the added downloads/local API starter feature; it is removed. Do not add such features without discussion. Ordinary manual practice and official resources remain. Independent specialist review, learner comprehension, physical-device review and live deployment are separate; local checks do not prove those outcomes.
+
+The [research audit](../content/source-notes/roadmap-learner-audit.md) records the original 272-group / 1,135-entry baseline; current coverage is 290 groups / 1,231 entries. [Final verification](../../TESTING.md#roadmap-learner-correction--26-december-2026) records checks and limits. [Current execution](../../BUILD_CHECKLIST.md#current-execution) remains authoritative.
+
+**Implementation amendment:** supplied inputs below mean small inline fictional assumptions or official resources, not generated downloadable fixtures, starter applications, services or runners. No Java code examples were added. Manual outcomes are not automatic grades or saved completion. The connected reader is implemented; broader Phase 8A graph work needs a separate scope discussion. Earlier proposal/approval wording below records the design rationale and is superseded by this checkpoint.
 
 ## Consolidated authority and approval boundary
 
-Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
+[Current execution](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist. Preserve sixteen phases, approved scope, technical depth and existing functionality. Optional integrations require a learner benefit; My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately. Owner approval for this roadmap correction does not approve unrelated modules or establish independent review.
 
-Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
+## 1. What a roadmap should do
 
-**Placement:** remaining authoring in 8.3, compatible integration in 8.4 and verification in 8.5; no extra numbered phase
-**Scope:** Roadmap module, with integration boundaries for My Plan and Knowledge
-**Status:** Owner approved the concept and delivery phases 2–3 on 26 December 2026. Catalogue/navigation and all-path local activity authoring are implemented. Delivery 4 integration/release preparation, actual-screen acceptance, full specialist project execution/review and publication remain pending. [Current verification](../../TESTING.md#roadmaps-delivery-phase-3--26-december-2026).
+A roadmap is a clear route from an entry point to an observable capability. A learner should be able to answer:
 
-## 1. Product philosophy
+1. Is this path for me, and what should I know first?
+2. Where do I start today?
+3. What are the main steps, and which topics belong to this step?
+4. What should I read, then actually do?
+5. How can I check the result, and where do I go next?
 
-PrepStack should make interview preparation easy to understand, even for someone starting from zero. A learner should never have to understand the architecture of PrepStack to use it.
+It is not a full lecture course, an enormous tool checklist, a second daily planner or a guarantee of employment. Keep technical terms and depth, explain them simply, and place advanced follow-ups after a usable core. Fewer steps do not prove weak coverage; many labels do not prove depth.
 
-Every screen must answer four questions:
-- Where am I?
-- What should I learn?
-- Why should I learn it?
-- What should I do next?
+### Research supporting the direction
 
-Prefer clarity over feature visibility. Complexity belongs in the backend, not in the learner's experience. Use simple English, progressive disclosure, predictable navigation and one obvious primary action per state.
+| Source actually inspected | What it supports | What it does not prove |
+|---|---|---|
+| [MDN beginner entry](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started) and [curriculum](https://developer.mozilla.org/en-US/curriculum/) | Separate setup/first action, fundamentals and extensions | That PrepStack should copy every module or its exact layout |
+| [Android Basics with Compose](https://developer.android.com/courses/android-basics-compose/course) | Explicit readiness and a first runnable result before advanced subjects | That a course outline certifies PrepStack's exercises |
+| [Docker container learning path](https://docs.docker.com/learn/paths/get-started-with-docker-containers/) | Ordered steps, concrete actions and an understandable next destination | A universally ideal topic count or time estimate |
+| [GOV.UK accordion guidance](https://design-system.service.gov.uk/components/accordion/) | Do not hide essential information; avoid nested disclosures | That every optional explanation must stay open |
+| [GOV.UK task-order pattern](https://design-system.service.gov.uk/patterns/complete-multiple-tasks/) | Make task order and true state understandable | A need to lock learning or import transaction-style completion rules |
+| [WAI disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) and [WCAG reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) | Keyboard/expanded semantics and readable narrow-screen flow | A claim that the proposed UI is already accessible without testing |
+| [roadmap.sh frontend page](https://roadmap.sh/frontend) | First-party reference for role context and related skills | A universal syllabus; its authenticated/canvas interactions were not audited |
 
-## 2. Context and scope
+These are complementary examples and standards, not a claim that a particular mockup has won a learner experiment. Exact topic gaps/source mappings are in the evidence report.
 
-The earlier review identified a main milestone list and a desktop Steps sidebar displaying the same milestones in RoadmapDetail.jsx. This is presentation duplication, not necessarily duplicated data. The roadmap upgrade plan also describes list and graph views, Explore, My Path, Interview Focus, topic details and My Plan integration.
+## 2. Confirmed problems to fix
 
-The current checklist records 8.2 complete locally and 8.3 pending. Its development preview already has one milestone navigation, selected content, topic groups and deep links. Production still uses the earlier presentation. Inspect the current branch and implementation before changing anything. Do not assume the earlier UI still exists unchanged.
+| Priority | Finding | Correction |
+|---|---|---|
+| High | Default compact topic rows hide all essential topic names and activities | Show the ordered topic names and short explanations immediately |
+| High | A beginner has no dependable first action | Visible audience/readiness line and a precise first task/resource/result |
+| High | Seven new paths have shorter outlines and no inherited step-wide resource arrays | Deepen specific gaps; surface their existing group resources; do not invent duplicate resource lists |
+| High | Some outcomes promise implementation while activities only specify/design it | Retain the design, add the bounded run/check task or narrow the outcome |
+| High | Optional whole steps appear on the normal next-step chain | Clearly label branches and provide a next core step; exploration remains open |
+| High | Some readings do not teach the assigned topic | Map the relevant chapter and explain exactly what to read/use |
+| Medium | Some specialist entries use vague readiness text | Provide a short concrete bridge; do not demand completion of whole other roadmaps |
+| Medium | Concept mockups implied completion states the reader does not own | Show selection/position; display completion only from an existing authoritative record |
 
-### Preserve
-- Completed Phase 8.0–8.3 work wherever implemented and correct.
-- Researched curriculum, milestone/topic identities, prerequisites, resources, exercises and checkpoints.
-- Existing progress, user data, routes, permissions and integrations.
-- Shared skill graph and future visual graph capability.
-- Existing design system, responsive behavior and working tests.
+Preserve useful lessons/topics. Fix wording, ordering and actions in place before adding new headings. No fixed minimum of ten steps or hundred topics is imposed.
 
-### Change
-- Duplicate navigation and unnecessary parallel representations.
-- Unclear learning order, competing actions and overly dense screens.
-- Roadmap-to-My Plan handoff and topic-level resource presentation.
-
-### Out of scope
-- Rebuilding the curriculum or replacing the backend without evidence of need.
-- Adding new roadmaps, AI features or a second scheduling engine.
-- Redesigning unrelated PrepStack modules.
-
-## 3. Audit before implementation
-
-Read direction/module/ROADMAP_MODULE.md, direction/module/MY_PLAN_MODULE.md, the current whole-product phase plan, docs/content/source-notes/roadmap-phase81.md and docs/content/roadmap-curriculum.json where present. Inspect current roadmap routes, components, API contracts, data models, progress ownership, tests and mobile layouts. Locate renamed files if paths have changed.
-
-Record a matrix: feature | planned | implemented | verified | retain/change | affected files. Check guest and signed-in states. Identify the exact Phase 8.2/8.3 changes already shipped. Capture baseline screenshots and test results. Do not overwrite newer work based on the earlier review.
-
-## 4. Target information architecture
+## 3. One information structure
 
 ```text
-Roadmaps catalogue
-  -> Roadmap overview and learning path
-      -> Selected milestone
-          -> Selected topic: Learn / Practice / Check
-      -> Optional visual map (same curriculum)
-      -> Create or open My Plan
+Roadmaps catalogue (all 16 paths)
+  → Chosen roadmap: audience + outcome + starting action
+      Connected major steps (one navigation)
+        → Selected step: visible numbered topic groups
+            → Short explanation + exact reading + practice + self-check
+        → Next core step
+      Optional branches, clearly labelled and independently explorable
 ```
 
-One curriculum, one set of stable identities, one authoritative progress model. Multiple presentations are allowed only when they serve distinct learner needs. Do not show two competing full learning paths together. Offer one default learner-facing roadmap per role/path. Keep replacement previews explicitly separated during development; transition through canonical routes with old anchors/progress preserved. Graph/list are views of the same curriculum, not separate roadmaps.
+There are two canonical page types: `/roadmaps` and `/roadmaps/:slug`. Topic selection stays in the current reader using stable fragments. No new Explore/My Path/Interview Focus tabs, graph/list switch, second roadmap directory, separate prerequisite page or compulsory onboarding questionnaire is proposed. The connected path replaces the current plain sidebar; accessible ordered markup supplies its semantics rather than exposing another competing view.
 
-## 5. Roadmaps catalogue
+### How much hierarchy the learner sees
 
-Each card should show the roadmap name, plain-language outcome, intended learner level, and an estimated effort with its basis where available. Use one primary action: Explore roadmap or Continue learning, depending on state. Avoid competing buttons and unexplained badges. Provide search/filter only where useful, with clear empty states. Do not invent time estimates or difficulty labels when curriculum metadata is missing.
+**Path → major step → topic group.** Specific concepts appear as a visible list inside the selected step/group, not a fourth nested navigation tree. For example: Java & Spring Boot → Java Language Basics → Variables and types. An author can map deeper concepts internally without displaying the data model.
 
-## 6. Roadmap detail — desktop
+**Beginner-friendly is not the same as zero prerequisites.** Frontend or introductory Java can start with setup. MLOps or FDE must state their entry knowledge clearly and offer precise bridges; they must not pretend that advanced integration work is a first programming exercise. Keep all sixteen approved paths and their technical depth.
+
+## 4. Catalogue — what it should look like
+
+Keep the approved PrepStack branding, typography, two-column desktop cards, one-column mobile cards and existing theme/animations. The catalogue's job is to help someone choose a direction, not expose the whole syllabus.
+
+Each card shows:
+
+- Path name and one plain-language capability/outcome.
+- A readable audience line, such as “Start with basic computer skills” or “Needs Python and SQL basics.” These are authored expectations, not inferred skill scores.
+- Step count and one **Explore roadmap** action.
+
+Show all sixteen paths in the existing catalogue. Do not invent duration estimates, automatic Continue actions, completed percentages, role-demand rankings or professional readiness badges. Existing estimates are historical guidance with a basis/limits, not promises; recalibration is separate from changing saved plan minutes. A simple catalogue search can be considered only if it solves an observed findability problem; it is not needed for this corrective baseline.
+
+## 5. Desktop detail — what appears first
+
+Two regions only: a compact connected major-step path on the left, readable selected-step content on the right. The selected group's entire topic list is not duplicated inside the sidebar.
 
 ```text
-Roadmaps / Backend Development
-Backend Development
-Learn to build, secure and deploy backend applications.
-[Continue learning]       [Create study plan]
+Roadmaps / Java & Spring Boot
+Java & Spring Boot
+Build and test a small Java web API.
+For: learners starting Java. Before Spring: complete the Java/build-tool foundations.
 
-[Learning path | Visual map (only when available)]
+START HERE: Set up Java and run your first program.      [Open the first task]
 
-Learning path                  Selected milestone
-01 Foundations                 04 Database Design
-02 Node.js                     What you will learn and why
-03 APIs                        1. SQL fundamentals
-04 Database Design (selected)  2. Schema design
-05 Security                    3. Indexes
-...                            [Start next topic]
+CONNECTED PATH                       SELECTED STEP
+01 Java Language Basics              01 / Java Language Basics
+02 Collections and errors            Begin with a small program before learning objects.
+03 Concurrency foundations           You are viewing step 1 of 9.
+04 Maven and JUnit
+05 Spring Core and Boot              Learn in this order
+06 REST API                          1. Setup and first run — check your tools and run a small program.
+07 Spring Data JPA                   2. Variables and types — store a value and understand its type.
+08 Spring Security                   3. Decisions and loops — choose and repeat work.
+09 Testing and packaging             4. Methods — split work into named operations.
+                                     5. Arrays and strings — work with several values and text.
+                                     6. Objects and interfaces — model a small feature.
+
+                                     Selected topic: Setup and first run
+                                     Learn: Dev.java first-code setup section
+                                     Do: follow setup; run, change and rerun the supplied first task.
+                                     Check: explain the change and identify where output appeared.
+                                     [Next topic: Variables and types →]
 ```
 
-Illustrative labels only; use actual curriculum content and order.
+This is a proposed learner-facing example, not the current content or a new Java code example. Display titles can improve while IDs remain stable. Reading order changes, such as early Maven/JUnit before deep concurrency, require an explicit dependency/compatibility mapping; the nine-step mockup does not silently apply them.
 
-- Left: one compact milestone navigation, with selected state and meaningful progress where available.
-- Right: selected milestone content, not another full roadmap list.
-- Open the first appropriate milestone for a new learner; resume the last meaningful location for a returning learner when available.
-- Show a short outcome, ordered topic groups and a clear next action.
-- Completed milestones remain accessible. Do not silently lock topics unless a documented prerequisite policy requires it.
-- Keep navigation visible when practical without introducing nested scroll traps.
-- Remove the redundant Steps sidebar if it still exists; reuse its navigation logic if helpful.
-- Primary action depends on state: Start learning, Continue learning or Review roadmap. Create study plan is secondary unless the user is explicitly in a planning flow.
+### Always visible
 
-## 7. Mobile experience
+Audience and essential prerequisites, step outcome, first action, topic names/order, selected state, and the next core destination. When the selected step itself has an optional prerequisite, explain that locally. A newcomer must not open several panels to discover the syllabus.
 
-Show the roadmap overview and one milestone list. Selecting a milestone opens its content as a dedicated view or equivalent responsive panel with a clear Back to learning path action. Selecting a topic opens its detail. Preserve selection and scroll position on return. Avoid side-by-side columns, tiny graph nodes, horizontal overflow and stacked duplicate navigation. Ensure browser back, refresh and deep links work.
+### Available on selection
 
-## 8. Topic experience
+A short concept explanation, why it matters, exact resource with reading scope, a small practice task, expected artifact/observation, and a self-check. Render the chosen group's useful content inline; keep other topic names/explanations visible. Avoid moving keyboard focus on every disclosure click or scrolling the page unexpectedly.
 
-Every topic should use a predictable structure, with optional sections omitted when unavailable:
+### Can stay collapsed
 
-| Section | Learner question |
-| --- | --- |
-| What is it? | What does this mean in simple English? |
-| Why learn it? | Why is it useful? |
-| What to learn | Which concepts matter, and in what order? |
-| Learn | Which relevant resource should I use? |
-| Practice | What should I actually do? |
-| Check understanding | How do I know I understand it? |
-| Next topic | Where do I go after this? |
+Extra examples, advanced follow-ups, secondary resources and lengthy milestone project detail. Preserve existing Step overview and project material; consolidate repeated descriptions under a clearly secondary label rather than deleting it. Do not place essential topic names, the only resource or the only first task behind nested accordions.
 
-Example: Database indexes — explain the concept with a book-index analogy, then link the appropriate database documentation, provide a query comparison exercise, and ask why indexes can improve reads while adding write overhead.
+### Visuality that teaches
 
-Keep the first view concise. Expand advanced explanations, extra resources and optional projects on demand. Associate resources with relevant topics instead of forcing learners to search a detached resource list. Preserve milestone-level projects/checkpoints where they genuinely span multiple topics. Clearly distinguish required and optional content only when the curriculum supports that distinction. Do not fabricate resources, exercises or completion criteria.
+Use connecting lines/numbers for sequence, restrained optional branches and small relevant diagrams when a concept benefits from them—for example Browser → Request → API → Database. No infinite canvas, mandatory dragging/zooming, giant graph of every subtopic or decorative illustration on every row. A line indicates suggested order unless an actual dependency is verified; it is not proof of mastery or a hard lock.
 
-## 9. Visual graph and view consolidation
+## 6. Mobile detail
 
-The learning path is the default. The visual map is an optional alternative view, not a second curriculum or a simultaneous panel. Only expose the switch when the graph is implemented and usable. Both views must share identities, prerequisites, selection and progress. Selecting a graph node opens the same topic/milestone detail. Provide an accessible list alternative and a clear return action.
+Use one column with the same content. Keep the path name, audience/outcome and first action visible on initial entry. Provide one labelled **All steps** disclosure or full-width path region, not a tiny desktop graph squeezed onto a phone. Opening it shows connected major steps with readable labels and touch targets. After selection, return focus to the selected step heading and preserve the ability to return to the path.
 
-- Explore: default roadmap experience; avoid an unnecessary separate tab.
-- My Path: connect to the authoritative personalized plan/progress rather than introducing another planner.
-- Interview Focus: a simple goal filter or clearly labelled focus mode, if supported by real curriculum metadata. Never silently hide foundational prerequisites. Provide Reset/Show full roadmap.
-- Topic drawer: retain if useful on desktop; use a full-width detail experience on small screens. Avoid nested drawers.
+Topic names remain visible beneath the step heading, with the current topic's content below. An explicit Back/All steps action, URL fragment, refresh and browser Back keep context. Avoid an overview list plus an always-open duplicate list plus a modal. Prerequisite information expands in place; it is not a third destination. Handle 320px-equivalent reflow, zoom/font scaling, landscape, sticky-header offsets and reduced motion.
 
-Do not implement Phase 8A early solely to satisfy this fix. Preserve its future compatibility.
+## 7. What each topic needs — an authoring contract, not seven panels
 
-## 10. Integration boundaries
+| Field | Beginner-friendly example / rule |
+|---|---|
+| Name | “Variables and data types,” not just “Types” |
+| Meaning and purpose | One or two short sentences; define technical terms at first use |
+| Learn in order | Explicit named concepts, with required versus follow-up depth |
+| Before this | Only genuine needed knowledge; give a working bridge, not “finish another roadmap” |
+| Reading | Relevant chapter/anchor plus what to focus on; a catalogue requires an explicit route through it |
+| Practice | Supplied input/starter where needed, a clear action, and an observable artifact |
+| Check | Expected result or evidence and one failure/boundary case; manual self-check is labelled |
+| Next | Next topic/core step; optional branches do not intercept the core route |
 
-| Module | Responsibility |
-| --- | --- |
-| Roadmaps | What to learn, in what order, and why |
-| My Plan | What to study today, time allocation, revision and recovery |
-| Knowledge | Existing reusable learning explanations and resources |
-| Skill graph | Shared concept relationships and prerequisites |
+Render related fields as a small readable section, not an accordion for every field. Use short wording without deleting technical concepts. No full DSA lecture course, mandatory video series, new Java examples, paid provider or cloud account is required by this planning task. Required specialist exercises stay runnable with free/local fixtures where practical. Mock behavior is labelled; it does not count as real model/service experience.
 
-Roadmap -> Create study plan -> preview existing planning workflow -> confirm -> My Plan. Reuse the existing plan if one already exists; never silently replace it. Return links should preserve roadmap context. If an integration is not yet implemented, do not display a dead or misleading action.
+## 8. All-sixteen correction scope
 
-Audit current progress ownership before choosing an implementation. Reuse the existing authoritative service and stable IDs; avoid new independent progress tables or conflicting completion rules. Guest exploration should remain possible wherever currently supported. Do not mark topics complete merely because they were opened.
+Exact present/under-specified/missing evidence and proposed sequences are recorded in the [audit](../content/source-notes/roadmap-learner-audit.md). This table is the proposed delivery scope, not a claim these changes already exist.
 
-## 11. UX states and language
+| Path | First clear action | Main correction / depth to add or expose |
+|---|---|---|
+| Frontend | Edit and inspect a supplied local page | Expose existing JS topics; clarify CSS fundamentals title; introduce simple checks early; keep Next/CSS framework branches optional |
+| Backend | Run a local JSON endpoint after a short JS readiness task | Concrete language bridge; runtime wording; matched persistence reading; build/check access controls rather than drawing only |
+| Full Stack MERN | Submit one note through browser → API → database | One growing local app; explicit short prerequisites; upload/local-storage and state-library choices; cross-layer failure checks |
+| Java & Spring Boot | Set up Java and run/change the first program | Ordered language/OOP topics; earlier build/test feedback; executable REST/JPA checks; focused fetch/transaction/migration depth |
+| DSA | Trace one small problem and derive a baseline | Visible reasoning/language bridge; core/follow-up distinction; preserve recursion-before-trees and shared Thinking/sheet content |
+| Android | Run a first simple app after setup readiness | First result before coroutine depth; actual persistence/network/recreation checks; optional Firebase/store branch |
+| Data Analytics | Answer one question from a supplied small table | Explain row grain; novice Python/pandas start; timely SQL bridge; expected totals/joins/uncertainty and reproducible report |
+| Machine Learning | Load a small dataset and explain a baseline | Concrete Python/maths bridge; retain leakage-safe evaluation; real inference/release check; optional deep learning |
+| DevOps & Cloud | Save a local change and run/debug a small service | Concrete terminal/Git start; execute local CI/recovery tasks; reconcile paper cloud goals; optional cloud/IaC |
+| Data Engineering | Parse a supplied feed and produce valid/rejected rows | Local setup; pagination, repeat safety and checkpoint recovery; bounded late/delete/schema-change cases |
+| QA & Test Automation | Test a supplied form/requirement manually | Correct test-design readings; visible test levels; reproducible failure/trace; small exploratory/requirement-review examples |
+| AI Application Engineering | Inspect fixed responses for a supplied task | Explain tokens/context with matching reading; build baseline once; prompt/control concepts; honest mock versus real-model evidence |
+| Cybersecurity Foundations | Inspect a supplied disposable users/services fixture | Explicit authorization/update checks; synthetic event packet; actual restore; bounded account/session review after exact-source authoring |
+| Platform Engineering & SRE | Run a service, find a request/log and stop a disposable dependency | Build/release/restore rather than specify only; collect telemetry; bounded overload/recovery; platform versus SRE emphasis |
+| MLOps / ML Engineering | Reproduce one small evaluated baseline | Load actual trusted artifact; run release gate/promote/rollback; slice/outcome linkage and monitoring timeline |
+| Forward Deployed Engineering | Read a fictional customer packet, then map records through local fixtures | Concrete discovery inputs; implemented integration/acceptance/recovery; solo handover limits; optional AI remains optional |
 
-- New learner: explain the outcome and show Start learning.
-- Returning learner: show Continue learning and the relevant next topic.
-- Completed roadmap: offer Review roadmap or an existing relevant next step.
-- Loading: stable skeleton without layout jumps.
-- Error: plain-language explanation, retry and a safe back action.
-- Empty or unavailable content: explain what is missing; never show broken controls.
-- Signed-out action requiring an account: explain why and preserve intended destination.
+Do not add a full separate course for each prerequisite, remove published paths or equalize the number of topics artificially. Preserve all existing content through an explicit keep/reveal/clarify/add/reorder/optional disposition. A topic moved in reading keeps a stable identity/alias; any genuine split has an old-to-new content mapping before implementation.
 
-Use familiar terms: Learning path, Topic, Practice, Check understanding, Continue learning. Avoid exposing internal terms such as curriculum node, graph traversal or deterministic planner. Use short sentences and comfortable spacing. Do not rely on color alone for selection or progress. Support keyboard navigation, visible focus, semantic headings, accessible labels and reduced motion.
+## 9. Progress, content and integration safety
 
-## 12. Implementation sequence
+- Keep canonical slugs, old numeric aliases, all existing step/group fragments and malformed-link fallbacks. Any new setup subtask maps beneath the appropriate existing step; do not invent a second route hierarchy casually.
+- Preserve the original nine-path planner catalogue, saved curriculum snapshots, item keys, completions, review dates, locks, pause/resume history and Today. Reading changes must not reinterpret historical tasks or estimates.
+- The current reader has no independent topic-completion API. Use truthful selected/viewing state. Do not add completion checkmarks, Continue/resume persistence, scores or mastery percentages without an existing proven source and an approved mapping. A reviewed My Plan task is not automatically a whole skill mastered.
+- Read all sixteen paths publicly. Seven expansion paths remain readable without forcing unsupported planner goals. My Plan alone schedules. No automatic plan creation, rebuild or cross-module data transfer.
+- Reuse content/resources where helpful without requiring every module to integrate. Keep FDE's AI branch optional, mock-only AI exercises honestly labelled and core learning independent of paid services.
+- Later approved authoring updates generated presentation/reading/SEO/Knowledge copies together. Preserve chunk IDs where the source identity is unchanged; record old/new corpus hashes. Live embedding/Atlas writes remain a separate dry-run/quota-aware operation, never a surprise startup task.
 
-### A — Baseline and reconciliation
-Complete the audit in section 3. Identify affected files and update the plan to reflect actual completion. Establish regression tests before changing behavior.
+## 10. Proposed corrective order — within existing Phase 8 / 8A
 
-### B — Remove duplication
-Refactor the roadmap detail into one milestone navigation and one selected-content area. Preserve data contracts and deep links. Verify desktop and mobile navigation.
+These are work batches, not new master phases or a reset of technically completed work. The approved reader/content batches are implemented locally; see the current checkpoint above.
 
-### C — Improve learning flow
-Implement or refine milestone selection, topic ordering, topic-level resources and next actions using existing curriculum. Handle incomplete metadata safely. Reuse existing components before creating new ones.
+1. **Agree on this learner contract and the revised screens.** Review Java's beginner start and one specialist path (Data Engineering) at desktop/mobile sizes. Confirm one connected major-step navigation and visible topic names; remove the earlier mockup's nested topic sidebar and unsupported completion ticks. This is a review artifact, not a requirement to stop all later content authoring for individual learner pilots.
+2. **Repair coverage and activities across all sixteen in coherent batches.** A: Frontend/Backend/MERN/Java; B: DSA/Android/Analytics/ML/DevOps; C: DE/QA; D: AI Apps/FDE; E: Security/Platform/MLOps. Use each audit ledger: reveal existing concepts, fill specific setup/exercise/topic gaps, assign exact reading and verify the bounded outcomes. One connected practical case per path; advanced branches retained. No copying vendor lessons, arbitrary topic quota or bloat.
+3. **Implement the approved reader and Phase 8A visual path.** Reuse existing components/contracts, keep two canonical page types and all stable links/progress. Start labels, topic visibility and optional/core Next behavior come before decorative motion. Preserve theme/navbar/animations and avoid a new graph dependency unless the final structure actually requires it.
+4. **Verify complete scope and update the current docs.** Check all paths/steps/groups, content-resource fit, first-task execution and expected output, progress/history preservation, responsive/keyboard/focus/error states and generated corpus parity. Run relevant tests once per meaningful completed batch and full release checks at integration. Record technical/content/learner/live status separately. Deployments and Atlas refresh follow existing owner-managed steps.
 
-### D — Simplify integrations and views
-Consolidate redundant tabs, verify My Plan and Knowledge handoffs, and ensure shared progress. If the visual graph is not ready, keep it deferred to its planned phase.
+## 11. Acceptance checks for later implementation
 
-### E — Verification and documentation
-Run relevant tests, compare baseline and final screenshots, conduct learner walkthroughs and update roadmap documentation. Record any deferred work and reasons. Do not mark the phase complete until gates pass.
+- Every path shows who it is for, a precise starting action and an honest outcome before a learner opens a group.
+- Every selected step exposes its ordered topic names and concise explanations; essential material is not blank until clicked.
+- Every required topic has a matching reading scope, a feasible action and a concrete check; conceptual/design work is not presented as executed software.
+- All sixteen audit ledgers are resolved as retained, deepened, added, clarified or intentionally optional, with reasons. Do not claim all 1,135 entries independently reviewed from a link/schema check.
+- Optional steps have clear labels and do not intercept the core Next action. All topics remain accessible; prerequisites guide without unexplained locks.
+- Desktop has one major-step path plus one content region; mobile reflows without a required pan/zoom canvas. Keyboard, focus restoration, screen-reader labels, contrast, zoom and reduced motion are checked.
+- Canonical/direct/legacy/malformed links, refresh/Back, signed-out reading and existing guarded actions remain correct. Both themes and 320/390/768/1024/1440px-equivalent layouts are exercised with real content.
+- Existing plans/history/progress and Today remain unchanged. No unsupported seven-goal scheduling or automatic completion slips in through visual work.
+- Preserve original technical depth/content and source attribution. Execute relevant local exercises during authoring; independently reviewed/learner-tested/live status is reported only when it actually happened.
+- Owner sees real implemented screenshots compared with the approved proposal. Automated tests do not establish comprehension; record actual walkthrough/learner observations when available without inventing a score or mandatory external-review pause.
 
-## 13. Acceptance criteria and test matrix
+## 12. Approval boundary and current evidence
 
-| Scenario | Required result |
-| --- | --- |
-| New learner opens a roadmap | Understands outcome and sees an obvious starting action |
-| Desktop milestone selection | Only one full milestone list; selected content changes correctly |
-| Mobile milestone/topic navigation | Clear back action; no overflow or duplicate lists |
-| Returning learner | Correct resume location and progress, where supported |
-| Direct link / refresh / browser back | Correct selection and navigation state |
-| Topic resources and practice | Correctly associated content; no invented or broken links |
-| Completion | Explicit action and existing completion semantics preserved |
-| List / graph switch, if available | Same identities, selection and progress |
-| Interview focus, if available | Clear filter state, reset and prerequisite visibility |
-| Create/open My Plan | Existing planning workflow; no duplicate plan or silent overwrite |
-| Guest and authenticated users | Correct access, no cross-user data exposure |
-| Loading, empty, error states | Understandable messages and recovery actions |
-| Keyboard and screen reader | Logical order, accessible names, visible focus |
-| Existing curriculum and tests | No unintended data loss or regression |
+Historical research checkpoint before subsequent owner approval and implementation: research and this correction plan were complete as a proposal. Existing publication approval remains valid. No application code, curriculum JSON, generated export, database, embedding, live service, Java sample or dependency was changed during this research task. No full server/client suite is run for Markdown-only research. Document links, all-sixteen inventory reconciliation and diff scope are checked; limitations and individual source scopes remain in the audit.
 
-Run existing unit, integration and browser tests as applicable. Add focused tests for selection, responsive navigation, deep links, progress consistency and integration handoffs. Test all available roadmap routes with representative detailed checks for different curriculum structures. Check at mobile (360–390px), tablet and desktop widths and both themes where supported.
+## Historical delivery and visual-reference record
 
-### Learner usability gate
-Use a small formative test with 3–5 learners if available, including beginners. Without coaching, ask them to find a roadmap, identify the first topic, find a resource, locate practice, return to the path and find how to create a study plan. Proposed target: at least 80% of participants complete each core task unaided; investigate every repeated confusion point. Record observations, not invented results. If no learners are available, document that limitation and perform a structured walkthrough instead; do not claim user validation.
-
-## 14. Definition of done
-
-- [ ] Current branch and Phase 8.2/8.3 completion reconciled.
-- [ ] Duplicate milestone presentation removed wherever present.
-- [ ] One clear learning path and one meaningful next action per state.
-- [ ] Curriculum, stable IDs, progress and existing integrations preserved.
-- [ ] Topic content is easy to understand and resources are easy to locate.
-- [ ] Desktop/mobile, accessibility and regression checks pass.
-- [ ] No new unnecessary paid service, AI dependency or independent planner.
-- [ ] Existing plans updated to reflect the corrective work and remaining phases.
-- [ ] Changed files, test results, screenshots, limitations and deferred work documented.
-
-## 15. Placement in the master plan
-
-Fold remaining corrections into 8.3/8.4/8.5. Preserve the technically verified 8.2 preview and its history. The corrective screen review comes first under BUILD_CHECKLIST.md; it is not authorisation to rebuild navigation or publish draft curricula. 8A follows stable list/link behaviour.
-
-## Final directive
-
-Make PrepStack powerful underneath and simple on the surface. Do not add a view, button, tab or workflow merely because it is technically possible. Every visible element must help the learner understand, act or progress. When two elements serve the same purpose, consolidate them. When a feature is advanced, reveal it only when it becomes useful.
+The following dated records explain earlier approvals and implementation history. They do not override the current correction proposal above, reset publication approval or authorise a competing map/list interface.
 
 ## Four delivery phases — owner review sequence
 

@@ -109,12 +109,20 @@ function chunkRoadmap(roadmap, opts = {}) {
   const url = `/roadmaps/${roadmap.slug}`;
   return (roadmap.steps || []).map((step) => {
     const parts = [`Roadmap: ${roadmap.title} > ${step.title}`];
+    if (roadmap.audience) parts.push(`Entry knowledge: ${roadmap.audience}`);
     if (step.goal) parts.push(`Goal: ${step.goal}`);
     if (Array.isArray(step.topics) && step.topics.length) {
       parts.push(`Topics:\n- ${step.topics.join('\n- ')}`);
     }
     if (Array.isArray(step.checkpoint) && step.checkpoint.length) {
       parts.push(`Checkpoint:\n- ${step.checkpoint.join('\n- ')}`);
+    }
+    // The reading export is separate from the frozen planner catalogue. Index
+    // explanations and task scope, but not downloadable code or learner data.
+    for (const topic of step.learning || []) {
+      parts.push(`${topic.depth === 'optional' ? 'Optional topic' : 'Topic'}: ${topic.title}\n${topic.summary}\nPractice: ${topic.practice}\nCheck: ${topic.check}`);
+      if (topic.instructions.length) parts.push(`Task steps:\n- ${topic.instructions.join('\n- ')}`);
+      parts.push(`Reading: ${topic.reading.label} (${topic.reading.href})\n${topic.reading.focus}`);
     }
     return makeChunk({
       chunkId: `roadmap-${roadmap.slug}#${step.id}`,

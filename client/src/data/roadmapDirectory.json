@@ -2,131 +2,147 @@
   {
     "slug": "frontend",
     "title": "Frontend Development",
-    "desc": "HTML → CSS → JavaScript → React → Next.js → Production. Complete path from zero to deployable portfolio.",
+    "desc": "Build accessible web pages and a small interactive app.",
     "level": "Beginner to Production Level",
     "duration": "4–6 months",
     "planningSupported": true,
+    "audience": "Start with basic computer skills. No React knowledge needed.",
     "stepCount": 9
   },
   {
     "slug": "backend",
     "title": "Backend Development",
-    "desc": "Node.js → Express → MongoDB → REST APIs → Auth → Cloud. Build scalable backend applications.",
+    "desc": "Build, test and recover a small web API.",
     "level": "JavaScript basics required",
     "duration": "4–5 months",
     "planningSupported": true,
+    "audience": "Needs basic JavaScript; a short language bridge is included.",
     "stepCount": 8
   },
   {
     "slug": "fullstack",
     "title": "Full Stack MERN",
-    "desc": "Combine Frontend & Backend to build production-grade MERN applications.",
+    "desc": "Connect a browser interface, API and database in one small app.",
     "level": "Intermediate to Advanced",
     "duration": "6–8 months",
     "planningSupported": true,
+    "audience": "Needs HTML, CSS and JavaScript basics. React is introduced here.",
     "stepCount": 9
   },
   {
     "slug": "android",
     "title": "Android Development",
-    "desc": "Kotlin → Jetpack Compose → Android SDK → Firebase. Publish apps to Google Play Store.",
+    "desc": "Build a small Android app that handles state, data and failures.",
     "level": "Intermediate to Advanced",
     "duration": "5–6 months",
     "planningSupported": true,
+    "audience": "Start with basic computer skills and a device that can run Android Studio.",
     "stepCount": 8
   },
   {
     "slug": "data-analytics",
     "title": "Data Analytics",
-    "desc": "Learn to clean, study, chart and explain data, then build one project for your portfolio.",
+    "desc": "Answer a data question with a reproducible table, chart and explanation.",
     "level": "Beginner",
     "duration": "4–6 months",
     "planningSupported": true,
+    "audience": "Start with basic computer and spreadsheet skills.",
     "stepCount": 9
   },
   {
     "slug": "machine-learning",
     "title": "Machine Learning",
-    "desc": "Python → NumPy → Pandas → Scikit-Learn → Deep Learning. Build and deploy ML models.",
+    "desc": "Train, evaluate and reproduce a small predictive baseline.",
     "level": "Beginner to Intermediate",
     "duration": "5–7 months",
     "planningSupported": true,
+    "audience": "Needs basic Python and maths. Review the entry bridges before model APIs.",
     "stepCount": 9
   },
   {
     "slug": "dsa",
     "title": "DSA & Problem Solving",
-    "desc": "Learn the main data structures and algorithms in a sensible order, and practise each one with your PrepStack DSA sheets.",
+    "desc": "Learn to reason about a problem and choose an approach you can justify.",
     "level": "Beginner to Intermediate",
     "duration": "5–8 months",
     "planningSupported": true,
+    "audience": "Needs basic programming: variables, loops, functions and collections.",
     "stepCount": 13
   },
   {
     "slug": "java-spring",
     "title": "Java & Spring Boot",
-    "desc": "Learn Java, then build web APIs with Spring Boot, a database, sign-in and tests, and put the app in a container.",
+    "desc": "Build and test a small Java web API.",
     "level": "Beginner to Intermediate",
     "duration": "5–7 months",
     "planningSupported": true,
+    "audience": "New to Java? Start here. No Spring knowledge needed.",
     "stepCount": 9
   },
   {
     "slug": "devops-cloud",
     "title": "DevOps & Cloud",
-    "desc": "Learn how software is built, tested, packaged, put online and watched: Git, Linux, containers, automatic checks, cloud basics and monitoring.",
+    "desc": "Run, package and recover a small service with repeatable checks.",
     "level": "Beginner to Intermediate",
     "duration": "5–7 months",
     "planningSupported": true,
+    "audience": "Start with files and terminal basics. Cloud accounts are optional.",
     "stepCount": 9
   },
   {
     "slug": "data-engineering",
     "title": "Data Engineering",
-    "desc": "Build a repeatable data pipeline that validates input, handles re-runs and serves a clear data contract.",
+    "desc": "Build a small data pipeline you can run, check and recover.",
     "planningSupported": false,
+    "audience": "Before you start: basic Python and SQL.",
     "stepCount": 6
   },
   {
     "slug": "qa-test-automation",
     "title": "QA Engineering & Test Automation",
-    "desc": "Design risk-based checks, automate useful tests and explain release risks using reproducible evidence.",
+    "desc": "Design useful checks, automate a small flow and report its risks.",
     "planningSupported": false,
+    "audience": "Begin with manual checks. Learn basic JavaScript before automation.",
     "stepCount": 6
   },
   {
     "slug": "ai-application-engineering",
     "title": "AI Application Engineering",
-    "desc": "Build and evaluate a bounded AI-powered application with explicit failure, privacy and cost limits.",
+    "desc": "Build and evaluate a bounded application around uncertain responses.",
     "planningSupported": false,
+    "audience": "Needs programming, HTTP and tests. Core practice uses local mocks.",
     "stepCount": 6
   },
   {
     "slug": "cybersecurity-foundations",
     "title": "Cybersecurity Foundations",
-    "desc": "Review defensive controls and investigate synthetic security events with clear evidence and uncertainty.",
+    "desc": "Review access, investigate synthetic events and verify a local recovery.",
     "planningSupported": false,
+    "audience": "Needs basic Linux and HTTP; use only the supplied defensive fixtures.",
     "stepCount": 6
   },
   {
     "slug": "platform-sre",
     "title": "Platform Engineering & SRE",
-    "desc": "Improve a local service delivery workflow and investigate reliability using user-relevant measurements.",
+    "desc": "Run a small service, measure a failure and rehearse recovery.",
     "planningSupported": false,
+    "audience": "Needs a little service, Linux and HTTP experience. No cloud required.",
     "stepCount": 6
   },
   {
     "slug": "mlops-ml-engineering",
     "title": "MLOps / ML Engineering",
-    "desc": "Deliver an evaluated ML system with traceable artifacts, a serving contract and a controlled recovery path.",
+    "desc": "Reproduce, release and monitor a small evaluated model artifact.",
     "planningSupported": false,
+    "audience": "Needs Python, model evaluation and a basic service workflow.",
     "stepCount": 6
   },
   {
     "slug": "forward-deployed-engineering",
     "title": "Forward Deployed Engineering",
-    "desc": "Turn a customer problem into a scoped, implemented integration with evaluation, deployment and handover.",
+    "desc": "Turn a fictional customer problem into a tested, supportable integration.",
     "planningSupported": false,
+    "audience": "Needs programming, APIs, data and tests. AI is an optional branch.",
     "stepCount": 8
   }
 ]
