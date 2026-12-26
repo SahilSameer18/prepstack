@@ -1,5 +1,7 @@
 # DSA thinking and practice — Phase 4
 
+**Presentation correction complete locally, 26 December 2026:** one topic directory, fifteen study areas plus Start here, grouped approaches, local search and shared guide/variation links replace the two mode controls and sheet picker. Optional sheet practice/legacy references remain. The [existing corrective plan](../refinement-plans/dsa%2520thinking%2520fix.md#7-topic-first-organization-and-presentation) and [verification](../../TESTING.md#dsa-thinking-topic-first-presentation--26-december-2026) account for 35 preserved guides / 125 variations / 105 tasks. C1–C6 do not renumber 4.0–4.5. The owner-requested visual correction, byte-preserved content/code, neutral practice and release gates are checked; final UI acceptance, learner validation and publication remain separate.
+
 24 December 2026. **Phases 4.0–4.5 implemented and verified locally; independent review and live publication remain held.** Java first, simple English, placement learners and 0–4 YOE, free operation. MAANG-level preparation is the minimum quality ambition, not a readiness certificate or hiring guarantee.
 
 [Phase 4.0 audit and mapping](../content/dsa/README.md): all five sheets / 87 topic sections; 211 candidate associations / 35 proposed shared guide destinations. Source-data hashes and permanent checks preserve progress identities. Guide briefs stay planning-only; full technical examples and publication checks follow in their authoring slices. Use simple wording and explain technical terms at first use.
@@ -34,7 +36,7 @@ Hints progress from clarification to observation, representation, approach, trac
 
 ### Topic-to-pattern mapping
 
-**Owner-approved requirement:** provide both “I am studying this topic; which approaches should I consider?” and “I am learning this pattern; where else does it apply?” The relationship is many-to-many. A topic or keyword suggests candidates, never guarantees one answer. Build concise reasoning guides and practice, **no full DSA lectures**.
+**Owner-approved requirement:** support “I am studying this topic; which approaches should I consider?” through the main directory and “Where else does this approach apply?” through related-topic links. These do not require two browsing modes or a sheet-topic selector. The relationship is many-to-many. A topic or keyword suggests candidates, never guarantees one answer. Build concise reasoning guides and practice, **no full DSA lectures**.
 
 Initial coverage map, to reconcile with existing sheet/roadmap IDs in 4.0:
 

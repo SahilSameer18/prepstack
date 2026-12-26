@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import AskPrepStack from '../../components/notes/AskPrepStack';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import Quiz from '../../components/notes/Quiz';
-import { catalog, guidePath, practicePath, topicsForPattern } from './thinkingCatalog';
+import { catalog, guidePath, practicePath, topicsForPattern, areasForGuide, topicPath } from './thinkingCatalog';
 import { useThinkingContent } from './useThinkingContent';
 import ThinkingState from './ThinkingState';
 import TracePlayer from './TracePlayer';
@@ -10,19 +10,23 @@ import SubpatternList from './SubpatternList';
 import { rememberHelp } from './previewSession';
 
 function Connections({ pattern }) {
-  const topics = topicsForPattern(pattern.id);
+  const areas = areasForGuide(pattern.id);
+  const sections = topicsForPattern(pattern.id);
+  const sheets = catalog.sheets.filter(sheet => sections.some(section => section.sheet === sheet.slug));
+  const steps = [...new Set(sections.map(section => section.step))];
   return (
     <section className="mt-10 border-t border-ink/10 pt-8">
-      <h2 className="font-display text-xl font-bold">Where else could this help?</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted">These topic links suggest places to compare approaches. Check each problem's own conditions.</p>
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-        {topics.map((topic) => (
-          <li key={`${topic.sheet}:${topic.id}`} className="border-l border-ink/15 pl-4">
-            <Link to={`/dsa/thinking?view=topics&sheet=${topic.sheet}&topic=${topic.id}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand">{topic.sheetTitle}: {topic.title}</Link>
-            <Link to={`/roadmaps/dsa#${topic.step}`} className="flex min-h-11 items-center text-sm text-muted underline underline-offset-4">Related roadmap step</Link>
-          </li>
-        ))}
-      </ul>
+      {areas.length > 0 && <>
+        <h2 className="font-display text-xl font-bold">Related topics</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted">Explore where else this approach may help. Check each problem's conditions.</p>
+        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">{areas.map(area => <li key={area.id}><Link to={topicPath(area.id)} className="inline-flex min-h-11 items-center text-sm text-brand">{area.title}</Link></li>)}</ul>
+      </>}
+      {sheets.length > 0 && <details className="mt-4 border-y border-ink/10 py-2">
+        <summary className="cursor-pointer py-3 font-semibold text-fg">Practise on a DSA sheet</summary>
+        <p className="my-2 text-sm leading-relaxed text-muted">These sheets contain related practice. Not every problem in a section uses this approach.</p>
+        <ul>{sheets.map(sheet => <li key={sheet.slug}><Link to={`/dsa/${sheet.slug}`} className="inline-flex min-h-11 items-center text-sm text-brand">{sheet.title}</Link></li>)}</ul>
+        <details className="mt-3"><summary className="cursor-pointer py-3 text-sm font-semibold">Related roadmap steps</summary><ul>{steps.map(step => <li key={step}><Link to={`/roadmaps/dsa#${step}`} className="inline-flex min-h-11 items-center text-sm text-brand">{step.replaceAll('-', ' ')}</Link></li>)}</ul></details>
+      </details>}
     </section>
   );
 }
@@ -41,10 +45,9 @@ function GuideBody({ guide, pattern }) {
         <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{guide.title}</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-fg-3">{guide.goal}</p>
         {guide.scope && <p className="mt-4 border-l-2 border-brand pl-3 text-sm leading-relaxed text-muted">{guide.scope}</p>}
-        <Link to={practicePath(guide.tasks[0].id)} className="mt-5 inline-flex min-h-11 items-center font-semibold text-brand">Try a practice task →</Link>
       </header>
-      <section className="my-7 border-y border-ink/10 py-5">
-        <h2 className="text-sm font-semibold">Useful before you start</h2>
+      <details className="my-6 border-y border-ink/10 py-2">
+        <summary className="cursor-pointer py-3 text-sm font-semibold">Useful before you start</summary>
         <p className="mt-2 text-sm text-muted">Skip familiar material. Open prerequisites when needed; advanced reference branches are optional.</p>
         <div className="mt-2 flex flex-wrap gap-x-5">
           {guide.prerequisites.map((id) => <Link key={id} to={guidePath(id)} className="inline-flex min-h-11 items-center text-sm text-brand">{catalog.patterns.find((entry) => entry.id === id).title}</Link>)}
@@ -52,7 +55,7 @@ function GuideBody({ guide, pattern }) {
         <dl className="mt-4 space-y-3 text-sm leading-relaxed">
           {guide.terms.map((entry) => <div key={entry.term}><dt className="font-semibold text-fg">{entry.term}</dt><dd className="text-fg-3">{entry.meaning}</dd></div>)}
         </dl>
-      </section>
+      </details>
       {guide.supportCode && (
         <details className="my-6 border-y border-ink/10 py-2">
           <summary className="cursor-pointer py-4 font-semibold text-brand">Java types and helpers used below</summary>
@@ -60,16 +63,13 @@ function GuideBody({ guide, pattern }) {
           <pre tabIndex={0} className="overflow-x-auto rounded-xl border border-ink/15 bg-card p-4 text-sm leading-relaxed"><code>{[guide.supportCode].flat().join('\n\n')}</code></pre>
         </details>
       )}
-      <div className="space-y-7">
-        {guide.reasoning.map((section) => (
-          <section key={section.title}>
-            <h2 className="font-display text-xl font-bold">{section.title}</h2>
-            <p className="mt-2 text-base leading-relaxed text-fg-3">{section.text}</p>
-          </section>
-        ))}
-      </div>
-      <details className="mt-8 border-y border-ink/15 py-2">
-        <summary className="cursor-pointer py-4 font-display text-lg font-semibold text-fg">Open a worked example</summary>
+      <section className="mt-6">
+        <h2 className="font-display text-xl font-bold">{guide.reasoning[0].title}</h2>
+        <p className="mt-2 text-base leading-relaxed text-fg-3">{guide.reasoning[0].text}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted"><strong>Costs and limits:</strong> {guide.subpatterns[0].costs}</p>
+      </section>
+      <section data-testid="worked-example" aria-labelledby="worked-example-heading" className="mt-8 border-y border-ink/15 py-5">
+        <h2 id="worked-example-heading" className="mb-5 font-display text-2xl font-bold text-fg">Worked example</h2>
         <div className="min-w-0 space-y-6 pb-5">
           <h3 className="text-lg font-semibold">{guide.example.title}</h3>
           <p className="text-base leading-relaxed text-fg-3">{guide.example.prompt}</p>
@@ -85,7 +85,15 @@ function GuideBody({ guide, pattern }) {
             <p className="mt-3 text-sm leading-relaxed text-muted">{guide.example.codeNote}</p>
           </details>
         </div>
-      </details>
+      </section>
+      <div className="space-y-7">
+        {guide.reasoning.slice(1).map((section) => (
+          <section key={section.title}>
+            <h2 className="font-display text-xl font-bold">{section.title}</h2>
+            <p className="mt-2 text-base leading-relaxed text-fg-3">{section.text}</p>
+          </section>
+        ))}
+      </div>
       <SubpatternList subpatterns={guide.subpatterns} />
       <section className="mt-8">
         <h2 className="font-display text-xl font-bold">Now try a task</h2>
@@ -113,11 +121,14 @@ function GuideBody({ guide, pattern }) {
 
 export default function ThinkingGuide() {
   const { patternId } = useParams();
+  const [params] = useSearchParams();
+  // Only known, relevant study areas can become return links. Direct entry stays useful.
+  const area = areasForGuide(patternId).find(entry => entry.id === params.get('area'));
   const reply = useThinkingContent('guide', patternId);
   if (reply.status !== 'ready' && reply.status !== 'planned') return <ThinkingState status={reply.status} onRetry={reply.reload} />;
   return (
     <article className="mx-auto min-w-0 max-w-3xl [overflow-wrap:anywhere]">
-      <Link to="/dsa/thinking" className="mb-6 inline-flex min-h-11 items-center text-sm text-muted">← Browse guides</Link>
+      <Link to={area ? topicPath(area.id) : "/dsa/thinking"} className="mb-6 inline-flex min-h-11 items-center text-sm text-muted">← {area ? `Back to ${area.title}` : "All topics"}</Link>
       {reply.status === 'planned' ? (
         <>
           <h1 className="font-display text-3xl font-bold">{reply.pattern.title}</h1>

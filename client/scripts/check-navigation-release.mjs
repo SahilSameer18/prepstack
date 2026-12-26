@@ -44,7 +44,9 @@ try {
   await search.getByRole("option", { name: "Project Ideas" }).waitFor();
   await page.keyboard.press("Escape");
 
-  for (const path of ["/dsa/thinking", "/dsa/thinking/fixed-window", "/dsa/practice", "/roadmaps/preview"]) {
+  const previewPaths = ["/dsa/thinking", "/dsa/thinking/fixed-window", "/dsa/practice", "/roadmaps/preview",
+    "/dsa/thinking?area=arrays", "/dsa/thinking/fixed-window?area=strings#subpattern-fixed-anagram"];
+  for (const path of previewPaths) {
     await page.goto("http://localhost:5176" + path);
     await page.getByRole("combobox", { name: "Jump to a page", exact: true }).waitFor();
     assert.equal((await page.locator("h1").textContent()).trim(), "Page not found.");
@@ -58,7 +60,7 @@ try {
   assert.equal(await nav.getByRole("link", { name: /DSA Thinking/ }).count(), 0);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.deepEqual(errors, []);
-  console.log("Production navigation: desktop/mobile Upcoming, search aliases/exclusions and four direct preview-route gates passed; no page errors.");
+  console.log(`Production navigation: desktop/mobile Upcoming, search aliases/exclusions and ${previewPaths.length} direct preview-route gates passed; no page errors.`);
 } finally {
   await browser?.close();
   await new Promise(resolve => server.httpServer.close(resolve));

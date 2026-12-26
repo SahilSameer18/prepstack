@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from './content/developmentGuide';
 import { assertGuide } from './guideValidation';
-import { catalog, browseTopics, topicsForPattern } from './thinkingCatalog';
+import { catalog, browseTopics, topicsForPattern, THINKING_TOPICS, TOPIC_GROUPS, areasForGuide, topicGuidePath, legacyBrowseContext, searchThinking } from './thinkingCatalog';
+import { LEGACY_TOPIC_AREAS } from './thinkingTopics';
 import { availablePatternIds, loadGuide, loadTask } from './guideContent';
 import linear from './content/linear/manifest.json';
 import advanced from './content/advanced/manifest.json';
@@ -12,6 +13,65 @@ import { practiceSets, practiceQueue } from './practiceSets';
 
 const pattern = catalog.patterns.find((entry) => entry.id === guide.patternId);
 const task = guide.tasks[0];
+
+describe('topic-first presentation and shared content', () => {
+  it('keeps all 35 guides reachable without copying authored content', () => {
+    expect(THINKING_TOPICS).toHaveLength(15);
+    expect(new Set(THINKING_TOPICS.map(area => area.id)).size).toBe(15);
+    const reachable = new Set(['foundations']);
+    for (const area of THINKING_TOPICS) {
+      expect(new Set(area.groups).size).toBe(area.groups.length);
+      for (const id of area.groups) {
+        expect(TOPIC_GROUPS[id]).toBeDefined();
+        for (const link of TOPIC_GROUPS[id].links) {
+          reachable.add(link.guide);
+          expect(areasForGuide(link.guide)).toContain(area);
+        }
+      }
+    }
+    expect([...reachable].sort()).toEqual(catalog.patterns.map(pattern => pattern.id).sort());
+  });
+
+  it('resolves every topic variation link to a real authored variation', async () => {
+    for (const group of Object.values(TOPIC_GROUPS)) {
+      for (const link of group.links) {
+        const { guide } = await loadGuide(link.guide);
+        expect(guide).toBeDefined();
+        if (link.variation) expect(guide.subpatterns.some(unit => unit.id === link.variation)).toBe(true);
+      }
+    }
+    const ref = TOPIC_GROUPS['string-windows'].links[0];
+    const path = topicGuidePath(ref, 'strings');
+    expect(path).toBe('/dsa/thinking/fixed-window?area=strings#subpattern-fixed-anagram');
+    expect(topicGuidePath(ref, 'https://outside.test')).not.toContain('outside');
+  });
+
+  it('preserves all 87 old section links with an explicit reviewed mapping', () => {
+    for (const sheet of catalog.sheets) for (const section of sheet.topics) {
+      expect(Object.hasOwn(LEGACY_TOPIC_AREAS, section.id)).toBe(true);
+      const reply = legacyBrowseContext(new URLSearchParams({ view: 'topics', sheet: sheet.slug, topic: section.id }));
+      expect(reply.invalid).toBe(false);
+      expect(reply.sheet.slug).toBe(sheet.slug);
+      expect(reply.areas.map(area => area.id).sort()).toEqual([...LEGACY_TOPIC_AREAS[section.id]].sort());
+    }
+    expect(legacyBrowseContext(new URLSearchParams('sheet=blind-75&topic=matrix')).invalid).toBe(true);
+    expect(legacyBrowseContext(new URLSearchParams('sheet=unknown&topic=arrays')).areas).toEqual([]);
+    expect(legacyBrowseContext(new URLSearchParams('sheet=love-babbar&topic=matrix')).areas[0].id).toBe('matrices-grids');
+    expect(legacyBrowseContext(new URLSearchParams('sheet=blind-75&topic=two-pointers')).areas).toHaveLength(2);
+  });
+
+  it('searches topics and shared approaches without duplicate guide results or mutation', () => {
+    const before = JSON.stringify([catalog, THINKING_TOPICS, TOPIC_GROUPS]);
+    expect(searchThinking('  DYNAMIC programming ').topics[0].id).toBe('dynamic-programming');
+    const pointers = searchThinking('two pointers').guides;
+    expect(pointers.some(entry => entry.guide === 'inward-pointers')).toBe(true);
+    expect(new Set(pointers.map(entry => entry.guide)).size).toBe(pointers.length);
+    expect(searchThinking('fast slow').guides[0].variation).toBe('slow-fast-entry');
+    expect(searchThinking('not-a-real-pattern-999')).toEqual({ topics: [], guides: [] });
+    expect(searchThinking('')).toEqual({ topics: [], guides: [] });
+    expect(JSON.stringify([catalog, THINKING_TOPICS, TOPIC_GROUPS])).toBe(before);
+  });
+});
 
 describe('DSA thinking content and navigation', () => {
   it('covers all tasks in neutral sets and validates query-selected queues', () => {
@@ -32,7 +92,7 @@ describe('DSA thinking content and navigation', () => {
     expect((await loadTask('not-a-task')).status).toBe('missing');
   });
 
-  it('validates every linear guide and resolves all 45 stable neutral tasks without changing content', async () => {
+  it('validates all 35 guides and resolves 105 stable neutral tasks without changing content', async () => {
     expect([...availablePatternIds].sort()).toEqual(manifest.map((entry) => entry.patternId).sort());
     const ids = new Set();
     let units = 0;

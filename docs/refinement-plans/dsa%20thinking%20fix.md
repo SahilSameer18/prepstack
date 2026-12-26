@@ -2,31 +2,31 @@
 
 ## Consolidated authority and approval boundary
 
-Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
+Documentation consolidation was approved on 25 December 2026. The owner subsequently approved the DSA presentation correction, implemented and verified locally on 26 December. Broader teaching rewrites and publication remain separate approvals. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.
 
 Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
 
-**Detailed redesign and implementation plan | Proposed v1.0**
+**Presentation-first corrective plan | v2 implemented locally, 26 December 2026**
 
 ## 1. Executive summary
 
-DSA Thinking should feel like a patient teacher explaining a problem on paper, not an algorithm reference manual. Its current strength is technically careful reasoning; its weakness is the amount of prior knowledge required to understand that reasoning. Fix the teaching sequence, language, examples, navigation and visual hierarchy together. Preserve the existing curriculum and its technical guarantees.
+The owner confirms that the existing content is useful and that organization and presentation are the immediate problem. Preserve the explanations, technical depth, examples, traces, quizzes, conditions, references and practice. Improve how learners find, read and move through that material. A blanket curriculum rewrite is outside this corrective scope.
 
-**Product promise:** Learn how to solve unfamiliar DSA problems, one understandable step at a time.
+**Current path:** Start here when needed → choose a topic → see relevant approaches grouped clearly → open the existing shared guide → practise. Remove the visible “Pattern families” / “Sheet topics” mode switch. Keep sheet associations as optional practice references and compatibility data.
 
-**Scope:** all 35 documented guide families, their variations, practice tasks, traces, catalog, sheet and roadmap links, and relevant search integrations. Java remains the primary language. No paid service, AI API, new execution infrastructure or backend rewrite is required for this fix.
+**Planning snapshot, read from current sources on 26 December:** 35 guide records, 125 existing variations and 105 authored tasks. These include a foundations guide and explicitly bounded advanced references; these counts do not mean 35 independent algorithms or complete coverage of every possible DSA technique. The owner-facing directory has 15 study areas plus Start here. All current records are accounted for in section 7; missing coverage discovered during implementation is reported explicitly before scope expands.
 
-**Evidence baseline:** prior inspection of ThinkingIndex.jsx, ThinkingGuide.jsx, SubpatternList.jsx, TracePlayer.jsx, ThinkingPractice.jsx, practiceAttempt.js, previewSession.js, practiceSets.js, foundations.js, variable-window.js, dp-state.js and authoring.js. The documented local curriculum maps 35 families to 87 sheet sections. These are source-based observations, not verified live deployment or measured usability results. Audit the current commit and actual rendered pages before editing.
+**Approval/status:** owner approved the mockup and end-to-end implementation on 26 December. C1–C6 are technically complete locally, with a corrected visual match after owner feedback. [Final verification](../../TESTING.md#dsa-thinking-topic-first-presentation--26-december-2026) records results and limits; final rendered-UI acceptance and publication remain separate. Preserve the sixteen master phases and the existing completed 4.0–4.5 records. The six corrective batches below do not renumber them. [Current execution](../../BUILD_CHECKLIST.md#current-execution) remains the sole execution checklist. No new Java examples, authored-content edits, production database writes or publication are part of this presentation correction.
 
 ## 2. Current versus target experience
 
 | Area | Current observed or documented behavior | Target |
 |---|---|---|
-| Entry | Flat pattern-family list, topic browsing | Guided start, grouped learning path, searchable reference library |
-| Language | Concise but abstract terms | Concrete examples first, technical names second |
+| Entry | Flat guide list and a separate sheet-topic mode | One topic directory, a clear start and shared guide links |
+| Language | Technical catalogue labels dominate the entry | Simple navigation labels with correct technical names; preserve lesson wording unless a specific issue is confirmed |
 | Lesson order | Goal, terms, reasoning, example and variations | Problem, natural attempt, improvement, trace, code, reasoning, practice |
 | Examples | Authored traces sometimes skip intermediate actions | Every meaningful state transition visible |
-| Java | Compact idioms such as Map.merge and method references | Readable first implementation; idiomatic alternative optional |
+| Existing examples | Examples and traces are present but can be buried | Present the existing main example clearly; retain code and outputs |
 | Variations | Nested disclosures | Clearly ordered core and optional extensions |
 | Practice | Mixed tasks, hints, self-review | Retain honesty; improve instructions and graduated assistance |
 | Evidence | Preview session memory, no durable writes | Preserve semantics; persistent evidence is separate future work |
@@ -34,7 +34,7 @@ DSA Thinking should feel like a patient teacher explaining a problem on paper, n
 
 ## 3. Non-negotiable rules
 
-Preserve topic → candidate patterns → recognition clues → reasoning → why it works → failure cases → practice, in both browsing directions. A topic or keyword never guarantees the solution. Keep guide learning separate from neutral independent tasks. All 35 family destinations remain protected; review does not imply rewriting every family. A local navigation entry labelled “DSA Thinking · Preview” must make the draft discoverable without typing a URL; production navigation follows publication approval. Do not turn these guides into full DSA courses.
+Preserve topic → candidate patterns → recognition clues → reasoning → why it works → failure cases → practice, through topic-led browsing and optional related-topic links, without two competing catalogue modes. A topic or keyword never guarantees the solution. Keep guide learning separate from neutral independent tasks. All 35 guide destinations and their existing release gates remain intact; review does not imply rewriting every guide. A local navigation entry labelled “DSA Thinking · Preview” must make the draft discoverable without typing a URL; production navigation follows publication approval. Do not turn these guides into full DSA courses.
 
 - Do not delete existing correct material merely to shorten a page. Move advanced detail into a clearly labelled deeper section and maintain a coverage ledger.
 - Do not rename stable pattern, task, topic, roadmap or Knowledge IDs without a migration and compatibility tests.
@@ -45,7 +45,7 @@ Preserve topic → candidate patterns → recognition clues → reasoning → wh
 - Do not expose developer-only language to learners in a production release. Keep truthful preview notices where necessary.
 - No automatic publication, deployment or changes to other PrepStack modules without the existing approval process.
 
-## 4. Phase A — complete baseline audit
+## 4. Read-only baseline and preservation audit
 
 Pin the repository commit. Inventory every guide from the actual manifests, including subpatterns, examples, Java snippets, traces, tasks, hints, rubrics, source links and cross-module mappings. Do not assume the documented count still matches HEAD.
 
@@ -53,11 +53,13 @@ Create an audit ledger with columns: guide ID, title, prerequisite, current entr
 
 Read each guide as a first-time learner. Highlight unexplained terms, compressed reasoning, hidden assumptions, excessive sentence density, unnecessary Java syntax, abrupt difficulty jumps and examples that introduce multiple new ideas. Separate genuine technical errors from presentation problems.
 
-Run existing tests and build using repository-defined commands; record exact commands and results. Capture actual mobile and desktop screenshots of landing, guide, trace and practice routes. Test keyboard navigation, focus and zoom. Do not claim a visual issue is confirmed until rendered.
+During approved implementation, run checks relevant to the changed renderer/links and the final build/lint; record exact commands and results. Capture actual mobile and desktop screens and check keyboard, focus and zoom. Planning-only Markdown/image changes need documentation/inventory checks, not application suites. Do not claim a visual defect is confirmed until rendered.
 
-## 5. Phase B — teaching research and design validation
+## 5. Research and design evidence
 
-Before rewriting, compare beginner lessons from USACO Guide, VisuAlgo, Runestone and relevant official Java documentation. Consult the IES practice guide on organizing instruction and study, particularly worked examples, retrieval practice and spaced review. These are proposed research sources, not a claim of a completed literature review.
+For this presentation-only correction, reuse the [existing DSA learning evidence](../research/DSA_LEARNING_EVIDENCE.md) and [learner research](../research/DSA_THINKING_USER_RESEARCH.md). On 26 December the [NN/g recognition/recall guidance](https://www.nngroup.com/articles/recognition-and-recall/) and [W3C disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) were read: use visible familiar topic labels and keyboard-operable expandable sections. These support design choices; they do not demonstrate that this particular layout improves learning. The owner's stated confusion is the direct product input. No new exhaustive literature review or learner-study result is claimed.
+
+The following teaching sources remain reference material for any separately approved content correction. Before rewriting, compare beginner lessons from USACO Guide, VisuAlgo, Runestone and relevant official Java documentation. Consult the IES practice guide on organizing instruction and study, particularly worked examples, retrieval practice and spaced review. These are proposed research sources, not a claim of a completed literature review.
 
 - https://usaco.guide/
 - https://visualgo.net/en
@@ -67,7 +69,7 @@ Before rewriting, compare beginner lessons from USACO Guide, VisuAlgo, Runestone
 
 Record the source, teaching technique, applicability, limitations and decision. Verify algorithm claims separately against authoritative references and executable examples. Do not copy competitor content or confuse attractive animation with demonstrated learning effectiveness.
 
-## 6. Content writing constitution
+## 6. Retained content standard — apply only where changes are justified
 
 Write in natural, simple English. Prefer active voice and one idea per sentence. Use short paragraphs and concrete numbers. Explain every new term at first use; retain the proper technical name so students can recognize it in interviews. Avoid unexplained words such as applicability, multiplicity, deficit, predicate, invariant, monotonicity and dependency. Explain the idea before naming it.
 
@@ -110,28 +112,142 @@ Not every lesson needs fifteen separate visual sections. Combine adjacent steps 
 
 These are reading layers, not mastery levels. Keep essential correctness caveats visible in the core lesson, even when advanced detail is collapsed.
 
-## 7. Homepage redesign
+<a id="7-homepage-redesign"></a>
 
-Replace the ambiguous headline with “Learn how to solve DSA problems.” Supporting copy: “Understand the question, find an approach, and turn your thinking into code.”
+## 7. Topic-first organization and presentation
 
-Provide one clear primary action: Start learning. Offer Browse all patterns and Mixed practice as secondary actions. State the real prerequisite: basic Java arrays, loops and methods, with links to a short refresher. Do not imply no programming knowledge is needed.
+### 7.1 One entry, no sheet-topic mode
 
-Proposed groups (validate against actual manifest and prerequisite graph):
+- Title: **DSA Thinking**. Supporting line: **Learn how to approach a DSA problem.**
+- One small **New to DSA? Start here** entry opens the existing foundations guide. State the actual prerequisite briefly: basic variables, loops, functions and arrays. This is not a zero-programming course.
+- A **Choose a topic** directory and one **Find a topic or pattern** search. No Pattern families / Sheet topics tabs, sheet selector, second roadmap, internal family counts, repeated Development example labels or invented progress percentages.
+- Initially show six familiar topic entries: Arrays; Strings; Sorting & Searching; Linked Lists; Stacks & Queues; Matrices & Grids. **More topics** expands the remaining nine named study areas in the same directory. Search includes collapsed areas and all current guides. Do not hide a topic because it is not in the first six.
+- Mixed practice is a quiet secondary link after orientation. It does not compete with Start here or become a compulsory step.
+- All 15 study areas plus Start here are filters into shared content, not new lesson collections with separate copies. Existing DSA Sheets remain independently accessible through global navigation.
 
-| Group | Topics |
+### 7.2 Complete study-area map
+
+These are understandable study areas, mixing structures and techniques where helpful. They are not a second prerequisite graph or a claim that every approach fits every problem. Order within the expanded directory places recursion before trees and graph/DP work that depends on it. Use existing guide prerequisite IDs for exact requirements; display ordering never forces completion.
+
+| Directory entry | Grouped approaches to expose through shared references |
 |---|---|
-| Start here | Problem understanding, variables, dry runs, complexity |
-| Arrays and strings | Running state, hashing, two pointers, windows, prefix sums |
-| Searching and sorting | Binary search, sorting, selection |
-| Linear structures | Linked lists, stacks, queues, heaps |
-| Recursion | Recursion and backtracking |
-| Trees and graphs | DFS, BFS, BST, graph modeling and dependencies |
-| Optimization | Greedy, intervals, dynamic programming |
-| Advanced | Tries, string matching, shortest paths, DSU, MST, range structures, bits and math |
+| Start here | Reading a question; tracing variables; boundaries and basic cost. Existing `foundations` guide. |
+| Arrays | Two pointers; sliding windows; hash maps/frequency counts; prefix/difference methods; running state; sorting/selection and binary search. Specific heap, monotonic, greedy, DP and bit applications are later links where supported. |
+| Strings | Two pointers; sliding windows; frequency counts/grouping; delimiter stacks. Link to existing string-matching, trie, backtracking or sequence-DP material where the actual operations fit. Do not clone array guides. |
+| Sorting & Searching | Sort-and-scan, merge, selection and inversions; binary-search boundaries, answer search, rotated order and matrix-search conditions. |
+| Linked Lists | Pointer bookkeeping; reversal; fixed-gap and fast/slow pointers; sorted merging. Only the relevant linked-list variations appear under Two pointers. |
+| Stacks & Queues | Nested delimiters, operand order and FIFO work; monotonic stack/deque applications and their conditions. |
+| Matrices & Grids | Coordinate traversal, spiral/rotation/markers, appropriate sorted-matrix searches; shared prefix rectangles, grid DFS/BFS, backtracking and grid DP. |
+| Recursion & Backtracking | Call meaning, smaller subproblems and returned results; subsets, permutations, constrained combinations and path-local undo. |
+| Trees & BSTs | DFS/subtree summaries; BFS/levels; BST navigation/validation/rank. Link to the existing tree-DP branch without copying it. |
+| Heaps & Priority Queues | Top-K boundary, merging sorted frontiers and two-heap median. Shared links to shortest-path/MST guides only with their prerequisites and assumptions. |
+| Graphs | DFS/BFS/components, multi-source and state modelling; topological order; DSU; shortest paths; MST; bridges/articulation and explicitly marked SCC/Euler references. |
+| Greedy & Intervals | Justified greedy choices; reachability; interval merging, endpoint events and union length. Preserve closed/half-open distinctions. |
+| Dynamic Programming | Complete state, memoization, dependency order and impossible states; 0/1 and unbounded capacity, reconstruction, increasing subsequences, tree/interval/subset branches and scoped digit-DP reference. |
+| Tries & String Matching | Prefix versus complete-key lookup, wildcard branching; KMP, Z and rolling-hash-with-exact-check material. |
+| Bits & Maths | XOR/count assumptions, fixed-width bits and subset masks; GCD, combinations and exact orientation. This is not a promise of a complete mathematics course. |
+| Range Queries & Updates | Shared static prefix/difference methods first; existing Fenwick/segment/lazy-update references afterwards, honestly labelled as references. |
 
-Each group shows a plain description, prerequisites and recommended first lesson. Keep all existing families accessible via the reference library and sheet-topic browse mode. Do not duplicate content across groups: link to canonical guide IDs. Avoid unverified progress percentages.
+Cross-links must name a real guide or variation and the relevant conditions. Inspect every existing variation, not just each guide title. A gap is an explicit review item; a tag must not pretend that an explanation already exists. In particular, do not claim unimplemented fast/slow variations or turn advanced references into completed full lessons through a label change.
 
-## 8. Lesson UI redesign
+### 7.3 What an Arrays page looks like
+
+**Arrays** → short explanation → relevant grouped approaches. There is no intervening family-selection page.
+
+- **Two pointers:** Opposite-end pointers → `inward-pointers`; Read and write pointers → `read-write-pointers`.
+- **Sliding window:** Fixed-size window → `fixed-window`; Variable-size window → `variable-window`.
+- **Hash maps & frequency counts:** `hashing` and its existing variations.
+- **Prefix sums & difference arrays:** `prefix-difference`; show array-relevant variations and retain access to the whole guide.
+- **Running state:** `running-state`, with best-ending-here, product extremes and candidate-verification variations.
+- **Sorting & selection**, **Binary search**, and other supported approaches retain explicit names. Do not replace them with a catch-all “More approaches” menu.
+
+Groups with several destinations expose their clearly named links. A single-guide group can link directly. All groups remain in a natural document order on desktop and mobile. Use one disclosure level; opening a family must not lead through another series of classification screens. Keep the currently selected/recommended first group open; learners may expand another group. Accessible disclosure controls support Enter/Space, focus rings and visible open state.
+
+Strings may point to the same fixed-window guide for its frequency/anagram variation. Linked Lists → Two pointers links directly to `linked-pointers#subpattern-dummy-gap-removal` and `linked-pointers#subpattern-slow-fast-entry`; reversal and merging remain in their appropriately named groups. Do not recategorise the entire linked-list guide as a fast/slow lesson.
+
+### 7.4 One source per explanation
+
+Reuse the existing catalogue. Add the smallest reviewed presentation mapping needed for **study area → group → guide/variation reference**; never clone authored guide bodies. A reference includes the existing guide ID and optional variation ID. Repeated references are allowed across areas; duplicated explanations, task records, attempt records, Knowledge chunks or mastery counts are not.
+
+Do not merge distinct methods merely because a family name is shared: fixed and variable windows, tree and graph traversal, and array versus linked-list pointer conditions still need their own existing explanations. Reuse genuinely shared content while retaining context-specific assumptions and examples.
+
+Keep content identity independent of the topic used to reach it. The whole guide remains accessible; a topic-specific entry may focus its existing variation anchor. Back to topic uses validated local topic context and survives reload. Direct guide entry falls back to All topics. Related-topic links help transfer the same idea without another browsing mode. Relevant differences may use existing examples; adding new examples is separate content work, not a prerequisite for reorganizing links.
+
+### 7.5 Audited guide ownership and preservation ledger
+
+Every existing guide appears exactly once in this ownership ledger. This internal ownership is not exclusive learner placement: Arrays and Strings may both link to an owned guide. Every variation and task in the linked source stays in scope, including optional/reference material. Learner labels can become clearer while IDs remain stable.
+
+| Owner area | Display group | Canonical guide ID and existing source | Variations | Tasks |
+|---|---|---|---:|---:|
+| Arrays | Two pointers — opposite ends | [inward-pointers](../../client/src/pages/dsaThinking/content/linear/inward-pointers.js) | 5 | 3 |
+| Start here | Reading, tracing and boundaries | [foundations](../../client/src/pages/dsaThinking/content/linear/foundations.js) | 3 | 3 |
+| Arrays | Hash maps & frequency counts | [hashing](../../client/src/pages/dsaThinking/content/linear/hashing.js) | 4 | 3 |
+| Arrays | Prefix sums & difference arrays | [prefix-difference](../../client/src/pages/dsaThinking/content/linear/prefix-difference.js) | 5 | 3 |
+| Arrays | Two pointers — read and write | [read-write-pointers](../../client/src/pages/dsaThinking/content/linear/read-write-pointers.js) | 3 | 3 |
+| Arrays | Sliding window — fixed size | [fixed-window](../../client/src/pages/dsaThinking/content/linear/fixed-window.js) | 3 | 3 |
+| Arrays | Sliding window — variable size | [variable-window](../../client/src/pages/dsaThinking/content/linear/variable-window.js) | 5 | 3 |
+| Sorting & Searching | Sorting, merging & selection | [sorting-selection](../../client/src/pages/dsaThinking/content/linear/sorting-selection.js) | 4 | 3 |
+| Sorting & Searching | Binary search | [binary-search](../../client/src/pages/dsaThinking/content/linear/binary-search.js) | 5 | 3 |
+| Stacks & Queues | Stacks, queues & simulation | [stack-queue](../../client/src/pages/dsaThinking/content/linear/stack-queue.js) | 3 | 3 |
+| Stacks & Queues | Monotonic stacks & deques | [monotonic-stack-deque](../../client/src/pages/dsaThinking/content/linear/monotonic-stack-deque.js) | 4 | 3 |
+| Greedy & Intervals | Intervals & sweep-line events | [intervals-sweep](../../client/src/pages/dsaThinking/content/linear/intervals-sweep.js) | 3 | 3 |
+| Greedy & Intervals | Greedy choices | [greedy](../../client/src/pages/dsaThinking/content/linear/greedy.js) | 3 | 3 |
+| Arrays | Running state | [running-state](../../client/src/pages/dsaThinking/content/linear/running-state.js) | 5 | 3 |
+| Matrices & Grids | Traversal & coordinate changes | [matrix-traversal](../../client/src/pages/dsaThinking/content/linear/matrix-traversal.js) | 4 | 3 |
+| Linked Lists | Pointers, reversal & merging | [linked-pointers](../../client/src/pages/dsaThinking/content/advanced/linked-pointers.js) | 4 | 3 |
+| Recursion & Backtracking | Recursion | [recursion](../../client/src/pages/dsaThinking/content/advanced/recursion.js) | 3 | 3 |
+| Recursion & Backtracking | Backtracking | [backtracking](../../client/src/pages/dsaThinking/content/advanced/backtracking.js) | 4 | 3 |
+| Trees & BSTs | DFS & subtree summaries | [tree-dfs](../../client/src/pages/dsaThinking/content/advanced/tree-dfs.js) | 4 | 3 |
+| Trees & BSTs | BFS & levels | [tree-bfs](../../client/src/pages/dsaThinking/content/advanced/tree-bfs.js) | 2 | 3 |
+| Trees & BSTs | BST navigation & validation | [bst](../../client/src/pages/dsaThinking/content/advanced/bst.js) | 3 | 3 |
+| Heaps & Priority Queues | Top-K, merging & two heaps | [heaps](../../client/src/pages/dsaThinking/content/advanced/heaps.js) | 3 | 3 |
+| Tries & String Matching | Tries & prefix queries | [trie](../../client/src/pages/dsaThinking/content/advanced/trie.js) | 2 | 3 |
+| Graphs | Graph/grid DFS & BFS | [graph-traversal](../../client/src/pages/dsaThinking/content/advanced/graph-traversal.js) | 4 | 3 |
+| Graphs | Dependency order | [topological-order](../../client/src/pages/dsaThinking/content/advanced/topological-order.js) | 2 | 3 |
+| Graphs | Disjoint set union | [dsu](../../client/src/pages/dsaThinking/content/advanced/dsu.js) | 2 | 3 |
+| Graphs | Shortest-path methods | [shortest-paths](../../client/src/pages/dsaThinking/content/advanced/shortest-paths.js) | 4 | 3 |
+| Graphs | Minimum spanning trees | [mst](../../client/src/pages/dsaThinking/content/advanced/mst.js) | 2 | 3 |
+| Graphs | Components, bridges & edge visits | [graph-structure](../../client/src/pages/dsaThinking/content/advanced/graph-structure.js) | 4 | 3 |
+| Dynamic Programming | DP state & transitions | [dp-state](../../client/src/pages/dsaThinking/content/advanced/dp-state.js) | 3 | 3 |
+| Dynamic Programming | DP variations & reconstruction | [dp-variants](../../client/src/pages/dsaThinking/content/advanced/dp-variants.js) | 8 | 3 |
+| Bits & Maths | Bit masks & XOR | [bits](../../client/src/pages/dsaThinking/content/advanced/bits.js) | 3 | 3 |
+| Bits & Maths | Counting, GCD & geometry | [math](../../client/src/pages/dsaThinking/content/advanced/math.js) | 3 | 3 |
+| Tries & String Matching | KMP, Z & rolling hash | [string-matching](../../client/src/pages/dsaThinking/content/advanced/string-matching.js) | 3 | 3 |
+| Range Queries & Updates | Dynamic range structures — references | [range-structures](../../client/src/pages/dsaThinking/content/advanced/range-structures.js) | 3 | 3 |
+
+**Source baseline:** repository commit `bbada7dbe91deb9ad01959f49186ae0e5738dc2b`. Recreate exact guide/variation/task identity sets from that revision when implementing; the temporary inventory is not the only baseline.
+
+**Ledger total: 35 unique guide IDs / 125 variations / 105 tasks.** This is a repository preservation count, not a verified-mastery or live-release claim. The implementation check must compare every `(guide ID, variation ID)` and task ID against the baseline; equal totals alone cannot detect a lost/replaced unit.
+
+### 7.6 URLs, sheet references and integration boundaries
+
+- Home remains `/dsa/thinking`. Topic selection uses `/dsa/thinking?area=arrays` (and other validated area IDs), avoiding a new route per topic and collisions with guide slugs. This query contract is implemented and checked.
+- Existing `/dsa/thinking/:patternId`, `#subpattern-<id>`, `/dsa/practice` and `/dsa/practice/:taskId` remain valid. Preserve task identities, help history, neutral prompts and reference links.
+- Remove Sheet topics and its sheet picker from the visible Thinking directory. Preserve the existing five-sheet/87-section/211-association mapping for optional practice links and compatibility. No sixth sheet, sheet deletion or saved-solve migration.
+- Replace current guide Connections links to the old browse mode with deduplicated Related topics and a separate optional Practise on a sheet area. Existing sheet and roadmap URLs still work.
+- Legacy `?view=topics&sheet=...&topic=...` links resolve through an explicit reviewed section-to-area adapter; do not guess from title strings. A section can map to several relevant areas. If no single area is clear, show the directory with an explanation and optional original sheet link. Do not invent a mapping or 404 a previously reachable guide. `?view=patterns` becomes the same directory; keep supported search text. Back/refresh and unknown IDs need checks.
+- Search uses one local index referencing current topic/guide records and aliases. A search hit opens its actual shared guide/variation or topic; no semantic/AI request is needed to browse this catalogue.
+- Keep DSA Sheets, Roadmaps and My Plan links working. Today, scheduling, saved progress and evidence semantics stay unchanged. No forced integration into Projects or other modules.
+- Keep development-only availability and production route/navigation/search gates. A new directory is not publication approval.
+- A pure presentation change needs no Atlas seed, embedding call or duplicate Knowledge export. Only an approved later content/citation change triggers the relevant manifest/retrieval checks and separately approved incremental publication.
+
+### 7.7 Guide and practice presentation
+
+Use the existing content, presented in a clear reading order: goal and essential conditions → visible small worked example/trace → existing reasoning, alternatives, costs and failure cases → variations → practice. Put optional glossary, prerequisites and advanced references where readers can open them when needed. Essential assumptions remain visible beside the example; preserve anchors and keyboard access to all existing material. No fifteen-panel wizard, compulsory Next buttons, new lesson copy or new Java examples in this corrective proposal.
+
+For a variation deep link, open that exact variation and show the parent-guide context. Preserve its own example/conditions even when it is reached from a different topic. Do not label a guide visited from Strings as a newly completed Strings lesson. Existing code/examples are retained; any order change that would make an explanation misleading is reviewed before moving it.
+
+Learning pages may reveal a pattern. Independent practice keeps its existing neutral task title, breadcrumb, assistance history and self-review semantics; remove topic/family clues from that task screen. Practise links must not create extra completion records or reset attempts. Optional sheet references do not mark an external problem solved.
+
+### 7.8 Visual proposal and approval
+
+[Open the proposed desktop directory, Arrays page and mobile layout](../screenshots/refinement-proposals/dsa-topic-structure-v1.png).
+
+The image remains a generated concept, not a responsiveness-test result. Actual implemented screenshots and checks are recorded in [TESTING.md](../../TESTING.md#dsa-thinking-topic-first-presentation--26-december-2026). It illustrates the first screen, not the full topic/approach inventory. The actual implementation must reuse the completed N4 navbar, typography, tokens, icons, theme, focus behaviour and existing animation presets unchanged. The image's simplified navbar is not a new navbar design. Its illustrative “More approaches” row is not a final category: use the explicit family names in section 7.3 instead. All fifteen study areas remain available through the directory/search; no content is dropped to match a cropped image.
+
+The owner approved the directory, shared-link structure and implementation. After feedback, the actual UI was corrected to two desktop columns, compact spacing, row explanations, two initially open desktop groups/one mobile group and no unintended heading focus border. Keep all named approaches accessible; final owner acceptance of the rendered UI remains separate. Amend this same plan for later adjustments instead of creating another master plan.
+
+## 8. Guide UI presentation — preserve content
 
 Use a readable single-column lesson with an optional desktop section navigator. On mobile use a compact section selector, not a permanent sidebar. Keep a clear back link, lesson title, prerequisite help and next recommended lesson. Show the main worked example by default. Place glossary terms inline or in optional help rather than a wall of definitions before the example.
 
@@ -139,7 +255,9 @@ Use headings, whitespace, short paragraphs, small diagrams, restrained emphasis 
 
 Trace design: display original input, indices, active elements, named variables, current action, reason and result. Distinguish entering and leaving elements with text or icons as well as color. Provide Previous, Next, Restart and step count. Keep controls keyboard accessible and touch targets at least 44 CSS pixels where practical. Support reduced motion. Announce state changes politely for assistive technology. Test 320px width, common phone sizes, desktop, 200% zoom, both themes and long Java lines. Code blocks may scroll horizontally; the page itself should not.
 
-## 9. Pilot lesson 1 — Foundations
+## 9. Deferred teaching reference — Foundations
+
+Sections 9–12 retain the earlier teaching proposal as reference. They do not authorize rewriting these lessons or adding code in the presentation-first batches. Preserve current material; use these only if a specific teaching correction is separately approved.
 
 Problem: find the first position of 7 in [4, 7, 7, 1]. Explain that positions start at zero. Ask whether the answer is the value 7, the count 2 or the first position 1. Show why these are different questions. Walk through index 0 then index 1; stop when found. Show the missing-target case and empty array. Introduce linear search, O(n) worst-case time and O(1) extra space after the example.
 
@@ -156,7 +274,7 @@ static int firstMatch(int[] values, int target) {
 
 Explain loop, comparison, early return and -1. Next exercise: count every occurrence instead of returning the first. Ask why early return would now be wrong. Preserve existing overflow and boundary material in a later section. Pilot passes if a beginner can distinguish value, index and count without help.
 
-## 10. Pilot lesson 2 — Sliding Window
+## 10. Deferred teaching reference — Sliding Window
 
 Begin with fixed-size windows before variable-size windows. This is a prerequisite bridge, not a replacement for the variable-window family.
 
@@ -192,7 +310,7 @@ Assume non-null input. Explain why best starts at the first sum rather than zero
 
 Next introduce variable windows using at most two distinct values in [1,2,1,3]. Show initial empty state, every addition, the invalid window [1,2,1,3], removal of first 1, removal of 2, and restored window [1,3]. Explain the count map using getOrDefault before showing Map.merge as an optional idiom. Then cover shortest nonnegative sum, required character counts, exactly-K counting and the negative-sum counterexample. Preserve all existing conditions; do not imply every variable-window rule works with negative numbers.
 
-## 11. Pilot lesson 3 — Dynamic Programming
+## 11. Deferred teaching reference — Dynamic Programming
 
 Start with a tiny repeated-subproblem example such as climbing stairs with steps of one or two. Explain why reaching stair 4 depends on reaching stairs 3 and 2. Draw the repeated calls. Define dp[i] in words before writing the recurrence. Show dp[0]=1 (one way to do nothing), dp[1]=1, then 2,3,5. Explain that this counts ways, not minimum moves. Use a bounded example or an explicit numeric-range policy for code.
 
@@ -214,40 +332,33 @@ Offer a self-review checklist: correct output, assumptions, explanation, edge ca
 
 ## 14. Technical implementation map
 
-| Existing area | Proposed change |
+| Existing area | Presentation-only responsibility |
 |---|---|
-| ThinkingIndex.jsx | Guided entry, grouped catalog, existing search and topic browse |
-| ThinkingGuide.jsx | Example-first rendering, layered reading, section navigation |
-| SubpatternList.jsx | Ordered variations, simpler labels, preserve deep links |
-| TracePlayer.jsx | Explicit action/reason, restart, accessible state display |
-| ThinkingPractice.jsx | Clearer instructions, graduated help and self-review |
-| practiceAttempt.js / previewSession.js | Preserve assistance semantics; regression tests |
-| practiceSets.js | Preserve neutral task IDs and hidden pattern labels |
-| thinkingCatalog.js / catalog JSON | Add validated grouping/prerequisite metadata without ID changes |
-| content/linear and content/advanced | Review every guide family; retain clear material and improve demonstrated gaps using the existing register |
-| authoring helpers | Add optional structured beginner fields and validation |
-| Search, Knowledge, My Plan, sheets, roadmaps | Verify compatibility; no unrelated redesign |
+| ThinkingIndex.jsx | One topic directory, Start here, local search and selected-topic display; remove the two mode controls |
+| thinkingCatalog.js / catalogue presentation metadata | Resolve area/group references to existing guide and optional variation IDs; validate references and old query links |
+| ThinkingGuide.jsx / Connections | Existing reading blocks in the approved order; correct Back to topic, deduplicated Related topics and optional practice references |
+| SubpatternList.jsx | Clear variation headings, one disclosure level and stable deep links; preserve every variation |
+| TracePlayer.jsx / Quiz | Reuse existing controls and data; accessibility/layout changes only if confirmed necessary |
+| ThinkingPractice.jsx / practiceSets.js / practiceAttempt.js / previewSession.js | Verify existing neutral-task/help semantics; change only demonstrated presentation leaks |
+| content/linear and content/advanced | Read-only baseline for this scope; no blanket schema, prose, example, code or task migration |
+| Shared navigation, sheets, roadmaps, My Plan and Knowledge | Preserve N4 styling/motion, routes, progress and publication gates; compatibility checks only |
 
-Inspect exact paths and schema before changes. Prefer additive schema evolution and compatibility adapters. Suggested optional fields: plainTitle, beginnerGoal, problem, baseline, discovery, codeExplanation, coreSections, deeperSections, prerequisiteIds. Avoid duplicate source-of-truth content. Migrate pilot guides first; support old and new content until the full migration passes. Remove temporary adapters only after all consumers migrate and tests pass.
+Prefer existing fields and components. Add only the small reviewed area/group reference data the directory needs; do not create a parallel guide catalogue, execution engine, duplicate content source or mandatory beginner-content schema. Optional display labels must reference stable IDs and retain technical names. Any confirmed content error is a separately identified, minimally scoped correction, not permission to rewrite the collection.
 
-## 15. Rollout schedule
+## 15. Six corrective work batches
 
-Assumption: five focused working days per week; estimates are planning ranges, not commitments.
+These are the complete presentation-first delivery sequence, not new master phases or a replacement for completed 4.0–4.5. The owner authorized implementation, and C1–C6 are technically complete locally. [Current execution](../../BUILD_CHECKLIST.md#current-execution) records completion and remaining publication/validation decisions.
 
-| Phase | Work | Focused days | Exit gate |
-|---|---|---:|---|
-| A | Inventory, source audit, rendered baseline | 3–4 | Every guide accounted for |
-| B | Research and writing standard | 2–3 | Approved teaching template |
-| C | Three pilot rewrites and technical checks | 4–6 | Correct examples and traces |
-| D | Homepage, guide and trace UI | 4–6 | Responsive accessible pilot |
-| E | Beginner usability sessions and revision | 3–5 | Pilot comprehension gate |
-| F | Remaining guide migration in batches | 12–18 | Coverage ledger complete |
-| G | Practice and integration regression | 3–5 | Existing behavior preserved |
-| H | Independent review, final QA, release | 3–5 | Explicit publication approval |
+| Batch | Work | Exit check |
+|---|---|---|
+| C1 — Plan and approve | Confirm all existing IDs/counts, define topic/group references, show directory/topic/mobile mockup and guide reading hierarchy. | Owner approved the proposal and implementation on 26 December; inventory and plan checks are complete. |
+| C2 — Topic directory | Add Start here, the six first entries, More topics and local topic/pattern search; remove the two browse-mode buttons and sheet picker. | Clear first action, all fifteen study areas reachable, no new mandatory account/AI request. Keep incomplete links gated until C3 works. |
+| C3 — Grouped topic pages | Reuse canonical guides/variation anchors; complete the entire section 7.2 matrix, labels, prerequisites, Related topics and legacy query adapter. | All 35 guides accounted for, every topic link resolves, Arrays/Strings share the same guide identity, no duplicate authoring. |
+| C4 — Guide presentation | Reorder/present existing goal, main example, trace, reasoning, conditions, variations and optional detail. Begin with foundations/fixed-window/linked-list examples, review layout, then apply only needed renderer changes. | All 125 variation IDs, existing examples, conditions, sources and anchors preserved. No blanket prose/code rewrite. |
+| C5 — Practice and references | Keep 105 tasks neutral, help semantics intact and external sheet/roadmap/My Plan links working; deduplicate the optional practice-reference display. | No duplicated attempts/completions, label leaks or saved-progress/scheduling changes; production gates stay intact. |
+| C6 — Verify and record | Final inventory/compatibility checks, focused browser/keyboard/mobile/zoom/theme/motion tests, relevant logic checks, build/lint and documents. | Technical evidence recorded; content review, learner validation and publication remain separate statuses. |
 
-Total: 34–52 focused days (approximately 7–11 weeks at five days per week). Time-box each batch; do not expand into new DSA features during the fix. If the pilot fails, revise it before rewriting the other guides.
-
-Suggested migration batches: foundations and arrays; search and linear structures; recursion and trees; graphs; DP and greedy; advanced reference families. Derive the exact checklist from manifests rather than inventing missing guide IDs. For every batch, record old/new coverage, technical checks, usability observations and review status.
+Use small reviewable diffs and the current source conventions. No new dependency, service, persistent evidence schema, backend curriculum rewrite, full DSA lecture expansion or runtime seed is required. Estimate implementation effort only after screen approval and the exact renderer diff; the earlier rewrite-based 34–52 day estimate is superseded for this scope.
 
 ## 16. Testing and acceptance criteria
 
@@ -255,8 +366,8 @@ Suggested migration batches: foundations and arrays; search and linear structure
 
 - All actual guide IDs, task IDs, variations and source references accounted for.
 - All essential technical conditions retained; no unreviewed content loss.
-- Every core guide begins with an understandable concrete problem.
-- Every Java example compiles and produces its stated result under documented assumptions.
+- The approved reading view makes the existing concrete example understandable and visible, with its essential conditions.
+- Existing example/code bodies are preserved. If an explicitly approved correction changes code, re-run its relevant compilation, output and boundary checks; a layout-only edit does not re-certify all algorithms.
 - Trace outputs and state transitions match the reference algorithm.
 - Tests include empty inputs where legal, duplicates, boundaries, overflow and counterexamples.
 - Complexity statements specify relevant worst-case, expected or amortized assumptions.
@@ -271,7 +382,7 @@ Suggested migration batches: foundations and arrays; search and linear structure
 - Existing tests and production build pass; new regression tests cover migrated schema and UI.
 - No false completion, independent-work or mastery claims.
 
-### Beginner usability gate
+### Learner validation — separate from technical completion
 
 Recruit 5–8 consenting beginner learners if possible, including users with basic Java but little DSA. Test the old and pilot experiences using comparable tasks, counterbalance order where practical, and avoid coaching. Record anonymized task outcomes, time, confusion points and help requests. Ask learners to explain the idea in their own words and solve a small changed problem. Proposed pilot targets: at least 80% locate the starting lesson without help; at least 80% explain the main example correctly; at least 70% solve a small transfer task without revealing feedback. Report actual counts and limitations; small samples are directional, not statistical proof. If participants are unavailable, mark human validation pending rather than inventing results.
 
@@ -298,8 +409,10 @@ Use a dedicated branch. Keep baseline evidence, schema changes, pilot content an
 
 ## 20. Definition of done
 
-The redesign is done when all guide families are accounted for, beginners can follow the pilot lessons, technical checks pass, content is preserved, navigation is clear, practice remains honest, integrations are intact, and publication is explicitly approved. The primary success metric is understanding and transfer, not number of pages, animations or completed tasks.
+Presentation work is technically complete when the approved topic/group screens are implemented; every existing guide/variation/task is preserved; links, reading hierarchy, keyboard/mobile, practice neutrality and release gates pass their recorded checks. Content review remains scoped to the unchanged material or any explicitly corrected sections. Owner visual approval is not learner comprehension evidence; learner validation stays pending unless observed. Publication needs its own approval and live checks. Do not describe technical local completion as a worldwide-best learning outcome.
 
-**First implementation action:** audit the current repository and rendered experience, then use the approved corrective sample scope from BUILD_CHECKLIST.md. Do not start a bulk rewrite. Do not rewrite all 35 guides before validating the teaching approach.
+**Current action:** C1–C6 local technical work is complete. Review the actual rendered screens before publication; preserve the content and N4 navigation. Further content rewrites, Notes/Roadmaps work and release are separate decisions.
 
-**Planning limitations:** This document uses prior targeted source inspection and the agreed redesign direction. It does not claim a fresh exhaustive repository audit, live usability testing, external research completion, executed Java tests or any repository modification. Research and verification are explicit implementation gates. Proposed grouping, timing and usability targets require validation.
+**Historical planning verification, before implementation on 26 December 2026:** current catalogue and both authored manifests/modules were read to inventory 35 unique guides, all 125 variation identities and 105 task identities; section 7 links each guide to its actual source. This is a content-identity/layout planning audit, not re-execution or certification of every explanation/example. Documentation links, ownership uniqueness, counts and the docs-only diff are checked. The image is generated using the built-in image tool. No application code, lesson body, database, Java example, embeddings or deployed availability was changed. Runtime/learner checks belong to the later approved implementation.
+
+**Implementation verification, 26 December 2026:** 266 client tests, six targeted server tests and 53 DSA browser cases pass, including all 35 guides / 125 variations / 105 tasks and 15 study areas. Lint, production build/prerender/SEO, six production route gates, saved-progress compatibility, 200%-equivalent layout and source preservation pass. Authored bodies, catalogue, practice mapping, package dependencies, shared navbar and global stylesheet sources are unchanged. Actual screenshots in `.tmp/dsa-presentation/` were inspected after the visual correction. No Atlas/seed/embedding/publication action ran. No new learner-comprehension, physical-device or independent-review claim is made.

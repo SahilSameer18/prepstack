@@ -2,7 +2,7 @@
 
 ## Consolidated authority and approval boundary
 
-Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](#reviewable-content-and-screen-proposals) are not implemented UI.
+Documentation consolidation approved by the owner, 25 December 2026. Broader product implementation, teaching sample changes and rollout remain pending approval. The separately approved DSA presentation correction is complete locally; its exact scope/results are recorded in section 3. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](#reviewable-content-and-screen-proposals) are not implemented UI.
 
 Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
 
@@ -146,13 +146,15 @@ Correctness, privacy, preserved identity and accessibility blockers cannot be av
 
 ### 3.1 Current problem and smallest fix
 
-Preserve topic → candidate patterns → recognition clues → reasoning → why it works → when it fails → practice in both browsing directions. This remains a thinking-guide product, not a full DSA lecture course.
+Preserve topic → candidate patterns → recognition clues → reasoning → why it works → when it fails → practice through a topic-led entry and optional related-topic links. Owner clarification, 26 December: preserve the useful current content and prioritize organization/presentation. The [current DSA correction](dsa%2520thinking%2520fix.md#7-topic-first-organization-and-presentation) is now implemented and verified locally: one directory and shared guides replace the two modes. Existing content is preserved; no bulk rewrite was authorized. [Results](../../TESTING.md#dsa-thinking-topic-first-presentation--26-december-2026) separate technical completion from final UI/learner/publication approval. This remains a thinking-guide product, not a full DSA lecture course.
 
 `fixed-window.js` already correctly recognizes that negative values do not break fixed-length sum updates, that initial best must come from a real window, and that removal from frequency maps must respect duplicate counts. Keep those strengths. The guide's opening still asks a beginner to maintain an aggregate over a block before the learner has seen why the operation helps; the renderer can hide the example after several explanation sections.
 
-Change the renderer and a small lesson sample together. Do not just reorder headings and leave the reasoning gaps. Use a focused default example followed by a short conclusion, with Java, deeper variants and reference details accessible in context. Author/reviewer may use all fifteen prior checklist items when pertinent; **they are not a mandatory flow**.
+The completed local correction changes presentation using the existing examples and reasoning. The earlier lesson-rewrite examples below remain unapproved references. If an actual reasoning or wording gap is confirmed, record and scope that correction separately; do not rewrite good material merely to match a template. Use a focused default example followed by a short conclusion, with Java, deeper variants and reference details accessible in context. Author/reviewer may use all fifteen prior checklist items when pertinent; **they are not a mandatory flow**.
 
-### 3.2 Two entry paths with one underlying content collection
+### 3.2 Learning and independent practice share the content collection
+
+These are learning/practice contexts, not competing browsing modes or two homepage buttons. Topic selection is the primary directory. Mixed practice remains secondary and neutral.
 
 - **Learn an approach:** title may name the approach, a worked example is expected and supported. One primary action leads to practice. A learner can read code directly or revisit a trace.
 - **Solve a problem:** neutral prompt, input/output, constraints, optional scratch work and progressive hints. No topic name in visible headings, breadcrumbs, previews, next-action labels or unexpected search results. Do not pre-assess independence after displaying solution information.
@@ -591,7 +593,7 @@ Preserve everything not explicitly narrowed by this proposal. Owner approves pre
 | Companion | Keep | What this document changes / where to apply |
 |---|---|---|
 | CS_NOTES_FIX_PLAN.md | Depth, correctness, protected IDs, examples/review | Three layers are content organization only. One default coherent explanation, optional deeper/interview blocks. Selective pilot before 3.8 rollout. |
-| dsa thinking fix.md (also encoded filename) | Java-first reasoning, examples, trace, variations, checks | Fifteen-item author checklist, not forced sequence/screens. Concrete core example before abstract guide; neutral practice separate. unnumbered DSA corrective work only as approved corrective label. |
+| dsa thinking fix.md (also encoded filename) | Existing content, clear topic-led presentation and shared guide references | Current sections 7/15 own the implemented directory and completed six corrective batches. Remove the sheet-topic browse mode; retain optional sheet practice links. No blanket content rewrite; prior examples remain proposals. |
 | ROADMAP_UX_REFINEMENT.md | Single data, accessible paths, legacy compatibility | Step hierarchy is internal where unnecessary; do not duplicate 8.2/8.3 work. One actionable expanded step; graph 8A only. |
 | MY_PLAN_FLAGSHIP_FIX_PLAN.md | Correctness, deterministic scheduling, Today, recovery, evidence | Split plan-choice/omission/next-action usability from adaptation. Main 10D. Defer project imports. |
 | GLOBAL_NAVIGATION_ONBOARDING_DASHBOARD_FIX.md | Shared destinations, accessibility, clear route architecture | Category labels tested, not mandated; dashboard v2 governs personal overview. Homepage/broad onboarding remains deferred unless approved. |

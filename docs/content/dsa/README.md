@@ -20,6 +20,8 @@ There are **zero structural issues** under these checks. There are **58 URL iden
 
 ## How the map works
 
+**Presentation correction complete locally, 26 December:** this sheet-derived map remains practice/compatibility data. DSA Thinking now uses fifteen learner-facing study areas plus Start here and shared guides, without a Sheet topics browsing mode. Existing associations and saved sheet progress are unchanged; all 87 legacy section links are explicitly handled. See [implementation and verification](../../TESTING.md#dsa-thinking-topic-first-presentation--26-december-2026). The source map and catalogue JSON remain byte-unchanged; publication is separate.
+
 The [single mapping file](topic-pattern-map.json) covers all **87 sections with 211 candidate associations to 35 shared guide destinations**. These are planning families; one family may need more than one short guide during authoring. The count is not a fixed lesson quota.
 
 - Start with a topic to see approaches worth considering.

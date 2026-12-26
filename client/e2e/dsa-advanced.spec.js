@@ -24,9 +24,9 @@ for (const entry of manifest) {
     });
     await page.goto(`/dsa/thinking/${entry.patternId}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(guide.title);
-    await page.locator('summary').filter({ hasText: 'Open a worked example' }).click();
+    await expect(page.getByTestId('worked-example')).toBeVisible();
     await page.locator('summary').filter({ hasText: 'Compare with Java' }).click();
-    await expect(page.locator('summary').filter({hasText: 'Open a worked example'}).locator('..').locator('pre')).toHaveText(guide.example.code);
+    await expect(page.getByTestId('worked-example').locator('pre')).toHaveText(guide.example.code);
     await page.getByRole('button').filter({ hasText: guide.partial.options[guide.partial.answer] }).click();
     await expect(page.getByText('You got 1 of 1 right.')).toHaveCount(0);
     for (const width of [320, 390, 768, 1366]) {

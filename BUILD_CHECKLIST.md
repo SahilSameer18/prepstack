@@ -2,6 +2,18 @@
 
 ## Current execution
 
+### DSA Thinking — presentation correction complete locally
+
+26 December 2026: owner approved the topic-first proposal and end-to-end implementation, then requested a closer visual match. The corrected implementation retains two desktop columns, the intended spacing/approach rows, two initial desktop groups and one initial mobile group. [Existing corrective plan](docs/refinement-plans/dsa%2520thinking%2520fix.md#7-topic-first-organization-and-presentation) and [verification](TESTING.md#dsa-thinking-topic-first-presentation--26-december-2026) record this scope. No new master plan or authored-content rewrite.
+
+- [x] **C1:** inventory all 35 guide IDs, 125 variations and 105 tasks; prepare the complete study-area map and visual proposal; owner authorized implementation.
+- [x] **C2:** one directory, Start here, six first topic entries, nine further topics and local search. Remove Pattern families / Sheet topics modes and the sheet picker.
+- [x] **C3:** grouped approach links reuse canonical guides/variation anchors; all 87 legacy section links have explicit mappings/fallbacks. Topic context, Back, refresh, invalid links and search are checked.
+- [x] **C4:** existing conditions and worked example are visible, glossary/prerequisites optional, reasoning/variations preserved. Main content/code bodies and IDs are byte-unchanged. Correct the reported visual drift and programmatic-heading outline.
+- [x] **C5:** deduplicate related-topic/sheet/roadmap displays; preserve 105 neutral tasks, assistance semantics, saved progress, Today and existing integrations. No new progress store or embedding call.
+- [x] **C6:** 266 client tests, six targeted server DSA/Knowledge tests, 53 DSA browser journeys, lint, build/prerender/SEO, six production route gates, source preservation and actual screenshot inspection pass. Keyboard/mobile/themes and 200%-equivalent layout checked. No unnecessary full server suite.
+- [ ] **Publication and learner validation:** final owner acceptance of the rendered UI, required independent review and approved deployment/live checks remain separate. No physical-device, Safari/Firefox, screen-reader or real-student pass is claimed. Notes/Roadmaps decisions remain separate below.
+
 ### Navigation update — all four phases complete locally
 
 Owner started navigation phase 1 on 25 December 2026 and approved the navigation mockup and N2/N3 implementation on 26 December. N1–N4 are technically complete locally as of 26 December; the broader teaching/screen approval gate remains pending. These four navigation phases do not renumber the sixteen master phases.
@@ -20,8 +32,8 @@ This section is the sole execution checklist. Other plan checklists describe acc
 
 - [x] Reconcile the existing master/module/refinement requirements while preserving sixteen phases, scope history and working functionality. Record validation evidence in TESTING.md.
 - [x] Prepare [complete prose examples and screen proposals](docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) for DSA Thinking, CS Notes and Roadmaps. No Java examples or harnesses in this task; existing Java-first curriculum remains unchanged.
-- [ ] **Next decision — owner approval:** review the samples/screens and the bounded corrective scope below. Do not begin broad implementation before this decision.
-- [ ] After approval, improve the DSA learning flow on fixed-window and DP samples; Notes on indexing and deadlock; Roadmaps on Backend/Database Design. Preserve full existing content, IDs, quiz semantics, code, progress and routes. Apply KEEP/targeted-change decisions rather than a blanket rewrite.
+- [ ] **Next decision — owner approval:** review the implemented DSA presentation and the remaining Notes/Roadmaps samples. The approved DSA presentation work is complete above; broad teaching/content rewrites remain unapproved.
+- [ ] Decide whether confirmed content gaps need separate targeted changes; do not automatically rewrite the preserved DSA material. Remaining Notes examples concern indexing/deadlock and Roadmaps concern Backend/Database Design. Preserve IDs, quiz semantics, progress and routes.
 - [ ] Include basic local DSA Preview discovery and clearly separated Roadmap replacement entry points in that approved slice. These repairs do not wait for Phase 9. Keep production draft gates intact.
 - [ ] Verify the actual implemented reading/navigation flow, relevant regressions and content correctness; record unavailable human validation as pending. Show the reviewed result before selective expansion.
 - [ ] Apply the accepted teaching approach to demonstrated gaps in controlled batches; resume 8.3 authoring → 8.4 optional supported handoffs → 8.5 verification. Do not block all Roadmaps on rewriting every Note/DSA guide.
