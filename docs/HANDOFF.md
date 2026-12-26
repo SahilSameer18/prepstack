@@ -1,16 +1,14 @@
 # Handoff: how to continue PrepStack with a different AI agent
 
-## Phase 7.0 handoff — 26 December 2026
+## Phase 7.1 handoff — 26 December 2026
 
-Research update: Resume plan's outcome addendum records RG70-16–21 and access limits. The 8% increase is relative and marketplace-specific; the recruiter result, survey and individual case are not learner predictions. External templates complement the three original families. Remaining work is 7.1 → 7.2 → 7.3 after UI approval; no coding is authorised by this docs-only update.
+Resume Guide is implemented locally. Read the [current checkpoint](refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-71-checkpoint--implemented-locally) and [focused verification](../TESTING.md#phase-71-resume-handbook--26-december-2026). Owner authorised Taste-led enhancement rather than strict picture copying. The rejected initial exports were corrected; latest visual acceptance and live deployment are not claimed.
 
-Read [Resume Guide v2](refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md), sections 17–20. Research/baseline and six UI boards are prepared; owner UI approval precedes 7.1 coding. Four Career slices: 7.0 research, 7.1 Resume, 7.2 Behavioral/project defense, 7.3 integration. Main order 8 → 7 → 5 → 6.
+`client/src/pages/Resume.jsx` owns section/query/hash navigation. `pages/resume/` separates reading, examples, templates, worksheet and checklist; CSS is scoped. Existing `resumeGuide.js` preserves original IDs and useful material; `data/resume/` owns fictional examples, teaching notes and template/layout data. No backend or personal storage is added. Legacy anchors remain supported. Default overview helps students; the library includes all experience levels unless explicitly filtered. Three-to-four YOE has guidance, not a relabelled example.
 
-Owner: **0–4 YOE**, four full examples (Rahul fresher, student without internship, backend 2.5, frontend/full-stack 2), **3–4 guidance only**, three template families; Story Bank persistence unapproved until 7.2. Keep `/resume` protected and Analyzer optional. No AI/backend requirement for the handbook/worksheet.
+Assets: `client/public/resume-templates/` (18 files). Regenerate editable sources from root with `python docs/content/checks/build-resume-templates.py`; from `client`, run `node scripts/build-resume-pdfs.mjs` for filled previews. Check actual exports after content/layout changes; `check-resume-word.ps1` is optional installed-Word verification, not a runtime dependency. LaTeX uses Tectonic/XeLaTeX and standard font resources. `node docs/content/checks/check-resume-assets.mjs` verifies PDF text/order and records asset hashes. Generation is not a substitute for visual review.
 
-Concepts: `docs/refinement-plans/resume-phase70/`; written corrections override generated sample dates/personas/theme artifacts. They are not implementation or reviewed resume assets. Preserve Rahul/IDs/anchors and all 17 checklist checks. Source hashes: `CONTENT_REGISTER.json` → `resumeGuidePreparation`. Temporary audit evidence: `.tmp/phase70-resume-audit/`.
-
-[Verification](../TESTING.md#phase-70-resume-research-and-ui-proposals--26-december-2026) is scoped. Word executable presence is not edit/export validation; TeX tools were not on PATH. Verify real formats in 7.1, never fake compiler results. No application/source-content, auth, personal storage, Knowledge, deployment or provider change.
+Exactly four examples, three original MIT-licensed template families and 17 checklist checks. Worksheet and checklist are in-memory only. Analyzer optional; `/resume` remains protected. Owner's private reference resumes stay outside public content. Preserve navbar/animations and unrelated `.claude/settings.local.json`. No Knowledge reseed/embedding, database, paid provider or deployment work was required. Main order 8 → 7 → 5 → 6; next slice 7.2 includes the still-unapproved Story Bank storage decision, then 7.3 integration.
 
 ## Phase 8A map handoff — 26 December 2026
 

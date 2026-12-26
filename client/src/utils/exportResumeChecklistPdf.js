@@ -10,6 +10,9 @@ export const exportResumeChecklistPdf = async () => {
   const a = document.createElement("a");
   a.href = url;
   a.download = "prepstack-resume-checklist.pdf";
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  // Give browsers time to start reading the blob before releasing it.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 };

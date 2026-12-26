@@ -6,7 +6,7 @@ The owner approved all implemented content for production. The release build now
 
 **Phase 8A, local UI:** all sixteen paths now offer an interactive map and the same Read steps reader. Existing content/progress remain intact. No new service, AI call or Knowledge reseed is required for this UI change. [Focused checks and screenshots](TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026). Final visual acceptance and deployed availability remain owner-verified.
 
-**Phase 7.0 preparation:** Resume research/baseline and six desktop/mobile concepts are in the [Resume plan](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md). Audience 0–4 YOE; four examples and three template families are planned for 7.1, not implemented downloads. UI approval precedes coding; the existing guide/access remain unchanged.
+**Phase 7.1, local Resume Guide:** eight focused views for 0–4 YOE, four annotated fictional examples, three original DOCX/LaTeX/Markdown template families with PDF previews, an in-memory bullet worksheet and the 17-item checklist/PDF. Existing `/resume` access stays protected; Analyzer is optional. Navbar, global animations and saved progress are preserved. [Checks and limitations](TESTING.md#phase-71-resume-handbook--26-december-2026). Local implementation does not establish deployed availability or independent content review.
 
 <div align="center">
 

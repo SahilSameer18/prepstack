@@ -1,0 +1,49 @@
+{
+  "scope": "Original fictional examples and static downloads; not an ATS or hiring benchmark",
+  "pdfs": [
+    {
+      "filename": "example-rahul-fresher.pdf",
+      "pages": 1,
+      "allAuthoredLinesExtracted": true,
+      "sectionOrder": true
+    },
+    {
+      "filename": "example-aarav-student.pdf",
+      "pages": 1,
+      "allAuthoredLinesExtracted": true,
+      "sectionOrder": true
+    },
+    {
+      "filename": "example-meera-backend.pdf",
+      "pages": 1,
+      "allAuthoredLinesExtracted": true,
+      "sectionOrder": true
+    },
+    {
+      "filename": "example-riya-frontend.pdf",
+      "pages": 1,
+      "allAuthoredLinesExtracted": true,
+      "sectionOrder": true
+    }
+  ],
+  "assetHashes": {
+    "LICENSE.txt": "7d4441a9dc508e7ad643f4c6e4817d965e46048a8e9291ba3db57bbc7a244734",
+    "README.txt": "803a5845bd05f5785411676ec49c5b7457302af263741a1b4ca41f51e34d38b2",
+    "example-aarav-student.pdf": "52f81bee7e210e2fde29666de601f4363bb04893ff4c6e83b944d1a48915f6e4",
+    "example-meera-backend.pdf": "dc6c42909b8207b2eefbcd6743fee8d1626308fd1ccb8f65afe2d98c9d451608",
+    "example-rahul-fresher.pdf": "824bdffdb5ef5ed28daf62d9605dece564eb5805fa4d3061c92dca7e95835d4d",
+    "example-riya-frontend.pdf": "f32f3e96a4222d754b84b69be9e6c03fd9eb83f4ff6d5502c67ec1628ef0891a",
+    "prepstack-classic.docx": "bc7281b068eb69777ad93eba7c15c69ffff9dbebe35c6d31a969d22a3065d4dc",
+    "prepstack-classic.md": "59212f50402425ebec517a272fdc8977d68ca321ed6afc2aa36ed364ddc3a82a",
+    "prepstack-classic.pdf": "52f81bee7e210e2fde29666de601f4363bb04893ff4c6e83b944d1a48915f6e4",
+    "prepstack-classic.tex": "7448623d8dc2d0171b79f5c10c782d1ff99ac9e816e50fed709db1c99150b3a8",
+    "prepstack-engineering.docx": "1fdae8d78bdf7539c0ae684091882175e9d971fd3ef231aba9c13c0d8d27b84b",
+    "prepstack-engineering.md": "24fc8b22294d021efa984295da19c398dbe932cd464298059f271169a42920b8",
+    "prepstack-engineering.pdf": "dc6c42909b8207b2eefbcd6743fee8d1626308fd1ccb8f65afe2d98c9d451608",
+    "prepstack-engineering.tex": "bacc61d08c330b7c794d70a4e303d9eb1e06f74e7985f13228bf27211fe43e0c",
+    "prepstack-professional.docx": "ab2d651d5036bcf3a3a440b1b312e10b54f3035432313f719e5af31156cb4789",
+    "prepstack-professional.md": "3b8b5390eabf465166c0c80ee65e12bb0410ee6d76fb59af98f0551103ee12f9",
+    "prepstack-professional.pdf": "f32f3e96a4222d754b84b69be9e6c03fd9eb83f4ff6d5502c67ec1628ef0891a",
+    "prepstack-professional.tex": "cbfba7080e2f1941be9237ceef120378465bff3c60d1dcb18107f004b3311b3c"
+  }
+}

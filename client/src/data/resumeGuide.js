@@ -1,10 +1,6 @@
-// Content of the Resume Guide page and its one-page checklist PDF.
-// Everything here is advice, not a guarantee: no company is named as using a rule, and no statistics are quoted.
-// The weak/strong examples and the sample resume are invented for illustration.
-// What this file says about the Role Analyzer matches server/src/modules/analyzer/analyzer.service.js and resume.service.js:
-// it prefers a line that shows a skill being used over a skills list; it never suggests adding a skill the resume lacks;
-// it removes email, phone and links before the AI reads the text; scanned (image-only) PDFs fail; PDF max 3 MB and 5 pages.
-// Each disputable claim has a row in docs/content/SOURCES.md.
+// Resume teaching content. Examples are fictional; sources and limits are
+// recorded in docs/content/SOURCES.md. Analyzer suggestions need human review.
+import resumeExamples from './resume/examples.json';
 
 export const sections = [
   {
@@ -18,18 +14,18 @@ export const sections = [
       "Open every link in a private browser window before you send. Each one should load without a login.",
     ],
     beforeAfter: [
-      { weak: "Contact me: cooldude_2003@example.com", strong: "Rahul Kumar | rahul.kumar@example.com | +91 98765 43210", why: "A name-based email looks professional and is easy to match with your application." },
-      { weak: "GitHub: github.com/rahul-k (no pinned projects, empty profile)", strong: "GitHub: github.com/rahulkumar (3 pinned project repos, each with a README)", why: "Add a link only if what it opens supports the resume." },
+      { weak: "Contact me: cooldude_2003@example.com", strong: "Rahul Kumar | rahul.kumar@example.com | [phone]", why: "A name-based email looks professional and is easy to match with your application." },
+      { weak: "GitHub: example.com/rahul-empty (no pinned projects, empty profile)", strong: "GitHub: example.com/rahul (3 pinned project repos, each with a README)", why: "Add a link only if what it opens supports the resume." },
     ],
     mistakes: [
       "A link that is broken, private, or asks for a login.",
       "A joke or hard-to-read email address.",
       "A photo, age, marital status or full street address.",
     ],
-    analyzerNote: "The Role Analyzer removes your email, phone number and links before it reads your resume, so it cannot judge this section. Check it yourself.",
+    analyzerNote: "The Role Analyzer tries to remove contact details before provider processing. That is not a guarantee of complete anonymisation. Check contact details and links yourself.",
     example: `Rahul Kumar
-rahul.kumar@example.com  |  +91 98765 43210  |  Bengaluru, Karnataka
-linkedin.com/in/rahulkumar-example  |  github.com/rahulkumar-example`,
+rahul.kumar@example.com  |  [phone]  |  Bengaluru, Karnataka
+example.com/rahul/profile  |  example.com/rahul/code`,
   },
   {
     id: "education",
@@ -52,7 +48,7 @@ linkedin.com/in/rahulkumar-example  |  github.com/rahulkumar-example`,
     ],
     analyzerNote: "The Role Analyzer prefers lines that show a skill being used. A course name on its own is weaker than a project that used the skill.",
     example: `B.Tech, Computer Science and Engineering
-Example Institute of Technology                              2022 - 2026 (expected)
+Example Institute of Technology                              2022 - 2026
 CGPA: 8.6 / 10
 Coursework: Data Structures and Algorithms, Operating Systems, DBMS, Computer Networks`,
   },
@@ -68,14 +64,14 @@ Coursework: Data Structures and Algorithms, Operating Systems, DBMS, Computer Ne
     ],
     beforeAfter: [
       { weak: "Skills: Java (Expert), Python (Expert), React (Advanced), Docker (Basic), AWS (Basic), Kafka, Spark, Hadoop...", strong: "Languages: Java, Python, JavaScript\nFrameworks: React, Node.js, Express\nDatabases: MongoDB, PostgreSQL\nTools: Git, Docker", why: "Ratings such as Expert cannot be checked. Short groups are quick to scan." },
-      { weak: "Docker appears only in the skills list.", strong: "Docker also appears in a project line: \"Containerized the API with Docker and ran it locally with Docker Compose.\"", why: "A skill shown in a project is better proof than a word in a list." },
+      { weak: "Docker appears only in the skills list.", strong: "Docker also appears in a project line: \"Containerized the API with Docker and ran it locally with Docker Compose.\"", why: "A project line gives more context than a word in a list. It still needs to be true." },
     ],
     mistakes: [
       "Listing a tool you have only seen once.",
       "A list of 25 or more items with no groups.",
       "Rating yourself with bars, stars or percentages.",
     ],
-    analyzerNote: "The Role Analyzer counts a skill as stronger when it finds it used in a project or experience line, not only in this list. It never suggests adding a skill your resume does not show, and neither should you.",
+    analyzerNote: "The Role Analyzer counts a skill as stronger when it finds it used in a project or experience line, not only in this list. Its suggestions can be wrong. Do not add a skill you have not used.",
     example: `Languages:   Java, Python, JavaScript
 Frameworks:  React, Node.js, Express
 Databases:   MongoDB, PostgreSQL
@@ -93,19 +89,19 @@ Tools:       Git, Docker, Postman`,
     ],
     beforeAfter: [
       { weak: "Worked on backend development tasks.", strong: "Added two Express.js endpoints with input validation and tests; the team shipped them in the next release.", why: "It names the tool, what was built, and that it shipped." },
-      { weak: "Responsible for fixing bugs.", strong: "Fixed 14 UI bugs in a React dashboard, which brought open bug reports for that page from 20 to 6.", why: "A number and a result turn a duty into proof." },
-      { weak: "Helped improve performance.", strong: "Added Redis caching to a slow report endpoint, cutting its response time from 1.8 s to 0.4 s.", why: "It says what you did, with what, and how much it changed." },
+      { weak: "Responsible for fixing bugs.", strong: "Fixed 14 UI bugs in a React dashboard, which brought open bug reports for that page from 20 to 6.", why: "The arithmetic is clear: 20 - 14 = 6. Use numbers only when your records support them." },
+      { weak: "Helped improve performance.", strong: "Added Redis caching; in a local repeated-request test, response time fell from 1.8 s to 0.4 s.", why: "It says what you did, with what, and how much it changed." },
     ],
     mistakes: [
       "Listing duties (\"responsible for...\") instead of results.",
       "Numbers you cannot explain. An interviewer may ask how you measured them.",
       "Buzzwords with no detail behind them.",
     ],
-    analyzerNote: "Bullets like these are the kind of line the Role Analyzer quotes as proof that you have a skill.",
+    analyzerNote: "The Role Analyzer may quote lines like these to explain its assessment. Resume text is not independent verification of a skill.",
     example: `Software Development Intern, Example Systems Pvt. Ltd.      Jun 2025 - Aug 2025
 - Added two Express.js endpoints with input validation and tests, shipped in the next release.
 - Fixed 14 UI bugs in a React dashboard; open bug reports for that page fell from 20 to 6.
-- Added Redis caching to a slow report endpoint, cutting its response time from 1.8 s to 0.4 s.`,
+- Added Redis caching; in a local repeated-request test, response time fell from 1.8 s to 0.4 s.`,
   },
   {
     id: "projects",
@@ -128,10 +124,10 @@ Tools:       Git, Docker, Postman`,
       "Six small projects instead of two good ones.",
     ],
     analyzerNote: "Project lines are a good place to show a skill. Name the tools in the bullet itself, because the Role Analyzer looks for lines that show a skill being used.",
-    example: `TaskFlow - React, Node.js, Express, MongoDB         Live: taskflow.example.com | Code: github.com/rahulkumar-example/taskflow
+    example: `TaskFlow - React, Node.js, Express, MongoDB         Live: taskflow.example.com | Code: example.com/rahul/code/taskflow
 - Built a task manager with JWT login and per-user tasks; 60 users in a class pilot.
 - Wrote 25 API tests with Jest and Supertest and ran them in GitHub Actions on every push.
-- Added MongoDB indexes on the task list query, which cut the list load time from 900 ms to 120 ms.`,
+- Added MongoDB indexes on the task list query, which cut local test load time from 900 ms to 120 ms.`,
   },
   {
     id: "honors",
@@ -174,13 +170,13 @@ export const basics = [
     id: "bullet-formula",
     title: "The bullet formula",
     paragraphs: [
-      "Write each bullet as: what you did, how much it changed, and how you did it. In short: action + what + how much + how.",
+      "Write what you did, how you did it and the actual result or purpose. A measured result is optional.",
     ],
     steps: [
       "Weak: Worked on search.",
-      "Better: Improved the search page.",
-      "Better still: Cut search page load time from 3 s to 1.2 s.",
-      "Best: Cut search page load time from 3 s to 1.2 s by adding a database index and caching results.",
+      "Facts: You added a database index and compared query plans. You did not record timings.",
+      "Clearer: Added a matching database index to the search query.",
+      "More context: Added a matching index to the search query and checked the query plan on a local fixture.",
     ],
     afterSteps: "If you do not have a real number, say what changed in words. Never invent a number: interviewers ask how you measured it.",
   },
@@ -189,7 +185,7 @@ export const basics = [
     title: "File format and file name",
     paragraphs: [
       "Send a PDF unless the application asks for another format. Some forms ask for Word, so read the instructions.",
-      "Use a PDF with real text, exported from your editor, not a photo or a scan. To test it, open the PDF and try to select a line with your mouse. If you cannot select it, software cannot read it either. The PrepStack Role Analyzer also fails on scanned PDFs.",
+      "Use a PDF with real text, exported from your editor, not a photo or a scan. To test it, open the PDF and try to select a line with your mouse. Selectable text is an initial check, not proof of correct extraction. Also copy text into a plain editor and inspect its order. Some systems can use OCR to read scans; the PrepStack Role Analyzer currently needs extractable PDF text.",
       "Name the file Firstname_Lastname_Resume.pdf, so the recruiter can find it among many files.",
     ],
   },
@@ -200,7 +196,7 @@ export const basics = [
       "ATS means applicant tracking system: software that companies use to collect, store and search applications. It usually pulls the text out of your file so recruiters can search it.",
       "There is no single ATS and no single rule. Different companies use different software, and some recruiters read resumes themselves. How often software alone rejects a resume depends on the company, and we cannot say.",
       "So do not chase tricks such as hidden keyword text. Do the plain things: a simple one-column layout, standard section names (Education, Experience, Projects, Skills), real text instead of images, and words from the job description only where they are true for you.",
-      "The Role Analyzer on PrepStack is not an ATS. It compares your resume with one job description and shows which requirements it found proof for.",
+      "The Role Analyzer on PrepStack is not an ATS. It compares your resume with one job description and shows the resume text it used to support its assessment. It does not independently verify your skills.",
     ],
   },
   {
@@ -208,7 +204,7 @@ export const basics = [
     title: "Projects, links and profiles",
     paragraphs: [
       "Write the link as visible text (github.com/yourname/project), so it still shows on a printed copy, and make it clickable too.",
-      "Pin your 3 to 6 best repositories on GitHub. Each one needs a README with what it does, a screenshot, and how to run it.",
+      "Pin the repositories most relevant to the job. Explain what each does and how to run it; add a screenshot when it helps.",
       "Keep your LinkedIn job titles and dates the same as your resume. A mismatch makes a reader wonder which one is right.",
     ],
   },
@@ -219,43 +215,23 @@ export const roleVariants = [
   { role: "Backend", skills: "Group by language, framework, database and tools. Name the database and the auth method.", projects: "Show an API with login, a database, tests, and one result about speed or reliability. Link the repo with API docs." },
   { role: "Frontend", skills: "Show your framework, state handling, and tools for styling and testing.", projects: "Live links matter most. Mention responsive design, accessibility and page speed if you worked on them. Add screenshots to the README." },
   { role: "Data", skills: "Show Python libraries, SQL, and the tools you use to show results.", projects: "State the question, the data, what you did to clean it, and the result. Put notebooks on GitHub with short explanations." },
+  { role: "Full-stack", skills: "Name the frontend, API and database tools you actually used.", projects: "Explain one complete user flow, its API contract, ownership checks and failure states. Be clear which parts you built." },
+  { role: "Java / Spring Boot", skills: "Show Java, Spring Boot, SQL and the testing tools you used.", projects: "Explain an endpoint, validation, transaction boundary and one failure test. Do not list a framework feature you cannot explain." },
+  { role: "Data engineering", skills: "List SQL, a programming language and the data tools you used.", projects: "Describe the source, transformation and destination. Explain duplicate records, failed runs and data checks. Use safe sample data." },
+  { role: "AI application development", skills: "Name the application stack and model/API tools you used. Separate using an API from training a model.", projects: "Explain the user problem, evaluation examples, failure handling, privacy and provider cost limits. Do not claim an accuracy number without a defined test." },
+  { role: "DevOps", skills: "List the operating system, delivery and monitoring tools you actually used.", projects: "Show a reproducible build or deployment workflow, checks that stop a failed release and a recovery procedure. Never put credentials in a public repository." },
 ];
 
-export const exampleResume = `RAHUL KUMAR
-rahul.kumar@example.com | +91 98765 43210 | Bengaluru
-linkedin.com/in/rahulkumar-example | github.com/rahulkumar-example
-
-EDUCATION
-B.Tech, Computer Science and Engineering, Example Institute of Technology   2022 - 2026 (expected)
-CGPA 8.6 / 10. Coursework: Data Structures and Algorithms, Operating Systems, DBMS, Computer Networks
-
-SKILLS
-Languages: Java, Python, JavaScript    Frameworks: React, Node.js, Express
-Databases: MongoDB, PostgreSQL         Tools: Git, Docker, Postman
-
-EXPERIENCE
-Software Development Intern, Example Systems Pvt. Ltd.                    Jun 2025 - Aug 2025
-- Added two Express.js endpoints with input validation and tests, shipped in the next release.
-- Fixed 14 UI bugs in a React dashboard; open bug reports for that page fell from 20 to 6.
-- Added Redis caching to a slow report endpoint, cutting its response time from 1.8 s to 0.4 s.
-
-PROJECTS
-TaskFlow - React, Node.js, Express, MongoDB     taskflow.example.com | github.com/rahulkumar-example/taskflow
-- Built a task manager with JWT login and per-user tasks; 60 users in a class pilot.
-- Wrote 25 API tests with Jest and Supertest and ran them in GitHub Actions on every push.
-- Added MongoDB indexes on the task list query, cutting its load time from 900 ms to 120 ms.
-
-CampusBus - React, Socket.IO, Node.js     github.com/rahulkumar-example/campusbus
-- Built a bus-timing app in a 24-hour hackathon with a team of 4; finished in the top 5 of 30 teams.
-
-ACHIEVEMENTS
-- LeetCode: 220 problems solved, including Medium and Hard
-- Open source: 2 merged pull requests to a documentation project`;
+// Preserve the Rahul export for existing callers; avoid a second divergent resume.
+const rahul = resumeExamples.find(example => example.id === 'rahul-fresher');
+export const exampleResume = [rahul.name, rahul.contact, ...rahul.sections.flatMap(section => [
+  '', section.title.toUpperCase(), ...section.lines,
+])].join('\n');
 
 export const goodHabits = [
   "Keep it to one page unless you have a real reason for a second.",
   "Use a simple single-column layout with clear headings such as Education, Skills, Experience and Projects.",
-  "Use a plain font (Arial, Calibri, Roboto) at 10 to 11 pt.",
+  "Use a readable font and size. Check the PDF at normal zoom and in print; do not shrink it just to fit one page.",
   "Write 2 to 4 bullets per role or project, focused on what you did and what changed.",
   "Reuse words from the job description where they are true for you.",
   "Export a PDF with real, selectable text.",
@@ -263,7 +239,7 @@ export const goodHabits = [
 
 export const commonProblems = [
   "A photo, age, marital status or full street address.",
-  "Several columns, tables, or skill bars that readers and software can misread.",
+  "Complex columns, skill bars or layouts whose exported text has the wrong reading order.",
   "Starting bullets with \"I\", \"we\" or \"my\" instead of a verb.",
   "Listing tools you could not explain in an interview.",
   "Typing mistakes, broken links, or lines that do not line up.",
@@ -271,32 +247,32 @@ export const commonProblems = [
 
 export const tools = [
   { name: "Overleaf (LaTeX templates)", desc: "An online LaTeX editor with resume templates. You edit the source and export a PDF.", url: "https://www.overleaf.com/gallery/tagged/cv" },
-  { name: "FlowCV", desc: "An online resume builder that exports a PDF. Check the exported PDF yourself.", url: "https://flowcv.io" },
+  { name: "FlowCV", desc: "An online resume builder that exports a PDF. Check the exported PDF yourself.", url: "https://flowcv.com/" },
 ];
 
 // The one-page checklist (shown as a PDF download).
 export const checklist = [
   { group: "Content", items: [
-    "Name, email, phone, city, LinkedIn and GitHub are at the top.",
-    "Degree, college and graduation year are clear. CGPA has its scale.",
+    "Bullets name my contribution, method and result or purpose.",
+    "Numbers are real; I distinguish my contribution from the team’s.",
     "Skills are grouped, and I can explain every one in an interview.",
-    "Each bullet says what I did and what changed.",
-    "I have 2 or 3 projects I can talk about for 10 minutes.",
-    "Every number on the page is real and I know how I got it.",
+    "Contact details are clear; included profile links are relevant.",
+    "Education dates are clear; any CGPA includes its scale.",
+    "My relevant projects or work have details I can explain.",
   ] },
   { group: "Format", items: [
     "One page, unless I have a real reason for a second.",
     "Simple single-column layout, with standard headings.",
-    "A plain font at 10 to 11 pt.",
-    "No photo, age, marital status or street address.",
-    "No skill rating bars, tables or text inside images.",
+    "Readable font size and spacing at normal zoom.",
+    "Personal details follow the application’s requirements.",
+    "No skill bars or hidden keywords; exported text follows reading order.",
   ] },
   { group: "Before I send", items: [
     "Every link opens in a private browser window.",
-    "I can select the text in the PDF with my mouse.",
-    "The file is named Firstname_Lastname_Resume.pdf.",
+    "Exported text is readable and copies in the right order.",
+    "File name and format follow the application instructions.",
     "Words from the job description are in my resume only where they are true.",
-    "Someone else has read it and I fixed what they found.",
-    "I checked it against the job with the Role Analyzer.",
+    "I reread it carefully; I considered outside feedback if available.",
+    "I checked spelling and can explain my claims in an interview.",
   ] },
 ];

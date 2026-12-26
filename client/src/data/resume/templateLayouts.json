@@ -1,0 +1,5 @@
+{
+  "classic": { "font": "Times-Roman", "boldFont": "Times-Bold", "wordFont": "Times New Roman", "bodySize": 11.5, "nameSize": 27, "headingSize": 12, "centerHeader": true, "uppercaseHeadings": false, "ruleWidth": 0.6 },
+  "engineering": { "font": "Helvetica", "boldFont": "Helvetica-Bold", "wordFont": "Arial", "bodySize": 11, "nameSize": 27, "headingSize": 11.5, "centerHeader": false, "uppercaseHeadings": true, "ruleWidth": 1 },
+  "professional": { "font": "Helvetica", "boldFont": "Helvetica-Bold", "wordFont": "Arial", "bodySize": 11, "nameSize": 27, "headingSize": 12, "centerHeader": true, "uppercaseHeadings": false, "ruleWidth": 0.5 }
+}

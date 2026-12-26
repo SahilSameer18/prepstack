@@ -1,5 +1,13 @@
 # PrepStack project status
 
+## Phase 7.1 Resume handbook — 26 December 2026
+
+Implemented locally for 0–4 YOE: eight focused destinations, four full fictional examples, twelve highlighted-line explanations, twelve engineering-work areas, three original editable template families, local bullet worksheet/exercises and the 17-item checklist/PDF. The owner authorised Taste-led refinement after rejecting the initial presentation; the actual PDFs and screen layouts were corrected. [Checks and limits](TESTING.md#phase-71-resume-handbook--26-december-2026).
+
+Existing teaching IDs, 13 weak/strong pairs, six legacy anchors, Rahul example, protected `/resume`, navbar and global animations remain. Analyzer is optional. No personal persistence, AI call, new package, server/planner change or Knowledge refresh. The owner's private resumes were read for presentation reference and were not copied into public assets. Local implementation/self-checks are complete; independent content review, learner feedback, latest-look acceptance and live publication remain separate. Next: 7.2, with its storage decision still pending.
+
+The 7.0 section below is historical preparation, superseded by this checkpoint.
+
 ## Phase 7.0 Resume research and screens — 26 December 2026
 
 Research update: [outcome findings and resource limits](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#outcome-research-and-owner-resources--phase-70-addendum) are recorded. Three remaining implementation subphases: 7.1 Resume, 7.2 Behavioral/project defense, 7.3 integration. The 0–4 YOE scope and pending UI approval remain; no application changes or new effectiveness claims.

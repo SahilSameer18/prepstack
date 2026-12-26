@@ -1,10 +1,12 @@
 # PrepStack — Role Analyzer & Career Tools Research Companion
 
+**Phase 7.1 implemented locally:** [Resume checkpoint](../../docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-71-checkpoint--implemented-locally). Four examples, three original editable template families, eight focused views and local writing/checklist tools for 0–4 YOE. Access/progress remain intact; no mandatory AI or personal persistence. [Focused verification](../../TESTING.md#phase-71-resume-handbook--26-december-2026). Older preparation-only statements are historical. Next: 7.2, then 7.3; Analyzer remains 10A.
+
 **Phase 7 evidence update:** [Resume outcome research/resources](../../docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#outcome-research-and-owner-resources--phase-70-addendum) guide clear, honest writing for 0–4 YOE. No named-template advantage, ATS score or PrepStack hiring uplift is established. The three remaining subphases are 7.1 Resume, 7.2 Behavioral/project defense and 7.3 integration; this does not change Phase 10A Analyzer scope or approve persistence/coding.
 
 ## Phase 7 preparation checkpoint — 26 December 2026
 
-Phase 7.0 research/current-Resume inspection and six desktop/mobile proposals are prepared in the [Resume refinement](../../docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-70-checkpoint--research-and-ui-proposals-complete). Owner confirmed **0–4 software YOE**, exactly four full examples, **3–4 YOE guidance only**, and Story Bank storage decision deferred to 7.2. Career has four slices, 7.0–7.3; UI approval precedes 7.1 coding. This adds no Analyzer implementation, fact-bank persistence or mandatory cross-module workflow. The Phase 10A research below retains its separate dependencies and evaluation requirements.
+Phase 7.0 research/current-Resume inspection and six desktop/mobile proposals are prepared in the [Resume refinement](../../docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-70-checkpoint--research-and-ui-proposals-complete). Owner confirmed **0–4 software YOE**, exactly four full examples, **3–4 YOE guidance only**, and Story Bank storage decision deferred to 7.2. Career has four slices, 7.0–7.3; The owner subsequently authorised 7.1 and Taste-led refinement; see the current checkpoint. This adds no Analyzer implementation, fact-bank persistence or mandatory cross-module workflow. The Phase 10A research below retains its separate dependencies and evaluation requirements.
 
 ## Current execution and refinement boundary
 

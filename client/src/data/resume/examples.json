@@ -1,0 +1,72 @@
+[
+  {
+    "id": "rahul-fresher", "name": "Rahul Kumar", "title": "Fresher with an internship", "stage": "0-1", "roles": ["intern", "backend", "full-stack"], "experience": "0 YOE", "template": "classic", "reviewDate": "2026-12-26",
+    "contact": "rahul.kumar@example.com | [phone] | Bengaluru | example.com/rahul",
+    "intro": "An internship and two projects give Rahul work he can explain. Education leads because he is applying as a graduate.",
+    "sections": [
+      {"title": "Education", "lines": ["B.Tech, Computer Science and Engineering, Example Institute of Technology | 2022 - 2026", "CGPA: 8.6 / 10. Coursework: Data Structures and Algorithms, Operating Systems, DBMS, Computer Networks"]},
+      {"title": "Skills", "lines": ["Languages: Java, Python, JavaScript", "Frameworks: React, Node.js, Express | Databases: MongoDB, PostgreSQL", "Tools: Git, Docker, Postman"]},
+      {"title": "Experience", "lines": ["Software Development Intern, Example Systems Pvt. Ltd. | Jun 2025 - Aug 2025", "- Added two Express.js endpoints with input validation and tests; the team shipped them in the next release.", "- Fixed 14 UI bugs in a React dashboard; open bug reports for that page fell from 20 to 6.", "- Added Redis caching to a report endpoint; in a local repeated-request test, response time fell from 1.8 s to 0.4 s."]},
+      {"title": "Projects", "lines": ["TaskFlow | React, Node.js, Express, MongoDB | taskflow.example.com", "- Built a task manager with JWT login and per-user tasks; 60 classmates tried it in a class pilot.", "- Wrote 25 API tests with Jest and Supertest and ran them in GitHub Actions on each push.", "- Added a MongoDB index; in a local task-list test, load time fell from 900 ms to 120 ms.", "CampusBus | React, Socket.IO, Node.js", "- Built a bus-timing app in a 24-hour hackathon with a team of 4; finished in the top 5 of 30 teams."]},
+      {"title": "Achievements", "lines": ["LeetCode: 220 problems solved, including Medium and Hard.", "Open source: 2 merged pull requests to a documentation project."]}
+    ],
+    "annotations": [
+      {"title": "Education belongs near the top", "why": "The degree and graduation year explain Rahul's graduate status. The scale makes his CGPA clear.", "evidence": "Degree record and transcript. Only include courses actually taken.", "question": "Which course idea did you use in TaskFlow?"},
+      {"title": "Separate your work from the team's release", "why": "The endpoint bullet names Rahul's contribution without claiming he delivered the whole release.", "evidence": "Endpoint changes, test cases and release notes. The bug arithmetic is 20 - 14 = 6.", "question": "What invalid input did your endpoint reject?"},
+      {"title": "Keep local results local", "why": "The timings describe local tests, not production impact. Faster repeated requests do not prove faster first requests.", "evidence": "A repeatable fixture, request counts, timing method and cache state. Every sample number here is fictional.", "question": "What happens when cached data becomes old?"}
+    ],
+    "mistake": "Do not copy Rahul's numbers or tools. Keep only details supported by your own work."
+  },
+  {
+    "id": "aarav-student", "name": "Aarav Shah", "title": "Student without an internship", "stage": "student", "roles": ["intern", "frontend", "full-stack"], "experience": "Student", "template": "classic", "reviewDate": "2026-12-26",
+    "contact": "aarav@example.com | [phone] | Pune | example.com/aarav",
+    "intro": "A BCA student can use coursework and personal projects. An invented internship would weaken the application.",
+    "sections": [
+      {"title": "Education", "lines": ["Bachelor of Computer Applications, Sample College | 2024 - 2027 (expected)", "Coursework: Programming, Data Structures, DBMS, Web Development"]},
+      {"title": "Projects", "lines": ["Campus Resources Portal | React, Node.js, PostgreSQL | example.com/aarav/portal", "- Built a coursework app for organising subject notes and notices.", "- Added teacher and student roles; checked permissions on the server before changing a notice.", "- Wrote integration tests for missing login, wrong role and invalid notice data.", "- Documented local setup and the sample database so classmates can run it.", "Task Tracker | JavaScript, HTML, CSS | example.com/aarav/tasks", "- Built a browser task list with filters for pending and completed work.", "- Added labelled inputs, keyboard controls and a layout that works on narrow screens.", "- Used browser storage to keep tasks between visits; documented that clearing storage removes them."]},
+      {"title": "Skills", "lines": ["Languages: JavaScript, SQL | Web: HTML, CSS, React, Node.js", "Database: PostgreSQL | Tools: Git, browser developer tools"]},
+      {"title": "Activities", "lines": ["Helped classmates reproduce a portal setup issue and added the fix to its README."]}
+    ],
+    "annotations": [
+      {"title": "Projects can lead without an internship", "why": "Two explained projects are useful material. An empty Experience section is unnecessary.", "evidence": "Your project history and setup instructions. A tutorial starting point should be credited.", "question": "Which part did you add yourself?"},
+      {"title": "Name the access rule", "why": "Server-side checks describe actual engineering work more clearly than 'secure app'.",
+       "evidence": "Permission middleware and tests for a logged-in user with the wrong role.", "question": "Why is hiding the edit button not enough?"},
+      {"title": "A limitation is honest detail", "why": "The storage line explains what the task tracker does and what it cannot guarantee.", "evidence": "Try saving a task, refreshing and clearing the browser's site data.", "question": "Would tasks appear on another device? Why?"}
+    ],
+    "mistake": "Do not invent users, revenue or internship experience to fill space. Explain a small working project clearly."
+  },
+  {
+    "id": "meera-backend", "name": "Meera Iyer", "title": "Backend developer", "stage": "1-3", "roles": ["backend", "full-stack"], "experience": "2.5 YOE", "template": "engineering", "reviewDate": "2026-12-26",
+    "contact": "meera@example.com | [phone] | Hyderabad | example.com/meera",
+    "intro": "Professional work leads. This fictional timeline is July 2024 to December 2026: 30 months, or 2.5 years at month-level precision.",
+    "sections": [
+      {"title": "Experience", "lines": ["Backend Developer, Sample Commerce | Jul 2024 - Dec 2026", "- Implemented order APIs in Java and Spring Boot with request validation and integration tests.", "- Added a database uniqueness rule and transaction handling to prevent duplicate order creation on retries.", "- Investigated slow order-list queries with query plans; added a matching PostgreSQL index and documented the write-cost trade-off.", "- Added structured request logs without payment details and wrote a recovery checklist for failed order updates.", "- Delivered these backend changes with frontend and QA colleagues; reviewed API contracts before release."]},
+      {"title": "Projects", "lines": ["Booking Service | Java, Spring Boot, PostgreSQL | example.com/meera/booking", "- Built a personal seat-booking API with database constraints to reject duplicate reservations.", "- Wrote concurrent-request tests and documented what happens when one request loses the race.", "- Added a Docker-based local setup and sample requests; this is a local demonstration, not a production service."]},
+      {"title": "Skills", "lines": ["Languages: Java, SQL | Frameworks: Spring Boot, JUnit", "Database: PostgreSQL | Tools: Git, Docker, Maven"]},
+      {"title": "Education", "lines": ["B.Tech, Computer Science, Sample Engineering College | 2020 - 2024"]}
+    ],
+    "annotations": [
+      {"title": "Experience leads", "why": "The recent role is more relevant than a long college section. Dates support the stated experience.", "evidence": "Employment dates and a clear account of your responsibilities.", "question": "Which part of an order request did you own?"},
+      {"title": "Explain the failure you handled", "why": "Retries and duplicate orders give the reader a concrete problem, method and purpose without invented savings.", "evidence": "The constraint, transaction boundary and tests that replay the same request.", "question": "What does the client receive after a duplicate request?"},
+      {"title": "Explain trade-offs", "why": "An index can help reads while adding write/storage cost. The bullet claims investigation, not an unmeasured speedup.", "evidence": "Before/after query plans on the same data and workload, if you claim an improvement.", "question": "Why did you choose that column order?"}
+    ],
+    "mistake": "Do not turn participating in delivery into owning the entire platform, or a local demo into production-scale experience."
+  },
+  {
+    "id": "riya-frontend", "name": "Riya Verma", "title": "Frontend / full-stack developer", "stage": "1-3", "roles": ["frontend", "full-stack"], "experience": "2 YOE", "template": "professional", "reviewDate": "2026-12-26",
+    "contact": "riya@example.com | [phone] | Bengaluru | example.com/riya",
+    "intro": "Describe shipped features, access needs and collaboration. January 2025 to December 2026 covers 24 months, or 2 years at month-level precision.",
+    "sections": [
+      {"title": "Experience", "lines": ["Software Developer, Example Workspace | Jan 2025 - Dec 2026", "- Built a React account-settings flow with validation and clear loading, success and error states.", "- Added keyboard navigation and focus restoration to the settings dialog; checked it with keyboard-only journeys.", "- Prevented older search responses from replacing newer results by cancelling stale requests.", "- Agreed API response and error formats with backend colleagues and added integration tests for failed updates.", "- Documented a release checklist for the settings flow, including narrow screens and empty states."]},
+      {"title": "Projects", "lines": ["StudyBoard | React, Node.js, PostgreSQL | example.com/riya/studyboard", "- Built a personal study-board app with per-user subjects and deadlines.", "- Added server-side ownership checks before reading or changing a board.", "- Wrote tests for another user's board and documented local setup with sample data."]},
+      {"title": "Skills", "lines": ["Languages: JavaScript, TypeScript, SQL | Web: React, HTML, CSS, Node.js", "Database: PostgreSQL | Tools: Git, browser developer tools"]},
+      {"title": "Education", "lines": ["Bachelor of Computer Applications, Example College | 2021 - 2024"]}
+    ],
+    "annotations": [
+      {"title": "Show complete user journeys", "why": "Loading and error handling explain usable work more clearly than 'built a beautiful UI'.", "evidence": "The shipped feature, failure cases and tests. Do not claim a conversion improvement without data.", "question": "What can the user do after an update fails?"},
+      {"title": "Name the race condition", "why": "The search bullet explains the wrong behavior and how Riya prevented it.", "evidence": "A test where an older request finishes after a newer request.", "question": "What happens if cancellation arrives too late?"},
+      {"title": "Keep team boundaries clear", "why": "Agreeing an API contract is a meaningful contribution without claiming the entire backend.", "evidence": "Contract notes and error-handling tests you contributed.", "question": "Which failure response changed the frontend design?"}
+    ],
+    "mistake": "A keyboard check is not a full accessibility certification. Describe what you actually tested."
+  }
+]

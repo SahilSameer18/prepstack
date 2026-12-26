@@ -46,7 +46,7 @@ const ResumeChecklistPDF = ({ origin }) => (
       ))}
 
       <Text style={s.note}>
-        Check your resume against a real job description with the Role Analyzer at <Link style={s.link} src={`${origin}/analyzer`}>{origin.replace(/^https?:\/\//, "")}/analyzer</Link>. The full guide, with weak and strong examples for every section, is at <Link style={s.link} src={`${origin}/resume`}>{origin.replace(/^https?:\/\//, "")}/resume</Link>.
+        Optional: compare your resume with a job description using the Role Analyzer at <Link style={s.link} src={`${origin}/analyzer`}>{origin.replace(/^https?:\/\//, "")}/analyzer</Link>. Review its suggestions yourself. Examples and templates: <Link style={s.link} src={`${origin}/resume`}>{origin.replace(/^https?:\/\//, "")}/resume</Link>.
       </Text>
 
       <Text style={s.foot} fixed>PrepStack gives advice only. It cannot promise an interview or a job.</Text>

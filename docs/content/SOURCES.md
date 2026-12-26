@@ -1,5 +1,11 @@
 # Sources
 
+## Resume Guide Phase 7.1 authoring — 26 December 2026
+
+[RG70-01–21 and access limits](../refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#18-research-ledger-and-decisions) guide original teaching content and optional external resources. Existing five basic/six section IDs, 13 comparison pairs and useful Rahul content remain; absolute parsing/Analyzer statements were corrected. Four complete examples, twelve exact-line explanations, twelve engineering-work areas and four exercises are original fictional teaching material, not verified hiring outcomes or company questions. Metrics are labelled assumptions; bug arithmetic is 20 − 14 = 6 and experienced-example month counts are checked explicitly.
+
+Three original MIT-licensed template families are generated from versioned content/layout sources; no third-party template was copied. The owner's two private resumes informed visual hierarchy only and were not copied into public examples/downloads. [Executed checks](../../TESTING.md#phase-71-resume-handbook--26-december-2026) distinguish self-review, actual document export/compilation and browser observations from pending independent/learner review. No new Knowledge source, ingestion or embedding work.
+
 ## Resume Guide Phase 7.0 sources — 26 December 2026
 
 **Outcome-research addendum:** [RG70-16–21 and resource limits](../refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#outcome-research-and-owner-resources--phase-70-addendum) record Jake's and Pragmatic Engineer's templates, the randomized writing-assistance experiment (8% relative hiring increase in its marketplace), the study-specific recruiter result, and interviewing.io's survey/individual case. MIT's explanation is not independent replication. No template superiority or PrepStack hiring uplift is established. TIH, the Docs/Word adaptation and community wiki have explicit review limits. No third-party assets copied; existing original-template scope remains.

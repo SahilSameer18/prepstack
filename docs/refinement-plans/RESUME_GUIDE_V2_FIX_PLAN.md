@@ -1,6 +1,20 @@
 # PrepStack — Resume Guide v2 corrective plan
 
+## Phase 7.1 checkpoint — implemented locally
+
+**26 December 2026; implementation baseline `dbf4cc4`.** The owner authorised 7.1 and then allowed Taste-led refinement beyond the six concept pictures. Initial PDFs/UI were rejected; those exports and screen compositions were corrected. Current work is implemented locally, not a claim of independent review, learner validation, owner acceptance of the final look or live deployment. [Verification](../../TESTING.md#phase-71-resume-handbook--26-december-2026).
+
+Delivered: eight destinations; preserved five basic/six section IDs and 13 before/after pairs; four full fictional resumes and twelve exact-line explanations; 3–4 YOE guidance only; twelve engineering-work areas; four fact-based exercises and an editable, local bullet worksheet; three original templates with DOCX/LaTeX/Markdown and filled PDFs; 17 interactive/PDF checks. Old six anchors, Rahul, protected access, navbar, global animations and optional Analyzer remain. Private owner resumes informed presentation only; no personal details were published.
+
+Design: quiet navigation, deliberate type/spacing, document surfaces and one highlighted-line explanation at a time. Mobile explanations show the relevant quote and an explicit clean-resume action. Template selection, editing format and downloads have separate jobs. Paper/draft previews are intentional document objects inside the existing light/dark themes. No marketing imagery, new theme, dependency or unrelated redesign was added.
+
+Sources remain RG70-01–21 and their documented limits. New teaching text was self-reviewed against that guidance; no template/hiring/ATS guarantee is made. All example identities/metrics are labelled assumptions. Four PDF examples extract in authored section order; template editing and compilation checks are in TESTING.md. Format fidelity must be checked again after user edits; Word, browser PDF and TeX rendering are not claimed pixel-identical.
+
+**Status dimensions:** technical implementation and focused checks complete locally; content self-review complete with independent review pending; browser visual/keyboard checks recorded with learner/physical-device feedback pending; production code enabled locally with owner deployment/live verification pending. No server, auth policy, account data, My Plan or Knowledge corpus/embedding change. No Story Bank persistence. Remaining subphases: 7.2 and 7.3.
+
 ## Phase 7.0 checkpoint — research and UI proposals complete
+
+**Historical preparation; superseded by the 7.1 checkpoint above.**
 
 **26 December 2026; baseline `d76610e`.** Owner authorised research, existing-guide inspection, docs and multiple screen proposals before application coding. Audience: **CSE/BCA students, switchers and software developers with 0–4 YOE**. Keep exactly **four complete examples**; add **3–4 YOE guidance only**, not a fifth resume. Story Bank storage is unapproved until Phase 7.2. Preserve current access, IDs/content, navbar and animations; Analyzer stays optional.
 
@@ -13,7 +27,7 @@ Documentation consolidation approved by the owner, 25 December 2026. Product imp
 
 Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
 
-**Implementation:** Phase 7 | **Status:** 7.0 research/screens complete; 7.1 coding awaits UI approval | **Audited revision:** ff3468552bb18aa31af689c638e8be3ad1c1fdd5
+**Implementation:** Phase 7 | **Status:** 7.1 implemented locally; final visual acceptance/live verification separate | **Audited revision:** ff3468552bb18aa31af689c638e8be3ad1c1fdd5
 
 ## 1. Purpose and scope
 Transform the static guide into a free, standalone Software Engineering Resume Handbook and Practical Toolkit. Teach users to identify, demonstrate and communicate real engineering abilities. Prioritize the editable template library and complete resume examples separated by years of experience (YOE), as explicitly approved by the product owner. No mandatory AI, resume upload or My Plan integration. Preserve the current protected Resume Guide route in this consolidation; public access is a separate proposed policy change requiring approval, not an implicit requirement. Preserve the original 16-phase roadmap. Role Analyzer remains the job-specific analysis tool in Phase 10A.
@@ -83,7 +97,7 @@ Phase 7.0 is completed preparation. The **three remaining implementation subphas
 2. **7.2 — Help learners explain their work.** Improve behavioral and project-defense practice with clear examples and relevant follow-ups. Preserve the existing 50 question IDs and review additions for duplication. Decide Story Bank storage with the owner before adding personal persistence. No paid AI requirement.
 3. **7.3 — Check the experience and prepare release.** Verify actual template editing/export, PDF text and reading order, protected access, old links, mobile, keyboard and preserved functionality. Update sources/docs. Record technical completion, content review, learner validation and publication separately; deployment stays with the owner.
 
-The existing numbering and scope below remain intact. Documentation approval does not approve application coding; the proposed UI still awaits owner approval.
+The existing numbering and scope remain intact. The owner subsequently authorised 7.1 coding and Taste-led refinement; the current checkpoint supersedes the old preparation gate.
 
 | Subphase | Complete scope | Exit |
 |---|---|---|
@@ -229,4 +243,4 @@ Generated **layout concepts**, not implemented screenshots, reviewed resumes or 
 
 Story Bank persistence is **unapproved until 7.2**, per owner reply. No story collection/account field or resume archive now. Behavioral/project defense remains 7.2; Analyzer scoring/report changes remain 10A. No Knowledge regeneration, seed or embedding needed for this planning work.
 
-**7.1 entry:** owner approves UI with written corrections; recheck working tree and preserve IDs/access/anchors/PDF/useful content; implement Resume only. Verify exact claims, fictional timelines and numbers during authoring. Use focused content/helper/format/mobile/keyboard/privacy checks, then justified integration checks; do not repeat full suites after small edits. Separate independent review and deployment from technical results, and leave commit/push/deployment to the owner.
+**Historical 7.1 entry (now authorised):** owner approves UI with written corrections; recheck working tree and preserve IDs/access/anchors/PDF/useful content; implement Resume only. Verify exact claims, fictional timelines and numbers during authoring. Use focused content/helper/format/mobile/keyboard/privacy checks, then justified integration checks; do not repeat full suites after small edits. Separate independent review and deployment from technical results, and leave commit/push/deployment to the owner.
