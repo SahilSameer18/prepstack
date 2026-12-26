@@ -3,6 +3,10 @@
 // to write real per-page HTML, so the two can never disagree.
 
 import SECTIONS from './content.js';
+import roadmapCatalog from '../data/roadmapDirectory.json' with { type: 'json' };
+import thinking from '../data/dsaThinkingCatalog.json' with { type: 'json' };
+import linearManifest from '../pages/dsaThinking/content/linear/manifest.json' with { type: 'json' };
+import advancedManifest from '../pages/dsaThinking/content/advanced/manifest.json' with { type: 'json' };
 
 const nodeEnv = globalThis.process?.env || {};
 const viteEnv = (typeof import.meta !== 'undefined' && import.meta.env) || {};
@@ -43,6 +47,21 @@ const ROADMAPS = [
   { slug: 'java-spring', name: 'Java & Spring Boot', description: 'A free Java and Spring Boot roadmap: Java basics, collections, concurrency, Maven, Spring Boot, REST APIs, databases, security and Docker.', intro: 'Java, Spring Boot, REST APIs, databases, security and Docker, step by step.' },
   { slug: 'dsa', name: 'DSA & Problem Solving', description: 'A free DSA roadmap: Big O, arrays, hash tables, trees, graphs, greedy methods and dynamic programming in order, with practice from curated DSA sheets.', intro: 'Big O, arrays, trees, graphs and dynamic programming in a sensible order, with practice from your DSA sheets.' },
 ];
+// Keep existing metadata while making newly approved paths discoverable too.
+for (const path of roadmapCatalog) {
+  if (ROADMAPS.some(item => item.slug === path.slug)) continue;
+  ROADMAPS.push({
+    slug: path.slug,
+    name: path.title,
+    description: `Explore the ${path.title} roadmap. Follow ordered topics, trusted reading, practical exercises and projects at your own pace.`,
+    intro: path.desc,
+  });
+}
+
+const thinkingDescription = title => title.length > 45
+  ? `${title}. Recognize conditions, trace examples and practise with clear self-checks for interview preparation.`
+  : `${title}. Compare approaches, trace worked examples and practise with clear self-checks for interview preparation.`;
+const fitTitle = title => title.length <= 60 ? title : `${title.slice(0, 47).trimEnd()} | PrepStack`;
 
 // ───────────────────────── page table ─────────────────────────
 const link = (path, label) => ({ path, label });
@@ -58,6 +77,24 @@ const SECTION_PAGES = NOTES.flatMap((n) => (SECTIONS[n.slug] || []).map((s, i, l
 })));
 
 const pages = [
+  {
+    path: '/dsa/thinking', kind: 'index', priority: 0.8, changefreq: 'monthly', parent: { name: 'DSA', path: '/dsa' },
+    title: 'DSA Thinking: Recognize Patterns and Solve Problems',
+    description: 'Learn how to read DSA problems, recognize useful patterns, explain why an approach works and practise your reasoning with worked examples and self-checks.',
+    h1: 'Learn how to approach DSA problems',
+    intro: ['Choose a topic, compare approaches and practise reasoning before looking at a solution.'],
+    links: thinking.patterns.map(pattern => link(`/dsa/thinking/${pattern.id}`, pattern.title)),
+  },
+  ...thinking.patterns.map(pattern => ({
+    path: `/dsa/thinking/${pattern.id}`, kind: 'detail', priority: 0.7, changefreq: 'monthly', parent: { name: 'DSA Thinking', path: '/dsa/thinking' },
+    title: fitTitle(`${pattern.title} | PrepStack`), description: thinkingDescription(pattern.title),
+    h1: pattern.title, intro: [thinkingDescription(pattern.title)],
+    links: [link('/dsa/thinking', 'All DSA thinking guides'), link('/dsa/practice', 'Mixed practice')],
+  })),
+  ...['/dsa/practice', ...[...linearManifest, ...advancedManifest].flatMap(entry => entry.taskIds.map(id => `/dsa/practice/${id}`))].map(path => ({
+    path, kind: 'static', noindex: true, title: 'DSA Reasoning Practice | PrepStack', description: 'Practise explaining an approach, testing its assumptions and comparing your reasoning. Answers are not saved or automatically graded.',
+    h1: 'DSA reasoning practice', intro: ['Give your own reasoning first, then compare and check your work.'], links: [link('/dsa/thinking', 'DSA Thinking')],
+  })),
   {
     path: '/my-plan', kind: 'static', priority: 0.9, changefreq: 'monthly', parent: HOME,
     title: 'My Plan: Free Interview Study Plan Builder | PrepStack',
@@ -111,7 +148,7 @@ const pages = [
   },
   ...ROADMAPS.map((r) => ({
     path: `/roadmaps/${r.slug}`, kind: 'detail', priority: 0.8, changefreq: 'monthly', parent: { name: 'Roadmaps', path: '/roadmaps' },
-    title: `${r.name} Roadmap: Step-by-Step Learning Path`, description: r.description, h1: `${r.name} Roadmap`, intro: [r.intro],
+    title: fitTitle(`${r.name} Roadmap: Step-by-Step Learning Path`), description: r.description, h1: `${r.name} Roadmap`, intro: [r.intro],
     links: ROADMAPS.filter((o) => o.slug !== r.slug).map((o) => link(`/roadmaps/${o.slug}`, `${o.name} roadmap`)),
   })),
   {

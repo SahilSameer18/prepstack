@@ -1,5 +1,7 @@
 # Instructions for AI agents working on PrepStack
 
+**Owner publication decision — 26 December 2026:** the owner explicitly reviewed and approved all implemented content and requested production readiness. DSA Thinking and all 16 roadmap readers now belong in the production build. Do not reinstate their old DEV-only gates from historical plans. Keep independent-review status honest; approval is not independent review or proof of live deployment. The owner handles GitHub/Vercel/Render deployment. No new hosting or paid API is authorised by release preparation. [Current execution](BUILD_CHECKLIST.md#current-execution) remains authoritative.
+
 0. **Starting fresh or switching agents?** Read `docs/HANDOFF.md` first (also in `AGENTS.md`).
 1. **Read [Project status](PROJECT_STATUS.md) and [Current execution](BUILD_CHECKLIST.md#current-execution) first.** Use Current execution for work the owner has approved. The [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md) defines long-term phase dependencies. When a slice starts, finishes or changes, update the current checklist, status and the relevant plan.
 2. **The owner decides; you recommend.** Give a recommendation, then ask. Never record your own pick as decided. The owner started My plan Phase 0 on 13 Nov 2026; the LLD notes are still planned (see `PROJECT_STATUS.md` for the current order).

@@ -1,5 +1,9 @@
 # PrepStack — Roadmap UX Refinement
 
+## Current release decision — 26 December 2026
+
+The owner reviewed and approved publication of all implemented paths. Delivery 4 production-code integration is complete locally: all 16 paths share the canonical directory/detail reader; preview URLs are aliases. Existing planner data/progress remain intact. Earlier DEV-only and publication-hold requirements below are superseded for this approved release. Independent review/toolchain execution and deployed availability are separate, unclaimed checks. [Current execution](../../BUILD_CHECKLIST.md#current-execution) and [verification](../../TESTING.md#production-publication-readiness--26-december-2026) govern the next step: discuss Phase 8A visuals before implementation.
+
 ## Consolidated authority and approval boundary
 
 Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.

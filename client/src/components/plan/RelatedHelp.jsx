@@ -11,7 +11,7 @@ import { thinkingContext, thinkingLinks } from '../../utils/dsaThinkingLinks';
 export default function RelatedHelp({ item, onClose }) {
   const help = resolveRelatedHelp(item);
   const context = thinkingContext(item);
-  const hasThinkingHelp = import.meta.env.DEV && thinkingLinks(context).length > 0;
+  const hasThinkingHelp = thinkingLinks(context).length > 0;
   const [state, setState] = useState({ loading: false, searched: false, error: false, results: [] });
   const abortRef = useRef(null);
 

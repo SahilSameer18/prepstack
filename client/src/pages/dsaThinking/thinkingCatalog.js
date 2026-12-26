@@ -1,4 +1,4 @@
-import catalog from '../../data/dsaThinkingCatalog.json';
+import catalog from '../../data/dsaThinkingCatalog.json' with { type: 'json' };
 import { THINKING_TOPICS, TOPIC_GROUPS, LEGACY_TOPIC_AREAS } from './thinkingTopics';
 
 export { catalog, THINKING_TOPICS, TOPIC_GROUPS };

@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "frontend",
+    "title": "Frontend Development",
+    "desc": "HTML → CSS → JavaScript → React → Next.js → Production. Complete path from zero to deployable portfolio.",
+    "level": "Beginner to Production Level",
+    "duration": "4–6 months",
+    "planningSupported": true,
+    "stepCount": 9
+  },
+  {
+    "slug": "backend",
+    "title": "Backend Development",
+    "desc": "Node.js → Express → MongoDB → REST APIs → Auth → Cloud. Build scalable backend applications.",
+    "level": "JavaScript basics required",
+    "duration": "4–5 months",
+    "planningSupported": true,
+    "stepCount": 8
+  },
+  {
+    "slug": "fullstack",
+    "title": "Full Stack MERN",
+    "desc": "Combine Frontend & Backend to build production-grade MERN applications.",
+    "level": "Intermediate to Advanced",
+    "duration": "6–8 months",
+    "planningSupported": true,
+    "stepCount": 9
+  },
+  {
+    "slug": "android",
+    "title": "Android Development",
+    "desc": "Kotlin → Jetpack Compose → Android SDK → Firebase. Publish apps to Google Play Store.",
+    "level": "Intermediate to Advanced",
+    "duration": "5–6 months",
+    "planningSupported": true,
+    "stepCount": 8
+  },
+  {
+    "slug": "data-analytics",
+    "title": "Data Analytics",
+    "desc": "Learn to clean, study, chart and explain data, then build one project for your portfolio.",
+    "level": "Beginner",
+    "duration": "4–6 months",
+    "planningSupported": true,
+    "stepCount": 9
+  },
+  {
+    "slug": "machine-learning",
+    "title": "Machine Learning",
+    "desc": "Python → NumPy → Pandas → Scikit-Learn → Deep Learning. Build and deploy ML models.",
+    "level": "Beginner to Intermediate",
+    "duration": "5–7 months",
+    "planningSupported": true,
+    "stepCount": 9
+  },
+  {
+    "slug": "dsa",
+    "title": "DSA & Problem Solving",
+    "desc": "Learn the main data structures and algorithms in a sensible order, and practise each one with your PrepStack DSA sheets.",
+    "level": "Beginner to Intermediate",
+    "duration": "5–8 months",
+    "planningSupported": true,
+    "stepCount": 13
+  },
+  {
+    "slug": "java-spring",
+    "title": "Java & Spring Boot",
+    "desc": "Learn Java, then build web APIs with Spring Boot, a database, sign-in and tests, and put the app in a container.",
+    "level": "Beginner to Intermediate",
+    "duration": "5–7 months",
+    "planningSupported": true,
+    "stepCount": 9
+  },
+  {
+    "slug": "devops-cloud",
+    "title": "DevOps & Cloud",
+    "desc": "Learn how software is built, tested, packaged, put online and watched: Git, Linux, containers, automatic checks, cloud basics and monitoring.",
+    "level": "Beginner to Intermediate",
+    "duration": "5–7 months",
+    "planningSupported": true,
+    "stepCount": 9
+  },
+  {
+    "slug": "data-engineering",
+    "title": "Data Engineering",
+    "desc": "Build a repeatable data pipeline that validates input, handles re-runs and serves a clear data contract.",
+    "planningSupported": false,
+    "stepCount": 6
+  },
+  {
+    "slug": "qa-test-automation",
+    "title": "QA Engineering & Test Automation",
+    "desc": "Design risk-based checks, automate useful tests and explain release risks using reproducible evidence.",
+    "planningSupported": false,
+    "stepCount": 6
+  },
+  {
+    "slug": "ai-application-engineering",
+    "title": "AI Application Engineering",
+    "desc": "Build and evaluate a bounded AI-powered application with explicit failure, privacy and cost limits.",
+    "planningSupported": false,
+    "stepCount": 6
+  },
+  {
+    "slug": "cybersecurity-foundations",
+    "title": "Cybersecurity Foundations",
+    "desc": "Review defensive controls and investigate synthetic security events with clear evidence and uncertainty.",
+    "planningSupported": false,
+    "stepCount": 6
+  },
+  {
+    "slug": "platform-sre",
+    "title": "Platform Engineering & SRE",
+    "desc": "Improve a local service delivery workflow and investigate reliability using user-relevant measurements.",
+    "planningSupported": false,
+    "stepCount": 6
+  },
+  {
+    "slug": "mlops-ml-engineering",
+    "title": "MLOps / ML Engineering",
+    "desc": "Deliver an evaluated ML system with traceable artifacts, a serving contract and a controlled recovery path.",
+    "planningSupported": false,
+    "stepCount": 6
+  },
+  {
+    "slug": "forward-deployed-engineering",
+    "title": "Forward Deployed Engineering",
+    "desc": "Turn a customer problem into a scoped, implemented integration with evaluation, deployment and handover.",
+    "planningSupported": false,
+    "stepCount": 8
+  }
+]

@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
   "rewrites": [
+    { "source": "/dsa/thinking/:path*", "destination": "/app-shell.html" },
+    { "source": "/dsa/practice/:path*", "destination": "/app-shell.html" },
+    { "source": "/roadmaps/preview/:path*", "destination": "/app-shell.html" },
     { "source": "/dsa/:slug", "destination": "/app-shell.html" },
     { "source": "/notes/:subject", "destination": "/app-shell.html" },
     { "source": "/notes/:subject/:sectionId", "destination": "/app-shell.html" },

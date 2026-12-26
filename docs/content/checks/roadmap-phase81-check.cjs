@@ -1,4 +1,4 @@
-// Checks the unpublished curriculum structure, not learner mastery or technical lesson correctness.
+// Checks curriculum structure, not learner mastery or independent technical review.
 // Does not load an environment file, database, provider, or runtime curriculum consumer.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -31,7 +31,9 @@ function checkGraph(nodes, label) {
 function validate(curriculum) {
   assert.equal(curriculum.schemaVersion, 1);
   assert.equal(curriculum.phase, '8.1');
-  assert.equal(curriculum.status, 'local-curriculum-draft-not-published');
+  assert.equal(curriculum.status, 'owner-approved-for-production');
+  assert.equal(curriculum.publicationApproval.approvedBy, 'owner');
+  assert.equal(curriculum.publicationApproval.independentReviewClaim, false);
   assert.equal(curriculum.paths.length, 16);
   const sources = new Set(curriculum.sources.map(source => source.id));
   assert.equal(sources.size, curriculum.sources.length, 'duplicate source');
@@ -128,8 +130,10 @@ function main() {
     mutate(altered);
     assert.throws(() => validate(altered), 'corruption was accepted');
   }
-  // Drafting must leave all progress-sensitive sources and generated runtime copies untouched.
+  // Publication changes readers/routes and the Knowledge manifest, never planner history.
+  const publishedReaders = new Set(['client/src/app.routes.jsx', 'client/src/pages/roadmaps/RoadmapDetail.jsx', 'server/src/modules/knowledge/knowledge-manifest.json']);
   for (const [file, expected] of Object.entries(baseline.sourceHashes)) {
+    if (publishedReaders.has(file)) continue;
     const text = fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
     const actual = crypto.createHash('sha256').update(JSON.stringify(text)).digest('hex');
     assert.equal(actual, expected, `runtime drift: ${file}`);
@@ -148,16 +152,16 @@ function main() {
   assert.equal(registered.namedTopicEntries, groups.reduce((sum, group) => sum + group.topics.length, 0));
   assert.equal(registered.sharedDraftFoundations, curriculum.foundations.length);
   assert.equal(registered.progressMigration, false);
-  assert.equal(registered.runtimeConsumption, false);
-  assert.equal(registered.knowledgePublication, false);
+  assert.equal(registered.runtimeConsumption, true);
+  assert.equal(registered.knowledgePublication, true);
   assert.equal(registered.checks.independentReview, 'pending');
-  assert.equal(registered.checks.release, 'hold');
+  assert.equal(registered.checks.release, 'owner-approved-for-production');
   console.log(JSON.stringify({ paths: curriculum.paths.length, existingMilestones: 83,
     candidateMilestones: milestones.length - 83, groups: groups.length,
     namedTopicEntries: groups.reduce((sum, group) => sum + group.topics.length, 0),
     sources: curriculum.sources.length, foundations: curriculum.foundations.length,
-    rejectedMutations: mutations.length, protectedSources: Object.keys(baseline.sourceHashes).length,
-    result: 'pass; draft structure only, no publication or mastery claim' }, null, 2));
+    rejectedMutations: mutations.length, protectedSources: Object.keys(baseline.sourceHashes).length - publishedReaders.size,
+    result: 'pass; structure and protected planner sources, no mastery or independent-review claim' }, null, 2));
 }
 
 if (require.main === module) main();

@@ -1,5 +1,9 @@
 # Sources
 
+## Current publication record — 26 December 2026
+
+Owner approval releases the implemented DSA guides and all 16 roadmap readers in production code. Existing research/source scopes remain as recorded; approval is not an independent technical-review claim. The [content register](CONTENT_REGISTER.json) records approval separately from pending review. The public Knowledge manifest is now 835 chunks, including 125 DSA units and all 127 roadmap steps. Historical 666/791 counts and DEV-only restrictions below describe earlier revisions. Live ingestion/embedding remains separate: [release handoff](../HANDOFF.md#production-release-steps).
+
 Phase 8.2: [development presentation, compatibility and release limits](source-notes/roadmap-phase82.md). Reuses the 8.1 curriculum/glossary without new lessons or activity grading. Generated preview data is DEV-only; production Notes/Knowledge and saved progress remain unchanged.
 
 Phase 8.1: [research synthesis, scope and limits](source-notes/roadmap-phase81.md), [seven expansion records](source-notes/roadmap-expansion-phase81.md) and the nine existing roadmap source-note addenda. The [unpublished curriculum](roadmap-curriculum.json) binds 49 primary-source records to clear topic groups and prerequisite bridges; scopes distinguish indexes/overviews from exact technical readings. Learner/interview reports guide emphasis, not frequency or readiness scores. Local structure only; independent review/publication held.

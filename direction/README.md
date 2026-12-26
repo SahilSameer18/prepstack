@@ -1,5 +1,7 @@
 # PrepStack direction
 
+**Current release decision, 26 December 2026:** the owner approved production publication of everything implemented so far. DSA Thinking and all 16 roadmap readers are enabled in production code; old local-only holds are historical. Publication approval does not claim independent review or deployment. Existing planner goals/progress and the original master phases are preserved. See the [authoritative current checklist](../BUILD_CHECKLIST.md#current-execution). Phase 8A visual roadmap is the next design discussion after this release preparation, not completed scope.
+
 ## Refinement documents and approval
 
 The [twelve corrective companions](../docs/refinement-plans/) support the existing roadmap; they are not twelve parallel implementation queues. The [educational standard and sample screens](../docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) await owner review. Only [Current execution](../BUILD_CHECKLIST.md#current-execution) authorises the next implementation slice. Main phases remain 0–15; independent modules, optional handoffs, free-tier operation and preserved progress remain requirements.

@@ -166,7 +166,7 @@ test('neutral practice hides clues, tracks help and never writes progress', asyn
   });
   await page.goto(TASK);
   await expect(page.getByRole('heading', { name: 'Find two positions', exact: true })).toBeVisible();
-  await expect(page).toHaveTitle('DSA thinking and practice | PrepStack');
+  await expect(page).toHaveTitle('DSA Reasoning Practice | PrepStack');
   await expect(page.locator('article')).not.toContainText(/two pointers|inward|3 \+ 8 = 11|Positions \[1, 2\]/i);
   await expect(page.getByRole('link', { name: 'Open the related guide' })).toHaveCount(0);
   await expect(page.getByRole('radio', { name: 'Not sure' })).toBeChecked();
@@ -175,7 +175,7 @@ test('neutral practice hides clues, tracks help and never writes progress', asyn
   await page.getByRole('button', { name: 'Show next hint' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Clarify the output' })).toBeVisible();
-  await expect(page.getByText('Hints or a related guide were opened in this preview visit.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Hints or a related guide were opened during this visit.', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Compare my approach' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Compare and self-review' })).toBeVisible();
@@ -188,19 +188,19 @@ test('neutral practice hides clues, tracks help and never writes progress', asyn
   await expect(page.getByRole('heading', { name: 'Find two positions', exact: true })).toBeFocused();
   await expect(page.getByLabel('Your approach and test cases (optional)')).toHaveValue('');
   await page.getByRole('radio', { name: 'First time, as far as I remember' }).check();
-  await expect(page.getByText('The answer was already opened in this preview visit.', { exact: true })).toBeVisible();
+  await expect(page.getByText('The answer was already opened during this visit.', { exact: true })).toBeVisible();
   expect(personalCalls).toEqual([]);
 });
 
 test('guide exposure survives navigation and cannot become independent through a retry', async ({ page }) => {
   await page.goto(GUIDE);
   await page.locator('a[href="/dsa/practice/dev-dsa-check-001"]').click();
-  await expect(page.getByText('Hints or a related guide were opened in this preview visit.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Hints or a related guide were opened during this visit.', { exact: true })).toBeVisible();
   await page.getByRole('radio', { name: 'First time, as far as I remember' }).check();
   await page.getByRole('button', { name: 'Compare my approach' }).click();
   await page.getByRole('link', { name: 'Open the related guide' }).click();
   await page.locator('a[href="/dsa/practice/dev-dsa-check-001"]').click();
-  await expect(page.getByText('The answer was already opened in this preview visit.', { exact: true })).toBeVisible();
+  await expect(page.getByText('The answer was already opened during this visit.', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Compare my approach' }).click();
   await page.getByRole('link', { name: 'Check a changed condition' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Check a changed condition');

@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import { lazy } from "react";
 import MainLayout from "./layout/MainLayout";
 import Home from "./pages/Home";
@@ -17,13 +17,8 @@ const Notes = lazy(() => import("./pages/csNotes/Notes"));
 const NotesDetail = lazy(() => import("./pages/csNotes/NotesDetail"));
 const Roadmap = lazy(() => import("./pages/roadmaps/Roadmap"));
 const RoadmapDetail = lazy(() => import("./pages/roadmaps/RoadmapDetail"));
-// Unreviewed topic structures are local previews, never a production curriculum release.
-const RoadmapPreviewIndex = import.meta.env.DEV
-  ? lazy(() => import("./pages/roadmaps/RoadmapPreviewIndex"))
-  : null;
-const RoadmapPreviewDetail = import.meta.env.DEV
-  ? lazy(() => import("./pages/roadmaps/RoadmapPreviewDetail"))
-  : null;
+// Legacy preview links redirect to the public canonical roadmap pages.
+const RoadmapPreviewDetail = lazy(() => import("./pages/roadmaps/RoadmapPreviewDetail"));
 const AIProjectIdeas = lazy(() => import("./pages/project/AIProjectIdeas"));
 const Analyzer = lazy(() => import("./pages/analyzer/Analyzer"));
 const AnalyzerReport = lazy(() => import("./pages/analyzer/AnalyzerReport"));
@@ -38,39 +33,21 @@ const TermsOfUse = lazy(() => import("./pages/legal/TermsOfUse"));
 const MyPlan = lazy(() => import("./pages/MyPlan"));
 const MyPlanStudy = lazy(() => import("./pages/MyPlanStudy"));
 
-// Phase 4.1 is a development fixture, not a curriculum release. Keep its code
-// and explanations out of production bundles until the publication checks pass.
-const ThinkingLayout = import.meta.env.DEV
-  ? lazy(() => import("./pages/dsaThinking/ThinkingLayout"))
-  : null;
-const ThinkingIndex = import.meta.env.DEV
-  ? lazy(() => import("./pages/dsaThinking/ThinkingIndex"))
-  : null;
-const ThinkingGuide = import.meta.env.DEV
-  ? lazy(() => import("./pages/dsaThinking/ThinkingGuide"))
-  : null;
-const ThinkingPractice = import.meta.env.DEV
-  ? lazy(() => import("./pages/dsaThinking/ThinkingPractice"))
-  : null;
-const ThinkingPracticeSets = import.meta.env.DEV
-  ? lazy(() => import("./pages/dsaThinking/ThinkingPracticeSets"))
-  : null;
-const thinkingRoutes = import.meta.env.DEV
-  ? [
-      {
-        element: <ThinkingLayout />,
-        children: [
-          { path: "/dsa/thinking", element: <ThinkingIndex /> },
-          { path: "/dsa/thinking/:patternId", element: <ThinkingGuide /> },
-          { path: "/dsa/practice/:taskId", element: <ThinkingPractice /> },
-          { path: "/dsa/practice", element: <ThinkingPracticeSets /> },
-        ],
-      },
-    ]
-  : [
-      { path: "/dsa/thinking/*", element: <NotFound /> },
-      { path: "/dsa/practice/*", element: <NotFound /> },
-    ];
+// Published reading and manual practice require no account. Saving remains separate.
+const ThinkingLayout = lazy(() => import("./pages/dsaThinking/ThinkingLayout"));
+const ThinkingIndex = lazy(() => import("./pages/dsaThinking/ThinkingIndex"));
+const ThinkingGuide = lazy(() => import("./pages/dsaThinking/ThinkingGuide"));
+const ThinkingPractice = lazy(() => import("./pages/dsaThinking/ThinkingPractice"));
+const ThinkingPracticeSets = lazy(() => import("./pages/dsaThinking/ThinkingPracticeSets"));
+const thinkingRoutes = [{
+  element: <ThinkingLayout />,
+  children: [
+    { path: "/dsa/thinking", element: <ThinkingIndex /> },
+    { path: "/dsa/thinking/:patternId", element: <ThinkingGuide /> },
+    { path: "/dsa/practice/:taskId", element: <ThinkingPractice /> },
+    { path: "/dsa/practice", element: <ThinkingPracticeSets /> },
+  ],
+}];
 
 export const router = createBrowserRouter([
   {
@@ -117,11 +94,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "/roadmaps/preview",
-        element: import.meta.env.DEV ? <RoadmapPreviewIndex /> : <NotFound />,
+        element: <Navigate to="/roadmaps" replace />,
       },
       {
         path: "/roadmaps/preview/:slug",
-        element: import.meta.env.DEV ? <RoadmapPreviewDetail /> : <NotFound />,
+        element: <RoadmapPreviewDetail />,
       },
       {
         path: "/roadmaps/:slug",

@@ -1,10 +1,10 @@
 import { catalog } from './thinkingCatalog';
 import { assertGuide } from './guideValidation';
-import manifest from './content/linear/manifest.json';
-import advancedManifest from './content/advanced/manifest.json';
+import manifest from './content/linear/manifest.json' with { type: 'json' };
+import advancedManifest from './content/advanced/manifest.json' with { type: 'json' };
 
-// A mapped destination does not publish material. These authored drafts remain
-// behind the existing development-route boundary until the release checks pass.
+// Owner-approved guides load on demand. Their authored versions stay unchanged
+// so existing task IDs, help tracking and indexed source references remain valid.
 const developmentGuides = {
   foundations: () => import('./content/linear/foundations.js'),
   hashing: () => import('./content/linear/hashing.js'),

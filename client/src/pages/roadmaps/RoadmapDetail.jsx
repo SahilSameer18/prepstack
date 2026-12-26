@@ -1,36 +1,22 @@
 import { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { roadmaps } from '../../data/roadmaps';
-import preview from '../../data/roadmapPreview.json';
+import { roadmapCatalog, roadmapGlossary } from '../../data/roadmapCatalog';
 import Reveal from '../../components/ui/Reveal';
 import TopicGroups from './TopicGroups';
 import RoadmapSteps from './RoadmapSteps';
 import RoadmapStepResources from './RoadmapStepResources';
 import { previewFragment, resolvePreviewSelection } from './roadmapPreview';
 
-// Draft topic metadata remains development-only. Production retains the original
-// topics in the new layout until the content/release checks are approved.
-const draftPaths = import.meta.env.DEV ? preview.paths.filter(path => !path.candidate) : [];
-const glossary = import.meta.env.DEV ? preview.glossary : {};
-
 export default function RoadmapDetail() {
   const { slug } = useParams();
   const { hash } = useLocation();
   const navigate = useNavigate();
   const intent = useRef(null);
-  const roadmap = roadmaps.find(path => path.slug === slug) || (/^\d+$/.test(slug) ? roadmaps[Number(slug)] : null);
-  const draft = draftPaths.find(path => path.slug === roadmap?.slug);
-  // Original steps remain authoritative for order, links and learning content.
-  const selection = roadmap && resolvePreviewSelection({ milestones: roadmap.steps.map(step => {
-    const authored = draft?.milestones.find(item => item.id === step.id);
-    return {
-      ...step,
-      topics: step.topics?.map((topic, index) => authored?.topicCorrections?.[index] || topic),
-      groups: authored?.groups || [],
-      clarification: authored?.clarification,
-    };
-  }) }, hash);
+  // Numeric aliases existed only for the original nine paths; do not invent new ones.
+  const legacyIndex = /^\d+$/.test(slug) ? Number(slug) : -1;
+  const roadmap = roadmapCatalog.find(path => path.slug === slug) || (legacyIndex >= 0 && legacyIndex < 9 ? roadmapCatalog[legacyIndex] : null);
+  const selection = roadmap && resolvePreviewSelection({ milestones: roadmap.steps }, hash);
   const step = selection?.milestone;
   const group = selection?.group;
   const stepId = step?.id;
@@ -63,16 +49,17 @@ export default function RoadmapDetail() {
           <Link to="/roadmaps" className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg"><ArrowLeft aria-hidden="true" />Roadmaps <span aria-hidden="true">/</span><span className="text-fg-3">{roadmap.title}</span></Link>
           <h1 className="sr-only font-display text-3xl font-bold tracking-[-0.035em] text-fg lg:not-sr-only lg:text-5xl">{roadmap.title}</h1>
           <p className="mt-3 hidden max-w-3xl text-base leading-relaxed text-fg-3 lg:block">{roadmap.desc}</p>
-          <p className="mt-3 hidden text-sm leading-relaxed text-muted lg:block">{roadmap.steps.length} steps · {roadmap.level} · {roadmap.duration}</p>
-          {draft && (
+          <p className="mt-3 hidden text-sm leading-relaxed text-muted lg:block">{roadmap.steps.length} steps{roadmap.level ? ` · ${roadmap.level}` : ''}{roadmap.duration ? ` · ${roadmap.duration}` : ''}</p>
+          {roadmap.entryRequirements && (
             <details className="mt-4 max-w-3xl text-sm leading-relaxed text-fg-3">
               <summary className="min-h-11 cursor-pointer py-3 font-semibold text-fg">Before you begin</summary>
               <p className="mb-3 text-muted">Review the foundations you need. You do not have to complete every related roadmap.</p>
               <dl className="space-y-3">
-                {draft.entryRequirements.map(entry => <div key={entry.title}><dt className="font-semibold">{entry.title}</dt><dd className="mt-1">{entry.bridge}</dd></div>)}
+                {roadmap.entryRequirements.map(entry => <div key={entry.title}><dt className="font-semibold">{entry.title}</dt><dd className="mt-1">{entry.bridge}</dd></div>)}
               </dl>
               <p className="mb-2 mt-4 font-semibold text-fg">Optional depth</p>
-              <ul className="list-disc space-y-2 pl-5">{draft.optionalDepth.map(item => <li key={item}>{item}</li>)}</ul>
+              <ul className="list-disc space-y-2 pl-5">{roadmap.optionalDepth.map(item => <li key={item}>{item}</li>)}</ul>
+              {!roadmap.planningSupported && <p className="mt-4 text-muted">You can follow this path here. Scheduling this path in My Plan is not available yet.</p>}
             </details>
           )}
         </Reveal>
@@ -85,7 +72,7 @@ export default function RoadmapDetail() {
             {step.clarification && <aside aria-label="Important distinction" className="mt-5 rounded-lg border-l-2 border-brand bg-brand/5 px-4 py-3 text-sm leading-relaxed text-fg-3">{step.clarification}</aside>}
             <h3 className="mb-3 mt-7 text-lg font-semibold text-fg">Topics in this step</h3>
             {step.groups.length > 0 ? (
-              <TopicGroups compact milestone={step} selectedGroup={group} glossary={glossary} onToggle={id => {
+              <TopicGroups compact milestone={step} selectedGroup={group} glossary={roadmapGlossary} onToggle={id => {
                 intent.current = 'group';
                 navigate({ hash: previewFragment(step.id, id) }, { replace: true });
               }} />

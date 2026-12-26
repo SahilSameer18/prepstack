@@ -1,5 +1,7 @@
 # PrepStack — Global Navigation, Onboarding & Dashboard Fix
 
+**Publication update — 26 December 2026:** the owner approved all implemented content for production. DSA Thinking is now a public header/footer/search destination; the production preview/Upcoming hold for this implemented module is superseded. Its 35 guides and 105 manual tasks retain existing IDs and help semantics. Other unbuilt tools remain Upcoming. No new presentation redesign is included. [Current execution](../../BUILD_CHECKLIST.md#current-execution) and [release verification](../../TESTING.md#production-publication-readiness--26-december-2026) control current status; dated draft-only statements below are historical.
+
 ## Consolidated authority and approval boundary
 
 Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.

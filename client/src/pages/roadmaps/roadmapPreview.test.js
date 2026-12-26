@@ -3,10 +3,12 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import preview from '../../data/roadmapPreview.json';
+import preview from '../../data/roadmapPreview.json' with { type: 'json' };
 import curriculum from '../../../../docs/content/roadmap-curriculum.json';
 import baseline from '../../../../docs/content/checks/roadmap-phase80-baseline.json';
 import activities from '../../../../docs/content/roadmap-activities.json';
+import { roadmapCatalog } from '../../data/roadmapCatalog';
+import { roadmaps } from '../../data/roadmaps';
 import { allPages } from '../../seo/pages';
 import { previewFragment, resolvePreviewSelection, topicDefinitions } from './roadmapPreview';
 
@@ -97,9 +99,13 @@ describe('unpublished roadmap presentation', () => {
     expect(allPages.some(page => page.path?.startsWith('/roadmaps/preview'))).toBe(false);
   });
 
-  it('preserves all original curriculum, planner, evidence and Knowledge sources', () => {
-    // These two presentation files intentionally gain DEV-only entry points in 8.2.
-    const presentationFiles = new Set(['client/src/app.routes.jsx', 'client/src/pages/roadmaps/RoadmapDetail.jsx']);
+  it('preserves planner/history sources while publishing a separate reading catalogue', () => {
+    expect(roadmapCatalog).toHaveLength(16);
+    expect(roadmapCatalog.slice(0, 9).map(path => [path.slug, path.steps.map(step => step.id)])).toEqual(roadmaps.map(path => [path.slug, path.steps.map(step => step.id)]));
+    expect(roadmapCatalog.filter(path => path.planningSupported)).toHaveLength(9);
+    // Reading routes and the Knowledge manifest deliberately change at release.
+    // All underlying planner/evidence/identity sources remain byte-protected.
+    const presentationFiles = new Set(['client/src/app.routes.jsx', 'client/src/pages/roadmaps/RoadmapDetail.jsx', 'server/src/modules/knowledge/knowledge-manifest.json']);
     for (const [file, expected] of Object.entries(baseline.sourceHashes)) {
       if (presentationFiles.has(file)) continue;
       const location = fileURLToPath(new URL(`../../../../${file}`, import.meta.url));

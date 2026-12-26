@@ -51,8 +51,10 @@ assert.equal(register.baselineRevision, baseline.baselineCommit, 'Baseline revis
 if (register.dsaThinkingIntegration) {
   const integration = register.dsaThinkingIntegration;
   assert.equal(integration.phase, '4.5');
-  assert.equal(integration.status, 'local-integration-verified');
-  assert.equal(integration.release, 'hold');
+  assert.equal(integration.status, 'owner-approved-for-production');
+  assert.equal(integration.release, 'owner-approved-for-production');
+  assert.equal(register.productionRelease.approvedBy, 'owner');
+  assert.equal(register.productionRelease.independentReviewClaim, false);
   assert.equal(integration.independentReview, 'pending');
   assert.equal(integration.progressMigration, false);
   exists(integration.sourceNotes); exists(integration.evidence); exists(integration.export);
@@ -65,7 +67,8 @@ if (register.dsaThinkingIntegration) {
   const preview = JSON.parse(read('server/src/modules/knowledge/dsa-preview-manifest.json'));
   assert.equal(published.totalChunks, integration.publishedChunks);
   assert.equal(preview.totalChunks, integration.previewChunks);
-  assert.deepEqual(preview.chunkIds, [...published.chunkIds, ...units.map(unit => `dsa:${unit.id}`)].sort());
+  assert.deepEqual(preview.chunkIds, published.chunkIds, 'Legacy manifest alias must match the public corpus');
+  for (const unit of units) assert.ok(published.chunkIds.includes(`dsa:${unit.id}`), 'Approved DSA unit missing from public corpus');
 }
 if (register.dsaThinkingAdvanced) require('./dsa-advanced-governance.cjs').checkAdvancedBatch(register.dsaThinkingAdvanced);
 assert.equal(register.decisions.dsaFirstLanguage, 'Java', 'Owner approved Java first');

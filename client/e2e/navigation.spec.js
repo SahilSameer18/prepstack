@@ -230,6 +230,8 @@ for (const width of [390, 1280]) {
 }
 
 test("phase four: all public menu destinations and protected tools keep their access boundaries", async ({ page }) => {
+  // This journey cold-loads eight lazy route bundles before checking returnTo.
+  test.setTimeout(120000);
   await page.setViewportSize({ width: 1440, height: 900 });
   const nav = header(page);
   const publicLinks = [

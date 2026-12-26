@@ -2,6 +2,19 @@
 
 ## Current execution
 
+### Production release preparation — owner approved
+
+26 December 2026: the owner approved all implemented content for publication and authorised production readiness. This is the current execution decision; older draft-hold and next-approval statements below describe earlier checkpoints.
+
+- [x] Publish the implemented DSA Thinking readers/practice and all 16 roadmap readers in production code; retain one roadmap directory and canonical detail view.
+- [x] Align navigation, search, direct links, legacy aliases, SEO and Knowledge source policy; keep unbuilt modules Upcoming and preserve account access boundaries.
+- [x] Preserve the existing nine planner goals, saved IDs/snapshots/history, completed work, review dates, Today and animations. Expansion reading does not invent planner support or graded practice.
+- [x] Run release checks and inspect built-production desktop/mobile screenshots. [Results and limits](TESTING.md#production-publication-readiness--26-december-2026).
+- [x] Update the content register and release handoff; record owner approval separately from pending independent review.
+- [ ] Owner pushes/deploys the approved revision. No agent deployment/commit/push is requested.
+- [ ] Refresh the live Knowledge collection using the [dry-run and ingestion procedure](docs/HANDOFF.md#production-release-steps); no automatic embedding on startup.
+- [ ] Discuss and approve **Phase 8A visual roadmap** before coding. Other master phases retain their existing scope/order.
+
 ### Roadmaps — delivery phase 3 local authoring complete
 
 26 December 2026: owner authorised delivery 3. All **16 local paths / 127 milestones / 272 group activities** now have source-attributed reading, original manual practice and self-checks; **44 candidate milestone project briefs** have deliverables, checks, rubric and free/local tool policy. All seven candidates are reachable through **Review new roadmaps** in DEV. FDE AI and its project checks stay optional. Six teaching clarifications/corrected overview entries are local only. No publication, new planner goals or saved-progress change.

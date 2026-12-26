@@ -1,5 +1,21 @@
 # Handoff: how to continue PrepStack with a different AI agent
 
+## Production release steps
+
+26 December 2026: the owner approved all implemented DSA Thinking and Roadmaps content for production. Public readers now have 16 roadmaps, 127 steps and 272 activities, plus 35 guides, 125 DSA decision units and 105 manual tasks. Older DEV-only/publication-hold entries below are historical. Independent review is not claimed. The owner will push to GitHub and use the existing Vercel/Render auto-deployments; no new hosting service or deployment was created.
+
+**Local generated content, no database or API calls:** from `server`, run `node scripts/export-roadmap-preview.cjs`, `npm run build:roadmap-reading`, and `npm run build:knowledge-manifest` when editing the approved curriculum. The historical `--dsa-preview` manifest output is an alias of the public corpus, not a separate release. Keep generated files committed with their sources. Do not rebuild planner catalogues just to publish reading content.
+
+**After deployment:** code deployment makes the readers available. It does not update Atlas Knowledge rows or embeddings. In the existing configured server environment, run `npm run seed:knowledge -- --dry-run` first. It reports unchanged chunks, chunks needing embeddings and orphan rows without changing data or calling embeddings. Expected local corpus: **835 chunks**. Confirm the target database privately; do not paste credentials or `.env` contents into chat/logs.
+
+Only after checking the reported change count against the current provider's free allowance, run `npm run seed:knowledge -- --pace 1500`. This is a full incremental run: unchanged embeddings are reused; changed/new chunks use the configured embedding API. Do not use `--max` for final release verification. Exact cost depends on the deployed model, text volume and provider quota; no zero-cost guarantee or embedding-budget check is implied by the seed command. No provider calls were made during this release preparation. On a successfully completed run, rerun dry-run and require **to embed: 0 / orphans: 0**. A failed run can be retried incrementally; do not treat it as a completed refresh.
+
+The existing vector index requires no schema change for these sources. Check its availability in Atlas; `npm run knowledge:index` is available if it was never created. Confirm public keyword/semantic retrieval and authenticated Ask citations for one DSA guide and a new roadmap search result. Ask uses Notes and DSA guides; roadmap search results do not become Ask sources. Verify sign-in, save/progress and sign-out against the deployed services. These live checks remain owner-run, not claimed as local results.
+
+The seven expansion roadmaps are public reading, not new My Plan goals. My Plan retains its existing nine-path catalogue and frozen saved snapshots. SQL/LLD/DebugLab and other unbuilt modules remain Upcoming. Phase 8A is the next design discussion, not implemented by this release.
+
+[Verification](../TESTING.md#production-publication-readiness--26-december-2026) · [Current checklist](../BUILD_CHECKLIST.md#current-execution)
+
 ## Active Roadmaps checkpoint
 
 **Delivery 3, 26 December 2026:** owner authorised all-path local authoring. `docs/content/roadmap-activities.json` supplies 272 reading/practice/manual-check entries and 44 candidate milestone briefs; `export-roadmap-preview.cjs` validates and merges it into the DEV projection. Do not hand-edit the generated JSON. `TopicActivity` renders reading/Try this/Check your work without saving completion or grading. `MilestoneResources` separates optional project work; FDE AI must never enter required checks. The DEV catalogue's **Review new roadmaps** link opens seven candidates, not a duplicate directory of the nine current paths. Six corrected overview/clarification entries remain DEV-only; original roadmap/planner/Knowledge sources and all progress keys stay intact. Candidate estimates are null and goals unsupported; production gates remain intact.

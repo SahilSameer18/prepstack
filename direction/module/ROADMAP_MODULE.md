@@ -1,5 +1,9 @@
 # PrepStack Roadmap Module — Phase 8 Research and Implementation Companion
 
+## Current publication checkpoint — 26 December 2026
+
+Owner-approved production code now exposes all 16 roadmap readers, 127 milestones and 272 activities. The seven expansions are no longer development-only candidates in the UI; they remain unsupported as My Plan goals. Planner snapshots, original IDs and scheduling are unchanged. Historical candidate/draft labels below explain authoring provenance, not a current reader gate. Independent specialist review is pending and is not implied by owner publication approval. [Current checklist](../../BUILD_CHECKLIST.md#current-execution), [verification](../../TESTING.md#production-publication-readiness--26-december-2026), and [deployment/Knowledge steps](../../docs/HANDOFF.md#production-release-steps) distinguish code readiness from live deployment. Next: plan Phase 8A visual navigation without a duplicate curriculum or progress store.
+
 ## Current execution and refinement boundary
 
 The owner approved documentation consolidation on 25 December 2026. [Current execution](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist. The [Teaching & Learner Experience Fix](../../docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md) is the proposed educational standard; samples/screens and implementation await approval. Keep existing scope, technical depth, IDs and functionality. Each module works independently; integrations require a concrete learner benefit. Shared infrastructure is not compulsory progress/personal-data exchange. My Plan owns scheduling. Separate technical verification, content review, learner-experience validation and publication; preserve dated evidence without treating a local test pass as a comprehension or release pass.

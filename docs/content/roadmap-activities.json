@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "authored-local-not-published",
+  "status": "owner-approved-for-production",
   "evaluation": "manual-self-check-not-a-score",
   "paths": {
     "frontend": {
@@ -4224,7 +4224,7 @@
     "technical": "structural-and-representative-checks-passed; tool-specific-project-execution-pending",
     "independent": "pending",
     "learnerExperience": "pending",
-    "publication": "hold",
+    "publication": "owner-approved-for-production",
     "providerUse": "not-required",
     "progressWrites": false
   },
@@ -5225,5 +5225,12 @@
       "1": "Follow-up after recursion and heaps: compare merge sort and heapsort, including stability, worst-case time and extra space.",
       "2": "Start with iterative insertion sort. Return to recursive quicksort after recursion foundations; compare its average and worst-case behavior with the other sorts."
     }
+  },
+  "publicationApproval": {
+    "approvedBy": "owner",
+    "date": "2026-12-26",
+    "statement": "I have reviewed everything, and I approve, so publish everything.",
+    "independentReviewClaim": false,
+    "deployedByAgent": false
   }
 }

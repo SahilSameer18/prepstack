@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { thinkingLinks, thinkingContext } from './dsaThinkingLinks';
-import catalog from '../data/dsaThinkingCatalog.json';
+import catalog from '../data/dsaThinkingCatalog.json' with { type: 'json' };
 
 describe('DSA integration references', () => {
   it('resolves all 87 topics and 13 DSA steps without changing metadata', () => {

@@ -1,5 +1,5 @@
-import linear from './content/linear/manifest.json';
-import advanced from './content/advanced/manifest.json';
+import linear from './content/linear/manifest.json' with { type: 'json' };
+import advanced from './content/advanced/manifest.json' with { type: 'json' };
 
 const families = [...linear, ...advanced];
 const core = families.filter(entry => entry.patternId !== 'range-structures');

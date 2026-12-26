@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import BODY from '../src/seo/contentBody.js';
-import { roadmaps } from '../src/data/roadmaps.js';
+import { roadmapCatalog as roadmaps } from '../src/data/roadmapCatalog.js';
 import { behavioralQuestions } from '../src/data/behavioralQuestions.js';
 import { allPages, indexablePages, notFoundPage, SITE_URL, SITE_NAME, OG_IMAGE, absoluteUrl, jsonLdFor, robotsContent } from '../src/seo/pages.js';
 
@@ -71,7 +71,7 @@ const extraFor = (page) => {
   if (parts[0] === 'dsa' && parts.length === 2 && BODY.sheets[parts[1]]) return { heading: 'Topics in this sheet', items: BODY.sheets[parts[1]].map((t) => `${t.title} (${t.problems} problems)`) };
   if (parts[0] === 'roadmaps' && parts.length === 2) {
     const road = roadmaps.find((r) => r.slug === parts[1]);
-    if (road) return { heading: 'Steps', items: road.steps.map((st) => `${st.title}: ${st.desc}`) };
+    if (road) return { heading: 'Steps and topics', items: road.steps.map((st) => `${st.title}: ${st.goal || st.desc} Topics: ${st.groups.map(group => group.title).join(', ')}`) };
   }
   if (page.path === '/behavioral') return { heading: 'Questions covered', items: behavioralQuestions.map((q) => q.question) };
   return {};

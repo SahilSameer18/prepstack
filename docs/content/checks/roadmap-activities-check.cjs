@@ -7,8 +7,10 @@ const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 
 function validateActivities(activities, curriculum = read('docs/content/roadmap-curriculum.json')) {
   assert.equal(activities.schemaVersion, 1);
-  assert.equal(activities.status, 'authored-local-not-published');
-  assert.equal(activities.review.publication, 'hold');
+  assert.equal(activities.status, 'owner-approved-for-production');
+  assert.equal(activities.review.publication, 'owner-approved-for-production');
+  assert.equal(activities.publicationApproval.approvedBy, 'owner');
+  assert.equal(activities.publicationApproval.independentReviewClaim, false);
   assert.equal(activities.review.independent, 'pending');
   assert.equal(activities.review.progressWrites, false);
   assert.deepEqual(Object.keys(activities.paths).sort(), curriculum.paths.map(item => item.id).sort());

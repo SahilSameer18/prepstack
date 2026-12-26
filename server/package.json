@@ -10,6 +10,7 @@
     "seed:notes": "node src/modules/notes/notesSeed.js",
     "knowledge:index": "node scripts/knowledgeIndex.js",
     "build:knowledge-manifest": "node scripts/buildKnowledgeManifest.js",
+    "build:roadmap-reading": "node scripts/build-roadmap-reading.cjs",
     "seed:knowledge": "node scripts/seedKnowledge.js",
     "seed:all": "node src/modules/sheets/seeds/masterSeed.js",
     "check:links": "node scripts/check-links.js",

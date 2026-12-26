@@ -1,5 +1,16 @@
 # PrepStack project status
 
+## Production publication readiness — 26 December 2026
+
+The owner explicitly reviewed and approved publication of all implemented content, then requested production readiness. This checkpoint supersedes older development-only/publication-hold instructions for the implemented DSA Thinking and Roadmaps readers. Approval does not claim independent review or a live deployment.
+
+- Production routes now expose **16 roadmaps / 127 steps / 272 group activities / 44 expansion project briefs** and **35 DSA Thinking guides / 125 decision units / 105 manual practice tasks**. Header, footer, local search, sheet help and task-dialog help use the public routes. Legacy roadmap preview bookmarks redirect to the single canonical reader.
+- All nine existing planner goals, original 83 roadmap step IDs, saved snapshots, completions, review dates and Today remain unchanged. Seven expansion paths are public reading; scheduling them has not been implemented. Manual exercises do not claim automatic grading or persistent completion.
+- Knowledge ingestion now defaults to the approved corpus: **835 chunks** (including 125 DSA units and 127 roadmap steps). The planner catalogue remains separate. No Atlas seed, paid embedding, deployment or hosting change was performed.
+- [Release verification](TESTING.md#production-publication-readiness--26-december-2026) records the full suites and built-production browser tours. Independent specialist review, physical-device/cross-browser review and live availability are not claimed.
+
+**Execution:** code publication readiness is complete locally; the owner handles GitHub/Vercel/Render deployment. The [handoff](docs/HANDOFF.md#production-release-steps) records the separate database refresh. **Next discussion: Phase 8A visual roadmap**, with screen approval before implementation. Other unbuilt modules remain Upcoming. Older dated checkpoints below are historical.
+
 ## Roadmaps — delivery phase 3 local authoring and reader integration
 
 26 December 2026: added 272 source-attributed reading/practice/self-check entries across 16 local paths / 127 milestones and 44 candidate project briefs with required/optional deliverables, manual checks, rubric and free/local tool policy. Seven candidates are discoverable through **Review new roadmaps** in DEV; their directory no longer duplicates the nine current paths. FDE AI stays optional. Six local clarifications/corrected overviews address Effects, identity/token/cookie distinctions, statistics, DP and sorting prerequisites. Existing nine-path source data, 83 IDs, estimates, resources, saved plans, scheduler and published Knowledge sources are unchanged. Drafts/corrections remain excluded from production; no new planner goals or completion writes.

@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
-import preview from '../../data/roadmapPreview.json';
+import preview from '../../data/roadmapPreview.json' with { type: 'json' };
 
 function PathList({ paths }) {
   return (

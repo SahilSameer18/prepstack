@@ -1,4 +1,4 @@
-import catalog from '../data/dsaThinkingCatalog.json';
+import catalog from '../data/dsaThinkingCatalog.json' with { type: 'json' };
 
 // Associations suggest candidates at topic level, never the answer to a problem.
 export function thinkingLinks({ sheet, topic, step } = {}) {

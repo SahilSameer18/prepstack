@@ -1,5 +1,7 @@
 # Module Implementation Plans
 
+**Current release decision, 26 December 2026:** the owner approved production publication of everything implemented so far. DSA Thinking and all 16 roadmap readers are enabled in production code; old local-only holds are historical. Publication approval does not claim independent review or deployment. Existing planner goals/progress and the original master phases are preserved. See the [authoritative current checklist](../../BUILD_CHECKLIST.md#current-execution). Phase 8A visual roadmap is the next design discussion after this release preparation, not completed scope.
+
 ## Consolidated execution and teaching boundary
 
 The owner approved documentation consolidation on 25 December 2026. [Current execution](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist. The [Teaching & Learner Experience Fix](../../docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md) is the proposed educational standard; samples/screens and implementation await approval. Keep existing scope, technical depth, IDs and functionality. Each module works independently; integrations require a concrete learner benefit. Shared infrastructure is not compulsory progress/personal-data exchange. My Plan owns scheduling. Separate technical verification, content review, learner-experience validation and publication; preserve dated evidence without treating a local test pass as a comprehension or release pass.

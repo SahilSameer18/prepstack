@@ -67,18 +67,18 @@ const logoSize = fs.existsSync(path.join(DIST, 'logo.png')) ? fs.statSync(path.j
 if (logoSize > 100 * 1024) warn(`logo.png is ${(logoSize / 1024) | 0} KB`);
 if (!SITE_URL.startsWith('https://')) fail(`SITE_URL must be https (got ${SITE_URL})`);
 
-// A development guide is not reviewed release content. Catch an accidental
-// import even if a route or a future bundler change makes its code reachable.
+// These formerly gated modules are now owner-approved. Require their public
+// production assets and metadata rather than rejecting their stable authoring IDs.
 const assets = path.join(DIST, 'assets');
+let publishedCode = '';
 for (const file of fs.readdirSync(assets).filter((name) => name.endsWith('.js'))) {
-  const code = fs.readFileSync(path.join(assets, file), 'utf8');
-  if (/development-dsa-|dev-dsa-check-\d+/.test(code)) {
-    fail(`development DSA fixture leaked into production asset: ${file}`);
-  }
-  if (/development-roadmap-curriculum|fde-01/.test(code)) {
-    fail(`unpublished roadmap curriculum leaked into production asset: ${file}`);
-  }
+  publishedCode += fs.readFileSync(path.join(assets, file), 'utf8');
 }
+for (const required of ['functions-and-scope', 'forward-deployed-engineering', '/dsa/thinking', 'dev-dsa-check-001']) {
+  if (!publishedCode.includes(required)) fail(`approved public content missing from production: ${required}`);
+}
+if (indexablePages.filter(page => /^\/roadmaps\/[^/]+$/.test(page.path)).length !== 16) fail('all 16 roadmaps must be indexable');
+if (indexablePages.filter(page => /^\/dsa\/thinking\/[^/]+$/.test(page.path)).length !== 35) fail('all 35 guides must be indexable');
 
 for (const w of warnings) console.warn('seo-check warning:', w);
 if (errors.length) { console.error(`\nseo-check FAILED (${errors.length}):`); for (const e of errors) console.error('  - ' + e); process.exit(1); }

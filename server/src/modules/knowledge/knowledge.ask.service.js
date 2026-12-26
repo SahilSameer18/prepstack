@@ -1,6 +1,6 @@
 // Ask PrepStack grounded Q&A service (RAG Phase 3A).
 // Follows RAG_KNOWLEDGE_PLAN.md §3.1 strictly:
-//   - Notes by default; explicitly enabled nonproduction DSA preview may join them.
+//   - Owner-approved Notes and DSA guides; access/quota checks stay unchanged.
 //   - Checks answer cache BEFORE calling embeddings/LLM (keyed by corpusVersion from KnowledgeMeta)
 //   - Abstains early (0 LLM calls) below askMinScore; never gates on $text keyword scores (D8)
 //   - D13 reserve check fails closed so Ask never starves Role Analyzer or AI Project Ideas
@@ -20,7 +20,7 @@ const KnowledgeAskUsage = require('./knowledgeAskUsage.model');
 const { embedQuery } = require('./embedder');
 const { retrieve } = require('./retriever');
 const { getCachedQueryEmbedding, makeSnippet } = require('./knowledge.service');
-const { dsaPreviewEnabled, visibleSources } = require('./knowledge.sources');
+const { visibleSources } = require('./knowledge.sources');
 
 const ANSWER_CACHE_TTL_SEC = 60 * 60;
 const MAX_OUTPUT_TOKENS = 300;
@@ -66,7 +66,7 @@ async function getCorpusVersion() {
 function cacheKeyFor({ question, subject, interviewMode, corpusVersion }) {
   const hash = crypto
     .createHash('sha256')
-    .update(JSON.stringify({ policy: 'source-excerpts-v1', preview: dsaPreviewEnabled(), q: normalizeQuestion(question), subject: subject || '', interviewMode: Boolean(interviewMode), corpusVersion }))
+    .update(JSON.stringify({ policy: 'source-excerpts-notes-dsa-v2', q: normalizeQuestion(question), subject: subject || '', interviewMode: Boolean(interviewMode), corpusVersion }))
     .digest('hex');
   return { hash, redis: redisKey('knowledge', 'ask', hash) };
 }

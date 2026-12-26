@@ -6,11 +6,11 @@ test('sheet and roadmap references open the shared guide without writing progres
   page.on('request', request => { if (request.method() !== 'GET' && /\/api\/(plan|learning|sheets)/.test(request.url())) writes.push(request.url()); });
   await page.goto('/dsa/blind-75');
   await page.getByRole('button', { name: /Arrays.*Hashing/ }).first().click();
-  await page.getByText('Thinking guides for this topic · preview', { exact: true }).first().click();
+  await page.getByText('Thinking guides for this topic', { exact: true }).first().click();
   await page.getByRole('link', { name: /Hash maps and frequency counts/ }).first().click();
   await expect(page).toHaveURL(/\/dsa\/thinking\/hashing$/);
   await page.goto('/roadmaps/dsa#big-o-arrays-hashing');
-  await page.getByText('Thinking guides for this topic · preview', { exact: true }).click();
+  await page.getByText('Thinking guides for this topic', { exact: true }).click();
   await expect(page.getByRole('link', { name: /Hash maps and frequency counts/ })).toBeVisible();
   await page.setViewportSize({ width: 320, height: 900 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
@@ -21,7 +21,7 @@ test('Knowledge deep links open their source variation; Ask loads only on demand
   await page.goto('/dsa/thinking/variable-window#subpattern-last-seen-jump');
   await expect(page.locator('#subpattern-last-seen-jump')).toHaveAttribute('open', '');
   await expect(page.getByRole('heading', { name: 'Ask PrepStack', exact: true })).toHaveCount(0);
-  await page.getByText('Ask about DSA · Knowledge preview', { exact: true }).click();
+  await page.getByText('Ask about DSA', { exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Ask PrepStack', exact: true })).toBeVisible();
 });
 
@@ -31,7 +31,7 @@ test('opening global search records assistance without revealing a task answer',
   await page.keyboard.press('Control+k');
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.getByText('Hints or a related guide were opened in this preview visit.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Hints or a related guide were opened during this visit.', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Compare and self-review' })).toHaveCount(0);
 });
 
@@ -45,13 +45,13 @@ test('My Plan task help preserves saved items and Today keeps its single Start',
   await page.goto('/my-plan/study?tab=plan');
   await page.getByRole('button', { name: /^Options:/ }).first().click();
   const dialog = page.getByRole('dialog', { name: 'Task options', exact: true });
-  await dialog.getByText('Thinking guides for this topic · preview', { exact: true }).click();
+  await dialog.getByText('Thinking guides for this topic', { exact: true }).click();
   await expect(dialog.getByRole('link', { name: /Hash maps and frequency counts/ })).toBeVisible();
   const saved = await page.request.get(API+'/api/plan');
   expect((await saved.json()).data.plan.items).toEqual(before.items);
   await page.keyboard.press('Escape');
   await page.goto('/my-plan/study');
   const today = page.getByRole('region', { name: 'Today', exact: true });
-  await expect(today.getByText('Thinking guides for this topic · preview')).toHaveCount(0);
+  await expect(today.getByText('Thinking guides for this topic')).toHaveCount(0);
   await expect(today.getByRole('button', { name: /^Start/ })).toHaveCount(1);
 });

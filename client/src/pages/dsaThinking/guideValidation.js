@@ -20,7 +20,9 @@ function checkExample(example) {
 export function assertGuide(guide, pattern) {
   check(guide?.id === pattern.guide && guide.patternId === pattern.id, 'identity');
   for (const field of ['version', 'title', 'goal', 'baseline']) check(text(guide[field]), field);
-  check(guide.status === 'development', 'unreviewed release status');
+  // This is the saved authoring format, not the publication gate. Keep source
+  // versions stable; release approval is recorded separately in the register.
+  check(guide.status === 'development', 'unexpected authored guide format');
   check(Array.isArray(guide.prerequisites) && guide.prerequisites.length === pattern.prerequisites.length
     && new Set(guide.prerequisites).size === guide.prerequisites.length
     && guide.prerequisites.every((id) => pattern.prerequisites.includes(id)), 'prerequisites');

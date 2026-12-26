@@ -97,20 +97,20 @@ function GuideBody({ guide, pattern }) {
       <SubpatternList subpatterns={guide.subpatterns} />
       <section className="mt-8">
         <h2 className="font-display text-xl font-bold">Now try a task</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted">The next screen hides pattern labels. Opening this guide still counts as help in this preview visit.</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">The next screen hides pattern labels. Opening this guide still counts as help during this visit.</p>
         <ul className="mt-3 space-y-1">
           {guide.tasks.map((task) => <li key={task.id}><Link to={practicePath(task.id)} className="inline-flex min-h-11 items-center font-semibold text-brand">{task.title} →</Link></li>)}
         </ul>
       </section>
       <Connections pattern={pattern} />
       <details className="mt-8 border-y border-ink/10 py-3" onToggle={event => setKnowledgeOpen(event.currentTarget.open)}>
-        <summary className="cursor-pointer py-3 font-semibold text-brand">Ask about DSA · Knowledge preview</summary>
+        <summary className="cursor-pointer py-3 font-semibold text-brand">Ask about DSA</summary>
         <p className="mt-2 text-sm text-muted">Uses enabled PrepStack sources. Reading or asking for help does not verify your implementation.</p>
         {knowledgeOpen && <AskPrepStack subject="dsa" />}
       </details>
       <section className="mt-8 border-t border-ink/10 pt-6">
         <h2 className="font-display text-xl font-bold">Existing practice and sources</h2>
-        <p className="mt-2 text-sm text-muted">External solves keep their existing progress rules. This preview does not mark them solved.</p>
+        <p className="mt-2 text-sm text-muted">External solves keep their existing progress rules. Reading a guide does not mark them solved.</p>
         <ul className="mt-3 space-y-1">
           {[...guide.practice.map((entry) => ({ title: entry.label, url: entry.ref.id })), ...guide.sources].map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm text-brand underline-offset-4 hover:underline">{source.title} ↗</a></li>)}
         </ul>

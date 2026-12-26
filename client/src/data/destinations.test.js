@@ -25,14 +25,15 @@ describe("navigation destinations", () => {
     expect(matchDestinations("patterns")[0].to).toBe("/dsa/thinking");
   });
 
-  it("excludes Thinking from production links and local search", async () => {
+  it("includes approved Thinking and new roadmaps in production navigation/search", async () => {
     vi.stubEnv("DEV", false);
     vi.resetModules();
     try {
       const production = await import("./destinations");
-      expect(production.NAVIGATION_GROUPS[0].links[0].to).toBeUndefined();
-      expect(production.DESTINATIONS.some(link => link.to.startsWith("/dsa/thinking"))).toBe(false);
-      expect(production.matchDestinations("patterns")).toEqual([]);
+      expect(production.NAVIGATION_GROUPS[0].links[0].to).toBe('/dsa/thinking');
+      expect(production.DESTINATIONS.some(link => link.to.startsWith("/dsa/thinking"))).toBe(true);
+      expect(production.matchDestinations("patterns")[0].to).toBe('/dsa/thinking');
+      expect(production.matchDestinations('Forward Deployed')[0].to).toBe('/roadmaps/forward-deployed-engineering');
     } finally {
       vi.unstubAllEnvs();
       vi.resetModules();

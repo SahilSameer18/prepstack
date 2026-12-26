@@ -1,4 +1,4 @@
-// Public, development-only presentation data. No environment, learner records or providers.
+// Owner-approved public presentation data. No environment, learner records or providers.
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
@@ -11,7 +11,7 @@ function buildRoadmapPreview() {
   const foundations = new Map(curriculum.foundations.map(item => [item.id, item.title]));
   const sources = new Map(curriculum.sources.map(item => [item.id, { title: item.title, url: item.url }]));
   return {
-    marker: 'development-roadmap-curriculum-v1',
+    marker: 'roadmap-curriculum-v1',
     glossary: curriculum.glossary,
     paths: curriculum.paths.map(item => ({
       slug: item.id,
@@ -46,7 +46,7 @@ function render() {
 
 if (require.main === module) {
   fs.writeFileSync(target, render());
-  console.log('Exported development roadmap preview; runtime planner catalogs unchanged.');
+  console.log('Exported public roadmap curriculum; planner catalogues unchanged.');
 }
 
 module.exports = { buildRoadmapPreview, render, target };

@@ -1,9 +1,9 @@
-import { roadmaps } from "./roadmaps";
+import roadmapCatalog from "./roadmapDirectory.json" with { type: 'json' };
 
-// Match the route's release gate: preview builds made with `vite build` are production too.
+// Only implemented public destinations have links. Unbuilt modules stay Upcoming.
 export const NAVIGATION_GROUPS = [
   { name: "DSA", links: [
-    { label: "DSA Thinking", to: import.meta.env.DEV ? "/dsa/thinking" : undefined, preview: import.meta.env.DEV, description: "Learn how to approach a problem", aliases: "patterns problem solving" },
+    { label: "DSA Thinking", to: "/dsa/thinking", description: "Learn how to approach a problem", aliases: "patterns problem solving" },
     { label: "DSA Sheets", to: "/dsa", description: "Practise curated problems" },
   ] },
   { name: "Learn", links: [
@@ -44,7 +44,7 @@ export const DESTINATIONS = [
     .map(([name, slug]) => ({ label: `DSA sheet: ${name}`, to: `/dsa/${slug}` })),
   ...[["Operating Systems", "os"], ["DBMS", "dbms"], ["Computer Networks", "cn"], ["OOP in Java", "oops"], ["System Design", "hld"]]
     .map(([name, slug]) => ({ label: `Notes: ${name}`, to: `/notes/${slug}` })),
-  ...roadmaps.map((r) => ({ label: `Roadmap: ${r.title}`, to: `/roadmaps/${r.slug}` })),
+  ...roadmapCatalog.map((r) => ({ label: `Roadmap: ${r.title}`, to: `/roadmaps/${r.slug}` })),
   { label: "Dashboard", to: "/dashboard" },
   { label: "Profile", to: "/profile" },
   { label: "Privacy policy", to: "/privacy" },

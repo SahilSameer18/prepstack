@@ -1,7 +1,7 @@
 // Pure chunker: turns CS notes, roadmaps and behavioral questions into self-contained chunks.
 // Keeping Definition, Why, Example, and Failure together per topic preserves context and avoids broken code blocks.
 const crypto = require('node:crypto');
-const roadmapCatalog = require('../../shared/content/roadmapCatalog.json');
+const roadmapCatalog = require('../../shared/content/roadmapReadingCatalog.json');
 const behavioralQuestions = require('../../shared/content/behavioralQuestions.json');
 const { findTopicIdentity } = require('../learning/topicIdentity');
 const dsaPreview = require('../../shared/content/dsaThinkingPreview.json');
@@ -145,7 +145,7 @@ function chunkBehavioralItem(item, opts = {}) {
 function buildChunks({
   embeddingModel = process.env.EMBEDDING_MODEL || 'gemini-embedding-001',
   embeddingDims = Number(process.env.EMBEDDING_DIMS) || 768,
-  includeDsaThinking = false,
+  includeDsaThinking = true,
 } = {}) {
   const opts = { embeddingModel, embeddingDims };
   const chunks = [];
@@ -165,8 +165,8 @@ function buildChunks({
     chunks.push(chunkBehavioralItem(item, opts));
   }
 
-  // Explicit build option only. The live seed's defaults remain the reviewed
-  // corpus; preview ingestion is tested in a disposable database separately.
+  // Owner-approved DSA guides are part of normal ingestion. An explicit false
+  // remains useful for compatibility checks; no ingestion happens on startup.
   if (includeDsaThinking)
     for (const unit of dsaPreview)
       chunks.push(

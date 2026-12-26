@@ -40,10 +40,10 @@ for (const [theme, width] of [['dark', 1440], ['light', 1440], ['dark', 390]]) {
   });
 }
 
-test('catalogue exposes exactly the nine current paths without competing previews', async ({ page }) => {
+test('catalogue exposes all 16 public paths without competing previews', async ({ page }) => {
   await page.goto('/roadmaps');
   await expect(page.getByRole('heading', { name: 'Choose what you want to build.' })).toBeVisible();
-  await expect(page.locator('main a[href^="/roadmaps/"]:not([href="/roadmaps/preview"])')).toHaveCount(9);
+  await expect(page.locator('main a[href^="/roadmaps/"]:not([href="/roadmaps/preview"])')).toHaveCount(16);
   await expect(page.getByText('Browse roadmap previews')).toHaveCount(0);
   await page.getByRole('link', { name: /Frontend Development.*Explore roadmap/ }).click();
   await expect(page.getByRole('heading', { name: 'Internet & Web Fundamentals', exact: true })).toBeVisible();
@@ -113,26 +113,24 @@ test('mobile milestone picker and touch toggles stay in place after scrolling', 
   await context.close();
 });
 
-test('seven new path previews retain explicit candidate status and FDE AI is optional', async ({ page }) => {
+test('new public paths and old preview bookmarks work; FDE AI stays optional', async ({ page }) => {
   await page.goto('/roadmaps');
-  await page.getByRole('link', { name: 'Review new roadmaps', exact: true }).click();
-  await expect(page.locator('main a[href^="/roadmaps/preview/"]')).toHaveCount(7);
-  await expect(page).toHaveTitle('Roadmap topic preview | PrepStack');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-  await page.getByRole('link', { name: /Forward Deployed Engineering/ }).click();
-  await expect(page.getByText('Candidate path · Curriculum preview', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: /Forward Deployed Engineering.*Explore roadmap/ }).click();
+  await expect(page).toHaveURL(/\/roadmaps\/forward-deployed-engineering$/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/roadmaps\/forward-deployed-engineering$/);
   await page.goto('/roadmaps/preview/forward-deployed-engineering#fde-04/ai-workflow');
+  await expect(page).toHaveURL(/\/roadmaps\/forward-deployed-engineering#fde-04\/ai-workflow$/);
   await expect(page.getByRole('button', { name: /^AI-focused workflow/ })).toHaveAttribute('aria-expanded', 'true');
   await expect(page.getByText('Before this group: AI application foundations.', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /^AI-focused workflow/ })).toContainText('Optional');
   await page.getByRole('button', { name: /^Conventional integration/ }).click();
-  await expect(page.getByText('Workflow rules', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Conventional integration/ })).not.toContainText('Optional');
-  const requiredChecks = page.getByRole('heading', { name: 'Check your understanding', exact: true }).locator('..');
+  await expect(page.locator('[id="fde-04/conventional-workflow-content"]').getByText(/Workflow rules.*Form and API flow/)).toBeVisible();
+  const requiredChecks = page.getByText('Check your understanding', { exact: true }).locator('..');
   await expect(requiredChecks).not.toContainText('Evaluate support and abstention');
+  await page.getByText('Mini-project', { exact: true }).click();
   await page.getByText('Optional extension', { exact: true }).click();
-  await expect(page.getByRole('region', { name: 'Milestone resources and checks' }).getByText('Evaluate support and abstention; keep the conventional workflow usable.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Resources and practice' }).getByText('Evaluate support and abstention; keep the conventional workflow usable.', { exact: true })).toBeVisible();
 });
 
 test('all 16 paths, 127 steps and 272 activities render with working reading links', async ({ page }, testInfo) => {
@@ -146,7 +144,7 @@ test('all 16 paths, 127 steps and 272 activities render with working reading lin
   for (const [index, path] of paths.entries()) {
     await page.setViewportSize({ width: index % 2 ? 390 : 1440, height: 900 });
     for (const milestone of path.milestones) {
-      await page.goto(`/roadmaps/${path.candidate ? 'preview/' : ''}${path.slug}#${milestone.id}`);
+      await page.goto(`/roadmaps/${path.slug}#${milestone.id}`);
       await expect(page.getByRole('heading', { name: milestone.title, exact: true, level: 2 })).toBeVisible();
       for (const group of milestone.groups) {
         const button = page.locator(`[id="${milestone.id}/${group.id}"]`);
@@ -158,7 +156,10 @@ test('all 16 paths, 127 steps and 272 activities render with working reading lin
         await expect(panel.locator('a').filter({ hasText: group.activity.learn.label })).toHaveAttribute('href', group.activity.learn.href);
         activities++;
       }
-      if (path.candidate) await expect(page.getByText(milestone.project.brief, { exact: true })).toBeVisible();
+      if (path.candidate) {
+        await page.getByText('Mini-project', { exact: true }).click();
+        await expect(page.getByText(milestone.project.brief, { exact: true })).toBeVisible();
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       visited++;
     }
@@ -198,7 +199,7 @@ test('legacy links, unknown fragments, unknown candidates and reduced motion are
   await page.goto('/roadmaps/preview/frontend#%E0%A4%A');
   await expect(page.getByRole('heading', { name: 'Internet & Web Fundamentals', exact: true })).toBeVisible();
   await page.goto('/roadmaps/preview/missing');
-  await expect(page.getByRole('heading', { name: /not found/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Choose what you want to build.' })).toBeVisible();
 });
 
 test('saved plan items are unchanged after reading a preview', async ({ page }) => {

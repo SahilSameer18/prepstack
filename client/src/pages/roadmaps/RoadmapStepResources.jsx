@@ -40,7 +40,11 @@ export default function RoadmapStepResources({ step, isDsa }) {
           <details className="py-1">
             <summary className="cursor-pointer py-4 font-semibold text-fg">Mini-project</summary>
             <p className="pb-3 text-base leading-relaxed text-fg-3">{step.project.brief}</p>
-            <Link to={projectLink(step.project)} className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand">Generate an idea with {step.project.stack}<ArrowRight aria-hidden="true" /></Link>
+            {step.project.deliverables && <ul className="list-disc space-y-2 pb-4 pl-5 text-sm leading-relaxed text-fg-3">{step.project.deliverables.map(item => <li key={item}>{item}</li>)}</ul>}
+            {step.project.optionalDeliverables?.length > 0 && <details className="mb-4"><summary className="cursor-pointer py-3 font-semibold text-fg">Optional extension</summary><ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-fg-3">{[...step.project.optionalDeliverables, ...step.project.optionalChecks].map(item => <li key={item}>{item}</li>)}</ul></details>}
+            {step.project.rubric && <ul aria-label="Project review criteria" className="list-disc space-y-2 pb-4 pl-5 text-sm leading-relaxed text-fg-3">{step.project.rubric.map(item => <li key={item}>{item}</li>)}</ul>}
+            {step.project.toolPolicy && <p className="pb-4 text-sm leading-relaxed text-muted">{step.project.toolPolicy}</p>}
+            {step.project.stack && <Link to={projectLink(step.project)} className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand">Generate an idea with {step.project.stack}<ArrowRight aria-hidden="true" /></Link>}
           </details>
         )}
       </div>

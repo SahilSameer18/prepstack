@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "phase": "8.1",
-  "status": "local-curriculum-draft-not-published",
+  "status": "owner-approved-for-production",
   "sourceAccessDate": "2026-12-24",
-  "authority": "Design overlay only. Not imported by app, planner, evidence or Knowledge. IDs are draft curriculum identities, not saved milestone/skill IDs. No automatic completion transfer.",
+  "authority": "Owner-approved public reading curriculum. Generated presentation and Knowledge reading exports consume this source. Historical path classification labels identify the original overlays and seven expansion paths; they do not gate publication. Planner IDs, saved snapshots and scheduling remain separate. No automatic completion transfer.",
   "sources": [
     {
       "id": "P01",
@@ -7103,5 +7103,10 @@
       ],
       "stage": "8.3-before-release"
     }
-  ]
+  ],
+  "publicationApproval": {
+    "approvedBy": "owner",
+    "date": "2026-12-26",
+    "independentReviewClaim": false
+  }
 }

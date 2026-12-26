@@ -21,13 +21,7 @@ const RouteSeo = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const isThinkingPreview = import.meta.env.DEV && /^\/dsa\/(thinking|practice)(\/|$)/.test(pathname);
-    const isRoadmapPreview = import.meta.env.DEV && /^\/roadmaps\/preview(\/|$)/.test(pathname);
-    const page = isRoadmapPreview
-      ? { path: pathname, title: 'Roadmap topic preview | PrepStack', description: 'Explore draft roadmap topic groups and prerequisites.', noindex: true }
-      : isThinkingPreview
-      ? { path: pathname, title: 'DSA thinking and practice | PrepStack', description: 'Development preview of DSA thinking and practice.', noindex: true }
-      : pageFor(pathname);
+    const page = pageFor(pathname);
     const url = page.path ? absoluteUrl(page.path) : null;
 
     document.title = page.title;

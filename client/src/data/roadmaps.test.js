@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { roadmaps } from "./roadmaps";
+import { roadmapCatalog } from './roadmapCatalog';
 import { ROADMAP } from "../utils/reportLinks";
 import { allPages } from "../seo/pages";
 
@@ -143,7 +144,7 @@ describe("the copies of the roadmap list stay in sync with the data", () => {
 
   it("the SEO pages list exactly these roadmaps", () => {
     const seo = allPages.filter((p) => /^\/roadmaps\/[^/]+$/.test(p.path)).map((p) => p.path.split("/")[2]).sort();
-    expect(seo).toEqual(slugs);
+    expect(seo).toEqual(roadmapCatalog.map(path => path.slug).sort());
   });
   it("the report links know the name of every roadmap", () => {
     expect(Object.keys(ROADMAP).sort()).toEqual(slugs);

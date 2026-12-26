@@ -1,8 +1,8 @@
 # PrepStack
 
-## Current learner-experience review
+## Current release status
 
-The owner-approved Roadmaps catalogue/navigation and delivery-3 local activity authoring are implemented: 16 local paths, 127 steps, 272 reading/practice/self-check entries and 44 candidate project briefs. [Current verification and limits](TESTING.md#roadmaps-delivery-phase-3--26-december-2026) separate local rendering/representative checks from full project execution, independent review and publication. Production retains the original nine-path topic data; candidates and corrected topic-group drafts remain development-only. [BUILD_CHECKLIST.md](BUILD_CHECKLIST.md#current-execution) owns the next approval and execution order. Notes presentation remains on hold; existing features, depth, Java-first curriculum, protected data and release gates stay intact.
+The owner approved all implemented content for production. The release build now includes **16 roadmap readers / 127 steps / 272 topic activities** and **35 DSA Thinking guides / 125 decision units / 105 manual practice tasks**, with public navigation and direct links. Existing My Plan schedules and progress remain intact; seven expansion readers are not new planner goals. [Verification](TESTING.md#production-publication-readiness--26-december-2026) records local release checks. The owner handles deployment; the deployed revision and live backend are not verified here. Knowledge has an updated **835-chunk manifest** and needs a separate [live database refresh](docs/HANDOFF.md#production-release-steps). Independent review is not implied by publication approval. [Current checklist](BUILD_CHECKLIST.md#current-execution) owns the next step: discuss Phase 8A visual roadmaps.
 
 <div align="center">
 
@@ -30,7 +30,7 @@ Most people do not fail interview preparation for lack of material. They fail be
 - **Builds a plan from your goal and your hours** (campus placements, a switch to a developer role, or big-tech interviews). It shows what fits before you sign in, and an honest finish date when it does not.
 - **Keeps going after a bad week.** Pause, resume, rebuild from today, lighter days and a changed study calendar all show a preview before anything is saved, and finished work is kept.
 - **Brings problems back for review** (spaced reviews that depend on whether you solved it alone, with hints, or needed the solution).
-- **Keeps everything in one place:** five DSA sheets, sourced CS notes with quizzes (OS, DBMS, networks, OOP, system design), nine roadmaps, a behavioral guide, and a Role Analyzer that matches your resume to a job description and turns the gaps into a plan.
+- **Keeps everything in one place:** five DSA sheets, sourced CS notes with quizzes (OS, DBMS, networks, OOP, system design), sixteen roadmaps, DSA Thinking guides and practice, a behavioral guide, and a Role Analyzer that matches your resume to a job description and turns the gaps into a plan.
 - **The planner uses deterministic scheduling rules**, so the same input gives the same plan. Separate AI features help with project ideas, resume-to-role analysis, semantic search, and cited answers in Ask PrepStack.
 
 **Free.** Reading (sheets, notes, roadmaps, the plan preview) needs no account; saving a plan and progress needs a login.
@@ -41,8 +41,8 @@ Most people do not fail interview preparation for lack of material. They fail be
 |---|---|
 | Deployment | [Frontend URL](https://prepstack-ss.vercel.app). This README does not confirm the deployed revision or backend availability; local verification is not a live-site check. |
 | Built locally | My Plan, accounts, sheets, Notes, roadmaps, Role Analyzer, project ideas and Knowledge Search/Ask. The latest Phase 3 Notes batch and Phase 4 DSA integration are locally verified; release limits are described below. |
-| Development preview | 35 DSA thinking guides, 125 subpatterns/decision units and 105 self-review tasks. Draft routes and content are excluded from the production client. |
-| Next approved work | **8 → 7 → 5 → 6:** Roadmaps, Career preparation, SQL, then LLD/machine coding. Roadmaps delivery phases 1–2 and delivery-3 local authoring/reader integration are complete. Next approval: **delivery 4 integration/release preparation** within original 8.3–8.5; the new curriculum is not published. |
+| Production build | 16 roadmap readers and 35 DSA Thinking guides with 105 manual practice tasks. Public routes, navigation and SEO are enabled. Reading/practice does not imply automatic grading or saved task completion. |
+| Next work | Owner deployment and the separate Knowledge refresh, then plan **Phase 8A visual roadmaps** before coding. Main module order remains **8 → 7 → 5 → 6**. SQL, LLD and other unbuilt modules remain Upcoming. |
 
 The [current checklist](BUILD_CHECKLIST.md#current-execution) controls approved work; [project status](PROJECT_STATUS.md) and [verification records](TESTING.md) distinguish local completion from review, publication and deployment.
 
@@ -862,7 +862,7 @@ With Redis on, cached public reads can show content up to about 15 minutes old a
 | Script | Description |
 |---|---|
 | `npm run dev` | Launches the dev server |
-| `npm run build` | Builds the bundle, then writes one HTML page per route (title, description, share tags, and for notes sections, sheets, roadmaps and the behavioral guide the real text), `sitemap.xml` and `robots.txt` (latest recorded build: 103 pages / 93 indexable, including 66 notes sections; development-only DSA routes/content excluded), and fails if any SEO check fails |
+| `npm run build` | Builds the bundle, then writes one HTML page per route (title, description, share tags, and for notes sections, sheets, roadmaps and the behavioral guide the real text), `sitemap.xml` and `robots.txt` (latest recorded build: 252 pages / 136 indexable, including 66 notes sections, 16 roadmap paths and 35 DSA guides; manual practice pages use noindex), and fails if any SEO check fails |
 | `npm run build:app` | Plain Vite build only (no SEO step) |
 | `npm run lint` | Analyzes code style with ESLint |
 | `npm run preview` | Previews the production bundle |
@@ -934,7 +934,7 @@ The rules checked on every plan: no duplicate items; nothing outside the plan wi
 
 ### Roadmap
 
-- **Phase 8 — Roadmaps:** the [baseline](docs/content/source-notes/roadmap-phase80.md), [research](docs/content/source-notes/roadmap-phase81.md) and approved catalogue/navigation are preserved. Delivery 3 adds 272 source-attributed reading/practice/self-check entries and 44 candidate milestone briefs across all 16 local paths / 127 steps. Existing paths use canonical `/roadmaps/:slug`; the DEV-only **Review new roadmaps** link opens seven candidates. Old existing-path preview URLs alias canonical routes in DEV. [Verification](TESTING.md#roadmaps-delivery-phase-3--26-december-2026) includes 269 client tests and an all-activity browser tour. Production uses original topics and excludes new group/candidate metadata. Delivery 4 handles release integration; no automatic publication or saved-progress migration. [Original subphases](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages).
+- **Phase 8 — Roadmaps:** all 16 approved paths share one public directory/detail reader, with 127 milestones, 272 group activities and 44 expansion project briefs. Legacy preview bookmarks redirect to canonical routes. Existing planner catalogues, saved snapshots and progress remain unchanged; the seven expansion readers are not supported as new planner goals. [Release verification](TESTING.md#production-publication-readiness--26-december-2026) and [live release steps](docs/HANDOFF.md#production-release-steps) separate production code from deployment/Atlas refresh. Independent review and full specialist project execution are not claimed. Next: discuss Phase 8A visual navigation. [Original scope](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages).
 - **Expansion scope:** [batches A–F](direction/module/ROADMAP_MODULE.md#delivery-batches) preserve nine paths and develop Data Engineering, QA/Test Automation, AI Application Engineering, Cybersecurity Foundations, Platform/SRE, MLOps/ML Engineering and FDE. All seven now have local curriculum/activity/project drafts, with manual evaluation and pending specialist review/full tool execution/publication; they are not new My Plan goals. FDE AI stays optional. Phase 8A remains a separate graph over the same curriculum after list/link stability.
 - **Then 7 → 5 → 6:** Career preparation, SQL practice, then LLD/machine coding. SQL and LLD are deferred, not removed; future practice must be connected without rewriting saved progress.
 - **Release work remains separate:** required DSA review, publication approval, backup/restore readiness, Notes/Knowledge re-seeding, real embeddings and deployed checks. A My Plan learner pilot also remains pending ([kit](docs/research/STUDENT_CHECK.md)).
@@ -952,7 +952,7 @@ See the [docs index](docs/README.md) for implementation notes, research, and pla
 | [direction/whole/MODULE_IMPLEMENTATION_PLANS.md](direction/whole/MODULE_IMPLEMENTATION_PLANS.md) | Shared implementation contracts and module sequencing |
 | [direction/module/ROADMAP_MODULE.md](direction/module/ROADMAP_MODULE.md) | Phase 8 scope, six subphases and separate 8A extension |
 | [docs/plans/DSA_LESSONS_PLAN.md](docs/plans/DSA_LESSONS_PLAN.md) | Phase 4 thinking-guide scope, subphases and release gates |
-| [docs/content/source-notes/dsa-phase45.md](docs/content/source-notes/dsa-phase45.md) | Local DSA integrations, Knowledge preview commands and release/rollback handoff |
+| [docs/content/source-notes/dsa-phase45.md](docs/content/source-notes/dsa-phase45.md) | Historical DSA integration research and initial release/rollback handoff; current commands are in docs/HANDOFF.md |
 | [TESTING.md](TESTING.md) | What is tested, how, and what is not covered |
 | [docs/ENGINEERING.md](docs/ENGINEERING.md) | More engineering details behind the highlights above |
 | [docs/plans/MY_PLAN_PLAN.md](docs/plans/MY_PLAN_PLAN.md) | How My plan works and why |

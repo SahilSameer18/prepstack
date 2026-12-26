@@ -21,8 +21,8 @@ const OBSTACLES = [
 const HELP_LABELS = {
   independent: 'No help opened before comparison; first exposure was self-reported.',
   unknown: 'Prior exposure is unknown or reported. This is not an independent-work claim.',
-  hinted: 'Hints or a related guide were opened in this preview visit.',
-  'solution-seen': 'The answer was already opened in this preview visit.',
+  hinted: 'Hints or a related guide were opened during this visit.',
+  'solution-seen': 'The answer was already opened during this visit.',
 };
 
 // The comparison button is replaced by feedback. Give keyboard users a stable
@@ -160,7 +160,7 @@ function PracticeBody({ task, guide, setId }) {
             <button type="button" onClick={retry} className="min-h-11 text-sm font-semibold text-brand">Try again with help history kept</button>
             {queue ? (
               queue.nextPath ? <Link to={queue.nextPath} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand">Next task in this set →</Link>
-                : <p className="text-sm text-muted">End of this set’s order. This preview does not record set completion.</p>
+                : <p className="text-sm text-muted">End of this set’s order. Set completion is not recorded.</p>
             ) : nextTask && <Link to={practicePath(nextTask.id)} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand">{nextTask.title} →</Link>}
             <Link to={guidePath(guide.patternId)} className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4">Open the related guide</Link>
           </div>

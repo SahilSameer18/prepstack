@@ -22,7 +22,7 @@ const {
 } = require('../src/modules/knowledge/retriever');
 const { KnowledgeChunk, KnowledgeMeta } = require('../src/modules/knowledge/knowledgeChunk.model');
 const { resetBudgetMemory } = require('../src/modules/ai/aiBudget');
-const roadmapCatalog = require('../src/shared/content/roadmapCatalog.json');
+const roadmapCatalog = require('../src/shared/content/roadmapReadingCatalog.json');
 
 describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
   it('builds deterministic chunks and never leaves unbalanced code fences', () => {
@@ -122,6 +122,8 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
         assert.ok(validNoteUrls.has(chunk.url), `Invalid note url: ${chunk.url}`);
       } else if (chunk.sourceType === 'roadmap') {
         assert.ok(validRoadmapUrls.has(chunk.url), `Invalid roadmap url: ${chunk.url}`);
+      } else if (chunk.sourceType === 'dsa-guide') {
+        assert.ok(chunk.url.startsWith('/dsa/thinking/'));
       } else {
         assert.equal(chunk.url, '/behavioral');
       }

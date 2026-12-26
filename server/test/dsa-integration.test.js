@@ -28,8 +28,8 @@ describe('Phase 4.5 local integration', () => {
   });
   it('exports only authored guide material and preserves every existing chunk', async () => {
     assert.deepEqual(await buildDsaKnowledge(), exported);
-    const base = buildChunks(), preview = buildChunks({ includeDsaThinking: true });
-    assert.equal(base.length, manifest.totalChunks);
+    const base = buildChunks({ includeDsaThinking: false }), preview = buildChunks();
+    assert.equal(preview.length, manifest.totalChunks);
     assert.deepEqual(preview.slice(0, base.length), base);
     assert.equal(preview.length - base.length, 125);
     assert.equal(new Set(preview.map(chunk => chunk.chunkId)).size, preview.length);
@@ -59,13 +59,13 @@ describe('Phase 4.5 local integration', () => {
     assert.ok(answer.citations.some(citation => citation.sectionId === target.sectionId));
     delete process.env.DSA_THINKING_PREVIEW;
     resetSearchCache();
-    const hidden = await searchKnowledge({ q: 'longest unique substring', subject: 'dsa', embedFn: async () => vector(true) });
-    assert.deepEqual(hidden.results, []);
+    const published = await searchKnowledge({ q: 'longest unique substring', subject: 'dsa', embedFn: async () => vector(true) });
+    assert.ok(published.results.some(result => result.sectionId === target.sectionId));
     process.env.DSA_THINKING_PREVIEW = 'true'; process.env.NODE_ENV = 'production';
-    assert.deepEqual(visibleSources({ ask: true }), 'notes');
-    assert.ok(!visibleSources().$in.includes('dsa-guide'));
+    assert.deepEqual(visibleSources({ ask: true }), { $in: ['notes', 'dsa-guide'] });
+    assert.ok(visibleSources().$in.includes('dsa-guide'));
     delete process.env.NODE_ENV;
-    assert.equal(visibleSources({ ask: true }), 'notes', 'unset environment fails closed');
+    assert.deepEqual(visibleSources({ ask: true }), { $in: ['notes', 'dsa-guide'] }, 'source publication must not depend on development environment');
     process.env.NODE_ENV = 'test';
   });
 });

@@ -6,7 +6,7 @@
   "decisions": {
     "dsaFirstLanguage": "Java",
     "independentReviewers": "none available",
-    "publication": "No new or materially changed technical content released without independent review and explicit owner approval."
+    "publication": "No new or materially changed technical content released without independent review and explicit owner approval. Owner explicitly approved production publication of the implemented content on 26 December 2026; independent-review status is not changed by that approval."
   },
   "policy": "direction/whole/CONTENT_GOVERNANCE_STANDARD.md",
   "sourceRegister": "docs/content/SOURCES.md",
@@ -110860,24 +110860,24 @@
   },
   "dsaThinkingIntegration": {
     "phase": "4.5",
-    "status": "local-integration-verified",
+    "status": "owner-approved-for-production",
     "sourceNotes": "docs/content/source-notes/dsa-phase45.md",
     "evidence": "TESTING.md",
     "export": "server/src/shared/content/dsaThinkingPreview.json",
     "sha256": "d1e71d5050afd2e60c66d3cdd282059e25c77c262cd44c1c09b732c3fc4e0ad6",
     "guides": 35,
     "units": 125,
-    "publishedChunks": 666,
-    "previewChunks": 791,
+    "publishedChunks": 835,
+    "previewChunks": 835,
     "progressMigration": false,
     "independentReview": "pending",
-    "release": "hold"
+    "release": "owner-approved-for-production"
   },
   "roadmapCurriculum": {
     "phase": "8.1",
-    "status": "local-structure-self-checked-not-published",
+    "status": "owner-approved-for-production",
     "curriculum": "docs/content/roadmap-curriculum.json",
-    "contentHash": "0cdaeb3d6ddf1c2c99214e138c361463eb8ce655a93ca0c20eaf9ec50e78d5de",
+    "contentHash": "ce6edab617a8094ea9934e684b7446f3e3708080f7cac3895f7df9fb4f29d0a2",
     "sourceNotes": "docs/content/source-notes/roadmap-phase81.md",
     "expansionResearch": "docs/content/source-notes/roadmap-expansion-phase81.md",
     "existingPaths": 9,
@@ -110889,40 +110889,41 @@
     "sourceRecords": 49,
     "sharedDraftFoundations": 15,
     "progressMigration": false,
-    "runtimeConsumption": false,
-    "knowledgePublication": false,
+    "runtimeConsumption": true,
+    "knowledgePublication": true,
     "checks": {
       "structure": "passed",
       "selfReview": "passed",
       "independentReview": "pending",
-      "release": "hold"
+      "release": "owner-approved-for-production"
     },
-    "limits": "Curriculum design/source scopes and synthetic structural tests only; exact per-group resource/exercise/rubric execution is 8.3 work. Current runtime wording corrections remain explicitly assigned to 8.3."
+    "limits": "All 16 paths are public reading in the production build. No seven-goal planner expansion, independent specialist review or universal toolchain execution is claimed.",
+    "phase81ContentHash": "0cdaeb3d6ddf1c2c99214e138c361463eb8ce655a93ca0c20eaf9ec50e78d5de"
   },
   "roadmapPresentation": {
-    "phase": "8.3-local-authoring",
-    "status": "local-preview-activities-verified",
+    "phase": "8.3-publication",
+    "status": "owner-approved-for-production",
     "sourceNotes": "docs/content/source-notes/roadmap-phase81.md",
     "projection": "client/src/data/roadmapPreview.json",
-    "projectionHash": "912e1de404929fe334132784881a6a6d434daf244d43da372460b27d49b5f5b0",
+    "projectionHash": "642bd35ecaaf24af30ba2a3e5bb0d35ac904e7b1714c93c4387b8569910570ab",
     "paths": 16,
     "milestones": 127,
     "topicGroups": 272,
     "developmentPreviewConsumption": true,
-    "productionConsumption": false,
+    "productionConsumption": true,
     "progressMigration": false,
     "newPlannerGoals": false,
     "checks": {
       "independentReview": "pending",
-      "release": "hold"
+      "release": "owner-approved-for-production"
     },
     "phase82ProjectionHash": "65988c7f3159c526e2b3ace7e06b545ec2f32caf78b7c490559de7b479cca495"
   },
   "roadmapActivities": {
     "phase": "Roadmaps delivery 3 / original 8.3 authoring",
-    "status": "authored-and-wired-locally-not-published",
+    "status": "owner-approved-for-production",
     "source": "docs/content/roadmap-activities.json",
-    "sha256": "30917b6e651eed7c66d423cc63057b21aacc75ec8e11db2c886d7fee9aea6455",
+    "sha256": "f4d10344b4a239607854aa0ad53a4dc3cc7189ff7c9a2d740b064df5c7a7dd1c",
     "projection": "client/src/data/roadmapPreview.json",
     "sourceNotes": "docs/content/source-notes/roadmap-phase81.md",
     "expansionResearch": "docs/content/source-notes/roadmap-expansion-phase81.md",
@@ -110947,10 +110948,33 @@
     "contentReview": "Source scopes recorded; technical self-check. Full chapter/tool execution and specialist independent review not claimed.",
     "independentReview": "pending",
     "learnerExperienceValidation": "pending",
-    "publication": "hold",
-    "runtime": "Development preview only; existing production topics and planner catalogs unchanged.",
+    "publication": "owner-approved-for-production",
+    "runtime": "Canonical production reader for all 16 paths; original planner catalogues and snapshots unchanged.",
     "progressMigration": false,
     "plannerGoalExpansion": false,
-    "knowledgePublication": false
+    "knowledgePublication": true
+  },
+  "productionRelease": {
+    "date": "2026-12-26",
+    "approvedBy": "owner",
+    "scope": "All already implemented content and features; remove development-only publication gates. No deployment or database write by the agent.",
+    "independentReviewClaim": false,
+    "liveDeployment": "owner-managed; not verified",
+    "knowledgeLiveReseed": "pending; local manifest has 835 chunks",
+    "evidence": "TESTING.md#production-publication-readiness--26-december-2026",
+    "checks": {
+      "serverFullSuite": 1272,
+      "clientFullSuite": 269,
+      "browserDistinctCases": 48,
+      "builtProductionRoadmaps": 16,
+      "builtProductionGuides": 35,
+      "builtProductionTasks": 105,
+      "prerenderPages": 252,
+      "indexablePages": 136,
+      "lint": "passed",
+      "buildSeo": "passed",
+      "liveDeployment": "not-run",
+      "liveKnowledgeSeed": "not-run"
+    }
   }
 }
