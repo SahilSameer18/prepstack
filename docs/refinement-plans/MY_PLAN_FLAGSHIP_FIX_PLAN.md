@@ -44,7 +44,7 @@ This file is not a new seventeenth phase. Use its work packages at the checkpoin
 
 ### Corrective order and scope
 
-Use BUILD_CHECKLIST.md as the single sequence. First review the complete DSA, Notes and Roadmap examples/screens in the educational standard. After owner approval, implement one bounded corrective batch, then apply the accepted approach selectively and resume 8.3 → 8.4 → 8.5. The main order remains 8 → 7 → 5 → 6, followed by existing downstream dependencies. Do not require a full Notes/DSA rewrite before Roadmap authoring can continue. Reproduce critical planner defects separately; correctness maintenance need not wait for the 10D redesign. Broad adaptive work remains in 10D.
+Use BUILD_CHECKLIST.md as the single sequence. First review the complete DSA, Notes and Roadmap examples/screens in the educational standard. After owner approval, implement one bounded corrective batch, then apply the accepted approach selectively and resume 8.3 → 8.4 → 8.5. The main order remains 8 → 7 → 6 → 5, followed by existing downstream dependencies. Do not require a full Notes/DSA rewrite before Roadmap authoring can continue. Reproduce critical planner defects separately; correctness maintenance need not wait for the 10D redesign. Broad adaptive work remains in 10D.
 
 ### Non-negotiable requirements
 

@@ -925,7 +925,7 @@ Practical exercises use local/disposable controlled environments. No server exec
 
 ## 15. Implementation sequencing and work packages
 
-**Owner-approved build order: 8 → 7 → 5 → 6.** Start Roadmaps, then Career preparation, then return to SQL and LLD/machine coding. Phases 5 and 6 are deferred, not removed. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged.
+**Owner-approved build order: 8 → 7 → 6 → 5.** Roadmaps and Career are complete; the owner approved LLD/machine coding next, then SQL, on 28 December 2026. Phase numbers and scope stay unchanged; Phase 6 does not depend on Phase 5. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged.
 
 The owner requested this execution change after Phase 4.5. The following six subphases are the current Phase 8 implementation plan. They replace the earlier R0–R7 Backend-first rollout sequence; the research examples and later expansion ideas elsewhere in this companion remain references, not extra work silently added to Phase 8.
 
@@ -1010,7 +1010,7 @@ Batches are curriculum groups within 8.1–8.5, not new numbered phases or six e
 
 ### Visual graph — Phase 8A
 
-The owner-approved interactive reading map is implemented locally across all sixteen published readers. It shares the same milestone/topic-group identities, resources, prerequisites and reader destinations; it is not a duplicate curriculum or progress store. Desktop routes adapt to actual optional branches; mobile uses an ordered path with inline selected-step detail. Existing fragment bookmarks remain reader links, and no login or personal API is required for public exploration. [Verification and limits](../../TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026) distinguish focused checks from broader learner/device validation. The owner's approved scope does not require pan/zoom, a graph library, new persistence or personalised skill scoring. Additional graph features need discussion. The top-level order remains **8 → 7 → 5 → 6**.
+The owner-approved interactive reading map is implemented locally across all sixteen published readers. It shares the same milestone/topic-group identities, resources, prerequisites and reader destinations; it is not a duplicate curriculum or progress store. Desktop routes adapt to actual optional branches; mobile uses an ordered path with inline selected-step detail. Existing fragment bookmarks remain reader links, and no login or personal API is required for public exploration. [Verification and limits](../../TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026) distinguish focused checks from broader learner/device validation. The owner's approved scope does not require pan/zoom, a graph library, new persistence or personalised skill scoring. Additional graph features need discussion. The top-level order remains **8 → 7 → 6 → 5**.
 
 ### Deferrals and release boundaries
 

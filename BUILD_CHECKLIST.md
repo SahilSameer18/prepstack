@@ -2,6 +2,20 @@
 
 ## Current execution
 
+
+### Phase 6.0 — written planning complete; visual approval pending
+
+**28 December 2026 owner decisions:** execute **8 → 7 → 6 → 5**; target **0–4 YOE** and at least MAANG-level interview preparation depth, with simple wording and no content compromise. Phase 6 depends on shared Phase 2 contracts and Phase 3 OOP, not Phase 5 SQL. The owner confirmed Phase 7 live checks passed; the earlier Render incident is historical.
+
+- [x] Reconcile the existing Phase 6, OOP, teaching and assessment plans; retain 12 guides, eight cases and ten assignments.
+- [x] Record primary-source learning/employer/technical research, owner resources and cheat-sheet corrections, with access/reuse limits.
+- [x] Define exactly eight subphases (6.0–6.7), one learner journey, authoring/verification requirements, module responsibilities and explicit runtime/storage decision gates in the existing module plan.
+- [x] Record that the initial ten UI boards were shown and found confusing; mark them superseded. The owner will provide reference pictures. No replacement UI generated or application code authorised by completing the written plan.
+- [x] Verify documentation paths/anchors, 12/8/10 coverage, eight subphases, execution-order consistency and diff scope; record planning-only results in TESTING.md.
+- [ ] After the owner's references arrive: propose the complete desktop/mobile flow and important states, obtain design approval, then authorise 6.1 application implementation separately.
+
+**Authority:** [Phase 6 specification](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#lld-and-machine-coding-phase-6), [research/resources](docs/content/source-notes/lld-phase60.md), [superseded concept archive](docs/refinement-plans/phase6-ui/README.md). This is the single execution checklist; other documents specify scope and evidence, not another backlog. Written planning is complete; 6.0's visual-approval gate remains open. No application tests/build, provider calls, seed, migration or deployment is required for this documentation-only task.
+
 ### Phase 7.3 — technically complete locally
 
 Owner authorised completion of the entire Phase 7. Preserve the four resumes, three template families, 65 question IDs, transient drafts, protected Resume access, public Behavioral access and existing design. No new storage, scoring, provider calls or planner writes.
@@ -11,9 +25,9 @@ Owner authorised completion of the entire Phase 7. Preserve the four resumes, th
 - [x] Run affected client/server checks, browser journeys, lint/build and asset/governance checks; review the final diff.
 - [x] Record owner-reported deployment and Notes/Knowledge ingestion separately from agent live checks; reconcile existing status, plans and release handoff.
 
-Owner supplied successful Notes seed and Knowledge ingestion logs: 866 unchanged chunks after ingestion, zero pending embeddings/orphans, corpus `3878e5e891c91daf`. Independent review, learner testing and physical-device validation remain distinct from technical completion. Main build order remains **8 → 7 → 5 → 6**.
+Owner supplied successful Notes seed and Knowledge ingestion logs: 866 unchanged chunks after ingestion, zero pending embeddings/orphans, corpus `3878e5e891c91daf`. Independent review, learner testing and physical-device validation remain distinct from technical completion. Main build order remains **8 → 7 → 6 → 5**.
 
-**Evidence:** [final acceptance](TESTING.md#phase-73-final-career-acceptance--26-december-2026). Independent/learner/device review remains unverified. Public Career/download samples pass; authenticated live acceptance is blocked by the existing Render backend’s **503 Service Suspended** response. Owner deploys final 7.3 UI/focus changes; no reseed needed. Next: plan Phase 5 SQL when requested. Earlier checkboxes below retain historical checkpoint status.
+**Evidence:** [final acceptance](TESTING.md#phase-73-final-career-acceptance--26-december-2026). Independent/learner/device review remains unverified. Public Career/download samples pass; authenticated live acceptance is blocked by the existing Render backend’s **503 Service Suspended** response. Owner deploys final 7.3 UI/focus changes; no reseed needed. Next: Phase 6 planning and UI review, then Phase 5 SQL. Earlier checkboxes below retain historical checkpoint status.
 
 ### Cross-module gap correction — implemented and checked locally
 
@@ -42,7 +56,7 @@ Owner decision: roadmap projects remain learner assignments. The execution repor
 - [x] Research/source audit and focused local checks: [checkpoint](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-72-checkpoint--implemented-locally), [verification](TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026).
 - [ ] Owner visual acceptance, independent content/learner/device review and deployment/live checks remain separate.
 
-**Historical next step:** 7.3 is now technically complete in the checkpoint above. Main module order remains 8 → 7 → 5 → 6. No save-to-account, automatic answer grading or new planner behavior is approved by this slice.
+**Historical next step:** 7.3 is now technically complete in the checkpoint above. Main module order remains 8 → 7 → 6 → 5. No save-to-account, automatic answer grading or new planner behavior is approved by this slice.
 
 ### Phase 7.1 — Resume handbook implemented locally
 
@@ -56,7 +70,7 @@ Owner decision: roadmap projects remain learner assignments. The execution repor
 - [x] Sync source/asset register, status, handoff and related plans. No server, auth, planner, Knowledge ingestion or deployment changes.
 - [ ] Owner acceptance of the latest rendered look and deployed verification remain separate from local technical checks.
 
-**Historical 7.1 next step:** 7.2 was subsequently authorised and implemented; the current checkpoint above records the page-memory storage decision. Phase 7.3 final Career integration remains separate. Phase 7.0 research is retained in the existing Resume plan; do not restart its old approval gate. Main order stays 8 → 7 → 5 → 6.
+**Historical 7.1 next step:** 7.2 was subsequently authorised and implemented; the current checkpoint above records the page-memory storage decision. Phase 7.3 final Career integration remains separate. Phase 7.0 research is retained in the existing Resume plan; do not restart its old approval gate. Main order stays 8 → 7 → 6 → 5.
 
 ### Phase 8A — interactive visual roadmap complete locally
 
@@ -70,7 +84,7 @@ The owner approved the desktop/mobile concept, authorised implementation for all
 - [ ] Owner reviews the final live UI locally and pushes/deploys when ready. No agent commit/push/deployment.
 - [ ] Physical phones, other browsers, screen-reader and actual learner review remain unverified. Wider skill-graph personalisation/editing is outside this approved map scope.
 
-Older Phase 8A proposal/next-approval statements below are historical. My Plan alone retains scheduling authority; next module order remains **8 → 7 → 5 → 6**.
+Older Phase 8A proposal/next-approval statements below are historical. My Plan alone retains scheduling authority; next module order remains **8 → 7 → 6 → 5**.
 
 ### Roadmaps — approved learner correction complete locally
 
@@ -156,7 +170,7 @@ This section is the sole execution checklist. Other plan checklists describe acc
 - [ ] Include basic local DSA Preview discovery and clearly separated Roadmap replacement entry points in that approved slice. These repairs do not wait for Phase 9. Keep production draft gates intact.
 - [ ] Verify the actual implemented reading/navigation flow, relevant regressions and content correctness; record unavailable human validation as pending. Show the reviewed result before selective expansion.
 - [ ] Apply the accepted teaching approach to demonstrated gaps in controlled batches; resume 8.3 authoring → 8.4 optional supported handoffs → 8.5 verification. Do not block all Roadmaps on rewriting every Note/DSA guide.
-- [ ] Continue the approved main order **8 → 7 → 5 → 6 → 9 → 10A → 10B → 10C → 10D → 11 → 12 → 13 → 14 → 15**, respecting original dependencies. 8A is the existing graph extension after stable Phase 8 list/links, with its own release checks. Extensions retain their existing gates; no new master phase is added.
+- [ ] Continue the approved main order **8 → 7 → 6 → 5 → 9 → 10A → 10B → 10C → 10D → 11 → 12 → 13 → 14 → 15**, respecting original dependencies. 8A is the existing graph extension after stable Phase 8 list/links, with its own release checks. Extensions retain their existing gates; no new master phase is added.
 
 **Immediate scope exclusions:** no new roadmap/curriculum expansion beyond already approved scope, broad homepage/nav redesign, Project Workspace/import adapter, planner redesign, AI feature, new progress/evidence store, paid service, database change or live publication. Reproduce critical existing correctness defects separately; do not postpone them solely for 10D. Later workspace/import research is retained as deferred scope and cannot become a dependency of standalone Projects.
 
@@ -168,7 +182,7 @@ This section is the sole execution checklist. Other plan checklists describe acc
 | Publication | Approved release and applicable live checks | Not authorised; existing independent-review/release gates remain |
 
 
-**Owner-approved build order: 8 → 7 → 5 → 6.** Start Roadmaps, then Career preparation, then return to SQL and LLD/machine coding. Phases 5 and 6 are deferred, not removed. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged.
+**Owner-approved build order: 8 → 7 → 6 → 5.** Roadmaps and Career are complete; the owner approved LLD/machine coding next, then SQL, on 28 December 2026. Phase numbers and scope stay unchanged; Phase 6 does not depend on Phase 5. Phase numbers remain stable labels; the numerical phase table is not the execution order. Later dependencies and publication gates remain unchanged.
 
 - [x] Plan Phase 8 subphases in the [Roadmaps companion](direction/module/ROADMAP_MODULE.md#15-implementation-sequencing-and-work-packages). The plan is approved; the completed baseline and remaining implementation are tracked below.
 - [x] **8.0:** audit all nine paths / 83 steps / 557 topic summaries; record identities, estimates, resources and projections, check references and nine saved-plan preservation scenarios. [Baseline and findings](docs/content/source-notes/roadmap-phase80.md). No curriculum/UI migration.

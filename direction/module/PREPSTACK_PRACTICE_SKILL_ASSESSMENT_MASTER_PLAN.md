@@ -742,7 +742,7 @@ Mobile short practice and laptop task surfaces have separate acceptance checks. 
 
 ### 14.1 Fit into the existing upgrade order
 
-This research specifies a shared capability, not a separate rebuild or a reason to reorder approved work. The supplied master plan orders shared foundation, CS, DSA, SQL, LLD/machine work, career, roadmaps, content UX, adaptive planning, DebugLab, simulations, JS/TS, backend and final validation. Define assessment contracts in the shared foundation; improve items within their subject phases; expose coherent UX with content UX; connect recommendations through adaptive planning. Later practical modules implement adapters only when their content and evaluators pass their own gates.
+This research specifies a shared capability, not a separate rebuild or a reason to reorder approved work. Phase numbers are stable workstream labels. The current owner-approved execution order is **8 → 7 → 6 → 5**, then the existing later dependencies; the older numerical SQL-before-LLD list is not the current build order. The [existing Phase 6 specification](../whole/MODULE_IMPLEMENTATION_PLANS.md#lld-and-machine-coding-phase-6) now defines 6.0–6.7 and retains all 12 guides / eight cases / ten assignments. Written planning is complete; the initial UI was superseded and reference-led visual approval remains pending. Define assessment contracts in the shared foundation; improve items within their subject phases; expose coherent UX with content UX; connect recommendations through adaptive planning. Later practical modules implement adapters only when their content and evaluators pass their own gates.
 
 ### 14.2 Slices and concrete deliverables
 

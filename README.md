@@ -2,6 +2,8 @@
 
 ## Current release status
 
+**28 December update:** owner confirms Phase 7 live checks pass. The previous Render 503 observation below is historical, not an active release blocker. The approved order is **8 → 7 → 6 → 5**; Phase 6 written planning is complete: eight subphases preserve 12 guides, eight cases and ten assignments. UI design awaits the owner’s reference pictures and approval; the first concepts were superseded. No Phase 6 application implementation yet.
+
 The owner approved all implemented content for production. The release build now includes **16 roadmap readers / 127 steps / 290 topic activities** and **35 DSA Thinking guides / 125 decision units / 105 manual practice tasks**, with public navigation and direct links. Existing My Plan schedules and progress remain intact; seven expansion readers are not new planner goals. [Verification](TESTING.md#production-publication-readiness--26-december-2026) records local release checks. The owner reported deployment and successful Notes/Knowledge ingestion: **866 unchanged chunks / zero pending embeddings or orphans**, corpus `3878e5e891c91daf`. Read-only checks reached public Career pages/downloads, but the existing Render backend returns **503 Service Suspended**; authenticated live acceptance is blocked. See the [release handoff](docs/HANDOFF.md#phase-7-final-handoff--26-december-2026). Independent review is not implied by publication approval. [Current checklist](BUILD_CHECKLIST.md#current-execution) tracks owner deployment and the next approved module; Phase 8A visual exploration is implemented locally.
 
 **Phase 8A, local UI:** all sixteen paths now offer an interactive map and the same Read steps reader. Existing content/progress remain intact. No new service, AI call or Knowledge reseed is required for this UI change. [Focused checks and screenshots](TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026). Final visual acceptance and deployed availability remain owner-verified.
@@ -48,7 +50,7 @@ Most people do not fail interview preparation for lack of material. They fail be
 | Deployment | [Frontend URL](https://prepstack-ss.vercel.app). This README does not confirm the deployed revision or backend availability; local verification is not a live-site check. |
 | Built locally | My Plan, accounts, sheets, Notes, roadmaps, Role Analyzer, project ideas and Knowledge Search/Ask. The latest Phase 3 Notes batch and Phase 4 DSA integration are locally verified; release limits are described below. |
 | Production build | 16 roadmap readers and 35 DSA Thinking guides with 105 manual practice tasks. Public routes, navigation and SEO are enabled. Reading/practice does not imply automatic grading or saved task completion. |
-| Next work | Owner deployment and the separate Knowledge refresh, then the next agreed module; **Phase 8A** interactive maps and the connected reader are implemented locally. Main module order remains **8 → 7 → 5 → 6**. SQL, LLD and other unbuilt modules remain Upcoming. |
+| Next work | Phase 6 reference-led UI approval, then implementation; Phase 7 live checks passed according to the owner. **Phase 8A** interactive maps and the connected reader are implemented locally. Main module order remains **8 → 7 → 6 → 5**. SQL, LLD and other unbuilt modules remain Upcoming. |
 
 The [current checklist](BUILD_CHECKLIST.md#current-execution) controls approved work; [project status](PROJECT_STATUS.md) and [verification records](TESTING.md) distinguish local completion from review, publication and deployment.
 

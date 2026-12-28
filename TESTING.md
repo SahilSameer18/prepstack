@@ -1,3 +1,13 @@
+## Phase 6 written planning verification — 28 December 2026
+
+Documentation/research only. The existing module plan now defines exactly **eight subphases (6.0–6.7)** and retains **12 guides, eight cases and ten assignments**, all mapped to prerequisites and acceptance checks. Active execution documents use **8 → 7 → 6 → 5**. The owner confirmed Phase 7 live checks passed; no live rerun was made for this planning task.
+
+Executed: a focused read-only check of the eight subphase IDs and table shape, the source note's 12/8/10 coverage tables, added/new local Markdown paths and anchors, active-document order consistency, superseded-UI marking and absence of `client/` or `server/` diffs. Final whitespace/diff review is recorded with this checkpoint. The verification helper is ignored under `.tmp/`; no test-only product code or new master plan was added.
+
+The earlier HTML concept render reported 20 iframe viewport states without document overflow/page errors and with fonts loaded; selected images were inspected. **The owner nevertheless found the UI confusing, so all ten initial boards are superseded and unapproved.** Those mechanical results are historical, not evidence of comprehension, approved design or product functionality. The owner will supply reference pictures before replacement desktop/mobile design and application implementation.
+
+Not run: application unit/server/browser suites, lint/build, Java compilation/JUnit checks, provider/embedding calls, Atlas writes, seeds, migrations or deployment. No application/runtime/dependency change requires those checks in this planning-only task. The new lessons, executable projects and learner validation are future work; runtime pin, personal notes/history policy and visual approval have explicit implementation-entry gates. No new independent-review or publication claim.
+
 ## Cross-module gap correction — 26 December 2026
 
 ## Phase 7.3 final Career acceptance — 26 December 2026

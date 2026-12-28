@@ -1,5 +1,7 @@
 # PrepStack — Resume Guide v2 corrective plan
 
+**28 December follow-up:** owner confirms Phase 7 live checks passed. Current order is **8 → 7 → 6 → 5**. Phase 6 written planning is complete in the [existing module specification](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#lld-and-machine-coding-phase-6); the initial UI was superseded and visual design awaits the owner’s reference pictures and approval. No Phase 6 application code yet.
+
 ## Phase 7.3 checkpoint — technically complete locally
 
 Owner authorised completion of the whole Phase 7. The 7.0–7.3 scope is implemented for **0–4 YOE**: eight Resume destinations, four full fictional examples, three original template families, local writing/checklist tools, 65 Behavioral questions, 130 follow-ups, page-memory Story Bank and fifteen project-defense areas with the dedicated technical rubric. Additional role guides are linked from Examples; their guidance does not imply extra complete resumes. Existing content, progress, navbar, themes and animations are preserved.
@@ -15,7 +17,7 @@ Final integration adds optional example → project defense → bullet worksheet
 | Learner experience | Browser/visual checks recorded; actual learners, physical devices and screen readers not certified |
 | Publication | Owner reported previous code deployment and successful Notes/Knowledge ingestion (866 unchanged; corpus `3878e5e891c91daf`). Public Career/download samples return 200. Live authenticated acceptance is blocked by Render **503 Service Suspended** |
 
-Do not rerun embeddings for these UI-only changes. Resume stays protected; Behavioral stays public. No account storage, mandatory AI, new scheduling behavior or owner LaTeX integration. Next module is Phase 5 SQL when authorised, following **8 → 7 → 5 → 6**. Earlier checkpoints below retain historical decisions/results; they do not reopen completed 7.3 work.
+Do not rerun embeddings for these UI-only changes. Resume stays protected; Behavioral stays public. No account storage, mandatory AI, new scheduling behavior or owner LaTeX integration. Next module is Phase 6 LLD/machine coding (planning authorised), following **8 → 7 → 6 → 5**. Earlier checkpoints below retain historical decisions/results; they do not reopen completed 7.3 work.
 
 ## Phase 7.2 checkpoint — implemented locally
 

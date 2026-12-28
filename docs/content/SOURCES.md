@@ -1,5 +1,9 @@
 # Sources
 
+## Phase 6 planning sources — 28 December 2026
+
+[LLD/machine-coding evidence and owner-resource reconciliation](source-notes/lld-phase60.md) records opened employer/learning/Java sources, public workflow references and access limits. The supplied cheat sheet is research input, not production-ready code or interview-frequency evidence. No new Java example or exercise has been implemented/tested by this planning task. The original 12/8/10 scope is retained; UI concepts were superseded after owner feedback. Independent content review, learner validation and publication remain separate.
+
 ## Phase 7.3 acceptance — 26 December 2026
 
 No new hiring claims or external template content. Existing RG70-01–21 and Behavioral source scopes remain. [Final verification](../../TESTING.md#phase-73-final-career-acceptance--26-december-2026) binds unchanged download assets to the earlier actual editing/export checks and records current privacy/navigation results. Owner-supplied Notes/Knowledge ingestion is complete for the reported corpus; agent read-only live checks found Render suspended. Content self-review, independent review, learner validation and publication remain separate.

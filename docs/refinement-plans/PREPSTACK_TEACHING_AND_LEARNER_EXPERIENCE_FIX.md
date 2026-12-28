@@ -1,5 +1,7 @@
 # PrepStack — Teaching & Learner Experience Fix
 
+**Phase 6 application of this standard, 28 December 2026:** the written [LLD/machine-coding plan](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#lld-and-machine-coding-phase-6) uses one case journey with context-linked supporting guides, original local tasks and separate evidence/review states. The first UI proposal was found confusing and is superseded; the owner will provide reference pictures before replacement visual design or application implementation. Keep technical depth and the approved 12 guides / eight cases / ten assignments.
+
 ## Consolidated authority and approval boundary
 
 Documentation consolidation approved by the owner, 25 December 2026. Broader product implementation, teaching sample changes and rollout remain pending approval. The separately approved DSA presentation correction is complete locally; its exact scope/results are recorded in section 3. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](#reviewable-content-and-screen-proposals) are not implemented UI.
@@ -696,7 +698,7 @@ Add regressions: fixed-size sum negatives, k=1/k=n, invalid k, int overflow, DP 
 
 Only [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) owns execution status/order. The table below explains phase placement, not a competing task queue. Content/screen review is the immediate gate; no product implementation is authorised by documentation consolidation.
 
-This is the suggested order for owner confirmation. It reconciles prior advice to complete corrective CS/DSA work with the user's actual Phase 8 progress. **Safely checkpoint or finish the current focused Phase 8 slice first, don't abandon uncommitted work.** No major phase numbers added or renumbered; follow owner-approved 8 → 7 → 5 → 6 for the main roadmap. Use unnumbered corrective work; keep DSA subphases exactly 4.0–4.5 and Roadmap subphases 8.0–8.5. No extra master phase is introduced.
+This is the suggested order for owner confirmation. It reconciles prior advice to complete corrective CS/DSA work with the user's actual Phase 8 progress. **Safely checkpoint or finish the current focused Phase 8 slice first, don't abandon uncommitted work.** No major phase numbers added or renumbered; follow owner-approved 8 → 7 → 6 → 5 for the main roadmap. Use unnumbered corrective work; keep DSA subphases exactly 4.0–4.5 and Roadmap subphases 8.0–8.5. No extra master phase is introduced.
 
 | When | Work | Exit and stop boundary |
 |---|---|---|

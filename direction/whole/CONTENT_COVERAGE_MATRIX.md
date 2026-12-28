@@ -22,8 +22,8 @@ Status key: E = existing observed; P = proposed/planned; V = verification pendin
 | HLD | 23 / 155 baseline; 23 / 161 current (77 foundations, 84 case topics) | failure reasoning, delivery, defense | Foundations/cases technically self-checked and integrated; human review/release pending |
 | DSA | five sheets; 13 roadmap steps | 34 planned lessons, correctness, transfer | E/P/V |
 | SQL | eight topics in DBMS | 14 modules, 25 initial exercises | E/P/V |
-| LLD | OOP/SOLID/patterns; prior 7-case proposal | 8 proposed cases, 12 guides | P |
-| Machine coding | planned | 10 proposed Java assignments | P |
+| LLD | Existing OOP/SOLID/patterns; no standalone Phase 6 implementation | 12 guides, eight cases; Phase 6.0–6.7 plan | Written plan complete; UI references/approval pending |
+| Machine coding | No Phase 6 implementation | Ten Java assignments; local references/tests, no remote runner | Written plan complete; UI/runtime/storage gates explicit |
 | Behavioral | Original 50 preserved in ten categories | 65 complete questions, 130 follow-ups, transient Story Bank | Implemented/self-checked locally; new independent review/live checks separate |
 | Resume | 11 sections, fresher example | two experienced examples, evidence mapping | E/P/V |
 | Project defense | project resources/Role Analyzer | 15 areas / 45 prompts and dedicated technical self-review rubric | Implemented/self-checked locally; no automatic project verification |

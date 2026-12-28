@@ -198,7 +198,7 @@ Authority: explicit owner decisions and protection/security rules govern; origin
 
 ## 14. Phase placement and execution gates
 
-Preserve owner-approved execution order 8 → 7 → 5 → 6 and existing later dependencies. The earlier CS Notes, DSA Thinking and Roadmap corrective sequence is retained; reconcile with local progress before scheduling. Do not restart completed work. The following are integration work packages, not new numbered master phases.
+Preserve owner-approved execution order 8 → 7 → 6 → 5 and existing later dependencies. The earlier CS Notes, DSA Thinking and Roadmap corrective sequence is retained; reconcile with local progress before scheduling. Do not restart completed work. The following are integration work packages, not new numbered master phases.
 
 | Phase | Integration deliverable / exit |
 |---|---|
