@@ -1,5 +1,7 @@
 # Module Implementation Plans
 
+**Phase 7.2 implemented locally, 26 December 2026:** [current checkpoint](../../docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-72-checkpoint--implemented-locally). Four Behavioral practice views, 50 preserved core questions, 100 authored follow-ups, 50 fictional workplace examples and 15 project-defense areas. Owner chose current-page memory with Copy/Clear, no personal persistence. [Checks/limits](../../TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026). Next 7.3; Analyzer stays 10A. Older storage-undecided/7.2-next statements are historical; no phase or approved module scope is removed.
+
 **Phase 7.1 implemented locally:** [Resume checkpoint](../../docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-71-checkpoint--implemented-locally). Four examples, three original editable template families, eight focused views and local writing/checklist tools for 0–4 YOE. Access/progress remain intact; no mandatory AI or personal persistence. [Focused verification](../../TESTING.md#phase-71-resume-handbook--26-december-2026). Older preparation-only statements are historical. Next: 7.2, then 7.3; Analyzer remains 10A.
 
 **Phase 7 research update:** the [Resume plan](../../docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#outcome-research-and-owner-resources--phase-70-addendum) records verified outcome findings, template resources and access limits for 0–4 YOE. Preparation 7.0 is complete; remaining subphases are 7.1 Resume, 7.2 Behavioral/project defense and 7.3 integration. Original example/template scope remains. The later 7.1 implementation is recorded below; no template/hiring guarantee is established.
@@ -106,13 +108,13 @@ Extend dbms-sql.md; reuse existing eight topics. 14 modules: fundamentals, expre
 
 ## Career preparation (Phase 7)
 
-**Current scope, 26 December 2026:** target **0–4 software YOE**, including CSE/BCA students and switchers. Resume Guide first: exactly four full examples, three editable template families, engineering-work guidance, deterministic worksheet and checklist. **3–4 YOE guidance only; no fifth example.** Story Bank storage is unapproved until 7.2. [Current Resume plan](../../docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-70-checkpoint--research-and-ui-proposals-complete).
+**Current scope, 26 December 2026:** target **0–4 software YOE**, including CSE/BCA students and switchers. Resume Guide first: exactly four full examples, three editable template families, engineering-work guidance, deterministic worksheet and checklist. **3–4 YOE guidance only; no fifth example.** Story Bank storage was settled in 7.2: page memory with Copy/Clear; no device/account persistence. [Current Resume plan](../../docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-70-checkpoint--research-and-ui-proposals-complete).
 
 | Subphase | Complete work |
 |---|---|
 | 7.0 | Research, current-guide/PDF/access inventory and six desktop/mobile boards; no application coding |
 | 7.1 | Complete Resume Guide v2, four annotated examples, three template families, writing tools and checklist |
-| 7.2 | Original behavioral/story practice and 15-area project-defense scope; decide storage before persistence |
+| 7.2 | Behavioral/story practice and 15-area project defense; page memory with Copy/Clear, no persistence |
 | 7.3 | Focused final integration, format editing/export, responsive/keyboard/privacy checks and release docs |
 
 client/src/data/behavioralQuestions.js and server behavioralQuestions.json: preserve IDs 1–50, exact synchronization and existing intent/outline/example/mistakes. Ten categories personal/teamwork/conflict/failure/leadership/responsibility/deadlines/ambiguity/feedback/motivation. Proposed IDs 51–65: leaving role, incident, technical decision, senior disagreement, influence, debt, speed-quality, failed project, mentoring, changing requirements, cross-team, process improvement, priorities, ownership, incomplete information. Reconcile overlap. STAR for past experiences; present-past-future for intro; claim-evidence-relevance, decision-alternatives-outcome, failure-recovery-learning as appropriate. Add role-aware examples, authored branching follow-ups, rubric relevance/specificity/ownership/reasoning/impact/reflection/communication, company principles from official sources, closing questions. Story Bank genuine experiences mapped to competencies, privacy/delete controls. No penalty for fresher lacking production opportunities.

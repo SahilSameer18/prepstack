@@ -1,0 +1,168 @@
+// Original practice guidance. Sources and scope are recorded in source-notes/behavioral.md.
+// Keep the shared 50-question bank unchanged: Analyzer and My Plan depend on its IDs.
+export const answerChecks = [
+  ['Relevance', 'Did I answer the question that was asked?'],
+  ['Specifics', 'Did I give a real example or a clear plan, rather than general claims?'],
+  ['My contribution', 'Can the listener tell what I did and what others did?'],
+  ['Reasoning', 'Did I explain why I chose that approach?'],
+  ['Outcome', 'Did I explain what happened, including limits? Numbers are optional.'],
+  ['Learning', 'Did I say what I learned or would change?'],
+  ['Clarity', 'Could someone outside my project follow the answer?'],
+];
+
+export const frameworks = {
+  story: { name: 'STAR + learning', use: 'For a question about a real past event.', steps: [
+    ['Situation', 'Briefly explain the setting and the problem.'],
+    ['Task', 'Say what you were responsible for.'],
+    ['Action', 'Explain your own actions and why you chose them.'],
+    ['Result', 'Say what happened. Include what you learned. An honest setback is useful too.'],
+  ] },
+  introduction: { name: 'Present → past → next', use: 'For an introduction, not a story about one event.', steps: [
+    ['Now', 'Say what you study or do, and your main area of interest.'],
+    ['Relevant past', 'Choose a project or responsibility that shows useful skills.'],
+    ['Next', 'Explain why this role is a sensible next step.'],
+  ] },
+  evidence: { name: 'Point → example → relevance', use: 'For a strength, preference or way of working.', steps: [
+    ['Point', 'Give a direct answer without claiming you are perfect.'],
+    ['Example', 'Support it with something you actually did.'],
+    ['Relevance', 'Connect it to this role. Mention a limit or an adjustment where useful.'],
+  ] },
+  improvement: { name: 'Gap → action → progress', use: 'For a weakness or an area you are improving.', steps: [
+    ['Real gap', 'Name a real, manageable weakness and when it matters.'],
+    ['Action', 'Explain what you are doing to improve it.'],
+    ['Progress', 'Give an honest sign of progress and what still needs work.'],
+  ] },
+  approach: { name: 'Clarify → options → action → check', use: 'For a hypothetical situation or your usual approach.', steps: [
+    ['Clarify', 'Check the goal, constraints and who is affected.'],
+    ['Options', 'Explain the available choices and their risks.'],
+    ['Action', 'Say what you would do, who you would involve and why.'],
+    ['Check', 'Explain how you would check the result. Add a real example if you have one.'],
+  ] },
+  motivation: { name: 'Interest → evidence → fit', use: 'For motivation, growth or interest in a role.', steps: [
+    ['Interest', 'Give a specific, honest reason.'],
+    ['Evidence', 'Show what you have done to explore that interest.'],
+    ['Fit', 'Connect it to the actual role. Say what you still want to learn.'],
+  ] },
+};
+
+const nonStoryFrameworks = {
+  1: 'introduction', 2: 'evidence', 3: 'improvement', 6: 'evidence', 7: 'motivation',
+  9: 'approach', 11: 'motivation', 12: 'approach', 14: 'approach', 16: 'approach',
+  17: 'evidence', 18: 'approach', 20: 'evidence', 22: 'approach', 25: 'evidence', 49: 'motivation',
+};
+
+export function frameworkFor(question) {
+  const key = nonStoryFrameworks[question.id] || 'story';
+  const framework = frameworks[key];
+  // Preserve the existing question-specific outline for past-event questions only.
+  if (key !== 'story') return framework;
+  return { ...framework, steps: framework.steps.map(([label], index) => [label, question.star[index]]) };
+}
+
+// Two authored branches per question: clarify the answer, then examine the reasoning.
+// Learners choose a branch; this does not pretend to understand or grade their draft.
+export const followUps = {
+  1: ['Which project best shows the skills you just mentioned?', 'What would you need to learn first in this role?'],
+  2: ['When did that strength help someone else?', 'When can that strength become a limitation?'],
+  3: ['What have you changed in your daily work?', 'What evidence shows progress, and what still needs work?'],
+  4: ['What did the other person care about?', 'What would you do if you still could not agree?'],
+  5: ['When did you realise your approach was failing?', 'What did you change so the same failure was less likely?'],
+  6: ['Which experience supports your main claim?', 'Which requirement would be new to you?'],
+  7: ['What are you doing now toward that goal?', 'How would you adapt if your interests changed?'],
+  8: ['How did you narrow down the cause?', 'If this affected real users, what would you do before attempting a permanent fix?'],
+  9: ['How would you communicate a risk to the deadline?', 'What work would you postpone, and why?'],
+  10: ['How did you decide what not to learn yet?', 'How did you check you understood rather than just copied?'],
+  11: ['What recent action shows that motivation?', 'How do you handle necessary work you find less interesting?'],
+  12: ['Who would you consult before changing a priority?', 'What would you do if two urgent tasks depended on the same person?'],
+  13: ['Why did you choose that extra work?', 'How did you avoid neglecting your original responsibility?'],
+  14: ['What evidence would you bring to a senior colleague?', 'What if the decision still stood after you raised your concern?'],
+  15: ['What did you do without relying on a title?', 'How did you know the group understood the plan?'],
+  16: ['How would you clarify feedback you did not understand?', 'What if you disagreed with the feedback?'],
+  17: ['Which past setting helped you work well?', 'How would you adapt when the team works differently?'],
+  18: ['What is the smallest check you would try first?', 'When would you ask for help, and what would you bring?'],
+  19: ['How did you check the other person understood?', 'What changed when you removed technical details?'],
+  20: ['What evidence supports that view?', 'What uncertainty or downside would you mention?'],
+  21: ['Which part did you personally build?', 'What alternative design did you consider and reject?'],
+  22: ['What did you actually try after reading about it?', 'How do you avoid chasing every new tool?'],
+  23: ['What difference affected how you worked together?', 'How would you coordinate with another team with different priorities?'],
+  24: ['How did you help without taking over?', 'How did you check whether your mentoring was useful?'],
+  25: ['When was working alone the better choice?', 'How did you keep other people informed?'],
+  26: ['What did you ask before judging their effort?', 'How did you protect the deadline without hiding the problem?'],
+  27: ['How did you make your case without authority?', 'What evidence would make you change your own mind?'],
+  28: ['How did you raise your concern respectfully?', 'What would you do if following the decision created a safety or security risk?'],
+  29: ['How did you tell the affected people?', 'What check did you add after correcting the mistake?'],
+  30: ['What information do you have now that you lacked then?', 'Which change would have made the biggest difference?'],
+  31: ['How did you choose the original target?', 'Would you reduce scope, move the deadline or stop the project? Why?'],
+  32: ['What changed your mind?', 'How did you explain the correction to the people affected?'],
+  33: ['What was stopping the group from moving forward?', 'What did you do when encouragement alone did not help?'],
+  34: ['How did you check the improvement was worth doing?', 'Who had to agree before you changed the process?'],
+  35: ['How did you divide responsibilities?', 'What did you do when the original plan stopped working?'],
+  36: ['How did you include someone who disagreed?', 'How did you decide without endless discussion?'],
+  37: ['How did you avoid duplicating someone else\'s work?', 'Who would maintain the improvement after you moved on?'],
+  38: ['What evidence ruled out your first guess?', 'How did you check the fix addressed the cause rather than the symptom?'],
+  39: ['When did you warn the people depending on you?', 'What did you change after that deadline?'],
+  40: ['What did you stop or ask to postpone?', 'How did you explain the trade-off to others?'],
+  41: ['Which quality checks were non-negotiable?', 'What technical debt remained, and how would you track repayment?'],
+  42: ['Which assumption did you confirm first?', 'How would you proceed if the person with the answer was unavailable?'],
+  43: ['What work could you safely reuse?', 'How did you agree on the revised scope and deadline?'],
+  44: ['What small experiment reduced the uncertainty?', 'How did you know when to involve someone more experienced?'],
+  45: ['Which part of the feedback was hardest to accept?', 'What later work shows you acted on it?'],
+  46: ['How did you make the feedback specific and respectful?', 'How did you follow up without controlling the other person?'],
+  47: ['What had you already tried?', 'How did you apply the help and share what you learned?'],
+  48: ['What changed in your next attempt?', 'What evidence would show the improvement lasted?'],
+  49: ['Which responsibility in the job description interests you?', 'If you are leaving a role, what are you moving toward without blaming your employer?'],
+  50: ['How did you break the goal into smaller actions?', 'What obstacle changed your plan along the way?'],
+};
+
+export const workplaceExamples = {
+  1: 'I work on backend features for a small product team. Recently I added validation and tests to an order endpoint. That made me interested in API reliability. I am looking for a role where I can develop that skill with code review and more responsibility.',
+  2: 'I am good at reducing a vague bug to a small repeatable case. When a settings save failed, I compared the failing request with a working one and found an omitted field. I shared the reproduction with a regression test. I still ask for help when the cause is outside my area.',
+  3: 'I used to wait too long before asking for help. On an integration task, that delayed a review. I now share what I tried and the remaining question when I am blocked. I am improving, but I still need to speak up sooner on unfamiliar infrastructure work.',
+  4: 'A teammate and I disagreed about including a filter in a release. I asked which customer need it served and showed the unfinished tests. We agreed to release the main flow first and record the filter as follow-up work. I learned to discuss the constraint instead of defending my initial preference.',
+  5: 'I estimated a migration without checking an older data format. The first staging run failed. I told the team, stopped the release and added a check for that format. We rescheduled after rerunning the migration. I now check representative existing data before giving an estimate.',
+  6: 'I have built and maintained small API changes with validation, tests and review. For example, I fixed a duplicate submission bug and added a regression test. That matches the API work in this role. Your message queue would be new to me, so I would need guidance there.',
+  7: 'I want to become a developer who can own a feature from clarification through support. I am practising that by writing tests and release notes for my changes. I do not have a fixed job title in mind; I want to grow based on useful work and feedback.',
+  8: 'An endpoint returned duplicate rows after I added a join. I reproduced the issue with a small test dataset and checked the query result before changing the API. I corrected the query and added a regression case. I did not work on the database infrastructure itself.',
+  9: 'I first separate urgent user impact from work that can wait. During a broken release check, I shared the failing case, asked a teammate to review the rollback option and postponed a cosmetic change. We released only after the check passed. I would escalate sooner if users were affected.',
+  10: 'I needed to change a service using an unfamiliar test library. I read its getting-started guide and an existing test, then wrote a failing case for my change. A teammate reviewed it before I expanded it. I learned the part needed for the task instead of claiming to know the whole library.',
+  11: 'I enjoy turning confusing user reports into clear fixes. After a support report, I reproduced the issue and wrote a short explanation for the team. That work is satisfying because someone can use the feature again. I also make time for routine maintenance, even when it is less visible.',
+  12: 'I compare user impact, deadlines and dependencies, then confirm the order with the people affected. When a release fix and a new feature overlapped, I proposed finishing the fix first and moving the feature review. The team agreed. I would not silently change a promised deadline.',
+  13: 'After fixing a setup issue, I noticed new joiners could hit it too. I asked before expanding the task, then added the missing setup step and checked it on a fresh environment. The feature work stayed on schedule. The extra contribution was the documentation, not ownership of onboarding.',
+  14: 'I would first ask what constraint led to the decision. I would explain my concern with a concrete example and an alternative. If the team still chose the original approach, I would support it and record the trade-off. I would raise an unresolved security risk through the appropriate channel.',
+  15: 'A small feature involved frontend and backend changes with unclear ownership. I wrote down the request and response examples and arranged a short review. We assigned each change and agreed on a shared test. I helped coordinate the work; I was not the team lead.',
+  16: 'I ask for a concrete example and restate what I understood. A reviewer once said my change did too much. I split the unrelated cleanup into another change and kept the bug fix focused. If I disagree, I explain the constraint and ask about alternatives rather than ignoring the feedback.',
+  17: 'I work well when priorities are clear and it is safe to ask questions. A short planning note and code review helped me on my last feature. I do not expect every task to be fully specified; I am comfortable clarifying details and adapting to the team\'s process.',
+  18: 'I reproduce the problem, reduce it to a small case and inspect the relevant inputs and outputs. If I remain stuck, I share that case and what I tried with a teammate. I avoid repeatedly changing unrelated code. After a fix, I add a check where practical.',
+  19: 'A support colleague asked why a report was delayed. I explained that the job was waiting behind earlier work, without describing internal queue code. I showed where they could see its status and asked whether that answered the customer\'s concern. We then clarified the status message together.',
+  20: 'I expect more development work to include AI-assisted tools, but their usefulness depends on checking the output. I tried one for a test draft and found an incorrect assumption about our API. I kept the useful test idea and corrected it. I cannot predict which tools will last.',
+  21: 'I helped build a booking API. My part was validation and the create-booking endpoint. We considered an application-only duplicate check but used a database constraint as well. I wrote a concurrent-request test with a teammate. It was a small service, not a large-scale platform.',
+  22: 'I follow the official release notes for tools we use and try relevant changes in a small branch. Recently I tested a new validation option against our existing cases before proposing it. I ignore many new tools when they do not solve a current problem.',
+  23: 'A designer and I used different terms for an error state. I walked through a failing request while they showed the intended user journey. We agreed on messages and a retry state. I learned to use a shared example instead of assuming our vocabulary meant the same thing.',
+  24: 'A new teammate was struggling to run a test. I asked them to show the failure, then worked through the setup with them rather than taking over the keyboard. They reran it and updated the setup note. I checked later that they could run a related test independently.',
+  25: 'I prefer working alone for a small, understood implementation, and together when the contract or approach is unclear. I drafted a validator alone, but paired with a teammate to settle its API behavior. In both cases I shared progress and requested review.',
+  26: 'A dependency was not ready for integration. I asked the teammate what was blocking it and learned another urgent fix had taken priority. We told the lead, agreed on a smaller contract and updated the timeline. I did not quietly absorb all their work or blame them in the review.',
+  27: 'I proposed replacing a manual setup step. A teammate worried about maintenance. I demonstrated the small script, listed what it would not handle and asked them to try it. We adopted a narrower version. Their concern improved the proposal rather than just blocking it.',
+  28: 'I preferred a separate endpoint, but the team chose to extend an existing one. I explained the compatibility concern and added tests for old requests. Once that risk was addressed, I implemented the agreed approach. I would raise a remaining safety risk instead of treating every decision as final.',
+  29: 'A reviewer found that my change exposed a field the client did not need. I acknowledged it, removed the field and added a response-shape test. We checked the related endpoints before release. I learned to review returned data, not just whether the request succeeded.',
+  30: 'I built a configurable form before confirming the actual variants needed. Much of the flexibility was unused. I would now start with a real example, confirm the next likely case and keep the first version smaller. That would not remove the need to handle known accessibility requirements.',
+  31: 'I aimed to finish a reporting feature in a sprint but underestimated a data cleanup dependency. I raised the delay, separated the usable export from the later filters and agreed on a revised plan. The original goal was missed. I learned to check dependencies before promising the full scope.',
+  32: 'I thought a frontend retry caused duplicate records. A teammate showed the same issue from a direct API call. I corrected my explanation and helped add a server-side check. The important change was following the evidence rather than continuing to defend my first guess.',
+  33: 'The team was frustrated by a repeatedly failing test. I helped isolate which failure was relevant to our change and paired with another developer on a reproduction. We agreed on a clear next action instead of rerunning everything without a hypothesis. I contributed to the fix but did not solve it alone.',
+  34: 'I noticed people repeatedly asked which environment variables were required. I proposed a placeholder example file and a setup check. After review, I added both and asked a teammate to follow the instructions. The check covered missing configuration; it did not validate every external service.',
+  35: 'I coordinated a small internal tool with another developer. We wrote the user flow, divided the interface and API work, and reviewed an example response together. When the scope grew, I asked for a decision before adding it. We delivered a smaller usable tool.',
+  36: 'Our group had different ideas for handling empty results. I wrote the options and asked what the user should be able to do next. We selected the simplest option that met that need and recorded the deferred behavior. Agreement came from a shared goal, not my seniority.',
+  37: 'Nobody owned an outdated runbook for a feature I had changed. I checked with the team, reproduced the steps and updated the relevant section. I asked the feature owner to review it and noted who should maintain it. I did not assume ownership of unrelated operational work.',
+  38: 'A report occasionally showed missing rows. I traced a request through the API and query, then found that two filters interacted incorrectly. I reproduced that combination in a test and fixed it. I checked other filter combinations instead of stopping when the first example worked.',
+  39: 'An integration test failed close to a release deadline. I told the lead what was known and proposed holding my change back. We fixed and reviewed it separately before a later release. I learned to integrate earlier rather than relying on a final-day check.',
+  40: 'I had a support fix and a planned feature competing for time. I listed their impact and dependencies, then agreed with the lead to finish the fix first. I updated the feature owner instead of attempting both silently. The feature moved; that was an explicit trade-off.',
+  41: 'For a deadline, we postponed a convenience filter but kept validation and permission checks. I documented the missing filter and added it to the follow-up work. I would not describe removing a security check as a reasonable shortcut. We delivered less scope, not an unsafe flow.',
+  42: 'A request said to make search faster but gave no example. I asked which queries were slow and what users needed. While waiting, I measured a representative local query and marked the assumptions. I did not promise a production improvement based only on that local test.',
+  43: 'An API field changed during implementation. I checked which clients used it, discussed compatibility and updated the contract example before rewriting the handler. We kept support for the old shape while the client changed. I learned to agree on the transition, not just the final format.',
+  44: 'I had not worked with a background job before. I read the existing job and built a small local example with a deliberate failure. I asked a teammate to review the retry behavior before using it. That gave me a safer starting point without pretending I knew all failure modes.',
+  45: 'A reviewer said my tests only checked the happy path. I asked for a missed failure case, then added invalid-input and ownership cases. On my next change, I listed those cases before implementing it. The feedback changed how I planned tests, not just that one patch.',
+  46: 'A teammate\'s error message exposed an internal detail. I pointed to the exact response and explained the concern in review, then suggested a safer message. They adjusted it and we checked a related case. I focused on the behavior rather than judging their ability.',
+  47: 'I could reproduce a failing query but could not explain the plan. I shared the query, sample data and what I had tried with a teammate. They helped me understand the join order. I wrote down the explanation and used it to test the fix myself.',
+  48: 'After feedback that my changes were difficult to review, I split a feature into smaller independent changes and added clear verification notes. The reviewer could then discuss each behavior separately. I still need to plan boundaries carefully when changes depend on each other.',
+  49: 'The role includes API work and support for customer-facing features, which matches the work I enjoy. I read the product documentation and tried its public flow. I am looking to grow beyond small fixes into feature ownership. I would ask about review and support expectations before assuming the fit.',
+  50: 'I wanted to become comfortable writing integration tests. I chose an endpoint I maintained, listed its success and failure cases and asked for review on the first test. I then added the remaining relevant cases. I reached that small goal; I still need help testing more complex concurrent behavior.',
+};

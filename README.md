@@ -8,6 +8,8 @@ The owner approved all implemented content for production. The release build now
 
 **Phase 7.1, local Resume Guide:** eight focused views for 0–4 YOE, four annotated fictional examples, three original DOCX/LaTeX/Markdown template families with PDF previews, an in-memory bullet worksheet and the 17-item checklist/PDF. Existing `/resume` access stays protected; Analyzer is optional. Navbar, global animations and saved progress are preserved. [Checks and limitations](TESTING.md#phase-71-resume-handbook--26-december-2026). Local implementation does not establish deployed availability or independent content review.
 
+**Phase 7.2, local Behavioral practice:** public four-view workspace with 50 preserved questions, 100 authored follow-ups, student/workplace examples, in-memory Story Bank with Copy/Clear and 15 project-defense areas. No saved personal data, AI requirement or automatic grading. [Focused checks/limits](TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026). Owner deployment, independent review and learner validation remain separate; new client-only guidance is not yet indexed in Ask.
+
 <div align="center">
 
 [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)

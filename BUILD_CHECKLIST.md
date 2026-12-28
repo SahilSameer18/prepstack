@@ -2,6 +2,19 @@
 
 ## Current execution
 
+### Phase 7.2 — Behavioral and project defense implemented locally
+
+26 December 2026: owner requested 7.2 and chose page-memory Story Bank with Copy, no personal persistence. This checkpoint supersedes earlier storage-undecided statements.
+
+- [x] Preserve the 50 shared questions/IDs and existing teaching content; reconcile candidate additions without duplicates.
+- [x] Add appropriate answer structures, 100 authored follow-ups, 50 workplace examples, honest 0–4 YOE guidance and qualitative self-review.
+- [x] Build four clear views, in-memory Story Bank, Copy/Clear and 15 project-defense areas with evidence/limitations.
+- [x] Keep public access, navbar/animations, Resume, Analyzer contracts, My Plan, account data and Knowledge ingestion unchanged.
+- [x] Research/source audit and focused local checks: [checkpoint](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-72-checkpoint--implemented-locally), [verification](TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026).
+- [ ] Owner visual acceptance, independent content/learner/device review and deployment/live checks remain separate.
+
+**Next: 7.3 final Career integration**, when requested. Main module order remains 8 → 7 → 5 → 6. No save-to-account, automatic answer grading or new planner behavior is approved by this slice.
+
 ### Phase 7.1 — Resume handbook implemented locally
 
 26 December 2026: owner authorised implementation and then Taste-led refinement beyond the concept pictures. Keep the existing navbar, animations, protected access and 0–4 YOE scope. [Implementation and limits](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-71-checkpoint--implemented-locally).
@@ -14,7 +27,7 @@
 - [x] Sync source/asset register, status, handoff and related plans. No server, auth, planner, Knowledge ingestion or deployment changes.
 - [ ] Owner acceptance of the latest rendered look and deployed verification remain separate from local technical checks.
 
-**Next implementation slice:** 7.2 Behavioral/project defense, when requested. Story Bank storage remains unapproved until that discussion. Phase 7.3 final Career integration remains separate. Phase 7.0 research is retained in the existing Resume plan; do not restart its old approval gate. Main order stays 8 → 7 → 5 → 6.
+**Historical 7.1 next step:** 7.2 was subsequently authorised and implemented; the current checkpoint above records the page-memory storage decision. Phase 7.3 final Career integration remains separate. Phase 7.0 research is retained in the existing Resume plan; do not restart its old approval gate. Main order stays 8 → 7 → 5 → 6.
 
 ### Phase 8A — interactive visual roadmap complete locally
 

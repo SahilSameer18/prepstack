@@ -1,5 +1,9 @@
 # Sources
 
+## Behavioral/project defense Phase 7.2 — 26 December 2026
+
+[Research audit, primary sources, access limits and overlap mapping](source-notes/behavioral.md#phase-72-research-and-teaching-audit--26-december-2026). Microsoft/Amazon/Atlassian and the MIT STAR resource guide original, plain-English practice. Company guidance is scoped to its employer; community indexed text is anecdotal research input, not verified prevalence. Added examples are fictional, follow-ups authored, self-review qualitative. No hiring-score, automatic grading or learning-effectiveness claim. Existing shared bank/Knowledge source stays unchanged; the client supplement has not been indexed in Ask.
+
 ## Resume Guide Phase 7.1 authoring — 26 December 2026
 
 [RG70-01–21 and access limits](../refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#18-research-ledger-and-decisions) guide original teaching content and optional external resources. Existing five basic/six section IDs, 13 comparison pairs and useful Rahul content remain; absolute parsing/Analyzer statements were corrected. Four complete examples, twelve exact-line explanations, twelve engineering-work areas and four exercises are original fictional teaching material, not verified hiring outcomes or company questions. Metrics are labelled assumptions; bug arithmetic is 20 − 14 = 6 and experienced-example month counts are checked explicitly.

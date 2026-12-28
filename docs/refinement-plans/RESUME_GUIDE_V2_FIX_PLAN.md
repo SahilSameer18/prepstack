@@ -1,5 +1,13 @@
 # PrepStack — Resume Guide v2 corrective plan
 
+## Phase 7.2 checkpoint — implemented locally
+
+26 December 2026: owner authorised Behavioral/project-defense implementation for 0–4 YOE and selected **current-page memory with Copy; no saved personal data**. Four views at public `/behavioral`: Questions, Story Bank, Project defense and How to answer. Fifty original questions/IDs/categories/outlines/examples/mistakes and the server bank remain unchanged. The supplement adds 100 authored follow-ups, 50 fictional workplace examples and 15 defense areas / 45 progressively deeper prompts. Introductions, preferences, weaknesses and hypotheticals use suitable structures instead of forcing STAR.
+
+Story Bank supports separate true experiences, context and self-assigned competencies, Copy and Clear. Internal view switches retain drafts; refreshing/leaving clears them. No browser storage, account records, AI, new dependency or backend call for drafts. The seven-check self-review is qualitative and does not grade answers or verify skills. Proposed extra question themes are reconciled with existing IDs in the [research audit](../content/source-notes/behavioral.md#phase-72-research-and-teaching-audit--26-december-2026).
+
+Technical implementation/self-checks are local; [verification](../../TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026) records actual checks. Independent content review, learner/physical-device feedback, final owner visual acceptance and live deployment remain separate. Existing navbar/animations, Resume, Analyzer contracts, My Plan and Today are preserved. The unchanged server bank needs no new Knowledge ingest; the client-only supplement is not newly searchable in Ask. **Next: 7.3 Career integration**, with Analyzer substantive work still 10A. Older storage-undecided/7.2-next statements below are historical.
+
 ## Phase 7.1 checkpoint — implemented locally
 
 **26 December 2026; implementation baseline `dbf4cc4`.** The owner authorised 7.1 and then allowed Taste-led refinement beyond the six concept pictures. Initial PDFs/UI were rejected; those exports and screen compositions were corrected. Current work is implemented locally, not a claim of independent review, learner validation, owner acceptance of the final look or live deployment. [Verification](../../TESTING.md#phase-71-resume-handbook--26-december-2026).
@@ -27,7 +35,7 @@ Documentation consolidation approved by the owner, 25 December 2026. Product imp
 
 Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
 
-**Implementation:** Phase 7 | **Status:** 7.1 implemented locally; final visual acceptance/live verification separate | **Audited revision:** ff3468552bb18aa31af689c638e8be3ad1c1fdd5
+**Implementation:** Phase 7 | **Status:** 7.1–7.2 implemented locally; 7.3 next; final visual acceptance/live verification separate | **Audited revision:** ff3468552bb18aa31af689c638e8be3ad1c1fdd5
 
 ## 1. Purpose and scope
 Transform the static guide into a free, standalone Software Engineering Resume Handbook and Practical Toolkit. Teach users to identify, demonstrate and communicate real engineering abilities. Prioritize the editable template library and complete resume examples separated by years of experience (YOE), as explicitly approved by the product owner. No mandatory AI, resume upload or My Plan integration. Preserve the current protected Resume Guide route in this consolidation; public access is a separate proposed policy change requiring approval, not an implicit requirement. Preserve the original 16-phase roadmap. Role Analyzer remains the job-specific analysis tool in Phase 10A.
@@ -94,7 +102,7 @@ Role Analyzer: optional JD-specific handoff; no duplicate analyzer. Behavioral &
 Phase 7.0 is completed preparation. The **three remaining implementation subphases** are:
 
 1. **7.1 — Help learners make a clear resume.** Implement the approved handbook/screens, four annotated examples, three original template families, fact-based bullet worksheet and 17-item checklist. Add short application guidance within Fundamentals: follow instructions, use genuine referrals where available and write respectful, relevant outreach. Analyzer stays optional. Apply section 18's research rules; no hiring promises or mandatory numbers.
-2. **7.2 — Help learners explain their work.** Improve behavioral and project-defense practice with clear examples and relevant follow-ups. Preserve the existing 50 question IDs and review additions for duplication. Decide Story Bank storage with the owner before adding personal persistence. No paid AI requirement.
+2. **7.2 — Help learners explain their work.** Improve behavioral and project-defense practice with clear examples and relevant follow-ups. Preserve the existing 50 question IDs and review additions for duplication. Owner chose page-memory Story Bank with Copy/Clear in 7.2; no personal persistence. No paid AI requirement.
 3. **7.3 — Check the experience and prepare release.** Verify actual template editing/export, PDF text and reading order, protected access, old links, mobile, keyboard and preserved functionality. Update sources/docs. Record technical completion, content review, learner validation and publication separately; deployment stays with the owner.
 
 The existing numbering and scope remain intact. The owner subsequently authorised 7.1 coding and Taste-led refinement; the current checkpoint supersedes the old preparation gate.

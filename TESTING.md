@@ -1,3 +1,20 @@
+## Phase 7.2 Behavioral and project defense — 26 December 2026
+
+Owner requested focused, cost-effective checks. No full server/client suite, database, live seed, provider or paid API was used.
+
+| Executed check | Result / scope |
+|---|---|
+| Focused Vitest | 10 passed: original question-bank checks plus supplement coverage, appropriate frameworks, all 15 defense areas, search, isolated stories and exact client/server question ID/text/order parity. |
+| Built-preview browser | Four distinct scenarios passed across the initial run and targeted reruns: public question/search/example/follow-up flow; Story Bank Copy/Clear, internal navigation, refresh clearing, no draft URL/storage/API writes; project drafts/area selection/clipboard-denied/manual review; four-view layouts at 320/390/1440px and mobile question selection. The keyboard case first selected before Radix completed its asynchronous End-key focus move; waiting for the destination option fixed the test and the isolated case passed. |
+| Visual inspection | Eight actual screenshots captured: all four views at 1440px light and 390px dark. Representative Questions/Story Bank/Project defense/Guide screens inspected. The final ten-story-limit helper received a copy-only correction after build; no behavior changed and no suite was rerun for that wording. Mobile navigation was made a balanced two-column layout after inspection. Screenshots are ignored `.tmp/behavioral-phase72/` evidence, not new committed design artifacts. |
+| Touched-file ESLint | Passed for Behavioral root, new views/model/tests, supplemental data and focused browser spec. |
+| Production build / SEO | Vite build passed; prerender 252 pages, 136 indexable; SEO check passed with zero warnings. Existing mixed JSON-import attributes / large-bundle Vite warnings remain outside this slice. |
+| Source / docs integrity | Core client/server question files unchanged; current register includes supplemental source hashes and status dimensions. Existing execution/status/handoff/Career/master/compatibility docs and README synced. |
+
+Commands: `npm test -- --configLoader runner src/pages/behavioral/behavioralModel.test.js src/data/behavioralQuestions.test.js`; `npx eslint src/pages/Behavioral.jsx src/pages/behavioral src/data/behavioralPractice.js src/data/projectDefense.js e2e/behavioral.spec.js`; `node node_modules/vite/bin/vite.js build --configLoader runner`; `node scripts/prerender.mjs`; `node scripts/seo-check.mjs`. Browser spec: `client/e2e/behavioral.spec.js`, executed against an isolated production preview on 5176 with auth/API interception; no owner session used. No full-suite pass is claimed.
+
+Scope: original 50 questions/IDs/categories/outlines/examples/mistakes preserved; 100 authored follow-ups, 50 fictional workplace examples, six answer structures and 15 defense areas / 45 prompts. Story/draft text exists only in root page state, with Copy/Clear and explicit refresh/leave notice; no new account deletion records. No verified skills or hiring score. Supplemental client content is not newly indexed into Ask; shared ingestion source is unchanged. Self-review is not independent review, and local browser checks are not learner/physical-device/live-site validation. Owner final visual acceptance/deployment remain separate. Next: 7.3.
+
 ## Phase 7.1 Resume handbook — 26 December 2026
 
 Owner authorised implementation and subsequent Taste-led refinement. Initial sparse PDF exports and approximate screen compositions were rejected and corrected. These checks describe the corrected local implementation, not independent review or deployment.

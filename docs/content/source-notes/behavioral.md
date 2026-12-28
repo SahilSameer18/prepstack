@@ -21,3 +21,50 @@ Indeed second half; The Muse (403); freeCodeCamp (404); Berkeley, UNC, McGill ca
 
 ## Terms of use
 Wikipedia CC BY-SA 4.0 (nothing copied). Other pages: copyright notices; we restate themes and advice and copy no wording.
+
+## Phase 7.2 research and teaching audit — 26 December 2026
+
+Audience: students, switchers and software developers with 0–4 YOE. This batch is original practice guidance, not an employer question bank or evidence of hiring outcomes. Existing 50 question IDs, questions, categories, outlines, examples and mistakes remain byte-unchanged; the supplemental client material adds 100 authored follow-ups, 50 fictional workplace answers and 15 project-defense areas with 45 prompts.
+
+### Sources actually inspected
+
+| Source | What it supports | Limit |
+|---|---|---|
+| [Microsoft interview tips](https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips) | Role-specific examples, learning, collaboration, clarifying questions and explaining reasoning; company culture context. | Employer guidance, not a universal score or interview-success study. |
+| [Amazon recruiting-manager guidance](https://www.aboutamazon.com/news/workplace/amazon-interview-best-tips) (26 January 2024) | Past-event STAR, clear personal contribution, genuine successes/failures and data when applicable. | Amazon-specific guidance; no requirement to invent numbers or memorize answers. |
+| [Atlassian engineering interview handbook](https://www.atlassian.com/company/careers/resources/interviewing/engineering) | Explain choices, constraints, help-seeking, project experience and progressively deeper follow-ups. | Its engineering process includes roles beyond our audience. Do not impose senior distributed-systems scope on students. |
+| [MIT CAPD STAR](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/) | Specific honest past examples, own actions and relevant outcomes; read during this research session. | A later fetch failed. No new fixed timing/percentage rule is imposed; original ledger above records the earlier read. |
+
+Community search leads (not representative studies): r/cscareerquestions thread `1nat9i8` asks whether every question needs STAR; r/csMajors thread `qkuarr` asks how to prepare examples without much experience. Indexed text supplied research leads; full discussions were not independently verified. No frequency, prevalence or causal claim comes from them.
+
+### Audit corrections and overlap decisions
+
+The previous UI called every outline STAR, including introductions and hypotheticals. Use present–past–next for introductions, point–example–relevance for strengths/preferences, gap–action–progress for weaknesses, clarify–options–action–check for hypothetical/approach questions, and interest–evidence–fit for motivation. These are PrepStack teaching aids, not official company scoring models. Preserve original STAR hints for actual past-event questions.
+
+The proposed fifteen additions overlap existing core questions. Add context through searchable follow-ups instead of duplicating the bank:
+
+| Candidate context | Existing question IDs / defense area |
+|---|---|
+| Leaving a role | 49 |
+| Incident | 8; reliability |
+| Technical decision | 21; technology/trade-offs |
+| Senior disagreement | 14, 28 |
+| Influence without authority | 27, 36 |
+| Technical debt | 41 |
+| Speed versus quality | 41 |
+| Failed project | 5, 31 |
+| Mentoring | 24, 33 |
+| Changing requirements | 43 |
+| Cross-team work | 19, 23 |
+| Process improvement | 34, 37 |
+| Conflicting priorities | 12, 40 |
+| Ownership | 37 |
+| Incomplete information | 42 |
+
+Project defense covers overview, architecture, tools, database, API, authentication/permissions, testing, performance, security, recovery, deployment, contribution, trade-offs, assistance and improvements. Original small-project examples explain what to show, what is not yet implemented and when measurement is unavailable. No external code is executed. The proposed numerical rubric is presented as seven qualitative self-review questions rather than an invented readiness percentage; no employer weighting is claimed.
+
+Owner approved **current-page memory with Copy only**, not device/account persistence. Story Bank includes Clear, separate stories and self-assigned competency labels. Internal view switches keep drafts; refresh/leaving clears them. Personal text never goes into URLs, analytics or API requests from these components. Browser/OS capabilities and third-party browser extensions remain outside an app-level guarantee; avoid claiming that no software can ever observe a draft.
+
+### Verification and release boundaries
+
+[TESTING.md](../../../TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026) records executed checks. Original content is self-reviewed, not independently reviewed or learner-validated. No production deployment is performed. The shared server question bank and its Knowledge chunks are unchanged; the new client-only practice material is **not newly indexed in Ask PrepStack**. No manifest regeneration, Atlas seed or embedding call is claimed or required for this unchanged ingestion source. Scheduling, attempt logs and Today are untouched.

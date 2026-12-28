@@ -1,5 +1,13 @@
 # Handoff: how to continue PrepStack with a different AI agent
 
+## Phase 7.2 handoff — 26 December 2026
+
+Read the [current Career checkpoint](refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-72-checkpoint--implemented-locally) and [focused checks](../TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026). Public `/behavioral` has Questions, Story Bank, Project defense and How to answer. `pages/Behavioral.jsx` owns navigation and ephemeral drafts; `pages/behavioral/` separates views/helpers/scoped CSS; `data/behavioralPractice.js` and `data/projectDefense.js` hold original supplemental teaching. Existing `behavioralQuestions.js` and server bank are unchanged.
+
+**Owner storage decision:** current-page React memory only, Copy and Clear. Never add localStorage/sessionStorage, accounts, logging of drafts, backend persistence or AI requests without further scope approval. All drafts disappear on refresh/leaving; switching internal views retains text. Self-review is manual, not verified evidence or a hiring score. Existing content/progress/navigation remain intact. No new model means no new account-deletion record to wipe. No Knowledge source changed; new client practice guidance has not been seeded into Ask.
+
+Next 7.3 integration remains separate. Final visual acceptance, independent/learner/physical-device review and live deployment remain unverified. Older storage-pending statements below are historical.
+
 ## Phase 7.1 handoff — 26 December 2026
 
 Resume Guide is implemented locally. Read the [current checkpoint](refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-71-checkpoint--implemented-locally) and [focused verification](../TESTING.md#phase-71-resume-handbook--26-december-2026). Owner authorised Taste-led enhancement rather than strict picture copying. The rejected initial exports were corrected; latest visual acceptance and live deployment are not claimed.
