@@ -114,7 +114,7 @@ export default {
   {
    "id": "dbms-indexing-file-organization",
    "title": "Indexing & File Organization",
-   "readMinutes": 14,
+   "readMinutes": 15,
    "description": "An index is an access structure that can help the database find rows without reading the whole table. Interviewers ask about it because the B+ tree, clustered…"
   },
   {

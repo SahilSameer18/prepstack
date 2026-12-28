@@ -5,6 +5,45 @@ const paths = JSON.parse(fs.readFileSync(new URL('../src/data/roadmapPreview.jso
 
 const frontend = '/roadmaps/frontend#javascript-core';
 
+test('exact sheet-topic links open the right topic and retain safe legacy fallback', async ({ page }) => {
+  const personal = [];
+  await page.route('**/api/**', (route) => {
+    const url = new URL(route.request().url());
+    const headers = { 'access-control-allow-origin': 'http://localhost:5176', 'access-control-allow-credentials': 'true' };
+    if (/progress|problem-notes/.test(url.pathname)) personal.push(url.pathname);
+    if (url.pathname === '/api/sheets/blind-75') return route.fulfill({ headers, json: { success: true, data: {
+      slug: 'blind-75', name: 'Blind 75', topics: [
+        { id: 'arrays-hashing', title: 'Arrays and hashing', problems: [{ title: 'Synthetic array task', link: 'https://example.com/array', difficulty: 'Easy' }] },
+        { id: 'graph', title: 'Graphs', problems: [{ title: 'Synthetic graph task', link: 'https://example.com/graph', difficulty: 'Medium' }] },
+      ],
+    } } });
+    return route.fulfill({ status: 401, headers, json: { message: 'Not signed in' } });
+  });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/roadmaps/dsa?view=read#graphs-traversal');
+    const link = page.getByRole('link', { name: 'Blind 75: Graph', exact: true }).first();
+    await expect(link).toHaveAttribute('href', '/dsa/blind-75?topic=graph');
+    await link.click();
+    const graph = page.locator('#sheet-topic-graph');
+    await expect(graph).toHaveAttribute('aria-expanded', 'true');
+    await expect(graph).toBeFocused();
+    await expect(page.getByRole('link', { name: 'Open Synthetic graph task on its own site', exact: true })).toBeVisible();
+    await expect(page.locator('#sheet-topic-arrays-hashing')).toHaveAttribute('aria-expanded', 'false');
+    await graph.click();
+    await expect(graph).toHaveAttribute('aria-expanded', 'false');
+    await graph.click();
+    await expect(graph).toHaveAttribute('aria-expanded', 'true');
+    await page.goto('/dsa/blind-75?topic=no-such-topic');
+    await expect(page.getByText('This topic link is no longer available.', { exact: false })).toBeVisible();
+    await page.getByRole('link', { name: 'Browse the sheet', exact: true }).click();
+    await expect(page).toHaveURL(/\/dsa\/blind-75$/);
+    await expect(page.locator('#sheet-topic-graph')).toHaveAttribute('aria-expanded', 'false');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  }
+  expect(personal).toEqual([]);
+});
+
 for (const [theme, width] of [['dark', 1440], ['light', 1440], ['dark', 390]]) {
   test(`approved presentation and original resources work in ${theme} at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 1000 });

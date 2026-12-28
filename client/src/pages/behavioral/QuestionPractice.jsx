@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { CATEGORIES } from '../../data/behavioralQuestions';
 import { answerChecks, followUps, frameworkFor, workplaceExamples } from '../../data/behavioralPractice';
 import SelectField from '../../components/ui/SelectField';
@@ -11,10 +12,29 @@ export default function QuestionPractice({ selectedId, onSelect, drafts, onDraft
   const [category, setCategory] = useState('All');
   const [exampleType, setExampleType] = useState('student');
   const [branch, setBranch] = useState(0);
+  const heading = useRef(null);
+  const focusRequested = useRef(false);
+  const calm = useReducedMotion();
   const questions = findQuestions(search, category);
   const selected = questions.find((question) => question.id === selectedId) || questions[0];
+  const number = questions.findIndex((question) => question.id === selected?.id) + 1;
+
+  useEffect(() => {
+    if (!focusRequested.current) return undefined;
+    // Run after selection and the dropdown's close-focus restoration.
+    const frame = requestAnimationFrame(() => {
+      focusRequested.current = false;
+      focusQuestionHeading(heading.current, calm);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [selected?.id, calm]);
 
   function selectQuestion(value) {
+    if (Number(value) === selected?.id) {
+      focusQuestionHeading(heading.current, calm);
+      return;
+    }
+    focusRequested.current = true;
     onSelect(Number(value));
     setBranch(0);
   }
@@ -31,18 +51,18 @@ export default function QuestionPractice({ selectedId, onSelect, drafts, onDraft
       <p className={styles.small} role="status">{questions.length} {questions.length === 1 ? 'question' : 'questions'}</p>
       {selected && <label className={`${styles.field} ${styles.mobileQuestion}`}>Choose a question
         <SelectField aria-label="Choose a question" value={String(selected.id)} onValueChange={selectQuestion}
-          options={questions.map((question) => ({ value: String(question.id), label: question.question }))} />
+          options={questions.map((question, index) => ({ value: String(question.id), label: `${index + 1}. ${question.question}` }))} />
       </label>}
       <nav className={styles.questionList} aria-label="Questions">
-        {questions.map((question) => <button type="button" key={question.id}
+        {questions.map((question, index) => <button type="button" key={question.id}
           aria-current={question.id === selected?.id ? 'true' : undefined}
           onClick={() => selectQuestion(question.id)}>
-          <span>{String(question.id).padStart(2, '0')}</span>{question.question}
+          <span>{String(index + 1).padStart(2, '0')}</span>{question.question}
         </button>)}
       </nav>
     </aside>
 
-    {selected ? <QuestionContent key={selected.id} question={selected} exampleType={exampleType}
+    {selected ? <QuestionContent key={selected.id} question={selected} number={number} total={questions.length} heading={heading} exampleType={exampleType}
       setExampleType={setExampleType} branch={branch} setBranch={setBranch}
       draft={drafts[selected.id] || ''} onDraft={(value) => onDraft(selected.id, value)} onOpenStories={onOpenStories} />
       : <section className={styles.empty}><h2>No questions match</h2><p>Try a shorter search or choose All groups.</p>
@@ -50,14 +70,23 @@ export default function QuestionPractice({ selectedId, onSelect, drafts, onDraft
   </div>;
 }
 
-function QuestionContent({ question, exampleType, setExampleType, branch, setBranch, draft, onDraft, onOpenStories }) {
+function focusQuestionHeading(target, calm) {
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  const position = target.getBoundingClientRect();
+  if (position.top < 110 || position.bottom > window.innerHeight - 20) {
+    target.scrollIntoView({ block: 'start', behavior: calm ? 'instant' : 'smooth' });
+  }
+}
+
+function QuestionContent({ question, number, total, heading, exampleType, setExampleType, branch, setBranch, draft, onDraft, onOpenStories }) {
   const framework = frameworkFor(question);
   const prompts = followUps[question.id];
   const safeBranch = branch < prompts.length ? branch : 0;
 
   return <article className={styles.questionContent} id={`question-${question.id}`}>
-    <div className={styles.meta}><span>{question.category}</span><span>Question {String(question.id).padStart(2, '0')}</span></div>
-    <h2>{question.question}</h2>
+    <div className={styles.meta}><span>{question.category}</span><span>Question {String(number).padStart(2, '0')} of {total}</span></div>
+    <h2 ref={heading} tabIndex={-1} className={styles.questionHeading}>{question.question}</h2>
     <p className={styles.lead}>{question.checks}</p>
     <section className={styles.section}>
       <h3>A clear way to answer</h3>

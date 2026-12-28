@@ -4,5 +4,282 @@
   "errors": 0,
   "activitySha256": "641882c920d151066ab88d842bedc5c2dad1f123b9f7aab0583c06defae52987",
   "runtime": "Python standard library and SQLite; synthetic fixtures; no external services",
-  "scope": "Representative checks and stated numerical examples; not all 290 activities or 44 projects executed"
+  "scope": "Representative concept fixtures only; not execution of 127 learner project assignments",
+  "ownerDecision": "Keep projects as learner assignments; record execution evidence and limits",
+  "executionLimits": "No reference app implementations are supplied. These checks do not execute Android, JVM, Docker, cloud or ML-framework projects.",
+  "conceptChecks": [
+    "test_additive_column_keeps_old_consumer_projection",
+    "test_age_rule_boundaries_are_expected_behavior_not_claimed_observations",
+    "test_delayed_outcomes_do_not_count_missing_labels_as_correct",
+    "test_document_text_cannot_authorize_an_action",
+    "test_failed_batch_rolls_back_partial_writes",
+    "test_group_split_and_evaluation_sets_remain_separate",
+    "test_join_grain_exposes_duplicate_lookup_keys",
+    "test_keyword_baseline_preserves_attribution_and_abstains",
+    "test_log_fixture_has_no_credentials",
+    "test_published_baseline_mean_and_validation_error",
+    "test_reliability_window_has_an_explicit_denominator",
+    "test_repeated_batch_does_not_duplicate_records",
+    "test_stated_delete_late_change_and_checkpoint_commit_together",
+    "test_stated_orders_account_for_every_input",
+    "test_training_statistic_does_not_use_holdout",
+    "test_update_and_late_record_are_not_lost"
+  ],
+  "projectExecution": {
+    "frontend": {
+      "assignmentCount": 9,
+      "projectBriefHashes": {
+        "internet-web-fundamentals": "cb27d1f190baf1d52424c9b58a3a44b43511e54939183b3d5f0c882116f410d3",
+        "html-basics": "658406219ecb631f5c048981a49848460cb13123813296dbc4ce56afb8c93bb9",
+        "css-advanced": "c2aa39738213115a00bb1960f8930820f605832352f5e0c0db4162fefe94c543",
+        "javascript-core": "ef95875f184b59680d2c6eb459b37553e3d77b67658457fd7220b21088051417",
+        "react-basics": "ce4a40821a716ba9d80d33742f91054f4ec7426d38b093bba4712485b7bad2c1",
+        "react-advanced": "c854816e6d3b5e28ef1fd745d550b1cfa57636907dd28f96ebc95ed493e7d70b",
+        "css-frameworks": "b5bea84f3b5d9ba25f8e0019cc4053e0751bf6151f4e491a0f539529d1bd160e",
+        "nextjs": "78cf8ebeee12aab22d187240f7b35599d06e08e3d4c2b410fde46dc7f4d77e00",
+        "production-deployment": "f37c5def0947d1cad6518024f4a02e2d3bfab48528278d3ba5e9bcc43ae69ecc"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "backend": {
+      "assignmentCount": 8,
+      "projectBriefHashes": {
+        "os-networking-basics": "475ac4da775ed7eecd95c24988c53651daead5aaad5e8c3c5db98f2d889b7cd5",
+        "nodejs-fundamentals": "bfcbd4c5a15b68afd5eee02cad2618d2705b35e7f12989b6cee0574ffc64aa5d",
+        "expressjs-routing": "586c2fd98c7f89ba93a62219300602cea642da0c2dba0af0ad01021dece34fe9",
+        "database-design": "24f0d9a6700f0c6ce76fa73f371e1d07fafa19df0a8a6a7cff43b3dd515dc295",
+        "authentication-security": "641a62195edd5af4e70b9232e7c43db66f09c068d87e134b195173cf217b8107",
+        "testing-debugging": "53409489ccffda6f39ca843c95d8f8024b0b99b72eefff55d589ed8e19910b26",
+        "docker-containers": "bc5dba9b23636053cd74ceed3fd151ea1767e3184d38f3c050d3b9879c10cdde",
+        "deployment-cloud": "0b4e66b7296dd3a75b03bf0dc7adc148f28ee51b09dc39a378001e46fa13ac32"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "fullstack": {
+      "assignmentCount": 9,
+      "projectBriefHashes": {
+        "frontend-development": "8a4741a9d445cf6ba01430f01bab78845f4ffee947b870a86c85285fee191198",
+        "backend-api": "be80a77356e2614d81eefa360c9e9c72c86216aff1f21703d52f96fa557d6c84",
+        "database-layer": "bad6fa357dbd86598c01e10e521068996977fb0130dc4971a523b8261a3deb47",
+        "full-stack-authentication": "80a5ffde5d37701b7f271a7b449b9e1e11284e46b3715758c09284f78a9a6ef2",
+        "state-management": "bce1a57790d920f405a5be3bcdeb212b0a51482bc76cfcc880620fc80cea709d",
+        "file-storage-media": "6ac4c603b767cc40e644a1aa061f9f9ab0739be00ecc30675858fb68c785b4f2",
+        "testing-debugging": "0ba719152e728ff0b5eed85dab8015823a8538aa9d03f9897f3610251e1e2d4e",
+        "security-performance": "99876011d113039505f45bb68458e13f6bf56921988924ffb9cb0604468d07c4",
+        "deployment-scaling": "35eb6de10eb805fa4791927b082fe6f8b26b576e154765e4d9a068e26d3e18cd"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "android": {
+      "assignmentCount": 8,
+      "projectBriefHashes": {
+        "kotlin-basics": "5dd3c03561e67cc62b9924d7aadd24157ec90643209e98f60bbc79887934f883",
+        "android-fundamentals": "4986c4874fc2f91a54aaa33005072fcdca8f7844b59bf001a8020dcaed0c7597",
+        "modern-ui-with-compose": "74e7692da0cbf48748104a5187d172b4e0e3eb8b7006c212c9e19bd199a031b8",
+        "data-storage": "d9478710ff0fe6a088e863e5fe7307031f19cf87d393eb7d3922ef8f458416cb",
+        "networking-api-calls": "5cd1afaa2b774b11fc371f0ce63b9b182e7a8bfd634d83932215610ac651001d",
+        "firebase-services": "9e89181653aaea4de591410a6f06b91902906a543fe591f2a2d5c73e0a1c8e1a",
+        "testing-debugging": "f4e3e4d73455ff875c64c7f5b271edb5d81ff2bad5ab42661b3eaab108eaa513",
+        "publishing": "fb73b128231478c078ad9699d448de0ab74bd3352624364389bda787309c22c0"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "data-analytics": {
+      "assignmentCount": 9,
+      "projectBriefHashes": {
+        "data-fundamentals": "b50d6374679a9c386d79a02113a5892b014599328cad6cdd87fd9ec1eac607bf",
+        "spreadsheet-skills-excel": "896482f578725e092722162f8ab48d13ea22deb57412e072fd207786cd1425ca",
+        "python-for-data-analytics": "b475dfade381c449cc4351a12dd735b4c5460154e1cb1bf5b0bb935feeac087e",
+        "data-cleaning-preprocessing": "33a5996473bfd158f3144bd89660edb8d90a129a67ea475894886baa763adfb1",
+        "statistics-probability": "6060b5ad91d2b1746e0e3ad6cdba53a6fa08ddcd51c28f99324e598ad5f2e893",
+        "data-visualization": "a7d1c8086a5469765a54b7c6a077d40efa3128268c92d50610a16e439a101fe1",
+        "sql-databases": "16b491985d40479011a08573eb49fdad128217483392b6c7f47c7a04ccbd0d4d",
+        "business-analytics": "f1e6e4e0e47bb28d4151f275bf45853dbaa32881335a4c4a4b4702530a1318ba",
+        "capstone-portfolio": "daac18ecdcb7857084a0e8d1d10d06801849eaf6903c2a96b885a3bcb21fca2e"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "machine-learning": {
+      "assignmentCount": 9,
+      "projectBriefHashes": {
+        "python-basics": "6cb5730653bbc611dde06ae5e5e0a4d07c0b5802461debb0caaa6252f5cf6f93",
+        "data-handling": "744e4e7e660600b7de50dd5fffcff97a7eab25f1ec5d754174f1a76860dfcb0e",
+        "eda-visualization": "756c4fe81a8804bc331310135f0c68b1d8da6a677937e4e75ee05f8142c4aa94",
+        "ml-algorithms": "9a00f02b07bbd46988c148c847f647415e134975d0f6402aa9d4cd2a8a066960",
+        "model-evaluation": "3fd092acd1d535644fb5a76555c004df63c41e185ead998d24bedf4ce5b274ad",
+        "deep-learning": "e72f9a2160712002bd0c78076be82724ca3b4c20f325e83c562b5118677c594c",
+        "deployment": "e24b39b5ef73571bb0ce58a0767a83694b8bc35233485dc7b61f3227b05ed9c7",
+        "monitoring-optimization": "9094f44889b7811113d864ba8ea9c8a984eb2484fe3d6c185a8c484718391d59",
+        "capstone-project": "614b9004d7db405a3b2a890eb40c51cf783f7900e575a347a16a9d175c52b11f"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "dsa": {
+      "assignmentCount": 13,
+      "projectBriefHashes": {
+        "big-o-arrays-hashing": "745bea506fb9a563c701421a2be76486c53440fa94146de3917d1ace2645ce3f",
+        "two-pointers-sliding-window": "0f5bfad5b0d53e9c354bb7dd30444dbae761df79049221360b5c51a055eb1869",
+        "sorting-binary-search": "847b7a4d18989b3ea3e91b576ed7661be906a2e47efcd7fc5ab85d8f2b7f485d",
+        "linked-lists-stacks-queues": "b4f6540e35d654dff2ea4bcfea593bf8de2d350f2319b62aae1b7aa15c414d42",
+        "recursion-backtracking": "72416ab2a592903f5cec004265efdacc8635dcf16f8e5b74f0b84797f6dfe5fa",
+        "trees-bst": "1f2ad1435bbc78862b6341aa7404d8177e3adaea8ad28f730f92246ee7344042",
+        "heaps-tries": "4de58acfbf500c9c7a96479cb7bbfa099317265c08f89eda13f72929cad52bff",
+        "graphs-traversal": "b9783921976c698be10e8e6fea44215fac63e3cb4b3c2c6963114bf668e40b8c",
+        "graphs-shortest-paths-mst": "d347895b8622c0ed8ec10703f27ff55eab1d76a4d428190f110423b663d0f92a",
+        "greedy-intervals": "29723fe41533d48916eb97f1cb8e41326684f257badd97fd20f63898637fd571",
+        "dynamic-programming": "9703fb7b635499f3fef99a4eb74a045c9ea3ae7d59c38eb83dbe9282d56ce7f6",
+        "bit-manipulation-math": "019c4896d83aa03b3844f19c75863389e1b06bf8e681526a6a10544acf98dfd4",
+        "interview-practice": "ac75120ab9586241f75241c8bbacf5a4d535f41977bed01c6efb7fd0a66bc457"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "java-spring": {
+      "assignmentCount": 9,
+      "projectBriefHashes": {
+        "java-language-basics": "0b05a3facb942a44cfc12444d6fe48c2d78968baef4506ab551bc7192ef33bb6",
+        "java-collections-generics-exceptions": "2a2f9539be0169f71f774c3b6494f6a7da92c8a7fac571e28b77ff036383f128",
+        "java-concurrency-basics": "16092be3031a3e63d525ce2d51e8d50786ff76a2a5cce8c0d91e22118a21a9f6",
+        "build-tools-junit": "1ebea078a3ab044c5812b5231ed904e848858488a6ec09074b4f4691ccbcf493",
+        "spring-core-boot": "067d8e02d2d7af266214e676629be5285db99f8af1ef78c71e581ff3691dc92a",
+        "spring-rest-api": "e1c38adcb1998d013bd5f782ff29b0b179bd05d0f406170c8a4af5f54676951c",
+        "spring-data-jpa": "902b4763a304f6da025545268720a902cc8e37e6e086e38fed11fe7fc8a0a9e8",
+        "spring-security": "523345747849e1a7a38e503273b48622b5cb7f8fb8ecb0db8761c0fbd03a04f9",
+        "spring-testing-docker": "44ce250371f770d3f88bdabc62616a323d978e3644013564c2d338a74702363a"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "devops-cloud": {
+      "assignmentCount": 9,
+      "projectBriefHashes": {
+        "git-github": "1c7b9172258fe4ba91e038167ead445379b480432f0b019aba19d7541b68a452",
+        "linux-command-line": "639c03cf16bda18f9b74560019ca67153495f09a3ae2ee668607d35244d6e4ec",
+        "networking-for-devops": "739ebaedfdcefe639fa9419f9fb6527756c8417f56719dff20e11f35ad75fd99",
+        "docker-containers": "a8f936783e1063cc385761de16760a3322b97be9a5fac113b869dfe185b86463",
+        "ci-cd-github-actions": "bfa1f61240969354fe4bc5f6371230eadee64898fb4940e9ad5b8cc411134707",
+        "cloud-aws-basics": "f271b250de3752a0052166a60c3d524580b1396ee8816e4c18ae65d341aeda78",
+        "kubernetes-terraform": "e821500352df6ef9feb53f77156d570bd1eeefce695f68e9a085de8951c76dc2",
+        "monitoring-reliability": "99a34a9d6b26b590197d5afd502a472628ba7ff24d675ee3d1894cb77ca714aa",
+        "devops-capstone": "2bf95598b2f023fc2b5fe98c8b33e1baa9599ac102f772c95611f6ec17b09cdc"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "data-engineering": {
+      "assignmentCount": 6,
+      "projectBriefHashes": {
+        "de-01": "d9859e0432b31a00f80c1bc7572aed458598899aaf64196a7fe2d88c8056e00e",
+        "de-02": "dd391b40e79075f5c1e6914cd37a607e8d25031ac4f723c466c6ad9f3ee13d94",
+        "de-03": "03009f4f69848e00c980ae1f6429fc04b67f08a01fe6b7b11ef85db2040badce",
+        "de-04": "c4abab008e55f06ac4d0f7e7f81d06ce67fcea69738d7242ac9c9176e0e1f5d6",
+        "de-05": "97038dddaca94c9c907b5472427c923a85392bbd47aa84bcac18ba330e2d66b4",
+        "de-06": "20865e69abb4a74f58d5b0fe5c19046794c62f85f318608e54d5bd24279df77c"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "qa-test-automation": {
+      "assignmentCount": 6,
+      "projectBriefHashes": {
+        "qa-01": "b010a859a5318a9951024277dd0d78173339f2467b3462e1ca9e13afa61149a1",
+        "qa-02": "68638c371a36afce9704cdc8fe161fa5941c6a33851576ce06e1f06c75fc21e0",
+        "qa-03": "89f5f2ae7387d91aaa0191ef1a7321be2e16dbcc4265150d596e2d4f4636d392",
+        "qa-04": "0275b87a841b9076a094731620898721a5451f4046af17be8d79150676c8cbee",
+        "qa-05": "bfe1bdb34c4b52bc610c724e9e8d8392ebf0db50d4c947c9775baff4b25c40ff",
+        "qa-06": "05144f551a6cbbcc2d288f536a3e94ae65d8dd9adcf977bcbabf9bba9d4b4e18"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "ai-application-engineering": {
+      "assignmentCount": 6,
+      "projectBriefHashes": {
+        "ai-app-01": "7698cf2d264e523edf6192be08afe251b9ff27b08f968483c856accbccacd20e",
+        "ai-app-02": "1372fdccc3ae5fa0202689f7e56783aefb563e0883811c4b00570da3cfcf58a6",
+        "ai-app-03": "cc1b60c38eec045022af827fdafc8fa23649cf84ae09dd330c04a6a5764b8310",
+        "ai-app-04": "22d9164f3e858c69979b582f6943e713a99a4664f267a21e1726a2c736e5fd6e",
+        "ai-app-05": "aaccc281c02a40de3c0e801e5e67f37565fe6c2949ded2177c1c735eb1c58dd0",
+        "ai-app-06": "e121c04028e00af8c420e99d9e37c9f3672888048e6219e47625111e275b17e7"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "cybersecurity-foundations": {
+      "assignmentCount": 6,
+      "projectBriefHashes": {
+        "cyber-01": "3646b4f893e90b6f6dace59b64899967126dc8f6801eb5bb640b48c0cfbe6a3e",
+        "cyber-02": "e3e753b0badf1747ad2a741eb7d6454d74dfbc1f6dfd908a2af803dd16d01bf1",
+        "cyber-03": "b72c4359e7d4650a6df0468bb49923adfb7b6221ded432e73d4eb21f08d69169",
+        "cyber-04": "77ad9309bf55624e95ea1de6f2bc591408d47841918ba52117e49b4e69ba16ab",
+        "cyber-05": "bd992b106330b6a397c6bd134eeca14452b1b6b1f1000bbd628632171116c747",
+        "cyber-06": "9b836906029cae7f18b136b4f925781a9c02f40ee866ea6c5a3a2ffc2923d307"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "platform-sre": {
+      "assignmentCount": 6,
+      "projectBriefHashes": {
+        "platform-sre-01": "4c5044e75767defcc9514992e27dc7dc4c9bc34e92bb7401764fcbdee44f418e",
+        "platform-sre-02": "ec9b4324bb60cf94d41501da8f882dc784a4c300869bcb211f009a261b125a8e",
+        "platform-sre-03": "0b360dca4572cb7adec7678710a7d4795a6c5b9023a86ca6fca76943beb23f6a",
+        "platform-sre-04": "e6d45e0e98f82b0f244b6980a06fb3c2764e0d14977a554474b867b613ef4caa",
+        "platform-sre-05": "9a61e62c091a9044e13ff1a2a2ccedeb7c6dc057d925045872720cdadcca76f0",
+        "platform-sre-06": "733786a81e09026d7817df5bce6063cc413776cc23b7a66c6514570e477440ae"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "mlops-ml-engineering": {
+      "assignmentCount": 6,
+      "projectBriefHashes": {
+        "mlops-mle-01": "d713605de4f52ebc669acd751f76a55988264b728846f9e95e9643c3b10d0b5a",
+        "mlops-mle-02": "aa2fc93b991656d8ce35289ae79eb0c0a0e61d70246cce54b7116c439e670961",
+        "mlops-mle-03": "1a896ac871f1f4ccb5979f576f016f7f06a28a9badc362602319eaebf0a44571",
+        "mlops-mle-04": "3b0cf262e563a4d608821632429cfd3ff3b06b374964e2722f11fb6d7bd6e5d8",
+        "mlops-mle-05": "934d427ed319e68f64d4c3a2486158fb5ddefdf95dcff92fa54cf57a08acf9bd",
+        "mlops-mle-06": "e2d4801616b7e4585accbc8c025464a0dbd95749dc56a6c69cf6be10c37ff30e"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    },
+    "forward-deployed-engineering": {
+      "assignmentCount": 8,
+      "projectBriefHashes": {
+        "fde-01": "afe7f8bcd3a111e0b779ddc4f0de11c8964df7ab1b5fa2d59c3d9fc69cef8d71",
+        "fde-02": "439f5a5ee28b7ce02fbee31ae81ef816b80bfbc0de380bd8b059f42e3a006cff",
+        "fde-03": "b7cdf3cdc2b651853903745bfeb482ee0afce7ea5af496d18778818f9ded0231",
+        "fde-04": "0ac1866c52d6a0b8bf36129a5c3323741c4ae4798eda4c30872001d5ab8b0439",
+        "fde-05": "6aefb82ad78f7d454cc9d763cbf99499f29a4c19b239623a410b68c630de0dd2",
+        "fde-06": "0ab29fc0f688c34840bab8042419b5c93772d250504bf620a78154bd1811b9d2",
+        "fde-07": "f89ad77a1999e8fa953aa52f47363af9c169c2ab73580a906513e79ffba20f36",
+        "fde-08": "73f0a2a8308ee9218bddec220fa47564128d3bdc5ada3e09caedcc6400f7e9c2"
+      },
+      "referenceImplementations": 0,
+      "executedReferenceProjects": 0,
+      "status": "learner-assignments; no reference-app execution claimed"
+    }
+  }
 }

@@ -22,9 +22,9 @@ An index is an access structure that can help the database find rows without rea
 
 **Definition:** An index is an access structure that organizes search keys with references to the matching records. A secondary index is extra data maintained alongside the table; in a clustered organization the table records themselves live in the index leaves. Not every index is sorted.
 
-**Why:** Without an index, finding one row may mean reading every row. With one, the database goes straight to the row's location.
+**Why:** Without a suitable index, finding matching rows may require a full table scan. An appropriate index can narrow the search, but the optimizer (the part that chooses how to run a query) still selects a plan from the query, statistics and estimated cost. Having an index does not guarantee that it will be used.
 
-**Example:** A table of 1,000,000 students with an index on roll_no: the query WHERE roll_no = 42 reads a few index blocks and then one table block. Without the index it reads the whole table (a full scan).
+**Example:** Assume a table of 1,000,000 students, one matching `roll_no = 42`, and a secondary B+ tree index. If the optimizer chooses an index scan, it can follow the index to the matching row instead of scanning the table. The table size alone does not tell us the exact number of page reads: the chosen plan, index structure, cache and database implementation matter. Use `EXPLAIN` to inspect the plan, and measured execution with buffer information when available to investigate actual work. This is an illustrative lookup, not a measured block-count claim.
 ```sql
 CREATE INDEX idx_student_roll ON student (roll_no);
 ```

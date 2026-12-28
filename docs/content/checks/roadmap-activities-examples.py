@@ -172,13 +172,46 @@ class LocalExamples(unittest.TestCase):
         self.assertEqual(event['outcome'], 'denied')
 
 
+def project_execution_inventory():
+    """Inventory assignments, not fictional reference implementations.
+
+    The owner explicitly kept projects as learner assignments. Brief hashes make
+    that scope auditable after content edits; concept fixtures are not app builds.
+    """
+    root = Path(__file__).resolve().parents[3]
+    curriculum = json.loads((root / 'client/src/data/roadmapPreview.json').read_text(encoding='utf-8-sig'))
+    original = json.loads((root / 'server/src/shared/content/roadmapCatalog.json').read_text(encoding='utf-8-sig'))
+    old_paths = {path['slug']: path for path in original}
+    result = {}
+    for path in curriculum['paths']:
+        legacy = {step['id']: step for step in old_paths.get(path['slug'], {}).get('steps', [])}
+        projects = {}
+        for step in path['milestones']:
+            project = legacy.get(step['id'], {}).get('project') or step.get('project')
+            if project:
+                projects[step['id']] = hashlib.sha256(
+                    json.dumps(project, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
+        result[path['slug']] = {
+            'assignmentCount': len(projects), 'projectBriefHashes': projects,
+            'referenceImplementations': 0, 'executedReferenceProjects': 0,
+            'status': 'learner-assignments; no reference-app execution claimed',
+        }
+    assert len(result) == 16, 'Every published path needs an explicit disposition'
+    assert sum(path['assignmentCount'] for path in result.values()) == 127
+    return result
+
+
 if __name__ == '__main__':
     result = unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.loadTestsFromTestCase(LocalExamples))
     source = Path(__file__).parents[1] / 'roadmap-activities.json'
     record = {'tests': result.testsRun, 'failures': len(result.failures), 'errors': len(result.errors),
               'activitySha256': hashlib.sha256(source.read_bytes()).hexdigest(),
               'runtime': 'Python standard library and SQLite; synthetic fixtures; no external services',
-              'scope': 'Representative checks and stated numerical examples; not all 290 activities or 44 projects executed'}
+              'scope': 'Representative concept fixtures only; not execution of 127 learner project assignments',
+              'ownerDecision': 'Keep projects as learner assignments; record execution evidence and limits',
+              'executionLimits': 'No reference app implementations are supplied. These checks do not execute Android, JVM, Docker, cloud or ML-framework projects.',
+              'conceptChecks': sorted(name for name in dir(LocalExamples) if name.startswith('test_')),
+              'projectExecution': project_execution_inventory()}
     Path(__file__).with_suffix('.results.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(record, indent=2))
     raise SystemExit(not result.wasSuccessful())

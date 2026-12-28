@@ -125,7 +125,9 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
       } else if (chunk.sourceType === 'dsa-guide') {
         assert.ok(chunk.url.startsWith('/dsa/thinking/'));
       } else {
-        assert.equal(chunk.url, '/behavioral');
+        const url = new URL(chunk.url, 'https://example.com');
+        assert.equal(url.pathname, '/behavioral');
+        assert.ok(['questions', 'projects', 'guide'].includes(url.searchParams.get('view')));
       }
     }
   });

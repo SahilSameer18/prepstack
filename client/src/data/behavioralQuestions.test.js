@@ -1,18 +1,22 @@
 import { describe, it, expect } from "vitest";
+import { createHash } from 'node:crypto';
 import { behavioralQuestions, CATEGORIES } from "./behavioralQuestions";
 
 describe("the behavioral question bank", () => {
-  it("has 50 questions with unique numeric ids, and the first 22 ids from before are all still there", () => {
-    expect(behavioralQuestions).toHaveLength(50);
+  it("contains all 65 planned IDs and preserves every original question and teaching field", () => {
+    expect(behavioralQuestions).toHaveLength(65);
     const ids = behavioralQuestions.map((q) => q.id);
-    expect(new Set(ids).size).toBe(50);
-    for (let i = 1; i <= 22; i++) expect(ids, `id ${i}`).toContain(i);
+    expect(new Set(ids).size).toBe(65);
+    for (let i = 1; i <= 65; i++) expect(ids, `id ${i}`).toContain(i);
     expect(ids.every((id) => Number.isInteger(id))).toBe(true);
+    const original = behavioralQuestions.filter((question) => question.id <= 50);
+    expect(createHash('sha256').update(JSON.stringify(original)).digest('hex'))
+      .toBe('d12f42d3fc64ed0b6f963afa804f61c743f9fa8992adb21a15ef38ffb8298d19');
   });
 
-  it("has 10 categories with 5 questions each, and every question uses one of them", () => {
+  it("retains all ten categories without imposing an arbitrary equal-size limit", () => {
     expect(CATEGORIES).toHaveLength(10);
-    for (const c of CATEGORIES) expect(behavioralQuestions.filter((q) => q.category === c), c).toHaveLength(5);
+    for (const c of CATEGORIES) expect(behavioralQuestions.filter((q) => q.category === c).length, c).toBeGreaterThanOrEqual(5);
     expect(behavioralQuestions.every((q) => CATEGORIES.includes(q.category))).toBe(true);
   });
 
@@ -29,7 +33,7 @@ describe("the behavioral question bank", () => {
   });
 
   it("no two questions or example answers are the same", () => {
-    expect(new Set(behavioralQuestions.map((q) => q.question)).size).toBe(50);
-    expect(new Set(behavioralQuestions.map((q) => q.exampleAnswer)).size).toBe(50);
+    expect(new Set(behavioralQuestions.map((q) => q.question)).size).toBe(behavioralQuestions.length);
+    expect(new Set(behavioralQuestions.map((q) => q.exampleAnswer)).size).toBe(behavioralQuestions.length);
   });
 });

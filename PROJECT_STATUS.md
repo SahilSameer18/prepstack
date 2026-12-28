@@ -1,5 +1,15 @@
 # PrepStack project status
 
+## Cross-module gap correction — 26 December 2026
+
+The owner authorised all confirmed gap fixes and then chose to **keep roadmap projects as learner assignments, with execution evidence and limits**. No reference apps, later-phase SQL/LLD work or live deployment are required by this correction.
+
+Delivered locally: **65 complete Behavioral questions (original 1–50 unchanged; 51–65 added), 130 authored follow-ups, 65 fictional workplace examples**, sequential visible numbering, deliberate heading focus/scroll and retained private page-memory drafts. Project defense has its dedicated seven-criterion technical rubric with the planned practice weights, not a hiring score. All 59 existing roadmap-to-sheet entries retain their exact topic; bare/invalid-topic links remain safe and public.
+
+The indexing lesson now states its assumptions beside the explanation; topic/quiz identities and SQL are unchanged. The original teacher review remains bound to its earlier checksum; only the revised explanation has new self-review. Public Career teaching is exported to Knowledge with scoped Career Ask, while technical Ask still excludes Career sources. Existing 835 chunk IDs remain; the local manifest has **866 chunks**. No private draft, account model, paid call, Atlas write or automatic ingestion was added.
+
+[Verification](TESTING.md#cross-module-gap-correction--26-december-2026): 15 affected client checks, 143 affected server checks, seven browser scenarios, 16 representative Python/SQLite checks and roadmap contract/mutation checks. Existing source catalogs, planner code, topic IDs, saved-progress schema and Today remain unchanged. Actual reference-project execution is not claimed: all **127 assignments across sixteen paths** have explicit dispositions and brief hashes in the existing execution report. Independent review of new material, real-device/learner validation and live publication remain separate. **Next: 7.3 final Career integration**, not a restart of completed phases.
+
 ## Phase 7.2 Behavioral/project defense — 26 December 2026
 
 Implemented locally at public `/behavioral`: four focused views, all 50 preserved core questions, 100 authored follow-ups, 50 fictional workplace examples, suitable answer structures, transient Story Bank and 15 project-defense areas / 45 prompts. Owner chose page memory with Copy/Clear; no browser/account storage or draft API calls. [Verification and limits](TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026). Original question/Analyzer/planner/Knowledge contracts, navbar and global animations remain unchanged. The new client supplement is not newly indexed in Ask.

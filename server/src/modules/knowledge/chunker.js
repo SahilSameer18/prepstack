@@ -3,6 +3,8 @@
 const crypto = require('node:crypto');
 const roadmapCatalog = require('../../shared/content/roadmapReadingCatalog.json');
 const behavioralQuestions = require('../../shared/content/behavioralQuestions.json');
+const careerTeaching = require('../../shared/content/careerTeaching.json');
+const careerById = new Map(careerTeaching.questions.map((item) => [item.id, item]));
 const { findTopicIdentity } = require('../learning/topicIdentity');
 const dsaPreview = require('../../shared/content/dsaThinkingPreview.json');
 
@@ -138,14 +140,16 @@ function chunkRoadmap(roadmap, opts = {}) {
 }
 
 function chunkBehavioralItem(item, opts = {}) {
+  const candidate = careerById.get(item.id);
+  const teaching = candidate?.title === item.question ? candidate : null;
   return makeChunk({
     chunkId: `behavioral-${item.id}`,
     sourceType: 'behavioral',
     subject: 'behavioral',
     sectionId: String(item.id),
     title: item.question,
-    url: '/behavioral',
-    text: `Behavioral Interview Question\n\n${item.question}`,
+    url: teaching?.url || '/behavioral',
+    text: teaching?.text || `Behavioral Interview Question\n\n${item.question}`,
     ...opts,
   });
 }
@@ -171,6 +175,14 @@ function buildChunks({
 
   for (const item of behavioralQuestions) {
     chunks.push(chunkBehavioralItem(item, opts));
+  }
+
+  // Public, authored guidance only. Personal practice drafts never enter this export.
+  for (const item of careerTeaching.supplements) {
+    chunks.push(makeChunk({
+      chunkId: `behavioral-${item.id}`, sourceType: 'behavioral', subject: 'behavioral',
+      sectionId: item.id, title: item.title, url: item.url, text: item.text, ...opts,
+    }));
   }
 
   // Owner-approved DSA guides are part of normal ingestion. An explicit false

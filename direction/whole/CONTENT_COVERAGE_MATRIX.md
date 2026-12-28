@@ -24,9 +24,9 @@ Status key: E = existing observed; P = proposed/planned; V = verification pendin
 | SQL | eight topics in DBMS | 14 modules, 25 initial exercises | E/P/V |
 | LLD | OOP/SOLID/patterns; prior 7-case proposal | 8 proposed cases, 12 guides | P |
 | Machine coding | planned | 10 proposed Java assignments | P |
-| Behavioral | 50 questions, ten categories | 15 additional, follow-ups, story bank | E/P/V |
+| Behavioral | Original 50 preserved in ten categories | 65 complete questions, 130 follow-ups, transient Story Bank | Implemented/self-checked locally; new independent review/live checks separate |
 | Resume | 11 sections, fresher example | two experienced examples, evidence mapping | E/P/V |
-| Project defense | project resources/Role Analyzer | 15 competency areas | P/V |
+| Project defense | project resources/Role Analyzer | 15 areas / 45 prompts and dedicated technical self-review rubric | Implemented/self-checked locally; no automatic project verification |
 | Roadmaps | nine / 83 steps | stable graph, precise links | E/P/V |
 | Adaptive | existing planner, reviews, repair/transfer | shared evidence | E/P/V |
 | DebugLab | v5 plan | separate implementation | P |

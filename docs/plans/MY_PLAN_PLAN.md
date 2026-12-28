@@ -1,5 +1,7 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**Cross-module correction compatibility, 26 December 2026:** original question IDs/content 1–50 remain unchanged; 51–65 extend the bank for new plan/Analyzer use. Existing plans retain stored snapshots. Roadmap topic links change only navigation; the nine planner catalogs, stable topic/step IDs, progress schema, review dates and Today are unchanged. [Affected generator/catalog/Notes checks](../../TESTING.md#cross-module-gap-correction--26-december-2026) pass. No plan regeneration or account data migration was performed.
+
 **Phase 7.2 compatibility, 26 December 2026:** Behavioral retains the original 50 client/server question IDs/text/order. New follow-ups, examples, Story Bank and project-defense drafts are client-only practice with no completion/evidence/scheduling writes. My Plan catalogs, stored plans, dates, progress and Today are untouched. [Focused checks](../../TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026).
 
 **Phase 8A compatibility, 26 December 2026:** all sixteen roadmap readers now have an interactive public map. It is a read-only projection over existing content/IDs; My Plan catalogues, snapshots, task keys, completions, review dates, scheduling and Today remain unchanged. The focused signed-in browser check compares saved plan items exactly before/after map selection and opening a step. No new evidence writes or planner goals. [Evidence](../../TESTING.md#phase-8a-interactive-visual-roadmaps--26-december-2026).

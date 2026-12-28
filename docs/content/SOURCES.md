@@ -1,6 +1,10 @@
 # Sources
 
-## Behavioral/project defense Phase 7.2 — 26 December 2026
+## Cross-module gap correction — 26 December 2026
+
+[Behavioral authoring and limits](source-notes/behavioral.md#gap-correction-authoring--26-december-2026) cover full IDs 51–65, fictional examples and technical self-review. [DBMS correction](source-notes/dbms-phase31.md#indexing-explanation-correction--26-december-2026) records the actually read PostgreSQL 18 EXPLAIN guidance. Existing teacher review is preserved for its recorded version, without attributing the new wording to that reviewer. [Roadmap execution evidence](checks/roadmap-activities-examples.results.json) inventories 127 learner assignments and clearly separates concept fixtures from reference-project execution. Public Career export/Ask is scoped and excludes private drafts. No paid API, live ingestion or new independent-review claim.
+
+## Historical first Behavioral/project defense pass — 26 December 2026
 
 [Research audit, primary sources, access limits and overlap mapping](source-notes/behavioral.md#phase-72-research-and-teaching-audit--26-december-2026). Microsoft/Amazon/Atlassian and the MIT STAR resource guide original, plain-English practice. Company guidance is scoped to its employer; community indexed text is anecdotal research input, not verified prevalence. Added examples are fictional, follow-ups authored, self-review qualitative. No hiring-score, automatic grading or learning-effectiveness claim. Existing shared bank/Knowledge source stays unchanged; the client supplement has not been indexed in Ask.
 

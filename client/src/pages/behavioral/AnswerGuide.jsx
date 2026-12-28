@@ -1,7 +1,11 @@
+import { lazy, Suspense, useState } from 'react';
 import { frameworks, answerChecks } from '../../data/behavioralPractice';
 import styles from './Behavioral.module.css';
 
+const AskPrepStack = lazy(() => import('../../components/notes/AskPrepStack'));
+
 export default function AnswerGuide() {
+  const [askOpened, setAskOpened] = useState(false);
   return <article className={styles.guide}>
     <span className={styles.chapter}>A conversation, not a script</span>
     <h2>Answer the question. Then show your thinking.</h2>
@@ -33,6 +37,11 @@ export default function AnswerGuide() {
       </ul>
       <p className={styles.small}>These sources guide preparation. None establishes that a particular answer guarantees an offer.</p>
     </section>
+    <details className={styles.disclosure} onToggle={(event) => { if (event.currentTarget.open) setAskOpened(true); }}>
+      <summary>Ask about these guides (optional)</summary>
+      <p className={styles.small}>Ask a general preparation question. Your practice drafts are not attached. This reads public guidance; it does not grade your answer.</p>
+      {askOpened && <Suspense fallback={<p role="status">Loading Ask PrepStack…</p>}><AskPrepStack subject="behavioral" heading="Ask about interview preparation" /></Suspense>}
+    </details>
     <section className={styles.section}><h3>Questions you can ask the interviewer</h3>
       <ul><li>What would useful progress look like for someone at my level?</li><li>How do developers get code review and help when they are stuck?</li><li>What is a recent technical trade-off the team discussed?</li><li>How are testing, releases and support responsibilities shared?</li><li>What would you want a new joiner to learn first?</li></ul>
       <p>Choose what you genuinely want to know. Avoid asking something the interviewer has already explained.</p>

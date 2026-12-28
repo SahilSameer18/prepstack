@@ -1,4 +1,14 @@
 // Original prompts for 0–4 YOE. These are practice aids, not a company interview rubric.
+export const projectDefenseRubric = [
+  { id: 'architecture', title: 'Architecture', weight: 15, check: 'I can trace a real user action through the components and identify a failure point.' },
+  { id: 'implementation', title: 'Implementation', weight: 20, check: 'I can explain the relevant code, data rules and edge cases, including what is not implemented.' },
+  { id: 'contribution', title: 'My contribution', weight: 15, check: 'I can distinguish my changes from teammates, libraries, tutorials and AI assistance.' },
+  { id: 'decisions', title: 'Decisions and trade-offs', weight: 15, check: 'I can compare a real alternative and explain the constraint behind my choice.' },
+  { id: 'testing', title: 'Testing', weight: 15, check: 'I can show a relevant check, explain what it proves and identify an important untested case.' },
+  { id: 'evidence', title: 'Evidence', weight: 10, check: 'My claims match actual changes, test output, diagrams or measurements I can safely share.' },
+  { id: 'communication', title: 'Communication', weight: 10, check: 'I can give a clear explanation, answer follow-ups and state limits without inventing experience.' },
+];
+
 export const projectDefense = [
   {
     id: 'overview', title: 'Explain the project',

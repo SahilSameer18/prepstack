@@ -1,5 +1,13 @@
 # Behavioral guide source notes (11 Nov 2026)
 
+## Gap-correction authoring — 26 December 2026
+
+All fifteen planned contexts now have distinct complete question entries (IDs 51–65), not merely follow-ups: moving roles; containing/recovering from a running-app failure; comparing a technical decision; an actual disagreement with a senior person; influence without authority; technical-debt prioritisation; reducing scope while preserving critical checks; stopping a wrong-problem project; mentoring toward independence; interface/data compatibility during changed requirements; cross-team dependencies; evaluating a process improvement; conflicting request owners; feature ownership through handover; and reversible decisions with missing information. Related older prompts remain intact.
+
+Each has a fictional student and workplace example, a question-specific outline, two mistakes and two authored follow-ups. These are original teaching situations, not leaked employer questions or evidence of interview frequency. Existing Microsoft, Amazon, Atlassian and MIT source scopes apply. The dedicated technical rubric uses the existing plan's practice weights, with no calculated hiring score. Private stories are never imported into Knowledge or automatically attached to Ask.
+
+The deterministic export includes all 65 public answers and 16 public defense/framework supplements. Technical Ask still excludes them unless Career is explicitly selected. [Focused results](../../../TESTING.md#cross-module-gap-correction--26-december-2026). Self-review is complete; independent review of these additions and live ingestion are not claimed.
+
 Facts about how to answer are restated in our own words. The questions, STAR outlines and example answers are written by us for students; the example answers are made-up examples (no real company, person or number is claimed) and the page labels them "use it as a guide, not a script". Status: read by us; two AI reviewers (not an outside reader).
 
 ## Pages read (11 Nov 2026)
@@ -41,7 +49,7 @@ Community search leads (not representative studies): r/cscareerquestions thread 
 
 The previous UI called every outline STAR, including introductions and hypotheticals. Use present–past–next for introductions, point–example–relevance for strengths/preferences, gap–action–progress for weaknesses, clarify–options–action–check for hypothetical/approach questions, and interest–evidence–fit for motivation. These are PrepStack teaching aids, not official company scoring models. Preserve original STAR hints for actual past-event questions.
 
-The proposed fifteen additions overlap existing core questions. Add context through searchable follow-ups instead of duplicating the bank:
+**Historical interpretation, corrected in the gap work:** the fifteen themes were initially represented only by follow-ups. That was insufficient. Full standalone IDs 51–65 are now implemented; the mapping below identifies related older questions, not substitutes for the new entries:
 
 | Candidate context | Existing question IDs / defense area |
 |---|---|
@@ -61,10 +69,10 @@ The proposed fifteen additions overlap existing core questions. Add context thro
 | Ownership | 37 |
 | Incomplete information | 42 |
 
-Project defense covers overview, architecture, tools, database, API, authentication/permissions, testing, performance, security, recovery, deployment, contribution, trade-offs, assistance and improvements. Original small-project examples explain what to show, what is not yet implemented and when measurement is unavailable. No external code is executed. The proposed numerical rubric is presented as seven qualitative self-review questions rather than an invented readiness percentage; no employer weighting is claimed.
+Project defense covers overview, architecture, tools, database, API, authentication/permissions, testing, performance, security, recovery, deployment, contribution, trade-offs, assistance and improvements. Original small-project examples explain what to show, what is not yet implemented and when measurement is unavailable. No external code is executed. The first implementation used general behavioral self-review. The gap correction restores a dedicated technical project rubric with the proposed weights labelled as practice emphasis; no employer weighting or readiness score is claimed.
 
 Owner approved **current-page memory with Copy only**, not device/account persistence. Story Bank includes Clear, separate stories and self-assigned competency labels. Internal view switches keep drafts; refresh/leaving clears them. Personal text never goes into URLs, analytics or API requests from these components. Browser/OS capabilities and third-party browser extensions remain outside an app-level guarantee; avoid claiming that no software can ever observe a draft.
 
 ### Verification and release boundaries
 
-[TESTING.md](../../../TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026) records executed checks. Original content is self-reviewed, not independently reviewed or learner-validated. No production deployment is performed. The shared server question bank and its Knowledge chunks are unchanged; the new client-only practice material is **not newly indexed in Ask PrepStack**. No manifest regeneration, Atlas seed or embedding call is claimed or required for this unchanged ingestion source. Scheduling, attempt logs and Today are untouched.
+[TESTING.md](../../../TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026) records executed checks. Original content is self-reviewed, not independently reviewed or learner-validated. No production deployment is performed. The shared server question bank and its Knowledge chunks are unchanged; that first pass had not indexed the new practice material; the later gap correction exports public teaching and enables explicitly scoped Career Ask. No manifest regeneration, Atlas seed or embedding call is claimed or required for this unchanged ingestion source. Scheduling, attempt logs and Today are untouched.

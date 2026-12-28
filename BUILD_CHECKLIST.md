@@ -2,7 +2,23 @@
 
 ## Current execution
 
-### Phase 7.2 — Behavioral and project defense implemented locally
+### Cross-module gap correction — implemented and checked locally
+
+The owner requested correction of all confirmed audit gaps, preserving content, stable identities and saved progress. This work reopens the incomplete parts of 7.2; earlier completion statements below are historical, not acceptance of the omissions. Use focused checks rather than repeated full suites. SQL/LLD and the explicitly deferred later phases are not silently pulled into this correction.
+
+- [x] Add the fifteen planned standalone Behavioral questions (51–65), with complete guidance and examples; preserve all existing IDs/content and client/server parity.
+- [x] Separate visible question numbering from IDs; make selection restore a visible question heading and keyboard focus without abrupt scrolling.
+- [x] Give project defense its own architecture/implementation/contribution/decisions/testing/evidence/communication rubric, clearly self-reviewed and not an employer score.
+- [x] Preserve roadmap sheet-topic context through the link resolver and sheet page, including old links and invalid-topic fallback.
+- [x] Qualify the indexing example beside its claim; preserve topic IDs, quizzes and saved progress.
+- [x] Export approved public Career teaching into Knowledge; preserve existing chunk IDs, exclude personal drafts, rebuild local manifests/SEO and document the separate live ingestion step without paid calls.
+- [x] Reconcile contradictory release instructions and replace implementation-shaped acceptance assertions with requirement-based regressions.
+- [x] Audit roadmap project execution evidence across all sixteen paths; run available reproducible checks, name missing artifacts/toolchains explicitly and never count a brief or browser render as an executed project.
+- [x] Run focused affected client/server/browser/content checks, lint/build and final diff review; update existing status, source register, handoff and plans with actual results and remaining limits.
+
+Owner decision: roadmap projects remain learner assignments. The execution report covers 127 briefs across all sixteen paths and explicitly claims zero executed reference apps. [Results and limits](TESTING.md#cross-module-gap-correction--26-december-2026). No paid calls, Atlas writes or deployment.
+
+### Phase 7.2 — first local iteration (corrected above)
 
 26 December 2026: owner requested 7.2 and chose page-memory Story Bank with Copy, no personal persistence. This checkpoint supersedes earlier storage-undecided statements.
 

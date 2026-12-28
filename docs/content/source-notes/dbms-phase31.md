@@ -177,3 +177,10 @@ npm run seed:knowledge
 ```
 
 The last two commands use the configured database, and actual ingestion calls the configured embedding provider. A manifest rebuild alone changes neither live notes nor stored vectors. Review dry-run counts before actual ingestion; complete the full incremental run, then verify stored chunk count/model, corpus version and representative DBMS retrieval/Ask citations against the approved notes. Check Redis invalidation when enabled. Keep rollout controlled while notes and chunks are being updated; do not announce synchronization before both stores and retrieval checks agree. Preserve the prior approved release for rollback. Record the deployment/re-seed result separately from local tests. No live notes or Knowledge seed, paid embeddings or deployment ran in Phase 3.1; the pending review/release gate is unchanged.
+
+
+## Indexing explanation correction — 26 December 2026
+
+Re-read [PostgreSQL 18 Using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html), especially plan choice, scan types, costs/statistics and the example index lookup. The first indexing topic now puts assumptions beside its example: one matching row, secondary B+ tree and an optimizer-selected index plan. Table size alone does not establish exact physical page reads. The wording distinguishes an illustrative input from measurement and explains optimizer in simple English.
+
+Only Why/Example wording changed. SQL, topic/quiz identities and every other topic remain unchanged. Notes parsing/schema and affected real-content planner checks pass. No fresh PostgreSQL execution is claimed for this documentary correction. The register retains the teacher's original checksum-bound review and archives the two old claims; the revised explanation is self-reviewed, not newly teacher-reviewed. [Current results](../../../TESTING.md#cross-module-gap-correction--26-december-2026).

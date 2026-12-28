@@ -1,4 +1,4 @@
-// The behavioral question bank (50 questions, 10 categories). Written 11 Nov 2026 from public interview guides (MIT CAPD, Harvard
+// The behavioral question bank (65 questions, 10 categories). The original 50 were written 11 Nov 2026 from public interview guides (MIT CAPD, Harvard
 // Mignone Center, Indeed, Wikipedia, Google re:Work); see docs/content/source-notes/behavioral.md. The example answers are examples
 // written for students, not scripts. Each question has: what the interviewer is checking, a STAR outline (Situation, Task, Action,
 // Result), an example answer and two common mistakes. Ids are permanent: the Role Analyzer picks questions by id, and
@@ -368,5 +368,112 @@ export const behavioralQuestions = [
     star: ["Say what the goal was and why you picked it.", "Say the deadline or measure.", "Describe the steps you took and what got in the way.", "Say the result."],
     exampleAnswer: "I set a goal to build and publish one project a month for three months. I listed small steps, worked on weekends and shared each project on GitHub. I published all three and I was proud of how much I had learned.",
     mistakes: ["Choosing a goal that was too easy.", "Not saying how you reached it."],
+  },
+  // Additional situations: keep these distinct from the broader original prompts.
+  // All answers are fictional teaching examples. Students may use coursework or demos.
+  {
+    id: 51, category: "Motivation", question: "Why are you looking to leave your current role or move into software development?",
+    checks: "Whether you can explain an honest next step without blaming others or inventing experience.",
+    star: ["Name your current situation briefly.", "Explain what you want to learn or take responsibility for next.", "Show something you have done toward that move.", "Connect the move to the actual role, without promising an unrealistic fit."],
+    exampleAnswer: "I am finishing my BCA and moving from coursework into a developer role. I enjoyed building a notice board and checking which users could edit notices. I want to learn how a team reviews and maintains software. I would need guidance on your deployment process.",
+    mistakes: ["Complaining about a current employer or presenting guesses as facts.", "Claiming professional experience when describing coursework or a career change."],
+  },
+  {
+    id: 52, category: "Taking responsibility", question: "Describe a failure in a running application or project demo. How did you contain it and recover?",
+    checks: "Whether you protect affected people, communicate clearly and distinguish recovery from fixing the underlying cause.",
+    star: ["Explain the failure and who was affected; say if this was only a demo.", "Describe your responsibility and the first safe recovery option.", "Explain what you stopped, checked or rolled back, and who you informed.", "Say what recovered, what caused the issue and what prevention remained."],
+    exampleAnswer: "Our college demo stopped saving notices after my API change. I told the group, stopped further submissions and returned to the last working version. I reproduced the missing-field error locally and added a failing test before fixing it. The demo worked again, but this was not a production incident.",
+    mistakes: ["Debugging indefinitely while affected users receive no update.", "Inventing an on-call incident instead of honestly using a small-project failure."],
+  },
+  {
+    id: 53, category: "Taking responsibility", question: "Walk me through a technical decision where you compared alternatives before choosing one.",
+    checks: "Whether your choice follows actual requirements and whether you understand the alternative you did not choose.",
+    star: ["Explain the requirement and relevant constraints.", "Name the alternatives you genuinely considered.", "Compare their benefits and costs, then explain your decision.", "Describe the result and what would make you reconsider."],
+    exampleAnswer: "Our project needed students to find old notices. We compared a simple title search with a more complex search service. We chose title search because our dataset was small and nobody had experience running the other service. It met the demo need, but it did not handle spelling mistakes.",
+    mistakes: ["Listing tools without explaining the requirement or trade-off.", "Pretending you evaluated alternatives that you never investigated."],
+  },
+  {
+    id: 54, category: "Conflict", question: "Tell me about a real disagreement with a more experienced person. How did you raise your concern?",
+    checks: "Whether you can question an approach respectfully, listen to new information and handle the actual decision.",
+    star: ["Explain the disagreement without attacking the person.", "Say what concern you were responsible for raising.", "Describe your evidence, their reasoning and how you discussed an alternative.", "Say what was decided and how you supported or appropriately escalated it."],
+    exampleAnswer: "A senior student suggested keeping a shared password in our project repository. I explained that anyone with access could copy it and suggested a placeholder configuration file instead. We checked how to load the real value locally and agreed to keep it out of the repository. I focused on the risk rather than who had more experience.",
+    mistakes: ["Treating seniority as a reason never to raise a concern.", "Turning a technical disagreement into a story about defeating another person."],
+  },
+  {
+    id: 55, category: "Leadership", question: "How have you influenced a decision when you were not the person in charge?",
+    checks: "Whether you help the decision-maker evaluate evidence rather than relying on authority or repeated persuasion.",
+    star: ["Name the decision and who owned it.", "Explain your concern and the constraints other people had.", "Show how you gathered evidence, listened and proposed a workable option.", "Say what the owner decided and what you learned, even if your option was not chosen."],
+    exampleAnswer: "Our group leader wanted to add more screens before the presentation. I showed the unfinished main flow and asked if we could test it before expanding. We agreed to complete that flow first and keep the extra screens as later ideas. I influenced the priority, but the group made the decision together.",
+    mistakes: ["Taking credit for a decision someone else owned.", "Assuming influence only counts if everyone accepts your original idea."],
+  },
+  {
+    id: 56, category: "Taking responsibility", question: "Tell me about technical debt you chose to fix or postpone. How did you make that choice?",
+    checks: "Whether you can explain the continuing cost of an earlier shortcut and choose a proportionate response.",
+    star: ["Describe the shortcut and the repeated problem it caused; this is technical debt.", "Explain the competing work and why the timing mattered.", "Compare a focused fix, a larger rewrite and postponement.", "Say what you changed or recorded, how you checked it and what debt remained."],
+    exampleAnswer: "Our form repeated the same validation in several places. When we changed a rule, we missed one copy. I proposed one shared helper for that rule rather than rewriting every form. We added checks around the helper and recorded the remaining duplication for later.",
+    mistakes: ["Calling every disliked piece of code technical debt without explaining its cost.", "Proposing a full rewrite without considering risk, time or existing behavior."],
+  },
+  {
+    id: 57, category: "Deadlines and pressure", question: "Describe a deadline where you reduced scope to preserve essential quality checks. What stayed and what moved?",
+    checks: "Whether you can make a concrete delivery trade-off while keeping important correctness, access and safety requirements.",
+    star: ["Describe the promised outcome and the time constraint.", "Name the checks that could not safely be dropped.", "Explain how you agreed on a smaller scope and told the affected people.", "Say what was delivered, what was deferred and what you would plan differently."],
+    exampleAnswer: "Our notice-board deadline was close, but students could still reach an edit request they should not use. We kept the permission fix and its test, and postponed colour filters. We told the group what would be missing from the demo. The smaller flow worked without presenting the missing feature as finished.",
+    mistakes: ["Treating permission or data-loss checks as optional polish.", "Quietly dropping promised functionality without telling anyone."],
+  },
+  {
+    id: 58, category: "Failure and learning", question: "Have you stopped or substantially changed a project because it was not solving the right problem?",
+    checks: "Whether you notice weak assumptions and can change direction without hiding wasted effort or inventing success.",
+    star: ["Explain the original problem you thought you were solving.", "Describe the evidence that challenged that assumption.", "Say how you decided to stop, reduce or change the project.", "Explain what you retained, what you lost and what you would validate earlier."],
+    exampleAnswer: "I started building a timetable app before asking classmates what they needed. They already used the college timetable and mainly struggled to find notices. I stopped adding timetable features and reused the basic page layout for a notice list. I learned to check the problem before expanding the solution.",
+    mistakes: ["Presenting every cancelled project as a hidden success.", "Continuing only because you have already spent a lot of time on it."],
+  },
+  {
+    id: 59, category: "Leadership", question: "Tell me about helping someone learn a skill over time. How did you check they could work independently?",
+    checks: "Whether you adapt support and check understanding instead of repeatedly doing the other person's work.",
+    star: ["Describe the learner, skill and starting difficulty.", "Explain what support you agreed to provide.", "Show how you used examples, practice and feedback without taking over.", "Say what they later did without you and what still needed support."],
+    exampleAnswer: "A classmate wanted to learn how to test an API. We first wrote a test together, then they wrote one for invalid input and explained it to me. Later they added another case without my help. They still needed support with database setup, which we kept separate from the skill they had practised.",
+    mistakes: ["Equating watching your demonstration with independent understanding.", "Claiming responsibility for all of another person's progress."],
+  },
+  {
+    id: 60, category: "Unclear situations and learning", question: "Describe a requirement change that affected an interface or data model. How did you handle compatibility?",
+    checks: "Whether you identify who depends on an existing behavior and agree on a safe transition.",
+    star: ["Explain the original interface or data rule and the requested change.", "Identify the people, clients or stored data affected.", "Describe the agreed transition, checks and communication.", "Say what stayed compatible and what limitation or migration remained."],
+    exampleAnswer: "Our project changed a notice from one category to several categories. I checked the form, API and saved examples before changing the field. We agreed on a transition that still accepted the old single category and tested both shapes. I recorded that support for the old shape would need a later decision.",
+    mistakes: ["Changing the server response and assuming every client changes at the same time.", "Calling a migration safe without checking existing data or failure behavior."],
+  },
+  {
+    id: 61, category: "Teamwork", question: "Tell me about coordinating with another team or group that had different priorities.",
+    checks: "Whether you make dependencies and agreements clear without assuming control over another group's schedule.",
+    star: ["Name the groups and the shared dependency.", "Explain each group's goal and the commitment you needed.", "Describe the interface, ownership and timing you agreed on.", "Say how you handled a delay or misunderstanding and what the outcome was."],
+    exampleAnswer: "Our project group depended on another group for sample event data. Their presentation work was more urgent for them. I asked for a small agreed sample format first so we could build against it, and we confirmed the remaining delivery date. When one field differed, we corrected the shared example before changing both implementations.",
+    mistakes: ["Blaming another team instead of describing the dependency you clarified.", "Promising another group's delivery date without their agreement."],
+  },
+  {
+    id: 62, category: "Leadership", question: "Describe a team process you improved. How did you check it helped rather than just adding work?",
+    checks: "Whether an improvement addresses a real repeated problem and remains useful to the people following it.",
+    star: ["Describe the repeated problem in the existing process.", "Say whose agreement you needed and what a useful improvement meant.", "Explain the smallest change you tried and how you gathered feedback.", "Describe what improved, what burden remained and what you changed afterward."],
+    exampleAnswer: "Our group often merged code that another person could not run. I suggested adding setup and test steps to each change description. A teammate followed those steps on the next change and found a missing package. We kept the useful steps but removed a checklist item nobody could explain.",
+    mistakes: ["Claiming a process worked only because you introduced it.", "Adding approvals or paperwork without checking the team's actual problem."],
+  },
+  {
+    id: 63, category: "Deadlines and pressure", question: "Tell me about conflicting urgent requests from different people. How did you agree on the priority?",
+    checks: "Whether you make impact and trade-offs visible and confirm priorities with the people responsible.",
+    star: ["Explain the competing requests and who needed them.", "Describe the impact, deadlines and dependencies you clarified.", "Say how you proposed an order and obtained agreement or escalated a conflict.", "Explain what moved and how you kept people informed."],
+    exampleAnswer: "A teammate needed an API fix while our project coordinator wanted a new chart. I explained that the chart depended on the API and showed the failing request. We agreed to fix that flow first and move the chart review. I updated both people instead of telling each that their task was my first priority.",
+    mistakes: ["Choosing whoever asks most loudly without checking impact.", "Accepting incompatible promises and hiding the conflict until the deadline."],
+  },
+  {
+    id: 64, category: "Taking responsibility", question: "Tell me about owning a feature beyond writing the code, including checking it and handing it over.",
+    checks: "Whether you follow a change through its actual delivery boundary and make remaining responsibilities clear.",
+    star: ["Explain the feature and what you personally owned.", "Describe the acceptance checks and who would use or maintain it.", "Show your implementation, review, verification and handover work.", "Say what was delivered, what support followed and where your ownership ended."],
+    exampleAnswer: "I owned the notice form in our group project. I agreed on required fields, built the form and checked invalid input with the API developer. I wrote setup instructions and showed another teammate how to change a field. We handed over a local demo, not a hosted production service.",
+    mistakes: ["Calling a feature finished as soon as its code is written.", "Claiming the team's whole release when you owned one part."],
+  },
+  {
+    id: 65, category: "Unclear situations and learning", question: "Describe a decision you made with incomplete information. Which assumptions did you make and how did you limit the risk?",
+    checks: "Whether you distinguish known facts from assumptions and choose a reversible next step when useful information is missing.",
+    star: ["Explain the decision and which information was missing.", "State what you knew, assumed and could not safely assume.", "Describe a small check or reversible step and who you consulted.", "Say what you learned and what would make you change the decision."],
+    exampleAnswer: "We did not know how many notices our demo would contain. I checked a small sample and proposed a simple paginated list, marking the expected volume as an assumption. We tried it with a larger local fixture before adding more features. I did not claim that this proved it would handle real campus traffic.",
+    mistakes: ["Presenting an assumption as measured evidence.", "Making an irreversible change before checking a cheap way to reduce uncertainty."],
   },
 ];

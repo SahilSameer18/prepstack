@@ -1,7 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-async function openPractice(page, path = '/behavioral') {
-  await page.route('**/api/**', (route) => route.fulfill({ status: 401, json: { message: 'Not signed in' }, headers: { 'access-control-allow-origin': 'http://localhost:5176', 'access-control-allow-credentials': 'true' } }));
+async function openPractice(page, path = '/behavioral', signedIn = false) {
+  await page.route('**/api/**', (route) => {
+    const request = route.request();
+    const headers = { 'access-control-allow-origin': 'http://localhost:5176', 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'Content-Type' };
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    const url = new URL(request.url());
+    if (signedIn && url.pathname === '/api/auth/current-user') return route.fulfill({ headers, json: { data: { user: { _id: 'career-synthetic', username: 'Learner', email: 'learner@example.com', isEmailVerified: true } } } });
+    if (signedIn && url.pathname === '/api/usage') return route.fulfill({ headers, json: { data: {} } });
+    return route.fulfill({ status: 401, json: { message: 'Not signed in' }, headers });
+  });
   await page.goto(path);
   await expect(page.getByRole('heading', { level: 1, name: 'Make your experience clear.' })).toBeVisible();
 }
@@ -65,7 +73,7 @@ test('project areas keep drafts and show usable feedback when clipboard is denie
   await page.getByRole('button', { name: 'Copy draft', exact: true }).click();
   await expect(page.getByText('Copy was blocked.', { exact: false })).toBeVisible();
   await page.getByText('Review my answer', { exact: true }).click();
-  await page.getByRole('checkbox', { name: /Relevance/ }).check();
+  await page.getByRole('checkbox', { name: /Architecture/ }).check();
   await page.getByRole('button', { name: 'Clear this draft', exact: true }).click();
   await expect(page.getByLabel('Draft for explain the project')).toHaveValue('');
 });
@@ -85,10 +93,52 @@ test('four views reflow on desktop and narrow mobile, with working mobile questi
   await page.goto('/behavioral');
   const picker = page.getByRole('combobox', { name: 'Choose a question' });
   await picker.click();
-  await page.getByRole('option', { name: 'What is your greatest weakness?' }).click();
+  await page.getByRole('option', { name: '3. What is your greatest weakness?' }).click();
   await expect(page.getByRole('heading', { name: 'What is your greatest weakness?', exact: true })).toBeVisible();
   await page.getByRole('textbox', { name: 'Draft your answer or follow-up' }).fill('An honest limitation.');
   await page.getByRole('button', { name: 'Clear this draft', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Draft your answer or follow-up' })).toHaveValue('');
   expect(errors).toEqual([]);
+});
+
+test('sequential question numbers, visible selection and old identities agree', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openPractice(page);
+  const list = page.getByRole('navigation', { name: 'Questions', exact: true });
+  const numbers = await list.locator('button > span').allTextContents();
+  expect(numbers).toEqual(Array.from({ length: 65 }, (_, index) => String(index + 1).padStart(2, '0')));
+  await page.getByRole('textbox', { name: 'Draft your answer or follow-up' }).scrollIntoViewIfNeeded();
+  await list.getByRole('button').nth(3).click();
+  const heading = page.getByRole('heading', { name: 'Why should we hire you?', exact: true });
+  await expect(heading).toBeFocused();
+  await expect(page.getByText('Question 04 of 65', { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/question=6/);
+  await expect.poll(() => heading.evaluate((element) => element.getBoundingClientRect().top)).toBeGreaterThan(75);
+  await expect.poll(() => heading.evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(250);
+  await page.getByRole('textbox', { name: 'Draft your answer or follow-up' }).fill('My genuine example.');
+  await page.getByRole('button', { name: 'Story Bank', exact: true }).click();
+  await page.getByRole('button', { name: 'Questions', exact: true }).click();
+  await expect(heading).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Draft your answer or follow-up' })).toHaveValue('My genuine example.');
+  await page.goto('/behavioral?view=questions&question=65');
+  await expect(page.getByRole('heading', { name: /Describe a decision you made with incomplete information/ })).toBeVisible();
+  await expect(page.getByText('Question 65 of 65', { exact: true })).toBeVisible();
+});
+
+test('Career Ask uses only its explicit question and never attaches story drafts', async ({ page }) => {
+  await openPractice(page, '/behavioral?view=stories', true);
+  await page.getByLabel('Give this story a short name').fill('Private synthetic story, never attached');
+  await page.getByRole('button', { name: 'How to answer', exact: true }).click();
+  await page.getByText('Ask about these guides (optional)', { exact: true }).click();
+  const requests = [];
+  await page.route('**/api/knowledge/ask', (route) => {
+    if (route.request().method() === 'OPTIONS') return route.fallback();
+    requests.push(route.request().postDataJSON());
+    return route.fulfill({ headers: { 'access-control-allow-origin': 'http://localhost:5176', 'access-control-allow-credentials': 'true' }, json: { data: { mode: 'extractive', citations: [{ sectionId: '51', title: 'Explain a career move', subject: 'behavioral', url: '/behavioral?view=questions&question=51', quote: 'Use true experiences.' }] } } });
+  });
+  await page.getByRole('textbox', { name: 'Ask PrepStack a question' }).fill('How do I explain a career move?');
+  await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  await expect(page.getByRole('link', { name: /Explain a career move/ })).toBeVisible();
+  expect(requests).toEqual([{ question: 'How do I explain a career move?', subject: 'behavioral', interviewMode: false }]);
+  expect(JSON.stringify(requests)).not.toContain('Private synthetic story');
 });

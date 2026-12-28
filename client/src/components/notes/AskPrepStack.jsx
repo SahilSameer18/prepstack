@@ -23,6 +23,8 @@ function AskUsageBadge({ refreshKey }) {
 }
 
 export default function AskPrepStack({ subject = null, heading = "Ask PrepStack" }) {
+  const sourceName = subject === 'behavioral' ? 'public Behavioral and project-defense guides'
+    : subject === 'dsa' ? 'DSA Thinking guides' : 'CS notes';
   const { user } = useAuth();
   const [question, setQuestion] = useState("");
   const [interviewMode, setInterviewMode] = useState(false);
@@ -80,12 +82,13 @@ export default function AskPrepStack({ subject = null, heading = "Ask PrepStack"
         {user && <AskUsageBadge refreshKey={usageRefreshKey} />}
       </div>
       <p className="mb-4 text-sm text-muted">
-        Answers come strictly from PrepStack&apos;s CS notes with checked quotes and links.
+        Answers come from PrepStack&apos;s {sourceName}, with checked quotes and links.
       </p>
+      {subject === 'behavioral' && <p className="mb-4 text-sm text-muted">These guides include fictional teaching examples. They do not verify your personal experience.</p>}
 
       {!user ? (
         <SignInNotice
-          text="Sign in to ask questions answered directly from PrepStack's notes."
+          text={`Sign in to ask questions answered from PrepStack's ${sourceName}.`}
         />
       ) : (
         <form onSubmit={onSubmit} className="space-y-3">
@@ -95,7 +98,7 @@ export default function AskPrepStack({ subject = null, heading = "Ask PrepStack"
               value={question}
               maxLength={300}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder={subject ? `Ask a question about ${subject.toUpperCase()} notes…` : "Ask a CS fundamentals question…"}
+              placeholder={subject === 'behavioral' ? 'Ask about preparing a true story or explaining a project…' : subject ? `Ask a question about ${subject.toUpperCase()} notes…` : "Ask a CS fundamentals question…"}
               aria-label="Ask PrepStack a question"
               className="w-full rounded-xl border border-ink/[0.12] bg-bg px-4 py-2.5 text-sm text-fg outline-none transition-colors placeholder-faint focus:border-brand"
             />
@@ -123,7 +126,7 @@ export default function AskPrepStack({ subject = null, heading = "Ask PrepStack"
 
       {loading && (
         <p className="mt-4 text-sm text-muted">
-          Checking notes and verifying quotes (first request may take a few seconds if the server is waking up)…
+          Checking guides and verifying quotes (first request may take a few seconds if the server is waking up)…
         </p>
       )}
 
@@ -136,7 +139,7 @@ export default function AskPrepStack({ subject = null, heading = "Ask PrepStack"
       {!loading && result && (
         <div className="mt-5 space-y-4 border-t border-ink/[0.08] pt-4">
           {result.mode === "abstain" && (
-            <p className="text-sm text-muted">{result.answer || "I couldn't find this in PrepStack's notes."}</p>
+            <p className="text-sm text-muted">{result.answer || `I couldn't find this in PrepStack's ${sourceName}.`}</p>
           )}
 
           {result.mode === "llm" && (
@@ -157,7 +160,7 @@ export default function AskPrepStack({ subject = null, heading = "Ask PrepStack"
 
           {result.mode === "extractive" && (
             <p className="text-sm text-muted">
-              Showing related sections from PrepStack’s notes.
+              Showing related sections from PrepStack’s {sourceName}.
             </p>
           )}
 

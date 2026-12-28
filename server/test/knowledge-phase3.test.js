@@ -201,6 +201,29 @@ describe('Knowledge Phase 3A: Ask PrepStack backend & safety rules', () => {
     assert.equal(await KnowledgeAskUsage.countDocuments({ user: user._id }), 0);
   });
 
+  it('retrieves public Career guidance only when that subject is explicitly selected', async () => {
+    const item = require('../src/shared/content/careerTeaching.json').questions.find((question) => question.id === 51);
+    await KnowledgeChunk.updateOne({ chunkId: 'behavioral-1' }, { $set: {
+      chunkId: 'behavioral-51', subject: 'behavioral', sectionId: '51', title: item.title,
+      text: item.text, url: item.url, embedding: unitVec(0), embeddingNorm: 1,
+    } });
+    const quote = item.text.split('\n\n')[1];
+    const out = await askPrepStack({
+      userId: user._id, subject: 'behavioral', question: 'How do I explain moving to a new role?',
+      embedFn: async () => unitVec(0),
+      generateFn: async ({ chunks }) => {
+        assert.ok(chunks.length > 0);
+        assert.ok(chunks.every((chunk) => chunk.sourceType === 'behavioral'));
+        return { answer: 'This unsupported generated answer must not be served.',
+          citations: [{ sectionId: '51', quote }], insufficientContext: false };
+      },
+    });
+    assert.equal(out.mode, 'llm');
+    assert.equal(out.answer, quote);
+    assert.equal(out.citations[0].url, item.url);
+    assert.ok(!out.answer.includes('unsupported generated answer'));
+  });
+
   it('never leaks behavioral chunks, falls back to extractive on bad quote, and does not cache extractive', async () => {
     let seenSourceTypes = [];
     let llmCalls = 0;

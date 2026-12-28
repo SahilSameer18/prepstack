@@ -1,5 +1,5 @@
 // Original practice guidance. Sources and scope are recorded in source-notes/behavioral.md.
-// Keep the shared 50-question bank unchanged: Analyzer and My Plan depend on its IDs.
+// Existing IDs stay permanent; additions are exported to the server bank as well.
 export const answerChecks = [
   ['Relevance', 'Did I answer the question that was asked?'],
   ['Specifics', 'Did I give a real example or a clear plan, rather than general claims?'],
@@ -48,7 +48,7 @@ export const frameworks = {
 const nonStoryFrameworks = {
   1: 'introduction', 2: 'evidence', 3: 'improvement', 6: 'evidence', 7: 'motivation',
   9: 'approach', 11: 'motivation', 12: 'approach', 14: 'approach', 16: 'approach',
-  17: 'evidence', 18: 'approach', 20: 'evidence', 22: 'approach', 25: 'evidence', 49: 'motivation',
+  17: 'evidence', 18: 'approach', 20: 'evidence', 22: 'approach', 25: 'evidence', 49: 'motivation', 51: 'motivation',
 };
 
 export function frameworkFor(question) {
@@ -112,6 +112,21 @@ export const followUps = {
   48: ['What changed in your next attempt?', 'What evidence would show the improvement lasted?'],
   49: ['Which responsibility in the job description interests you?', 'If you are leaving a role, what are you moving toward without blaming your employer?'],
   50: ['How did you break the goal into smaller actions?', 'What obstacle changed your plan along the way?'],
+  51: ['What have you done to prepare for this move?', 'Which expectation would you clarify before accepting a new role?'],
+  52: ['What did you do to limit the immediate impact?', 'How did you separate recovery from preventing another failure?'],
+  53: ['Which constraint mattered most in the comparison?', 'What change in requirements would make the alternative preferable?'],
+  54: ['What did you learn from the other person\'s explanation?', 'How would you handle a remaining risk after the discussion?'],
+  55: ['Who actually owned the decision?', 'What would you have done if the owner rejected your proposal?'],
+  56: ['What repeated cost made the debt worth discussing?', 'How would you prevent a small cleanup becoming an uncontrolled rewrite?'],
+  57: ['Why were those checks essential?', 'How did you make the reduced scope visible to the people expecting delivery?'],
+  58: ['What evidence challenged the original problem?', 'What would you check before investing in the new direction?'],
+  59: ['What could the learner do without your help afterward?', 'How did you change your explanation when the first one did not help?'],
+  60: ['Which existing consumer or record could the change break?', 'What would you do if the transition failed halfway through?'],
+  61: ['How did you agree on the interface between the groups?', 'How would you handle a changed dependency date without blaming the other group?'],
+  62: ['How did people following the process respond?', 'What would make you remove or simplify your new process?'],
+  63: ['What information helped the decision-maker compare the requests?', 'How would you respond if the request owners still disagreed?'],
+  64: ['Who checked the feature besides you?', 'What did the next maintainer need that the code alone did not explain?'],
+  65: ['Which assumption was most risky?', 'What evidence would make you reverse the decision?'],
 };
 
 export const workplaceExamples = {
@@ -165,4 +180,19 @@ export const workplaceExamples = {
   48: 'After feedback that my changes were difficult to review, I split a feature into smaller independent changes and added clear verification notes. The reviewer could then discuss each behavior separately. I still need to plan boundaries carefully when changes depend on each other.',
   49: 'The role includes API work and support for customer-facing features, which matches the work I enjoy. I read the product documentation and tried its public flow. I am looking to grow beyond small fixes into feature ownership. I would ask about review and support expectations before assuming the fit.',
   50: 'I wanted to become comfortable writing integration tests. I chose an endpoint I maintained, listed its success and failure cases and asked for review on the first test. I then added the remaining relevant cases. I reached that small goal; I still need help testing more complex concurrent behavior.',
+  51: 'I currently handle small backend fixes and want to grow into feature ownership. I have started doing that by clarifying requirements and writing release checks for my changes. I value what I learned in my current team. I would ask about this role\'s review and support responsibilities before assuming it offers the right next step.',
+  52: 'A release caused an order screen to fail. I reported the known impact, helped pause that release and checked the last working version with the release owner. After recovery, I reproduced a missing-field assumption and added a regression test. I contributed to the response; I was not the incident lead.',
+  53: 'A report needed data from an existing service. We compared a synchronous request with a background export. I recommended the background export because the report could take longer than an interactive request should. We accepted a waiting state and clearer failure handling instead of promising immediate results.',
+  54: 'A senior colleague proposed changing an API field immediately. I showed a client still using the old shape and asked whether a transition was needed. They explained the deadline, and we agreed on a compatible change with a follow-up removal decision. The discussion improved the plan without becoming personal.',
+  55: 'I did not own the release process, but repeated setup failures affected my changes. I collected a reproducible failure and proposed a small configuration check to the release owner. They chose a narrower version after discussion. I implemented that version and documented its limits.',
+  56: 'A duplicated validation rule caused inconsistent API errors. I compared fixing the shared rule with rewriting the whole request layer. We chose the focused change and tests because the broader rewrite carried unrelated risk. I recorded remaining duplication instead of describing the module as fully cleaned up.',
+  57: 'A release deadline conflicted with an unfinished filter and an access-control fix. I proposed keeping the access checks and their tests while moving the filter to a later change. The feature owner agreed and updated the release notes. We delivered less scope with the essential rule intact.',
+  58: 'We started an internal dashboard before checking how support staff used the existing export. Their main difficulty was identifying failed records, which our proposed dashboard did not address. I helped stop the extra screens and build a focused error report. Some earlier work was discarded, and we documented that learning.',
+  59: 'I helped a new teammate learn our endpoint tests through a shared example, then asked them to add and explain a different failure case. They later submitted another relevant test independently. I reviewed the reasoning without taking over the implementation. Deployment testing still required separate support.',
+  60: 'A response field needed a new shape, but an older client still depended on it. I checked the consumer, discussed the transition and added tests for both supported forms. We deployed a compatible change and recorded the conditions for removing the old form. That removal was not part of my completed work.',
+  61: 'Our team depended on another service changing an error response. I agreed on an example contract with its owner and used a local stub while their urgent work took priority. When the timeline moved, I informed our feature owner and revised the integration date. The stub was not treated as proof of a successful real integration.',
+  62: 'Reviewers repeatedly lacked reproduction steps for bug fixes. I proposed a short section in the change description and asked the team to try it. A teammate used the steps to catch a missing setup detail. We kept the useful instructions and removed questions that duplicated existing checks.',
+  63: 'Support requested a customer-visible fix while a product owner requested a new feature. I described their impact, dependencies and deadlines to the lead, then proposed completing the fix first. We agreed on the order and updated both requesters. I did not decide another team\'s deadline by myself.',
+  64: 'I owned a small account-settings change through implementation and review. I agreed on success and error states, added access and validation tests, and wrote the release and support notes. Another developer reviewed the change before release. I remained responsible for my feature, not the whole account system.',
+  65: 'We lacked representative traffic data for a new report. I stated that limitation and proposed a bounded background job with a small local workload check. We reviewed cancellation and failure behavior before enabling it for a limited use case. I did not turn the local measurement into a production capacity claim.',
 };

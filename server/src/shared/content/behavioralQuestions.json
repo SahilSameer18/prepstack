@@ -198,5 +198,65 @@
   {
     "id": 50,
     "question": "Tell me about a goal you set for yourself and achieved."
+  },
+  {
+    "id": 51,
+    "question": "Why are you looking to leave your current role or move into software development?"
+  },
+  {
+    "id": 52,
+    "question": "Describe a failure in a running application or project demo. How did you contain it and recover?"
+  },
+  {
+    "id": 53,
+    "question": "Walk me through a technical decision where you compared alternatives before choosing one."
+  },
+  {
+    "id": 54,
+    "question": "Tell me about a real disagreement with a more experienced person. How did you raise your concern?"
+  },
+  {
+    "id": 55,
+    "question": "How have you influenced a decision when you were not the person in charge?"
+  },
+  {
+    "id": 56,
+    "question": "Tell me about technical debt you chose to fix or postpone. How did you make that choice?"
+  },
+  {
+    "id": 57,
+    "question": "Describe a deadline where you reduced scope to preserve essential quality checks. What stayed and what moved?"
+  },
+  {
+    "id": 58,
+    "question": "Have you stopped or substantially changed a project because it was not solving the right problem?"
+  },
+  {
+    "id": 59,
+    "question": "Tell me about helping someone learn a skill over time. How did you check they could work independently?"
+  },
+  {
+    "id": 60,
+    "question": "Describe a requirement change that affected an interface or data model. How did you handle compatibility?"
+  },
+  {
+    "id": 61,
+    "question": "Tell me about coordinating with another team or group that had different priorities."
+  },
+  {
+    "id": 62,
+    "question": "Describe a team process you improved. How did you check it helped rather than just adding work?"
+  },
+  {
+    "id": 63,
+    "question": "Tell me about conflicting urgent requests from different people. How did you agree on the priority?"
+  },
+  {
+    "id": 64,
+    "question": "Tell me about owning a feature beyond writing the code, including checking it and handing it over."
+  },
+  {
+    "id": 65,
+    "question": "Describe a decision you made with incomplete information. Which assumptions did you make and how did you limit the risk?"
   }
 ]

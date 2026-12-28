@@ -64,7 +64,7 @@ if (require.main === module)
     .then((rows) => {
       fs.writeFileSync(target, JSON.stringify(rows, null, 2) + "\n");
       console.log(
-        `Exported ${rows.length} draft units; not published, ingested or embedded.`,
+        `Exported ${rows.length} approved guide units locally; not ingested or embedded.`,
       );
     })
     .catch((error) => {

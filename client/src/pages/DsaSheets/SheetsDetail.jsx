@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { ArrowLeft, CaretDown, MagnifyingGlass } from "@phosphor-icons/react";
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { findSheetTopic } from '../../utils/sheetTopicLinks';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { getSheetBySlug, getSheetProgress, toggleProblem } from '../../api/services/sheetService';
 import { PageErrorState } from '../../components/ui/ErrorComponents';
@@ -30,6 +31,8 @@ const levelOf = (problem) => {
 // ── Main Component ─────────────────────────────────────────────────────────
 const SheetsDetail = () => {
   const { slug } = useParams();
+  const [searchParams] = useSearchParams();
+  const requestedTopic = searchParams.get('topic');
   const calm = useReducedMotion();
   const [sheet, setSheet] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -37,6 +40,7 @@ const SheetsDetail = () => {
   const [fetchError, setFetchError] = useState(null);
   const [solved, setSolved] = useState([]);
   const [openTopics, setOpenTopics] = useState(new Set());
+  const [closedLinkedTopic, setClosedLinkedTopic] = useState(null);
   const [level, setLevel] = useState('All');
   const [hideSolved, setHideSolved] = useState(false);
   const [query, setQuery] = useState('');
@@ -44,6 +48,19 @@ const SheetsDetail = () => {
   const [activeNoteLink, setActiveNoteLink] = useState(null);
   const { user, loading: authLoading } = useAuth();
   const [showSignIn, setShowSignIn] = useState(false);
+  const linkedIndex = findSheetTopic(sheet?.topics || [], requestedTopic);
+  const linkedKey = `${slug}:${requestedTopic}`;
+  const linkedTopicOpen = linkedIndex >= 0 && closedLinkedTopic !== linkedKey;
+
+  useEffect(() => {
+    if (gate !== 'ready' || loading || linkedIndex < 0) return undefined;
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(`sheet-topic-${requestedTopic}`);
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: 'start', behavior: calm ? 'instant' : 'smooth' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [gate, loading, slug, requestedTopic, linkedIndex, calm]);
 
   const toggleNoteDrawer = (link) => {
     // Notes are saved to an account: a signed-out visitor is asked to sign in instead of typing into a box that saves nothing
@@ -88,7 +105,10 @@ const SheetsDetail = () => {
 
   const toggleTopic = (index) => {
     const newOpen = new Set(openTopics);
-    if (newOpen.has(index)) newOpen.delete(index);
+    if (newOpen.has(index) || (linkedTopicOpen && index === linkedIndex)) {
+      newOpen.delete(index);
+      if (index === linkedIndex) setClosedLinkedTopic(linkedKey);
+    }
     else newOpen.add(index);
     setOpenTopics(newOpen);
   };
@@ -197,6 +217,11 @@ const SheetsDetail = () => {
           onContinue={goToNext}
         />
 
+        {requestedTopic && linkedIndex < 0 && <p role="status" className="mb-4 text-sm text-muted">
+          This topic link is no longer available. All topics in this sheet are listed below.
+          {' '}<Link to={`/dsa/${encodeURIComponent(slug)}`} className="text-brand underline">Browse the sheet</Link>
+        </p>}
+
         {/* ── Filters: stays under the navbar on larger screens so it is always within reach ── */}
         <div className="z-20 mb-4 bg-canvas/85 py-3 backdrop-blur-xl md:sticky md:top-[72px]">
           <div className="flex flex-wrap items-center gap-2">
@@ -256,7 +281,7 @@ const SheetsDetail = () => {
 
           {visibleTopics.map(({ topic, index, shown }) => {
             // while filtering, every topic with a match is open; otherwise the visitor opens and closes them
-            const isOpen = filtersActive || openTopics.has(index);
+            const isOpen = filtersActive || openTopics.has(index) || (linkedTopicOpen && index === linkedIndex);
             const problems = topic.problems || [];
             const topicSolvedCount = problems.filter((p) => solvedSet.has(p.link)).length;
             const topicTotal = problems.length;
@@ -266,6 +291,8 @@ const SheetsDetail = () => {
               <div key={index} className="border-b border-ink/[0.1]">
                 <button
                   type="button"
+                  id={`sheet-topic-${topic.id}`}
+                  style={{ scrollMarginTop: '10rem' }}
                   onClick={() => { if (!filtersActive) toggleTopic(index); }}
                   aria-expanded={isOpen}
                   className="grid w-full cursor-pointer grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-5 text-left transition-colors hover:bg-ink/[0.02] sm:grid-cols-[40px_minmax(0,1fr)_150px_56px_24px]"

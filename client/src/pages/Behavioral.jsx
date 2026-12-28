@@ -28,8 +28,10 @@ export default function Behavioral() {
   function openView(nextView) {
     const next = new URLSearchParams();
     next.set("view", nextView);
-    if (nextView === "questions" && params.has("question"))
+    // Carry only the public question ID between views, never the private draft.
+    if (params.has("question"))
       next.set("question", String(selectedId));
+    if (params.has("area")) next.set("area", params.get("area"));
     setParams(next);
   }
 
@@ -115,6 +117,13 @@ export default function Behavioral() {
         )}
         {view === "projects" && (
           <ProjectDefense
+            selectedArea={params.get('area')}
+            onAreaChange={(area) => {
+              const next = new URLSearchParams(params);
+              next.set('view', 'projects');
+              next.set('area', area);
+              setParams(next, { replace: true });
+            }}
             drafts={projectDrafts}
             onDraft={(id, value) =>
               setProjectDrafts((current) => ({ ...current, [id]: value }))

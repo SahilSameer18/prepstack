@@ -5364,13 +5364,13 @@
       "sectionId": "dbms-indexing-file-organization",
       "batchId": "cs-dbms",
       "sourceFile": "server/src/modules/notes/content/dbms/dbms-indexing-file-organization.md",
-      "sha256": "2e54dc9bdf808c946159644ab4e08372fec49757e7eba81c2503cd8d4874dbcb",
+      "sha256": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
       "historicalLastChecked": "2026-11-10",
       "topics": [
         {
           "locator": "dbms-indexing-file-organization#topic-1",
           "name": "What an index is and what it costs",
-          "sha256": "f07a99d0c4310eb06888f1e19116026c498ae2e079e12453549bd551bdb94079",
+          "sha256": "373b2860215ae4c65337c5b0b7cba9c5f584c51ab852537f0669897ffac97f09",
           "claims": [
             "DBMS31/dbms-indexing-file-organization/what-an-index-is-and-what-it-costs/definition",
             "DBMS31/dbms-indexing-file-organization/what-an-index-is-and-what-it-costs/why",
@@ -5379,15 +5379,16 @@
           ],
           "canonicalTopicId": "dbms-indexing-file-organization/what-an-index-is-and-what-it-costs",
           "checks": {
-            "contentVersion": "f07a99d0c4310eb06888f1e19116026c498ae2e079e12453549bd551bdb94079",
+            "contentVersion": "373b2860215ae4c65337c5b0b7cba9c5f584c51ab852537f0669897ffac97f09",
             "claimAudit": "complete",
-            "execution": "passed",
+            "execution": "not-applicable",
             "executionScope": "Applicable PostgreSQL examples and finite theory fixtures only; MySQL comparisons and pooler/replication guarantees are documentary, not claimed executed.",
             "selfReview": "passed",
             "independentReview": "pending",
             "release": "hold",
             "evidence": "docs/content/source-notes/dbms-phase31.md",
-            "executionEvidence": "docs/content/checks/dbms-check-output.txt"
+            "executionEvidence": "docs/content/checks/dbms-check-output.txt",
+            "executionReason": "The correction qualifies explanatory access-plan assumptions. The SQL example and previously executed fixtures are unchanged."
           }
         },
         {
@@ -5599,7 +5600,7 @@
           }
         }
       ],
-      "contentVersion": "1a30e9043bb39e6888be8174b515edc56a18a7dbde03c968bbd62429879ae04b",
+      "contentVersion": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
       "claims": [
         "DEPTH/DBMS31/dbms-indexing-file-organization/overview",
         "DEPTH/DBMS31/dbms-indexing-file-organization/questions",
@@ -5608,13 +5609,14 @@
         "DEPTH/DBMS31/dbms-indexing-file-organization/diagrams"
       ],
       "review": {
-        "contentVersion": "2e54dc9bdf808c946159644ab4e08372fec49757e7eba81c2503cd8d4874dbcb",
+        "contentVersion": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
         "sourceCheck": "self-checked",
         "quizReview": "self-checked",
         "plainEnglish": "self-reviewed",
         "independentReview": "pending",
         "release": "hold",
-        "evidence": "docs/content/source-notes/phase3-applied-depth.md"
+        "evidence": "docs/content/source-notes/dbms-phase31.md",
+        "postReviewCorrection": "Two explanatory fields qualified; the earlier teacher review remains bound to the original checksum."
       }
     },
     {
@@ -20123,7 +20125,7 @@
       "id": "DBMS31/dbms-indexing-file-organization/what-an-index-is-and-what-it-costs/definition",
       "scope": "topic",
       "topicLocator": "dbms-indexing-file-organization#topic-1",
-      "contentVersion": "f07a99d0c4310eb06888f1e19116026c498ae2e079e12453549bd551bdb94079",
+      "contentVersion": "373b2860215ae4c65337c5b0b7cba9c5f584c51ab852537f0669897ffac97f09",
       "location": "Topic: What an index is and what it costs / definition",
       "text": "An index is an access structure that organizes search keys with references to the matching records. A secondary index is extra data maintained alongside the table; in a clustered organization the table records themselves live in the index leaves. Not every index is sorted.",
       "source": {
@@ -20155,12 +20157,12 @@
       "id": "DBMS31/dbms-indexing-file-organization/what-an-index-is-and-what-it-costs/why",
       "scope": "topic",
       "topicLocator": "dbms-indexing-file-organization#topic-1",
-      "contentVersion": "f07a99d0c4310eb06888f1e19116026c498ae2e079e12453549bd551bdb94079",
+      "contentVersion": "373b2860215ae4c65337c5b0b7cba9c5f584c51ab852537f0669897ffac97f09",
       "location": "Topic: What an index is and what it costs / why",
-      "text": "Without an index, finding one row may mean reading every row. With one, the database goes straight to the row's location.",
+      "text": "Without a suitable index, finding matching rows may require a full table scan. An appropriate index can narrow the search, but the optimizer (the part that chooses how to run a query) still selects a plan from the query, statistics and estimated cost. Having an index does not guarantee that it will be used.",
       "source": {
-        "url": "https://www.postgresql.org/docs/18/indexes-types.html",
-        "section": "11.2 Index Types",
+        "url": "https://www.postgresql.org/docs/18/using-explain.html",
+        "section": "14.1 Using EXPLAIN",
         "version": "PostgreSQL 18"
       },
       "sourceIds": [
@@ -20176,9 +20178,9 @@
       "assumptions": "Relational theory assumes the stated dependencies and domain rules. Engine behavior is version-qualified; costs and fixture workloads are examples, not universal performance guarantees.",
       "severity": "medium",
       "sourceCheck": "supported",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-26",
       "checker": "AI technical self-review; not independent human review",
-      "method": "Re-read relevant primary-source sections, review the exact field and follow-up answer, and compare executable examples with the recorded synthetic checks where applicable.",
+      "method": "Read PostgreSQL 18 EXPLAIN guidance; qualify the hypothetical input and planner choice without inventing page-read measurements.",
       "evidence": "docs/content/source-notes/dbms-phase31.md",
       "independentReview": "pending",
       "disposition": "self-checked-awaiting-independent-review"
@@ -20187,12 +20189,12 @@
       "id": "DBMS31/dbms-indexing-file-organization/what-an-index-is-and-what-it-costs/example",
       "scope": "topic",
       "topicLocator": "dbms-indexing-file-organization#topic-1",
-      "contentVersion": "f07a99d0c4310eb06888f1e19116026c498ae2e079e12453549bd551bdb94079",
+      "contentVersion": "373b2860215ae4c65337c5b0b7cba9c5f584c51ab852537f0669897ffac97f09",
       "location": "Topic: What an index is and what it costs / example",
-      "text": "A table of 1,000,000 students with an index on roll_no: the query WHERE roll_no = 42 reads a few index blocks and then one table block. Without the index it reads the whole table (a full scan).\nCREATE INDEX idx_student_roll ON student (roll_no);",
+      "text": "Assume a table of 1,000,000 students, one matching `roll_no = 42`, and a secondary B+ tree index. If the optimizer chooses an index scan, it can follow the index to the matching row instead of scanning the table. The table size alone does not tell us the exact number of page reads: the chosen plan, index structure, cache and database implementation matter. Use `EXPLAIN` to inspect the plan, and measured execution with buffer information when available to investigate actual work. This is an illustrative lookup, not a measured block-count claim.\nCREATE INDEX idx_student_roll ON student (roll_no);",
       "source": {
-        "url": "https://www.postgresql.org/docs/18/indexes-types.html",
-        "section": "11.2 Index Types",
+        "url": "https://www.postgresql.org/docs/18/using-explain.html",
+        "section": "14.1 Using EXPLAIN",
         "version": "PostgreSQL 18"
       },
       "sourceIds": [
@@ -20208,9 +20210,9 @@
       "assumptions": "Relational theory assumes the stated dependencies and domain rules. Engine behavior is version-qualified; costs and fixture workloads are examples, not universal performance guarantees.",
       "severity": "medium",
       "sourceCheck": "supported",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-26",
       "checker": "AI technical self-review; not independent human review",
-      "method": "Re-read relevant primary-source sections, review the exact field and follow-up answer, and compare executable examples with the recorded synthetic checks where applicable.",
+      "method": "Read PostgreSQL 18 EXPLAIN guidance; qualify the hypothetical input and planner choice without inventing page-read measurements.",
       "evidence": "docs/content/source-notes/dbms-phase31.md",
       "independentReview": "pending",
       "disposition": "self-checked-awaiting-independent-review"
@@ -20219,7 +20221,7 @@
       "id": "DBMS31/dbms-indexing-file-organization/what-an-index-is-and-what-it-costs/failure",
       "scope": "topic",
       "topicLocator": "dbms-indexing-file-organization#topic-1",
-      "contentVersion": "f07a99d0c4310eb06888f1e19116026c498ae2e079e12453549bd551bdb94079",
+      "contentVersion": "373b2860215ae4c65337c5b0b7cba9c5f584c51ab852537f0669897ffac97f09",
       "location": "Topic: What an index is and what it costs / failure",
       "text": "An index is not free. It takes space and adds maintenance work when data changes. The exact work depends on the index type and database implementation. Too many indexes slow down writes. Also, when a query needs a large part of the table anyway, a full scan (reading every row) can be the cheapest plan.\n\nFollow-up question: Why might the optimizer ignore a usable index?\n\nAnswer: The query may need many rows, and scattered row fetches can cost more than a scan. Compare the real plan and statistics before forcing an access path.",
       "source": {
@@ -48558,7 +48560,7 @@
       "id": "DEPTH/DBMS31/dbms-indexing-file-organization/overview",
       "scope": "section",
       "sectionId": "dbms-indexing-file-organization",
-      "contentVersion": "2e54dc9bdf808c946159644ab4e08372fec49757e7eba81c2503cd8d4874dbcb",
+      "contentVersion": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
       "location": "Section dbms-indexing-file-organization / overview",
       "text": "[\"An index is an access structure that can help the database find rows without reading the whole table. Interviewers ask about it because the B+ tree (a balanced, many-branched search tree), clustered versus secondary indexes, and the order of columns in a multi-column index decide whether a query takes milliseconds or minutes. After this section you can explain how a B+ tree lookup works and why it stays shallow, say what an index costs, choose the column order of a composite index, and compare B+ tree and hash indexes.\"]",
       "source": {
@@ -48597,7 +48599,7 @@
       "id": "DEPTH/DBMS31/dbms-indexing-file-organization/questions",
       "scope": "section",
       "sectionId": "dbms-indexing-file-organization",
-      "contentVersion": "2e54dc9bdf808c946159644ab4e08372fec49757e7eba81c2503cd8d4874dbcb",
+      "contentVersion": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
       "location": "Section dbms-indexing-file-organization / questions",
       "text": "[{\"question\":\"What is an index and what does it cost?\",\"answer\":\"An access structure that can help find rows without a full table scan. Ordered indexes can also support ranges and ordering. Indexes cost space and maintenance work; the optimizer may still prefer a table scan.\"},{\"question\":\"How does a B+ tree lookup work, and why is it fast?\",\"answer\":\"Start at the root, follow the child whose key range contains the value, repeat down to a leaf, then look in the leaf. Each node holds many entries, so relatively few levels can address many rows. A height estimate needs explicit assumptions about page capacity and occupancy; it is not a fixed fact about every engine.\"},{\"question\":\"What is the difference between a B-tree and a B+ tree?\",\"answer\":\"In the textbook B+ organization, data entries are in linked leaves and internal separator keys route searches. A textbook B-tree can also store data entries in internal nodes. Focus on this data-placement distinction rather than claiming every implementation has an identical layout.\"},{\"question\":\"How do you choose the column order of a composite index?\",\"answer\":\"Start from the query workload: equality filters, range filters, sort order and selectivity. Leading equality predicates often narrow a B-tree scan well, while PostgreSQL 18 can also use later-column conditions, including skip scan when worthwhile. Compare actual EXPLAIN plans and write/storage cost.\"},{\"question\":\"When would you use a hash index instead of a B+ tree?\",\"answer\":\"When your queries are exact-match lookups, hashing is generally good for them. A B+ tree also handles equality, plus ranges and sorted output, which a hash index cannot.\"}]",
       "source": {
@@ -48636,7 +48638,7 @@
       "id": "DEPTH/DBMS31/dbms-indexing-file-organization/mistakes",
       "scope": "section",
       "sectionId": "dbms-indexing-file-organization",
-      "contentVersion": "2e54dc9bdf808c946159644ab4e08372fec49757e7eba81c2503cd8d4874dbcb",
+      "contentVersion": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
       "location": "Section dbms-indexing-file-organization / mistakes",
       "text": "[\"Saying an index always makes a query faster. It slows writes and costs space, and a full scan can be the best plan when much of the table is needed.\",\"Saying an index on (a, b) can never serve a filter on b alone. PostgreSQL 18 can consider it; efficiency and plan choice depend on the data and available alternatives.\",\"Saying a B-tree is a binary tree. It is a balanced tree where each node holds many entries.\"]",
       "source": {
@@ -48675,7 +48677,7 @@
       "id": "DEPTH/DBMS31/dbms-indexing-file-organization/quiz",
       "scope": "section",
       "sectionId": "dbms-indexing-file-organization",
-      "contentVersion": "2e54dc9bdf808c946159644ab4e08372fec49757e7eba81c2503cd8d4874dbcb",
+      "contentVersion": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
       "location": "Section dbms-indexing-file-organization / quiz",
       "text": "[{\"question\":\"Under the stated toy assumptions (at least 50 children per non-root internal node and 50 entries per leaf), what is the tightest listed upper bound on levels with 1,000,000 entries?\",\"options\":[\"About 1\",\"About 4\",\"About 20\",\"About 1,000\"],\"answer\":1,\"explanation\":\"A five-level tree would require at least 2 × 50 × 50 × 50 × 50 = 12,500,000 entries. One million cannot require that height under these assumptions, so four levels is the upper bound in this model, not a universal database measurement.\"},{\"question\":\"A composite index exists on person(last_name, first_name). Which filter directly constrains its leading sort column by equality?\",\"options\":[\"WHERE first_name = 'Asha'\",\"WHERE last_name = 'Rao'\",\"WHERE last_name LIKE '%rao'\",\"WHERE city = 'Pune'\"],\"answer\":1,\"explanation\":\"The index is sorted by last_name first, so a filter on last_name can use it. The other options do not impose that leading equality condition. This does not mean every other option is ineligible for all index access: PostgreSQL 18 can consider later-column predicates too.\"},{\"question\":\"Why are the leaf nodes of a B+ tree linked to each other?\",\"options\":[\"To make deletes faster\",\"To make range scans and sorted reads simple\",\"To let two trees share a root\",\"To keep the tree balanced\"],\"answer\":1,\"explanation\":\"After finding the first matching leaf entry, a range scan just follows the links until the range ends, without going back up the tree.\"},{\"question\":\"In MySQL InnoDB, what does a secondary index entry contain?\",\"options\":[\"A pointer to the physical block of the row\",\"The indexed columns plus the row's primary key\",\"A copy of the whole row\",\"Only the row number\"],\"answer\":1,\"explanation\":\"InnoDB looks up the primary key in the secondary index, then searches the clustered index with it to get the full row. That is why a long primary key makes secondary indexes larger.\"},{\"question\":\"Which search can a hash index NOT serve?\",\"options\":[\"WHERE roll_no = 42\",\"WHERE roll_no = 7\",\"WHERE roll_no BETWEEN 40 AND 50\",\"WHERE roll_no = 1000\"],\"answer\":2,\"explanation\":\"A hash function scatters keys, so neighbouring values are in unrelated buckets. Only exact-match lookups work.\"}]",
       "source": {
@@ -48714,7 +48716,7 @@
       "id": "DEPTH/DBMS31/dbms-indexing-file-organization/diagrams",
       "scope": "section",
       "sectionId": "dbms-indexing-file-organization",
-      "contentVersion": "2e54dc9bdf808c946159644ab4e08372fec49757e7eba81c2503cd8d4874dbcb",
+      "contentVersion": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
       "location": "Section dbms-indexing-file-organization / diagrams",
       "text": "[{\"kind\":\"graph\",\"caption\":\"A small B+ tree. The root keys 30 and 60 split the keys into three leaves. The leaves are linked in order, so a range scan follows the links.\",\"nodes\":[{\"id\":\"root\",\"label\":\"Root: 30 | 60\",\"x\":50,\"y\":12},{\"id\":\"l1\",\"label\":\"Leaf: 10 20\",\"x\":15,\"y\":75},{\"id\":\"l2\",\"label\":\"Leaf: 30 40 50\",\"x\":50,\"y\":75},{\"id\":\"l3\",\"label\":\"Leaf: 60 70 80\",\"x\":85,\"y\":75}],\"edges\":[{\"from\":\"root\",\"to\":\"l1\",\"label\":\"below 30\"},{\"from\":\"root\",\"to\":\"l2\",\"label\":\"30 to 59\"},{\"from\":\"root\",\"to\":\"l3\",\"label\":\"60 and up\"},{\"from\":\"l1\",\"to\":\"l2\",\"label\":\"next\"},{\"from\":\"l2\",\"to\":\"l3\",\"label\":\"next\"}]}]",
       "source": {
@@ -109161,6 +109163,74 @@
       ],
       "archivedAt": "2026-12-23",
       "archiveReason": "Phase 3.7 cross-subject wording clarified; previous version retained."
+    },
+    {
+      "id": "DBMS31/dbms-indexing-file-organization/what-an-index-is-and-what-it-costs/why:before-gap-correction-20261226",
+      "scope": "topic",
+      "topicLocator": "dbms-indexing-file-organization#topic-1",
+      "contentVersion": "f07a99d0c4310eb06888f1e19116026c498ae2e079e12453549bd551bdb94079",
+      "location": "Topic: What an index is and what it costs / why",
+      "text": "Without an index, finding one row may mean reading every row. With one, the database goes straight to the row's location.",
+      "source": {
+        "url": "https://www.postgresql.org/docs/18/indexes-types.html",
+        "section": "11.2 Index Types",
+        "version": "PostgreSQL 18"
+      },
+      "sourceIds": [
+        "PG-INDEX-TYPES",
+        "T14",
+        "PG-MULTICOLUMN",
+        "PG-COVERING",
+        "PG-PARTIAL",
+        "PG-EXPRESSION",
+        "PG-CLUSTER",
+        "MYSQL-INDEX"
+      ],
+      "assumptions": "Relational theory assumes the stated dependencies and domain rules. Engine behavior is version-qualified; costs and fixture workloads are examples, not universal performance guarantees.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-22",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Re-read relevant primary-source sections, review the exact field and follow-up answer, and compare executable examples with the recorded synthetic checks where applicable.",
+      "evidence": "docs/content/source-notes/dbms-phase31.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "archivedAt": "2026-12-26",
+      "archiveReason": "Unconditional index access-path wording corrected. The prior review does not cover the revised field."
+    },
+    {
+      "id": "DBMS31/dbms-indexing-file-organization/what-an-index-is-and-what-it-costs/example:before-gap-correction-20261226",
+      "scope": "topic",
+      "topicLocator": "dbms-indexing-file-organization#topic-1",
+      "contentVersion": "f07a99d0c4310eb06888f1e19116026c498ae2e079e12453549bd551bdb94079",
+      "location": "Topic: What an index is and what it costs / example",
+      "text": "A table of 1,000,000 students with an index on roll_no: the query WHERE roll_no = 42 reads a few index blocks and then one table block. Without the index it reads the whole table (a full scan).\nCREATE INDEX idx_student_roll ON student (roll_no);",
+      "source": {
+        "url": "https://www.postgresql.org/docs/18/indexes-types.html",
+        "section": "11.2 Index Types",
+        "version": "PostgreSQL 18"
+      },
+      "sourceIds": [
+        "PG-INDEX-TYPES",
+        "T14",
+        "PG-MULTICOLUMN",
+        "PG-COVERING",
+        "PG-PARTIAL",
+        "PG-EXPRESSION",
+        "PG-CLUSTER",
+        "MYSQL-INDEX"
+      ],
+      "assumptions": "Relational theory assumes the stated dependencies and domain rules. Engine behavior is version-qualified; costs and fixture workloads are examples, not universal performance guarantees.",
+      "severity": "medium",
+      "sourceCheck": "supported",
+      "checkedAt": "2026-12-22",
+      "checker": "AI technical self-review; not independent human review",
+      "method": "Re-read relevant primary-source sections, review the exact field and follow-up answer, and compare executable examples with the recorded synthetic checks where applicable.",
+      "evidence": "docs/content/source-notes/dbms-phase31.md",
+      "independentReview": "pending",
+      "disposition": "self-checked-awaiting-independent-review",
+      "archivedAt": "2026-12-26",
+      "archiveReason": "Unconditional index access-path wording corrected. The prior review does not cover the revised field."
     }
   ],
   "contentAdditions": [
@@ -110867,8 +110937,8 @@
     "sha256": "d1e71d5050afd2e60c66d3cdd282059e25c77c262cd44c1c09b732c3fc4e0ad6",
     "guides": 35,
     "units": 125,
-    "publishedChunks": 835,
-    "previewChunks": 835,
+    "publishedChunks": 866,
+    "previewChunks": 866,
     "progressMigration": false,
     "independentReview": "pending",
     "release": "owner-approved-for-production"
@@ -110987,7 +111057,7 @@
     "scope": "All already implemented content and features; remove development-only publication gates. No deployment or database write by the agent.",
     "independentReviewClaim": false,
     "liveDeployment": "owner-managed; not verified",
-    "knowledgeLiveReseed": "pending; local manifest has 835 chunks",
+    "knowledgeLiveReseed": "owner-run after dry-run; local manifest has 866 chunks",
     "evidence": "TESTING.md#production-publication-readiness--26-december-2026",
     "checks": {
       "serverFullSuite": 1272,
@@ -111209,36 +111279,81 @@
     "evidence": "TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026",
     "sources": "docs/content/source-notes/behavioral.md#phase-72-research-and-teaching-audit--26-december-2026",
     "sourceHashes": {
-      "client/src/pages/Behavioral.jsx": "ceb3ead5c0499d077e8a3c74d0c4c21999147a115f66fca3bf3501032da514a8",
-      "client/src/data/behavioralPractice.js": "63c7354581604c58eaaac63a3a9b43286caf348ef30fde725ddc710b61980e96",
-      "client/src/data/projectDefense.js": "0ac9b8c5ab67450c4facf2970f900c1f9156ee704e38b3b3ab326f0f510dc4c7",
-      "client/src/data/behavioralQuestions.js": "cabec9a045d02fd2c6e3158821338e3cc305db262a574a7446ef4a798d45cecb",
-      "server/src/shared/content/behavioralQuestions.json": "4059e8f2e2d2e020d1e89c7acadf44863f4167fbc050dcefbac1936938f32709",
-      "client/src/pages/behavioral/AnswerGuide.jsx": "9a74a5b0cda0f25411d3b1df32d7959eaf3b16bd08a08e215d092d649014699b",
-      "client/src/pages/behavioral/Behavioral.module.css": "8c4b8c3c3ba554cae82636f2314b4587a9d92814dae153dcbcb99a320a6c3934",
+      "client/src/pages/Behavioral.jsx": "193070090d844180051d8124440f72cdaad0d8dc967be3338d4bce4a544b3c00",
+      "client/src/data/behavioralPractice.js": "024cf2cccf8f6de54c71d5338038791a1ace173431de359cf05ea3e5a72ee714",
+      "client/src/data/projectDefense.js": "740638152b1604c7431ac978b826bd0825a5747d138ebae27fd983a6bc042683",
+      "client/src/data/behavioralQuestions.js": "62da57f2268e7b6837d6d120284ba40f2623d4d21ba0e3d84deaffdef96e7038",
+      "server/src/shared/content/behavioralQuestions.json": "9716baadd9c73a1a5a1de19b8443124a0b9cdf36ffddf3b5fedbc2f5309b78d9",
+      "client/src/pages/behavioral/AnswerGuide.jsx": "f624fdab2a257ef5b0a6d865ffcfe387505034c241d8aea18b273b3fb58b5554",
+      "client/src/pages/behavioral/Behavioral.module.css": "32d5ec88491d25ff0b298104e42d1c3cc69624d39d1b17bba554fd9d743fa5e8",
       "client/src/pages/behavioral/behavioralModel.js": "3f0b29c31b51c08ee20772bb7ad4e0cd3d99bbc182e291a6fd0d4bc470cd5ff9",
-      "client/src/pages/behavioral/behavioralModel.test.js": "8800bffc610e8275548ee085df21030bf8fe5a7d430957da7e697c056a412b3f",
+      "client/src/pages/behavioral/behavioralModel.test.js": "742303630b88f0ca1cab34cab4b169ced5074996d77f122019011093cccd9749",
       "client/src/pages/behavioral/PracticeTools.jsx": "88aa8db21d4f8f52c2b67b18b18d52b1657bc292b1c42dfe942b0211d1bce821",
-      "client/src/pages/behavioral/ProjectDefense.jsx": "e8686e7ed1a2a3ee396b1ae90836b47b9411b8b7ee7ccf0d423700531c0d5bcb",
-      "client/src/pages/behavioral/QuestionPractice.jsx": "a2f5b8471432737e516f4d9826b7dfff010295a7868291c0d0e0e389173e8e49",
-      "client/src/pages/behavioral/StoryBank.jsx": "de988b3ae79240022d3d2a6b2189cdb0a687f5cbce6b5eb832ec7e0dd8b79696"
+      "client/src/pages/behavioral/ProjectDefense.jsx": "cee5494244b6bed75a4c3af025391fcd276029b6d85fa5ba9f5752e5f8168151",
+      "client/src/pages/behavioral/QuestionPractice.jsx": "ece31cf6681052f2085bdb577ee5cce4469b429de893b7a43e85ba5eb67b2b1b",
+      "client/src/pages/behavioral/StoryBank.jsx": "de988b3ae79240022d3d2a6b2189cdb0a687f5cbce6b5eb832ec7e0dd8b79696",
+      "server/src/shared/content/careerTeaching.json": "8f008ca478222d0cf4358c4785f2a8e2049c8af31bf9e19582e5f744db8b004f",
+      "server/scripts/export-career-knowledge.cjs": "2ed1b85211bfd1af86b2fadcc458d0748c13e31c2043bbfb90c450d9ca8b3f0e",
+      "client/src/utils/sheetTopicLinks.js": "20ae62076e58d43f6b431101d4addd0fadb1a956b8517df7ac21b1f8a04f0425",
+      "client/src/pages/DsaSheets/SheetsDetail.jsx": "8c3e57c92a4ca4ce0249880d9eb2abaa27c012fd0efaf92dba53d0ec681077e9",
+      "server/src/modules/knowledge/knowledge.sources.js": "19b60990075dda0279de4b792dc466ef56c6d58c53d77fd553a1c833e8eb4e16",
+      "server/src/modules/knowledge/chunker.js": "0373bb0c467e9b6cfe6693bee8ea703b52448d86f0f52d7db076dec7657852c8"
     },
     "counts": {
       "views": 4,
       "preservedCoreQuestions": 50,
-      "authoredFollowUps": 100,
-      "fictionalWorkplaceExamples": 50,
+      "authoredFollowUps": 130,
+      "fictionalWorkplaceExamples": 65,
       "frameworks": 6,
       "projectDefenseAreas": 15,
-      "projectDefensePrompts": 45
+      "projectDefensePrompts": 45,
+      "totalCoreQuestions": 65
     },
     "storageDecision": "owner-approved page memory only with Copy/Clear; no device/account persistence",
     "contentReview": "self-reviewed; independent review pending",
     "learnerExperience": "focused browser checks and representative captures; actual learner/physical-device review pending",
     "publication": "enabled in local production build; owner final visual acceptance/deployment pending",
-    "knowledgeChanged": false,
-    "supplementIndexedInAsk": false,
-    "serverChanged": false,
-    "newPersonalPersistence": false
+    "knowledgeChanged": true,
+    "supplementIndexedInAsk": true,
+    "serverChanged": true,
+    "newPersonalPersistence": false,
+    "gapCorrection": {
+      "date": "2026-12-26",
+      "evidence": "TESTING.md#cross-module-gap-correction--26-december-2026",
+      "status": "implemented-and-checked-locally",
+      "additionalQuestionIds": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "originalQuestionHash": "d12f42d3fc64ed0b6f963afa804f61c743f9fa8992adb21a15ef38ffb8298d19",
+      "knowledgeManifestChunks": 866,
+      "oldKnowledgeIdsPreserved": 835,
+      "liveIngestion": "owner-run after dry-run; not performed in this correction",
+      "projectDecision": "Owner keeps learner assignments; no reference applications required or claimed executed",
+      "roadmapExecutionEvidence": "docs/content/checks/roadmap-activities-examples.results.json",
+      "postTeacherReviewChange": {
+        "section": "dbms-indexing-file-organization",
+        "previousChecksum": "2e54dc9bdf808c946159644ab4e08372fec49757e7eba81c2503cd8d4874dbcb",
+        "currentChecksum": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
+        "fields": [
+          "why",
+          "example"
+        ],
+        "review": "self-reviewed; new independent review not claimed"
+      }
+    }
   }
 }
