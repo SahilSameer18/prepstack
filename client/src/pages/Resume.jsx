@@ -18,6 +18,7 @@ export default function Resume() {
   const [params] = useSearchParams();
   const contentRef = useRef(null);
   const lastView = useRef('');
+  const menuNavigated = useRef(false);
   const calm = useReducedMotion();
   const section = resolveResumeSection(location.search, location.hash);
   const defaultStage = ['basics', 'roles'].includes(section) ? 'student' : 'all';
@@ -37,6 +38,20 @@ export default function Resume() {
     const next = new URLSearchParams(params);
     next.set('experience', value);
     navigate({ search: next.toString(), hash: location.hash }, { replace: true });
+  }
+
+  function selectSection(value) {
+    menuNavigated.current = true;
+    openSection(value);
+  }
+
+  function restoreMenuFocus(event) {
+    if (!menuNavigated.current) return;
+    // After navigation, focus the new content instead of letting Radix restore
+    // the menu trigger after the reading-navigation effect has already run.
+    event.preventDefault();
+    menuNavigated.current = false;
+    contentRef.current?.focus({ preventScroll: true });
   }
 
   useEffect(() => {
@@ -63,7 +78,7 @@ export default function Resume() {
       <nav aria-label="Resume guide sections">{destinations.map(item => <Link key={item.id} to={`/resume?section=${item.id}${params.has('experience') ? `&experience=${stage}` : ''}`} aria-current={section === item.id ? 'page' : undefined}>{item.label}</Link>)}</nav>
       <Link to="/behavioral" className={styles.sideFooter}>Behavioral & HR <ArrowUpRight aria-hidden="true" /></Link>
     </aside>
-    <div className={styles.mobileNav}><span>Resume Guide</span><SelectField options={destinations.map(item => ({ value: item.id, label: item.label }))} value={section} onValueChange={openSection} aria-label="Section menu" /></div>
+    <div className={styles.mobileNav}><span>Resume Guide</span><SelectField options={destinations.map(item => ({ value: item.id, label: item.label }))} value={section} onValueChange={selectSection} onCloseAutoFocus={restoreMenuFocus} aria-label="Section menu" /></div>
     <div className={styles.content} id="resume-content" ref={contentRef} tabIndex={-1}>
       <motion.div key={`${section}-${exampleId || ''}`} initial={calm ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .22 }}>
         {section === 'examples' ? <ResumeExamples selectedId={exampleId} onSelect={id => openSection('examples', id)} onTemplate={id => openSection('templates', id)} stage={stage} onStageChange={changeStage} />

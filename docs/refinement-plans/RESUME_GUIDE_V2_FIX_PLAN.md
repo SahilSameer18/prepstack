@@ -1,12 +1,29 @@
 # PrepStack — Resume Guide v2 corrective plan
 
+## Phase 7.3 checkpoint — technically complete locally
+
+Owner authorised completion of the whole Phase 7. The 7.0–7.3 scope is implemented for **0–4 YOE**: eight Resume destinations, four full fictional examples, three original template families, local writing/checklist tools, 65 Behavioral questions, 130 follow-ups, page-memory Story Bank and fifteen project-defense areas with the dedicated technical rubric. Additional role guides are linked from Examples; their guidance does not imply extra complete resumes. Existing content, progress, navbar, themes and animations are preserved.
+
+Final integration adds optional example → project defense → bullet worksheet links, with an explicit Copy-first warning and no draft transfer. The mobile section-menu focus race is fixed at Radix close: selecting a new section focuses its content; Escape retains normal trigger focus. Analyzer remains optional; its scoring/report upgrade is Phase 10A.
+
+[Final verification](../../TESTING.md#phase-73-final-career-acceptance--26-december-2026): 32 client tests, 24 server tests, 14 distinct browser scenarios, unchanged 18 format-tested assets, PDF text/order, responsive/keyboard/privacy checks, lint/build/SEO and visual inspection. Earlier actual Word/TeX format checks remain valid for identical asset hashes; no fresh compiler run is claimed.
+
+| Dimension | Current status |
+|---|---|
+| Technical | 7.0–7.3 complete locally; final 7.3 frontend revision awaits owner deployment |
+| Content | Self-reviewed against recorded sources; independent Career review pending; fictional examples are not hiring evidence |
+| Learner experience | Browser/visual checks recorded; actual learners, physical devices and screen readers not certified |
+| Publication | Owner reported previous code deployment and successful Notes/Knowledge ingestion (866 unchanged; corpus `3878e5e891c91daf`). Public Career/download samples return 200. Live authenticated acceptance is blocked by Render **503 Service Suspended** |
+
+Do not rerun embeddings for these UI-only changes. Resume stays protected; Behavioral stays public. No account storage, mandatory AI, new scheduling behavior or owner LaTeX integration. Next module is Phase 5 SQL when authorised, following **8 → 7 → 5 → 6**. Earlier checkpoints below retain historical decisions/results; they do not reopen completed 7.3 work.
+
 ## Phase 7.2 checkpoint — implemented locally
 
 26 December 2026: the owner reopened the missing requirements and authorised the cross-module correction. There are now **65 complete standalone questions**, preserving every field/ID of the original 50 and adding the planned IDs 51–65. All 65 have student and workplace examples, two authored follow-ups and suitable answer guidance. The earlier substitution of follow-ups for new questions was incomplete and is corrected. Visible list/header numbering is sequential within the displayed results; permanent IDs remain in URLs and server contracts.
 
 Four views remain public: Questions, Story Bank, Project defense and How to answer. Private drafts remain current-page memory with Copy/Clear only. Selection restores a visible heading and keyboard focus. Project defense now uses architecture 15, implementation 20, contribution 15, decisions 15, testing 15, evidence 10 and communication 10 as **practice emphasis**, without calculating a hiring/readiness score. Optional Career Ask accepts a separately typed general question; no draft is attached.
 
-Public authored teaching is exported into Knowledge; direct question/defense links resolve to their selected content. Technical Ask excludes Career sources unless `subject=behavioral` is explicitly selected. [Current verification](../../TESTING.md#cross-module-gap-correction--26-december-2026) records focused checks and limits; no live seed or paid embedding is claimed. Independent/learner review and owner deployment remain separate. Next: 7.3 final Career integration. The 7.1 checkpoint below records its own earlier scope.
+Public authored teaching is exported into Knowledge; direct question/defense links resolve to their selected content. Technical Ask excludes Career sources unless `subject=behavioral` is explicitly selected. [Current verification](../../TESTING.md#cross-module-gap-correction--26-december-2026) records focused checks and limits; no live seed or paid embedding is claimed. Independent/learner review and owner deployment remain separate. The 7.3 checkpoint above supersedes this earlier next step. The 7.1 checkpoint below records its own earlier scope.
 
 ## Phase 7.1 checkpoint — implemented locally
 
@@ -35,7 +52,7 @@ Documentation consolidation approved by the owner, 25 December 2026. Product imp
 
 Preserve the sixteen phases, existing functionality, content depth, IDs and history. Integrations are optional and need a concrete learner benefit. Share infrastructure without requiring every module to exchange progress or personal data. My Plan alone owns scheduling. Record technical verification, content review, learner-experience validation and publication separately; unknown is not passed. No Java examples or verification harnesses are included in this documentation task; existing Java-first curriculum remains intact.
 
-**Implementation:** Phase 7 | **Status:** 7.1–7.2 implemented locally; 7.3 next; final visual acceptance/live verification separate | **Audited revision:** ff3468552bb18aa31af689c638e8be3ad1c1fdd5
+**Implementation:** Phase 7 | **Status:** 7.0–7.3 technically complete locally; independent/learner review and authenticated live acceptance separate | **Audited revision:** ff3468552bb18aa31af689c638e8be3ad1c1fdd5
 
 ## 1. Purpose and scope
 Transform the static guide into a free, standalone Software Engineering Resume Handbook and Practical Toolkit. Teach users to identify, demonstrate and communicate real engineering abilities. Prioritize the editable template library and complete resume examples separated by years of experience (YOE), as explicitly approved by the product owner. No mandatory AI, resume upload or My Plan integration. Preserve the current protected Resume Guide route in this consolidation; public access is a separate proposed policy change requiring approval, not an implicit requirement. Preserve the original 16-phase roadmap. Role Analyzer remains the job-specific analysis tool in Phase 10A.

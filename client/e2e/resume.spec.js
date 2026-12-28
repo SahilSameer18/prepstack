@@ -136,6 +136,9 @@ test('mobile section menu works with keyboard and a second tap closes it', async
   await expect(menu).toHaveAttribute('aria-expanded', 'true');
   await menu.click({ force: true });
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await menu.click();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
   await menu.focus();
   await page.keyboard.press('Space');
   await expect(page.getByRole('listbox')).toBeVisible();
@@ -151,4 +154,41 @@ test('mobile section menu works with keyboard and a second tap closes it', async
   await page.getByRole('button', { name: 'Templates', exact: true }).click();
   await page.getByRole('button', { name: /^Classic/ }).click();
   await expect(page.getByRole('link', { name: 'Download DOCX', exact: true })).toHaveAttribute('href', '/resume-templates/prepstack-classic.docx');
+});
+
+test('optional Career handoffs keep drafts private and clear them when leaving', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openResume(page, '/resume?section=examples&example=meera-backend');
+  const mutations = [];
+  page.on('request', request => {
+    if (!['GET', 'OPTIONS'].includes(request.method())) mutations.push(request.url());
+  });
+  await page.getByRole('link', { name: 'Practise explaining a project' }).click();
+  await expect(page).toHaveURL(/\/behavioral\?view=projects&area=overview/);
+  const draft = page.getByRole('textbox', { name: /^Draft for/ });
+  await draft.fill('Private project handoff check');
+  await expect(page.getByText('Copy your draft first.', { exact: false })).toBeVisible();
+  await page.getByRole('link', { name: 'Open the resume bullet worksheet' }).click();
+  await expect(page).toHaveURL(/\/resume\?section=bullets/);
+  await expect(page.getByLabel('What did you build or change?')).toHaveValue('');
+  await page.goBack();
+  await expect(draft).toHaveValue('');
+  expect(await page.evaluate(() => [...Object.values(localStorage), ...Object.values(sessionStorage)].some(value => value.includes('Private project handoff check')))).toBe(false);
+  expect(mutations).toEqual([]);
+});
+
+test('role guidance is discoverable without inventing extra examples', async ({ page }) => {
+  await openResume(page, '/resume?section=examples&experience=3-4');
+  await page.getByRole('link', { name: 'read the role guides' }).click();
+  await expect(page).toHaveURL(/section=roles&experience=3-4/);
+  for (const role of ['Java / Spring Boot', 'Data engineering', 'AI application development', 'DevOps']) {
+    await expect(page.getByRole('heading', { name: role, exact: true })).toBeVisible();
+  }
+  await expect(page.getByRole('button', { name: '3–4 YOE', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Guidance for 3–4 YOE' })).toBeVisible();
+  await page.unroute('**/api/**');
+  await openResume(page, '/behavioral?view=projects', false);
+  await page.getByRole('link', { name: 'Open the resume bullet worksheet' }).click();
+  await expect(page).toHaveURL(/\/login\?returnTo=.*resume/);
 });

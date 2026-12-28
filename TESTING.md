@@ -1,5 +1,26 @@
 ## Cross-module gap correction — 26 December 2026
 
+## Phase 7.3 final Career acceptance — 26 December 2026
+
+Phase 7.0–7.3 is technically complete locally. Final edits add optional Resume-example → project-defense → resume-worksheet navigation, explain where the additional role guides are, and fix a confirmed mobile section-menu focus race. Personal drafts are never transferred or persisted. No content IDs, download assets, scheduling, authentication policy, Analyzer scoring or provider configuration changed.
+
+| Executed check | Result and limits |
+|---|---|
+| Client unit/PDF | **32 passed across five files**: Resume model, example/checklist PDF rendering, Behavioral model and question content. |
+| Server | **24 passed across three files**: Career export/source parity, Analyzer context, Knowledge Ask isolation/privacy/budget behavior. Disposable test database and injected provider stubs; no Atlas/provider calls. |
+| Browser | **14 distinct Career scenarios passed across the runs**: six Behavioral cases and eight Resume cases. The first combined run exposed a mobile focus failure; the corrected final Resume run passed all eight, including Escape restoration and focus after navigation. New round-trip tests verify blank returned drafts, no storage or mutation requests, guest protection and role guidance/Back. |
+| Responsive / keyboard | Resume's eight destinations sampled at **320/390/768/1440 CSS px in both themes**; Behavioral desktop/mobile navigation and privacy checks passed. Four actual handoff captures at 1440/light and 390/dark inspected in `.tmp/phase73-ui/`. Browser emulation is not a physical-device or screen-reader certification. |
+| Downloads / format evidence | Asset checker passed: **four one-page PDFs**, all authored text in section order, **18 asset hashes unchanged** from the 7.1 verified assets. All nine editable format URLs and actual download/checklist export exercised in the browser. The prior actual Word short/long editing/export and Tectonic compilation evidence below still applies to these identical bytes; it was **not rerun** for UI-only edits. Check the export after personal edits. |
+| Build / lint / SEO | Whole-client lint passed before the final focus correction; final touched-file lint also passed. Final Vite production build, prerender (**252 pages / 136 indexable**) and SEO (**zero warnings**) passed. Existing DSA JSON-import consistency and large-bundle warnings remain. |
+| Live read-only check | Public Behavioral question/defense routes and four representative template/PDF downloads returned **200**. Resume/Analyzer failed closed with “Can't reach the server”. The deployed backend `https://prepstack-doaw.onrender.com/` and `/api/auth/current-user` returned **503**, HTML title **Service Suspended**, without CORS headers. This is a hosting blocker, not successful signed-in acceptance. No live account/write/AI request was made. |
+| Owner release evidence | Owner reported GitHub/Vercel/Render deployment and supplied successful Notes seed plus incremental Knowledge logs: **82 embedded, zero orphans, corpus `3878e5e891c91daf`**, then **866 unchanged / zero to embed / zero orphans**. This is owner-supplied ingestion evidence, not an agent Atlas query or proof Render is running. |
+
+Reproduce focused unit checks from `client`: `npm test -- --configLoader runner src/pages/resume/resumeModel.test.js src/components/pdf/ResumeExamplePDF.test.jsx src/components/pdf/ResumeChecklistPDF.test.jsx src/pages/behavioral/behavioralModel.test.js src/data/behavioralQuestions.test.js`. From `server`: `node --test --test-concurrency=2 --test-force-exit test/career-content.test.js test/analyzer.context.test.js test/knowledge-phase3.test.js`. Browser coverage is in existing `client/e2e/resume.spec.js` and `behavioral.spec.js`, using an isolated production preview with intercepted synthetic auth. Root asset command: `node docs/content/checks/check-resume-assets.mjs`. Governance passed for 66 sections / 467 topics / 2,198 claims, retaining the one existing awaiting-review correction. Final diff/whitespace review, 37 current-checkpoint local links/anchors and Career source hashes passed. Full unrelated suites were not repeated.
+
+**Status boundaries:** technical implementation and content self-review complete; independent Career review, real learner/physical-device feedback and authenticated live acceptance remain unverified. The final 7.3 UI/focus changes still need the owner's normal frontend deployment. No Knowledge/Notes reseed is needed for these UI-only changes; the exported corpus is unchanged. Restore the existing free Render service, then check login → Resume/example/download, Behavioral return, Analyzer links, scoped Ask and logout. Do not create new paid hosting or repeat embeddings to address an HTTP 503.
+
+Older dated checkpoints below are historical evidence, not outstanding 7.3 work or a reason to reseed unchanged content.
+
 The owner authorised the confirmed fixes, then explicitly kept roadmap projects as learner assignments with honest execution evidence. No reference apps, new paid services or live data operations were added. The existing checklist was updated before implementation.
 
 | Executed check | Actual result and scope |

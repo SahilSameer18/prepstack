@@ -1,5 +1,15 @@
 # Handoff: how to continue PrepStack with a different AI agent
 
+## Phase 7 final handoff — 26 December 2026
+
+Phase **7.0–7.3 is technically complete locally**. [Final evidence](../TESTING.md#phase-73-final-career-acceptance--26-december-2026) records 32 client, 24 server and 14 distinct browser cases, real PDF/download checks, preserved format-tested hashes, visual/keyboard/privacy checks and lint/build/SEO. Final changes: optional Resume/project-defense/worksheet navigation, role-guide discovery and deterministic section-menu focus. Copy-first warning; no personal draft transfer or persistence. Preserve access, content, progress, navbar and animations.
+
+**Release facts:** owner reported prior frontend/backend deployments and provided successful Notes/Knowledge seed output: 82 chunks embedded, zero orphans, corpus `3878e5e891c91daf`; final dry-run **866 unchanged / zero to embed / zero orphans**. Do not call that unseeded. Agent read-only checks reached public Behavioral pages and representative downloads; the existing Render backend returned **503 Service Suspended**. Resume/Analyzer correctly show a reachability error rather than expose protected content. Signed-in live acceptance remains blocked until the owner restores that free service.
+
+The final 7.3 UI/focus revision needs the normal owner frontend deploy; **no Notes/Knowledge reseed** for these UI-only edits. After Render resumes, check login, protected Resume/example/template/checklist, optional Career links, Analyzer, scoped Ask and logout. Do not change providers, create paid hosting, share credentials or repeat embeddings to fix service suspension.
+
+Independent Career review, learner feedback, physical-device/screen-reader validation remain distinct and unverified. Next approved-order module is **Phase 5 SQL**, to plan when requested, then Phase 6. Earlier checkpoints below are historical; existing release commands remain reference procedures, not instructions to reseed unchanged content.
+
 ## Cross-module gap correction — 26 December 2026
 
 The owner authorised all confirmed gap fixes and then chose to **keep roadmap projects as learner assignments, with execution evidence and limits**. No reference apps, later-phase SQL/LLD work or live deployment are required by this correction.

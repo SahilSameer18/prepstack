@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Copy, DownloadSimple } from '@phosphor-icons/react';
 import examples from '../../data/resume/examples.json';
 import { roleOptions, stages, stageGuidance, bulletNotes } from '../../data/resume/handbook';
@@ -61,11 +62,13 @@ export default function ResumeExamples({ selectedId, onSelect, onTemplate, stage
     </div>
     <p className={styles.small} role="status">{copyStatus}</p>
     <details className={styles.details}><summary>More about this example</summary><div><p>{selected.intro}</p>{selected.annotations.map(item => <section key={item.title} className={styles.annotation}><h3>{item.title}</h3><p>{item.why}</p><p><strong>Evidence:</strong> {item.evidence}</p><p><strong>Be ready to explain:</strong> {item.question}</p></section>)}<p>{selected.mistake}</p></div></details>
+    <section className={styles.readingSection}><h2>Can you explain your own project?</h2><p>Use a project you actually built. Practise your contribution, decisions and tests; do not copy this fictional example as your experience.</p><Link className={styles.textButton} to="/behavioral?view=projects&area=overview">Practise explaining a project <ArrowRight aria-hidden="true" /></Link></section>
     <p className={styles.small}>Fictional teaching example. All identities, dates and measurements are assumptions, not hiring results. Contact links are placeholders. Reviewed {selected.reviewDate}.</p>
   </>;
 
   return <>
     <h1>Resume examples</h1><p className={styles.lead}>See what to include and why.</p>
+    <p className={styles.small}>Four complete examples cover the roles below. For Java/Spring Boot, data engineering, AI application development and DevOps, <Link to={`/resume?section=roles&experience=${stage}`}>read the role guides</Link> and adapt a layout to your actual work.</p>
     <div className={styles.filters}>
       <label>Experience<SelectField options={stages} value={stage} onValueChange={onStageChange} aria-label="Example experience" /></label>
       <label>Role<SelectField options={roleOptions} value={role} onValueChange={setRole} aria-label="Example role" /></label>

@@ -2,6 +2,19 @@
 
 ## Current execution
 
+### Phase 7.3 — technically complete locally
+
+Owner authorised completion of the entire Phase 7. Preserve the four resumes, three template families, 65 question IDs, transient drafts, protected Resume access, public Behavioral access and existing design. No new storage, scoring, provider calls or planner writes.
+
+- [x] Check the complete 7.0–7.3 inventory and finish useful optional Resume/project-defense navigation without sharing personal drafts.
+- [x] Verify old links, protected access, filters, real downloads, PDF text/order, mobile, keyboard and draft privacy; retain hash-bound evidence of actual template editing/export.
+- [x] Run affected client/server checks, browser journeys, lint/build and asset/governance checks; review the final diff.
+- [x] Record owner-reported deployment and Notes/Knowledge ingestion separately from agent live checks; reconcile existing status, plans and release handoff.
+
+Owner supplied successful Notes seed and Knowledge ingestion logs: 866 unchanged chunks after ingestion, zero pending embeddings/orphans, corpus `3878e5e891c91daf`. Independent review, learner testing and physical-device validation remain distinct from technical completion. Main build order remains **8 → 7 → 5 → 6**.
+
+**Evidence:** [final acceptance](TESTING.md#phase-73-final-career-acceptance--26-december-2026). Independent/learner/device review remains unverified. Public Career/download samples pass; authenticated live acceptance is blocked by the existing Render backend’s **503 Service Suspended** response. Owner deploys final 7.3 UI/focus changes; no reseed needed. Next: plan Phase 5 SQL when requested. Earlier checkboxes below retain historical checkpoint status.
+
 ### Cross-module gap correction — implemented and checked locally
 
 The owner requested correction of all confirmed audit gaps, preserving content, stable identities and saved progress. This work reopens the incomplete parts of 7.2; earlier completion statements below are historical, not acceptance of the omissions. Use focused checks rather than repeated full suites. SQL/LLD and the explicitly deferred later phases are not silently pulled into this correction.
@@ -29,7 +42,7 @@ Owner decision: roadmap projects remain learner assignments. The execution repor
 - [x] Research/source audit and focused local checks: [checkpoint](docs/refinement-plans/RESUME_GUIDE_V2_FIX_PLAN.md#phase-72-checkpoint--implemented-locally), [verification](TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026).
 - [ ] Owner visual acceptance, independent content/learner/device review and deployment/live checks remain separate.
 
-**Next: 7.3 final Career integration**, when requested. Main module order remains 8 → 7 → 5 → 6. No save-to-account, automatic answer grading or new planner behavior is approved by this slice.
+**Historical next step:** 7.3 is now technically complete in the checkpoint above. Main module order remains 8 → 7 → 5 → 6. No save-to-account, automatic answer grading or new planner behavior is approved by this slice.
 
 ### Phase 7.1 — Resume handbook implemented locally
 

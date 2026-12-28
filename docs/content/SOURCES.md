@@ -1,5 +1,9 @@
 # Sources
 
+## Phase 7.3 acceptance — 26 December 2026
+
+No new hiring claims or external template content. Existing RG70-01–21 and Behavioral source scopes remain. [Final verification](../../TESTING.md#phase-73-final-career-acceptance--26-december-2026) binds unchanged download assets to the earlier actual editing/export checks and records current privacy/navigation results. Owner-supplied Notes/Knowledge ingestion is complete for the reported corpus; agent read-only live checks found Render suspended. Content self-review, independent review, learner validation and publication remain separate.
+
 ## Cross-module gap correction — 26 December 2026
 
 [Behavioral authoring and limits](source-notes/behavioral.md#gap-correction-authoring--26-december-2026) cover full IDs 51–65, fictional examples and technical self-review. [DBMS correction](source-notes/dbms-phase31.md#indexing-explanation-correction--26-december-2026) records the actually read PostgreSQL 18 EXPLAIN guidance. Existing teacher review is preserved for its recorded version, without attributing the new wording to that reviewer. [Roadmap execution evidence](checks/roadmap-activities-examples.results.json) inventories 127 learner assignments and clearly separates concept fixtures from reference-project execution. Public Career export/Ask is scoped and excludes private drafts. No paid API, live ingestion or new independent-review claim.

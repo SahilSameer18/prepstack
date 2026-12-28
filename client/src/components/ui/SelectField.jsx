@@ -8,6 +8,7 @@ export default function SelectField({
   options,
   value,
   onValueChange,
+  onCloseAutoFocus,
   disabled = false,
   placeholder = 'Choose an option',
   className = '',
@@ -66,6 +67,7 @@ export default function SelectField({
 
       <Select.Portal container={portalContainer}>
         <Select.Content
+          onCloseAutoFocus={onCloseAutoFocus}
           position="popper"
           sideOffset={6}
           collisionPadding={16}

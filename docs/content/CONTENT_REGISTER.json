@@ -111241,16 +111241,17 @@
       "client/src/data/resume/templateContent.json": "5406362ced799bb6d46b45a6dd4efbb4cd84303c8129f67454d0dfc303e1b442",
       "client/src/data/resume/templateLayouts.json": "bdf4ada4329d3ba338b9e7f31f628ca1a0ace0a635c88849e2bbcfc1aa7bf90a",
       "client/src/data/resumeGuide.js": "932fe2919bc1e7ca640fb2d9c06eed9be954f13edbb8ce8dd2879c40ba683a00",
-      "client/src/pages/Resume.jsx": "2473ac5e36a4c913b51e9281eaed9c96782d72b43cf0201485fc08a46681cca8",
+      "client/src/pages/Resume.jsx": "2a1adbca3278384689e3b94da05d231fbb53dcc7872dd6995e59e289cad086df",
       "client/src/pages/resume/Resume.module.css": "a7c9bf6d3edafac95b79b85bc045890e6f54bf702f9bb115255abf62f38acf04",
       "client/src/pages/resume/ResumeChecklist.jsx": "3de1ce2d4a1b83c8e4f33a0bef101d4597a3c2322bdd49eb68c1204deadbe7ee",
-      "client/src/pages/resume/ResumeExamples.jsx": "a01635130d71342eb2c9807072e63016ce4b4ef2990838f701dd803356a976ea",
+      "client/src/pages/resume/ResumeExamples.jsx": "0ecf895d2a1cfcb1bb4bcddbac4cd362f0d02c21f6765cb0542f037680eaabb6",
       "client/src/pages/resume/ResumePaper.jsx": "0c6485eb9ab9483a5f8e8d9a6bd1ff47e1b98e37e7ac741099a0e64cf6d78d5d",
       "client/src/pages/resume/ResumeReading.jsx": "a91aa5618e94af6912c61d04b29197e584cb4c43912cce3afbb07e393fc3aedf",
       "client/src/pages/resume/ResumeTemplates.jsx": "ad52046404044fe82fc8790b4ed187db84f33905897b92212a214b0a97703914",
       "client/src/pages/resume/ResumeWorksheet.jsx": "18d061e5ed4a2d65f1ab43a3cc007490dde9ee784635f003a6efa60ec5f638c8",
       "client/src/pages/resume/resumeModel.js": "e9bb71de38ca7c5b5234e63f97b2937ee82e813c3f8dc05cffb8b7f26ff5a087",
-      "client/src/pages/resume/resumeModel.test.js": "e1a02bc006e42d349615726dbcf84a5c225202a71ecdf57698d4be942981b85e"
+      "client/src/pages/resume/resumeModel.test.js": "e1a02bc006e42d349615726dbcf84a5c225202a71ecdf57698d4be942981b85e",
+      "client/src/components/ui/SelectField.jsx": "4fa1a6cec337b14c8e91a69fea49fca8ea4d4c089934b3b7a8ee8d71714f9b30"
     },
     "counts": {
       "destinations": 8,
@@ -111265,11 +111266,28 @@
     "assetVerification": "docs/content/checks/resume-assets-output.json",
     "contentReview": "self-reviewed; independent review pending",
     "learnerExperience": "browser checks/captures; learner and physical-device review pending",
-    "publication": "enabled in local production build; owner deployment/latest-look acceptance pending",
+    "publication": "Owner reports previous code deployment and successful Notes/Knowledge ingestion; final 7.3 UI/focus revision awaits frontend deploy; authenticated live checks blocked by Render 503 Service Suspended",
     "personalReferenceDataPublished": false,
     "newPersonalPersistence": false,
     "knowledgeChanged": false,
-    "serverChanged": false
+    "serverChanged": false,
+    "finalAcceptance": {
+      "phase": "7.3",
+      "date": "2026-12-26",
+      "technicalStatus": "complete-locally",
+      "evidence": "TESTING.md#phase-73-final-career-acceptance--26-december-2026",
+      "clientTests": 32,
+      "serverTests": 24,
+      "distinctBrowserScenarios": 14,
+      "assetHashesUnchanged": true,
+      "ownerReportedCorpusVersion": "3878e5e891c91daf",
+      "ownerReportedKnowledgeChunks": 866,
+      "pendingEmbeddings": 0,
+      "newKnowledgeContent": false,
+      "liveAuthenticatedAcceptance": "blocked: existing Render service returns 503 Service Suspended",
+      "independentReview": "pending",
+      "learnerAndPhysicalDeviceValidation": "pending"
+    }
   },
   "behavioralPracticeImplementation": {
     "phase": "7.2",
@@ -111289,7 +111307,7 @@
       "client/src/pages/behavioral/behavioralModel.js": "3f0b29c31b51c08ee20772bb7ad4e0cd3d99bbc182e291a6fd0d4bc470cd5ff9",
       "client/src/pages/behavioral/behavioralModel.test.js": "742303630b88f0ca1cab34cab4b169ced5074996d77f122019011093cccd9749",
       "client/src/pages/behavioral/PracticeTools.jsx": "88aa8db21d4f8f52c2b67b18b18d52b1657bc292b1c42dfe942b0211d1bce821",
-      "client/src/pages/behavioral/ProjectDefense.jsx": "cee5494244b6bed75a4c3af025391fcd276029b6d85fa5ba9f5752e5f8168151",
+      "client/src/pages/behavioral/ProjectDefense.jsx": "68f5f1b39640e8605d15fb922b7184a5a3febd4aade8ec04cb89e6394ef7e645",
       "client/src/pages/behavioral/QuestionPractice.jsx": "ece31cf6681052f2085bdb577ee5cce4469b429de893b7a43e85ba5eb67b2b1b",
       "client/src/pages/behavioral/StoryBank.jsx": "de988b3ae79240022d3d2a6b2189cdb0a687f5cbce6b5eb832ec7e0dd8b79696",
       "server/src/shared/content/careerTeaching.json": "8f008ca478222d0cf4358c4785f2a8e2049c8af31bf9e19582e5f744db8b004f",
@@ -111312,7 +111330,7 @@
     "storageDecision": "owner-approved page memory only with Copy/Clear; no device/account persistence",
     "contentReview": "self-reviewed; independent review pending",
     "learnerExperience": "focused browser checks and representative captures; actual learner/physical-device review pending",
-    "publication": "enabled in local production build; owner final visual acceptance/deployment pending",
+    "publication": "Owner reports previous code deployment and successful Notes/Knowledge ingestion; final 7.3 UI/focus revision awaits frontend deploy; authenticated live checks blocked by Render 503 Service Suspended",
     "knowledgeChanged": true,
     "supplementIndexedInAsk": true,
     "serverChanged": true,
@@ -111354,6 +111372,23 @@
         ],
         "review": "self-reviewed; new independent review not claimed"
       }
+    },
+    "finalAcceptance": {
+      "phase": "7.3",
+      "date": "2026-12-26",
+      "technicalStatus": "complete-locally",
+      "evidence": "TESTING.md#phase-73-final-career-acceptance--26-december-2026",
+      "clientTests": 32,
+      "serverTests": 24,
+      "distinctBrowserScenarios": 14,
+      "assetHashesUnchanged": true,
+      "ownerReportedCorpusVersion": "3878e5e891c91daf",
+      "ownerReportedKnowledgeChunks": 866,
+      "pendingEmbeddings": 0,
+      "newKnowledgeContent": false,
+      "liveAuthenticatedAcceptance": "blocked: existing Render service returns 503 Service Suspended",
+      "independentReview": "pending",
+      "learnerAndPhysicalDeviceValidation": "pending"
     }
   }
 }

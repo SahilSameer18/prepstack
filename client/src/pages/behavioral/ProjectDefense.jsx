@@ -1,4 +1,5 @@
 import { projectDefense, projectDefenseRubric } from '../../data/projectDefense';
+import { Link } from 'react-router-dom';
 import SelectField from '../../components/ui/SelectField';
 import { CopyButton, SelfReview } from './PracticeTools';
 import styles from './Behavioral.module.css';
@@ -37,6 +38,8 @@ export default function ProjectDefense({ selectedArea, onAreaChange, drafts, onD
           `${criterion.title} · ${criterion.weight}% practice emphasis`, criterion.check,
         ])} name={`project-${area.id}`} />
         <p className={styles.small}>Self-review only. This does not run code, verify your project or predict an interview result.</p>
+        <p className={styles.small}>Want to describe this work on your resume? Copy your draft first. Leaving this page clears all practice drafts; nothing is sent to the Resume Guide.</p>
+        <Link className={styles.textButton} to="/resume?section=bullets">Open the resume bullet worksheet →</Link>
       </section>
     </div>
   </div>;
