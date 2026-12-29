@@ -1,0 +1,337 @@
+{
+  "id": "lld-case-parking-lot",
+  "slug": "parking-lot",
+  "version": 1,
+  "title": "Parking Lot",
+  "intro": "Allocate an eligible spot, issue a ticket and close the visit safely—even when two gates request the last spot.",
+  "download": "/lld/downloads/prepstack-lld-design-v1.zip",
+  "stages": {
+    "understand": {
+      "title": "Understand one visit",
+      "sections": [
+        {
+          "title": "Scope and explicit assumptions",
+          "paragraphs": [
+            "Build one in-memory garage with an ordered fixed list of SMALL and LARGE spots. A CAR needs LARGE. A MOTORCYCLE fits either. Choose the first eligible free spot in the configured order. Vehicle and spot IDs are nonblank, case-sensitive strings.",
+            "Include admission, active tickets, exit receipts and an injected clock. Exclude reservations, floors, payment providers, databases and crash recovery. The receipt is a calculated price, not a charge. Historical receipts and request IDs stay in memory for this bounded exercise."
+          ]
+        },
+        {
+          "title": "Define every result",
+          "paragraphs": [
+            "enter returns ACCEPTED with a ticket, ALREADY_PARKED if that vehicle has an active ticket, or FULL if no eligible spot is free. Rejected admissions carry no ticket and make no allocation. Invalid input throws instead of returning a business rejection.",
+            "exit returns an empty Optional for an unknown ticket, or a Receipt for a known visit. Repeating a successful exit returns its original receipt and never releases another vehicle’s spot. Blank ticket IDs are invalid."
+          ]
+        },
+        {
+          "title": "Assumed tariff, not a real parking price",
+          "paragraphs": [
+            "Assume INR with integer paise, an hourly rate of 5,000 paise (₹50), a minimum of one hour and rounding up any partial hour. At entry time itself the fee is one hour. At exactly 3,600 seconds it is still one hour. One nanosecond later it is two."
+          ],
+          "table": {
+            "headers": [
+              "Elapsed time (assumed)",
+              "Calculation",
+              "Amount"
+            ],
+            "rows": [
+              [
+                "0",
+                "max(1, ceil(0 / 3600)) × 5000",
+                "5000 paise"
+              ],
+              [
+                "3600 seconds",
+                "1 × 5000",
+                "5000 paise"
+              ],
+              [
+                "3600 seconds + 1 ns",
+                "2 × 5000",
+                "10000 paise"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "First follow the normal path",
+          "paragraphs": [
+            "Assume spot order S1(SMALL), L1(LARGE). A car gets L1; another car receives FULL even though S1 is free. A motorcycle can then get S1. “Any free spot” is not enough: eligibility matters."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "A car is refused while a SMALL spot is free. Is that a capacity bug?",
+        "hint": "Separate total free spots from eligible free spots.",
+        "answer": "Not under this contract. A car needs LARGE. Return FULL for the eligible set and leave state unchanged."
+      }
+    },
+    "model": {
+      "title": "Model allocation and closure",
+      "sections": [
+        {
+          "title": "Give the garage ownership",
+          "paragraphs": [
+            "ParkingGarage owns active tickets and closed receipts. A Ticket links one vehicle to one Spot and its entry time. Clock is supplied by the caller. Receipt records the closed visit and exact amount."
+          ],
+          "diagram": {
+            "nodes": [
+              {
+                "name": "ParkingGarage",
+                "members": [
+                  "ordered spots",
+                  "active tickets",
+                  "closed receipts",
+                  "enter(vehicle,kind): Admission",
+                  "exit(ticket): Optional<Receipt>"
+                ]
+              },
+              {
+                "name": "Ticket",
+                "members": [
+                  "id",
+                  "vehicle",
+                  "spot: Spot",
+                  "enteredAt: Instant"
+                ]
+              },
+              {
+                "name": "Spot",
+                "members": [
+                  "id",
+                  "size: SMALL | LARGE"
+                ]
+              },
+              {
+                "name": "Receipt",
+                "members": [
+                  "ticket: Ticket",
+                  "leftAt: Instant",
+                  "amountMinor: long"
+                ]
+              }
+            ],
+            "relationships": [
+              "ParkingGarage owns many Spots and many Ticket/Receipt records.",
+              "Each active Ticket identifies one vehicle and one Spot; a closed Receipt retains its Ticket.",
+              "Clock supplies time; the caller cannot edit the internal allocation maps."
+            ]
+          }
+        },
+        {
+          "title": "The invariant and lock boundary",
+          "paragraphs": [
+            "No spot and no vehicle belongs to two active tickets. Checking duplicate entry, eligibility and availability and publishing the ticket form one operation on the garage monitor.",
+            "The clock and ticket sequence are obtained before publishing. If a clock or arithmetic operation fails, no new ticket is issued. Exit calculates the whole receipt before removing the active allocation."
+          ]
+        },
+        {
+          "title": "Trace two gates and one LARGE spot",
+          "paragraphs": [
+            "Assume a separate garage with only L1. Both gates request a car. If A wins, the following sequence is valid; B may win instead."
+          ],
+          "table": {
+            "headers": [
+              "Step",
+              "Interaction",
+              "Active tickets",
+              "Free eligible spots"
+            ],
+            "rows": [
+              [
+                "0",
+                "Both gates ready",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "A acquires the garage monitor; enters",
+                "1",
+                "0"
+              ],
+              [
+                "2",
+                "B acquires the same monitor; receives FULL",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "flow": {
+            "kind": "flow",
+            "caption": "Admission on one garage instance",
+            "steps": [
+              {
+                "label": "Validate ID"
+              },
+              {
+                "label": "Find eligible spot"
+              },
+              {
+                "label": "Read clock"
+              },
+              {
+                "label": "Publish ticket"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Choose a valid alternative policy",
+          "paragraphs": [
+            "Configured spot order is the simple allocation policy. Listing SMALL before LARGE preserves large spots for cars when motorcycles arrive first. Listing LARGE first is also valid under first-eligible order, but can reject a later car sooner.",
+            "The tests run both orders. If distance or accessibility later determines priority, make that a new explicit policy with examples. A full allocation Strategy hierarchy is unnecessary for one fixed ordering."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Why can a thread-safe map alone still allow duplicate allocation?",
+        "hint": "The invariant spans several observations and a later insertion.",
+        "answer": "Both callers could observe the spot as unused before either adds a ticket. Coordinate the whole workflow, including reads used to decide availability."
+      }
+    },
+    "implement": {
+      "title": "Implement and test",
+      "sections": [
+        {
+          "title": "Allocate before publishing a result",
+          "paragraphs": [
+            "The complete source includes duplicate-ID checks, snapshots and the clock dependency. The search scans eligible spots and active tickets: its worst-case work is O(S × A), where S is spots and A is active tickets. It does not promise constant-time allocation."
+          ],
+          "codeId": "garage-enter",
+          "reference": true
+        },
+        {
+          "title": "Close once, return the saved receipt on retry",
+          "paragraphs": [
+            "The amount is computed in integer minor units with overflow detection. A backward clock is rejected. All these checks happen before the ticket is removed. Repeating an already closed exit uses its saved receipt, not a new clock reading."
+          ],
+          "codeId": "garage-exit",
+          "reference": true
+        },
+        {
+          "title": "Tests for a real allocation contract",
+          "paragraphs": [
+            "Run ParkingGarageTest from the download. Concurrent tests use barriers and bounded futures; they do not rely on sleep or prove every interleaving."
+          ],
+          "table": {
+            "headers": [
+              "Scenario",
+              "Required behavior"
+            ],
+            "rows": [
+              [
+                "Wrong spot size / duplicate vehicle / full",
+                "Refuse with unchanged active state"
+              ],
+              [
+                "Unknown or repeated exit",
+                "Unknown returns empty; retry returns original receipt"
+              ],
+              [
+                "Clock fails at entry",
+                "No allocation is published"
+              ],
+              [
+                "Clock before entry / price overflow",
+                "Exit fails; the ticket remains active"
+              ],
+              [
+                "Exact tariff boundary",
+                "3600 seconds costs one hour; an extra nanosecond costs two"
+              ],
+              [
+                "Two gates / one spot",
+                "Exactly one accepted ticket"
+              ],
+              [
+                "Different configured spot order",
+                "Both executed policies follow their declared first-fit order"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Limits of this local reference",
+          "paragraphs": [
+            "The synchronized methods coordinate threads sharing this one object. They do not coordinate multiple JVMs, persist history or make a payment safe. The example retains closed receipts and operation history without cleanup; a long-running service needs a retention/idempotency policy.",
+            "Recoverable domain, clock and arithmetic failures are covered. There is no promise of recovery from a killed process, out-of-memory error or faulty external code."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Write a repeat-exit test after a different vehicle has taken the freed spot.",
+        "hint": "The old receipt must not release the new visit.",
+        "answer": "Close ticket A, admit B to the same spot, retry A’s exit and check B is still active. Compare the returned receipt to the original one."
+      }
+    },
+    "defend": {
+      "title": "Change and defend",
+      "sections": [
+        {
+          "title": "Change the priority without changing safety",
+          "paragraphs": [
+            "Run the supplied different-order test. Then propose a nearest-eligible policy and list the inputs it requires. Keep duplicate protection and the coordination boundary independent of ranking.",
+            "If prices can change mid-visit, decide whether entry locks the tariff or exit uses the current tariff. The current rate is fixed for the lifetime of a garage. Do not change old receipts when introducing a new rate."
+          ]
+        },
+        {
+          "title": "Defend failures and trade-offs",
+          "paragraphs": [
+            "Why retain a receipt after release? What happens when the clock moves backward? Could a slow outside payment call block every entrant? What is lost on restart?",
+            "A real external payment would need explicit pending/paid/failed states and its own idempotency/reconciliation design. Adding a network call inside this monitor is not a complete solution."
+          ]
+        },
+        {
+          "title": "Keep the earlier small example",
+          "paragraphs": [
+            "The foundation allocation sample is still available at /lld/cases/parking-lot/sample with its original draft identity and v1 download. This full case has its own notes. Reading or editing either does not mark the other complete."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Extend the model to two processes sharing a garage. Is synchronized enough?",
+        "hint": "Java monitors belong to objects inside one process.",
+        "answer": "No. Define durable shared ownership, atomic allocation in the chosen store, retry identities and recovery. That is a new system boundary, not a different collection class."
+      }
+    }
+  },
+  "review": [
+    "Correctness: one active ticket per vehicle/spot, safe release and repeatable receipt.",
+    "Requirements: define eligibility, configured order, units and exact tariff rounding.",
+    "Structure: one owner coordinates active/closed records and an injected clock.",
+    "Tests: last-spot race, repeat exit after reallocation, clock failure and overflow.",
+    "Extensibility: execute a different spot order and explain a rate-change policy.",
+    "Trade-offs: scanning and one monitor versus more indexing or distributed ownership.",
+    "Communication: distinguish a quoted receipt from a real payment."
+  ],
+  "sources": [
+    {
+      "label": "Java 21: threads, locks and happens-before",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "Java 21: exact arithmetic",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html#addExact(long,long)"
+    },
+    {
+      "label": "JUnit 5.11.4: assertions and test execution",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    },
+    {
+      "label": "Java 21: Clock dependency and testing",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Read contracts",
+      "to": "/lld/guides/contracts"
+    },
+    {
+      "label": "Read invariants",
+      "to": "/lld/guides/entities-values-invariants"
+    }
+  ]
+}

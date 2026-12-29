@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
+  // These public local-content checks do not exercise Google sign-in or remote decorative fonts.
+  await page.route((url) => ['fonts.googleapis.com', 'fonts.gstatic.com', 'accounts.google.com'].includes(url.hostname), route => route.abort());
   // Public reading must work even when the account API is unavailable.
-  await page.route('**/api/**', (route) =>
+  await page.route((url) => url.pathname.startsWith('/api/'), (route) =>
     route.fulfill({
       status: 401,
       headers: {
@@ -78,12 +80,12 @@ test('all six guides and module screens render without overflow at representativ
     ['/lld/guides/validation-errors', 768, 'light', null],
     ['/lld/guides/dependency-injection-testability', 1440, 'light', null],
     ['/lld/cases', 390, 'light', null],
-    ['/lld/cases/parking-lot', 1440, 'light', 'sample-desktop'],
+    ['/lld/cases/parking-lot/sample', 1440, 'light', 'sample-desktop'],
     ['/lld/practice', 390, 'dark', 'build-mobile'],
   ];
   for (const [path, width, theme, shot] of states) {
     await page.setViewportSize({ width, height: 940 });
-    await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
+    await page.addInitScript((value) => localStorage.setItem('prepstack-theme', value), theme);
     await page.goto(path);
     await expect(page.locator('.lld-module h1')).toBeVisible();
     await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
@@ -146,7 +148,7 @@ test('sample trace preserves refusal state and denied browser storage stays hone
       },
     });
   });
-  await page.goto('/lld/cases/parking-lot');
+  await page.goto('/lld/cases/parking-lot/sample');
   for (let index = 0; index < 3; index++)
     await page.getByRole('button', { name: 'Next operation' }).click();
   await expect(page.locator('.lld-trace-result')).toContainText('Available = 3 − 3 = 0');
@@ -170,4 +172,92 @@ test('sample trace preserves refusal state and denied browser storage stays hone
   expect(writes).toEqual([]);
   await page.reload();
   await expect(page.locator('.lld-draft textarea')).toHaveValue('');
+});
+
+test('remaining guides and every worked-case stage fit phone, tablet and desktop', async ({ page }) => {
+  test.setTimeout(120000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const guides = ['state-machines', 'solid', 'patterns-tradeoffs', 'concurrency', 'refactoring', 'interview-delivery'];
+  const cases = ['tic-tac-toe', 'parking-lot', 'splitwise', 'lru-cache'];
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 960 });
+    const theme = width === 768 ? 'dark' : 'light';
+    await page.addInitScript(value => localStorage.setItem('prepstack-theme', value), theme);
+    const paths = [
+      ...guides.map(slug => `/lld/guides/${slug}`),
+      ...cases.flatMap(slug => ['understand', 'model', 'implement', 'defend'].map(stage => `/lld/cases/${slug}?stage=${stage}`)),
+    ];
+    for (const path of paths) {
+      await page.goto(path);
+      await expect(page.locator('.lld-module h1')).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path).toBe(true);
+      if (path.includes('stage=implement')) {
+        const reference = page.locator('.lld-case-sections details').first();
+        await expect(reference).not.toHaveAttribute('open', '');
+        await reference.locator('summary').click();
+        await expect(reference.locator('pre')).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path).toBe(true);
+      }
+    }
+    await page.goto('/lld/cases/parking-lot?stage=model');
+    await expect(page.locator('.lld-stage-title')).toHaveText('Model allocation and closure');
+    await expect(page.locator('.lld-object-model')).toBeVisible();
+    await page.screenshot({ path: `../.tmp/lld6263-case-${width}.png`, fullPage: true });
+    await page.locator('.lld-object-model').screenshot({ path: `../.tmp/lld6263-model-${width}.png` });
+    if (width !== 768) {
+      await page.goto('/lld/guides/patterns-tradeoffs');
+      await expect(page.locator('.lld-lesson h1')).toHaveText('Which pattern earns its place here?');
+      await page.screenshot({ path: `../.tmp/lld6263-patterns-${width}.png`, fullPage: true });
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+test('case stage links preserve separate drafts, keyboard focus, Back and the original sample', async ({ page }) => {
+  const writes = [];
+  page.on('request', request => {
+    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method())) writes.push(request.url());
+  });
+  await page.goto('/lld/cases/parking-lot/sample');
+  await page.locator('.lld-draft textarea').fill('Original allocation notes');
+  await page.goto('/lld/cases/parking-lot');
+  const draft = page.locator('.lld-draft textarea');
+  await expect(draft).toHaveValue('');
+  await draft.fill('Full case: eligibility and exact tariff');
+  await page.getByRole('link', { name: 'Next: Model', exact: true }).click();
+  await expect(page.locator('.lld-stage-title')).toBeInViewport();
+  await expect(draft).toHaveValue('');
+  await draft.fill('One owner for active and closed tickets');
+  const stages = page.getByRole('navigation', { name: 'Case stages' });
+  await stages.getByRole('link', { name: 'Understand', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(draft).toHaveValue('Full case: eligibility and exact tariff');
+  await stages.getByRole('link', { name: 'Model', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/stage=model/);
+  await expect(page.locator('.lld-stage-title')).toBeFocused();
+  await expect(draft).toHaveValue('One owner for active and closed tickets');
+  await page.reload();
+  await expect(draft).toHaveValue('One owner for active and closed tickets');
+  await page.goBack();
+  await expect(draft).toHaveValue('Full case: eligibility and exact tariff');
+  await page.goto('/lld/cases/lru-cache?stage=model');
+  await expect(draft).toHaveValue('');
+  await page.goto('/lld/cases/parking-lot/sample');
+  await expect(draft).toHaveValue('Original allocation notes');
+  await page.goto('/lld/cases/parking-lot?stage=invalid');
+  await expect(page.locator('.lld-stage-title')).toHaveText('Understand one visit');
+  await expect(draft).toHaveValue('Full case: eligibility and exact tariff');
+  const download = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download tested design references (.zip)' }).click();
+  expect((await download).suggestedFilename()).toBe('prepstack-lld-design-v1.zip');
+  await page.goto('/lld/cases/toString');
+  await expect(page.locator('.lld-case')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('not found');
+  await page.goto('/lld/guides/constructor');
+  await expect(page.locator('.lld-lesson')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('not found');
+  expect(writes).toEqual([]);
 });

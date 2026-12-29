@@ -818,3 +818,132 @@
     transform: none;
   }
 }
+
+/* Worked cases extend the existing reader rather than introducing another workspace theme. */
+.lld-case,
+.lld-case-stage,
+.lld-case-sections > * {
+  min-width: 0;
+}
+.lld-case-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  margin: 24px 0 36px;
+}
+.lld-case-stages a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 12px;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+}
+.lld-case-stages a span {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.lld-case-stages a[aria-current='step'] {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 7%, transparent);
+}
+.lld-case-stages a:focus-visible,
+.lld-pattern-index a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+.lld-case-stage > h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  margin-bottom: 28px;
+  scroll-margin-top: 160px;
+}
+.lld-case-sections {
+  max-width: 850px;
+}
+.lld-case-stage[data-stage='model'] .lld-case-sections {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 0 48px;
+  align-items: start;
+}
+.lld-case-stage[data-stage='model'] .lld-case-sections > :first-child {
+  grid-row: span 3;
+}
+.lld-object-model {
+  margin: 26px 0;
+}
+.lld-class-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.lld-class-box {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--card);
+  overflow: hidden;
+}
+.lld-class-box h3 {
+  margin: 0;
+  padding: 12px;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--brand) 6%, transparent);
+}
+.lld-class-box ul {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  font: 0.76rem / 1.7 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.lld-class-box li {
+  margin-bottom: 6px;
+}
+.lld-object-model figcaption {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.lld-pattern-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.lld-pattern-index a {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--brand);
+}
+.lld-prose-section[id],
+.lld-depth[id] {
+  scroll-margin-top: 150px;
+}
+@media (max-width: 1000px) {
+  .lld-case-stage[data-stage='model'] .lld-case-sections {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  .lld-case-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 26px;
+  }
+  .lld-case-stages a {
+    min-height: 54px;
+    padding: 10px 8px;
+    font-size: 0.85rem;
+    gap: 8px;
+  }
+  .lld-class-boxes {
+    grid-template-columns: 1fr;
+  }
+  .lld-pattern-index {
+    grid-template-columns: 1fr;
+  }
+}

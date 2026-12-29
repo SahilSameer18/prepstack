@@ -1,0 +1,98 @@
+{
+  "id": "lld-guide-solid",
+  "slug": "solid",
+  "order": 8,
+  "version": 1,
+  "title": "SOLID",
+  "question": "How do we make a change without breaking everything?",
+  "intro": "SOLID is a set of design principles about responsibilities, contracts and dependencies. Use it to explain a real change; it is not a target number of classes or interfaces.",
+  "outcome": "Explain each principle with a concrete boundary and a counterexample.",
+  "prerequisite": {
+    "label": "Read contracts and responsibilities first if these ideas are new",
+    "to": "/lld/guides/contracts"
+  },
+  "sections": [
+    {
+      "title": "Single responsibility: one coherent reason to change",
+      "paragraphs": [
+        "A quote calculator decides a price. A receipt renderer decides how to display it. A repository decides how to save it. Those decisions can change for different reasons, so combining all three makes unrelated edits risky.",
+        "This does not mean every method needs a new class. Keep small behavior together when it changes for the same reason."
+      ]
+    },
+    {
+      "title": "Open/closed: identify the variation that actually exists",
+      "paragraphs": [
+        "Our quote flow multiplies unit price by quantity, then applies a discount policy. Supplying that policy lets the flow accept a new discount without adding another branch to its core arithmetic.",
+        "For two stable choices, a simple conditional can be clearer. Extract a boundary when variation or tests make it useful; do not predict every future promotion."
+      ],
+      "codeId": "quote-refactor"
+    },
+    {
+      "title": "Liskov substitution: preserve the promised behavior",
+      "paragraphs": [
+        "If a discount promises a result from zero through the subtotal, an implementation that returns a negative price breaks that promise even if its Java method signature matches. The caller checks the result at the boundary; contract tests exercise the supplied policies.",
+        "A subtype must not unexpectedly demand stronger inputs or provide weaker results than its declared contract. A read-only store that inherits a required writable operation and always throws is a warning that the shared abstraction may be wrong."
+      ]
+    },
+    {
+      "title": "Interface segregation: keep caller needs small",
+      "paragraphs": [
+        "A report reader should depend on read(), not on a large interface that also requires delete(), export() and administerUsers(). Smaller role-based interfaces let clients depend on the operations they use.",
+        "Do not split an interface only to make it shorter. Split when clients need different responsibilities or implementations cannot honor the combined contract."
+      ]
+    },
+    {
+      "title": "Dependency inversion: depend on the needed contract",
+      "paragraphs": [
+        "The quote flow accepts a discount function. It does not construct a particular promotion service. The clock examples similarly accept Clock instead of reading the system clock everywhere.",
+        "Dependency injection is how a caller supplies that dependency. Dependency inversion is the design choice about which contract the higher-level policy depends on. A framework is optional."
+      ]
+    },
+    {
+      "title": "Go deeper: composition still needs a contract",
+      "paragraphs": [
+        "Wrapping a badly specified dependency does not fix its meaning. State the units, failure behavior and ownership first. In the reference, prices are nonnegative integer minor units, multiplication detects overflow and policies must not increase the subtotal.",
+        "The before/after examples are tested on the same standard and student policies. A new policy is a feature; extracting a policy without changing those outcomes is refactoring."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "A class implements the interface but rejects an input the interface promises to accept. Is that enough to be substitutable?",
+    "answer": "No. Matching the signature is only part of the contract. Valid inputs, results, failures and observable effects matter too."
+  },
+  "guidedTask": {
+    "prompt": "An invoice class calculates totals and emails them. A new tax rule and a new email format arrive separately. What boundary would help?",
+    "hint": "Name the two independent reasons to change.",
+    "answer": "Separate calculation from delivery. Keep the calculation result as a value; give delivery an explicit input contract. Do not add a full plugin framework for one email sender."
+  },
+  "exercise": {
+    "prompt": "Design a price quote that supports a fixed discount and a student discount. State the shared contract, then explain when a conditional would be preferable.",
+    "check": [
+      "Use consistent money units.",
+      "Both policies preserve the result range.",
+      "Invalid policy output is rejected.",
+      "Test the same valid inputs against each policy.",
+      "Justify the extra abstraction with a concrete change."
+    ]
+  },
+  "followups": [
+    "Which dependency would you fake in a unit test?",
+    "What stronger precondition would break a subtype contract?",
+    "Which classes would you merge if the design became harder to read?"
+  ],
+  "sources": [
+    {
+      "label": "Robert C. Martin: SOLID relevance",
+      "url": "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html"
+    },
+    {
+      "label": "Liskov and Wing: behavioral subtyping (abstract/introduction)",
+      "url": "https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf"
+    },
+    {
+      "label": "Java 21: exact arithmetic",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html#addExact(long,long)"
+    }
+  ],
+  "download": "/lld/downloads/prepstack-lld-design-v1.zip"
+}

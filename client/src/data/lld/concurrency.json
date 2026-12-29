@@ -1,0 +1,132 @@
+{
+  "id": "lld-guide-concurrency",
+  "slug": "concurrency",
+  "order": 10,
+  "version": 1,
+  "title": "Concurrency",
+  "question": "What if two requests arrive together?",
+  "intro": "Concurrency means work can overlap. A race happens when the result depends on an unsafe ordering of shared operations. Trace that ordering before choosing a lock.",
+  "outcome": "Protect one compound rule with one coordination boundary and test a controlled conflict.",
+  "prerequisite": {
+    "label": "Read contracts and responsibilities first if these ideas are new",
+    "to": "/lld/guides/contracts"
+  },
+  "sections": [
+    {
+      "title": "Read the lost-update trace",
+      "paragraphs": [
+        "Assume a counter starts at 0. Both callers read 0. Each calculates 1 and writes it back. Two increments have produced 1 instead of 2. Each individual read or write can be visible without the whole read-change-write action being atomic."
+      ],
+      "table": {
+        "headers": [
+          "Step",
+          "Caller A",
+          "Caller B",
+          "Stored value"
+        ],
+        "rows": [
+          [
+            "1",
+            "Read 0",
+            "—",
+            "0"
+          ],
+          [
+            "2",
+            "—",
+            "Read 0",
+            "0"
+          ],
+          [
+            "3",
+            "Write 1",
+            "—",
+            "1"
+          ],
+          [
+            "4",
+            "—",
+            "Write 1",
+            "1; one increment was lost"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Protect the rule, not just one line",
+      "paragraphs": [
+        "Atomic means other participating operations cannot observe or interleave a partial change through the same coordination boundary. A synchronized method acquires the monitor of its object. All operations that access the protected state must follow the same rule.",
+        "The correct counter protects both increment and reading. A volatile field gives visibility/order guarantees for that field, but does not make observed + 1 a compound atomic operation."
+      ],
+      "codeId": "counter-safe"
+    },
+    {
+      "title": "A safe collection is not a complete transaction",
+      "paragraphs": [
+        "A ConcurrentHashMap safely supports its documented individual operations. It does not make check vehicle, find spot, issue ticket and occupy spot across several data structures into one allocation.",
+        "Our ParkingGarage holds one monitor across the full allocation and returns snapshots. This is easy to reason about for a small local model. A database or multiple processes needs a different coordination design."
+      ],
+      "codeId": "garage-enter"
+    },
+    {
+      "title": "Avoid holding locks across slow outside work",
+      "paragraphs": [
+        "An external network call while holding a lock can delay every other caller. Keep critical sections small, but do not move a required check outside the lock and accidentally reintroduce the race.",
+        "A safe redesign may reserve an intermediate state, do outside work, then complete or compensate. That adds failure states and belongs in an explicitly changed contract; it is not a free optimization."
+      ]
+    },
+    {
+      "title": "Go deeper: visibility, deadlock and snapshots",
+      "paragraphs": [
+        "Happens-before is the Java ordering relationship that makes earlier writes visible under defined synchronization rules. Releasing a monitor and later acquiring that same monitor is one such rule.",
+        "Deadlock can occur when A holds lock 1 and waits for lock 2 while B holds lock 2 and waits for lock 1. Prefer one lock for this small model; if multiple locks are necessary, define and follow a shared acquisition order. Do not claim fairness from synchronized.",
+        "Immutable values and copied snapshots reduce the state callers can change. They do not coordinate a larger mutation by themselves. Even an LRU get changes recency and must follow the cache lock."
+      ]
+    },
+    {
+      "title": "Make a conflict reproducible",
+      "paragraphs": [
+        "The deliberately unsafe counter uses a barrier so both callers read before either writes. It demonstrates a lost update without depending on lucky timing. The corrected counter and one-spot garage have bounded concurrent tests.",
+        "Futures and barriers have time limits so a broken test fails instead of waiting forever. A passing concurrency test checks selected executions; it is not proof of every possible interleaving. Thread.sleep is not a correctness mechanism."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "Would marking the free-spot count volatile make check-and-allocate safe?",
+    "answer": "No. Both callers could read the same free count. Protect the complete rule and every participating access, not only the visibility of one field."
+  },
+  "guidedTask": {
+    "prompt": "Two gates request one free spot. What outcomes are valid?",
+    "hint": "Count accepted tickets, not which gate wins.",
+    "answer": "Exactly one request is accepted and the other is refused. Either gate may win. Check one active ticket and one occupied spot; do not require scheduling fairness."
+  },
+  "exercise": {
+    "prompt": "Add an availability snapshot to the garage. Explain which lock it uses and why returning the internal collection would break the design.",
+    "check": [
+      "Snapshot reads participate in the same coordination boundary.",
+      "Callers cannot mutate allocation through the snapshot.",
+      "Two entrants cannot claim one spot.",
+      "Do not hold a lock while waiting at the test barrier."
+    ]
+  },
+  "followups": [
+    "Which operation is the linearization point in your local model?",
+    "Could two processes share this monitor?",
+    "Why does a cache get need coordination?"
+  ],
+  "sources": [
+    {
+      "label": "Java 21: threads, locks and happens-before",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "Java 21: ConcurrentHashMap guarantees",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html"
+    },
+    {
+      "label": "JUnit 5.11.4: assertions and test execution",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    }
+  ],
+  "download": "/lld/downloads/prepstack-lld-design-v1.zip"
+}

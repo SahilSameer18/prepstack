@@ -1,4 +1,5 @@
 import { guideBySlug } from '../src/data/lld/guides.js';
+import { caseBySlug } from '../src/data/lld/cases.js';
 // Runs after `vite build`. Turns the single app shell into real per-page HTML so search engines and social apps
 // (which often do NOT run JavaScript) get the right title, description, canonical URL, share image, structured data
 // and readable content for every page. Also writes sitemap.xml, robots.txt, app-shell.html and 404.html.
@@ -68,6 +69,14 @@ const extraFor = (page) => {
   if (parts[0] === 'lld' && parts[1] === 'guides' && parts.length === 3) {
     const guide = guideBySlug[parts[2]];
     if (guide) return { intro: [guide.intro, ...guide.sections.flatMap(section => section.paragraphs)], heading: 'In this guide', items: guide.sections.map(section => section.title) };
+  }
+  if (parts[0] === 'lld' && parts[1] === 'cases' && parts.length === 3) {
+    const item = caseBySlug[parts[2]];
+    if (item) return {
+      intro: Object.values(item.stages).flatMap(stage => stage.sections.flatMap(section => section.paragraphs)),
+      heading: 'Work through the case',
+      items: Object.values(item.stages).map(stage => stage.title),
+    };
   }
   if (parts[0] === 'notes' && parts.length === 3) {
     const body = BODY.notes[parts[1]]?.[parts[2]];

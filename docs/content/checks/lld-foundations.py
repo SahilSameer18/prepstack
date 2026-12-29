@@ -61,7 +61,8 @@ def main():
     assert [len(catalog[key]) for key in ['guides', 'cases', 'assignments']] == [12, 8, 10]
     identities = [item['id'] for group in ['guides', 'cases', 'assignments'] for item in catalog[group]]
     assert len(identities) == len(set(identities))
-    available = [item for item in catalog['guides'] if item['status'] == 'available']
+    # This immutable v1 archive covers only the original six guides; later batches have separate assets.
+    available = [item for item in catalog['guides'][:6] if item['status'] == 'available']
     assert len(available) == 6
     for item in available:
         guide = json.loads((DATA / (item['slug'] + '.json')).read_text(encoding='utf-8'))

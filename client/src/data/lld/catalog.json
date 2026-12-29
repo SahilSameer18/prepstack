@@ -55,7 +55,7 @@
       "title": "State machines",
       "summary": "Model valid states and transitions.",
       "order": 7,
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-guide-solid",
@@ -63,7 +63,7 @@
       "title": "SOLID",
       "summary": "Explain design principles through a real change.",
       "order": 8,
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-guide-patterns-tradeoffs",
@@ -71,7 +71,7 @@
       "title": "Design patterns & trade-offs",
       "summary": "Choose a pattern for a concrete variation.",
       "order": 9,
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-guide-concurrency",
@@ -79,7 +79,7 @@
       "title": "Concurrency",
       "summary": "Protect rules when operations overlap.",
       "order": 10,
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-guide-refactoring",
@@ -87,7 +87,7 @@
       "title": "Refactoring",
       "summary": "Improve structure without changing behavior.",
       "order": 11,
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-guide-interview-delivery",
@@ -95,7 +95,7 @@
       "title": "Interview delivery",
       "summary": "Clarify, design, implement, test and defend.",
       "order": 12,
-      "status": "planned"
+      "status": "available"
     }
   ],
   "cases": [
@@ -104,28 +104,28 @@
       "slug": "tic-tac-toe",
       "title": "Tic-Tac-Toe",
       "summary": "Turns, game rules and valid moves",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-case-parking-lot",
       "slug": "parking-lot",
       "title": "Parking Lot",
       "summary": "Allocation and invariants",
-      "status": "sample"
+      "status": "available"
     },
     {
       "id": "lld-case-splitwise",
       "slug": "splitwise",
       "title": "Splitwise",
       "summary": "Money and balances",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-case-lru-cache",
       "slug": "lru-cache",
       "title": "LRU Cache",
       "summary": "Eviction and data structures",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-case-logging",

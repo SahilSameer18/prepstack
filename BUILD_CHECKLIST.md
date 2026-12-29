@@ -2,6 +2,17 @@
 
 ## Current execution
 
+### Phase 6.2 and 6.3 — technically complete locally, 29 December 2026
+
+The owner explicitly requested both batches together. This supersedes the earlier stop-before-6.2 and regression-pause notes; later Phase 6 batches remain separate.
+
+- [x] Complete guides 7–12 with the eight contextual pattern references, normal paths, failures, alternatives and changed tasks.
+- [x] Complete Tic-Tac-Toe, Parking Lot, Splitwise and LRU with four freely browsable stages, diagrams/text equivalents, runnable Java, tests, alternatives and defense checks.
+- [x] Preserve original guide/case IDs, browser-only draft boundaries and the original foundation v1 archive. Put new Java in a separately versioned download; no backend, planner or Knowledge ingestion.
+- [x] Verify downloaded references, selected broken-behavior checks, affected client behavior, responsive/keyboard views and final build/lint/SEO. Record actual evidence and remaining review/publication limits; update existing docs last.
+
+**Result:** 12/12 guides, 4/8 full cases and 0/10 assignments. [Executed evidence](TESTING.md#phase-62-and-63-lld-guides-and-cases--29-december-2026). Next 6.4, not all of Phase 6 complete. Live publication, independent review and real learner/device validation remain distinct.
+
 ### Reported regression fixes — 29 December 2026
 
 - [x] Reproduce both red tests; trace `4e10eca` topic-link change and the DBMS indexing reading estimate (14 → 15 minutes). Preserve the historical roadmap baseline and pin reviewed source changes explicitly; update only the affected 12-week total (8,777 → 8,780, same 45 items left out).

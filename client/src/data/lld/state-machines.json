@@ -1,0 +1,114 @@
+{
+  "id": "lld-guide-state-machines",
+  "slug": "state-machines",
+  "order": 7,
+  "version": 1,
+  "title": "State machines",
+  "question": "Which actions are allowed now?",
+  "intro": "A state machine describes the current situation, the events it accepts and the next situation. Start with a small game, not a diagram full of unfamiliar symbols.",
+  "outcome": "Write a transition table and reject an invalid event without changing state.",
+  "prerequisite": {
+    "label": "Read contracts and responsibilities first if these ideas are new",
+    "to": "/lld/guides/contracts"
+  },
+  "sections": [
+    {
+      "title": "Start with one game",
+      "paragraphs": [
+        "In Tic-Tac-Toe, X plays first. A player chooses an empty cell. After a valid move the turn changes, unless somebody has won or the board is full. These rules connect state to behavior.",
+        "State means information needed to decide the next valid action. Here it includes the board, whose turn it is and whether the game has ended. Storing only PLAYING is not enough to check an occupied cell."
+      ]
+    },
+    {
+      "title": "Write the transition before the classes",
+      "paragraphs": [
+        "A guard is a condition that must be true before an action is accepted. For a move, the game must be playing, the caller must own the turn and the cell must be empty."
+      ],
+      "table": {
+        "headers": [
+          "Current situation",
+          "Event and guard",
+          "Next situation"
+        ],
+        "rows": [
+          [
+            "PLAYING, X turn",
+            "X chooses an empty cell; no winning line",
+            "O turn, or DRAW if the board is full"
+          ],
+          [
+            "PLAYING",
+            "A move completes a winning line",
+            "X_WON or O_WON"
+          ],
+          [
+            "PLAYING",
+            "Wrong turn, outside cell or occupied cell",
+            "Refuse; board and turn stay unchanged"
+          ],
+          [
+            "X_WON / O_WON / DRAW",
+            "Any move",
+            "Refuse; the game remains finished"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Check first; change state second",
+      "paragraphs": [
+        "The Java example checks the terminal state, turn, position and cell before writing a mark. Checking for a win comes before checking for a draw, because the last free cell may complete a winning line.",
+        "The default board is 3×3. The executed follow-up supports N×N for 2 ≤ N ≤ 20, with N marks in a full line. It does not silently implement arbitrary K-in-a-row."
+      ],
+      "codeId": "game-move"
+    },
+    {
+      "title": "Use an enum before reaching for State classes",
+      "paragraphs": [
+        "An enum names a fixed set of situations. An enum plus a transition method is often clearer for a small game. The State pattern moves state-specific behavior into separate objects; use it when the amount of distinct behavior justifies those objects.",
+        "Do not store three independent booleans such as won, drawn and playing without a rule that prevents contradictory combinations. One status enum makes those combinations harder to express."
+      ]
+    },
+    {
+      "title": "Go deeper: every mutation needs the same boundary",
+      "paragraphs": [
+        "Two simultaneous moves can both pass an unprotected turn check. The local reference synchronizes move and snapshots on the same game instance. That protects this in-memory object, not two servers or a saved game in a database.",
+        "Returning the actual board array would bypass the move rules. The reference returns immutable copies. Its tests also enumerate reachable 3×3 states against a separate eight-line winner check."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "A move fills the last cell and completes a row. Is the game a draw?",
+    "answer": "No. Check a winning line first. A full board is a draw only if neither player has won."
+  },
+  "guidedTask": {
+    "prompt": "An order is DRAFT. It may be sent or cancelled. What happens if cancel is called after send?",
+    "hint": "List the allowed transitions before deciding how many classes to use.",
+    "answer": "If SENT is terminal under the chosen contract, reject cancellation and keep SENT. If cancellation after sending is required, define a new workflow instead of silently accepting it."
+  },
+  "exercise": {
+    "prompt": "Add a replay action to a finished game. Decide whether it resets this game or creates a new game ID, then write the rules before coding.",
+    "check": [
+      "A finished board cannot receive ordinary moves.",
+      "Replay has an explicit identity/history policy.",
+      "Invalid requests leave board, turn and status unchanged.",
+      "Test a win on the final cell as well as a draw."
+    ]
+  },
+  "followups": [
+    "Which state is derived, and which state must be stored?",
+    "Could a caller change your board without move()?",
+    "What changes if two clients play at once?"
+  ],
+  "sources": [
+    {
+      "label": "Java 21: threads, locks and happens-before",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "JUnit 5.11.4: assertions and test execution",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    }
+  ],
+  "download": "/lld/downloads/prepstack-lld-design-v1.zip"
+}

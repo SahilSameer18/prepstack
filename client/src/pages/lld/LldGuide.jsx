@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
-import { ArrowLeft, ArrowRight, DownloadSimple } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 
 import { guideBySlug, guides } from '../../data/lld/guides';
 
@@ -8,70 +8,14 @@ import catalog from '../../data/lld/catalog.json' with { type: 'json' };
 
 import NotFound from '../NotFound';
 
-import LldCode from './LldCode';
+import LldSection from './LldSection';
+import LldDownload from './LldDownload';
 
 import LldDraft from './LldDraft';
 
 import ParkingTrace from './ParkingTrace';
 
 import SelectField from '../../components/ui/SelectField';
-
-function GuideSection({ section }) {
-  const body = (
-    <>
-      {section.paragraphs.map((text) => (
-        <p key={text}>{text}</p>
-      ))}
-
-      {section.bullets && (
-        <ul>
-          {section.bullets.map((text) => (
-            <li key={text}>{text}</li>
-          ))}
-        </ul>
-      )}
-
-      {section.table && (
-        <div className="lld-table-scroll" role="region" aria-label={section.title} tabIndex={0}>
-          <table>
-            <thead>
-              <tr>
-                {section.table.headers.map((text) => (
-                  <th key={text} scope="col">
-                    {text}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {section.table.rows.map((row, index) => (
-                <tr key={index}>
-                  {row.map((text, cell) => (
-                    <td key={cell}>{text}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {section.codeId && <LldCode id={section.codeId} />}
-    </>
-  );
-
-  return section.title.startsWith('Go deeper:') ? (
-    <details className="lld-depth">
-      <summary>{section.title}</summary>
-      {body}
-    </details>
-  ) : (
-    <section className="lld-prose-section">
-      <h2>{section.title}</h2>
-      {body}
-    </section>
-  );
-}
 
 function GuideBody({ guide }) {
   const navigate = useNavigate();
@@ -144,8 +88,16 @@ function GuideBody({ guide }) {
 
         {guide.slug === 'entities-values-invariants' && <ParkingTrace />}
 
+        {guide.sections.some((section) => section.id) && (
+          <nav className="lld-pattern-index" aria-label="Pattern references in this guide">
+            {guide.sections.filter((section) => section.id).map((section) => (
+              <a key={section.id} href={`#${section.id}`}>{section.title.split(' — ')[0]}</a>
+            ))}
+          </nav>
+        )}
+
         {guide.sections.map((section) => (
-          <GuideSection key={section.title} section={section} />
+          <LldSection key={section.title} section={section} />
         ))}
 
         <section className="lld-checkpoint">
@@ -156,6 +108,15 @@ function GuideBody({ guide }) {
             <p>{guide.checkpoint.answer}</p>
           </details>
         </section>
+
+        {guide.guidedTask && (
+          <section className="lld-checkpoint">
+            <p className="lld-eyebrow">Try with support</p>
+            <h2>{guide.guidedTask.prompt}</h2>
+            <details><summary>A small hint</summary><p>{guide.guidedTask.hint}</p></details>
+            <details><summary>Compare an answer</summary><p>{guide.guidedTask.answer}</p></details>
+          </section>
+        )}
 
         <LldDraft
           key={guide.id}
@@ -182,27 +143,7 @@ function GuideBody({ guide }) {
           </ul>
         </section>
 
-        <aside className="lld-download">
-          <DownloadSimple size={25} aria-hidden="true" />
-          <div>
-            <h2>Run the actual examples</h2>
-            <p>
-              Java 21, Maven Wrapper and focused JUnit tests. Runs on your computer; no code is sent
-              to PrepStack.
-            </p>
-            <a
-              className="lld-inline-link"
-              href="/lld/downloads/prepstack-lld-foundations-v1.zip"
-              download
-            >
-              Download tested foundation examples (.zip) <ArrowRight aria-hidden="true" />
-            </a>
-            <p className="lld-small">
-              Windows: .\mvnw.cmd test · macOS/Linux: sh mvnw test. First run needs internet for
-              build dependencies. See README for setup and limits.
-            </p>
-          </div>
-        </aside>
+        <LldDownload href={guide.download} />
 
         <details className="lld-sources">
           <summary>Sources & verification</summary>
@@ -235,9 +176,9 @@ function GuideBody({ guide }) {
 
           <Link
             className="lld-button"
-            to={next ? `/lld/guides/${next.slug}` : '/lld/cases/parking-lot'}
+            to={next ? `/lld/guides/${next.slug}` : '/lld/cases/tic-tac-toe'}
           >
-            Next: {next ? next.title : 'allocation example'} <ArrowRight aria-hidden="true" />
+            Next: {next ? next.title : 'Tic-Tac-Toe case'} <ArrowRight aria-hidden="true" />
           </Link>
         </nav>
       </article>
@@ -248,7 +189,7 @@ function GuideBody({ guide }) {
 export default function LldGuide() {
   const { slug } = useParams();
 
-  const guide = guideBySlug[slug];
+  const guide = Object.hasOwn(guideBySlug, slug) ? guideBySlug[slug] : null;
 
   return guide ? <GuideBody key={guide.id} guide={guide} /> : <NotFound />;
 }

@@ -1,0 +1,137 @@
+{
+  "id": "lld-guide-patterns-tradeoffs",
+  "slug": "patterns-tradeoffs",
+  "order": 9,
+  "version": 1,
+  "title": "Design patterns & trade-offs",
+  "question": "Which pattern earns its place here?",
+  "intro": "Name the changing requirement first. Choose a pattern only when it makes that requirement easier to implement, test and explain.",
+  "outcome": "Compare eight patterns with simpler alternatives, and explain when each adds unnecessary complexity.",
+  "prerequisite": {
+    "label": "Read contracts and responsibilities first if these ideas are new",
+    "to": "/lld/guides/contracts"
+  },
+  "sections": [
+    {
+      "title": "Start with the force, not the pattern name",
+      "paragraphs": [
+        "A pattern names a recurring design solution and its trade-offs. First describe the requirement that is changing. Then ask whether a simpler function, conditional or constructor already solves it.",
+        "These eight references are a focused set, not a claim that they are the most frequently asked. Every Java example is original and included in the design download. The examples are small demonstrations, not production frameworks."
+      ]
+    },
+    {
+      "title": "Strategy — choose an algorithm",
+      "paragraphs": [
+        "Need: use the same quote flow with different discount calculations. Supply a function that accepts a subtotal and returns a valid discounted total. PriceQuotes.STANDARD and STUDENT exercise the same contract.",
+        "Simpler alternative: a conditional for two stable choices. Failure: a strategy returning a negative total or mixing rupees with paise violates the shared contract. The boundary check rejects invalid output; it cannot prove every future strategy is correct."
+      ],
+      "id": "pattern-strategy",
+      "codeId": "quote-refactor"
+    },
+    {
+      "title": "Factory Method — let a subtype choose the product",
+      "paragraphs": [
+        "Need: keep a report workflow fixed while subclasses choose the formatter it uses. ReportJob.run() calls createFormatter(); UppercaseJob and PlainJob provide that creation hook.",
+        "A static function that switches on an input is a Simple Factory, not automatically GoF Factory Method. The download runs both approaches. Prefer a constructor or simple factory when you do not need subclass-controlled creation."
+      ],
+      "id": "pattern-factory",
+      "codeId": "pattern-factory"
+    },
+    {
+      "title": "Observer — notify interested listeners",
+      "paragraphs": [
+        "Need: announce an event without hardcoding every listener into its source. Our synchronous EventBus takes a recipient snapshot, calls each listener and returns any RuntimeExceptions after continuing delivery.",
+        "Simpler alternative: call one known collaborator directly. Failure: a listener may throw, unsubscribe or run slowly. Our snapshot means an unsubscribe affects later events, not the current recipient list. This bus has no threads, durable queue, retry or exactly-once guarantee."
+      ],
+      "id": "pattern-observer",
+      "codeId": "pattern-observer"
+    },
+    {
+      "title": "Decorator — wrap the same contract",
+      "paragraphs": [
+        "Need: combine optional label formatting without a subclass for every combination. Plain, Brackets and Uppercase all implement Label; wrappers delegate to an inner Label.",
+        "Simpler alternative: compose two string functions. Failure: decorators can change order-sensitive behavior or add surprising cost. Do not assume any two wrappers commute. Check the promised output for the specific order you use."
+      ],
+      "id": "pattern-decorator",
+      "codeId": "pattern-decorator"
+    },
+    {
+      "title": "Builder — construct a complete value",
+      "paragraphs": [
+        "Need: collect named options, validate required fields and publish an immutable Message. A builder may be incomplete; build() must not publish an invalid value.",
+        "Simpler alternative: a constructor or named factory for a small number of required values. Failure: exposing a mutable builder as the finished message lets later edits change already-issued work. Our built record remains unchanged when the builder is reused."
+      ],
+      "id": "pattern-builder",
+      "codeId": "pattern-builder"
+    },
+    {
+      "title": "State — move behavior with the current state",
+      "paragraphs": [
+        "Need: an order accepts send or cancel only while DRAFT. Our Phase objects return the next phase; terminal phases reject those actions. The state changes only after a transition succeeds.",
+        "Simpler alternative: the enum transition method from guide 7. Failure: two sources of state, such as an enum and a separate State object, can disagree. This small example uses only the State object and is single-threaded."
+      ],
+      "id": "pattern-state",
+      "codeId": "pattern-state"
+    },
+    {
+      "title": "Adapter — translate a mismatched interface",
+      "paragraphs": [
+        "Need: a legacy sensor reports millimetres while the caller needs centimetres. SensorAdapter converts the units and presents the method the caller expects.",
+        "Simpler alternative: one conversion function at the boundary. Failure: a wrapper with a compatible method name but the wrong units is still wrong. The test uses an assumed reading of 25 millimetres and checks 25 / 10.0 = 2.5 centimetres."
+      ],
+      "id": "pattern-adapter",
+      "codeId": "pattern-adapter"
+    },
+    {
+      "title": "Singleton — share one explicitly limited instance",
+      "paragraphs": [
+        "Need: occasionally an immutable process-local rules object has one shared identity. The enum example supplies a constant limit. It is not a global connection pool or a shared mutable registry.",
+        "Simpler alternative: construct once and pass the instance or an IntSupplier explicitly. One enum instance is local to its defining class loader, not one per distributed system. Safe enum initialization does not make arbitrary mutable fields thread-safe; read the concurrency guide before adding any."
+      ],
+      "id": "pattern-singleton",
+      "codeId": "pattern-singleton"
+    }
+  ],
+  "checkpoint": {
+    "question": "Is a static switch that creates a formatter the same as GoF Factory Method?",
+    "answer": "No. It may be a useful Simple Factory. Factory Method uses an overridable creation hook in a creator workflow."
+  },
+  "guidedTask": {
+    "prompt": "A price calculation needs two interchangeable discount rules. What would you try first?",
+    "hint": "Separate choosing the rule from computing a valid quote.",
+    "answer": "A function parameter or small Strategy contract is enough. If there are only two stable rules, a conditional may be clearer. Do not add Factory, Observer and Singleton just to name more patterns."
+  },
+  "exercise": {
+    "prompt": "Choose one case and propose one pattern plus a simpler alternative. Explain the actual change, failure behavior and a test that distinguishes the choices.",
+    "check": [
+      "Start from a requirement.",
+      "Keep both alternatives valid under the same stated contract.",
+      "Name one cost the pattern adds.",
+      "Explain why another pattern is unnecessary here."
+    ]
+  },
+  "followups": [
+    "Which part changes independently?",
+    "Who owns and constructs this dependency?",
+    "Can the client observe a contract change after adding a wrapper?"
+  ],
+  "sources": [
+    {
+      "label": "Refactoring.Guru: pattern intents (explanatory reference)",
+      "url": "https://refactoring.guru/design-patterns/catalog"
+    },
+    {
+      "label": "Factory Method and its creation hook",
+      "url": "https://refactoring.guru/design-patterns/factory-method"
+    },
+    {
+      "label": "Java 21: threads, locks and happens-before",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "JUnit 5.11.4: assertions and test execution",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    }
+  ],
+  "download": "/lld/downloads/prepstack-lld-design-v1.zip"
+}

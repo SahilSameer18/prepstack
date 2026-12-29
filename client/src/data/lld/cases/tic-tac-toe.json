@@ -1,0 +1,290 @@
+{
+  "id": "lld-case-tic-tac-toe",
+  "slug": "tic-tac-toe",
+  "version": 1,
+  "title": "Tic-Tac-Toe",
+  "intro": "Two players, one board. Make every move valid, keep turns consistent and stop when the game ends.",
+  "download": "/lld/downloads/prepstack-lld-design-v1.zip",
+  "stages": {
+    "understand": {
+      "title": "Understand the game",
+      "sections": [
+        {
+          "title": "The smallest useful game",
+          "paragraphs": [
+            "Build a local game for two human players, X and O. X goes first. The normal board is 3×3; a player wins by filling a complete row, column or diagonal. If all cells are filled with no winner, the game is a draw.",
+            "This is a model and Java library, not a browser game or opponent. Exclude login, networking, AI moves, undo and persistent match history. Opening this worked case does not prove an independent attempt."
+          ]
+        },
+        {
+          "title": "Contract and refusals",
+          "paragraphs": [
+            "move(player, row, column) accepts one mark only while PLAYING, only for the current player and only at a valid empty cell. It returns the new status. Wrong turn or a finished game throws IllegalStateException; an invalid/occupied coordinate throws IllegalArgumentException. A null player is rejected.",
+            "Any rejection leaves board, turn and status unchanged. board() returns immutable row and board snapshots. After a terminal move, turn() identifies the last player; it is not a playable next turn."
+          ]
+        },
+        {
+          "title": "Follow one assumed game",
+          "paragraphs": [
+            "Coordinates below start at zero. There is no random input or measured user behavior in this example."
+          ],
+          "table": {
+            "headers": [
+              "Move",
+              "Action",
+              "Result"
+            ],
+            "rows": [
+              [
+                "1",
+                "X → (0,0)",
+                "PLAYING; O next"
+              ],
+              [
+                "2",
+                "O → (1,0)",
+                "PLAYING; X next"
+              ],
+              [
+                "3",
+                "X → (0,1)",
+                "PLAYING; O next"
+              ],
+              [
+                "4",
+                "O → (1,1)",
+                "PLAYING; X next"
+              ],
+              [
+                "5",
+                "X → (0,2)",
+                "X_WON; row 0 is X X X"
+              ],
+              [
+                "6",
+                "Any further move",
+                "Rejected; the board remains unchanged"
+              ]
+            ]
+          }
+        }
+      ],
+      "task": {
+        "prompt": "Write the result of O trying to move first.",
+        "hint": "Check whose turn the game starts with.",
+        "answer": "Reject the move with no board change. X still owns the first turn."
+      }
+    },
+    "model": {
+      "title": "Model the rule",
+      "sections": [
+        {
+          "title": "One owner for a compound move",
+          "paragraphs": [
+            "TicTacToe owns the board, turn, move count and status. Mark and Status are enums, not independently editable flags. Board data stays private so callers cannot bypass move()."
+          ],
+          "diagram": {
+            "nodes": [
+              {
+                "name": "TicTacToe",
+                "members": [
+                  "board: Mark[][]",
+                  "turn: Mark",
+                  "status: Status",
+                  "move(player,row,column): Status",
+                  "board(): immutable snapshot"
+                ]
+              },
+              {
+                "name": "Mark",
+                "members": [
+                  "EMPTY",
+                  "X",
+                  "O"
+                ]
+              },
+              {
+                "name": "Status",
+                "members": [
+                  "PLAYING",
+                  "X_WON / O_WON",
+                  "DRAW"
+                ]
+              }
+            ],
+            "relationships": [
+              "TicTacToe owns one board containing N×N Mark values.",
+              "TicTacToe holds one current Status and one turn; callers observe copies, not mutable cells."
+            ]
+          }
+        },
+        {
+          "title": "Important invariant",
+          "paragraphs": [
+            "Each accepted move occupies exactly one previously empty cell. Turns alternate only after an accepted nonterminal move. A terminal board never changes through move().",
+            "Validate the entire request before writing a mark. After writing, check for a win before checking whether the board is full."
+          ]
+        },
+        {
+          "title": "Class interaction: one move",
+          "paragraphs": [
+            "Caller → move(X,0,2) → validate game/turn/cell → write X → scan winning lines → set X_WON → return status. No player object reaches inside the board.",
+            "The implementation scans the changed row, changed column and both diagonals. This costs O(N) per move. The copied board snapshot costs O(N²), separately from a move."
+          ],
+          "flow": {
+            "kind": "flow",
+            "caption": "Hit path: validate before changing the game",
+            "steps": [
+              {
+                "label": "Validate move"
+              },
+              {
+                "label": "Place mark"
+              },
+              {
+                "label": "Check win/draw"
+              },
+              {
+                "label": "Return status"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Alternative worth considering",
+          "paragraphs": [
+            "For a fixed tiny game, a full-board winner scan is simpler to check and is used as an independent test oracle. For large boards, per-line counters can make each win check constant-time but need additional consistency rules and careful player bookkeeping.",
+            "Do not claim the counter alternative has been implemented here. The executed extension is configurable N×N with N-in-a-row; the independent test oracle uses eight explicit lines for 3×3."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Which information belongs to the game rather than to the caller?",
+        "hint": "Look for values that must change together.",
+        "answer": "Board, current turn, move count and status must have a common owner. A caller supplies an intended move, not a new arbitrary board."
+      }
+    },
+    "implement": {
+      "title": "Implement and test",
+      "sections": [
+        {
+          "title": "The actual move method",
+          "paragraphs": [
+            "Try the thin path before reading the reference. The download contains the complete source, imports and tests. Java examples run on your computer; nothing is submitted to PrepStack."
+          ],
+          "codeId": "game-move",
+          "reference": true
+        },
+        {
+          "title": "Tests that protect the contract",
+          "paragraphs": [
+            "TicTacToeTest exercises ordinary paths and compares reachable 3×3 positions against an independently written full-board winning-line check."
+          ],
+          "table": {
+            "headers": [
+              "Case",
+              "Check"
+            ],
+            "rows": [
+              [
+                "Normal / win",
+                "A complete row, column or diagonal has the correct winner"
+              ],
+              [
+                "Draw",
+                "A full board with no line is DRAW"
+              ],
+              [
+                "Wrong / occupied / outside move",
+                "An exception; the turn and board do not change"
+              ],
+              [
+                "Terminal state",
+                "Further moves are rejected"
+              ],
+              [
+                "Snapshot",
+                "Editing a returned row is refused"
+              ],
+              [
+                "Changed board size",
+                "2×2 needs two marks in a line; sizes outside 2–20 are rejected"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Concurrency scope",
+          "paragraphs": [
+            "move(), board(), turn() and status() use the same game monitor. Two callers cannot interleave two partial moves through these methods. There is no distributed game coordination or fairness guarantee.",
+            "Board size is bounded at 20 for this educational implementation. A new board replaces an old game; there is no replay method that silently clears someone’s history."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Without opening the reference, write a test for a win on the last free cell.",
+        "hint": "A last-cell win must be checked before draw.",
+        "answer": "Build a legal sequence whose final move both fills the board and completes a line; assert a winner, not DRAW, then assert another move is refused."
+      }
+    },
+    "defend": {
+      "title": "Change and defend",
+      "sections": [
+        {
+          "title": "Changed requirement: N×N",
+          "paragraphs": [
+            "The constructor accepts N from 2 through 20. The win rule is N consecutive cells forming a full row, column or diagonal. The default remains 3. The tests execute the 2×2 variant and validate the bounds.",
+            "Arbitrary K-in-a-row, rectangular boards and AI opponents are separate changes. Explain which loop, bounds and tests would change before adding them."
+          ]
+        },
+        {
+          "title": "Be ready for the follow-ups",
+          "paragraphs": [
+            "Why is EMPTY not a playable mark? Why check win before draw? Can a snapshot become stale? What state would you persist to resume a match?",
+            "A copied snapshot may be older than a later move; that is acceptable as an observation of one completed operation. It does not reserve a turn. Saving/resuming requires a version and consistency policy not present in this local library."
+          ]
+        },
+        {
+          "title": "Self-review evidence",
+          "paragraphs": [
+            "Show one legal trace, one rejected move with unchanged state, a terminal-state test and a working changed-size test. Explain the enum alternative before choosing State classes. Independent content and learner review remain separate from these checks."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Change the win rule to K-in-a-row. What would you clarify before coding?",
+        "hint": "N and K no longer mean the same thing.",
+        "answer": "Define board shape, bounds on K, horizontal/vertical/diagonal segments, whether longer runs count and how to detect a line through the last move. Existing full-line tests alone are insufficient."
+      }
+    }
+  },
+  "review": [
+    "Correctness: preserve valid turns, empty-cell placement and terminal states.",
+    "Requirements: distinguish the default 3×3 rules from N×N and excluded K-in-a-row.",
+    "Structure: one owner protects board, turn and status.",
+    "Tests: normal, draw, final-cell win, invalid move and immutable snapshot.",
+    "Extensibility: show a working changed-size example.",
+    "Trade-offs: explain row/column scanning versus counters.",
+    "Communication: walk through the five-move trace without relying on class names."
+  ],
+  "sources": [
+    {
+      "label": "Java 21: threads, locks and happens-before",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "JUnit 5.11.4: assertions and test execution",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Read contracts",
+      "to": "/lld/guides/contracts"
+    },
+    {
+      "label": "Read invariants",
+      "to": "/lld/guides/entities-values-invariants"
+    }
+  ]
+}

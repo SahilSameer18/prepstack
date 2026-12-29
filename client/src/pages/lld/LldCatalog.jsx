@@ -14,7 +14,7 @@ const COPY = {
   cases: {
     title: 'Design real systems.',
     intro:
-      'Follow a problem from its rules to a model, working code and trade-offs. The short Parking Lot allocation example is available now; the full case studies are coming soon.',
+      'Follow a problem from its rules to a model, tested Java and trade-offs. Start with Tic-Tac-Toe, or choose a case you want to understand.',
     label: 'Find a case',
   },
   assignments: {
@@ -49,6 +49,10 @@ export default function LldCatalog({ kind }) {
             <Link className="lld-button" to="/lld/guides/requirements">
               Start with Requirements <ArrowRight aria-hidden="true" />
             </Link>
+          ) : kind === 'cases' ? (
+            <Link className="lld-button" to="/lld/cases/tic-tac-toe">
+              Start with Tic-Tac-Toe <ArrowRight aria-hidden="true" />
+            </Link>
           ) : (
             <Link className="lld-button lld-secondary" to="/lld/guides">
               Explore the available guides <ArrowRight aria-hidden="true" />
@@ -75,9 +79,9 @@ export default function LldCatalog({ kind }) {
       <p className="lld-small" role="status">
         {rows.length} {kind === 'assignments' ? 'assignments' : kind} ·{' '}
         {kind === 'guides'
-          ? '6 guides available now'
+          ? `${catalog.guides.filter((item) => item.status === 'available').length} guides available now`
           : kind === 'cases'
-            ? '1 short teaching example available'
+            ? `${catalog.cases.filter((item) => item.status === 'available').length} worked cases available now`
             : 'Full assignments coming soon'}
       </p>
       {rows.length === 0 && (
@@ -95,8 +99,8 @@ export default function LldCatalog({ kind }) {
           const to =
             kind === 'guides' && item.status === 'available'
               ? `/lld/guides/${item.slug}`
-              : kind === 'cases' && item.status === 'sample'
-                ? '/lld/cases/parking-lot'
+              : kind === 'cases' && item.status === 'available'
+                ? `/lld/cases/${item.slug}`
                 : null;
           const body = (
             <>
@@ -111,7 +115,7 @@ export default function LldCatalog({ kind }) {
                 ) : index === 0 ? (
                   'Start here'
                 ) : (
-                  <ArrowRight aria-label="Open guide" />
+                  <ArrowRight aria-label={kind === 'cases' ? 'Open case' : 'Open guide'} />
                 )}
               </span>
             </>
@@ -139,7 +143,7 @@ export default function LldCatalog({ kind }) {
         <aside className="lld-callout">
           <h2>Want to write code now?</h2>
           <p>
-            The foundation download contains the exact examples used in the six guides, with
+            The original foundation download contains the exact examples used in guides 1–6, with
             executable tests and setup instructions. It is a teaching project, separate from these
             future assignments.
           </p>

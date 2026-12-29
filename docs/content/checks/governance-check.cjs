@@ -19,6 +19,25 @@ const oneOf = (value, allowed, label) => assert.ok(allowed.includes(value), `Inv
 const byId = items => new Map(items.map(item => [item.id, item]));
 
 assert.equal(register.schemaVersion, 1, 'Unsupported register version');
+if (register.lldDesignImplementation) {
+  const batch = register.lldDesignImplementation;
+  assert.equal(batch.phase, '6.2–6.3');
+  assert.equal(batch.independentReview, 'pending');
+  assert.equal(batch.learnerValidation, 'pending');
+  exists(batch.sources);
+  for (const file of batch.checks) exists(file.split('#')[0]);
+  for (const [file, expected] of Object.entries(batch.contentSha256)) {
+    assert.equal(hash(read(file).toString('utf8').replace(/\r\n/g, '\n')), expected, `Stale LLD content evidence: ${file}`);
+  }
+  const assets = JSON.parse(read('docs/content/checks/lld-design-output.json'));
+  const executed = JSON.parse(read('docs/content/checks/lld-design-java-output.json'));
+  const archive = hash(read('client/public/lld/downloads/prepstack-lld-design-v1.zip'));
+  assert.equal(archive, assets.downloadSha256);
+  assert.equal(archive, executed.downloadSha256);
+  assert.equal(executed.baseline.failures + executed.baseline.errors + executed.baseline.skipped, 0);
+  assert.equal(executed.mutations.length, 6);
+  assert.ok(executed.mutations.every(item => item.killed && item.assertionFailures > 0));
+}
 // Development guides are tracked separately from the released Notes inventory.
 // A source edit invalidates the recorded self-check; it never grants release.
 if (register.dsaThinkingPreparation) {

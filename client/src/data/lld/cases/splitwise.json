@@ -1,0 +1,317 @@
+{
+  "id": "lld-case-splitwise",
+  "slug": "splitwise",
+  "version": 1,
+  "title": "Splitwise-style expense sharing",
+  "intro": "Record who paid, preserve every minor unit and settle a direct debt without creating or losing money.",
+  "download": "/lld/downloads/prepstack-lld-design-v1.zip",
+  "stages": {
+    "understand": {
+      "title": "Understand the money contract",
+      "sections": [
+        {
+          "title": "Keep one currency and one meaning",
+          "paragraphs": [
+            "Build an original educational expense book for a fixed nonempty group. Choose one three-letter uppercase currency label at construction. All amounts are positive integer minor units; for assumed INR examples, 100 paise is ₹1. The label is not a currency-conversion service.",
+            "The payer must be a registered member and may pay on behalf of other members. Shares may include the payer but need not. The share map must be nonempty, use only members, contain nonnegative values and sum exactly to the positive total."
+          ]
+        },
+        {
+          "title": "What an expense and settlement mean",
+          "paragraphs": [
+            "recordExpense(id, payer, total, shares) adds what each other participant owes the payer. A payer’s own share creates no debt to themself. Opposite debts between the same pair cancel. Operation IDs are unique across expenses and settlements; a duplicate is rejected without change.",
+            "settle(id, debtor, creditor, amount) reduces an existing direct debt between those two members. Reject self-payment, wrong direction and overpayment. This records an assumed settlement; it does not move real money."
+          ]
+        },
+        {
+          "title": "Equal does not mean losing the remainder",
+          "paragraphs": [
+            "Assume a tiny 100-paise expense split among A, B and C. Base share is 100 / 3 = 33, with remainder 1. Give the extra paise to the first sorted member ID: A=34, B=33, C=33.",
+            "This deterministic tie rule is an explicit teaching policy. It is not a claim about the real Splitwise product. Exclude multiple currencies, receipt uploads, balances imported from a bank, expense edits/deletes and minimum-transfer debt simplification."
+          ]
+        },
+        {
+          "title": "Trace the net balances",
+          "paragraphs": [
+            "A positive net balance means the member should receive money; a negative value means they owe money. Net balances summarize the direct ledger; they do not authorize every possible pairwise payment."
+          ],
+          "table": {
+            "headers": [
+              "Action",
+              "A",
+              "B",
+              "C",
+              "Sum"
+            ],
+            "rows": [
+              [
+                "Start",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "A pays 100; shares 34/33/33",
+                "+66",
+                "−33",
+                "−33",
+                "0"
+              ],
+              [
+                "B settles 13 to A",
+                "+53",
+                "−20",
+                "−33",
+                "0"
+              ]
+            ]
+          }
+        }
+      ],
+      "task": {
+        "prompt": "Why is B allowed to pay A but not C in the example?",
+        "hint": "Look at the direct debt that was recorded.",
+        "answer": "B owes A. C does not become B’s creditor merely because C also has a negative or positive net balance in some other example. Net summaries and pairwise obligations are different contracts."
+      }
+    },
+    "model": {
+      "title": "Model a conserved ledger",
+      "sections": [
+        {
+          "title": "Store one amount per unordered pair",
+          "paragraphs": [
+            "ExpenseBook stores a canonical Pair(low, high), sorted by member ID. A positive signed value means high owes low; a negative value means low owes high. Zero pairs are removed. This keeps one source of truth instead of separate totals that can drift."
+          ],
+          "diagram": {
+            "nodes": [
+              {
+                "name": "ExpenseBook",
+                "members": [
+                  "members: fixed IDs",
+                  "currency: one label",
+                  "debts: Map<Pair,long>",
+                  "operationIds: Set<String>",
+                  "recordExpense / settle"
+                ]
+              },
+              {
+                "name": "Pair",
+                "members": [
+                  "low: member ID",
+                  "high: member ID",
+                  "signed amount stored in ledger"
+                ]
+              },
+              {
+                "name": "Shares",
+                "members": [
+                  "participant → minor units",
+                  "sum(shares) = total"
+                ]
+              },
+              {
+                "name": "Balance snapshot",
+                "members": [
+                  "member → signed net",
+                  "derived from direct pairs"
+                ]
+              }
+            ],
+            "relationships": [
+              "ExpenseBook owns many pair entries; each pair identifies exactly two registered members.",
+              "An expense supplies one payer and a map of shares; the book derives pair changes.",
+              "Net balances are derived snapshots, not a second independently edited ledger."
+            ]
+          }
+        },
+        {
+          "title": "Validate, calculate, then publish",
+          "paragraphs": [
+            "Validate the full share map and its sum. Apply deltas to a temporary map. Check pair magnitudes and final member balances fit signed long. Only then replace the published map and record the operation ID.",
+            "BigInteger is used to total member balances before converting them back to long. That avoids dependence on iteration order when positive and negative debts cancel. A failed operation does not consume its ID."
+          ]
+        },
+        {
+          "title": "Invariants worth explaining",
+          "paragraphs": [
+            "Shares conserve the expense total. Every pair contributes equal-and-opposite member balances, so the mathematical net sum is zero. No accepted settlement exceeds the recorded direct debt. Operation IDs cannot be reused in this book.",
+            "The implementation bounds each direct debt magnitude and each final member balance to Long.MAX_VALUE; unrepresentable changes are rejected. Synchronization coordinates one book instance. There is no durable transaction log or cleanup policy for unbounded operation history."
+          ],
+          "flow": {
+            "kind": "flow",
+            "caption": "Posting an expense is one staged change",
+            "steps": [
+              {
+                "label": "Validate shares"
+              },
+              {
+                "label": "Stage pair changes"
+              },
+              {
+                "label": "Check balances"
+              },
+              {
+                "label": "Publish ledger"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Interaction for one expense",
+          "paragraphs": [
+            "Caller → validate IDs and exact shares → stage each non-payer debt → calculate final net balances → publish immutable ledger → remember operation ID. No earlier participant is left charged when a later validation fails."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Why not update member A before checking member C’s share?",
+        "hint": "An error late in the request must not leave an early edit behind.",
+        "answer": "Validate the whole request and stage every change first. Publish once. Rollback by hand is harder to keep correct when overflow and new fields are added."
+      }
+    },
+    "implement": {
+      "title": "Implement and test",
+      "sections": [
+        {
+          "title": "Record exact shares atomically",
+          "paragraphs": [
+            "Read the full ExpenseBook source for the signed-pair representation and settlement method. No floating-point value represents money in the reference."
+          ],
+          "codeId": "expense-record",
+          "reference": true
+        },
+        {
+          "title": "The executed equal-split policy",
+          "paragraphs": [
+            "Sorted member IDs break ties consistently, regardless of input order. If the total is smaller than the participant count, some shares are zero, which is allowed."
+          ],
+          "codeId": "expense-equal",
+          "reference": true
+        },
+        {
+          "title": "Mandatory behavior checks",
+          "paragraphs": [
+            "ExpenseBookTest exercises rejections, conserved sums and the proportional follow-up. Keep arithmetic assertions as exact integers."
+          ],
+          "table": {
+            "headers": [
+              "Scenario",
+              "Expected outcome"
+            ],
+            "rows": [
+              [
+                "100 split by three",
+                "34 + 33 + 33 = 100"
+              ],
+              [
+                "Invalid member / negative share / wrong sum",
+                "Reject without changing any balance"
+              ],
+              [
+                "Duplicate operation ID",
+                "Reject; do not post twice"
+              ],
+              [
+                "Overpayment / wrong direction",
+                "Reject without change"
+              ],
+              [
+                "Long overflow",
+                "Reject; preserve the old ledger and reusable failed ID"
+              ],
+              [
+                "Weighted follow-up",
+                "Exact total; deterministic remainder order"
+              ],
+              [
+                "Snapshot",
+                "Caller cannot edit balances through the returned map"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Costs and persistence boundary",
+          "paragraphs": [
+            "Posting copies the current pair ledger and derives member balances. For P stored pairs, M members and K shares, the work is O(P + M + K), not a constant-time database transaction. Equal splitting sorts K participants in O(K log K).",
+            "The in-memory staging approach is deliberately simple. A durable version needs transaction boundaries, unique operation constraints and an explicit correction/audit policy. A local synchronized method does not survive a crash."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "An overflow happens after computing several staged pair updates. What must the caller observe?",
+        "hint": "The published map has not been replaced yet.",
+        "answer": "The original balances remain unchanged, and the failed operation ID can be used by a later corrected request. Test both behaviors, not only the exception."
+      }
+    },
+    "defend": {
+      "title": "Change and defend",
+      "sections": [
+        {
+          "title": "Executed follow-up: weighted shares",
+          "paragraphs": [
+            "weightedSplit accepts positive integer weights. It computes exact fractions with BigInteger, takes each floor, then gives leftover minor units to larger fractional remainders; ties use sorted member ID. No double rounding is involved.",
+            "For assumed total 100 and weights A=2, B=3, C=7, the exact floors are 16, 25 and 58, leaving 1. A has the largest remainder, so the result is 17, 25 and 58. Percentages can be represented as integer weights only after defining their input precision and sum policy."
+          ]
+        },
+        {
+          "title": "A different ledger is a different promise",
+          "paragraphs": [
+            "A net-only settlement optimizer can suggest fewer payments, but may replace original pairwise obligations. That requires a separate consent and simplification policy. The reference deliberately refuses payment to someone who is not the direct creditor.",
+            "Do not claim a minimum number of transfers, real payment confirmation, multi-currency correctness or expense-edit support from these tests."
+          ]
+        },
+        {
+          "title": "Discuss corrections rather than overwriting history",
+          "paragraphs": [
+            "How would you cancel an old expense? How would a retry be distinguished from a different request using the same ID? What happens after restart?",
+            "The current contract rejects all duplicate IDs. A production retry API could save a request fingerprint and replay an identical response. That is a new durable contract; the local ID set is not enough."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Add unequal percentage shares. What must be decided before changing the parser?",
+        "hint": "Inputs, precision and leftover units are business rules.",
+        "answer": "Define accepted precision, whether percentages must sum to 100, how fractions are represented, who gets residual units and how ties break. Reuse exact allocation only after those rules are explicit."
+      }
+    }
+  },
+  "review": [
+    "Correctness: conserve shares, pair debts and zero-sum net balances.",
+    "Requirements: one currency, minor units, rounding and direct-settlement policy.",
+    "Structure: one pair ledger with derived snapshots and staged commits.",
+    "Tests: wrong sums, duplicate IDs, overpayment and atomic overflow failure.",
+    "Extensibility: execute and explain weighted splitting and its tie rule.",
+    "Trade-offs: pairwise obligations versus net-only simplification.",
+    "Communication: explain 100 → 34/33/33 and partial settlement without vague financial claims."
+  ],
+  "sources": [
+    {
+      "label": "Java 21: exact arithmetic",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html#addExact(long,long)"
+    },
+    {
+      "label": "Java 21: threads, locks and happens-before",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "JUnit 5.11.4: assertions and test execution",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    },
+    {
+      "label": "Java 21: BigInteger exact arithmetic",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Read contracts",
+      "to": "/lld/guides/contracts"
+    },
+    {
+      "label": "Read invariants",
+      "to": "/lld/guides/entities-values-invariants"
+    }
+  ]
+}

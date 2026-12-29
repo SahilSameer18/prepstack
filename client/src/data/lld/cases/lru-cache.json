@@ -1,0 +1,323 @@
+{
+  "id": "lld-case-lru-cache",
+  "slug": "lru-cache",
+  "version": 1,
+  "title": "LRU Cache",
+  "intro": "Find an entry quickly, promote every hit and remove the least recently used entry when capacity is full.",
+  "download": "/lld/downloads/prepstack-lld-design-v1.zip",
+  "stages": {
+    "understand": {
+      "title": "Understand recency",
+      "sections": [
+        {
+          "title": "Write the exact cache contract",
+          "paragraphs": [
+            "A cache stores up to capacity key/value pairs. get(key) returns Optional.empty() on a miss; a hit returns its value and makes that key most recent. put inserts or replaces a value and makes that key most recent. A full insertion evicts the least recent key.",
+            "Capacity is a nonnegative entry count, not a memory-byte limit. Zero capacity accepts valid puts but retains nothing. Negative capacity is rejected. Null keys and values are rejected. Keys must keep stable equality and hash codes while stored."
+          ]
+        },
+        {
+          "title": "Use a trace before a linked list",
+          "paragraphs": [
+            "Assume capacity 2. Order below is least recent → most recent. A miss does not change order. Updating an existing key counts as an access."
+          ],
+          "table": {
+            "headers": [
+              "Operation",
+              "Returned value",
+              "Order"
+            ],
+            "rows": [
+              [
+                "put(A,1)",
+                "—",
+                "A"
+              ],
+              [
+                "put(B,2)",
+                "—",
+                "A → B"
+              ],
+              [
+                "get(A)",
+                "1",
+                "B → A"
+              ],
+              [
+                "put(C,3)",
+                "—",
+                "A → C; B evicted"
+              ],
+              [
+                "get(B)",
+                "empty",
+                "A → C"
+              ],
+              [
+                "put(A,4)",
+                "—",
+                "C → A"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "What is outside scope?",
+          "paragraphs": [
+            "Exclude TTL expiry, loading from a backend, disk persistence, distributed caches and memory-byte accounting. These add different eviction, failure and concurrency rules. This case is an in-memory Java data structure.",
+            "An Optional avoids using −1 as a miss when −1 could itself be a valid value. leastToMostRecent() returns an immutable inspection snapshot, not a live view into the list."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Does get(A) leave the cache unchanged?",
+        "hint": "It may return a value without adding a key, but recency is state.",
+        "answer": "A hit moves A to the most-recent position. A miss leaves order unchanged. This is why reads need the same synchronization as writes in a concurrent wrapper."
+      }
+    },
+    "model": {
+      "title": "Model lookup and order",
+      "sections": [
+        {
+          "title": "Two structures, one logical entry",
+          "paragraphs": [
+            "A hash map finds the Node for a key. A doubly linked list connects nodes from least to most recent. The map and list refer to the same Node objects, not separate independently edited copies."
+          ],
+          "diagram": {
+            "nodes": [
+              {
+                "name": "LruCache<K,V>",
+                "members": [
+                  "capacity",
+                  "entries: Map<K,Node>",
+                  "head / tail sentinels",
+                  "get / put / snapshot"
+                ]
+              },
+              {
+                "name": "Node<K,V>",
+                "members": [
+                  "key",
+                  "value",
+                  "previous: Node",
+                  "next: Node"
+                ]
+              },
+              {
+                "name": "List order",
+                "members": [
+                  "head ↔ oldest ↔ … ↔ newest ↔ tail",
+                  "sentinels are not map entries"
+                ]
+              },
+              {
+                "name": "Cache<K,V>",
+                "members": [
+                  "get(): Optional<V>",
+                  "put(key,value)",
+                  "leastToMostRecent(): List<K>"
+                ]
+              }
+            ],
+            "relationships": [
+              "LruCache implements Cache and owns a map plus one recency list.",
+              "Each map key points to exactly one list Node; each real Node has one map entry.",
+              "Previous/next links are reciprocal. Head and tail simplify empty/one-node updates."
+            ]
+          }
+        },
+        {
+          "title": "The invariant",
+          "paragraphs": [
+            "The map size equals the number of real nodes, never exceeds capacity and contains no sentinel. Neighbor links agree in both directions. The first real node is least recent; the last is most recent.",
+            "get(hit): unlink that node, then append it before tail. put(existing): replace the value and perform the same promotion. put(new): evict head.next if full, then add one node to map and list."
+          ]
+        },
+        {
+          "title": "Costs need a condition",
+          "paragraphs": [
+            "List unlink/append is constant-time with a node reference. Hash-map lookup/update is expected constant-time under its hashing assumptions, so get/put are expected O(1). Do not turn that into a universal worst-case guarantee for arbitrary key code.",
+            "Storage is O(capacity). The order snapshot and debug invariant scan are O(number of stored entries); they are intentionally outside the fast path."
+          ],
+          "flow": {
+            "kind": "flow",
+            "caption": "A successful get changes recency",
+            "steps": [
+              {
+                "label": "Find node"
+              },
+              {
+                "label": "Unlink node"
+              },
+              {
+                "label": "Append newest"
+              },
+              {
+                "label": "Return value"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Library alternative under the same contract",
+          "paragraphs": [
+            "Java LinkedHashMap can use access order. A successful get or put then updates recency, and the eldest entry can be removed after insertion. This reduces custom pointer code.",
+            "The download includes both manual and library implementations. Neither is a distributed cache. Both synchronize public operations on their own instance; key equality/hash functions are assumed well-behaved and must not re-enter the cache to mutate it."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "If eviction only removes the node from the list, what breaks?",
+        "hint": "The map and list must describe the same entries.",
+        "answer": "The key remains findable through the map and the size/order disagree. Remove it from both structures in one operation; check correspondence in the test-only invariant scan."
+      }
+    },
+    "implement": {
+      "title": "Implement and test",
+      "sections": [
+        {
+          "title": "Promote a hit",
+          "paragraphs": [
+            "The returned value and recency update happen under the same monitor. A null key is rejected before lookup. The node exists in exactly one place in the list."
+          ],
+          "codeId": "lru-get",
+          "reference": true
+        },
+        {
+          "title": "Update or evict before adding a new key",
+          "paragraphs": [
+            "An update promotes its existing node and must not evict an unrelated entry. A zero-capacity cache retains nothing after validating its inputs."
+          ],
+          "codeId": "lru-put",
+          "reference": true
+        },
+        {
+          "title": "A working library alternative",
+          "paragraphs": [
+            "The LinkedHashCache field is an access-ordered LinkedHashMap. Its complete source and get/snapshot methods are included in the download. Compare the same operation trace against both classes."
+          ],
+          "codeId": "lru-library",
+          "reference": true
+        },
+        {
+          "title": "Checks that catch pointer and policy mistakes",
+          "paragraphs": [
+            "LruCacheTest runs both implementations through the same contract. A seeded sequence compares them and validates the manual structure after each operation."
+          ],
+          "table": {
+            "headers": [
+              "Scenario",
+              "Required behavior"
+            ],
+            "rows": [
+              [
+                "Hit / update",
+                "Promote without duplicate nodes or extra eviction"
+              ],
+              [
+                "Miss",
+                "Empty Optional, unchanged order"
+              ],
+              [
+                "Capacity 0 / 1",
+                "Retain nothing / evict the previous other key"
+              ],
+              [
+                "Null / negative capacity",
+                "Reject according to the declared contract"
+              ],
+              [
+                "Seeded operations",
+                "Manual/library values and full recency order agree"
+              ],
+              [
+                "Internal structure",
+                "Map/list correspondence and reciprocal links remain valid"
+              ],
+              [
+                "Concurrent get/put",
+                "Bounded futures complete; the final structure stays valid"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Failure boundaries",
+          "paragraphs": [
+            "This educational generic cache assumes stable, nonthrowing key hashCode/equals behavior and ordinary VM operation. It does not promise rollback if user key code throws during map mutation or the process runs out of memory.",
+            "That limit is why keys with mutable equality are not supported. A primitive-key specialized cache can remove some callback risks, but it is a different public API."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Write a test where updating A would expose an accidental eviction.",
+        "hint": "Keep B present and set capacity 2.",
+        "answer": "put A, put B, put A with a new value. Both A and B must still exist, with B → A order. Then insert C and verify B is evicted."
+      }
+    },
+    "defend": {
+      "title": "Change and defend",
+      "sections": [
+        {
+          "title": "Executed alternative: use the collection library",
+          "paragraphs": [
+            "LinkedHashCache implements the same Cache interface and runs the same contract tests. The seeded comparison covers capacities 0 through 8 with 1,000 operations each. Matching finite tests is useful evidence, not a proof for every input.",
+            "Use the library when the contract fits and you do not need custom pointer behavior. Build the manual version when the exercise specifically asks you to show the data-structure reasoning."
+          ]
+        },
+        {
+          "title": "Go deeper: get is a mutation",
+          "paragraphs": [
+            "The synchronized boundary covers map and list together, including recency changes on reads. A concurrent hash map alone would leave the separate list unprotected. A read-only lock for get would also be the wrong default here.",
+            "The test runs a bounded writer/reader conflict and checks final invariants. It does not establish fairness or a throughput benchmark. Higher concurrency requires a deliberate recency/consistency trade-off."
+          ]
+        },
+        {
+          "title": "Changed task: add expiry",
+          "paragraphs": [
+            "Before implementing TTL, define whether an expired get removes the key, whether expiration frees capacity immediately, which clock is used and whether hits refresh the deadline. State how expiration and LRU ordering interact.",
+            "The current reference does not implement TTL. Do not add a timestamp field and claim expiry works without clock-boundary and eviction tests."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Replace LRU with least-frequently-used eviction. Can you just rename the list?",
+        "hint": "Frequency and recency measure different things.",
+        "answer": "No. Define frequency updates and ties, then choose structures that support the new eviction rule. The old A/B/C trace is not a complete LFU test."
+      }
+    }
+  },
+  "review": [
+    "Correctness: hit/update promotion, exact eviction and map/list correspondence.",
+    "Requirements: capacity, nulls, misses and stable-key assumptions.",
+    "Structure: map nodes and recency links share one owner.",
+    "Tests: capacity 0/1, repeated updates, seeded traces and structural invariants.",
+    "Extensibility: explain the executed library alternative and separately scope TTL.",
+    "Trade-offs: expected hash cost, snapshot cost and lock granularity.",
+    "Communication: explain the A/B/get A/C trace before drawing pointers."
+  ],
+  "sources": [
+    {
+      "label": "Java 21: access-order LinkedHashMap",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html"
+    },
+    {
+      "label": "Java 21: threads, locks and happens-before",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "JUnit 5.11.4: assertions and test execution",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Read contracts",
+      "to": "/lld/guides/contracts"
+    },
+    {
+      "label": "Read invariants",
+      "to": "/lld/guides/entities-values-invariants"
+    }
+  ]
+}

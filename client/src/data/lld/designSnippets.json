@@ -1,0 +1,70 @@
+{
+  "counter-safe": {
+    "file": "src/main/java/org/prepstack/lld/design/CounterExample.java",
+    "code": "public synchronized void increment() {\n    safeValue = Math.incrementExact(safeValue);\n}\n\npublic synchronized int value() {\n    return safeValue;\n}"
+  },
+  "expense-record": {
+    "file": "src/main/java/org/prepstack/lld/design/ExpenseBook.java",
+    "code": "public synchronized void recordExpense(String id, String payer, long total, Map<String, Long> shares) {\n    requireNewId(id);\n    requireMember(payer);\n    if (total <= 0 || shares.isEmpty()) throw new IllegalArgumentException(\"Invalid total or shares\");\n    Map<String, Long> safeShares = Map.copyOf(shares);\n    long sum = 0;\n    for (var share : safeShares.entrySet()) {\n        requireMember(share.getKey());\n        if (share.getValue() < 0) throw new IllegalArgumentException(\"Negative share\");\n        sum = Math.addExact(sum, share.getValue());\n    }\n    if (sum != total) throw new IllegalArgumentException(\"Shares must equal total\");\n\n    Map<Pair, Long> next = new HashMap<>(debts);\n    for (var share : safeShares.entrySet()) {\n        if (!share.getKey().equals(payer) && share.getValue() != 0) {\n            Pair pair = Pair.of(payer, share.getKey());\n            long delta = pair.low().equals(payer) ? share.getValue() : -share.getValue();\n            next.put(pair, Math.addExact(next.getOrDefault(pair, 0L), delta));\n        }\n    }\n    commit(id, next);\n}"
+  },
+  "expense-equal": {
+    "file": "src/main/java/org/prepstack/lld/design/ExpenseBook.java",
+    "code": "public static Map<String, Long> equalSplit(long total, List<String> participants) {\n    if (total <= 0 || participants.isEmpty()) throw new IllegalArgumentException(\"Invalid split\");\n    participants.forEach(ExpenseBook::requireId);\n    if (new HashSet<>(participants).size() != participants.size()) {\n        throw new IllegalArgumentException(\"Duplicate participant\");\n    }\n    List<String> ordered = participants.stream().sorted().toList();\n    long base = total / ordered.size();\n    long remainder = total % ordered.size();\n    Map<String, Long> result = new HashMap<>();\n    for (int index = 0; index < ordered.size(); index++) {\n        result.put(ordered.get(index), base + (index < remainder ? 1 : 0));\n    }\n    return Map.copyOf(result);\n}"
+  },
+  "lru-library": {
+    "file": "src/main/java/org/prepstack/lld/design/LinkedHashCache.java",
+    "code": "public synchronized void put(K key, V value) {\n    Objects.requireNonNull(key);\n    Objects.requireNonNull(value);\n    if (capacity == 0) return;\n    entries.put(key, value);\n    if (entries.size() > capacity) entries.pollFirstEntry();\n}"
+  },
+  "lru-get": {
+    "file": "src/main/java/org/prepstack/lld/design/LruCache.java",
+    "code": "public synchronized Optional<V> get(K key) {\n    Objects.requireNonNull(key);\n    Node<K, V> node = entries.get(key);\n    if (node == null) return Optional.empty();\n    unlink(node);\n    append(node);\n    return Optional.of(node.value);\n}"
+  },
+  "lru-put": {
+    "file": "src/main/java/org/prepstack/lld/design/LruCache.java",
+    "code": "public synchronized void put(K key, V value) {\n    Objects.requireNonNull(key);\n    Objects.requireNonNull(value);\n    if (capacity == 0) return;\n    Node<K, V> existing = entries.get(key);\n    if (existing != null) {\n        existing.value = value;\n        unlink(existing);\n        append(existing);\n        return;\n    }\n    if (entries.size() == capacity) {\n        Node<K, V> oldest = head.next;\n        unlink(oldest);\n        entries.remove(oldest.key);\n    }\n    Node<K, V> node = new Node<>(key, value);\n    entries.put(key, node);\n    append(node);\n}"
+  },
+  "garage-enter": {
+    "file": "src/main/java/org/prepstack/lld/design/ParkingGarage.java",
+    "code": "public synchronized Admission enter(String vehicle, Kind kind) {\n    requireId(vehicle);\n    Objects.requireNonNull(kind);\n    if (active.values().stream().anyMatch(ticket -> ticket.vehicle().equals(vehicle))) {\n        return new Admission(Status.ALREADY_PARKED, null);\n    }\n    Optional<Spot> free = spots.stream()\n        .filter(spot -> kind == Kind.MOTORCYCLE || spot.size() == Size.LARGE)\n        .filter(spot -> active.values().stream().noneMatch(ticket -> ticket.spot().equals(spot)))\n        .findFirst();\n    if (free.isEmpty()) return new Admission(Status.FULL, null);\n\n    // Obtain fallible values before changing the allocation.\n    long nextId = Math.incrementExact(sequence);\n    Instant now = Objects.requireNonNull(clock.instant());\n    Ticket ticket = new Ticket(\"T\" + nextId, vehicle, free.get(), now);\n    active.put(ticket.id(), ticket);\n    sequence = nextId;\n    return new Admission(Status.ACCEPTED, ticket);\n}"
+  },
+  "garage-exit": {
+    "file": "src/main/java/org/prepstack/lld/design/ParkingGarage.java",
+    "code": "public synchronized Optional<Receipt> exit(String ticketId) {\n    requireId(ticketId);\n    if (closed.containsKey(ticketId)) return Optional.of(closed.get(ticketId));\n    Ticket ticket = active.get(ticketId);\n    if (ticket == null) return Optional.empty();\n    Instant now = clock.instant();\n    Duration elapsed = Duration.between(ticket.enteredAt(), now);\n    if (elapsed.isNegative()) throw new IllegalStateException(\"Clock moved before entry\");\n    long hours = elapsed.getSeconds() / 3600;\n    if (elapsed.getSeconds() % 3600 != 0 || elapsed.getNano() != 0) hours++;\n    long amount = Math.multiplyExact(Math.max(1, hours), hourlyRateMinor);\n    Receipt receipt = new Receipt(ticket, now, amount);\n    closed.put(ticketId, receipt);\n    active.remove(ticketId);\n    return Optional.of(receipt);\n}"
+  },
+  "pattern-observer": {
+    "file": "src/main/java/org/prepstack/lld/design/patterns/EventBus.java",
+    "code": "public List<RuntimeException> publish(String event) {\n    Objects.requireNonNull(event);\n    List<RuntimeException> failures = new ArrayList<>();\n    // A listener may unsubscribe during delivery. This event keeps its original recipient list.\n    for (Consumer<String> listener : List.copyOf(listeners)) {\n        try {\n            listener.accept(event);\n        } catch (RuntimeException failure) {\n            failures.add(failure);\n        }\n    }\n    return List.copyOf(failures);\n}"
+  },
+  "pattern-decorator": {
+    "file": "src/main/java/org/prepstack/lld/design/patterns/Labels.java",
+    "code": "public interface Label { String render(); }\npublic record Plain(String text) implements Label {\n    public Plain { Objects.requireNonNull(text); }\n    public String render() { return text; }\n}\npublic record Brackets(Label inner) implements Label {\n    public Brackets { Objects.requireNonNull(inner); }\n    public String render() { return \"[\" + inner.render() + \"]\"; }\n}\npublic record Uppercase(Label inner) implements Label {\n    public Uppercase { Objects.requireNonNull(inner); }\n    public String render() { return inner.render().toUpperCase(Locale.ROOT); }\n}"
+  },
+  "pattern-builder": {
+    "file": "src/main/java/org/prepstack/lld/design/patterns/Message.java",
+    "code": "public static final class Builder {\n    private String recipient;\n    private String text;\n    private String tag = \"general\";\n    public Builder recipient(String value) { recipient = value; return this; }\n    public Builder text(String value) { text = value; return this; }\n    public Builder tag(String value) { tag = value; return this; }\n    public Message build() { return new Message(recipient, text, tag); }\n}"
+  },
+  "pattern-state": {
+    "file": "src/main/java/org/prepstack/lld/design/patterns/OrderFlow.java",
+    "code": "private interface Phase {\n    default Phase send() { throw new IllegalStateException(\"Cannot send\"); }\n    default Phase cancel() { throw new IllegalStateException(\"Cannot cancel\"); }\n    String name();\n}\nprivate record Draft() implements Phase {\n    public Phase send() { return new Sent(); }\n    public Phase cancel() { return new Cancelled(); }\n    public String name() { return \"DRAFT\"; }\n}\nprivate record Sent() implements Phase { public String name() { return \"SENT\"; } }\nprivate record Cancelled() implements Phase { public String name() { return \"CANCELLED\"; } }\n\nprivate Phase phase = new Draft();\npublic void send() { phase = phase.send(); }\npublic void cancel() { phase = phase.cancel(); }\npublic String status() { return phase.name(); }"
+  },
+  "pattern-factory": {
+    "file": "src/main/java/org/prepstack/lld/design/patterns/ReportJob.java",
+    "code": "public abstract class ReportJob {\n    public interface Formatter { String format(String value); }\n    protected abstract Formatter createFormatter();\n\n    public final String run(String value) {\n        return \"Report: \" + createFormatter().format(value);\n    }\n\n    public static final class UppercaseJob extends ReportJob {\n        protected Formatter createFormatter() { return text -> text.toUpperCase(Locale.ROOT); }\n    }\n\n    public static final class PlainJob extends ReportJob {\n        protected Formatter createFormatter() { return text -> text; }\n    }\n\n    // A simple factory chooses a product directly; it is not the subclass hook above.\n    public static Formatter simpleFactory(boolean uppercase) {\n        return uppercase ? text -> text.toUpperCase(Locale.ROOT) : text -> text;\n    }\n}"
+  },
+  "pattern-singleton": {
+    "file": "src/main/java/org/prepstack/lld/design/patterns/Ruleset.java",
+    "code": "/** Immutable JVM/class-loader-local instance; explicit IntSupplier injection is usually enough. */\npublic enum Ruleset implements IntSupplier {\n    INSTANCE;\n\n    public int getAsInt() { return 20; }\n}"
+  },
+  "pattern-adapter": {
+    "file": "src/main/java/org/prepstack/lld/design/patterns/SensorAdapter.java",
+    "code": "public final class SensorAdapter {\n    public interface LegacySensor { int millimetres(); }\n    private final LegacySensor sensor;\n\n    public SensorAdapter(LegacySensor sensor) { this.sensor = Objects.requireNonNull(sensor); }\n\n    public double centimetres() {\n        return sensor.millimetres() / 10.0;\n    }\n}"
+  },
+  "quote-refactor": {
+    "file": "src/main/java/org/prepstack/lld/design/PriceQuotes.java",
+    "code": "public static long after(long unitPrice, int quantity, LongUnaryOperator discount) {\n    if (unitPrice < 0 || quantity < 0) throw new IllegalArgumentException(\"Negative input\");\n    Objects.requireNonNull(discount);\n    long subtotal = Math.multiplyExact(unitPrice, quantity);\n    long total = discount.applyAsLong(subtotal);\n    if (total < 0 || total > subtotal) throw new IllegalArgumentException(\"Invalid discount result\");\n    return total;\n}"
+  },
+  "game-move": {
+    "file": "src/main/java/org/prepstack/lld/design/TicTacToe.java",
+    "code": "public synchronized Status move(Mark player, int row, int column) {\n    Objects.requireNonNull(player, \"player\");\n    if (status != Status.PLAYING || player != turn) {\n        throw new IllegalStateException(\"Game finished or wrong turn\");\n    }\n    if (row < 0 || row >= board.length || column < 0 || column >= board.length) {\n        throw new IllegalArgumentException(\"Cell outside board\");\n    }\n    if (board[row][column] != Mark.EMPTY) {\n        throw new IllegalArgumentException(\"Cell already occupied\");\n    }\n    board[row][column] = player;\n    moves++;\n    if (wins(player, row, column)) {\n        status = player == Mark.X ? Status.X_WON : Status.O_WON;\n    } else if (moves == board.length * board.length) {\n        status = Status.DRAW;\n    } else {\n        turn = player == Mark.X ? Mark.O : Mark.X;\n    }\n    return status;\n}"
+  }
+}

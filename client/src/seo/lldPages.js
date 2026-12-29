@@ -8,6 +8,12 @@ const titles = [
   'Method Contracts and Repeated Requests | PrepStack',
   'Validation and Safe State Changes | PrepStack',
   'Dependency Injection and Testability | PrepStack',
+  'State Machines and Valid Transitions | PrepStack',
+  'SOLID Principles with Practical Contracts | PrepStack',
+  'Eight Design Patterns and Their Trade-offs | PrepStack',
+  'Concurrency, Atomicity and Safe State | PrepStack',
+  'Refactoring Without Changing Behavior | PrepStack',
+  'Deliver a Clear Low-Level Design Interview | PrepStack',
 ];
 const descriptions = [
   'Learn to turn a vague software problem into clear requirements, acceptance rules and a small testable scope, with Java parking examples.',
@@ -16,6 +22,12 @@ const descriptions = [
   'Define method inputs, results, rejections and repeated-operation behavior with a tested Java interface and clear parking ticket examples.',
   'Learn boundary validation, domain rules and safe state changes with exact integer arithmetic, overflow checks and executable Java examples.',
   'Learn dependency injection without a framework: supply a Java Clock, define exact expiry rules and test time boundaries without sleeping.',
+  'Model valid transitions, guards, turns and terminal states through a tested Java game, with simple explanations and a changed-requirement exercise.',
+  'Understand all five SOLID principles through concrete contracts, discount policies, behavioral substitution and practical Java design trade-offs.',
+  'Compare eight design patterns with simpler alternatives, original Java examples, failure modes and practical questions about when each earns its place.',
+  'Trace lost updates, protect compound rules and test selected conflicts with Java monitors, bounded barriers and clear local consistency limits.',
+  'Improve Java design while preserving observable behavior. Compare quote policies and LRU implementations using the same explicit contract checks.',
+  'Practice a clear design interview loop: clarify requirements, model rules, implement a thin slice, test failures and defend one changed requirement.',
 ];
 const childLinks = available.map((guide) => ({
   path: `/lld/guides/${guide.slug}`,
@@ -33,14 +45,14 @@ export const lldPages = [
     path: '/lld',
     title: 'LLD & Machine Coding: Java Foundations | PrepStack',
     description:
-      'Learn low-level design through clear rules, Java examples and practical self-checks. Start with six foundation guides and a parking allocation example.',
+      'Learn low-level design through twelve clear guides and four worked Java cases, with explicit rules, tested references and practical self-review.',
     h1: 'Learn to design software.',
     intro: [
-      'Turn a real problem into clear rules, a small model and code you can explain. Six foundation guides and a short teaching example are available.',
+      'Turn a real problem into clear rules, a small model and code you can explain. Twelve guides and four worked cases are available.',
     ],
     links: [
       { path: '/lld/guides', label: 'Explore the foundations' },
-      { path: '/lld/cases/parking-lot', label: 'Parking allocation example' },
+      { path: '/lld/cases', label: 'Explore worked cases' },
     ],
     parent: { name: 'Home', path: '/' },
   },
@@ -52,7 +64,7 @@ export const lldPages = [
       'Browse low-level design foundations: requirements, entities, invariants, responsibilities, contracts, validation and testability in simple English.',
     h1: 'Build a foundation.',
     intro: [
-      'Learn one idea, see an example, then try a small change. Six guides are available; later guides are coming soon.',
+      'Learn one idea, see an example, then try a small change. All twelve foundation guides are available.',
     ],
     links: childLinks,
   },
@@ -65,12 +77,12 @@ export const lldPages = [
     intro: [guide.summary],
     links: [
       { path: '/lld/guides', label: 'All foundation guides' },
-      { path: '/lld/cases/parking-lot', label: 'Parking allocation example' },
+      { path: '/lld/cases/tic-tac-toe', label: 'Try the first worked case' },
     ],
   })),
   {
     ...base,
-    path: '/lld/cases/parking-lot',
+    path: '/lld/cases/parking-lot/sample',
     title: 'Parking Allocation: A Java Design Example | PrepStack',
     description:
       'Trace vehicle entry, full-lot rejection and repeated exit in a small Java parking model. Explore ownership, invariants and a final-spot race.',
@@ -78,18 +90,32 @@ export const lldPages = [
     intro: [
       'A short teaching example of allocation, not the complete Parking Lot case. Follow one normal request before exploring concurrent entry.',
     ],
+    noindex: true,
     links: [
       { path: '/lld/guides/contracts', label: 'Read the entry and exit contract' },
       { path: '/lld/guides/entities-values-invariants', label: 'Understand invariants' },
     ],
   },
-  // The shells are useful for navigation, but do not advertise unfinished cases as indexable lessons.
+  {
+    ...base,
+    path: '/lld/cases',
+    title: 'Worked Low-Level Design Case Studies | PrepStack',
+    h1: 'Design real systems.',
+    description: 'Study Tic-Tac-Toe, Parking Lot, expense sharing and LRU through clear contracts, object models, tested Java references and case-specific self-review.',
+    intro: ['Four worked cases are available. Start with Tic-Tac-Toe or choose the problem you want to understand.'],
+    links: catalog.cases.filter((item) => item.status === 'available').map((item) => ({ path: `/lld/cases/${item.slug}`, label: item.title })),
+  },
+  ...catalog.cases.filter((item) => item.status === 'available').map((item) => ({
+    ...base,
+    path: `/lld/cases/${item.slug}`,
+    title: `${item.title}: Worked Java Design Case | PrepStack`,
+    h1: item.title,
+    description: `Work through ${item.title}: explicit contracts, object models, tested Java, failure cases and alternatives. Change a requirement and defend your design.`,
+    intro: [item.summary, 'Understand, model, implement and test, then change and defend. References run locally; this is not an automatic assessment.'],
+    links: [{ path: '/lld/cases', label: 'All worked cases' }, { path: '/lld/guides', label: 'Foundation guides' }],
+  })),
+  // Assignments remain future work, not indexable completed lessons.
   ...[
-    [
-      '/lld/cases',
-      'LLD Design Case Studies',
-      'Browse the case-study curriculum and the available short parking allocation example.',
-    ],
     [
       '/lld/practice',
       'Machine Coding Curriculum',

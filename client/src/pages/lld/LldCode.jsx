@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import snippets from '../../data/lld/snippets.json' with { type: 'json' };
+import foundationSnippets from '../../data/lld/snippets.json' with { type: 'json' };
+import designSnippets from '../../data/lld/designSnippets.json' with { type: 'json' };
+
+const snippets = { ...foundationSnippets, ...designSnippets };
 
 export default function LldCode({ id }) {
   const [message, setMessage] = useState('');

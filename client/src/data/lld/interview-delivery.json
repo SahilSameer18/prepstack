@@ -1,0 +1,129 @@
+{
+  "id": "lld-guide-interview-delivery",
+  "slug": "interview-delivery",
+  "order": 12,
+  "version": 1,
+  "title": "Interview delivery",
+  "question": "How do we turn a design into a clear interview answer?",
+  "intro": "Work in a visible loop: clarify, model, implement a thin slice, test, then explain a change. The goal is a correct design you can defend, not a memorized class diagram.",
+  "outcome": "Deliver and explain a small working design, including its limits and follow-ups.",
+  "prerequisite": {
+    "label": "Read contracts and responsibilities first if these ideas are new",
+    "to": "/lld/guides/contracts"
+  },
+  "sections": [
+    {
+      "title": "Clarify the smallest useful contract",
+      "paragraphs": [
+        "For a cache, ask about capacity, nulls, misses, recency and concurrency. For parking, ask about eligible spots, repeated exits and pricing units. Say which assumptions you are making and ask which follow-up matters.",
+        "Do not spend the whole discussion listing nouns. A useful first result is an input, expected output and refusal that another person could test."
+      ]
+    },
+    {
+      "title": "Model responsibilities around the rule",
+      "paragraphs": [
+        "Name the state that must stay consistent and give it one owner. Draw the important relationship and walk through one request. Explain why that owner has the information needed to protect the rule.",
+        "A game move changes board, turn and status together. A cache hit changes the recency list as well as returning a value. Those details matter more than the number of boxes."
+      ]
+    },
+    {
+      "title": "Implement a thin working slice",
+      "paragraphs": [
+        "Start with a normal action and its important rejection. Compile and test before adding every extension. Keep code legible enough to narrate: validation, calculation, then state publication.",
+        "Use the reference downloads in your own editor. PrepStack does not execute your code, submit it for grading or infer independent work from opening a page."
+      ]
+    },
+    {
+      "title": "Use a test to explain your reasoning",
+      "paragraphs": [
+        "Show a normal path, a boundary and a failure that leaves state unchanged. Add one controlled conflict only when concurrency is in scope. Explain expected state, not just “it runs”.",
+        "For the assumed LRU trace: put A, put B, get A, put C with capacity 2. B is evicted. Use that concrete expectation before discussing implementation complexity."
+      ]
+    },
+    {
+      "title": "Change one requirement and defend the cost",
+      "paragraphs": [
+        "Compare a valid simpler alternative. Explain which guarantee your new choice adds, what complexity it introduces and which assumptions still limit it.",
+        "If you get stuck, state what you know and reduce the problem. A fresher can use a course or personal project example; do not invent production incidents or measurements."
+      ]
+    },
+    {
+      "title": "Optional rehearsal and honest self-review",
+      "paragraphs": [
+        "Begin untimed. If useful, use the existing 90-minute practice convention: 10 requirements + 15 design + 40 implementation + 15 tests + 10 explanation. Pause when interrupted. This is our practice aid, not a promise about an employer’s format.",
+        "The self-review weights below are a checklist, not an automatic score or hiring prediction. Record which hints or references you used, then try a changed task without them."
+      ],
+      "table": {
+        "headers": [
+          "Criterion",
+          "Practice weight / what to show"
+        ],
+        "rows": [
+          [
+            "Correctness",
+            "30 — mandatory rules and safe failure"
+          ],
+          [
+            "Requirements",
+            "15 — explicit scope and assumptions"
+          ],
+          [
+            "Structure",
+            "15 — coherent owners and contracts"
+          ],
+          [
+            "Tests",
+            "15 — observable normal, boundary and failure checks"
+          ],
+          [
+            "Extensibility",
+            "10 — implement one real change"
+          ],
+          [
+            "Trade-offs",
+            "10 — valid alternative and limitations"
+          ],
+          [
+            "Communication",
+            "5 — clear reasoning and ownership"
+          ]
+        ]
+      }
+    }
+  ],
+  "checkpoint": {
+    "question": "Your diagram is complete but no normal path runs. What is the next useful step?",
+    "answer": "Implement and test one thin path with its key refusal. A large diagram is not evidence that its contracts work."
+  },
+  "guidedTask": {
+    "prompt": "Explain LRU eviction to a teammate in three sentences.",
+    "hint": "Use the A, B, get A, C trace before naming the data structures.",
+    "answer": "Capacity is 2. Reading A makes it most recent, so adding C removes B. A map finds entries and a linked list tracks recency; the library alternative can preserve the same contract."
+  },
+  "exercise": {
+    "prompt": "Choose a worked case. Hide its reference and give a short walkthrough: requirements, model, one test, one change and one limitation. Note any help used.",
+    "check": [
+      "State a real contract.",
+      "Explain the invariant in simple words.",
+      "Walk through one exact example.",
+      "Compare a valid alternative.",
+      "Mark self-review and help honestly; do not invent a readiness score."
+    ]
+  },
+  "followups": [
+    "What is the smallest part you can make work now?",
+    "Which rule does your hardest test protect?",
+    "What would you change for durable multi-process operation?"
+  ],
+  "sources": [
+    {
+      "label": "Amazon: software-development interview preparation topics",
+      "url": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-topics"
+    },
+    {
+      "label": "JUnit 5.11.4: assertions and test execution",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    }
+  ],
+  "download": "/lld/downloads/prepstack-lld-design-v1.zip"
+}

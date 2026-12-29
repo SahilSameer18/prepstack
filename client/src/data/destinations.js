@@ -45,7 +45,7 @@ export const DESTINATIONS = [
     .map(([name, slug]) => ({ label: `Notes: ${name}`, to: `/notes/${slug}` })),
   ...roadmapCatalog.map((r) => ({ label: `Roadmap: ${r.title}`, to: `/roadmaps/${r.slug}` })),
   ...lldCatalog.guides.filter(guide => guide.status === 'available').map(guide => ({ label: `LLD: ${guide.title}`, to: `/lld/guides/${guide.slug}` })),
-  { label: "LLD: Parking Lot allocation example", to: "/lld/cases/parking-lot" },
+  ...lldCatalog.cases.filter(item => item.status === 'available').map(item => ({ label: `LLD: ${item.title}`, to: `/lld/cases/${item.slug}` })),
   { label: "Dashboard", to: "/dashboard" },
   { label: "Profile", to: "/profile" },
   { label: "Privacy policy", to: "/privacy" },

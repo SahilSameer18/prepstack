@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-29",
+  "scope": "Actual distributed design v1 ZIP; native Java 21; offline Maven Wrapper baseline; six selected behavioral mutations",
+  "host": "nt",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+  "downloadSha256": "58e994776f01c30865d3b30714261a57fe9ebf8afa5969a4edf1e78edb1ad464",
+  "baseline": {
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "testCases": [
+    "equalRemainderRuleExactSharesAndPairwiseSettlement",
+    "overflowIsRejectedBeforeCommitAndDoesNotConsumeTheId",
+    "invalidAndDuplicateOperationsNeverPartiallyEdit",
+    "weightedAlternativeConservesMoneyAndBreaksTiesByMemberId",
+    "refactoringPreservesBothOriginalPoliciesAndRejectsBrokenSubstitutes",
+    "forcedLostUpdateExplainsWhyVolatileIsNotAtomic",
+    "decoratorBuilderAdapterStateAndSingletonMatchTheirContracts",
+    "observerHasDefinedUnsubscribeFailureAndSnapshotBehavior",
+    "strategyAndFactoryMethodHaveExecutedSimpleAlternatives",
+    "bothImplementationsMeetTheSameContract",
+    "concurrentReadsAndWritesKeepTheListValid",
+    "seededOperationsMatchLibraryAndPreserveMapListInvariants",
+    "zeroOneAndNegativeCapacity",
+    "clockAndPriceFailuresLeaveAllocationIntact",
+    "validatesConfigurationAndExecutesAlternativeSpotPriority",
+    "exactTariffBoundariesIncludingFractionalSeconds",
+    "allocationEligibilityDuplicateFullAndRepeatedExit",
+    "lastSpotHasOneWinnerWithBoundedConcurrentRequests",
+    "exploresEveryReachableThreeByThreeStateAgainstIndependentFullBoardScan",
+    "drawAndConfigurableSize",
+    "winThenRejectEveryFurtherMove",
+    "refusalsDoNotConsumeATurnOrExposeMutableBoard"
+  ],
+  "mutations": [
+    {
+      "mutation": "terminal-move-accepted",
+      "tests": 4,
+      "assertionFailures": 1,
+      "killed": true
+    },
+    {
+      "mutation": "car-uses-small-spot",
+      "tests": 5,
+      "assertionFailures": 1,
+      "killed": true
+    },
+    {
+      "mutation": "exit-retry-loses-receipt",
+      "tests": 5,
+      "assertionFailures": 1,
+      "killed": true
+    },
+    {
+      "mutation": "member-overflow-committed",
+      "tests": 4,
+      "assertionFailures": 1,
+      "killed": true
+    },
+    {
+      "mutation": "cache-hit-not-promoted",
+      "tests": 4,
+      "assertionFailures": 2,
+      "killed": true
+    },
+    {
+      "mutation": "safe-counter-does-not-increment",
+      "tests": 5,
+      "assertionFailures": 1,
+      "killed": true
+    }
+  ],
+  "limits": [
+    "selected finite tests, not exhaustive correctness or mutation coverage",
+    "other-OS native execution not checked",
+    "independent review and learner/device validation pending",
+    "no deployment, backend/evidence writes, Knowledge ingestion or paid API"
+  ]
+}

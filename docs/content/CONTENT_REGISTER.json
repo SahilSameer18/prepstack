@@ -110611,7 +110611,7 @@
         "docs/content/checks/dsa-advanced-check.cjs",
         "docs/content/checks/dsa-advanced-reference.java"
       ],
-      "sha256": "82124775ea6df74c227366d87b9130ec20f193101796cde9c326c9fb90f70b5e"
+      "sha256": "8a3e4375b279092cf7bf86cc93a8634079e49d590aec0febb7c9bb84bcf8ace3"
     },
     "guides": [
       {
@@ -110828,7 +110828,7 @@
       {
         "id": "dsa-guide-dp-state",
         "version": "development-dsa-dp-state-v1",
-        "sha256": "19c63da91d54cf08682353f936811105ff5d8bdf15956cec567fada38526a75b",
+        "sha256": "245af1a977318c22b48f236002fd6d35dc9a82a732b80c522257b772cb28ca27",
         "subpatterns": [
           "memo-complete-state",
           "grid-dependency-order",
@@ -110934,7 +110934,7 @@
     "sourceNotes": "docs/content/source-notes/dsa-phase45.md",
     "evidence": "TESTING.md",
     "export": "server/src/shared/content/dsaThinkingPreview.json",
-    "sha256": "d1e71d5050afd2e60c66d3cdd282059e25c77c262cd44c1c09b732c3fc4e0ad6",
+    "sha256": "c4b8556a59c7afc4ee02819f7dfdd19c4f6b2bb83cb6c9de2971d3d57cc076a7",
     "guides": 35,
     "units": 125,
     "publishedChunks": 866,
@@ -111445,6 +111445,61 @@
       "human independent review pending",
       "real learner and physical-device validation pending",
       "no live deployment performed"
+    ]
+  },
+  "lldDesignImplementation": {
+    "phase": "6.2–6.3",
+    "date": "2026-12-29",
+    "status": "technically-complete-locally",
+    "technicalCompletion": "passed",
+    "contentReview": "source-checked and self-reviewed",
+    "independentReview": "pending",
+    "learnerValidation": "pending",
+    "publication": "included in local production build; owner deployment pending",
+    "ownerAuthority": "explicit request to implement 6.2 and 6.3 together",
+    "implemented": {
+      "guides": 12,
+      "completeWorkedCases": 4,
+      "assignments": 0
+    },
+    "overallScope": {
+      "guides": 12,
+      "workedCases": 8,
+      "assignments": 10
+    },
+    "sources": "docs/content/source-notes/lld-phase6263.md",
+    "checks": [
+      "docs/content/checks/lld-design-output.json",
+      "docs/content/checks/lld-design-java-output.json",
+      "TESTING.md#phase-62-and-63-lld-guides-and-cases--29-december-2026"
+    ],
+    "contentSha256": {
+      "client/src/data/lld/catalog.json": "10bac0d1cc58358c1616e045d2a3123e79e5a8ecaa5e991a7e13588d840e7f7d",
+      "client/src/data/lld/requirements.json": "59e33fa6db6a98cb0171b41f35bff7b8e58a3c36db883765307d65a76c6668e2",
+      "client/src/data/lld/entities-values-invariants.json": "1c9d306c33608de9d81e87b9e8514233e4a9dc00182ebaa3468d4815d5aeb99c",
+      "client/src/data/lld/responsibilities.json": "2f7daad5a12221d9587884b9fc6be31a1ef52ea845a2c7ade17ddb1c7003a2c1",
+      "client/src/data/lld/contracts.json": "6f987b6079e13fe49b6b5b36262566613abae642b0614e102d17a969403f8641",
+      "client/src/data/lld/validation-errors.json": "fe51362ad2e17e5c25ff5a7b7d344cf7e4f36d56c024fcdb0cd7ddf589dc05bd",
+      "client/src/data/lld/dependency-injection-testability.json": "eacb7b135ba3b2b5899e2f78c4f846cab833b74bd997561ead8eb5faf85bcc5d",
+      "client/src/data/lld/state-machines.json": "9025b31bf86586501f0d70f5dfb1af7d7a1f10613fc42deded1d31d6dee3b0be",
+      "client/src/data/lld/solid.json": "7d5392c495676f9767a61187f333f065ec7a617ea4c65c00e830202a373531fc",
+      "client/src/data/lld/patterns-tradeoffs.json": "3dc474648207184369eca84114071b7bd05cab769c0257ada204a7f11a16d56d",
+      "client/src/data/lld/concurrency.json": "33a543a9d86b0ba50b713becf6c367c9ac5e334dda2c391ffcfaf353e6860f80",
+      "client/src/data/lld/refactoring.json": "b1dc31e0f14e324e7ed12f1fc5038e9c5f500d5cc403e181793a7110de22f775",
+      "client/src/data/lld/interview-delivery.json": "94da2629f5fd24bbe5cc3b78a2ef39865b4b546323aa968f7afce3c7a563a51c",
+      "client/src/data/lld/cases/tic-tac-toe.json": "86c23614b087bedd07493c84122e602443a4ce09a99274b631207cef8bd66133",
+      "client/src/data/lld/cases/parking-lot.json": "8eccc3f5813d766e5835f244148471ac2eadccf27b8e64d2fb7379622ad422c5",
+      "client/src/data/lld/cases/splitwise.json": "1edda19e2beef1e6563afb7d74a27815d47b4fcb5ddd4b5724a14c689d50153a",
+      "client/src/data/lld/cases/lru-cache.json": "b6a79b8dafc57118b8cbb10148632340600d0eeb2c8702b61ddd039584cef035"
+    },
+    "dataBoundary": "bounded case/stage/version sessionStorage; no backend/account/evidence/planner writes",
+    "knowledgeStatus": "not exported/embedded; integration remains 6.7",
+    "limits": [
+      "other-OS native execution pending",
+      "independent review pending",
+      "real learner/physical device validation pending",
+      "not deployed by agent",
+      "finite concurrency and mutation checks, not exhaustive correctness"
     ]
   }
 }

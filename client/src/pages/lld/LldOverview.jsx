@@ -49,14 +49,14 @@ export default function LldOverview() {
             'Learn',
             'Understand one idea, see it work and try a small change.',
             '/lld/guides',
-            'Six foundation guides available',
+            'Twelve foundation guides available',
           ],
           [
             '02',
             'Design',
             'Work from requirements towards a model you can defend.',
             '/lld/cases',
-            'Start with the short allocation example',
+            'Four worked cases · start with Tic-Tac-Toe',
           ],
           [
             '03',
@@ -120,8 +120,8 @@ export default function LldOverview() {
         </div>
       </section>
       <p className="lld-small lld-release-note">
-        Read without an account. Six guides and a short teaching example are available now. Full
-        cases and machine-coding assignments will follow; they are not required to start.
+        Read without an account. Twelve guides and four worked cases are available now.
+        More cases and machine-coding assignments will follow; they are not required to start.
       </p>
     </>
   );

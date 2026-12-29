@@ -4,6 +4,7 @@
 node_modules/
 dist/
 .tmp/
+docs/content/lld/java-design-v1/target/
 
 # Secrets: real env files are never committed (the .example templates stay tracked)
 .env

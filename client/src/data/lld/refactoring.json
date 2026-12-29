@@ -1,0 +1,94 @@
+{
+  "id": "lld-guide-refactoring",
+  "slug": "refactoring",
+  "order": 11,
+  "version": 1,
+  "title": "Refactoring",
+  "question": "Can we improve the structure without changing the result?",
+  "intro": "Refactoring changes the internal structure while preserving observable behavior. First make the behavior clear enough to detect an accidental change.",
+  "outcome": "Run the same contract checks before and after a small structural change.",
+  "prerequisite": {
+    "label": "Read contracts and responsibilities first if these ideas are new",
+    "to": "/lld/guides/contracts"
+  },
+  "sections": [
+    {
+      "title": "Separate a refactor from a new rule",
+      "paragraphs": [
+        "Assume a quote is unit price × quantity, in minor units. Standard orders pay the subtotal. Student orders subtract floor(subtotal / 5). Changing that rounding rule changes behavior; extracting the calculation into a policy need not.",
+        "The assumption is a teaching tariff, not a tax or business rule that applies everywhere."
+      ]
+    },
+    {
+      "title": "Capture the contract you intend to preserve",
+      "paragraphs": [
+        "Record valid inputs, boundary outputs and rejections. Both versions reject negative inputs and arithmetic overflow. For the supplied standard and student policies, both return the same total.",
+        "A legacy bug is not automatically a rule worth keeping. If you decide to fix a bug, label and test that behavior change separately instead of hiding it inside a refactor."
+      ]
+    },
+    {
+      "title": "Make one small extraction",
+      "paragraphs": [
+        "The after version takes the discount calculation as a dependency. It keeps validation and multiplication together, then checks the policy result. Compare it to PriceQuotes.before() in the download.",
+        "The tests compare both versions across 600 assumed price/quantity combinations for each original policy, then exercise negative input, overflow and a broken policy."
+      ],
+      "codeId": "quote-refactor"
+    },
+    {
+      "title": "Keep a simpler alternative available",
+      "paragraphs": [
+        "If there are only two stable choices, keeping the original conditional can be a good design. The extracted policy becomes useful when callers choose or test discounts independently.",
+        "Do not add an abstraction and delete the tests because the new code looks cleaner. Smaller classes do not by themselves prove better behavior."
+      ]
+    },
+    {
+      "title": "Go deeper: preserve more than return values",
+      "paragraphs": [
+        "Callers may depend on exception type, state effects, ordering, repeated-request behavior or a declared performance constraint. List which of these form your contract before changing data structures.",
+        "For LRU, replacing the manual list with LinkedHashMap is valid only if hits and updates keep the same recency order and the null/capacity policies remain unchanged. The two implementations run shared contract tests and seeded operation sequences."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "You extract a discount policy and also change rounding. Is that one behavior-preserving refactor?",
+    "answer": "No. Extraction can be a refactor; the changed rounding is a behavior change. Separate its decision and acceptance checks."
+  },
+  "guidedTask": {
+    "prompt": "Move repeated validation into one helper. What should remain true?",
+    "hint": "Think about rejected requests as well as valid outputs.",
+    "answer": "Valid results stay the same, the same invalid inputs are rejected under the declared contract, and failures do not partly mutate state. Run those checks before and after."
+  },
+  "exercise": {
+    "prompt": "Replace a manual LRU implementation with the library alternative. List the observable behaviors that must match, then propose one shared test.",
+    "check": [
+      "Check hit and update promotion.",
+      "Check misses do not change order.",
+      "Keep null and zero-capacity behavior.",
+      "Return snapshots instead of live views."
+    ]
+  },
+  "followups": [
+    "Which behavior is intentionally changing?",
+    "What would reveal a changed exception or side effect?",
+    "When would you keep the original code?"
+  ],
+  "sources": [
+    {
+      "label": "Martin Fowler: definition of refactoring",
+      "url": "https://martinfowler.com/bliki/DefinitionOfRefactoring.html"
+    },
+    {
+      "label": "Java 21: access-order LinkedHashMap",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html"
+    },
+    {
+      "label": "Java 21: exact arithmetic",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html#addExact(long,long)"
+    },
+    {
+      "label": "JUnit 5.11.4: assertions and test execution",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    }
+  ],
+  "download": "/lld/downloads/prepstack-lld-design-v1.zip"
+}
