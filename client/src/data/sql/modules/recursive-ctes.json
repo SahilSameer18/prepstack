@@ -1,0 +1,90 @@
+{
+  "id": "sql-module-recursive-ctes",
+  "slug": "recursive-ctes",
+  "order": 8,
+  "version": 1,
+  "title": "Recursive CTEs",
+  "summary": "Follow a hierarchy with a clear stopping rule.",
+  "goal": "Explain each round, unreachable rows and cycle protection.",
+  "prerequisites": [
+    "subqueries-ctes"
+  ],
+  "coreRefs": [
+    "dbms-sql/views-and-ctes"
+  ],
+  "sections": [
+    {
+      "id": "recursive-ctes-1",
+      "title": "Start with one known row",
+      "paragraphs": [
+        "A recursive CTE is a named query that refers to its own earlier results. Its starting term supplies roots. Its recursive term finds the next rows. Think in rounds: Ari, then Bo, then Cy. PostgreSQL evaluates a working set repeatedly; the final display order is a separate choice."
+      ],
+      "caseId": "m08-tree"
+    },
+    {
+      "id": "recursive-ctes-2",
+      "title": "Explain why it stops",
+      "paragraphs": [
+        "The example carries a path: a list of visited ids. It accepts a child only when that id is absent from the path. In a finite graph this prevents revisiting a node on that path. A depth cap can bound work, but it also truncates answers; it must be a stated requirement, not a hidden fix."
+      ],
+      "caseId": "m08-cycle"
+    },
+    {
+      "id": "recursive-ctes-3",
+      "title": "Choose nodes or paths",
+      "paragraphs": [
+        "UNION removes duplicate complete rows. If path or depth changes, revisiting the same node may still produce a different row. It is not a universal cycle guard. In a diamond, two paths to one node can be useful results. Deduplicate node ids at the end only when the question asks for reachable nodes."
+      ],
+      "caseId": "m08-paths"
+    },
+    {
+      "id": "recursive-ctes-4",
+      "title": "Handle missing and disconnected data",
+      "paragraphs": [
+        "An orphan points to a missing parent. A walk starting at a valid root never reaches it. A graph can also contain a disconnected cycle with no root. Decide whether to reject such data, report it separately, or start from a specified node. An empty root selection returns no rows."
+      ],
+      "caseId": "m08-empty-root"
+    },
+    {
+      "id": "recursive-ctes-5",
+      "title": "Separate traversal and presentation",
+      "paragraphs": [
+        "ORDER BY on the final query gives a display order; it does not force the engine to visit rows in that order. PostgreSQL also provides SEARCH for ordering information and CYCLE for cycle marking. Either approach still needs a clear choice of identity and intended output."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "Why can UNION fail to stop a recursive walk with depth?",
+    "answer": "Duplicate removal compares the entire row. A revisited id with a new depth is a different row."
+  },
+  "change": {
+    "prompt": "Return distinct reachable ids instead of all paths.",
+    "checks": [
+      "Retain cycle protection during traversal.",
+      "Select distinct node ids at the end.",
+      "Decide whether the starting id counts as reachable."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Should the orphan appear under Ari?",
+      "answer": "No. There is no parent chain connecting it to Ari in the assumed data."
+    },
+    {
+      "question": "Does an outer LIMIT prove termination?",
+      "answer": "No. Other operations can demand more rows; establish a stopping rule inside the recursion."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "Review the SQL Notes",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "PostgreSQL 18: WITH queries",
+      "url": "https://www.postgresql.org/docs/18/queries-with.html"
+    }
+  ]
+}

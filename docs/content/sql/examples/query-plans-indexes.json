@@ -1,0 +1,69 @@
+[
+  {
+    "id": "m12-index-result",
+    "title": "An index preserves the answer",
+    "explanation": "Assumed, synthetic data. Assume the workload filters customer equality and a time range. The matching composite index is a candidate access path, not a promise that this tiny table will use it.",
+    "setup": "CREATE TEMP TABLE orders(id int PRIMARY KEY,customer_id int,placed_at date,amount int);\n\nINSERT INTO orders VALUES (1,7,'2026-01-01',10),(2,7,'2026-02-01',20),(3,8,'2026-02-01',30);\n\nCREATE INDEX orders_customer_date ON orders(customer_id,placed_at);\n\nANALYZE orders;",
+    "sql": "SELECT id,amount\nFROM orders\nWHERE customer_id=7 AND placed_at>=date '2026-02-01'\nORDER BY id;",
+    "columns": [
+      "id",
+      "amount"
+    ],
+    "expected": [
+      [
+        "2",
+        "20"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "orders",
+        "columns": [
+          "id",
+          "customer_id",
+          "placed_at",
+          "amount"
+        ],
+        "rows": [
+          [
+            "1",
+            "7",
+            "2026-01-01",
+            "10"
+          ],
+          [
+            "2",
+            "7",
+            "2026-02-01",
+            "20"
+          ],
+          [
+            "3",
+            "8",
+            "2026-02-01",
+            "30"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m12-expression",
+    "title": "Match the indexed expression",
+    "explanation": "Assumed, synthetic data. An expression index stores lower(label). A function on a column does not universally prevent index use. This case checks the answer, not the selected plan.",
+    "setup": "CREATE TEMP TABLE labels(id int,label text);\n\nINSERT INTO labels VALUES (1,'Mira'),(2,'BO');\n\nCREATE INDEX labels_lower ON labels(lower(label));\n\nANALYZE labels;",
+    "sql": "SELECT id,label\nFROM labels\nWHERE lower(label)='mira'\nORDER BY id;",
+    "columns": [
+      "id",
+      "label"
+    ],
+    "expected": [
+      [
+        "1",
+        "Mira"
+      ]
+    ],
+    "compare": "ordered"
+  }
+]

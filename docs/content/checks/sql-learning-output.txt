@@ -1,0 +1,87 @@
+PostgreSQL 18.7; disposable fixed loopback database verified.
+Encoding/collation/ctype: UTF8, C, C; sessions UTC, ISO YMD, postgres intervals.
+postgres.exe SHA256: c8eda3a509db83f95c0dcb40bd5f861790c50cc50c5cbf8d2f837ba26a7e9ffd
+
+PASS m01-distinct-counterexample
+PASS m01-select-normal
+PASS m01-sort-variation
+PASS m02-case-normal
+PASS m02-contact
+PASS m02-ratio-variation
+PASS m02-types
+PASS m02-unknown-counterexample
+PASS m03-counts-counterexample
+PASS m03-empty
+PASS m03-group-normal
+PASS m03-preserve-variation
+PASS m04-fanout-counterexample
+PASS m04-fanout-variation
+PASS m04-full
+PASS m04-inner-normal
+PASS m04-left-normal
+PASS m04-self-cross
+PASS m04-where-counterexample
+PASS m05-correlated
+PASS m05-cte
+PASS m05-empty-variation
+PASS m05-exists-normal
+PASS m05-notin-counterexample
+PASS m05-scalar-normal
+PASS m06-except-variation
+PASS m06-intersect
+PASS m06-precedence
+PASS m06-shape
+PASS m06-union-normal
+PASS m06-unionall-counterexample
+PASS m07-frames
+PASS m07-last-value
+PASS m07-offsets
+PASS m07-ranks
+PASS m07-top-ties
+PASS m08-cycle
+PASS m08-empty-root
+PASS m08-paths
+PASS m08-tree
+PASS m09-day
+PASS m09-dst
+PASS m09-month
+PASS m09-types
+PASS m10-cohorts
+PASS m10-dedup
+PASS m10-funnel
+PASS m10-islands
+PASS m10-keyset
+PASS m10-latest
+PASS m10-rolling
+PASS m11-delete
+PASS m11-duplicate-input
+PASS m11-guarded
+PASS m11-no-match
+PASS m11-null-key
+PASS m11-upsert
+PASS m12-expression
+PASS m12-index-result
+PASS m13-isolation-setting
+PASS m13-rollback
+PASS m13-savepoint
+PASS m13-sequence
+PASS m13-transfer
+PASS m14-compatible
+PASS m14-concurrent-block
+PASS m14-restart
+PASS m14-validation-failure
+PASS sql-overview-customer-orders
+
+PASS 14 module contracts; 16 stable shared Notes references.
+PASS 69 independent SQL cases, declared input tables, result columns/rows, SQLSTATE and after-state contracts.
+Download SHA256: 4bae9e7937bf2b022062f176005f25ddea066e748485c426c1c7b919a5e52522
+PASS 10 protected Phase 5.0 files byte-exact; only routes/destinations excluded as approved.
+BIND Fixtures SHA256: dca6ec409636c56da3a89846ff50f79a8191dbaf16103536e744e32861d7040b
+BIND Modules SHA256: 470b5808b2e65ad606f6e46df325c44a2f2e152ac070336762893f9681fd0767
+BIND Canonical Notes sources SHA256: 89993d0d22864a5eda57ed0d214e22688d41b33a72fca2c33ff03f22f7f347b3
+BIND Research source notes SHA256: 9bd97f12ce179ddbd2a2042f6d765380056357646fa18982e87daa6a89cb274d
+BIND Verifier source SHA256: 3884edf596ee89b693974e7c0dbbe98186002920e18f407a287bd4705acf20b8
+BIND Generated JSON SHA256: 23ed0c56d1affd70ece09ba22dc54825640e21cd3c3ee88969548340d4a89879
+BIND Download ZIP SHA256: df4a99f8bee18d738b495b70f94db1a2163a85510abe5e0e0ccff97c0c6730f3
+Generated JSON and deterministic ZIP checked byte-for-byte when run without --write.
+Limits: no browser/full-suite, real learner, independent review, production-speed or multi-session claim in this report.

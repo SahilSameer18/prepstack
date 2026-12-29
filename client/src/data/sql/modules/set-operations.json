@@ -1,0 +1,113 @@
+{
+  "id": "sql-module-set-operations",
+  "slug": "set-operations",
+  "order": 6,
+  "version": 1,
+  "title": "Combine results with a duplicate policy",
+  "summary": "Choose membership or repeated occurrences before selecting a set operator.",
+  "goal": "Predict complete-row duplicate counts and make type and ordering rules explicit.",
+  "prerequisites": [
+    "query-foundations",
+    "expressions-null"
+  ],
+  "coreRefs": [
+    "dbms-sql/union-intersect-and-except"
+  ],
+  "sections": [
+    {
+      "id": "union",
+      "title": "Start with the output contract",
+      "paragraphs": [
+        "Assume two independent lists of city observations. One result row should represent a city value, regardless of how often observed. UNION fits that requirement. It compares complete output rows and removes repeated rows, including repeated NULL rows for duplicate elimination.",
+        "If one output row instead represents an observation, repeated occurrences matter. UNION ALL keeps them. The result does not remember a source unless you explicitly select a source column; adding that column also changes which complete rows can be duplicates."
+      ],
+      "caseId": "m06-union-normal"
+    },
+    {
+      "id": "all",
+      "title": "Repeated observations are valid rows",
+      "paragraphs": [
+        "The counterexample keeps every occurrence. Three observations from one list and two from the other are five rows, not one city. Replacing UNION ALL with UNION would silently change an event count. Conversely, using UNION ALL for a unique picker creates repeated choices."
+      ],
+      "caseId": "m06-unionall-counterexample"
+    },
+    {
+      "id": "intersect",
+      "title": "Membership and shared occurrences differ",
+      "paragraphs": [
+        "INTERSECT asks which complete rows appear in both inputs and normally returns each once. INTERSECT ALL keeps the smaller occurrence count from the two sides. With two Pune rows on the left and three on the right, two shared occurrences survive. NULL rows participate in this duplicate comparison too; this is not ordinary NULL = NULL filtering."
+      ],
+      "caseId": "m06-intersect"
+    },
+    {
+      "id": "except",
+      "title": "Subtract occurrences deliberately",
+      "paragraphs": [
+        "EXCEPT asks which left-side rows are absent on the right; EXCEPT ALL subtracts occurrence counts down to zero. The variation uses explicit repeated values so the difference cannot hide behind unique inputs. These are directional operations: swapping left and right can change the answer."
+      ],
+      "caseId": "m06-except-variation"
+    },
+    {
+      "id": "shape",
+      "title": "Compatible columns do not prove compatible meaning",
+      "paragraphs": [
+        "Both branches need the same number of columns and types that PostgreSQL can reconcile in each position. Column names alone do not align the data: positions do. Cast deliberately when a common representation is intended. A customer ID and an order ID can both be integers while representing different things.",
+        "This example deliberately returns two columns. Adding the source label means the same city from different sources is no longer the same complete row. State the desired grain again whenever the selected shape changes."
+      ],
+      "caseId": "m06-shape"
+    },
+    {
+      "id": "precedence",
+      "title": "Group operations and order the final result",
+      "paragraphs": [
+        "INTERSECT binds more tightly than UNION and EXCEPT. UNION and EXCEPT associate left to right. Use parentheses to show the intended combinations rather than expecting a reader to remember precedence.",
+        "ORDER BY at the end orders the combined result. A branch-local LIMIT or ORDER BY needs parentheses around that branch and does not establish the final output order. The final ORDER BY for a set result can use its output column name or position, not arbitrary input expressions."
+      ],
+      "caseId": "m06-precedence"
+    }
+  ],
+  "checkpoint": {
+    "question": "Left contains a city three times and right contains it once. How many rows do UNION ALL, INTERSECT ALL and EXCEPT ALL return for it?",
+    "answer": "Four, one and two respectively. Without ALL, the same operations return one, one and zero. Count complete output rows, not just city membership."
+  },
+  "change": {
+    "prompt": "The report changes from unique cities to observations with a source label. Preserve every occurrence, then explain what happens if ALL is removed.",
+    "checks": [
+      "Return source and city in the same positions and compatible types.",
+      "Keep UNION ALL for observation counts.",
+      "Explain why adding source changes complete-row equality.",
+      "Test repeated cities within one source, across sources and NULL cities.",
+      "Apply final ordering after the combined result."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Can UNION fix duplicate records caused by an incorrect join?",
+      "answer": "It can hide repeated output rows while leaving other wrong matches. Find the incorrect relationship or grain first. Deduplication is correct only when the requested output deliberately identifies those rows as equivalent."
+    },
+    {
+      "question": "Are set operators a replacement for joining columns?",
+      "answer": "No. These operators stack or compare compatible result rows. A join combines columns through matching combinations. Choose based on the requested output shape."
+    },
+    {
+      "question": "Must compatible branch types be identical?",
+      "answer": "Not always; PostgreSQL resolves a common type when its rules allow it. Explicit casts make an intended conversion visible. They cannot repair incompatible meanings or arbitrary invalid text."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "SQL quick reference",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Combining compatible results",
+      "url": "https://www.postgresql.org/docs/18/queries-union.html"
+    },
+    {
+      "label": "SELECT: set operators, precedence and output ordering",
+      "url": "https://www.postgresql.org/docs/18/sql-select.html"
+    }
+  ]
+}

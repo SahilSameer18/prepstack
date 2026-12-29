@@ -1,0 +1,129 @@
+{
+  "id": "sql-module-expressions-null",
+  "slug": "expressions-null",
+  "order": 2,
+  "version": 1,
+  "title": "Calculate values and handle missing data",
+  "summary": "Give NULL, blank text, conditional labels and ratios an explicit meaning.",
+  "goal": "Explain missing-data and denominator policies before calculating a value.",
+  "prerequisites": [
+    "query-foundations"
+  ],
+  "coreRefs": [
+    "dbms-sql/null-and-three-valued-logic"
+  ],
+  "sections": [
+    {
+      "id": "labels",
+      "title": "Turn requirements into labels",
+      "paragraphs": [
+        "Assume the report day is 1 February 2026. An enabled subscription is current when its end date is missing or is on/after that day. CASE checks its WHEN conditions in order and returns the first true branch. Put the disabled rule first so a missing end date never revives a disabled subscription.",
+        "An expression calculates a value from inputs. CASE, arithmetic and text functions are expressions; they do not change the stored row. CASE result branches need compatible types. A missing ELSE produces NULL when no branch matches."
+      ],
+      "caseId": "m02-case-normal"
+    },
+    {
+      "id": "unknown",
+      "title": "A missing value is not a false value",
+      "paragraphs": [
+        "The shared reference explains unknown, the third result of a Boolean expression. This fixture keeps the comparison result visible beside the original date. WHERE retains only true, so comparing a missing end date with today cannot implement an open-ended subscription rule by itself.",
+        "Use IS NULL to test missingness. Ordinary equality to NULL does not test it. NOT unknown remains unknown; adding NOT does not repair a missing-data policy."
+      ],
+      "caseId": "m02-unknown-counterexample"
+    },
+    {
+      "id": "ratios",
+      "title": "Choose types before division",
+      "paragraphs": [
+        "Integer division drops the fractional part toward zero. Casting its already-truncated answer to numeric is too late. Cast an operand first, or use a numeric literal before dividing. A cast explicitly asks for a type conversion; it does not make invalid text convertible.",
+        "Our rate policy is: zero eligible users means the rate is unavailable, represented by NULL. NULLIF turns that denominator into NULL. ROUND sets two displayed decimal places. COALESCE would replace NULL with a chosen fallback, but displaying zero would claim a measured zero rate."
+      ],
+      "caseId": "m02-ratio-variation"
+    },
+    {
+      "id": "types",
+      "title": "Exact values and display rules",
+      "paragraphs": [
+        "Use numeric for exact decimal amounts and specify needed precision and scale, the total digits and digits after the decimal point. A numeric(6,2) column rounds stored values to two fractional digits and rejects values that cannot fit. real and double precision are approximate binary types; their extra speed or range does not make them exact money storage.",
+        "Keep calculation precision until the report boundary. Rounding each item before summing can answer a different question from rounding the final total. Decide which rule the business requires."
+      ],
+      "caseId": "m02-types"
+    },
+    {
+      "id": "contact",
+      "title": "Define blank before calling it missing",
+      "paragraphs": [
+        "For this exercise only, leading/trailing ordinary spaces are ignored and empty text counts as missing. TRIM removes those surrounding spaces; NULLIF converts the resulting empty text to NULL; COALESCE supplies the display label. This does not remove every possible whitespace character or validate an email address.",
+        "LOWER changes case. A policy that lowercases a contact field needs a reason and a locale assumption. LIKE uses % for any sequence and _ for one character; a literal wildcard needs escaping. PostgreSQL ILIKE is its case-insensitive extension, not a portable spelling of LIKE."
+      ],
+      "caseId": "m02-contact"
+    }
+  ],
+  "checkpoint": {
+    "question": "Why is casting an integer division result different from casting its numerator?",
+    "answer": "The first cast receives a value whose fraction has already been lost. Casting the numerator makes the division itself numeric."
+  },
+  "change": {
+    "prompt": "The report now distinguishes missing eligibility counts from zero eligibility counts. Show a separate status and leave the rate NULL in both cases.",
+    "checks": [
+      "Test missing denominator before the zero branch.",
+      "Keep a measured zero numerator distinct from a missing numerator.",
+      "Do not replace every NULL with zero.",
+      "State the rounding rule and keep numeric division."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Can CASE safely hide every invalid expression?",
+      "answer": "No. It normally evaluates only the branch needed at execution, but planning can evaluate constant expressions earlier. Do not hide a constant division by zero in an unused arm and promise it is safe."
+    },
+    {
+      "question": "Is an empty string the same as NULL?",
+      "answer": "No. The contact example deliberately maps a trimmed empty string to NULL. That is a requirement of this report, not a change in how PostgreSQL stores text."
+    },
+    {
+      "question": "Is missing = missing true?",
+      "answer": "Ordinary equality with NULL yields unknown. When a task explicitly wants two missing values to compare alike, PostgreSQL IS NOT DISTINCT FROM provides that comparison; decide whether that is the intended matching rule."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "SQL quick reference",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "NULL tests and NULL-safe comparison",
+      "url": "https://www.postgresql.org/docs/18/functions-comparison.html"
+    },
+    {
+      "label": "Conditional expressions",
+      "url": "https://www.postgresql.org/docs/18/functions-conditional.html"
+    },
+    {
+      "label": "Mathematical operators",
+      "url": "https://www.postgresql.org/docs/18/functions-math.html"
+    },
+    {
+      "label": "String functions",
+      "url": "https://www.postgresql.org/docs/18/functions-string.html"
+    },
+    {
+      "label": "Types and casts",
+      "url": "https://www.postgresql.org/docs/18/sql-expressions.html"
+    },
+    {
+      "label": "Numeric types",
+      "url": "https://www.postgresql.org/docs/18/datatype-numeric.html"
+    },
+    {
+      "label": "Pattern matching",
+      "url": "https://www.postgresql.org/docs/18/functions-matching.html"
+    },
+    {
+      "label": "WHERE and unknown",
+      "url": "https://www.postgresql.org/docs/18/queries-table-expressions.html"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "sql-module-grouping-aggregation",
+  "slug": "grouping-aggregation",
+  "order": 3,
+  "version": 1,
+  "title": "Summarize the right rows",
+  "summary": "Choose the unit being counted, then separate row filters from group filters.",
+  "goal": "Defend a total using counts, missing-value checks and the result grain.",
+  "prerequisites": [
+    "query-foundations",
+    "expressions-null"
+  ],
+  "coreRefs": [
+    "dbms-sql/group-by-and-having"
+  ],
+  "sections": [
+    {
+      "id": "groups",
+      "title": "Describe one summary row",
+      "paragraphs": [
+        "Our assumed order table has one row per order, identified by id. We want one row per customer with enough paid orders. First keep paid input rows with WHERE. Then group by customer_id. Finally use HAVING to keep only groups meeting the threshold.",
+        "Before running the query, list the qualifying order IDs in each group. Adding amounts is now simple arithmetic. Do not group on a name merely because the display asks for it; different customers may share that name."
+      ],
+      "caseId": "m03-group-normal"
+    },
+    {
+      "id": "counts",
+      "title": "Count rows, known values or entities?",
+      "paragraphs": [
+        "A row count and a count of recorded amounts answer different questions. An order can exist with its amount missing. AVG uses only recorded amounts, so it is not automatically revenue divided by all orders. Decide whether missing values mean unknown, zero or invalid data.",
+        "Conditional aggregation computes several summaries from the same groups. FILTER narrows the inputs of a particular aggregate. A CASE expression can also feed an aggregate; ensure its ELSE policy matches the intended count or total."
+      ],
+      "caseId": "m03-counts-counterexample"
+    },
+    {
+      "id": "empty",
+      "title": "No rows differs from a missing amount",
+      "paragraphs": [
+        "Without GROUP BY, an aggregate query over empty input still produces one summary row. COUNT is zero while SUM and AVG are NULL. With GROUP BY, empty input makes no groups and therefore no result rows. These are different output contracts.",
+        "COALESCE can present an empty sum as zero if the report requires it. Keep enough information to distinguish no orders from existing orders with unrecorded amounts; a fallback value alone loses that distinction."
+      ],
+      "caseId": "m03-empty"
+    },
+    {
+      "id": "preserve",
+      "title": "Include customers with no orders",
+      "paragraphs": [
+        "This next variation uses LEFT JOIN, explained in the following lesson, to keep every customer. Count the nonnullable order ID, not the joined row: an unmatched customer still has one placeholder row. Keep both order_count and known_amounts beside the display total.",
+        "Here the display requirement says zero when nothing can be summed. The accompanying counts show why that zero appeared. If the business needs unknown revenue rather than a display fallback, retain the NULL total."
+      ],
+      "caseId": "m03-preserve-variation"
+    },
+    {
+      "id": "valid",
+      "title": "Grouping rules and safe extensions",
+      "paragraphs": [
+        "Ordinarily, selected columns outside an aggregate must be grouped. PostgreSQL also recognizes a functional dependency when a base table primary key is included: that key fixes the other columns from that table. Do not generalize this to every unique-looking column, joined result or database engine. Group explicit IDs and labels for a readable portable starting point.",
+        "When joining two child collections, adding GROUP BY afterwards does not undo the multiplied inputs. The next lesson traces that failure and reduces each child to the required grain before joining. For order-sensitive aggregates such as a text list, place ordering inside the aggregate rather than relying on the input scan order."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "A customer has one order with a NULL amount. What should order count, known amount count and raw sum be?",
+    "answer": "One order, zero known amounts, and NULL raw sum. Replacing the sum with zero is a display or business policy, not evidence that the recorded amount was zero."
+  },
+  "change": {
+    "prompt": "Now list every customer with a paid-order count and a pending-order count, including customers with no orders.",
+    "checks": [
+      "Preserve customers before counting.",
+      "Count a nonnullable order ID in each status filter.",
+      "Keep status conditions inside the join or aggregate when the customer must remain.",
+      "Check duplicate customer names and an all-NULL amount group."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Can HAVING replace WHERE?",
+      "answer": "They apply to different stages. WHERE chooses input rows; HAVING chooses completed groups. Moving a condition can change both the aggregate and which groups exist."
+    },
+    {
+      "question": "Would SUM(DISTINCT amount) fix an inflated joined total?",
+      "answer": "No. Two different real orders can have the same amount. It would discard a legitimate occurrence. Fix the input grain instead."
+    },
+    {
+      "question": "Is the average of customer averages the overall order average?",
+      "answer": "Not generally. Customers can have different numbers of known amounts. Carry the sum and known-value count, combine those, and divide with an explicit zero-count policy."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "SQL quick reference",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Aggregates, counts and empty input",
+      "url": "https://www.postgresql.org/docs/18/functions-aggregate.html"
+    },
+    {
+      "label": "GROUP BY, HAVING and functional dependencies",
+      "url": "https://www.postgresql.org/docs/18/queries-table-expressions.html"
+    }
+  ]
+}

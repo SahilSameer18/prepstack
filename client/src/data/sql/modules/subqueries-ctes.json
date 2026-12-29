@@ -1,0 +1,141 @@
+{
+  "id": "sql-module-subqueries-ctes",
+  "slug": "subqueries-ctes",
+  "order": 5,
+  "version": 1,
+  "title": "Ask about other rows with subqueries",
+  "summary": "Use existence, scalar values and named query stages with explicit NULL rules.",
+  "goal": "Choose an expression that preserves the requested rows and explain its boundary cases.",
+  "prerequisites": [
+    "query-foundations",
+    "expressions-null",
+    "grouping-aggregation",
+    "joins"
+  ],
+  "coreRefs": [
+    "dbms-sql/subqueries",
+    "dbms-sql/views-and-ctes"
+  ],
+  "sections": [
+    {
+      "id": "scalar",
+      "title": "Compare a value with a summary",
+      "paragraphs": [
+        "A scalar subquery supplies one value. Here a summary of all known product prices supplies the comparison threshold. Compute that average by hand first: (10 + 30 + 40) / 3. The product with a missing price is neither above nor below the threshold.",
+        "A scalar subquery must return one column and at most one row. Zero rows means NULL; more than one row is an error. An aggregate without GROUP BY still returns one row even on empty input, but its AVG can be NULL. Do not add LIMIT 1 to hide ambiguous data without a winner rule."
+      ],
+      "caseId": "m05-scalar-normal"
+    },
+    {
+      "id": "correlated",
+      "title": "Make the comparison relative to each row",
+      "paragraphs": [
+        "A correlated subquery refers to the surrounding row. The variation compares each product against the known-price average in its own category. The aliases show which product supplies the category and which products supply the average. The threshold changes with the outer category; it is not the global average.",
+        "EXISTS asks whether a matching row exists. Its selected values usually do not matter, so SELECT 1 is a useful convention. Several matches do not duplicate the outer row. Do not put side effects in an existence test or assume its subquery will run to completion."
+      ],
+      "caseId": "m05-correlated"
+    },
+    {
+      "id": "exists",
+      "title": "State the meaning of absence",
+      "paragraphs": [
+        "Assume candidates are allowed when there is no blocked row with an equal lookup key. The fixture includes a matching key, an unmatched key and a missing outer key. NOT EXISTS keeps the latter two because ordinary equality does not make a missing key match anything.",
+        "That last outcome is a policy choice. If missing candidate keys must be rejected, add an explicit non-NULL requirement. If missing should match missing, use a NULL-safe comparison deliberately. These are different requirements, not interchangeable rewrites."
+      ],
+      "caseId": "m05-exists-normal"
+    },
+    {
+      "id": "membership",
+      "title": "Expose the NULL trap instead of memorizing a ban",
+      "paragraphs": [
+        "IN tests membership in a single-column result here. A matching value makes IN true; no match with a NULL on the right can leave the answer unknown. NOT IN then remains unknown, and WHERE discards it. The visible Boolean columns below show why a nonmatching key can disappear."
+      ],
+      "caseId": "m05-notin-counterexample"
+    },
+    {
+      "id": "empty",
+      "title": "An empty membership input is its own case",
+      "paragraphs": [
+        "When the right-side query returns no rows, IN is false and NOT IN is true, including for our missing outer key. Predict the empty case separately instead of applying the nonempty-NULL intuition. For a nonempty right side, a missing outer key generally leaves equality membership unknown.",
+        "A rewrite from NOT IN to NOT EXISTS needs the same missing-key requirements, not just similar-looking syntax. Duplicate blocked rows do not affect existence; duplicate candidate rows would remain separate outer rows unless the task says otherwise."
+      ],
+      "caseId": "m05-empty-variation"
+    },
+    {
+      "id": "stages",
+      "title": "Name stages to make the grain readable",
+      "paragraphs": [
+        "WITH names query stages, called common table expressions or CTEs, for one statement. In this example, paid_totals has one row per customer before the final filter. Naming that grain makes it easier to see why the final result has one row per qualifying customer. A derived table in FROM could express the same stage.",
+        "A CTE is not a promise of a stored temporary result or a performance improvement. PostgreSQL can fold an eligible nonrecursive, side-effect-free CTE into its parent. Repeated references commonly favor materialization; MATERIALIZED and NOT MATERIALIZED affect that choice under their documented conditions. Examine a real plan before making a performance claim."
+      ],
+      "caseId": "m05-cte"
+    },
+    {
+      "id": "views",
+      "title": "Reuse a query with the right scope",
+      "paragraphs": [
+        "A view names a query for reuse beyond a single statement; an ordinary view does not itself store the query result. Use the shared Notes reference for the existing view explanation. A CTE is local to its statement. Neither a readable name nor a view alone establishes secure access; permissions and the view configuration still matter.",
+        "Use the query-plans lesson later to compare alternative shapes on representative data. A join, correlated subquery and CTE are ways to state work; none is always the fastest spelling."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "Why can NOT EXISTS keep a candidate with a missing key while a nonempty NOT IN test returns unknown?",
+    "answer": "NOT EXISTS asks whether any equality comparison became true; none does for the missing outer key. NOT IN combines equality-based membership with SQL missing-value logic. Decide explicitly whether a missing candidate key is eligible."
+  },
+  "change": {
+    "prompt": "Find candidates absent from the block list, but now reject missing candidate keys. Then change the rule so missing matches missing.",
+    "checks": [
+      "For rejection, require the candidate key to be non-NULL.",
+      "For missing-equals-missing, use IS NOT DISTINCT FROM inside the existence comparison.",
+      "Check matching, nonmatching and missing keys plus an empty block list.",
+      "Keep one result row per candidate rather than one per matching block row."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Does SELECT 1 make EXISTS count one row?",
+      "answer": "No. EXISTS returns a Boolean based on whether any row is produced. The literal is a readable convention, not a row limit or a count."
+    },
+    {
+      "question": "When is a join an equivalent alternative?",
+      "answer": "Check multiplicity and missing rows. A join can multiply a candidate for multiple matching rows; an existence test cannot. An outer join absence test must inspect a nonnullable matched key and use the same matching predicate."
+    },
+    {
+      "question": "What happens if every product price is NULL?",
+      "answer": "The aggregate AVG is NULL, so price > average is unknown for every row and WHERE keeps none. A default threshold would need a separate stated requirement."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "SQL quick reference",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Views and permissions",
+      "url": "https://www.postgresql.org/docs/18/sql-createview.html"
+    },
+    {
+      "label": "NULL-safe comparison",
+      "url": "https://www.postgresql.org/docs/18/functions-comparison.html"
+    },
+    {
+      "label": "Scalar subqueries and expressions",
+      "url": "https://www.postgresql.org/docs/18/sql-expressions.html"
+    },
+    {
+      "label": "EXISTS, IN and NOT IN",
+      "url": "https://www.postgresql.org/docs/18/functions-subquery.html"
+    },
+    {
+      "label": "WITH and materialization",
+      "url": "https://www.postgresql.org/docs/18/queries-with.html"
+    },
+    {
+      "label": "SELECT and views as inputs",
+      "url": "https://www.postgresql.org/docs/18/sql-select.html"
+    }
+  ]
+}

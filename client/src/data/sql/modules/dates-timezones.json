@@ -1,0 +1,95 @@
+{
+  "id": "sql-module-dates-timezones",
+  "slug": "dates-timezones",
+  "order": 9,
+  "version": 1,
+  "title": "Dates and time zones",
+  "summary": "Separate an instant from the clock on a local calendar.",
+  "goal": "Build reliable reporting boundaries in a named time zone.",
+  "prerequisites": [
+    "expressions-null",
+    "grouping-aggregation"
+  ],
+  "coreRefs": [
+    "dbms-sql/null-and-three-valued-logic"
+  ],
+  "sections": [
+    {
+      "id": "dates-timezones-1",
+      "title": "Choose what a value means",
+      "paragraphs": [
+        "A timestamp without time zone is a local date and clock reading. A timestamptz represents an instant; PostgreSQL stores it internally in UTC and displays it in the session zone. It does not remember the original zone name. Store that name separately when the business needs it."
+      ],
+      "caseId": "m09-types"
+    },
+    {
+      "id": "dates-timezones-2",
+      "title": "Name the reporting calendar",
+      "paragraphs": [
+        "An instant can fall on different dates in different zones. Choose the reporting zone before extracting a day or month. AT TIME ZONE interprets a timestamp as a local clock in a named zone; applied to timestamptz it instead returns that zone's local clock."
+      ],
+      "caseId": "m09-month"
+    },
+    {
+      "id": "dates-timezones-3",
+      "title": "Use two boundaries",
+      "paragraphs": [
+        "A half-open range includes its start and excludes its end. This includes midnight once across adjacent reports and avoids guessing an end-of-day fractional second. Derive both local midnights in America/New_York and compare the original instant column against them."
+      ],
+      "caseId": "m09-day"
+    },
+    {
+      "id": "dates-timezones-4",
+      "title": "Expect daylight-saving changes",
+      "paragraphs": [
+        "Daylight saving time changes local clock offsets during the year. A fixed offset cannot describe that whole calendar. The spring day's elapsed time is 23 hours and the autumn day's is 25 in this example. Adding a fixed 24 hours is a different question from finding the next local midnight."
+      ],
+      "caseId": "m09-dst"
+    },
+    {
+      "id": "dates-timezones-5",
+      "title": "Reject hidden assumptions",
+      "paragraphs": [
+        "A local clock during a repeated or skipped hour needs an explicit interpretation policy. Prefer an offset-bearing instant when recording an event. Avoid mixing timestamp and timestamptz in comparisons without deciding the zone: session settings can otherwise supply an unintended interpretation."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "Why is an upper bound of 23:59:59 unsafe?",
+    "answer": "It misses later fractional seconds. Use an exclusive next-midnight bound derived in the reporting zone."
+  },
+  "change": {
+    "prompt": "Change the report to a calendar month in Asia/Kolkata.",
+    "checks": [
+      "Construct the first local midnight and the next month's first midnight.",
+      "Convert both boundaries to instants.",
+      "Keep >= start and < next_start, including empty months only if a calendar is added."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Does UTC storage keep the original zone?",
+      "answer": "No. Save a separate named-zone field when needed."
+    },
+    {
+      "question": "Is a previous LAG row necessarily yesterday?",
+      "answer": "No. Sparse activity may skip dates; join a calendar for day-by-day requirements."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "Review the SQL Notes",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "PostgreSQL 18: Date/time types",
+      "url": "https://www.postgresql.org/docs/18/datatype-datetime.html"
+    },
+    {
+      "label": "PostgreSQL 18: Date/time functions",
+      "url": "https://www.postgresql.org/docs/18/functions-datetime.html"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "id": "m02-case-normal",
+    "title": "Enabled and open-ended subscriptions",
+    "explanation": "Assumed synthetic data. The fixed report date makes the result repeatable; the disabled branch wins first.",
+    "setup": "CREATE TEMP TABLE subscriptions (id integer PRIMARY KEY, enabled boolean NOT NULL, end_day date);\nINSERT INTO subscriptions\nVALUES (1,true,NULL),(2,true,DATE '2026-01-01'),(3,false,NULL),(4,true,DATE '2026-02-01');",
+    "sql": "SELECT id, CASE WHEN NOT enabled THEN 'disabled' WHEN end_day IS NULL OR end_day >= DATE '2026-02-01' THEN 'current' ELSE 'expired' END AS status\nFROM subscriptions\nORDER BY id;",
+    "columns": [
+      "id",
+      "status"
+    ],
+    "expected": [
+      [
+        "1",
+        "current"
+      ],
+      [
+        "2",
+        "expired"
+      ],
+      [
+        "3",
+        "disabled"
+      ],
+      [
+        "4",
+        "current"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "subscriptions",
+        "columns": [
+          "id",
+          "enabled",
+          "end_day"
+        ],
+        "rows": [
+          [
+            "1",
+            "true",
+            null
+          ],
+          [
+            "2",
+            "true",
+            "2026-01-01"
+          ],
+          [
+            "3",
+            "false",
+            null
+          ],
+          [
+            "4",
+            "true",
+            "2026-02-01"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m02-unknown-counterexample",
+    "title": "Inspect unknown before filtering",
+    "explanation": "Assumed synthetic data. Negating the comparison still does not classify a missing end date.",
+    "setup": "CREATE TEMP TABLE subscriptions (id integer PRIMARY KEY, enabled boolean NOT NULL, end_day date);\nINSERT INTO subscriptions\nVALUES (1,true,NULL),(2,true,DATE '2026-01-01'),(3,false,NULL),(4,true,DATE '2026-02-01');",
+    "sql": "SELECT id, end_day >= DATE '2026-02-01' AS date_test, NOT (end_day >= DATE '2026-02-01') AS negated_test\nFROM subscriptions\nORDER BY id;",
+    "columns": [
+      "id",
+      "date_test",
+      "negated_test"
+    ],
+    "expected": [
+      [
+        "1",
+        null,
+        null
+      ],
+      [
+        "2",
+        "f",
+        "t"
+      ],
+      [
+        "3",
+        null,
+        null
+      ],
+      [
+        "4",
+        "t",
+        "f"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m02-ratio-variation",
+    "title": "Numeric rates with zero and missing denominators",
+    "explanation": "Assumed synthetic data. The two zero numerators have different meanings because their denominators differ.",
+    "setup": "CREATE TEMP TABLE metrics (id integer PRIMARY KEY, converted integer, eligible integer);\nINSERT INTO metrics\nVALUES (1,1,4),(2,0,0),(3,0,4),(4,1,NULL);",
+    "sql": "SELECT id, converted / NULLIF(eligible,0) AS integer_ratio, ROUND(100.0 * converted / NULLIF(eligible,0),2) AS percent\nFROM metrics\nORDER BY id;",
+    "columns": [
+      "id",
+      "integer_ratio",
+      "percent"
+    ],
+    "expected": [
+      [
+        "1",
+        "0",
+        "25.00"
+      ],
+      [
+        "2",
+        null,
+        null
+      ],
+      [
+        "3",
+        "0",
+        "0.00"
+      ],
+      [
+        "4",
+        null,
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m02-types",
+    "title": "A cast changes the operation and a scale changes storage",
+    "explanation": "Assumed synthetic data. The stored amount follows the declared scale; the late cast cannot recover a fraction.",
+    "setup": "CREATE TEMP TABLE amounts (id integer PRIMARY KEY, amount numeric(6,2));\nINSERT INTO amounts\nVALUES (1,12.345);",
+    "sql": "SELECT id, amount, CAST(1 AS numeric) / 4 = 0.25 AS numeric_quarter, CAST(1 / 4 AS numeric) = 0.25 AS late_cast_quarter\nFROM amounts\nORDER BY id;",
+    "columns": [
+      "id",
+      "amount",
+      "numeric_quarter",
+      "late_cast_quarter"
+    ],
+    "expected": [
+      [
+        "1",
+        "12.35",
+        "t",
+        "f"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m02-contact",
+    "title": "Missing contact details with a narrow blank rule",
+    "explanation": "Assumed synthetic data. The only normalization rule here is trimming surrounding ordinary spaces.",
+    "setup": "CREATE TEMP TABLE contacts (id integer PRIMARY KEY, email text);\nINSERT INTO contacts\nVALUES (1,NULL),(2,''),(3,'   '),(4,'  hello@example.test  ');",
+    "sql": "SELECT id, COALESCE(NULLIF(TRIM(email),''),'missing') AS contact\nFROM contacts\nORDER BY id;",
+    "columns": [
+      "id",
+      "contact"
+    ],
+    "expected": [
+      [
+        "1",
+        "missing"
+      ],
+      [
+        "2",
+        "missing"
+      ],
+      [
+        "3",
+        "missing"
+      ],
+      [
+        "4",
+        "hello@example.test"
+      ]
+    ],
+    "compare": "ordered"
+  }
+]

@@ -1,0 +1,223 @@
+[
+  {
+    "id": "m13-transfer",
+    "title": "Commit both sides of a transfer",
+    "explanation": "Assumed, synthetic data. Assume an application has validated a positive transfer of 30, both accounts and authorization. The two writes commit together: 100 - 30 = 70 and 20 + 30 = 50.",
+    "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance int NOT NULL CHECK(balance>=0));\n\nINSERT INTO accounts VALUES (1,100),(2,20);",
+    "steps": [
+      {
+        "sql": "BEGIN;"
+      },
+      {
+        "sql": "UPDATE accounts SET balance=balance-30\nWHERE id=1 AND balance>=30\nRETURNING id,balance;",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "expected": [
+          [
+            "1",
+            "70"
+          ]
+        ]
+      },
+      {
+        "sql": "UPDATE accounts SET balance=balance+30\nWHERE id=2\nRETURNING id,balance;",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "expected": [
+          [
+            "2",
+            "50"
+          ]
+        ]
+      },
+      {
+        "sql": "COMMIT;"
+      },
+      {
+        "sql": "SELECT id,balance\nFROM accounts\nORDER BY id;",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "expected": [
+          [
+            "1",
+            "70"
+          ],
+          [
+            "2",
+            "50"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 4,
+    "inputTables": [
+      {
+        "title": "accounts",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "rows": [
+          [
+            "1",
+            "100"
+          ],
+          [
+            "2",
+            "20"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m13-rollback",
+    "title": "An error after the first write",
+    "explanation": "Assumed, synthetic data. The second write violates the nonnegative balance constraint. ROLLBACK restores the first write too; do not leave the connection in its aborted transaction.",
+    "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance int NOT NULL CHECK(balance>=0));\n\nINSERT INTO accounts VALUES (1,100),(2,20);",
+    "steps": [
+      {
+        "sql": "BEGIN;"
+      },
+      {
+        "sql": "UPDATE accounts SET balance=balance-30\nWHERE id=1;"
+      },
+      {
+        "sql": "UPDATE accounts SET balance=-1\nWHERE id=2;",
+        "expectedSqlState": "23514"
+      },
+      {
+        "sql": "ROLLBACK;"
+      },
+      {
+        "sql": "SELECT id,balance\nFROM accounts\nORDER BY id;",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "expected": [
+          [
+            "1",
+            "100"
+          ],
+          [
+            "2",
+            "20"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 4
+  },
+  {
+    "id": "m13-savepoint",
+    "title": "Recover an optional part with a savepoint",
+    "explanation": "Assumed, synthetic data. A savepoint marks a point inside a transaction. Recover the failed optional change, keep the earlier valid change, then commit.",
+    "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance int NOT NULL CHECK(balance>=0));\n\nINSERT INTO accounts VALUES (1,100),(2,20);",
+    "steps": [
+      {
+        "sql": "BEGIN;"
+      },
+      {
+        "sql": "UPDATE accounts SET balance=balance-10\nWHERE id=1;"
+      },
+      {
+        "sql": "SAVEPOINT optional_change;"
+      },
+      {
+        "sql": "UPDATE accounts SET balance=-1\nWHERE id=2;",
+        "expectedSqlState": "23514"
+      },
+      {
+        "sql": "ROLLBACK TO SAVEPOINT optional_change;"
+      },
+      {
+        "sql": "RELEASE SAVEPOINT optional_change;"
+      },
+      {
+        "sql": "COMMIT;"
+      },
+      {
+        "sql": "SELECT id,balance\nFROM accounts\nORDER BY id;",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "expected": [
+          [
+            "1",
+            "90"
+          ],
+          [
+            "2",
+            "20"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 7
+  },
+  {
+    "id": "m13-sequence",
+    "title": "Sequence numbers survive rollback",
+    "explanation": "Assumed, synthetic data. Sequence allocation is not a gapless transaction counter. Rolling back the insert does not give back its sequence value.",
+    "setup": "CREATE TEMP SEQUENCE demo_ids START 1;\n\nCREATE TEMP TABLE entries(id int DEFAULT nextval('demo_ids'),label text);",
+    "steps": [
+      {
+        "sql": "BEGIN;"
+      },
+      {
+        "sql": "INSERT INTO entries(label) VALUES ('rolled back');"
+      },
+      {
+        "sql": "ROLLBACK;"
+      },
+      {
+        "sql": "INSERT INTO entries(label) VALUES ('kept')\nRETURNING id,label;",
+        "columns": [
+          "id",
+          "label"
+        ],
+        "expected": [
+          [
+            "2",
+            "kept"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 3
+  },
+  {
+    "id": "m13-isolation-setting",
+    "title": "Choose isolation before work",
+    "explanation": "Assumed, synthetic data. The setting names the intended snapshot contract. This single-session check confirms the setting; it does not demonstrate a concurrent schedule.",
+    "setup": "",
+    "steps": [
+      {
+        "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;"
+      },
+      {
+        "sql": "SHOW transaction_isolation;",
+        "columns": [
+          "transaction_isolation"
+        ],
+        "expected": [
+          [
+            "repeatable read"
+          ]
+        ]
+      },
+      {
+        "sql": "ROLLBACK;"
+      }
+    ],
+    "displayStep": 1
+  }
+]

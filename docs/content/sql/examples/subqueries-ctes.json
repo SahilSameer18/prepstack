@@ -1,0 +1,183 @@
+[
+  {
+    "id": "m05-scalar-normal",
+    "title": "Products above the global known-price average",
+    "explanation": "Assumed synthetic data. The known-price average is 80 / 3. Missing price is excluded from the average and cannot pass the comparison.",
+    "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, category text NOT NULL, price numeric(8,2));\nINSERT INTO products\nVALUES (1,'book',10),(2,'book',30),(3,'game',40),(4,'game',NULL);",
+    "sql": "SELECT id, category, price\nFROM products\nWHERE price > (\n  SELECT AVG(price)\n  FROM products)\nORDER BY id;",
+    "columns": [
+      "id",
+      "category",
+      "price"
+    ],
+    "expected": [
+      [
+        "2",
+        "book",
+        "30.00"
+      ],
+      [
+        "3",
+        "game",
+        "40.00"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "products",
+        "columns": [
+          "id",
+          "category",
+          "price"
+        ],
+        "rows": [
+          [
+            "1",
+            "book",
+            "10.00"
+          ],
+          [
+            "2",
+            "book",
+            "30.00"
+          ],
+          [
+            "3",
+            "game",
+            "40.00"
+          ],
+          [
+            "4",
+            "game",
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m05-correlated",
+    "title": "Change the threshold to the same category",
+    "explanation": "Assumed synthetic data. Books average 20; the only known game price equals its category average rather than exceeding it.",
+    "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, category text NOT NULL, price numeric(8,2));\nINSERT INTO products\nVALUES (1,'book',10),(2,'book',30),(3,'game',40),(4,'game',NULL);",
+    "sql": "SELECT p.id, p.category, p.price\nFROM products p\nWHERE p.price > (\n  SELECT AVG(other.price)\n  FROM products other\n  WHERE other.category = p.category)\nORDER BY p.id;",
+    "columns": [
+      "id",
+      "category",
+      "price"
+    ],
+    "expected": [
+      [
+        "2",
+        "book",
+        "30.00"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m05-exists-normal",
+    "title": "Absence under ordinary equality",
+    "explanation": "Assumed synthetic data. The assumed rule permits missing candidate keys because none compares equal to a blocked key.",
+    "setup": "CREATE TEMP TABLE candidates (id integer PRIMARY KEY, lookup_key integer);\nINSERT INTO candidates\nVALUES (1,10),(2,20),(3,NULL);\nCREATE TEMP TABLE blocked (lookup_key integer);\nINSERT INTO blocked\nVALUES (10),(NULL);",
+    "sql": "SELECT c.id, c.lookup_key\nFROM candidates c\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM blocked b\n  WHERE b.lookup_key = c.lookup_key)\nORDER BY c.id;",
+    "columns": [
+      "id",
+      "lookup_key"
+    ],
+    "expected": [
+      [
+        "2",
+        "20"
+      ],
+      [
+        "3",
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m05-notin-counterexample",
+    "title": "See matching, unknown and negated membership",
+    "explanation": "Assumed synthetic data. The right-side NULL prevents a definite nonmembership answer for the nonmatching key.",
+    "setup": "CREATE TEMP TABLE candidates (id integer PRIMARY KEY, lookup_key integer);\nINSERT INTO candidates\nVALUES (1,10),(2,20),(3,NULL);\nCREATE TEMP TABLE blocked (lookup_key integer);\nINSERT INTO blocked\nVALUES (10),(NULL);",
+    "sql": "SELECT id, lookup_key, lookup_key IN (\n  SELECT lookup_key\n  FROM blocked) AS is_blocked, lookup_key NOT IN (\n  SELECT lookup_key\n  FROM blocked) AS not_blocked\nFROM candidates\nORDER BY id;",
+    "columns": [
+      "id",
+      "lookup_key",
+      "is_blocked",
+      "not_blocked"
+    ],
+    "expected": [
+      [
+        "1",
+        "10",
+        "t",
+        "f"
+      ],
+      [
+        "2",
+        "20",
+        null,
+        null
+      ],
+      [
+        "3",
+        null,
+        null,
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m05-empty-variation",
+    "title": "Empty membership includes the missing outer key",
+    "explanation": "Assumed synthetic data. The empty right side supplies no matching or uncertain comparison rows.",
+    "setup": "CREATE TEMP TABLE candidates (id integer PRIMARY KEY, lookup_key integer);\nINSERT INTO candidates\nVALUES (1,10),(2,20),(3,NULL);\nCREATE TEMP TABLE blocked (lookup_key integer);\nINSERT INTO blocked\nVALUES (10),(NULL);",
+    "sql": "SELECT id, lookup_key IN (\n  SELECT lookup_key\n  FROM blocked\n  WHERE false) AS is_blocked, lookup_key NOT IN (\n  SELECT lookup_key\n  FROM blocked\n  WHERE false) AS not_blocked\nFROM candidates\nORDER BY id;",
+    "columns": [
+      "id",
+      "is_blocked",
+      "not_blocked"
+    ],
+    "expected": [
+      [
+        "1",
+        "f",
+        "t"
+      ],
+      [
+        "2",
+        "f",
+        "t"
+      ],
+      [
+        "3",
+        "f",
+        "t"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m05-cte",
+    "title": "Name the paid-total stage",
+    "explanation": "Assumed synthetic data. The named stage filters paid rows before grouping. The final query filters its customer-grain summaries.",
+    "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders\nVALUES (1,10,20,'paid'),(2,10,30,'paid'),(3,20,90,'pending'),(4,30,40,'paid');",
+    "sql": "WITH paid_totals AS (\n  SELECT customer_id, SUM(amount) AS total\n  FROM orders\n  WHERE status = 'paid'\n  GROUP BY customer_id)\nSELECT customer_id, total\nFROM paid_totals\nWHERE total >= 45\nORDER BY customer_id;",
+    "columns": [
+      "customer_id",
+      "total"
+    ],
+    "expected": [
+      [
+        "10",
+        "50"
+      ]
+    ],
+    "compare": "ordered"
+  }
+]

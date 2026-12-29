@@ -1,3 +1,4 @@
+import { sqlPages } from './sqlPages.js';
 import { lldPages } from './lldPages.js';
 // Single source of truth for everything search engines and social apps read about a page.
 // Plain JS (no React) on purpose: the app uses it at runtime AND scripts/prerender.mjs uses it at build time
@@ -79,6 +80,7 @@ const SECTION_PAGES = NOTES.flatMap((n) => (SECTIONS[n.slug] || []).map((s, i, l
 
 const pages = [
   ...lldPages,
+  ...sqlPages,
   {
     path: '/dsa/thinking', kind: 'index', priority: 0.8, changefreq: 'monthly', parent: { name: 'DSA', path: '/dsa' },
     title: 'DSA Thinking: Recognize Patterns and Solve Problems',

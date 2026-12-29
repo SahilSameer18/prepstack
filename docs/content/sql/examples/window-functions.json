@@ -1,0 +1,221 @@
+[
+  {
+    "id": "m07-ranks",
+    "title": "One row number, three ranking meanings",
+    "explanation": "Assumed, synthetic data. Team A has two equal scores. The ranking order uses points alone to keep business ties; numbering adds id to choose a repeatable row order.",
+    "setup": "CREATE TEMP TABLE scores(id int PRIMARY KEY, team text, points int);\n\nINSERT INTO scores VALUES (1,'A',90),(2,'A',90),(3,'A',70),(4,'B',80);",
+    "sql": "SELECT id, team, points, row_number() OVER (PARTITION BY team\n  ORDER BY points DESC,id) AS row_no, rank() OVER (PARTITION BY team\n  ORDER BY points DESC) AS place, dense_rank() OVER (PARTITION BY team\n  ORDER BY points DESC) AS score_level\nFROM scores\nORDER BY team,row_no;",
+    "columns": [
+      "id",
+      "team",
+      "points",
+      "row_no",
+      "place",
+      "score_level"
+    ],
+    "expected": [
+      [
+        "1",
+        "A",
+        "90",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "A",
+        "90",
+        "2",
+        "1",
+        "1"
+      ],
+      [
+        "3",
+        "A",
+        "70",
+        "3",
+        "3",
+        "2"
+      ],
+      [
+        "4",
+        "B",
+        "80",
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "scores",
+        "columns": [
+          "id",
+          "team",
+          "points"
+        ],
+        "rows": [
+          [
+            "1",
+            "A",
+            "90"
+          ],
+          [
+            "2",
+            "A",
+            "90"
+          ],
+          [
+            "3",
+            "A",
+            "70"
+          ],
+          [
+            "4",
+            "B",
+            "80"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m07-frames",
+    "title": "Peers change a running total",
+    "explanation": "Assumed, synthetic data. The default ordered frame includes both equal scores. Explicit ROWS with a unique order advances one row at a time.",
+    "setup": "CREATE TEMP TABLE scores(id int PRIMARY KEY, team text, points int);\n\nINSERT INTO scores VALUES (1,'A',90),(2,'A',90),(3,'A',70),(4,'B',80);",
+    "sql": "SELECT id, points, sum(points) OVER (PARTITION BY team\n  ORDER BY points DESC) AS peer_total, sum(points) OVER (PARTITION BY team\n  ORDER BY points DESC,id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS row_total\nFROM scores\nWHERE team='A'\nORDER BY points DESC,id;",
+    "columns": [
+      "id",
+      "points",
+      "peer_total",
+      "row_total"
+    ],
+    "expected": [
+      [
+        "1",
+        "90",
+        "180",
+        "90"
+      ],
+      [
+        "2",
+        "90",
+        "180",
+        "180"
+      ],
+      [
+        "3",
+        "70",
+        "250",
+        "250"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m07-offsets",
+    "title": "Previous observed row, including missing values",
+    "explanation": "Assumed, synthetic data. LAG moves one observed row. The NULL in February is retained; LEAD on the last row has no next row.",
+    "setup": "CREATE TEMP TABLE months(month date, amount int);\n\nINSERT INTO months VALUES ('2026-01-01',10),('2026-02-01',NULL),('2026-04-01',40);",
+    "sql": "SELECT month, amount, lag(amount) OVER (\n  ORDER BY month) AS previous_amount, lead(amount) OVER (\n  ORDER BY month) AS next_amount\nFROM months\nORDER BY month;",
+    "columns": [
+      "month",
+      "amount",
+      "previous_amount",
+      "next_amount"
+    ],
+    "expected": [
+      [
+        "2026-01-01",
+        "10",
+        null,
+        null
+      ],
+      [
+        "2026-02-01",
+        null,
+        "10",
+        "40"
+      ],
+      [
+        "2026-04-01",
+        "40",
+        null,
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m07-last-value",
+    "title": "Last in this frame or last in the team?",
+    "explanation": "Assumed, synthetic data. For the first row, the default frame ends among the highest-score peers. The explicit full frame reaches the team's final score.",
+    "setup": "CREATE TEMP TABLE scores(id int PRIMARY KEY, team text, points int);\n\nINSERT INTO scores VALUES (1,'A',90),(2,'A',90),(3,'A',70),(4,'B',80);",
+    "sql": "SELECT id, points, last_value(points) OVER (PARTITION BY team\n  ORDER BY points DESC) AS frame_last, last_value(points) OVER (PARTITION BY team\n  ORDER BY points DESC,id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS team_last\nFROM scores\nWHERE team='A'\nORDER BY points DESC,id;",
+    "columns": [
+      "id",
+      "points",
+      "frame_last",
+      "team_last"
+    ],
+    "expected": [
+      [
+        "1",
+        "90",
+        "90",
+        "70"
+      ],
+      [
+        "2",
+        "90",
+        "90",
+        "70"
+      ],
+      [
+        "3",
+        "70",
+        "70",
+        "70"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m07-top-ties",
+    "title": "Top score levels",
+    "explanation": "Assumed, synthetic data. Rank first in a CTE, then filter. Two score levels means three rows for A, not exactly two rows.",
+    "setup": "CREATE TEMP TABLE scores(id int PRIMARY KEY, team text, points int);\n\nINSERT INTO scores VALUES (1,'A',90),(2,'A',90),(3,'A',70),(4,'B',80);",
+    "sql": "WITH ranked AS (\n  SELECT *, dense_rank() OVER (PARTITION BY team\n    ORDER BY points DESC) AS level\n  FROM scores)\nSELECT id,team,points\nFROM ranked\nWHERE level<=2\nORDER BY team,points DESC,id;",
+    "columns": [
+      "id",
+      "team",
+      "points"
+    ],
+    "expected": [
+      [
+        "1",
+        "A",
+        "90"
+      ],
+      [
+        "2",
+        "A",
+        "90"
+      ],
+      [
+        "3",
+        "A",
+        "70"
+      ],
+      [
+        "4",
+        "B",
+        "80"
+      ]
+    ],
+    "compare": "ordered"
+  }
+]

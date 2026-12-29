@@ -1,3 +1,5 @@
+import { modules as sqlModules } from '../src/data/sql/modules.js';
+import { publicSqlContent } from './sql-prerender.mjs';
 import { guideBySlug } from '../src/data/lld/guides.js';
 import { caseBySlug } from '../src/data/lld/cases.js';
 import { assignmentBySlug } from '../src/data/lld/assignments.js';
@@ -70,6 +72,8 @@ const extraFor = (page) => {
   const parts = (page.path || '').split('/').filter(Boolean);
   const lld = publicLldContent(page.path, { guides: guideBySlug, cases: caseBySlug, assignments: assignmentBySlug });
   if (lld) return lld;
+  const sql = publicSqlContent(page.path, sqlModules);
+  if (sql) return sql;
   if (parts[0] === 'notes' && parts.length === 3) {
     const body = BODY.notes[parts[1]]?.[parts[2]];
     if (body) return { intro: body.overview, heading: 'Topics in this section', items: body.topics };

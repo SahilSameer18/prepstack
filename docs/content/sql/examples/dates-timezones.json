@@ -1,0 +1,109 @@
+[
+  {
+    "id": "m09-types",
+    "title": "A wall clock needs a zone",
+    "explanation": "Assumed, synthetic data. Interpret a local clock in Kolkata, or display a known instant in that zone. These are opposite directions of AT TIME ZONE.",
+    "setup": "",
+    "sql": "SELECT (timestamp '2026-01-01 09:00' AT TIME ZONE 'Asia/Kolkata') AS instant, (timestamptz '2026-01-01 03:30+00' AT TIME ZONE 'Asia/Kolkata') AS local_clock;",
+    "columns": [
+      "instant",
+      "local_clock"
+    ],
+    "expected": [
+      [
+        "2026-01-01 03:30:00+00",
+        "2026-01-01 09:00:00"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m09-day",
+    "title": "Report one named-zone calendar day",
+    "explanation": "Assumed, synthetic data. New York's assumed reporting day begins at 05:00 UTC and ends at 04:00 UTC next date. The exact next midnight belongs to the next day.",
+    "setup": "CREATE TEMP TABLE events(id int,at timestamptz);\n\nINSERT INTO events VALUES (1,'2026-03-08 04:59:59+00'),(2,'2026-03-08 05:00+00'),(3,'2026-03-09 03:59:59+00'),(4,'2026-03-09 04:00+00');",
+    "sql": "WITH bounds AS (\n  SELECT timestamp '2026-03-08 00:00' AT TIME ZONE 'America/New_York' AS lo, timestamp '2026-03-09 00:00' AT TIME ZONE 'America/New_York' AS hi)\nSELECT e.id,e.at\nFROM events e\nCROSS JOIN bounds b\nWHERE e.at>=b.lo AND e.at<b.hi\nORDER BY e.at,e.id;",
+    "columns": [
+      "id",
+      "at"
+    ],
+    "expected": [
+      [
+        "2",
+        "2026-03-08 05:00:00+00"
+      ],
+      [
+        "3",
+        "2026-03-09 03:59:59+00"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "events (UTC)",
+        "columns": [
+          "id",
+          "at"
+        ],
+        "rows": [
+          [
+            "1",
+            "2026-03-08 04:59:59+00"
+          ],
+          [
+            "2",
+            "2026-03-08 05:00:00+00"
+          ],
+          [
+            "3",
+            "2026-03-09 03:59:59+00"
+          ],
+          [
+            "4",
+            "2026-03-09 04:00:00+00"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m09-dst",
+    "title": "Calendar days are not fixed elapsed hours",
+    "explanation": "Assumed, synthetic data. Derive each midnight separately in the named zone. The spring day has 23 hours; the autumn day has 25.",
+    "setup": "",
+    "sql": "SELECT ((timestamp '2026-03-09' AT TIME ZONE 'America/New_York')-(timestamp '2026-03-08' AT TIME ZONE 'America/New_York')) AS spring_elapsed, ((timestamp '2026-11-02' AT TIME ZONE 'America/New_York')-(timestamp '2026-11-01' AT TIME ZONE 'America/New_York')) AS autumn_elapsed;",
+    "columns": [
+      "spring_elapsed",
+      "autumn_elapsed"
+    ],
+    "expected": [
+      [
+        "23:00:00",
+        "1 day 01:00:00"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m09-month",
+    "title": "Group instants by reporting month",
+    "explanation": "Assumed, synthetic data. Both instants are January in UTC, but only the second is January in New York.",
+    "setup": "CREATE TEMP TABLE events(at timestamptz);\n\nINSERT INTO events VALUES ('2026-01-01 00:30+00'),('2026-01-01 05:30+00');",
+    "sql": "SELECT date_trunc('month',at AT TIME ZONE 'America/New_York')::date AS local_month,count(*) AS events\nFROM events\nGROUP BY 1\nORDER BY 1;",
+    "columns": [
+      "local_month",
+      "events"
+    ],
+    "expected": [
+      [
+        "2025-12-01",
+        "1"
+      ],
+      [
+        "2026-01-01",
+        "1"
+      ]
+    ],
+    "compare": "ordered"
+  }
+]

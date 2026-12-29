@@ -1,0 +1,113 @@
+{
+  "id": "sql-module-safe-schema-changes",
+  "slug": "safe-schema-changes",
+  "order": 14,
+  "version": 1,
+  "title": "Safe schema changes",
+  "summary": "Change stored structure while old and new code overlap.",
+  "goal": "Design an additive transition with verification and a recovery path.",
+  "prerequisites": [
+    "safe-data-changes",
+    "query-plans-indexes",
+    "transactions"
+  ],
+  "coreRefs": [
+    "dbms-keys-constraints/not-null-and-check",
+    "dbms-concurrency-control/locks-shared-and-exclusive"
+  ],
+  "sections": [
+    {
+      "id": "safe-schema-changes-1",
+      "title": "Expand before replacing",
+      "paragraphs": [
+        "A migration changes stored structure or data. A compatible transition lets old and new application versions overlap. Add a nullable column first, let new readers fall back to the old value, and keep the old column until old code is retired. Changing a name in one step can break still-running readers."
+      ],
+      "caseId": "m14-compatible"
+    },
+    {
+      "id": "safe-schema-changes-2",
+      "title": "Backfill in bounded work",
+      "paragraphs": [
+        "A backfill fills existing rows. Use stable key ranges and a restart condition such as the NULL guard here. Production batch size depends on table size, traffic and measured load; the two-row fixture establishes behavior, not a safe deployment batch size. During overlap, define which writers maintain both columns and how conflicting updates are resolved."
+      ],
+      "caseId": "m14-restart"
+    },
+    {
+      "id": "safe-schema-changes-3",
+      "title": "Enforce future writes and inspect old data",
+      "paragraphs": [
+        "NOT VALID can defer existing-row checks for supported constraint types while checking subsequent writes. It is not supported for every constraint. The example adds a CHECK, demonstrates rejection and validation failure, repairs old data, then validates. PostgreSQL 18 also supports this option for foreign-key and not-null constraints."
+      ],
+      "caseId": "m14-validation-failure"
+    },
+    {
+      "id": "safe-schema-changes-4",
+      "title": "Budget locks explicitly",
+      "paragraphs": [
+        "ALTER TABLE normally takes ACCESS EXCLUSIVE unless its subcommand documents a weaker lock; combined changes take the strongest needed lock. Validation of this CHECK uses a weaker lock than many table changes. Even a short command can wait behind other work. Choose lock and statement time limits and an operational retry plan before applying it to a live table."
+      ]
+    },
+    {
+      "id": "safe-schema-changes-5",
+      "title": "Know concurrent index limits",
+      "paragraphs": [
+        "CREATE INDEX CONCURRENTLY allows normal writes during the build but adds work and waits. It cannot run inside a transaction block. Failure can leave an invalid index that must be inspected and repaired or dropped before retrying; a failed concurrent unique build may still enforce uniqueness. Concurrent does not mean no lock, no load or automatic recovery.",
+        "The separate local check attempts a concurrent unique index over duplicate labels and receives a uniqueness error. It checks that the leftover index is invalid, drops that index, repairs the duplicate row and successfully rebuilds it. Another two-session check holds a reader transaction open: ALTER TABLE hits the configured lock timeout, then succeeds after that reader rolls back. These controlled outcomes do not measure production waiting or prove every failed unique build enforces uniqueness."
+      ],
+      "caseId": "m14-concurrent-block"
+    },
+    {
+      "id": "safe-schema-changes-6",
+      "title": "Contract only after verification",
+      "paragraphs": [
+        "After checking data and moving every reader and writer, a later release can remove fallback logic and obsolete columns. Keep that destructive cleanup separate and explicitly approved. Check partial backfills, failed validation, restart behavior and old/new reader compatibility before considering the transition ready. The local examples do not establish production lock duration."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "What does NOT VALID defer, and what does it still enforce?",
+    "answer": "For the supported constraint here it defers checking old rows, but new inserts and updates must satisfy it. Validation later checks the existing data."
+  },
+  "change": {
+    "prompt": "A new writer has already set a different public_name.",
+    "checks": [
+      "Keep the guarded backfill from overwriting it.",
+      "Specify how old writers and new writers keep overlapping fields consistent.",
+      "Delay removal of display_name until old code has retired."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Why not wrap every migration command in BEGIN?",
+      "answer": "Some commands, including CREATE INDEX CONCURRENTLY, forbid a transaction block; choose boundaries per operation."
+    },
+    {
+      "question": "Can a failed concurrent unique build simply be ignored?",
+      "answer": "No. Inspect validity and uniqueness effects, then use a controlled recovery plan before retrying."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "Review the SQL Notes",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "PostgreSQL 18: ALTER TABLE",
+      "url": "https://www.postgresql.org/docs/18/sql-altertable.html"
+    },
+    {
+      "label": "PostgreSQL 18: CREATE INDEX",
+      "url": "https://www.postgresql.org/docs/18/sql-createindex.html"
+    },
+    {
+      "label": "PostgreSQL 18: Explicit locking",
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html"
+    },
+    {
+      "label": "PostgreSQL 18: Constraints",
+      "url": "https://www.postgresql.org/docs/18/ddl-constraints.html"
+    }
+  ]
+}

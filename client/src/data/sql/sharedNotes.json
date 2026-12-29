@@ -1,0 +1,114 @@
+{
+  "dbms-concurrency-control/isolation-levels-and-read-problems": {
+    "id": "dbms-concurrency-control/isolation-levels-and-read-problems",
+    "title": "Isolation levels and read problems",
+    "definition": "The SQL standard describes three read problems. A dirty read sees another transaction's uncommitted change (a change not yet made permanent). A non-repeatable read gets a different value when it reads the same row twice, because another transaction committed a change in between. A phantom read gets a different set of rows when it repeats a query, because another transaction committed an insert, delete or update that changes which rows match. Four isolation levels (settings for how much transactions are kept apart) allow progressively fewer of these problems.",
+    "why": "Choose a level from the anomalies the application can tolerate. Stronger guarantees can add waiting, checking or retries; the performance effect depends on the workload and implementation.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-concurrency-control.md"
+  },
+  "dbms-concurrency-control/locks-shared-and-exclusive": {
+    "id": "dbms-concurrency-control/locks-shared-and-exclusive",
+    "title": "Locks: shared and exclusive",
+    "definition": "A lock controls access to a data item. A shared lock (S) allows reading. An exclusive lock (X) allows reading and writing. Any number of transactions can hold S on an item. In this simplified S/X model, X conflicts with both S and X on the same item. Real products have more lock modes.",
+    "why": "Locks make conflicting operations wait for each other, which forces a safe order.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-concurrency-control.md"
+  },
+  "dbms-indexing-file-organization/composite-multi-column-indexes": {
+    "id": "dbms-indexing-file-organization/composite-multi-column-indexes",
+    "title": "Composite (multi-column) indexes",
+    "definition": "A composite index indexes more than one column. For a B-tree on (last_name, first_name), entries are ordered by last_name and then by first_name within equal last names. Other index methods have different rules.",
+    "why": "Leading equality conditions often narrow a B-tree scan efficiently, but a missing leading condition does not make every later-column query unable to use the index.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-indexing-file-organization.md"
+  },
+  "dbms-indexing-file-organization/what-an-index-is-and-what-it-costs": {
+    "id": "dbms-indexing-file-organization/what-an-index-is-and-what-it-costs",
+    "title": "What an index is and what it costs",
+    "definition": "An index is an access structure that organizes search keys with references to the matching records. A secondary index is extra data maintained alongside the table; in a clustered organization the table records themselves live in the index leaves. Not every index is sorted.",
+    "why": "Without a suitable index, finding matching rows may require a full table scan. An appropriate index can narrow the search, but the optimizer (the part that chooses how to run a query) still selects a plan from the query, statistics and estimated cost. Having an index does not guarantee that it will be used.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-indexing-file-organization.md"
+  },
+  "dbms-keys-constraints/not-null-and-check": {
+    "id": "dbms-keys-constraints/not-null-and-check",
+    "title": "NOT NULL and CHECK",
+    "definition": "NOT NULL rejects a missing value (NULL). CHECK rejects a row when its condition is false.",
+    "why": "They keep a rule that belongs to a single row (a price must be positive) inside the database instead of in every program that writes to it.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-keys-constraints.md"
+  },
+  "dbms-keys-constraints/primary-key": {
+    "id": "dbms-keys-constraints/primary-key",
+    "title": "Primary key",
+    "definition": "One candidate key is chosen by the designer as the primary key. Its values must be unique and never NULL (NULL means a missing or unknown value), and a table has at most one.",
+    "why": "It gives every row one agreed identifier (an ID) that other tables normally refer to.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-keys-constraints.md"
+  },
+  "dbms-keys-constraints/unique-key-and-null": {
+    "id": "dbms-keys-constraints/unique-key-and-null",
+    "title": "Unique key and NULL",
+    "definition": "A UNIQUE constraint (a rule the database enforces) stops two rows from sharing the same value in a column or group of columns. Unlike a primary key, a table can have many of them, and a UNIQUE column can allow NULL.",
+    "why": "It prevents duplicate known values, such as an email address. To model an alternate candidate key in SQL, also require its columns to be NOT NULL.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-keys-constraints.md"
+  },
+  "dbms-sql/group-by-and-having": {
+    "id": "dbms-sql/group-by-and-having",
+    "title": "GROUP BY and HAVING",
+    "definition": "GROUP BY puts rows with the same values in the listed columns into one group, so an aggregate such as count, sum, avg, min or max is computed per group (an aggregate is one value worked out from many rows). WHERE filters rows before grouping. HAVING filters the groups after grouping.",
+    "why": "It answers \"per\" questions: students per city, average salary per department.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-sql.md"
+  },
+  "dbms-sql/joins": {
+    "id": "dbms-sql/joins",
+    "title": "Joins",
+    "definition": "A join combines rows of two tables using a condition. INNER JOIN keeps only matching pairs. LEFT JOIN also keeps every left row, with NULLs for the right columns when nothing matches. RIGHT JOIN is the mirror image. FULL JOIN keeps unmatched rows from both sides. CROSS JOIN pairs every row with every row. A self join joins a table to itself using two aliases (two different names for the same table).",
+    "why": "Related data lives in different tables, and joins put it back together.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-sql.md"
+  },
+  "dbms-sql/null-and-three-valued-logic": {
+    "id": "dbms-sql/null-and-three-valued-logic",
+    "title": "NULL and three-valued logic",
+    "definition": "NULL means an unknown value or no value. This is called three-valued logic, because a condition can be true, false or unknown. Any ordinary comparison with NULL gives unknown, not true or false, and a WHERE condition that comes out unknown is treated as false.",
+    "why": "It is the cause of many silent wrong answers: rows that vanish from a result, or conditions that never match.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-sql.md"
+  },
+  "dbms-sql/subqueries": {
+    "id": "dbms-sql/subqueries",
+    "title": "Subqueries",
+    "definition": "A subquery is a query inside another query. It can return one value (a scalar subquery), a list of values (for IN), or just whether any row exists (EXISTS). A correlated subquery refers to the outer row (logically, it is evaluated once for each outer row).",
+    "why": "It lets one question depend on the answer to another: \"students scoring above the class average\".",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-sql.md"
+  },
+  "dbms-sql/union-intersect-and-except": {
+    "id": "dbms-sql/union-intersect-and-except",
+    "title": "UNION, INTERSECT and EXCEPT",
+    "definition": "Set operations (treating results as mathematical sets) combine the results of two queries that have the same number of columns with compatible types. UNION gives rows in either, INTERSECT rows in both, EXCEPT rows in the first but not the second. They remove duplicates unless you add ALL.",
+    "why": "Some questions are about sets of results, such as \"customers who are also suppliers\".",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-sql.md"
+  },
+  "dbms-sql/views-and-ctes": {
+    "id": "dbms-sql/views-and-ctes",
+    "title": "Views and CTEs",
+    "definition": "A view is a saved query that you use like a table. A CTE (common table expression, written with WITH) is a named temporary result that exists only for one statement.",
+    "why": "Views hide columns from some users and name a complicated query once. CTEs break a long query into readable steps.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-sql.md"
+  },
+  "dbms-sql/what-order-a-query-runs-in": {
+    "id": "dbms-sql/what-order-a-query-runs-in",
+    "title": "What order a query runs in",
+    "definition": "A query is evaluated logically in an order different from the one it is written in. The database first takes the rows from FROM and its joins. It then filters them with WHERE, forms groups with GROUP BY, and filters the groups with HAVING. The SELECT list is then computed, and ORDER BY and LIMIT apply last.",
+    "why": "It explains most \"why does this query fail or give a strange answer\" cases, such as why WHERE cannot use an aggregate (a value worked out from many rows, like a count or an average).",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-sql.md"
+  },
+  "dbms-sql/window-functions": {
+    "id": "dbms-sql/window-functions",
+    "title": "Window functions",
+    "definition": "A window function computes a value for each row from a set of related rows (its window) but keeps every row in the result. It is written as a function followed by OVER (PARTITION BY ... ORDER BY ...), where PARTITION BY splits the rows into groups. An ordinary aggregate with GROUP BY would collapse the rows into one per group.",
+    "why": "It answers \"rank within a group\", \"running total\" and \"compare each row with its group average\", which are common interview problems.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-sql.md"
+  },
+  "dbms-transactions/what-a-transaction-is": {
+    "id": "dbms-transactions/what-a-transaction-is",
+    "title": "What a transaction is",
+    "definition": "A transaction is a unit of program execution that reads and possibly updates data. It either completes and is committed (made permanent), or it fails and is rolled back (undone).",
+    "why": "Two things go wrong in real systems. Programs and machines fail halfway, and many programs run at the same time. Transactions give the database a unit it can undo or protect.",
+    "sourcePath": "server/src/modules/notes/content/dbms/dbms-transactions.md"
+  }
+}

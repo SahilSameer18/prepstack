@@ -1,0 +1,119 @@
+{
+  "id": "sql-module-safe-data-changes",
+  "slug": "safe-data-changes",
+  "order": 11,
+  "version": 1,
+  "title": "Safe data changes",
+  "summary": "Make write conditions and conflict policies explicit.",
+  "goal": "Check affected rows, constraints and resulting state.",
+  "prerequisites": [
+    "subqueries-ctes",
+    "query-patterns"
+  ],
+  "coreRefs": [
+    "dbms-keys-constraints/primary-key",
+    "dbms-keys-constraints/not-null-and-check",
+    "dbms-keys-constraints/unique-key-and-null"
+  ],
+  "sections": [
+    {
+      "id": "safe-data-changes-1",
+      "title": "Make the precondition part of the write",
+      "paragraphs": [
+        "DML means statements that change data: INSERT, UPDATE and DELETE. Here the invariant, a rule that must remain true, is nonnegative stock. The guarded UPDATE checks availability and subtracts in one statement. RETURNING reports rows actually changed; a zero-row result needs an application decision."
+      ],
+      "caseId": "m11-guarded"
+    },
+    {
+      "id": "safe-data-changes-2",
+      "title": "Handle the no-change path",
+      "paragraphs": [
+        "A missing sku and insufficient quantity both produce no row in this example. Distinguish them only if the product needs different responses, using a deliberate concurrency policy. Validate that requested quantity is a positive integer at the application boundary. CHECK is a final database safeguard, not request validation.",
+        "A separate two-session local check starts with five units. Session A reserves three without committing. Session B requests three and is observed waiting for A. After A commits, B rechecks the guard and changes no row; two units remain. This demonstrates this guarded update and schedule, rather than every possible inventory workflow."
+      ],
+      "caseId": "m11-no-match"
+    },
+    {
+      "id": "safe-data-changes-3",
+      "title": "Choose the conflict contract",
+      "paragraphs": [
+        "An upsert inserts or updates on a supported unique conflict. The primary key declares which sku is unique. excluded holds the proposed values. This example overwrites quantity; an additive restock has different replay behavior. Atomic insert-or-update does not enforce every business rule or make external effects atomic."
+      ],
+      "caseId": "m11-upsert"
+    },
+    {
+      "id": "safe-data-changes-4",
+      "title": "Reject ambiguous input",
+      "paragraphs": [
+        "A single ON CONFLICT DO UPDATE statement cannot affect one target row twice. Deduplicate or reject repeated proposed keys before retrying. For UPDATE FROM, ensure at most one source row matches each target; otherwise the chosen source match is not reliably predictable."
+      ],
+      "caseId": "m11-duplicate-input"
+    },
+    {
+      "id": "safe-data-changes-5",
+      "title": "Verify deletion and key semantics",
+      "paragraphs": [
+        "A DELETE without a suitable WHERE may remove every row. Check returned identities and survivors on disposable data first. Unique keys ordinarily allow multiple NULLs; PostgreSQL's NULLS NOT DISTINCT changes that rule. Choose whether missing keys are valid identities before upserting them."
+      ],
+      "caseId": "m11-delete"
+    },
+    {
+      "id": "safe-data-changes-6",
+      "title": "Keep portability explicit",
+      "paragraphs": [
+        "PostgreSQL uses an explicit ON CONFLICT target. MySQL's ON DUPLICATE KEY UPDATE follows its own unique-key conflict rules; do not paste one dialect into another. A read-then-insert sequence alone cannot arbitrate concurrent callers. Use the declared constraint and handle independent errors."
+      ],
+      "caseId": "m11-null-key"
+    }
+  ],
+  "checkpoint": {
+    "question": "Why is quantity = quantity - requested guarded in the same UPDATE?",
+    "answer": "The condition and change belong to one statement. Reading availability earlier does not reserve it."
+  },
+  "change": {
+    "prompt": "Turn overwrite into a retry-safe stock import.",
+    "checks": [
+      "Define a stable import identity and reject changed content under the same identity.",
+      "Coordinate the import record and stock change in one transaction.",
+      "Do not assume an additive upsert is safe to replay."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Does RETURNING show rows skipped by DO NOTHING?",
+      "answer": "No. It reports rows actually inserted or updated."
+    },
+    {
+      "question": "Can a unique key replace CHECK(quantity >= 0)?",
+      "answer": "No. They enforce different rules."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "Review the SQL Notes",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "PostgreSQL 18: INSERT",
+      "url": "https://www.postgresql.org/docs/18/sql-insert.html"
+    },
+    {
+      "label": "PostgreSQL 18: UPDATE",
+      "url": "https://www.postgresql.org/docs/18/sql-update.html"
+    },
+    {
+      "label": "PostgreSQL 18: DELETE",
+      "url": "https://www.postgresql.org/docs/18/sql-delete.html"
+    },
+    {
+      "label": "PostgreSQL 18: CREATE INDEX",
+      "url": "https://www.postgresql.org/docs/18/sql-createindex.html"
+    },
+    {
+      "label": "PostgreSQL 18: Constraints",
+      "url": "https://www.postgresql.org/docs/18/ddl-constraints.html"
+    }
+  ]
+}

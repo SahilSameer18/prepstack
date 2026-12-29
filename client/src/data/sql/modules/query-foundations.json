@@ -1,0 +1,99 @@
+{
+  "id": "sql-module-query-foundations",
+  "slug": "query-foundations",
+  "order": 1,
+  "version": 1,
+  "title": "Read rows and ask a clear question",
+  "summary": "Choose columns, keep the right rows and return a stable first page.",
+  "goal": "Describe what one output row represents before writing a query.",
+  "prerequisites": [],
+  "coreRefs": [
+    "dbms-sql/what-order-a-query-runs-in"
+  ],
+  "sections": [
+    {
+      "id": "start",
+      "title": "Begin with a table",
+      "paragraphs": [
+        "A table holds rows with named columns. In this assumed customer table, each row describes one customer. The integer id is its primary key: it identifies a row and cannot repeat or be NULL. Two customers may share a name. A column has a type: points is an integer, active is a Boolean true/false value, and name is text.",
+        "Our first question is: which active customers in Pune should receive a message? The output needs their IDs and names, not every stored field. FROM chooses the input table, WHERE keeps qualifying rows, and SELECT chooses the output expressions. Read the input and predict the IDs before opening the result."
+      ],
+      "caseId": "m01-select-normal"
+    },
+    {
+      "id": "filters",
+      "title": "Combine conditions deliberately",
+      "paragraphs": [
+        "Comparisons such as =, < and >= produce conditions. AND requires both conditions; OR permits either. Parentheses show which conditions belong together. If the rule is active AND (Pune OR Delhi), an inactive customer in Delhi must still be excluded. Build that counterexample whenever a filter mixes AND and OR.",
+        "AS gives an output column a readable alias, or temporary name. It does not rename stored data. Use the original input expression in WHERE: an output alias is not available there at the same query level."
+      ]
+    },
+    {
+      "id": "duplicates",
+      "title": "Repeated values are not repeated people",
+      "paragraphs": [
+        "The next query intentionally asks for names. DISTINCT removes repeated complete output rows; it cannot recover the customer IDs you left out. A messaging job that deduplicates on name loses a real customer. Keep the key whenever the question is about people."
+      ],
+      "caseId": "m01-distinct-counterexample"
+    },
+    {
+      "id": "order",
+      "title": "A first page needs a tie rule",
+      "paragraphs": [
+        "ORDER BY states the promised result order. LIMIT keeps only a bounded number of rows after that ordering. Points alone can tie, so order by points descending and then unique id ascending. An insertion order or a previous result does not promise the order of a later query.",
+        "The fresh requirement below asks for a different first page: active customers with the fewest points first. Translate the changed rule into both direction and tie handling; do not merely change LIMIT."
+      ],
+      "caseId": "m01-sort-variation"
+    },
+    {
+      "id": "meaning",
+      "title": "Meaning and execution are different",
+      "paragraphs": [
+        "Use the shared query-order reference to reason about what the clauses mean. PostgreSQL can choose a physical plan, the actual method of reading and combining rows, that differs from this teaching sequence while preserving the result. A query that looks first in the text is not necessarily performed first."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "Two active customers have the same name and points. How do you return both in a stable order?",
+    "answer": "Keep the customer ID in the selected columns and use it as the final ORDER BY tie breaker. DISTINCT name would answer a different question."
+  },
+  "change": {
+    "prompt": "Change the first page to active customers from either Pune or Delhi, highest points first, keeping both customers when their names match.",
+    "checks": [
+      "Put the city alternatives inside parentheses.",
+      "Return the ID; do not deduplicate on a display name.",
+      "Use descending points then ascending unique ID.",
+      "Check the inactive row and the equal-points rows."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Does LIMIT make a query deterministic?",
+      "answer": "No. It caps the result size. A complete ORDER BY rule chooses which rows cross that cap; tied ordering keys still need a tie policy."
+    },
+    {
+      "question": "Should every query use SELECT *?",
+      "answer": "Choose the required columns explicitly here. It makes the output contract clear and keeps an added table column from silently changing that contract."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "SQL quick reference",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Keys and missing-value constraints",
+      "url": "https://www.postgresql.org/docs/18/ddl-constraints.html"
+    },
+    {
+      "label": "SELECT: processing, DISTINCT, ORDER BY and LIMIT",
+      "url": "https://www.postgresql.org/docs/18/sql-select.html"
+    },
+    {
+      "label": "Table expressions and WHERE",
+      "url": "https://www.postgresql.org/docs/18/queries-table-expressions.html"
+    }
+  ]
+}

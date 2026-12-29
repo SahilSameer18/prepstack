@@ -70,12 +70,28 @@ const lldRoutes = [{
   ],
 }];
 
+const SqlLayout = lazy(() => import("./pages/sql/SqlLayout"));
+const SqlOverview = lazy(() => import("./pages/sql/SqlOverview"));
+const SqlLearn = lazy(() => import("./pages/sql/SqlLearn"));
+const SqlLesson = lazy(() => import("./pages/sql/SqlLesson"));
+const SqlPractice = lazy(() => import("./pages/sql/SqlPractice"));
+const sqlRoutes = [{
+  element: <SqlLayout />,
+  children: [
+    { path: "/sql", element: <SqlOverview /> },
+    { path: "/sql/learn", element: <SqlLearn /> },
+    { path: "/sql/learn/:slug", element: <SqlLesson /> },
+    { path: "/sql/practice", element: <SqlPractice /> },
+  ],
+}];
+
 export const router = createBrowserRouter([
   {
     element: <MainLayout />,
     children: [
       ...thinkingRoutes,
       ...lldRoutes,
+      ...sqlRoutes,
 
       { path: "/", element: <Home /> },
       { path: "/my-plan", element: <MyPlan /> },

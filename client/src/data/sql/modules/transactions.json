@@ -1,0 +1,116 @@
+{
+  "id": "sql-module-transactions",
+  "slug": "transactions",
+  "order": 13,
+  "version": 1,
+  "title": "Transactions and isolation",
+  "summary": "Keep related writes together and state what concurrent readers may see.",
+  "goal": "Use commit, rollback and savepoints with the correct PostgreSQL snapshot contract.",
+  "prerequisites": [
+    "safe-data-changes"
+  ],
+  "coreRefs": [
+    "dbms-transactions/what-a-transaction-is",
+    "dbms-concurrency-control/isolation-levels-and-read-problems"
+  ],
+  "sections": [
+    {
+      "id": "transactions-1",
+      "title": "Group one business change",
+      "paragraphs": [
+        "A transaction groups statements into one unit. BEGIN starts it; COMMIT keeps it; ROLLBACK cancels ordinary transactional changes. A transfer needs both account updates or neither. In application code, check each affected-row result and roll back if the debit or credit did not occur; zero changed rows is not automatically an SQL error."
+      ],
+      "caseId": "m13-transfer"
+    },
+    {
+      "id": "transactions-2",
+      "title": "Recover after an error",
+      "paragraphs": [
+        "An error inside a transaction leaves it aborted: ordinary work cannot continue until rollback. The fixture forces failure after a successful first write and checks the restored balances. Keep network calls and user interaction outside long open transactions where possible."
+      ],
+      "caseId": "m13-rollback"
+    },
+    {
+      "id": "transactions-3",
+      "title": "Use a savepoint deliberately",
+      "paragraphs": [
+        "A savepoint is a recoverable marker inside a transaction. ROLLBACK TO discards work after the marker while preserving earlier work. Use this for an optional part only when partial continuation matches the business rule; it would be wrong to keep just the debit of a transfer."
+      ],
+      "caseId": "m13-savepoint"
+    },
+    {
+      "id": "transactions-4",
+      "title": "Name the snapshot contract",
+      "paragraphs": [
+        "A snapshot is the database view a statement reads. PostgreSQL defaults to Read Committed: successive statements may see newly committed changes. Its Read Uncommitted behaves like Read Committed. Repeatable Read keeps a transaction snapshot and prevents phantoms in PostgreSQL, yet can allow serialization anomalies: a result incompatible with running transactions one after another.",
+        "In the controlled two-session check, A reads five under Read Committed, B changes it to eight and commits, and A then reads eight. In a separate Repeatable Read transaction, A reads eight, B changes it to eleven and commits, and A still reads eight. Each schedule waits for B's commit before A reads again. This checks repeated-read visibility, not every isolation anomaly."
+      ],
+      "caseId": "m13-isolation-setting"
+    },
+    {
+      "id": "transactions-5",
+      "title": "Plan for conflicts and retries",
+      "paragraphs": [
+        "Serializable protects committed results by rejecting conflicting transactions when necessary. The application must retry the whole transaction from its beginning, including decisions based on reads. Constraints, guarded atomic updates or suitable row locks can protect specific invariants. BEGIN alone does not fix check-then-write races. Locks can wait and deadlock; keep work short and use a consistent lock order."
+      ]
+    },
+    {
+      "id": "transactions-6",
+      "title": "Do not infer gapless numbering",
+      "paragraphs": [
+        "Sequence allocations survive rollback. Gaps therefore do not prove a missing committed record. A single-session example cannot establish concurrent snapshot behavior or race safety; those claims need controlled independent sessions and recorded outcomes."
+      ],
+      "caseId": "m13-sequence"
+    }
+  ],
+  "checkpoint": {
+    "question": "Why must a missing credit target trigger rollback even when SQL reports no error?",
+    "answer": "Updating zero rows is successful SQL, but it breaks this transfer's business rule. The application must inspect affected rows."
+  },
+  "change": {
+    "prompt": "The transfer now includes an optional audit annotation.",
+    "checks": [
+      "Keep both balance changes in the required all-or-nothing unit.",
+      "Decide whether audit failure may be recovered with a savepoint.",
+      "Retry the whole required transaction after a serialization failure."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Does Repeatable Read mean every anomaly is impossible?",
+      "answer": "No. PostgreSQL prevents phantoms at this level but serialization anomalies remain possible."
+    },
+    {
+      "question": "Can a sequence prove there were exactly N committed inserts?",
+      "answer": "No. Sequence increments can survive aborted work."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "Review the SQL Notes",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "PostgreSQL 18: Transactions tutorial",
+      "url": "https://www.postgresql.org/docs/18/tutorial-transactions.html"
+    },
+    {
+      "label": "PostgreSQL 18: Transaction isolation",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+    },
+    {
+      "label": "PostgreSQL 18: Explicit locking",
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html"
+    },
+    {
+      "label": "PostgreSQL 18: SAVEPOINT",
+      "url": "https://www.postgresql.org/docs/18/sql-savepoint.html"
+    },
+    {
+      "label": "PostgreSQL 18: ROLLBACK TO SAVEPOINT",
+      "url": "https://www.postgresql.org/docs/18/sql-rollback-to.html"
+    }
+  ]
+}

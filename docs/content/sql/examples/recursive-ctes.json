@@ -1,0 +1,128 @@
+[
+  {
+    "id": "m08-tree",
+    "title": "Walk outward from a root",
+    "explanation": "Assumed, synthetic data. Start at Ari. Each round adds direct reports of the previous round. Dee is an orphan and cannot be reached from Ari.",
+    "setup": "CREATE TEMP TABLE staff(id int PRIMARY KEY, manager_id int, name text);\n\nINSERT INTO staff VALUES (1,NULL,'Ari'),(2,1,'Bo'),(3,2,'Cy'),(4,99,'Dee');",
+    "sql": "WITH RECURSIVE tree AS (\n  SELECT id,manager_id,name,0 AS depth,ARRAY[id] AS path\n  FROM staff\n  WHERE id=1\n  UNION ALL\n  SELECT s.id,s.manager_id,s.name,t.depth+1,t.path||s.id\n  FROM staff s\n  JOIN tree t ON s.manager_id=t.id\n  WHERE NOT s.id=ANY(t.path))\nSELECT id,name,depth,array_to_string(path,' > ') AS path\nFROM tree\nORDER BY path;",
+    "columns": [
+      "id",
+      "name",
+      "depth",
+      "path"
+    ],
+    "expected": [
+      [
+        "1",
+        "Ari",
+        "0",
+        "1"
+      ],
+      [
+        "2",
+        "Bo",
+        "1",
+        "1 > 2"
+      ],
+      [
+        "3",
+        "Cy",
+        "2",
+        "1 > 2 > 3"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "staff",
+        "columns": [
+          "id",
+          "manager_id",
+          "name"
+        ],
+        "rows": [
+          [
+            "1",
+            null,
+            "Ari"
+          ],
+          [
+            "2",
+            "1",
+            "Bo"
+          ],
+          [
+            "3",
+            "2",
+            "Cy"
+          ],
+          [
+            "4",
+            "99",
+            "Dee"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m08-cycle",
+    "title": "Stop revisiting a key",
+    "explanation": "Assumed, synthetic data. The graph contains 1 → 2 → 1. A visited-key path stops revisiting 1, even though a depth column would keep changing.",
+    "setup": "CREATE TEMP TABLE edges(parent int,child int);\n\nINSERT INTO edges VALUES (1,2),(2,1),(2,3);",
+    "sql": "WITH RECURSIVE walk(node,path) AS (\n  SELECT 1,ARRAY[1]\n  UNION ALL\n  SELECT e.child,w.path||e.child\n  FROM walk w\n  JOIN edges e ON e.parent=w.node\n  WHERE NOT e.child=ANY(w.path))\nSELECT node,array_to_string(path,' > ') AS path\nFROM walk\nORDER BY path;",
+    "columns": [
+      "node",
+      "path"
+    ],
+    "expected": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "1 > 2"
+      ],
+      [
+        "3",
+        "1 > 2 > 3"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m08-paths",
+    "title": "One node can have two valid paths",
+    "explanation": "Assumed, synthetic data. A diamond reaches node 4 twice through different paths. Keep both when the question asks for paths, not distinct reachable nodes.",
+    "setup": "CREATE TEMP TABLE edges(parent int,child int);\n\nINSERT INTO edges VALUES (1,2),(1,3),(2,4),(3,4);",
+    "sql": "WITH RECURSIVE walk(node,path) AS (\n  SELECT 1,ARRAY[1]\n  UNION ALL\n  SELECT e.child,w.path||e.child\n  FROM walk w\n  JOIN edges e ON e.parent=w.node\n  WHERE NOT e.child=ANY(w.path))\nSELECT node,array_to_string(path,' > ') AS path\nFROM walk\nWHERE node=4\nORDER BY path;",
+    "columns": [
+      "node",
+      "path"
+    ],
+    "expected": [
+      [
+        "4",
+        "1 > 2 > 4"
+      ],
+      [
+        "4",
+        "1 > 3 > 4"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m08-empty-root",
+    "title": "A missing starting row means no walk",
+    "explanation": "Assumed, synthetic data. A recursive term cannot create a starting row when the root lookup is empty.",
+    "setup": "CREATE TEMP TABLE staff(id int PRIMARY KEY, manager_id int, name text);\n\nINSERT INTO staff VALUES (1,NULL,'Ari'),(2,1,'Bo'),(3,2,'Cy'),(4,99,'Dee');",
+    "sql": "WITH RECURSIVE tree AS (\n  SELECT id\n  FROM staff\n  WHERE id=88\n  UNION ALL\n  SELECT s.id\n  FROM staff s\n  JOIN tree t ON s.manager_id=t.id)\nSELECT id\nFROM tree\nORDER BY id;",
+    "columns": [
+      "id"
+    ],
+    "expected": [],
+    "compare": "ordered"
+  }
+]

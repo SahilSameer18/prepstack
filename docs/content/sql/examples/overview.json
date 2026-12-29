@@ -1,0 +1,80 @@
+[
+  {
+    "id": "sql-overview-customer-orders",
+    "title": "How many orders does each customer have?",
+    "explanation": "Assumed synthetic data. Aarav has two orders and Kabir has one. Mira and Ishan have none. The left join keeps every customer; counting the nonnullable order ID gives zero for a customer with no matching order.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers\nVALUES (1,'Aarav'),(2,'Mira'),(3,'Kabir'),(4,'Ishan');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL REFERENCES customers(id));\nINSERT INTO orders\nVALUES (101,1),(102,3),(103,1);",
+    "sql": "SELECT c.name, COUNT(o.id) AS orders\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY c.id;",
+    "columns": [
+      "name",
+      "orders"
+    ],
+    "expected": [
+      [
+        "Aarav",
+        "2"
+      ],
+      [
+        "Mira",
+        "0"
+      ],
+      [
+        "Kabir",
+        "1"
+      ],
+      [
+        "Ishan",
+        "0"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "customers",
+        "columns": [
+          "id",
+          "name"
+        ],
+        "rows": [
+          [
+            "1",
+            "Aarav"
+          ],
+          [
+            "2",
+            "Mira"
+          ],
+          [
+            "3",
+            "Kabir"
+          ],
+          [
+            "4",
+            "Ishan"
+          ]
+        ]
+      },
+      {
+        "title": "orders",
+        "columns": [
+          "id",
+          "customer_id"
+        ],
+        "rows": [
+          [
+            "101",
+            "1"
+          ],
+          [
+            "102",
+            "3"
+          ],
+          [
+            "103",
+            "1"
+          ]
+        ]
+      }
+    ]
+  }
+]

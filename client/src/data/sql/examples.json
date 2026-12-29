@@ -1,0 +1,2522 @@
+{
+  "m01-distinct-counterexample": {
+    "id": "m01-distinct-counterexample",
+    "title": "DISTINCT names hides a person",
+    "explanation": "Assumed synthetic data. Three active customers become two distinct names. This is correct for a list of names but wrong for one message per customer.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL, city text NOT NULL, active boolean NOT NULL, points integer NOT NULL);\nINSERT INTO customers\nVALUES (1,'Mira','Pune',true,30),(2,'Dev','Pune',false,50),(3,'Mira','Delhi',true,30),(4,'Ira','Pune',true,20);",
+    "sql": "SELECT DISTINCT name\nFROM customers\nWHERE active = true\nORDER BY name;",
+    "columns": [
+      "name"
+    ],
+    "expected": [
+      [
+        "Ira"
+      ],
+      [
+        "Mira"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m01-select-normal": {
+    "id": "m01-select-normal",
+    "title": "Active customers in one city",
+    "explanation": "Assumed synthetic data. Each returned row is one customer. Both required conditions must hold.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL, city text NOT NULL, active boolean NOT NULL, points integer NOT NULL);\nINSERT INTO customers\nVALUES (1,'Mira','Pune',true,30),(2,'Dev','Pune',false,50),(3,'Mira','Delhi',true,30),(4,'Ira','Pune',true,20);",
+    "sql": "SELECT id, name AS customer_name\nFROM customers\nWHERE active = true AND city = 'Pune'\nORDER BY id;",
+    "columns": [
+      "id",
+      "customer_name"
+    ],
+    "expected": [
+      [
+        "1",
+        "Mira"
+      ],
+      [
+        "4",
+        "Ira"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "customers",
+        "columns": [
+          "id",
+          "name",
+          "city",
+          "active",
+          "points"
+        ],
+        "rows": [
+          [
+            "1",
+            "Mira",
+            "Pune",
+            "true",
+            "30"
+          ],
+          [
+            "2",
+            "Dev",
+            "Pune",
+            "false",
+            "50"
+          ],
+          [
+            "3",
+            "Mira",
+            "Delhi",
+            "true",
+            "30"
+          ],
+          [
+            "4",
+            "Ira",
+            "Pune",
+            "true",
+            "20"
+          ]
+        ]
+      }
+    ]
+  },
+  "m01-sort-variation": {
+    "id": "m01-sort-variation",
+    "title": "Fewest points first with a stable tie",
+    "explanation": "Assumed synthetic data. The smallest score comes first. The ID breaks the tie between the two customers with 30 points.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL, city text NOT NULL, active boolean NOT NULL, points integer NOT NULL);\nINSERT INTO customers\nVALUES (1,'Mira','Pune',true,30),(2,'Dev','Pune',false,50),(3,'Mira','Delhi',true,30),(4,'Ira','Pune',true,20);",
+    "sql": "SELECT id, name, points\nFROM customers\nWHERE active = true\nORDER BY points ASC, id ASC\nLIMIT 2;",
+    "columns": [
+      "id",
+      "name",
+      "points"
+    ],
+    "expected": [
+      [
+        "4",
+        "Ira",
+        "20"
+      ],
+      [
+        "1",
+        "Mira",
+        "30"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m02-case-normal": {
+    "id": "m02-case-normal",
+    "title": "Enabled and open-ended subscriptions",
+    "explanation": "Assumed synthetic data. The fixed report date makes the result repeatable; the disabled branch wins first.",
+    "setup": "CREATE TEMP TABLE subscriptions (id integer PRIMARY KEY, enabled boolean NOT NULL, end_day date);\nINSERT INTO subscriptions\nVALUES (1,true,NULL),(2,true,DATE '2026-01-01'),(3,false,NULL),(4,true,DATE '2026-02-01');",
+    "sql": "SELECT id, CASE WHEN NOT enabled THEN 'disabled' WHEN end_day IS NULL OR end_day >= DATE '2026-02-01' THEN 'current' ELSE 'expired' END AS status\nFROM subscriptions\nORDER BY id;",
+    "columns": [
+      "id",
+      "status"
+    ],
+    "expected": [
+      [
+        "1",
+        "current"
+      ],
+      [
+        "2",
+        "expired"
+      ],
+      [
+        "3",
+        "disabled"
+      ],
+      [
+        "4",
+        "current"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "subscriptions",
+        "columns": [
+          "id",
+          "enabled",
+          "end_day"
+        ],
+        "rows": [
+          [
+            "1",
+            "true",
+            null
+          ],
+          [
+            "2",
+            "true",
+            "2026-01-01"
+          ],
+          [
+            "3",
+            "false",
+            null
+          ],
+          [
+            "4",
+            "true",
+            "2026-02-01"
+          ]
+        ]
+      }
+    ]
+  },
+  "m02-contact": {
+    "id": "m02-contact",
+    "title": "Missing contact details with a narrow blank rule",
+    "explanation": "Assumed synthetic data. The only normalization rule here is trimming surrounding ordinary spaces.",
+    "setup": "CREATE TEMP TABLE contacts (id integer PRIMARY KEY, email text);\nINSERT INTO contacts\nVALUES (1,NULL),(2,''),(3,'   '),(4,'  hello@example.test  ');",
+    "sql": "SELECT id, COALESCE(NULLIF(TRIM(email),''),'missing') AS contact\nFROM contacts\nORDER BY id;",
+    "columns": [
+      "id",
+      "contact"
+    ],
+    "expected": [
+      [
+        "1",
+        "missing"
+      ],
+      [
+        "2",
+        "missing"
+      ],
+      [
+        "3",
+        "missing"
+      ],
+      [
+        "4",
+        "hello@example.test"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m02-ratio-variation": {
+    "id": "m02-ratio-variation",
+    "title": "Numeric rates with zero and missing denominators",
+    "explanation": "Assumed synthetic data. The two zero numerators have different meanings because their denominators differ.",
+    "setup": "CREATE TEMP TABLE metrics (id integer PRIMARY KEY, converted integer, eligible integer);\nINSERT INTO metrics\nVALUES (1,1,4),(2,0,0),(3,0,4),(4,1,NULL);",
+    "sql": "SELECT id, converted / NULLIF(eligible,0) AS integer_ratio, ROUND(100.0 * converted / NULLIF(eligible,0),2) AS percent\nFROM metrics\nORDER BY id;",
+    "columns": [
+      "id",
+      "integer_ratio",
+      "percent"
+    ],
+    "expected": [
+      [
+        "1",
+        "0",
+        "25.00"
+      ],
+      [
+        "2",
+        null,
+        null
+      ],
+      [
+        "3",
+        "0",
+        "0.00"
+      ],
+      [
+        "4",
+        null,
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m02-types": {
+    "id": "m02-types",
+    "title": "A cast changes the operation and a scale changes storage",
+    "explanation": "Assumed synthetic data. The stored amount follows the declared scale; the late cast cannot recover a fraction.",
+    "setup": "CREATE TEMP TABLE amounts (id integer PRIMARY KEY, amount numeric(6,2));\nINSERT INTO amounts\nVALUES (1,12.345);",
+    "sql": "SELECT id, amount, CAST(1 AS numeric) / 4 = 0.25 AS numeric_quarter, CAST(1 / 4 AS numeric) = 0.25 AS late_cast_quarter\nFROM amounts\nORDER BY id;",
+    "columns": [
+      "id",
+      "amount",
+      "numeric_quarter",
+      "late_cast_quarter"
+    ],
+    "expected": [
+      [
+        "1",
+        "12.35",
+        "t",
+        "f"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m02-unknown-counterexample": {
+    "id": "m02-unknown-counterexample",
+    "title": "Inspect unknown before filtering",
+    "explanation": "Assumed synthetic data. Negating the comparison still does not classify a missing end date.",
+    "setup": "CREATE TEMP TABLE subscriptions (id integer PRIMARY KEY, enabled boolean NOT NULL, end_day date);\nINSERT INTO subscriptions\nVALUES (1,true,NULL),(2,true,DATE '2026-01-01'),(3,false,NULL),(4,true,DATE '2026-02-01');",
+    "sql": "SELECT id, end_day >= DATE '2026-02-01' AS date_test, NOT (end_day >= DATE '2026-02-01') AS negated_test\nFROM subscriptions\nORDER BY id;",
+    "columns": [
+      "id",
+      "date_test",
+      "negated_test"
+    ],
+    "expected": [
+      [
+        "1",
+        null,
+        null
+      ],
+      [
+        "2",
+        "f",
+        "t"
+      ],
+      [
+        "3",
+        null,
+        null
+      ],
+      [
+        "4",
+        "t",
+        "f"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m03-counts-counterexample": {
+    "id": "m03-counts-counterexample",
+    "title": "Known amounts are fewer than orders",
+    "explanation": "Assumed synthetic data. A missing amount does not erase its order. AVG divides by known amounts, not all orders.",
+    "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL, amount integer, status text NOT NULL);\nINSERT INTO orders\nVALUES (11,1,30,'paid'),(12,1,20,'paid'),(13,1,NULL,'pending'),(14,2,NULL,'paid'),(15,3,10,'paid');",
+    "sql": "SELECT customer_id, COUNT(*) AS order_count, COUNT(amount) AS known_amounts, SUM(amount) AS total, ROUND(AVG(amount),2) AS known_average, COUNT(*) FILTER (\n  WHERE status = 'pending') AS pending_orders\nFROM orders\nGROUP BY customer_id\nORDER BY customer_id;",
+    "columns": [
+      "customer_id",
+      "order_count",
+      "known_amounts",
+      "total",
+      "known_average",
+      "pending_orders"
+    ],
+    "expected": [
+      [
+        "1",
+        "3",
+        "2",
+        "50",
+        "25.00",
+        "1"
+      ],
+      [
+        "2",
+        "1",
+        "0",
+        null,
+        null,
+        "0"
+      ],
+      [
+        "3",
+        "1",
+        "1",
+        "10",
+        "10.00",
+        "0"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m03-empty": {
+    "id": "m03-empty",
+    "title": "An empty ungrouped aggregate still has a result",
+    "explanation": "Assumed synthetic data. There are no matching rows. A grouped query would instead have no customer group.",
+    "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL, amount integer, status text NOT NULL);\nINSERT INTO orders\nVALUES (11,1,30,'paid'),(12,1,20,'paid'),(13,1,NULL,'pending'),(14,2,NULL,'paid'),(15,3,10,'paid');",
+    "sql": "SELECT COUNT(*) AS order_count, COUNT(amount) AS known_amounts, SUM(amount) AS total, AVG(amount) AS average\nFROM orders\nWHERE customer_id = 99;",
+    "columns": [
+      "order_count",
+      "known_amounts",
+      "total",
+      "average"
+    ],
+    "expected": [
+      [
+        "0",
+        "0",
+        null,
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m03-group-normal": {
+    "id": "m03-group-normal",
+    "title": "Filter rows, form groups, filter groups",
+    "explanation": "Assumed synthetic data. Only paid rows reach aggregation; only the group with at least two paid rows survives.",
+    "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL, amount integer, status text NOT NULL);\nINSERT INTO orders\nVALUES (11,1,30,'paid'),(12,1,20,'paid'),(13,1,NULL,'pending'),(14,2,NULL,'paid'),(15,3,10,'paid');",
+    "sql": "SELECT customer_id, COUNT(*) AS paid_orders, SUM(amount) AS paid_total\nFROM orders\nWHERE status = 'paid'\nGROUP BY customer_id\nHAVING COUNT(*) >= 2\nORDER BY customer_id;",
+    "columns": [
+      "customer_id",
+      "paid_orders",
+      "paid_total"
+    ],
+    "expected": [
+      [
+        "1",
+        "2",
+        "50"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "orders",
+        "columns": [
+          "id",
+          "customer_id",
+          "amount",
+          "status"
+        ],
+        "rows": [
+          [
+            "11",
+            "1",
+            "30",
+            "paid"
+          ],
+          [
+            "12",
+            "1",
+            "20",
+            "paid"
+          ],
+          [
+            "13",
+            "1",
+            null,
+            "pending"
+          ],
+          [
+            "14",
+            "2",
+            null,
+            "paid"
+          ],
+          [
+            "15",
+            "3",
+            "10",
+            "paid"
+          ]
+        ]
+      }
+    ]
+  },
+  "m03-preserve-variation": {
+    "id": "m03-preserve-variation",
+    "title": "Keep no-order and unknown-amount customers",
+    "explanation": "Assumed synthetic data. Order counts distinguish an existing unknown amount from no order. The two Miras remain separate customers.",
+    "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL, amount integer, status text NOT NULL);\nINSERT INTO orders\nVALUES (11,1,30,'paid'),(12,1,20,'paid'),(13,1,NULL,'pending'),(14,2,NULL,'paid'),(15,3,10,'paid');\nCREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers\nVALUES (1,'Mira'),(2,'Mira'),(3,'Dev'),(4,'Ira');",
+    "sql": "SELECT c.id, c.name, COUNT(o.id) AS order_count, COUNT(o.amount) AS known_amounts, COALESCE(SUM(o.amount),0) AS display_total\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY c.id;",
+    "columns": [
+      "id",
+      "name",
+      "order_count",
+      "known_amounts",
+      "display_total"
+    ],
+    "expected": [
+      [
+        "1",
+        "Mira",
+        "3",
+        "2",
+        "50"
+      ],
+      [
+        "2",
+        "Mira",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "3",
+        "Dev",
+        "1",
+        "1",
+        "10"
+      ],
+      [
+        "4",
+        "Ira",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m04-fanout-counterexample": {
+    "id": "m04-fanout-counterexample",
+    "title": "Inspect two-child fanout before summing",
+    "explanation": "Assumed synthetic data. The detail rows would sum to 100 of items and 16 of refunds, instead of the original 50 and 8.",
+    "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY);\nINSERT INTO orders\nVALUES (1);\nCREATE TEMP TABLE items (id integer PRIMARY KEY, order_id integer NOT NULL, amount integer NOT NULL);\nINSERT INTO items\nVALUES (11,1,30),(12,1,20);\nCREATE TEMP TABLE refunds (id integer PRIMARY KEY, order_id integer NOT NULL, amount integer NOT NULL);\nINSERT INTO refunds\nVALUES (21,1,5),(22,1,3);",
+    "sql": "SELECT o.id AS order_id, i.id AS item_id, i.amount AS item_amount, r.id AS refund_id, r.amount AS refund_amount\nFROM orders o\nJOIN items i ON i.order_id = o.id\nJOIN refunds r ON r.order_id = o.id\nORDER BY o.id, i.id, r.id;",
+    "columns": [
+      "order_id",
+      "item_id",
+      "item_amount",
+      "refund_id",
+      "refund_amount"
+    ],
+    "expected": [
+      [
+        "1",
+        "11",
+        "30",
+        "21",
+        "5"
+      ],
+      [
+        "1",
+        "11",
+        "30",
+        "22",
+        "3"
+      ],
+      [
+        "1",
+        "12",
+        "20",
+        "21",
+        "5"
+      ],
+      [
+        "1",
+        "12",
+        "20",
+        "22",
+        "3"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m04-fanout-variation": {
+    "id": "m04-fanout-variation",
+    "title": "One net total per order",
+    "explanation": "Assumed synthetic data. Each summarized child now has at most one row per order; 30 + 20 - (5 + 3) = 42.",
+    "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY);\nINSERT INTO orders\nVALUES (1);\nCREATE TEMP TABLE items (id integer PRIMARY KEY, order_id integer NOT NULL, amount integer NOT NULL);\nINSERT INTO items\nVALUES (11,1,30),(12,1,20);\nCREATE TEMP TABLE refunds (id integer PRIMARY KEY, order_id integer NOT NULL, amount integer NOT NULL);\nINSERT INTO refunds\nVALUES (21,1,5),(22,1,3);",
+    "sql": "WITH item_totals AS (\n  SELECT order_id, SUM(amount) AS total\n  FROM items\n  GROUP BY order_id), refund_totals AS (\n  SELECT order_id, SUM(amount) AS total\n  FROM refunds\n  GROUP BY order_id)\nSELECT o.id AS order_id, COALESCE(i.total,0) AS item_total, COALESCE(r.total,0) AS refund_total, COALESCE(i.total,0) - COALESCE(r.total,0) AS net\nFROM orders o\nLEFT JOIN item_totals i ON i.order_id = o.id\nLEFT JOIN refund_totals r ON r.order_id = o.id\nORDER BY o.id;",
+    "columns": [
+      "order_id",
+      "item_total",
+      "refund_total",
+      "net"
+    ],
+    "expected": [
+      [
+        "1",
+        "50",
+        "8",
+        "42"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m04-full": {
+    "id": "m04-full",
+    "title": "Reconcile unmatched rows on both sides",
+    "explanation": "Assumed synthetic data. The unassigned order and no-order customer are both retained.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers\nVALUES (1,'Mira'),(2,'Mira'),(3,'Dev');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer, status text NOT NULL);\nINSERT INTO orders\nVALUES (11,1,'paid'),(12,1,'pending'),(13,2,'pending'),(14,NULL,'paid');",
+    "sql": "SELECT c.id AS customer_id, o.id AS order_id\nFROM customers c\nFULL JOIN orders o ON o.customer_id = c.id\nORDER BY c.id NULLS LAST, o.id NULLS LAST;",
+    "columns": [
+      "customer_id",
+      "order_id"
+    ],
+    "expected": [
+      [
+        "1",
+        "11"
+      ],
+      [
+        "1",
+        "12"
+      ],
+      [
+        "2",
+        "13"
+      ],
+      [
+        "3",
+        null
+      ],
+      [
+        null,
+        "14"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m04-inner-normal": {
+    "id": "m04-inner-normal",
+    "title": "Read the matching pairs",
+    "explanation": "Assumed synthetic data. The two names refer to different IDs. Unmatched customers and the unassigned order are absent.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers\nVALUES (1,'Mira'),(2,'Mira'),(3,'Dev');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer, status text NOT NULL);\nINSERT INTO orders\nVALUES (11,1,'paid'),(12,1,'pending'),(13,2,'pending'),(14,NULL,'paid');",
+    "sql": "SELECT c.id AS customer_id, c.name, o.id AS order_id, o.status\nFROM customers c\nINNER JOIN orders o ON o.customer_id = c.id\nORDER BY c.id, o.id;",
+    "columns": [
+      "customer_id",
+      "name",
+      "order_id",
+      "status"
+    ],
+    "expected": [
+      [
+        "1",
+        "Mira",
+        "11",
+        "paid"
+      ],
+      [
+        "1",
+        "Mira",
+        "12",
+        "pending"
+      ],
+      [
+        "2",
+        "Mira",
+        "13",
+        "pending"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "customers",
+        "columns": [
+          "id",
+          "name"
+        ],
+        "rows": [
+          [
+            "1",
+            "Mira"
+          ],
+          [
+            "2",
+            "Mira"
+          ],
+          [
+            "3",
+            "Dev"
+          ]
+        ]
+      },
+      {
+        "title": "orders",
+        "columns": [
+          "id",
+          "customer_id",
+          "status"
+        ],
+        "rows": [
+          [
+            "11",
+            "1",
+            "paid"
+          ],
+          [
+            "12",
+            "1",
+            "pending"
+          ],
+          [
+            "13",
+            "2",
+            "pending"
+          ],
+          [
+            "14",
+            null,
+            "paid"
+          ]
+        ]
+      }
+    ]
+  },
+  "m04-left-normal": {
+    "id": "m04-left-normal",
+    "title": "Preserve every customer with optional paid details",
+    "explanation": "Assumed synthetic data. The ON condition defines eligible matches; the left input remains preserved.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers\nVALUES (1,'Mira'),(2,'Mira'),(3,'Dev');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer, status text NOT NULL);\nINSERT INTO orders\nVALUES (11,1,'paid'),(12,1,'pending'),(13,2,'pending'),(14,NULL,'paid');",
+    "sql": "SELECT c.id AS customer_id, o.id AS paid_order_id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id AND o.status = 'paid'\nORDER BY c.id, o.id;",
+    "columns": [
+      "customer_id",
+      "paid_order_id"
+    ],
+    "expected": [
+      [
+        "1",
+        "11"
+      ],
+      [
+        "2",
+        null
+      ],
+      [
+        "3",
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m04-self-cross": {
+    "id": "m04-self-cross",
+    "title": "Managers and deliberate scenario combinations",
+    "explanation": "Assumed synthetic data. A self join finds the optional manager; the cross join intentionally offers each employee both shifts.",
+    "setup": "CREATE TEMP TABLE staff (id integer PRIMARY KEY, name text NOT NULL, manager_id integer);\nINSERT INTO staff\nVALUES (1,'Asha',NULL),(2,'Ben',1);\nCREATE TEMP TABLE shifts (label text PRIMARY KEY);\nINSERT INTO shifts\nVALUES ('day'),('night');",
+    "sql": "SELECT e.id, e.name AS employee, m.name AS manager, s.label AS shift\nFROM staff e\nLEFT JOIN staff m ON m.id = e.manager_id\nCROSS JOIN shifts s\nORDER BY e.id, s.label;",
+    "columns": [
+      "id",
+      "employee",
+      "manager",
+      "shift"
+    ],
+    "expected": [
+      [
+        "1",
+        "Asha",
+        null,
+        "day"
+      ],
+      [
+        "1",
+        "Asha",
+        null,
+        "night"
+      ],
+      [
+        "2",
+        "Ben",
+        "Asha",
+        "day"
+      ],
+      [
+        "2",
+        "Ben",
+        "Asha",
+        "night"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m04-where-counterexample": {
+    "id": "m04-where-counterexample",
+    "title": "The same status condition in WHERE removes customers",
+    "explanation": "Assumed synthetic data. WHERE keeps only true status comparisons after the join, so the customer list shrinks.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers\nVALUES (1,'Mira'),(2,'Mira'),(3,'Dev');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer, status text NOT NULL);\nINSERT INTO orders\nVALUES (11,1,'paid'),(12,1,'pending'),(13,2,'pending'),(14,NULL,'paid');",
+    "sql": "SELECT c.id AS customer_id, o.id AS paid_order_id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'paid'\nORDER BY c.id, o.id;",
+    "columns": [
+      "customer_id",
+      "paid_order_id"
+    ],
+    "expected": [
+      [
+        "1",
+        "11"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m05-correlated": {
+    "id": "m05-correlated",
+    "title": "Change the threshold to the same category",
+    "explanation": "Assumed synthetic data. Books average 20; the only known game price equals its category average rather than exceeding it.",
+    "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, category text NOT NULL, price numeric(8,2));\nINSERT INTO products\nVALUES (1,'book',10),(2,'book',30),(3,'game',40),(4,'game',NULL);",
+    "sql": "SELECT p.id, p.category, p.price\nFROM products p\nWHERE p.price > (\n  SELECT AVG(other.price)\n  FROM products other\n  WHERE other.category = p.category)\nORDER BY p.id;",
+    "columns": [
+      "id",
+      "category",
+      "price"
+    ],
+    "expected": [
+      [
+        "2",
+        "book",
+        "30.00"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m05-cte": {
+    "id": "m05-cte",
+    "title": "Name the paid-total stage",
+    "explanation": "Assumed synthetic data. The named stage filters paid rows before grouping. The final query filters its customer-grain summaries.",
+    "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders\nVALUES (1,10,20,'paid'),(2,10,30,'paid'),(3,20,90,'pending'),(4,30,40,'paid');",
+    "sql": "WITH paid_totals AS (\n  SELECT customer_id, SUM(amount) AS total\n  FROM orders\n  WHERE status = 'paid'\n  GROUP BY customer_id)\nSELECT customer_id, total\nFROM paid_totals\nWHERE total >= 45\nORDER BY customer_id;",
+    "columns": [
+      "customer_id",
+      "total"
+    ],
+    "expected": [
+      [
+        "10",
+        "50"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m05-empty-variation": {
+    "id": "m05-empty-variation",
+    "title": "Empty membership includes the missing outer key",
+    "explanation": "Assumed synthetic data. The empty right side supplies no matching or uncertain comparison rows.",
+    "setup": "CREATE TEMP TABLE candidates (id integer PRIMARY KEY, lookup_key integer);\nINSERT INTO candidates\nVALUES (1,10),(2,20),(3,NULL);\nCREATE TEMP TABLE blocked (lookup_key integer);\nINSERT INTO blocked\nVALUES (10),(NULL);",
+    "sql": "SELECT id, lookup_key IN (\n  SELECT lookup_key\n  FROM blocked\n  WHERE false) AS is_blocked, lookup_key NOT IN (\n  SELECT lookup_key\n  FROM blocked\n  WHERE false) AS not_blocked\nFROM candidates\nORDER BY id;",
+    "columns": [
+      "id",
+      "is_blocked",
+      "not_blocked"
+    ],
+    "expected": [
+      [
+        "1",
+        "f",
+        "t"
+      ],
+      [
+        "2",
+        "f",
+        "t"
+      ],
+      [
+        "3",
+        "f",
+        "t"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m05-exists-normal": {
+    "id": "m05-exists-normal",
+    "title": "Absence under ordinary equality",
+    "explanation": "Assumed synthetic data. The assumed rule permits missing candidate keys because none compares equal to a blocked key.",
+    "setup": "CREATE TEMP TABLE candidates (id integer PRIMARY KEY, lookup_key integer);\nINSERT INTO candidates\nVALUES (1,10),(2,20),(3,NULL);\nCREATE TEMP TABLE blocked (lookup_key integer);\nINSERT INTO blocked\nVALUES (10),(NULL);",
+    "sql": "SELECT c.id, c.lookup_key\nFROM candidates c\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM blocked b\n  WHERE b.lookup_key = c.lookup_key)\nORDER BY c.id;",
+    "columns": [
+      "id",
+      "lookup_key"
+    ],
+    "expected": [
+      [
+        "2",
+        "20"
+      ],
+      [
+        "3",
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m05-notin-counterexample": {
+    "id": "m05-notin-counterexample",
+    "title": "See matching, unknown and negated membership",
+    "explanation": "Assumed synthetic data. The right-side NULL prevents a definite nonmembership answer for the nonmatching key.",
+    "setup": "CREATE TEMP TABLE candidates (id integer PRIMARY KEY, lookup_key integer);\nINSERT INTO candidates\nVALUES (1,10),(2,20),(3,NULL);\nCREATE TEMP TABLE blocked (lookup_key integer);\nINSERT INTO blocked\nVALUES (10),(NULL);",
+    "sql": "SELECT id, lookup_key, lookup_key IN (\n  SELECT lookup_key\n  FROM blocked) AS is_blocked, lookup_key NOT IN (\n  SELECT lookup_key\n  FROM blocked) AS not_blocked\nFROM candidates\nORDER BY id;",
+    "columns": [
+      "id",
+      "lookup_key",
+      "is_blocked",
+      "not_blocked"
+    ],
+    "expected": [
+      [
+        "1",
+        "10",
+        "t",
+        "f"
+      ],
+      [
+        "2",
+        "20",
+        null,
+        null
+      ],
+      [
+        "3",
+        null,
+        null,
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m05-scalar-normal": {
+    "id": "m05-scalar-normal",
+    "title": "Products above the global known-price average",
+    "explanation": "Assumed synthetic data. The known-price average is 80 / 3. Missing price is excluded from the average and cannot pass the comparison.",
+    "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, category text NOT NULL, price numeric(8,2));\nINSERT INTO products\nVALUES (1,'book',10),(2,'book',30),(3,'game',40),(4,'game',NULL);",
+    "sql": "SELECT id, category, price\nFROM products\nWHERE price > (\n  SELECT AVG(price)\n  FROM products)\nORDER BY id;",
+    "columns": [
+      "id",
+      "category",
+      "price"
+    ],
+    "expected": [
+      [
+        "2",
+        "book",
+        "30.00"
+      ],
+      [
+        "3",
+        "game",
+        "40.00"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "products",
+        "columns": [
+          "id",
+          "category",
+          "price"
+        ],
+        "rows": [
+          [
+            "1",
+            "book",
+            "10.00"
+          ],
+          [
+            "2",
+            "book",
+            "30.00"
+          ],
+          [
+            "3",
+            "game",
+            "40.00"
+          ],
+          [
+            "4",
+            "game",
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  "m06-except-variation": {
+    "id": "m06-except-variation",
+    "title": "Subtract row counts instead of only membership",
+    "explanation": "Assumed synthetic data. Three minus one Pune occurrences leave two; two minus one NULL occurrences leave one.",
+    "setup": "CREATE TEMP TABLE sent (city text);\nINSERT INTO sent\nVALUES ('Pune'),('Pune'),('Pune'),('Delhi'),(NULL),(NULL);\nCREATE TEMP TABLE received (city text);\nINSERT INTO received\nVALUES ('Pune'),(NULL);",
+    "sql": "SELECT 'all' AS policy, city\nFROM (\n  SELECT city\n  FROM sent\n  EXCEPT ALL\n  SELECT city\n  FROM received) remaining_all\nUNION ALL\nSELECT 'distinct' AS policy, city\nFROM (\n  SELECT city\n  FROM sent\n  EXCEPT\n  SELECT city\n  FROM received) remaining_distinct\nORDER BY policy, city NULLS LAST;",
+    "columns": [
+      "policy",
+      "city"
+    ],
+    "expected": [
+      [
+        "all",
+        "Delhi"
+      ],
+      [
+        "all",
+        "Pune"
+      ],
+      [
+        "all",
+        "Pune"
+      ],
+      [
+        "all",
+        null
+      ],
+      [
+        "distinct",
+        "Delhi"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m06-intersect": {
+    "id": "m06-intersect",
+    "title": "Compare shared membership and shared occurrences",
+    "explanation": "Assumed synthetic data. ALL keeps the smaller count; the default keeps one representative per shared row value.",
+    "setup": "CREATE TEMP TABLE north (city text);\nINSERT INTO north\nVALUES ('Pune'),('Pune'),('Delhi'),(NULL);\nCREATE TEMP TABLE south (city text);\nINSERT INTO south\nVALUES ('Pune'),('Pune'),('Pune'),('Kochi'),(NULL);",
+    "sql": "SELECT 'all' AS policy, city\nFROM (\n  SELECT city\n  FROM north\n  INTERSECT ALL\n  SELECT city\n  FROM south) shared_all\nUNION ALL\nSELECT 'distinct' AS policy, city\nFROM (\n  SELECT city\n  FROM north\n  INTERSECT\n  SELECT city\n  FROM south) shared_distinct\nORDER BY policy, city NULLS LAST;",
+    "columns": [
+      "policy",
+      "city"
+    ],
+    "expected": [
+      [
+        "all",
+        "Pune"
+      ],
+      [
+        "all",
+        "Pune"
+      ],
+      [
+        "all",
+        null
+      ],
+      [
+        "distinct",
+        "Pune"
+      ],
+      [
+        "distinct",
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m06-precedence": {
+    "id": "m06-precedence",
+    "title": "Make the intended grouping explicit",
+    "explanation": "Assumed synthetic data. The default computes b intersect c first. Explicitly grouping a union b before intersecting c changes membership.",
+    "setup": "CREATE TEMP TABLE a (n integer);\nINSERT INTO a\nVALUES (1),(2);\nCREATE TEMP TABLE b (n integer);\nINSERT INTO b\nVALUES (2);\nCREATE TEMP TABLE c (n integer);\nINSERT INTO c\nVALUES (2);",
+    "sql": "SELECT 'default' AS grouping, n\nFROM (\n  SELECT n\n  FROM a\n  UNION\n  SELECT n\n  FROM b\n  INTERSECT\n  SELECT n\n  FROM c) first_result\nUNION ALL\nSELECT 'parenthesized' AS grouping, n\nFROM ((\n    SELECT n\n    FROM a\n    UNION\n    SELECT n\n    FROM b)\n  INTERSECT\n  SELECT n\n  FROM c) second_result\nORDER BY grouping, n;",
+    "columns": [
+      "grouping",
+      "n"
+    ],
+    "expected": [
+      [
+        "default",
+        "1"
+      ],
+      [
+        "default",
+        "2"
+      ],
+      [
+        "parenthesized",
+        "2"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m06-shape": {
+    "id": "m06-shape",
+    "title": "Source is part of the complete row",
+    "explanation": "Assumed synthetic data. UNION deduplicates within each source/city pair, not across different source labels.",
+    "setup": "CREATE TEMP TABLE north (city text);\nINSERT INTO north\nVALUES ('Pune'),('Pune'),('Delhi'),(NULL);\nCREATE TEMP TABLE south (city text);\nINSERT INTO south\nVALUES ('Pune'),('Pune'),('Pune'),('Kochi'),(NULL);",
+    "sql": "SELECT 'north'::text AS source, city\nFROM north\nUNION\nSELECT 'south'::text AS source, city\nFROM south\nORDER BY source, city NULLS LAST;",
+    "columns": [
+      "source",
+      "city"
+    ],
+    "expected": [
+      [
+        "north",
+        "Delhi"
+      ],
+      [
+        "north",
+        "Pune"
+      ],
+      [
+        "north",
+        null
+      ],
+      [
+        "south",
+        "Kochi"
+      ],
+      [
+        "south",
+        "Pune"
+      ],
+      [
+        "south",
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m06-union-normal": {
+    "id": "m06-union-normal",
+    "title": "One row per observed city value",
+    "explanation": "Assumed synthetic data. Repeated observations collapse; repeated NULL output rows also collapse.",
+    "setup": "CREATE TEMP TABLE north (city text);\nINSERT INTO north\nVALUES ('Pune'),('Pune'),('Delhi'),(NULL);\nCREATE TEMP TABLE south (city text);\nINSERT INTO south\nVALUES ('Pune'),('Pune'),('Pune'),('Kochi'),(NULL);",
+    "sql": "SELECT city\nFROM north\nUNION\nSELECT city\nFROM south\nORDER BY city NULLS LAST;",
+    "columns": [
+      "city"
+    ],
+    "expected": [
+      [
+        "Delhi"
+      ],
+      [
+        "Kochi"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        null
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "north",
+        "columns": [
+          "city"
+        ],
+        "rows": [
+          [
+            null
+          ],
+          [
+            "Delhi"
+          ],
+          [
+            "Pune"
+          ],
+          [
+            "Pune"
+          ]
+        ]
+      },
+      {
+        "title": "south",
+        "columns": [
+          "city"
+        ],
+        "rows": [
+          [
+            null
+          ],
+          [
+            "Kochi"
+          ],
+          [
+            "Pune"
+          ],
+          [
+            "Pune"
+          ],
+          [
+            "Pune"
+          ]
+        ]
+      }
+    ]
+  },
+  "m06-unionall-counterexample": {
+    "id": "m06-unionall-counterexample",
+    "title": "Keep all observed occurrences",
+    "explanation": "Assumed synthetic data. The duplicate counts remain visible: five Pune observations and two missing city values.",
+    "setup": "CREATE TEMP TABLE north (city text);\nINSERT INTO north\nVALUES ('Pune'),('Pune'),('Delhi'),(NULL);\nCREATE TEMP TABLE south (city text);\nINSERT INTO south\nVALUES ('Pune'),('Pune'),('Pune'),('Kochi'),(NULL);",
+    "sql": "SELECT city\nFROM north\nUNION ALL\nSELECT city\nFROM south\nORDER BY city NULLS LAST;",
+    "columns": [
+      "city"
+    ],
+    "expected": [
+      [
+        "Delhi"
+      ],
+      [
+        "Kochi"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m07-frames": {
+    "id": "m07-frames",
+    "title": "Peers change a running total",
+    "explanation": "Assumed, synthetic data. The default ordered frame includes both equal scores. Explicit ROWS with a unique order advances one row at a time.",
+    "setup": "CREATE TEMP TABLE scores(id int PRIMARY KEY, team text, points int);\n\nINSERT INTO scores VALUES (1,'A',90),(2,'A',90),(3,'A',70),(4,'B',80);",
+    "sql": "SELECT id, points, sum(points) OVER (PARTITION BY team\n  ORDER BY points DESC) AS peer_total, sum(points) OVER (PARTITION BY team\n  ORDER BY points DESC,id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS row_total\nFROM scores\nWHERE team='A'\nORDER BY points DESC,id;",
+    "columns": [
+      "id",
+      "points",
+      "peer_total",
+      "row_total"
+    ],
+    "expected": [
+      [
+        "1",
+        "90",
+        "180",
+        "90"
+      ],
+      [
+        "2",
+        "90",
+        "180",
+        "180"
+      ],
+      [
+        "3",
+        "70",
+        "250",
+        "250"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m07-last-value": {
+    "id": "m07-last-value",
+    "title": "Last in this frame or last in the team?",
+    "explanation": "Assumed, synthetic data. For the first row, the default frame ends among the highest-score peers. The explicit full frame reaches the team's final score.",
+    "setup": "CREATE TEMP TABLE scores(id int PRIMARY KEY, team text, points int);\n\nINSERT INTO scores VALUES (1,'A',90),(2,'A',90),(3,'A',70),(4,'B',80);",
+    "sql": "SELECT id, points, last_value(points) OVER (PARTITION BY team\n  ORDER BY points DESC) AS frame_last, last_value(points) OVER (PARTITION BY team\n  ORDER BY points DESC,id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS team_last\nFROM scores\nWHERE team='A'\nORDER BY points DESC,id;",
+    "columns": [
+      "id",
+      "points",
+      "frame_last",
+      "team_last"
+    ],
+    "expected": [
+      [
+        "1",
+        "90",
+        "90",
+        "70"
+      ],
+      [
+        "2",
+        "90",
+        "90",
+        "70"
+      ],
+      [
+        "3",
+        "70",
+        "70",
+        "70"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m07-offsets": {
+    "id": "m07-offsets",
+    "title": "Previous observed row, including missing values",
+    "explanation": "Assumed, synthetic data. LAG moves one observed row. The NULL in February is retained; LEAD on the last row has no next row.",
+    "setup": "CREATE TEMP TABLE months(month date, amount int);\n\nINSERT INTO months VALUES ('2026-01-01',10),('2026-02-01',NULL),('2026-04-01',40);",
+    "sql": "SELECT month, amount, lag(amount) OVER (\n  ORDER BY month) AS previous_amount, lead(amount) OVER (\n  ORDER BY month) AS next_amount\nFROM months\nORDER BY month;",
+    "columns": [
+      "month",
+      "amount",
+      "previous_amount",
+      "next_amount"
+    ],
+    "expected": [
+      [
+        "2026-01-01",
+        "10",
+        null,
+        null
+      ],
+      [
+        "2026-02-01",
+        null,
+        "10",
+        "40"
+      ],
+      [
+        "2026-04-01",
+        "40",
+        null,
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m07-ranks": {
+    "id": "m07-ranks",
+    "title": "One row number, three ranking meanings",
+    "explanation": "Assumed, synthetic data. Team A has two equal scores. The ranking order uses points alone to keep business ties; numbering adds id to choose a repeatable row order.",
+    "setup": "CREATE TEMP TABLE scores(id int PRIMARY KEY, team text, points int);\n\nINSERT INTO scores VALUES (1,'A',90),(2,'A',90),(3,'A',70),(4,'B',80);",
+    "sql": "SELECT id, team, points, row_number() OVER (PARTITION BY team\n  ORDER BY points DESC,id) AS row_no, rank() OVER (PARTITION BY team\n  ORDER BY points DESC) AS place, dense_rank() OVER (PARTITION BY team\n  ORDER BY points DESC) AS score_level\nFROM scores\nORDER BY team,row_no;",
+    "columns": [
+      "id",
+      "team",
+      "points",
+      "row_no",
+      "place",
+      "score_level"
+    ],
+    "expected": [
+      [
+        "1",
+        "A",
+        "90",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "A",
+        "90",
+        "2",
+        "1",
+        "1"
+      ],
+      [
+        "3",
+        "A",
+        "70",
+        "3",
+        "3",
+        "2"
+      ],
+      [
+        "4",
+        "B",
+        "80",
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "scores",
+        "columns": [
+          "id",
+          "team",
+          "points"
+        ],
+        "rows": [
+          [
+            "1",
+            "A",
+            "90"
+          ],
+          [
+            "2",
+            "A",
+            "90"
+          ],
+          [
+            "3",
+            "A",
+            "70"
+          ],
+          [
+            "4",
+            "B",
+            "80"
+          ]
+        ]
+      }
+    ]
+  },
+  "m07-top-ties": {
+    "id": "m07-top-ties",
+    "title": "Top score levels",
+    "explanation": "Assumed, synthetic data. Rank first in a CTE, then filter. Two score levels means three rows for A, not exactly two rows.",
+    "setup": "CREATE TEMP TABLE scores(id int PRIMARY KEY, team text, points int);\n\nINSERT INTO scores VALUES (1,'A',90),(2,'A',90),(3,'A',70),(4,'B',80);",
+    "sql": "WITH ranked AS (\n  SELECT *, dense_rank() OVER (PARTITION BY team\n    ORDER BY points DESC) AS level\n  FROM scores)\nSELECT id,team,points\nFROM ranked\nWHERE level<=2\nORDER BY team,points DESC,id;",
+    "columns": [
+      "id",
+      "team",
+      "points"
+    ],
+    "expected": [
+      [
+        "1",
+        "A",
+        "90"
+      ],
+      [
+        "2",
+        "A",
+        "90"
+      ],
+      [
+        "3",
+        "A",
+        "70"
+      ],
+      [
+        "4",
+        "B",
+        "80"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m08-cycle": {
+    "id": "m08-cycle",
+    "title": "Stop revisiting a key",
+    "explanation": "Assumed, synthetic data. The graph contains 1 → 2 → 1. A visited-key path stops revisiting 1, even though a depth column would keep changing.",
+    "setup": "CREATE TEMP TABLE edges(parent int,child int);\n\nINSERT INTO edges VALUES (1,2),(2,1),(2,3);",
+    "sql": "WITH RECURSIVE walk(node,path) AS (\n  SELECT 1,ARRAY[1]\n  UNION ALL\n  SELECT e.child,w.path||e.child\n  FROM walk w\n  JOIN edges e ON e.parent=w.node\n  WHERE NOT e.child=ANY(w.path))\nSELECT node,array_to_string(path,' > ') AS path\nFROM walk\nORDER BY path;",
+    "columns": [
+      "node",
+      "path"
+    ],
+    "expected": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "1 > 2"
+      ],
+      [
+        "3",
+        "1 > 2 > 3"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m08-empty-root": {
+    "id": "m08-empty-root",
+    "title": "A missing starting row means no walk",
+    "explanation": "Assumed, synthetic data. A recursive term cannot create a starting row when the root lookup is empty.",
+    "setup": "CREATE TEMP TABLE staff(id int PRIMARY KEY, manager_id int, name text);\n\nINSERT INTO staff VALUES (1,NULL,'Ari'),(2,1,'Bo'),(3,2,'Cy'),(4,99,'Dee');",
+    "sql": "WITH RECURSIVE tree AS (\n  SELECT id\n  FROM staff\n  WHERE id=88\n  UNION ALL\n  SELECT s.id\n  FROM staff s\n  JOIN tree t ON s.manager_id=t.id)\nSELECT id\nFROM tree\nORDER BY id;",
+    "columns": [
+      "id"
+    ],
+    "expected": [],
+    "compare": "ordered"
+  },
+  "m08-paths": {
+    "id": "m08-paths",
+    "title": "One node can have two valid paths",
+    "explanation": "Assumed, synthetic data. A diamond reaches node 4 twice through different paths. Keep both when the question asks for paths, not distinct reachable nodes.",
+    "setup": "CREATE TEMP TABLE edges(parent int,child int);\n\nINSERT INTO edges VALUES (1,2),(1,3),(2,4),(3,4);",
+    "sql": "WITH RECURSIVE walk(node,path) AS (\n  SELECT 1,ARRAY[1]\n  UNION ALL\n  SELECT e.child,w.path||e.child\n  FROM walk w\n  JOIN edges e ON e.parent=w.node\n  WHERE NOT e.child=ANY(w.path))\nSELECT node,array_to_string(path,' > ') AS path\nFROM walk\nWHERE node=4\nORDER BY path;",
+    "columns": [
+      "node",
+      "path"
+    ],
+    "expected": [
+      [
+        "4",
+        "1 > 2 > 4"
+      ],
+      [
+        "4",
+        "1 > 3 > 4"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m08-tree": {
+    "id": "m08-tree",
+    "title": "Walk outward from a root",
+    "explanation": "Assumed, synthetic data. Start at Ari. Each round adds direct reports of the previous round. Dee is an orphan and cannot be reached from Ari.",
+    "setup": "CREATE TEMP TABLE staff(id int PRIMARY KEY, manager_id int, name text);\n\nINSERT INTO staff VALUES (1,NULL,'Ari'),(2,1,'Bo'),(3,2,'Cy'),(4,99,'Dee');",
+    "sql": "WITH RECURSIVE tree AS (\n  SELECT id,manager_id,name,0 AS depth,ARRAY[id] AS path\n  FROM staff\n  WHERE id=1\n  UNION ALL\n  SELECT s.id,s.manager_id,s.name,t.depth+1,t.path||s.id\n  FROM staff s\n  JOIN tree t ON s.manager_id=t.id\n  WHERE NOT s.id=ANY(t.path))\nSELECT id,name,depth,array_to_string(path,' > ') AS path\nFROM tree\nORDER BY path;",
+    "columns": [
+      "id",
+      "name",
+      "depth",
+      "path"
+    ],
+    "expected": [
+      [
+        "1",
+        "Ari",
+        "0",
+        "1"
+      ],
+      [
+        "2",
+        "Bo",
+        "1",
+        "1 > 2"
+      ],
+      [
+        "3",
+        "Cy",
+        "2",
+        "1 > 2 > 3"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "staff",
+        "columns": [
+          "id",
+          "manager_id",
+          "name"
+        ],
+        "rows": [
+          [
+            "1",
+            null,
+            "Ari"
+          ],
+          [
+            "2",
+            "1",
+            "Bo"
+          ],
+          [
+            "3",
+            "2",
+            "Cy"
+          ],
+          [
+            "4",
+            "99",
+            "Dee"
+          ]
+        ]
+      }
+    ]
+  },
+  "m09-day": {
+    "id": "m09-day",
+    "title": "Report one named-zone calendar day",
+    "explanation": "Assumed, synthetic data. New York's assumed reporting day begins at 05:00 UTC and ends at 04:00 UTC next date. The exact next midnight belongs to the next day.",
+    "setup": "CREATE TEMP TABLE events(id int,at timestamptz);\n\nINSERT INTO events VALUES (1,'2026-03-08 04:59:59+00'),(2,'2026-03-08 05:00+00'),(3,'2026-03-09 03:59:59+00'),(4,'2026-03-09 04:00+00');",
+    "sql": "WITH bounds AS (\n  SELECT timestamp '2026-03-08 00:00' AT TIME ZONE 'America/New_York' AS lo, timestamp '2026-03-09 00:00' AT TIME ZONE 'America/New_York' AS hi)\nSELECT e.id,e.at\nFROM events e\nCROSS JOIN bounds b\nWHERE e.at>=b.lo AND e.at<b.hi\nORDER BY e.at,e.id;",
+    "columns": [
+      "id",
+      "at"
+    ],
+    "expected": [
+      [
+        "2",
+        "2026-03-08 05:00:00+00"
+      ],
+      [
+        "3",
+        "2026-03-09 03:59:59+00"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "events (UTC)",
+        "columns": [
+          "id",
+          "at"
+        ],
+        "rows": [
+          [
+            "1",
+            "2026-03-08 04:59:59+00"
+          ],
+          [
+            "2",
+            "2026-03-08 05:00:00+00"
+          ],
+          [
+            "3",
+            "2026-03-09 03:59:59+00"
+          ],
+          [
+            "4",
+            "2026-03-09 04:00:00+00"
+          ]
+        ]
+      }
+    ]
+  },
+  "m09-dst": {
+    "id": "m09-dst",
+    "title": "Calendar days are not fixed elapsed hours",
+    "explanation": "Assumed, synthetic data. Derive each midnight separately in the named zone. The spring day has 23 hours; the autumn day has 25.",
+    "setup": "",
+    "sql": "SELECT ((timestamp '2026-03-09' AT TIME ZONE 'America/New_York')-(timestamp '2026-03-08' AT TIME ZONE 'America/New_York')) AS spring_elapsed, ((timestamp '2026-11-02' AT TIME ZONE 'America/New_York')-(timestamp '2026-11-01' AT TIME ZONE 'America/New_York')) AS autumn_elapsed;",
+    "columns": [
+      "spring_elapsed",
+      "autumn_elapsed"
+    ],
+    "expected": [
+      [
+        "23:00:00",
+        "1 day 01:00:00"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m09-month": {
+    "id": "m09-month",
+    "title": "Group instants by reporting month",
+    "explanation": "Assumed, synthetic data. Both instants are January in UTC, but only the second is January in New York.",
+    "setup": "CREATE TEMP TABLE events(at timestamptz);\n\nINSERT INTO events VALUES ('2026-01-01 00:30+00'),('2026-01-01 05:30+00');",
+    "sql": "SELECT date_trunc('month',at AT TIME ZONE 'America/New_York')::date AS local_month,count(*) AS events\nFROM events\nGROUP BY 1\nORDER BY 1;",
+    "columns": [
+      "local_month",
+      "events"
+    ],
+    "expected": [
+      [
+        "2025-12-01",
+        "1"
+      ],
+      [
+        "2026-01-01",
+        "1"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m09-types": {
+    "id": "m09-types",
+    "title": "A wall clock needs a zone",
+    "explanation": "Assumed, synthetic data. Interpret a local clock in Kolkata, or display a known instant in that zone. These are opposite directions of AT TIME ZONE.",
+    "setup": "",
+    "sql": "SELECT (timestamp '2026-01-01 09:00' AT TIME ZONE 'Asia/Kolkata') AS instant, (timestamptz '2026-01-01 03:30+00' AT TIME ZONE 'Asia/Kolkata') AS local_clock;",
+    "columns": [
+      "instant",
+      "local_clock"
+    ],
+    "expected": [
+      [
+        "2026-01-01 03:30:00+00",
+        "2026-01-01 09:00:00"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m10-cohorts": {
+    "id": "m10-cohorts",
+    "title": "Calendar-day retention",
+    "explanation": "Assumed, synthetic data. A cohort groups users by signup day. Count each user once on day one; absent activity contributes no retained user. Both users signed up on the same UTC date.",
+    "setup": "CREATE TEMP TABLE users(id int PRIMARY KEY,signed_at timestamptz);\n\nCREATE TEMP TABLE activity(user_id int,at timestamptz);\n\nINSERT INTO users VALUES (1,'2026-01-01 10:00+00'),(2,'2026-01-01 23:00+00');\n\nINSERT INTO activity VALUES (1,'2026-01-02 01:00+00'),(1,'2026-01-02 02:00+00'),(2,'2026-01-03 01:00+00');",
+    "sql": "WITH cohorts AS (\n  SELECT id,(signed_at AT TIME ZONE 'UTC')::date AS cohort\n  FROM users)\nSELECT cohort,count(*) AS users,count(*) FILTER (\n  WHERE EXISTS (\n    SELECT 1\n    FROM activity a\n    WHERE a.user_id=c.id AND (a.at AT TIME ZONE 'UTC')::date=c.cohort+1)) AS day_one_users\nFROM cohorts c\nGROUP BY cohort\nORDER BY cohort;",
+    "columns": [
+      "cohort",
+      "users",
+      "day_one_users"
+    ],
+    "expected": [
+      [
+        "2026-01-01",
+        "2",
+        "1"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m10-dedup": {
+    "id": "m10-dedup",
+    "title": "Deduplicate only by the chosen identity",
+    "explanation": "Assumed, synthetic data. Assume source_key identifies a logical import event. Keep the earliest received row; equal payloads with different source keys remain different events.",
+    "setup": "CREATE TEMP TABLE imports(id int PRIMARY KEY,source_key text NOT NULL,payload text);\n\nINSERT INTO imports VALUES (1,'a','paid'),(2,'a','paid'),(3,'b','paid');",
+    "sql": "WITH r AS (\n  SELECT *,row_number() OVER (PARTITION BY source_key\n    ORDER BY id) AS rn\n  FROM imports)\nSELECT id,source_key,payload\nFROM r\nWHERE rn=1\nORDER BY id;",
+    "columns": [
+      "id",
+      "source_key",
+      "payload"
+    ],
+    "expected": [
+      [
+        "1",
+        "a",
+        "paid"
+      ],
+      [
+        "3",
+        "b",
+        "paid"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m10-funnel": {
+    "id": "m10-funnel",
+    "title": "An ordered two-stage funnel",
+    "explanation": "Assumed, synthetic data. Eligible users have a view. Conversion requires a strictly later buy; purchases before the view do not count. Repeated buys must not multiply users.",
+    "setup": "CREATE TEMP TABLE events(user_id int,kind text,at timestamp);\n\nINSERT INTO events VALUES (1,'view','2026-01-01 10:00'),(1,'buy','2026-01-01 11:00'),(1,'buy','2026-01-01 12:00'),(2,'buy','2026-01-01 09:00'),(2,'view','2026-01-01 10:00');",
+    "sql": "WITH first_view AS (\n  SELECT user_id,min(at) AS viewed\n  FROM events\n  WHERE kind='view'\n  GROUP BY user_id)\nSELECT count(*) AS eligible,count(*) FILTER (\n  WHERE EXISTS (\n    SELECT 1\n    FROM events e\n    WHERE e.user_id=v.user_id AND e.kind='buy' AND e.at>v.viewed)) AS converted\nFROM first_view v;",
+    "columns": [
+      "eligible",
+      "converted"
+    ],
+    "expected": [
+      [
+        "2",
+        "1"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m10-islands": {
+    "id": "m10-islands",
+    "title": "Consecutive activity days",
+    "explanation": "Assumed, synthetic data. First collapse repeated activity on one day. Subtracting the day position groups consecutive dates into islands, meaning uninterrupted runs.",
+    "setup": "CREATE TEMP TABLE activity(user_id int,day date);\n\nINSERT INTO activity VALUES (1,'2026-01-01'),(1,'2026-01-01'),(1,'2026-01-02'),(1,'2026-01-04');",
+    "sql": "WITH days AS (\n  SELECT DISTINCT user_id,day\n  FROM activity), numbered AS (\n  SELECT *,day-row_number() OVER (PARTITION BY user_id\n    ORDER BY day)::int AS island\n  FROM days)\nSELECT user_id,min(day) AS start_day,max(day) AS end_day,count(*) AS days\nFROM numbered\nGROUP BY user_id,island\nORDER BY user_id,start_day;",
+    "columns": [
+      "user_id",
+      "start_day",
+      "end_day",
+      "days"
+    ],
+    "expected": [
+      [
+        "1",
+        "2026-01-01",
+        "2026-01-02",
+        "2"
+      ],
+      [
+        "1",
+        "2026-01-04",
+        "2026-01-04",
+        "1"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m10-keyset": {
+    "id": "m10-keyset",
+    "title": "Continue after both cursor values",
+    "explanation": "Assumed, synthetic data. Assume ascending immutable non-NULL created_at and unique id. Continue after (10:00, 2); ordering only by time would lose the tied third row.",
+    "setup": "CREATE TEMP TABLE feed(id int PRIMARY KEY,created_at timestamp NOT NULL);\n\nINSERT INTO feed VALUES (1,'2026-01-01 09:00'),(2,'2026-01-01 10:00'),(3,'2026-01-01 10:00'),(4,'2026-01-01 11:00');",
+    "sql": "SELECT id,created_at\nFROM feed\nWHERE (created_at,id)>(timestamp '2026-01-01 10:00',2)\nORDER BY created_at,id\nLIMIT 2;",
+    "columns": [
+      "id",
+      "created_at"
+    ],
+    "expected": [
+      [
+        "3",
+        "2026-01-01 10:00:00"
+      ],
+      [
+        "4",
+        "2026-01-01 11:00:00"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m10-latest": {
+    "id": "m10-latest",
+    "title": "Latest state with a deliberate winner",
+    "explanation": "Assumed, synthetic data. Assume id is an accepted event tiebreaker. The higher id wins equal timestamps; a repeated state string is not a duplicate event.",
+    "setup": "CREATE TEMP TABLE changes(id int PRIMARY KEY,entity int,at timestamp,state text);\n\nINSERT INTO changes VALUES (1,10,'2026-01-01','new'),(2,10,'2026-01-02','ready'),(3,10,'2026-01-02','sent'),(4,20,'2026-01-01','new');",
+    "sql": "WITH r AS (\n  SELECT *,row_number() OVER (PARTITION BY entity\n    ORDER BY at DESC,id DESC) AS rn\n  FROM changes)\nSELECT entity,id,state\nFROM r\nWHERE rn=1\nORDER BY entity;",
+    "columns": [
+      "entity",
+      "id",
+      "state"
+    ],
+    "expected": [
+      [
+        "10",
+        "3",
+        "sent"
+      ],
+      [
+        "20",
+        "4",
+        "new"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "changes",
+        "columns": [
+          "id",
+          "entity",
+          "at",
+          "state"
+        ],
+        "rows": [
+          [
+            "1",
+            "10",
+            "2026-01-01 00:00:00",
+            "new"
+          ],
+          [
+            "2",
+            "10",
+            "2026-01-02 00:00:00",
+            "ready"
+          ],
+          [
+            "3",
+            "10",
+            "2026-01-02 00:00:00",
+            "sent"
+          ],
+          [
+            "4",
+            "20",
+            "2026-01-01 00:00:00",
+            "new"
+          ]
+        ]
+      }
+    ]
+  },
+  "m10-rolling": {
+    "id": "m10-rolling",
+    "title": "Three calendar days, not three observed rows",
+    "explanation": "Assumed, synthetic data. The calendar fills missing January 2 with zero, an explicit no-activity policy. The final three-day total is 0 + 30 + 40 = 70.",
+    "setup": "CREATE TEMP TABLE daily(day date,amount int);\n\nINSERT INTO daily VALUES ('2026-01-01',10),('2026-01-03',30),('2026-01-04',40);",
+    "sql": "WITH calendar AS (\n  SELECT date '2026-01-01'+n AS day\n  FROM generate_series(0,3) AS n), filled AS (\n  SELECT c.day,coalesce(d.amount,0) AS amount\n  FROM calendar c\n  LEFT JOIN daily d USING(day))\nSELECT day,amount,sum(amount) OVER (\n  ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS three_day_total\nFROM filled\nORDER BY day;",
+    "columns": [
+      "day",
+      "amount",
+      "three_day_total"
+    ],
+    "expected": [
+      [
+        "2026-01-01",
+        "10",
+        "10"
+      ],
+      [
+        "2026-01-02",
+        "0",
+        "10"
+      ],
+      [
+        "2026-01-03",
+        "30",
+        "40"
+      ],
+      [
+        "2026-01-04",
+        "40",
+        "70"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m11-delete": {
+    "id": "m11-delete",
+    "title": "Delete the intended rows and verify survivors",
+    "explanation": "Assumed, synthetic data. The WHERE clause targets expired rows. RETURNING identifies deleted ids; resulting-state checking confirms the active row remains.",
+    "setup": "CREATE TEMP TABLE drafts(id int PRIMARY KEY,expired boolean NOT NULL);\n\nINSERT INTO drafts VALUES (1,true),(2,false);",
+    "sql": "DELETE\nFROM drafts\nWHERE expired\nRETURNING id;",
+    "columns": [
+      "id"
+    ],
+    "expected": [
+      [
+        "1"
+      ]
+    ],
+    "compare": "ordered",
+    "afterSql": "SELECT id\nFROM drafts\nORDER BY id;",
+    "afterExpected": [
+      [
+        "2"
+      ]
+    ]
+  },
+  "m11-duplicate-input": {
+    "id": "m11-duplicate-input",
+    "title": "One statement cannot update the same target twice",
+    "explanation": "Assumed, synthetic data. Two proposed rows use the same conflict key. PostgreSQL rejects the statement; its earlier proposed update is also undone.",
+    "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\n\nINSERT INTO stock VALUES ('pen',5);",
+    "sql": "INSERT INTO stock(sku,quantity) VALUES ('pen',7),('pen',8)\nON CONFLICT(sku)\nDO UPDATE SET quantity=excluded.quantity\nRETURNING sku,quantity;",
+    "columns": [
+      "sku",
+      "quantity"
+    ],
+    "expected": [],
+    "compare": "ordered",
+    "expectedSqlState": "21000",
+    "afterSql": "SELECT sku,quantity\nFROM stock\nORDER BY sku;",
+    "afterExpected": [
+      [
+        "pen",
+        "5"
+      ]
+    ]
+  },
+  "m11-guarded": {
+    "id": "m11-guarded",
+    "title": "Guard the change and inspect its result",
+    "explanation": "Assumed, synthetic data. Reserve three units only if available. Five minus three leaves two; RETURNING shows the row actually changed.",
+    "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\n\nINSERT INTO stock VALUES ('pen',5);",
+    "sql": "UPDATE stock SET quantity=quantity-3\nWHERE sku='pen' AND quantity>=3\nRETURNING sku,quantity;",
+    "columns": [
+      "sku",
+      "quantity"
+    ],
+    "expected": [
+      [
+        "pen",
+        "2"
+      ]
+    ],
+    "compare": "ordered",
+    "afterSql": "SELECT sku,quantity\nFROM stock\nORDER BY sku;",
+    "afterExpected": [
+      [
+        "pen",
+        "2"
+      ]
+    ],
+    "inputTables": [
+      {
+        "title": "stock",
+        "columns": [
+          "sku",
+          "quantity"
+        ],
+        "rows": [
+          [
+            "pen",
+            "5"
+          ]
+        ]
+      }
+    ]
+  },
+  "m11-no-match": {
+    "id": "m11-no-match",
+    "title": "Insufficient stock is a zero-row outcome",
+    "explanation": "Assumed, synthetic data. The guarded change returns no row for a request of six. The existing quantity stays five.",
+    "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\n\nINSERT INTO stock VALUES ('pen',5);",
+    "sql": "UPDATE stock SET quantity=quantity-6\nWHERE sku='pen' AND quantity>=6\nRETURNING sku,quantity;",
+    "columns": [
+      "sku",
+      "quantity"
+    ],
+    "expected": [],
+    "compare": "ordered",
+    "afterSql": "SELECT sku,quantity\nFROM stock\nORDER BY sku;",
+    "afterExpected": [
+      [
+        "pen",
+        "5"
+      ]
+    ]
+  },
+  "m11-null-key": {
+    "id": "m11-null-key",
+    "title": "Declare whether missing keys conflict",
+    "explanation": "Assumed, synthetic data. A NULLS NOT DISTINCT unique constraint treats NULL keys as equal, so the second insert updates the existing missing-key row.",
+    "setup": "CREATE TEMP TABLE contacts(source_key text UNIQUE NULLS NOT DISTINCT,label text);\n\nINSERT INTO contacts VALUES (NULL,'old');",
+    "sql": "INSERT INTO contacts VALUES (NULL,'new')\nON CONFLICT(source_key)\nDO UPDATE SET label=excluded.label\nRETURNING source_key,label;",
+    "columns": [
+      "source_key",
+      "label"
+    ],
+    "expected": [
+      [
+        null,
+        "new"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m11-upsert": {
+    "id": "m11-upsert",
+    "title": "An explicit overwrite policy",
+    "explanation": "Assumed, synthetic data. A unique source key arbitrates insert versus update. excluded contains the proposed row. Replaying this overwrite keeps the same quantity; adding the quantity on every replay would not.",
+    "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\n\nINSERT INTO stock VALUES ('pen',5);",
+    "sql": "INSERT INTO stock(sku,quantity) VALUES ('pen',7)\nON CONFLICT(sku)\nDO UPDATE SET quantity=excluded.quantity\nRETURNING sku,quantity;",
+    "columns": [
+      "sku",
+      "quantity"
+    ],
+    "expected": [
+      [
+        "pen",
+        "7"
+      ]
+    ],
+    "compare": "ordered",
+    "afterSql": "SELECT sku,quantity\nFROM stock\nORDER BY sku;",
+    "afterExpected": [
+      [
+        "pen",
+        "7"
+      ]
+    ]
+  },
+  "m12-expression": {
+    "id": "m12-expression",
+    "title": "Match the indexed expression",
+    "explanation": "Assumed, synthetic data. An expression index stores lower(label). A function on a column does not universally prevent index use. This case checks the answer, not the selected plan.",
+    "setup": "CREATE TEMP TABLE labels(id int,label text);\n\nINSERT INTO labels VALUES (1,'Mira'),(2,'BO');\n\nCREATE INDEX labels_lower ON labels(lower(label));\n\nANALYZE labels;",
+    "sql": "SELECT id,label\nFROM labels\nWHERE lower(label)='mira'\nORDER BY id;",
+    "columns": [
+      "id",
+      "label"
+    ],
+    "expected": [
+      [
+        "1",
+        "Mira"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  "m12-index-result": {
+    "id": "m12-index-result",
+    "title": "An index preserves the answer",
+    "explanation": "Assumed, synthetic data. Assume the workload filters customer equality and a time range. The matching composite index is a candidate access path, not a promise that this tiny table will use it.",
+    "setup": "CREATE TEMP TABLE orders(id int PRIMARY KEY,customer_id int,placed_at date,amount int);\n\nINSERT INTO orders VALUES (1,7,'2026-01-01',10),(2,7,'2026-02-01',20),(3,8,'2026-02-01',30);\n\nCREATE INDEX orders_customer_date ON orders(customer_id,placed_at);\n\nANALYZE orders;",
+    "sql": "SELECT id,amount\nFROM orders\nWHERE customer_id=7 AND placed_at>=date '2026-02-01'\nORDER BY id;",
+    "columns": [
+      "id",
+      "amount"
+    ],
+    "expected": [
+      [
+        "2",
+        "20"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "orders",
+        "columns": [
+          "id",
+          "customer_id",
+          "placed_at",
+          "amount"
+        ],
+        "rows": [
+          [
+            "1",
+            "7",
+            "2026-01-01",
+            "10"
+          ],
+          [
+            "2",
+            "7",
+            "2026-02-01",
+            "20"
+          ],
+          [
+            "3",
+            "8",
+            "2026-02-01",
+            "30"
+          ]
+        ]
+      }
+    ]
+  },
+  "m13-isolation-setting": {
+    "id": "m13-isolation-setting",
+    "title": "Choose isolation before work",
+    "explanation": "Assumed, synthetic data. The setting names the intended snapshot contract. This single-session check confirms the setting; it does not demonstrate a concurrent schedule.",
+    "setup": "",
+    "steps": [
+      {
+        "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;"
+      },
+      {
+        "sql": "SHOW transaction_isolation;",
+        "columns": [
+          "transaction_isolation"
+        ],
+        "expected": [
+          [
+            "repeatable read"
+          ]
+        ]
+      },
+      {
+        "sql": "ROLLBACK;"
+      }
+    ],
+    "displayStep": 1
+  },
+  "m13-rollback": {
+    "id": "m13-rollback",
+    "title": "An error after the first write",
+    "explanation": "Assumed, synthetic data. The second write violates the nonnegative balance constraint. ROLLBACK restores the first write too; do not leave the connection in its aborted transaction.",
+    "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance int NOT NULL CHECK(balance>=0));\n\nINSERT INTO accounts VALUES (1,100),(2,20);",
+    "steps": [
+      {
+        "sql": "BEGIN;"
+      },
+      {
+        "sql": "UPDATE accounts SET balance=balance-30\nWHERE id=1;"
+      },
+      {
+        "sql": "UPDATE accounts SET balance=-1\nWHERE id=2;",
+        "expectedSqlState": "23514"
+      },
+      {
+        "sql": "ROLLBACK;"
+      },
+      {
+        "sql": "SELECT id,balance\nFROM accounts\nORDER BY id;",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "expected": [
+          [
+            "1",
+            "100"
+          ],
+          [
+            "2",
+            "20"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 4
+  },
+  "m13-savepoint": {
+    "id": "m13-savepoint",
+    "title": "Recover an optional part with a savepoint",
+    "explanation": "Assumed, synthetic data. A savepoint marks a point inside a transaction. Recover the failed optional change, keep the earlier valid change, then commit.",
+    "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance int NOT NULL CHECK(balance>=0));\n\nINSERT INTO accounts VALUES (1,100),(2,20);",
+    "steps": [
+      {
+        "sql": "BEGIN;"
+      },
+      {
+        "sql": "UPDATE accounts SET balance=balance-10\nWHERE id=1;"
+      },
+      {
+        "sql": "SAVEPOINT optional_change;"
+      },
+      {
+        "sql": "UPDATE accounts SET balance=-1\nWHERE id=2;",
+        "expectedSqlState": "23514"
+      },
+      {
+        "sql": "ROLLBACK TO SAVEPOINT optional_change;"
+      },
+      {
+        "sql": "RELEASE SAVEPOINT optional_change;"
+      },
+      {
+        "sql": "COMMIT;"
+      },
+      {
+        "sql": "SELECT id,balance\nFROM accounts\nORDER BY id;",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "expected": [
+          [
+            "1",
+            "90"
+          ],
+          [
+            "2",
+            "20"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 7
+  },
+  "m13-sequence": {
+    "id": "m13-sequence",
+    "title": "Sequence numbers survive rollback",
+    "explanation": "Assumed, synthetic data. Sequence allocation is not a gapless transaction counter. Rolling back the insert does not give back its sequence value.",
+    "setup": "CREATE TEMP SEQUENCE demo_ids START 1;\n\nCREATE TEMP TABLE entries(id int DEFAULT nextval('demo_ids'),label text);",
+    "steps": [
+      {
+        "sql": "BEGIN;"
+      },
+      {
+        "sql": "INSERT INTO entries(label) VALUES ('rolled back');"
+      },
+      {
+        "sql": "ROLLBACK;"
+      },
+      {
+        "sql": "INSERT INTO entries(label) VALUES ('kept')\nRETURNING id,label;",
+        "columns": [
+          "id",
+          "label"
+        ],
+        "expected": [
+          [
+            "2",
+            "kept"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 3
+  },
+  "m13-transfer": {
+    "id": "m13-transfer",
+    "title": "Commit both sides of a transfer",
+    "explanation": "Assumed, synthetic data. Assume an application has validated a positive transfer of 30, both accounts and authorization. The two writes commit together: 100 - 30 = 70 and 20 + 30 = 50.",
+    "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance int NOT NULL CHECK(balance>=0));\n\nINSERT INTO accounts VALUES (1,100),(2,20);",
+    "steps": [
+      {
+        "sql": "BEGIN;"
+      },
+      {
+        "sql": "UPDATE accounts SET balance=balance-30\nWHERE id=1 AND balance>=30\nRETURNING id,balance;",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "expected": [
+          [
+            "1",
+            "70"
+          ]
+        ]
+      },
+      {
+        "sql": "UPDATE accounts SET balance=balance+30\nWHERE id=2\nRETURNING id,balance;",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "expected": [
+          [
+            "2",
+            "50"
+          ]
+        ]
+      },
+      {
+        "sql": "COMMIT;"
+      },
+      {
+        "sql": "SELECT id,balance\nFROM accounts\nORDER BY id;",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "expected": [
+          [
+            "1",
+            "70"
+          ],
+          [
+            "2",
+            "50"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 4,
+    "inputTables": [
+      {
+        "title": "accounts",
+        "columns": [
+          "id",
+          "balance"
+        ],
+        "rows": [
+          [
+            "1",
+            "100"
+          ],
+          [
+            "2",
+            "20"
+          ]
+        ]
+      }
+    ]
+  },
+  "m14-compatible": {
+    "id": "m14-compatible",
+    "title": "Add, backfill and validate compatibly",
+    "explanation": "Assumed, synthetic data. Assume old readers still use display_name. Add a nullable replacement, copy small batches, and validate before requiring it. The final output shows both reader versions agree.",
+    "setup": "CREATE TEMP TABLE customers(id int PRIMARY KEY,display_name text);\n\nINSERT INTO customers VALUES (1,'Mira'),(2,'Bo');",
+    "steps": [
+      {
+        "sql": "ALTER TABLE customers ADD COLUMN public_name text;"
+      },
+      {
+        "sql": "SELECT id,display_name,coalesce(public_name,display_name) AS new_reader_name\nFROM customers\nORDER BY id;",
+        "columns": [
+          "id",
+          "display_name",
+          "new_reader_name"
+        ],
+        "expected": [
+          [
+            "1",
+            "Mira",
+            "Mira"
+          ],
+          [
+            "2",
+            "Bo",
+            "Bo"
+          ]
+        ]
+      },
+      {
+        "sql": "UPDATE customers SET public_name=display_name\nWHERE id>=1 AND id<2 AND public_name IS NULL;"
+      },
+      {
+        "sql": "UPDATE customers SET public_name=display_name\nWHERE id>=2 AND id<3 AND public_name IS NULL;"
+      },
+      {
+        "sql": "ALTER TABLE customers ADD CONSTRAINT public_name_present CHECK(public_name IS NOT NULL) NOT VALID;"
+      },
+      {
+        "sql": "ALTER TABLE customers VALIDATE CONSTRAINT public_name_present;"
+      },
+      {
+        "sql": "ALTER TABLE customers ALTER COLUMN public_name SET NOT NULL;"
+      },
+      {
+        "sql": "SELECT id,display_name,public_name\nFROM customers\nORDER BY id;",
+        "columns": [
+          "id",
+          "display_name",
+          "public_name"
+        ],
+        "expected": [
+          [
+            "1",
+            "Mira",
+            "Mira"
+          ],
+          [
+            "2",
+            "Bo",
+            "Bo"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 7,
+    "inputTables": [
+      {
+        "title": "customers",
+        "columns": [
+          "id",
+          "display_name"
+        ],
+        "rows": [
+          [
+            "1",
+            "Mira"
+          ],
+          [
+            "2",
+            "Bo"
+          ]
+        ]
+      }
+    ]
+  },
+  "m14-concurrent-block": {
+    "id": "m14-concurrent-block",
+    "title": "CONCURRENTLY cannot run in a transaction block",
+    "explanation": "Assumed, synthetic data. Use a disposable temporary table to demonstrate the prohibited transaction context. This is a boundary check, not a concurrent-build measurement.",
+    "setup": "CREATE TEMP TABLE build_demo(id int);",
+    "steps": [
+      {
+        "sql": "BEGIN;"
+      },
+      {
+        "sql": "CREATE INDEX CONCURRENTLY build_demo_idx ON build_demo(id);",
+        "expectedSqlState": "25001"
+      },
+      {
+        "sql": "ROLLBACK;"
+      },
+      {
+        "sql": "SELECT count(*) AS indexes\nFROM pg_indexes\nWHERE schemaname LIKE 'pg_temp_%' AND tablename='build_demo';",
+        "columns": [
+          "indexes"
+        ],
+        "expected": [
+          [
+            "0"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 3
+  },
+  "m14-restart": {
+    "id": "m14-restart",
+    "title": "A backfill can resume",
+    "explanation": "Assumed, synthetic data. The NULL guard avoids overwriting values already supplied by a new writer. Repeating the batch does not change those values.",
+    "setup": "CREATE TEMP TABLE customers(id int PRIMARY KEY,display_name text,public_name text);\n\nINSERT INTO customers VALUES (1,'Mira',NULL),(2,'Bo','B.');",
+    "steps": [
+      {
+        "sql": "UPDATE customers SET public_name=display_name\nWHERE id>=1 AND id<3 AND public_name IS NULL;"
+      },
+      {
+        "sql": "UPDATE customers SET public_name=display_name\nWHERE id>=1 AND id<3 AND public_name IS NULL;"
+      },
+      {
+        "sql": "SELECT id,public_name\nFROM customers\nORDER BY id;",
+        "columns": [
+          "id",
+          "public_name"
+        ],
+        "expected": [
+          [
+            "1",
+            "Mira"
+          ],
+          [
+            "2",
+            "B."
+          ]
+        ]
+      }
+    ],
+    "displayStep": 2
+  },
+  "m14-validation-failure": {
+    "id": "m14-validation-failure",
+    "title": "NOT VALID still checks new writes",
+    "explanation": "Assumed, synthetic data. An old invalid row can remain temporarily. A new invalid row is rejected, and validating the old data fails until it is repaired.",
+    "setup": "CREATE TEMP TABLE quantities(id int PRIMARY KEY,quantity int);\n\nINSERT INTO quantities VALUES (1,-1);",
+    "steps": [
+      {
+        "sql": "ALTER TABLE quantities ADD CONSTRAINT positive_quantity CHECK(quantity>=0) NOT VALID;"
+      },
+      {
+        "sql": "INSERT INTO quantities VALUES (2,-2);",
+        "expectedSqlState": "23514"
+      },
+      {
+        "sql": "ALTER TABLE quantities VALIDATE CONSTRAINT positive_quantity;",
+        "expectedSqlState": "23514"
+      },
+      {
+        "sql": "UPDATE quantities SET quantity=0\nWHERE id=1;"
+      },
+      {
+        "sql": "ALTER TABLE quantities VALIDATE CONSTRAINT positive_quantity;"
+      },
+      {
+        "sql": "SELECT id,quantity\nFROM quantities\nORDER BY id;",
+        "columns": [
+          "id",
+          "quantity"
+        ],
+        "expected": [
+          [
+            "1",
+            "0"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 5
+  },
+  "sql-overview-customer-orders": {
+    "id": "sql-overview-customer-orders",
+    "title": "How many orders does each customer have?",
+    "explanation": "Assumed synthetic data. Aarav has two orders and Kabir has one. Mira and Ishan have none. The left join keeps every customer; counting the nonnullable order ID gives zero for a customer with no matching order.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers\nVALUES (1,'Aarav'),(2,'Mira'),(3,'Kabir'),(4,'Ishan');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL REFERENCES customers(id));\nINSERT INTO orders\nVALUES (101,1),(102,3),(103,1);",
+    "sql": "SELECT c.name, COUNT(o.id) AS orders\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY c.id;",
+    "columns": [
+      "name",
+      "orders"
+    ],
+    "expected": [
+      [
+        "Aarav",
+        "2"
+      ],
+      [
+        "Mira",
+        "0"
+      ],
+      [
+        "Kabir",
+        "1"
+      ],
+      [
+        "Ishan",
+        "0"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "customers",
+        "columns": [
+          "id",
+          "name"
+        ],
+        "rows": [
+          [
+            "1",
+            "Aarav"
+          ],
+          [
+            "2",
+            "Mira"
+          ],
+          [
+            "3",
+            "Kabir"
+          ],
+          [
+            "4",
+            "Ishan"
+          ]
+        ]
+      },
+      {
+        "title": "orders",
+        "columns": [
+          "id",
+          "customer_id"
+        ],
+        "rows": [
+          [
+            "101",
+            "1"
+          ],
+          [
+            "102",
+            "3"
+          ],
+          [
+            "103",
+            "1"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+[
+  {
+    "id": "m14-compatible",
+    "title": "Add, backfill and validate compatibly",
+    "explanation": "Assumed, synthetic data. Assume old readers still use display_name. Add a nullable replacement, copy small batches, and validate before requiring it. The final output shows both reader versions agree.",
+    "setup": "CREATE TEMP TABLE customers(id int PRIMARY KEY,display_name text);\n\nINSERT INTO customers VALUES (1,'Mira'),(2,'Bo');",
+    "steps": [
+      {
+        "sql": "ALTER TABLE customers ADD COLUMN public_name text;"
+      },
+      {
+        "sql": "SELECT id,display_name,coalesce(public_name,display_name) AS new_reader_name\nFROM customers\nORDER BY id;",
+        "columns": [
+          "id",
+          "display_name",
+          "new_reader_name"
+        ],
+        "expected": [
+          [
+            "1",
+            "Mira",
+            "Mira"
+          ],
+          [
+            "2",
+            "Bo",
+            "Bo"
+          ]
+        ]
+      },
+      {
+        "sql": "UPDATE customers SET public_name=display_name\nWHERE id>=1 AND id<2 AND public_name IS NULL;"
+      },
+      {
+        "sql": "UPDATE customers SET public_name=display_name\nWHERE id>=2 AND id<3 AND public_name IS NULL;"
+      },
+      {
+        "sql": "ALTER TABLE customers ADD CONSTRAINT public_name_present CHECK(public_name IS NOT NULL) NOT VALID;"
+      },
+      {
+        "sql": "ALTER TABLE customers VALIDATE CONSTRAINT public_name_present;"
+      },
+      {
+        "sql": "ALTER TABLE customers ALTER COLUMN public_name SET NOT NULL;"
+      },
+      {
+        "sql": "SELECT id,display_name,public_name\nFROM customers\nORDER BY id;",
+        "columns": [
+          "id",
+          "display_name",
+          "public_name"
+        ],
+        "expected": [
+          [
+            "1",
+            "Mira",
+            "Mira"
+          ],
+          [
+            "2",
+            "Bo",
+            "Bo"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 7,
+    "inputTables": [
+      {
+        "title": "customers",
+        "columns": [
+          "id",
+          "display_name"
+        ],
+        "rows": [
+          [
+            "1",
+            "Mira"
+          ],
+          [
+            "2",
+            "Bo"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m14-restart",
+    "title": "A backfill can resume",
+    "explanation": "Assumed, synthetic data. The NULL guard avoids overwriting values already supplied by a new writer. Repeating the batch does not change those values.",
+    "setup": "CREATE TEMP TABLE customers(id int PRIMARY KEY,display_name text,public_name text);\n\nINSERT INTO customers VALUES (1,'Mira',NULL),(2,'Bo','B.');",
+    "steps": [
+      {
+        "sql": "UPDATE customers SET public_name=display_name\nWHERE id>=1 AND id<3 AND public_name IS NULL;"
+      },
+      {
+        "sql": "UPDATE customers SET public_name=display_name\nWHERE id>=1 AND id<3 AND public_name IS NULL;"
+      },
+      {
+        "sql": "SELECT id,public_name\nFROM customers\nORDER BY id;",
+        "columns": [
+          "id",
+          "public_name"
+        ],
+        "expected": [
+          [
+            "1",
+            "Mira"
+          ],
+          [
+            "2",
+            "B."
+          ]
+        ]
+      }
+    ],
+    "displayStep": 2
+  },
+  {
+    "id": "m14-validation-failure",
+    "title": "NOT VALID still checks new writes",
+    "explanation": "Assumed, synthetic data. An old invalid row can remain temporarily. A new invalid row is rejected, and validating the old data fails until it is repaired.",
+    "setup": "CREATE TEMP TABLE quantities(id int PRIMARY KEY,quantity int);\n\nINSERT INTO quantities VALUES (1,-1);",
+    "steps": [
+      {
+        "sql": "ALTER TABLE quantities ADD CONSTRAINT positive_quantity CHECK(quantity>=0) NOT VALID;"
+      },
+      {
+        "sql": "INSERT INTO quantities VALUES (2,-2);",
+        "expectedSqlState": "23514"
+      },
+      {
+        "sql": "ALTER TABLE quantities VALIDATE CONSTRAINT positive_quantity;",
+        "expectedSqlState": "23514"
+      },
+      {
+        "sql": "UPDATE quantities SET quantity=0\nWHERE id=1;"
+      },
+      {
+        "sql": "ALTER TABLE quantities VALIDATE CONSTRAINT positive_quantity;"
+      },
+      {
+        "sql": "SELECT id,quantity\nFROM quantities\nORDER BY id;",
+        "columns": [
+          "id",
+          "quantity"
+        ],
+        "expected": [
+          [
+            "1",
+            "0"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 5
+  },
+  {
+    "id": "m14-concurrent-block",
+    "title": "CONCURRENTLY cannot run in a transaction block",
+    "explanation": "Assumed, synthetic data. Use a disposable temporary table to demonstrate the prohibited transaction context. This is a boundary check, not a concurrent-build measurement.",
+    "setup": "CREATE TEMP TABLE build_demo(id int);",
+    "steps": [
+      {
+        "sql": "BEGIN;"
+      },
+      {
+        "sql": "CREATE INDEX CONCURRENTLY build_demo_idx ON build_demo(id);",
+        "expectedSqlState": "25001"
+      },
+      {
+        "sql": "ROLLBACK;"
+      },
+      {
+        "sql": "SELECT count(*) AS indexes\nFROM pg_indexes\nWHERE schemaname LIKE 'pg_temp_%' AND tablename='build_demo';",
+        "columns": [
+          "indexes"
+        ],
+        "expected": [
+          [
+            "0"
+          ]
+        ]
+      }
+    ],
+    "displayStep": 3
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "id": "sql-module-joins",
+  "slug": "joins",
+  "order": 4,
+  "version": 1,
+  "title": "Combine tables without losing the question",
+  "summary": "Trace matching pairs, preserved rows and multiplied amounts.",
+  "goal": "Predict joined rows before choosing a join or calculating totals.",
+  "prerequisites": [
+    "query-foundations",
+    "expressions-null",
+    "grouping-aggregation"
+  ],
+  "coreRefs": [
+    "dbms-sql/joins"
+  ],
+  "sections": [
+    {
+      "id": "match",
+      "title": "Trace pairs using IDs",
+      "paragraphs": [
+        "The assumed customer table has unique IDs; the order table can hold many orders per customer. Joining their keys creates one row for each matching customer/order pair. A shared display name is not a relationship. Joining on name could connect different people.",
+        "Start by tracing each order ID. A customer with two matching orders appears twice, which is correct for one row per order. If the requested result is one row per customer, you still need an existence test or an intentional summary."
+      ],
+      "caseId": "m04-inner-normal"
+    },
+    {
+      "id": "preserve",
+      "title": "Decide which missing rows to keep",
+      "paragraphs": [
+        "A left join can preserve a customer even when no right-side row matches the ON condition. Here only paid orders qualify as matches. A customer whose only order is pending therefore gets a NULL-extended right side. Look at the order ID to see which result rows are placeholders."
+      ],
+      "caseId": "m04-left-normal"
+    },
+    {
+      "id": "filter",
+      "title": "Moving a predicate changes the question",
+      "paragraphs": [
+        "The counterexample starts with all orders matching each customer, then WHERE removes rows whose order status is not paid. The NULL-extended row fails that filter too, so some customers disappear. Decide whether you want all customers with optional paid details, or only customers with paid orders.",
+        "For an absence test, use a right-side key that cannot be NULL in a real matched row. Testing a nullable amount for NULL would confuse a missing amount with a missing order. NOT EXISTS in the next lesson expresses absence without building a joined result."
+      ],
+      "caseId": "m04-where-counterexample"
+    },
+    {
+      "id": "fanout",
+      "title": "Two child tables multiply each other",
+      "paragraphs": [
+        "Assume an order has two items and two refunds. The join makes each item pair with each refund: two times two gives four rows. An item amount repeats per refund and a refund amount repeats per item. Inspect those intermediate rows before adding SUM."
+      ],
+      "caseId": "m04-fanout-counterexample"
+    },
+    {
+      "id": "repair",
+      "title": "Reduce each child before joining",
+      "paragraphs": [
+        "The fresh variation asks for one net amount per order. Aggregate items to one row per order and refunds to one row per order independently, then join those summaries. This makes each summary match at most once. Equal-valued real items must still both count; DISTINCT amount cannot repair the grain.",
+        "The fallback zero is safe here only under the stated assumption: no item/refund rows mean no posted item/refund amount. Missing monetary values would need a separate policy."
+      ],
+      "caseId": "m04-fanout-variation"
+    },
+    {
+      "id": "forms",
+      "title": "Recognize the other join shapes",
+      "paragraphs": [
+        "A right join preserves its right input and can often be written more readably by swapping the tables in a left join. A full join keeps unmatched rows from both sides, useful for reconciliation. The example preserves the unassigned order as well as customers without orders. PostgreSQL supports FULL JOIN; MySQL 8.4 has no direct FULL OUTER JOIN form."
+      ],
+      "caseId": "m04-full"
+    },
+    {
+      "id": "cross-self",
+      "title": "Use deliberate combinations and aliases",
+      "paragraphs": [
+        "A cross join produces every pair. It can intentionally build a size/color grid, but an accidental missing relationship can be expensive and incorrect. A self join uses two aliases of the same table, for example employee and manager. The aliases represent different roles, not two copies of stored data."
+      ],
+      "caseId": "m04-self-cross"
+    }
+  ],
+  "checkpoint": {
+    "question": "An order has two item rows and three refund rows. How many matched detail combinations occur?",
+    "answer": "Six, assuming every child row matches that order. Each item occurs once per refund, so summing item amounts after that join triples the item total."
+  },
+  "change": {
+    "prompt": "Return every customer with the count of paid orders, including customers whose only orders are pending.",
+    "checks": [
+      "Keep the paid condition in ON or inside an aggregate filter.",
+      "Count the nonnullable order ID, not COUNT(*).",
+      "Group by customer ID and preserve same-name customers.",
+      "Add one customer with no orders and one with two paid orders."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Can DISTINCT customer columns replace EXISTS?",
+      "answer": "It may produce the same visible customers in a particular query, but it first allows matching combinations and then removes repeated output rows. EXISTS directly states the membership requirement; compare meaning before comparing plans."
+    },
+    {
+      "question": "Why avoid NATURAL JOIN here?",
+      "answer": "Its match columns come from shared column names. A future same-named column can silently change the condition. An explicit ON relationship makes the intended key visible."
+    },
+    {
+      "question": "Must a left join return exactly one row per left row?",
+      "answer": "No. It returns one per matching combination and one placeholder when there are no matches. A uniqueness constraint on the right-side join key can establish an at-most-one match guarantee."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "SQL quick reference",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Join forms, ON/WHERE and cardinality",
+      "url": "https://www.postgresql.org/docs/18/queries-table-expressions.html"
+    },
+    {
+      "label": "MySQL 8.4 join grammar: portability boundary",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+    }
+  ]
+}

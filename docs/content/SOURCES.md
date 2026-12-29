@@ -1,5 +1,11 @@
 # Sources
 
+## SQL Phase 5.1 and 5.2 — 29 December 2026
+
+Fourteen original learning modules use the [5.0 research and interview-depth ledger](source-notes/sql-phase50.md) plus 34 distinct in-lesson source URLs, principally PostgreSQL 18 documentation, with explicitly scoped MySQL portability references. Sources were reopened for NULL/conditional/aggregate rules, joins and cardinality, subqueries/set multiplicity, window frames, recursion, dates/zones, constraints/upsert, plans/indexes, transaction snapshots and compatible migrations. Exact labels/URLs live alongside each module in `client/src/data/sql/modules/`; core definitions are generated from 16 existing canonical DBMS topics rather than independently rewritten. All people, data and business rules in worked cases are synthetic teaching assumptions, not company interview questions or evidence of interview frequency.
+
+[69 executed fixtures, canonical-source/export bindings and deterministic download](checks/sql-learning-output.txt), [19 controlled plan/concurrency/migration checks](checks/sql-concurrency-output.txt) and [focused UI/application verification](../../TESTING.md#phase-51-and-52-sql-learning--29-december-2026) establish the stated local behavior. They do not establish learner ability, production throughput or independent review. The first Overview query mismatch and timestamp input rendering were corrected before final verification. Existing Notes/quiz IDs, planner progress and the 984-chunk Knowledge manifest remain unchanged. SQL-specific RAG export is deferred to 5.4; no live ingestion or provider call.
+
 ## SQL Phase 5.0 — 29 December 2026
 
 [Research/source and audit ledger](source-notes/sql-phase50.md): 23 opened technical primary pages (PostgreSQL 18 and two MySQL 8.4 portability references), nine employer/candidate/community sources with provenance/role limits, 14-module/25-exercise coverage plan and the approved UI. [Frozen baseline](../research/data/sql-phase50-baseline.json) records eight SQL topic identities, five quiz answer positions, existing source hashes and twenty approved PNG hashes. Prior DBMS execution reports were read; only the local PostgreSQL 18.7 version was inspected now. No SQL query, new lesson, application change, seed, embedding or publication in this research-only batch. Independent review and learner validation are not inferred.

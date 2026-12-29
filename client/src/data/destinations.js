@@ -1,3 +1,4 @@
+import { modules as sqlModules } from './sql/modules.js';
 import lldCatalog from './lld/catalog.json' with { type: 'json' };
 import roadmapCatalog from "./roadmapDirectory.json" with { type: 'json' };
 
@@ -10,7 +11,7 @@ export const NAVIGATION_GROUPS = [
   { name: "Learn", links: [
     { label: "CS Notes", to: "/notes" },
     { label: "Roadmaps", to: "/roadmaps" },
-    { label: "SQL", description: "Learn SQL and practise queries" },
+    { label: "SQL", to: "/sql", description: "Learn SQL with worked queries and clear results" },
     { label: "LLD & Machine Coding", to: "/lld", aliases: "low level design OOD Java machine coding", description: "Learn design and build small applications" },
     { label: "Backend Engineering", description: "Learn how to think like a backend engineer, in any language" },
   ] },
@@ -47,6 +48,7 @@ export const DESTINATIONS = [
   ...lldCatalog.guides.filter(guide => guide.status === 'available').map(guide => ({ label: `LLD: ${guide.title}`, to: `/lld/guides/${guide.slug}` })),
   ...lldCatalog.cases.filter(item => item.status === 'available').map(item => ({ label: `LLD: ${item.title}`, to: `/lld/cases/${item.slug}` })),
   ...lldCatalog.assignments.filter(item => item.status === 'available').map(item => ({ label: `LLD practice: ${item.title}`, to: `/lld/practice/${item.slug}` })),
+  ...sqlModules.map(item => ({ label: `SQL: ${item.title}`, to: `/sql/learn/${item.slug}`, aliases: item.slug.replaceAll("-", " ") })),
   { label: "Dashboard", to: "/dashboard" },
   { label: "Profile", to: "/profile" },
   { label: "Privacy policy", to: "/privacy" },

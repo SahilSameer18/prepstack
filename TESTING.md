@@ -1,3 +1,37 @@
+## Phase 5.1 and 5.2 SQL learning — 29 December 2026
+
+Local implementation of fourteen modules (six core/eight advanced), 69 original worked examples and the approved responsive public reader. Existing Notes, progress, planner catalogues and the local Knowledge manifest remain unchanged. These are lesson examples, not the 25 standalone Phase 5.3 exercises.
+
+Executed checks:
+
+- **69/69 PostgreSQL 18.7 fixtures:** fresh connections with UTC/ISO settings; authored expected rows/columns, duplicate/NULL semantics, declared input tables, expected SQLSTATEs, multi-step/rollback and after-state contracts. A timestamp display mismatch and the initial Overview question/query mismatch were corrected and rechecked. [Saved execution and source bindings](docs/content/checks/sql-learning-output.txt).
+- **19 controlled checks:** real `EXPLAIN (ANALYZE, BUFFERS)` before/after a matching index on 30,000 stated synthetic rows; equal ordered results, observed guarded-update blocking, Read Committed/Repeatable Read schedules, rollback, bounded migration lock timeout, invalid concurrent index and repaired rebuild. [Plans and exact outcomes](docs/content/checks/sql-concurrency-output.txt). Timing and exact planner choices are observations, not performance promises.
+- **Export and compatibility:** 16 canonical DBMS references, byte-for-byte generated JSON/deterministic ZIP parity and ten protected Phase 5.0 source/catalogue/manifest files unchanged. Routes/destinations are the two deliberate baseline exceptions. Three downloaded psql scripts (normal query, rollback, expected error) were also executed in fresh connections.
+- **Seven focused client tests:** fourteen lesson contracts/prerequisite order/example/Notes references and public metadata; hidden self-check answers excluded from prerender helper; existing navigation behavior and upcoming-module boundaries.
+- **Four focused browser journeys:** all fourteen lessons at 1440/390 px; Overview/curriculum/lesson/Practice captures at 320/390/768/1440, light/dark; no document overflow or application errors; repeated picker toggles, keyboard selection/Escape/Back focus, exact/blocked Copy, unknown/prototype-like slugs and real download. Initial selector failure was corrected to address the Radix aria-hidden trigger; the public query/output mismatch was fixed. These are desktop Chrome viewport checks, not physical-phone validation.
+- Client lint and production build pass. Prerender/SEO: **304 pages / 186 indexable / zero SEO warnings**. Existing large-bundle advisory remains. No unrelated server/planner suite, dependency install, application database, live seed, provider or embedding call was needed.
+
+Reproduce only the relevant check:
+
+```powershell
+# Offline source/generated-file/evidence parity (no DB, provider or .env).
+python docs/content/checks/sql-learning.py
+
+# Requires the dedicated local PostgreSQL 18 cluster already running on 54339.
+# The checker refuses a different database/user/address/port.
+python docs/content/checks/sql-learning.py --run-sql
+python docs/content/checks/sql-concurrency.py --pg-bin .tmp/phase31/runtime/pgsql/bin
+
+cd client
+npx vitest run --configLoader runner src/data/sql/sqlContent.test.js src/data/destinations.test.js
+npm run lint
+npx vite build --configLoader runner
+node scripts/prerender.mjs
+node scripts/seo-check.mjs
+```
+
+The browser spec is `client/e2e/sql-learning.spec.js`; this session used a SQL-only temporary configuration pointing at the existing local production preview on 5176, without a managed server. The default Vitest config loader hit a sandbox parent-directory denial; the same two test files passed using the runner config loader. Independent human content review, real learner comprehension, physical devices/other browsers and deployment remain pending. MAANG-level depth is the target, not a validated hiring-readiness score. No SQL Knowledge export/live ingestion yet: that belongs to 5.4.
+
 ## Phase 5.0 SQL research, audit and UI plan — 29 December 2026
 
 Documentation, source research and approved design assets only. No application/Notes/runtime code changed. [Canonical plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#sql-phase-5), [research](docs/content/source-notes/sql-phase50.md), [baseline/UI fingerprints](docs/research/data/sql-phase50-baseline.json).

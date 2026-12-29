@@ -2,6 +2,19 @@
 
 ## Current execution
 
+### Phase 5.1–5.2 — technically complete locally, 29 December 2026
+
+The owner authorised both learning batches end to end. This supersedes the 5.0 research-only pause; it does not claim the 25 standalone exercises or full SQL Knowledge integration are built. [Evidence](TESTING.md#phase-51-and-52-sql-learning--29-december-2026).
+
+- [x] Follow the approved Overview/curriculum/lesson design; preserve the global navbar, theme, animations and existing content/progress.
+- [x] Deliver all six core and eight advanced modules, 69 original worked cases, checkpoints, changed requirements and explained follow-ups in simple English.
+- [x] Reuse canonical DBMS definitions through a generated public export; preserve the original eight SQL topics, five quizzes, stable IDs and planner/Knowledge data.
+- [x] Execute every case on isolated PostgreSQL 18.7; check declared input tables, duplicate/NULL results, output columns, expected errors and after-state. Verify two-session outcomes and actual plans separately.
+- [x] Generate an exact deterministic local-example download. Verify content/navigation, desktop/mobile routes, keyboard/focus, copy failure, download, lint/build/SEO and source/export parity.
+- [x] Update current status, canonical plan, sources, content register and handoff with evidence and explicit limits. No live seed, provider call, new dependency or backend.
+
+**Next:** Phase 5.3: author the 25 standalone exercises with guided/independent forms and local fixtures. Phase 5.4 then owns full integration and the new SQL Knowledge export; existing RAG corpus stays unchanged now. Independent human review, actual learner/physical-device validation and deployment remain distinct from local technical completion.
+
 ### Phase 5.0 — complete: SQL research, audit and approved UI, 29 December 2026
 
 Scope authorised: research and plan updates only, with the displayed desktop/mobile UI approved. No application implementation yet. [Canonical plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#sql-phase-5), [research and audit](docs/content/source-notes/sql-phase50.md), [protected baseline/UI hashes](docs/research/data/sql-phase50-baseline.json), [verification](TESTING.md#phase-50-sql-research-audit-and-ui-plan--29-december-2026). Keep this as the only execution checklist.

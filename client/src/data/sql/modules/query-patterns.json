@@ -1,0 +1,126 @@
+{
+  "id": "sql-module-query-patterns",
+  "slug": "query-patterns",
+  "order": 10,
+  "version": 1,
+  "title": "Query patterns",
+  "summary": "Combine earlier tools around a precise business question.",
+  "goal": "State identity, time, ties and output grain before choosing a pattern.",
+  "prerequisites": [
+    "window-functions",
+    "dates-timezones",
+    "recursive-ctes"
+  ],
+  "coreRefs": [
+    "dbms-sql/window-functions",
+    "dbms-sql/views-and-ctes"
+  ],
+  "sections": [
+    {
+      "id": "query-patterns-1",
+      "title": "Latest means an ordered choice",
+      "paragraphs": [
+        "One latest state per entity needs an ordering rule and a winner for equal timestamps. Rank within each entity and filter outside. Top-N per group uses the same structure; use ROW_NUMBER for exactly N entries or a score rank to include business ties."
+      ],
+      "caseId": "m10-latest"
+    },
+    {
+      "id": "query-patterns-2",
+      "title": "Deduplication needs an identity",
+      "paragraphs": [
+        "Deduplication means retaining one row for a declared logical identity. DISTINCT on the displayed payload can erase different events. Partition by the source key and choose a retained row deliberately. If repeated keys disagree, decide whether to reject, keep earliest, or keep latest before writing data."
+      ],
+      "caseId": "m10-dedup"
+    },
+    {
+      "id": "query-patterns-3",
+      "title": "Find gaps and islands",
+      "paragraphs": [
+        "An island is a consecutive run. Reduce activity to one row per user per reporting day first. On consecutive dates, day minus row position stays constant; a missing date changes that grouping key. A weekend-skipping business calendar needs a different sequence."
+      ],
+      "caseId": "m10-islands"
+    },
+    {
+      "id": "query-patterns-4",
+      "title": "Define cohorts and denominators",
+      "paragraphs": [
+        "A cohort is a group sharing a starting condition. Here it is the UTC signup date; day-one retention means any activity on the next calendar date, not within 24 hours. The denominator is two signed-up users, and one returns, so retention is 1 / 2. EXISTS prevents repeated activity from increasing the count."
+      ],
+      "caseId": "m10-cohorts"
+    },
+    {
+      "id": "query-patterns-5",
+      "title": "Require ordered funnel stages",
+      "paragraphs": [
+        "A funnel measures movement through stated stages. Define eligibility, stage order and the allowed time window. Here eligibility is a view, and any strictly later buy converts once. The example has no maximum conversion delay; add one if required. Counting raw joined events would overcount repeated purchases."
+      ],
+      "caseId": "m10-funnel"
+    },
+    {
+      "id": "query-patterns-6",
+      "title": "Build the calendar before rolling",
+      "paragraphs": [
+        "A rolling metric moves its window along time. Three observed rows can span more than three days. This example creates every date and treats absent activity as zero, then takes three rows. That zero policy is unsuitable when absence means unknown data."
+      ],
+      "caseId": "m10-rolling"
+    },
+    {
+      "id": "query-patterns-7",
+      "title": "Page using the whole order",
+      "paragraphs": [
+        "Keyset pagination continues after the last ordered key. The composite cursor includes both time and id. Mixed directions or NULL sort keys need a corresponding predicate. A cursor does not freeze the dataset: changing sort keys or committed rows can change later pages. A CTE names steps; PostgreSQL may fold a side-effect-free CTE into its parent rather than storing it separately."
+      ],
+      "caseId": "m10-keyset"
+    }
+  ],
+  "checkpoint": {
+    "question": "Why does a funnel count EXISTS rather than joined purchase rows?",
+    "answer": "The output counts eligible users. Several matching purchases must still contribute one converted user."
+  },
+  "change": {
+    "prompt": "Use a seven-calendar-day rolling total and a named reporting zone.",
+    "checks": [
+      "Convert event instants to dates in that zone before grouping.",
+      "Generate each required date and define the missing-data policy.",
+      "Use six preceding rows after ensuring one row per date."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Can a keyset cursor guarantee an unchanged report?",
+      "answer": "No. Choose a snapshot or explicit consistency policy when the dataset must stay fixed."
+    },
+    {
+      "question": "Would DISTINCT state find the latest event?",
+      "answer": "No. It removes equal displayed states without deciding event identity or recency."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "Review the SQL Notes",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "PostgreSQL 18: SELECT",
+      "url": "https://www.postgresql.org/docs/18/sql-select.html"
+    },
+    {
+      "label": "PostgreSQL 18: WITH queries",
+      "url": "https://www.postgresql.org/docs/18/queries-with.html"
+    },
+    {
+      "label": "PostgreSQL 18: Window functions",
+      "url": "https://www.postgresql.org/docs/18/functions-window.html"
+    },
+    {
+      "label": "PostgreSQL 18: Date/time functions",
+      "url": "https://www.postgresql.org/docs/18/functions-datetime.html"
+    },
+    {
+      "label": "PostgreSQL 18: Transaction isolation",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+    }
+  ]
+}

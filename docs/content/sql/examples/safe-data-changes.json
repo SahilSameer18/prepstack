@@ -1,0 +1,148 @@
+[
+  {
+    "id": "m11-guarded",
+    "title": "Guard the change and inspect its result",
+    "explanation": "Assumed, synthetic data. Reserve three units only if available. Five minus three leaves two; RETURNING shows the row actually changed.",
+    "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\n\nINSERT INTO stock VALUES ('pen',5);",
+    "sql": "UPDATE stock SET quantity=quantity-3\nWHERE sku='pen' AND quantity>=3\nRETURNING sku,quantity;",
+    "columns": [
+      "sku",
+      "quantity"
+    ],
+    "expected": [
+      [
+        "pen",
+        "2"
+      ]
+    ],
+    "compare": "ordered",
+    "afterSql": "SELECT sku,quantity\nFROM stock\nORDER BY sku;",
+    "afterExpected": [
+      [
+        "pen",
+        "2"
+      ]
+    ],
+    "inputTables": [
+      {
+        "title": "stock",
+        "columns": [
+          "sku",
+          "quantity"
+        ],
+        "rows": [
+          [
+            "pen",
+            "5"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m11-no-match",
+    "title": "Insufficient stock is a zero-row outcome",
+    "explanation": "Assumed, synthetic data. The guarded change returns no row for a request of six. The existing quantity stays five.",
+    "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\n\nINSERT INTO stock VALUES ('pen',5);",
+    "sql": "UPDATE stock SET quantity=quantity-6\nWHERE sku='pen' AND quantity>=6\nRETURNING sku,quantity;",
+    "columns": [
+      "sku",
+      "quantity"
+    ],
+    "expected": [],
+    "compare": "ordered",
+    "afterSql": "SELECT sku,quantity\nFROM stock\nORDER BY sku;",
+    "afterExpected": [
+      [
+        "pen",
+        "5"
+      ]
+    ]
+  },
+  {
+    "id": "m11-upsert",
+    "title": "An explicit overwrite policy",
+    "explanation": "Assumed, synthetic data. A unique source key arbitrates insert versus update. excluded contains the proposed row. Replaying this overwrite keeps the same quantity; adding the quantity on every replay would not.",
+    "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\n\nINSERT INTO stock VALUES ('pen',5);",
+    "sql": "INSERT INTO stock(sku,quantity) VALUES ('pen',7)\nON CONFLICT(sku)\nDO UPDATE SET quantity=excluded.quantity\nRETURNING sku,quantity;",
+    "columns": [
+      "sku",
+      "quantity"
+    ],
+    "expected": [
+      [
+        "pen",
+        "7"
+      ]
+    ],
+    "compare": "ordered",
+    "afterSql": "SELECT sku,quantity\nFROM stock\nORDER BY sku;",
+    "afterExpected": [
+      [
+        "pen",
+        "7"
+      ]
+    ]
+  },
+  {
+    "id": "m11-duplicate-input",
+    "title": "One statement cannot update the same target twice",
+    "explanation": "Assumed, synthetic data. Two proposed rows use the same conflict key. PostgreSQL rejects the statement; its earlier proposed update is also undone.",
+    "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\n\nINSERT INTO stock VALUES ('pen',5);",
+    "sql": "INSERT INTO stock(sku,quantity) VALUES ('pen',7),('pen',8)\nON CONFLICT(sku)\nDO UPDATE SET quantity=excluded.quantity\nRETURNING sku,quantity;",
+    "columns": [
+      "sku",
+      "quantity"
+    ],
+    "expected": [],
+    "compare": "ordered",
+    "expectedSqlState": "21000",
+    "afterSql": "SELECT sku,quantity\nFROM stock\nORDER BY sku;",
+    "afterExpected": [
+      [
+        "pen",
+        "5"
+      ]
+    ]
+  },
+  {
+    "id": "m11-delete",
+    "title": "Delete the intended rows and verify survivors",
+    "explanation": "Assumed, synthetic data. The WHERE clause targets expired rows. RETURNING identifies deleted ids; resulting-state checking confirms the active row remains.",
+    "setup": "CREATE TEMP TABLE drafts(id int PRIMARY KEY,expired boolean NOT NULL);\n\nINSERT INTO drafts VALUES (1,true),(2,false);",
+    "sql": "DELETE\nFROM drafts\nWHERE expired\nRETURNING id;",
+    "columns": [
+      "id"
+    ],
+    "expected": [
+      [
+        "1"
+      ]
+    ],
+    "compare": "ordered",
+    "afterSql": "SELECT id\nFROM drafts\nORDER BY id;",
+    "afterExpected": [
+      [
+        "2"
+      ]
+    ]
+  },
+  {
+    "id": "m11-null-key",
+    "title": "Declare whether missing keys conflict",
+    "explanation": "Assumed, synthetic data. A NULLS NOT DISTINCT unique constraint treats NULL keys as equal, so the second insert updates the existing missing-key row.",
+    "setup": "CREATE TEMP TABLE contacts(source_key text UNIQUE NULLS NOT DISTINCT,label text);\n\nINSERT INTO contacts VALUES (NULL,'old');",
+    "sql": "INSERT INTO contacts VALUES (NULL,'new')\nON CONFLICT(source_key)\nDO UPDATE SET label=excluded.label\nRETURNING source_key,label;",
+    "columns": [
+      "source_key",
+      "label"
+    ],
+    "expected": [
+      [
+        null,
+        "new"
+      ]
+    ],
+    "compare": "ordered"
+  }
+]

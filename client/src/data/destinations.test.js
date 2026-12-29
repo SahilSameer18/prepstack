@@ -16,7 +16,7 @@ describe("navigation destinations", () => {
     for (const label of ["DebugLab", "Backend Engineering"]) {
       expect(matchDestinations(label)).toEqual([]);
     }
-    expect(NAVIGATION_GROUPS.find(group => group.name === "Learn").links.find(link => link.label === "SQL").to).toBeUndefined();
+    expect(NAVIGATION_GROUPS.find(group => group.name === "Learn").links.find(link => link.label === "SQL").to).toBe("/sql");
   });
 
   it("removes retired curriculum entries and keeps Backend Engineering honestly upcoming", () => {

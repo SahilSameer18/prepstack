@@ -1,0 +1,116 @@
+{
+  "id": "sql-module-query-plans-indexes",
+  "slug": "query-plans-indexes",
+  "order": 12,
+  "version": 1,
+  "title": "Query plans and indexes",
+  "summary": "Read estimates, actual work and candidate access paths.",
+  "goal": "Investigate a plan without inventing speed guarantees.",
+  "prerequisites": [
+    "joins",
+    "query-patterns",
+    "safe-data-changes"
+  ],
+  "coreRefs": [
+    "dbms-indexing-file-organization/what-an-index-is-and-what-it-costs",
+    "dbms-indexing-file-organization/composite-multi-column-indexes"
+  ],
+  "sections": [
+    {
+      "id": "query-plans-indexes-1",
+      "title": "First prove the answer",
+      "paragraphs": [
+        "An execution plan describes how PostgreSQL intends to obtain rows. Before tuning, verify the query's result and representative input sizes. An index is an extra lookup structure with storage and write costs. This small example checks correctness after adding one; it cannot establish production performance."
+      ],
+      "caseId": "m12-index-result"
+    },
+    {
+      "id": "query-plans-indexes-2",
+      "title": "Read the tree from its inputs",
+      "paragraphs": [
+        "A sequential scan examines table rows. An index scan follows an index and may fetch table rows. A filter discards rows after a node produces candidates. Join nodes combine inputs; nested loop, hash and merge joins suit different circumstances. Follow rows upward and ask where estimates or repeated work grow."
+      ]
+    },
+    {
+      "id": "query-plans-indexes-3",
+      "title": "Separate estimates from execution",
+      "paragraphs": [
+        "EXPLAIN gives estimates. Cost is in planner units, not milliseconds. EXPLAIN ANALYZE executes the statement and adds observed rows, timing and loops. Compare estimated rows to actual rows at the same node; actual rows are reported per loop when a node repeats. BUFFERS can add block-access information.",
+        "The accompanying local PostgreSQL 18.7 check uses 30,000 synthetic orders and fresh statistics. Its unindexed customer/date query used a sequential scan; after adding the matching index it used a bitmap index scan feeding a bitmap heap scan. Both produced the same 27 ordered rows, with 27 estimated rows at the scan. These are recorded outcomes for that generated dataset, not a promised plan or speedup."
+      ]
+    },
+    {
+      "id": "query-plans-indexes-4",
+      "title": "Choose columns for the actual predicates",
+      "paragraphs": [
+        "For a multicolumn B-tree, leading equality conditions and the first range condition usually narrow the scanned portion. The example pairs customer equality with a date range. PostgreSQL 18 can sometimes use skip scan without a leading-column equality, so 'the index is unusable' is too absolute. Check the measured plan."
+      ],
+      "caseId": "m12-index-result"
+    },
+    {
+      "id": "query-plans-indexes-5",
+      "title": "Consider expressions and selectivity",
+      "paragraphs": [
+        "Selectivity means the fraction of rows a condition keeps. When most rows qualify, a sequential scan may cost less than many index lookups. Small tables can also favor a scan. Statistics, data distribution and expression matching matter. An expression index can support the matching expression; verify the actual plan rather than assuming it is chosen."
+      ],
+      "caseId": "m12-expression"
+    },
+    {
+      "id": "query-plans-indexes-6",
+      "title": "Use a disposable measurement boundary",
+      "paragraphs": [
+        "EXPLAIN ANALYZE on UPDATE or DELETE really changes rows. Rollback can undo ordinary transactional table changes, but sequence advances and external side effects are not universally undone. Use disposable local data. Record PostgreSQL version, input size, statistics, query, index definitions and real plans; compare answers before comparing work."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "Does a lower estimated cost prove a faster production query?",
+    "answer": "No. It is a planner estimate under current statistics and settings. Inspect actual representative work and preserve correct results."
+  },
+  "change": {
+    "prompt": "The customer filter now returns most of the table.",
+    "checks": [
+      "Measure the new distribution rather than forcing the old index.",
+      "Compare estimates and actual rows.",
+      "Include index maintenance and storage costs in the decision."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Why avoid a fixed expected plan text?",
+      "answer": "Plans can change with data, statistics, settings and versions; validate meaningful plan properties and results."
+    },
+    {
+      "question": "Can rollback make every EXPLAIN ANALYZE harmless?",
+      "answer": "No. Use disposable data and account for effects outside ordinary transactional table changes."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "Review the SQL Notes",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "PostgreSQL 18: EXPLAIN",
+      "url": "https://www.postgresql.org/docs/18/sql-explain.html"
+    },
+    {
+      "label": "PostgreSQL 18: Using EXPLAIN",
+      "url": "https://www.postgresql.org/docs/18/using-explain.html"
+    },
+    {
+      "label": "PostgreSQL 18: Multicolumn indexes",
+      "url": "https://www.postgresql.org/docs/18/indexes-multicolumn.html"
+    },
+    {
+      "label": "PostgreSQL 18: CREATE INDEX",
+      "url": "https://www.postgresql.org/docs/18/sql-createindex.html"
+    },
+    {
+      "label": "PostgreSQL 18: Transaction isolation",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+    }
+  ]
+}

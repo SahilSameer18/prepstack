@@ -1,0 +1,244 @@
+[
+  {
+    "id": "m06-union-normal",
+    "title": "One row per observed city value",
+    "explanation": "Assumed synthetic data. Repeated observations collapse; repeated NULL output rows also collapse.",
+    "setup": "CREATE TEMP TABLE north (city text);\nINSERT INTO north\nVALUES ('Pune'),('Pune'),('Delhi'),(NULL);\nCREATE TEMP TABLE south (city text);\nINSERT INTO south\nVALUES ('Pune'),('Pune'),('Pune'),('Kochi'),(NULL);",
+    "sql": "SELECT city\nFROM north\nUNION\nSELECT city\nFROM south\nORDER BY city NULLS LAST;",
+    "columns": [
+      "city"
+    ],
+    "expected": [
+      [
+        "Delhi"
+      ],
+      [
+        "Kochi"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        null
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "north",
+        "columns": [
+          "city"
+        ],
+        "rows": [
+          [
+            null
+          ],
+          [
+            "Delhi"
+          ],
+          [
+            "Pune"
+          ],
+          [
+            "Pune"
+          ]
+        ]
+      },
+      {
+        "title": "south",
+        "columns": [
+          "city"
+        ],
+        "rows": [
+          [
+            null
+          ],
+          [
+            "Kochi"
+          ],
+          [
+            "Pune"
+          ],
+          [
+            "Pune"
+          ],
+          [
+            "Pune"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m06-unionall-counterexample",
+    "title": "Keep all observed occurrences",
+    "explanation": "Assumed synthetic data. The duplicate counts remain visible: five Pune observations and two missing city values.",
+    "setup": "CREATE TEMP TABLE north (city text);\nINSERT INTO north\nVALUES ('Pune'),('Pune'),('Delhi'),(NULL);\nCREATE TEMP TABLE south (city text);\nINSERT INTO south\nVALUES ('Pune'),('Pune'),('Pune'),('Kochi'),(NULL);",
+    "sql": "SELECT city\nFROM north\nUNION ALL\nSELECT city\nFROM south\nORDER BY city NULLS LAST;",
+    "columns": [
+      "city"
+    ],
+    "expected": [
+      [
+        "Delhi"
+      ],
+      [
+        "Kochi"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        "Pune"
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m06-intersect",
+    "title": "Compare shared membership and shared occurrences",
+    "explanation": "Assumed synthetic data. ALL keeps the smaller count; the default keeps one representative per shared row value.",
+    "setup": "CREATE TEMP TABLE north (city text);\nINSERT INTO north\nVALUES ('Pune'),('Pune'),('Delhi'),(NULL);\nCREATE TEMP TABLE south (city text);\nINSERT INTO south\nVALUES ('Pune'),('Pune'),('Pune'),('Kochi'),(NULL);",
+    "sql": "SELECT 'all' AS policy, city\nFROM (\n  SELECT city\n  FROM north\n  INTERSECT ALL\n  SELECT city\n  FROM south) shared_all\nUNION ALL\nSELECT 'distinct' AS policy, city\nFROM (\n  SELECT city\n  FROM north\n  INTERSECT\n  SELECT city\n  FROM south) shared_distinct\nORDER BY policy, city NULLS LAST;",
+    "columns": [
+      "policy",
+      "city"
+    ],
+    "expected": [
+      [
+        "all",
+        "Pune"
+      ],
+      [
+        "all",
+        "Pune"
+      ],
+      [
+        "all",
+        null
+      ],
+      [
+        "distinct",
+        "Pune"
+      ],
+      [
+        "distinct",
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m06-except-variation",
+    "title": "Subtract row counts instead of only membership",
+    "explanation": "Assumed synthetic data. Three minus one Pune occurrences leave two; two minus one NULL occurrences leave one.",
+    "setup": "CREATE TEMP TABLE sent (city text);\nINSERT INTO sent\nVALUES ('Pune'),('Pune'),('Pune'),('Delhi'),(NULL),(NULL);\nCREATE TEMP TABLE received (city text);\nINSERT INTO received\nVALUES ('Pune'),(NULL);",
+    "sql": "SELECT 'all' AS policy, city\nFROM (\n  SELECT city\n  FROM sent\n  EXCEPT ALL\n  SELECT city\n  FROM received) remaining_all\nUNION ALL\nSELECT 'distinct' AS policy, city\nFROM (\n  SELECT city\n  FROM sent\n  EXCEPT\n  SELECT city\n  FROM received) remaining_distinct\nORDER BY policy, city NULLS LAST;",
+    "columns": [
+      "policy",
+      "city"
+    ],
+    "expected": [
+      [
+        "all",
+        "Delhi"
+      ],
+      [
+        "all",
+        "Pune"
+      ],
+      [
+        "all",
+        "Pune"
+      ],
+      [
+        "all",
+        null
+      ],
+      [
+        "distinct",
+        "Delhi"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m06-shape",
+    "title": "Source is part of the complete row",
+    "explanation": "Assumed synthetic data. UNION deduplicates within each source/city pair, not across different source labels.",
+    "setup": "CREATE TEMP TABLE north (city text);\nINSERT INTO north\nVALUES ('Pune'),('Pune'),('Delhi'),(NULL);\nCREATE TEMP TABLE south (city text);\nINSERT INTO south\nVALUES ('Pune'),('Pune'),('Pune'),('Kochi'),(NULL);",
+    "sql": "SELECT 'north'::text AS source, city\nFROM north\nUNION\nSELECT 'south'::text AS source, city\nFROM south\nORDER BY source, city NULLS LAST;",
+    "columns": [
+      "source",
+      "city"
+    ],
+    "expected": [
+      [
+        "north",
+        "Delhi"
+      ],
+      [
+        "north",
+        "Pune"
+      ],
+      [
+        "north",
+        null
+      ],
+      [
+        "south",
+        "Kochi"
+      ],
+      [
+        "south",
+        "Pune"
+      ],
+      [
+        "south",
+        null
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m06-precedence",
+    "title": "Make the intended grouping explicit",
+    "explanation": "Assumed synthetic data. The default computes b intersect c first. Explicitly grouping a union b before intersecting c changes membership.",
+    "setup": "CREATE TEMP TABLE a (n integer);\nINSERT INTO a\nVALUES (1),(2);\nCREATE TEMP TABLE b (n integer);\nINSERT INTO b\nVALUES (2);\nCREATE TEMP TABLE c (n integer);\nINSERT INTO c\nVALUES (2);",
+    "sql": "SELECT 'default' AS grouping, n\nFROM (\n  SELECT n\n  FROM a\n  UNION\n  SELECT n\n  FROM b\n  INTERSECT\n  SELECT n\n  FROM c) first_result\nUNION ALL\nSELECT 'parenthesized' AS grouping, n\nFROM ((\n    SELECT n\n    FROM a\n    UNION\n    SELECT n\n    FROM b)\n  INTERSECT\n  SELECT n\n  FROM c) second_result\nORDER BY grouping, n;",
+    "columns": [
+      "grouping",
+      "n"
+    ],
+    "expected": [
+      [
+        "default",
+        "1"
+      ],
+      [
+        "default",
+        "2"
+      ],
+      [
+        "parenthesized",
+        "2"
+      ]
+    ],
+    "compare": "ordered"
+  }
+]

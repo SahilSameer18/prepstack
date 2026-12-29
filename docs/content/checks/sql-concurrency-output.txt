@@ -1,0 +1,450 @@
+{
+  "scope": "Synthetic local PostgreSQL only; no production workload or runtime guarantee.",
+  "dsn": "host=127.0.0.1 port=54339 dbname=prepstack_sql_learning user=prepstack_sql connect_timeout=5",
+  "schema": "sql_evidence_c9a3ad829c68",
+  "checks": [
+    {
+      "name": "index preserves complete ordered result",
+      "actual": [
+        [
+          "1007",
+          "7"
+        ],
+        [
+          "2007",
+          "7"
+        ],
+        [
+          "3007",
+          "7"
+        ],
+        [
+          "4007",
+          "7"
+        ],
+        [
+          "5007",
+          "7"
+        ],
+        [
+          "6007",
+          "7"
+        ],
+        [
+          "7007",
+          "7"
+        ],
+        [
+          "8007",
+          "7"
+        ],
+        [
+          "9007",
+          "7"
+        ],
+        [
+          "10007",
+          "7"
+        ],
+        [
+          "11007",
+          "7"
+        ],
+        [
+          "12007",
+          "7"
+        ],
+        [
+          "13007",
+          "7"
+        ],
+        [
+          "14007",
+          "7"
+        ],
+        [
+          "15007",
+          "7"
+        ],
+        [
+          "16007",
+          "7"
+        ],
+        [
+          "17007",
+          "7"
+        ],
+        [
+          "18007",
+          "7"
+        ],
+        [
+          "20007",
+          "7"
+        ],
+        [
+          "21007",
+          "7"
+        ],
+        [
+          "22007",
+          "7"
+        ],
+        [
+          "24007",
+          "7"
+        ],
+        [
+          "25007",
+          "7"
+        ],
+        [
+          "26007",
+          "7"
+        ],
+        [
+          "27007",
+          "7"
+        ],
+        [
+          "28007",
+          "7"
+        ],
+        [
+          "29007",
+          "7"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "unindexed customer predicate uses sequential scan on this fixture",
+      "actual": true,
+      "status": "passed"
+    },
+    {
+      "name": "matching index participates on this fixture",
+      "actual": true,
+      "status": "passed"
+    },
+    {
+      "name": "actual plan rows match query output",
+      "actual": 27.0,
+      "status": "passed"
+    },
+    {
+      "name": "A reserves 3 of 5",
+      "actual": [
+        [
+          "2"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "B is observed waiting for A, not merely submitted",
+      "actual": true,
+      "status": "passed"
+    },
+    {
+      "name": "B rechecks guard after A commits",
+      "actual": [],
+      "status": "passed"
+    },
+    {
+      "name": "competing stock invariant",
+      "actual": [
+        [
+          "2"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "READ COMMITTED first snapshot",
+      "actual": [
+        [
+          "5"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "READ COMMITTED after B committed",
+      "actual": [
+        [
+          "8"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "REPEATABLE READ first snapshot",
+      "actual": [
+        [
+          "8"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "REPEATABLE READ after B committed",
+      "actual": [
+        [
+          "8"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "UPDATE stock SET quantity=-1 WHERE id=1",
+      "actual": "23514",
+      "status": "passed"
+    },
+    {
+      "name": "failed transaction restores prior state",
+      "actual": [
+        [
+          "11"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "ALTER TABLE stock ADD COLUMN note text",
+      "actual": "55P03",
+      "status": "passed"
+    },
+    {
+      "name": "migration can retry after blocker ends",
+      "actual": [
+        [
+          "1"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "CREATE UNIQUE INDEX CONCURRENTLY unique_build_label ON unique_build(label)",
+      "actual": "23505",
+      "status": "passed"
+    },
+    {
+      "name": "failed concurrent unique build leaves invalid index",
+      "actual": [
+        [
+          "false"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "repaired concurrent unique build is valid",
+      "actual": [
+        [
+          "true"
+        ]
+      ],
+      "status": "passed"
+    }
+  ],
+  "plans": {
+    "query": "SELECT id,amount FROM orders WHERE customer_id=7 AND placed_at>=date '2026-02-01' ORDER BY id",
+    "assumptions": "30000 generated rows; customer_id=n%1000; placed_at=2026-01-01+n%365; fresh ANALYZE; default planner settings.",
+    "before": [
+      {
+        "Plan": {
+          "Node Type": "Sort",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 613.64,
+          "Total Cost": 613.71,
+          "Plan Rows": 27,
+          "Plan Width": 8,
+          "Actual Startup Time": 1.427,
+          "Actual Total Time": 1.429,
+          "Actual Rows": 27.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Sort Key": [
+            "id"
+          ],
+          "Sort Method": "quicksort",
+          "Sort Space Used": 25,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 163,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "orders",
+              "Alias": "orders",
+              "Startup Cost": 0.0,
+              "Total Cost": 613.0,
+              "Plan Rows": 27,
+              "Plan Width": 8,
+              "Actual Startup Time": 0.056,
+              "Actual Total Time": 1.422,
+              "Actual Rows": 27.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "((placed_at >= '2026-02-01'::date) AND (customer_id = 7))",
+              "Rows Removed by Filter": 29973,
+              "Shared Hit Blocks": 163,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.055,
+        "Triggers": [],
+        "Execution Time": 1.439
+      }
+    ],
+    "after": [
+      {
+        "Plan": {
+          "Node Type": "Sort",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 76.24,
+          "Total Cost": 76.31,
+          "Plan Rows": 27,
+          "Plan Width": 8,
+          "Actual Startup Time": 0.082,
+          "Actual Total Time": 0.083,
+          "Actual Rows": 27.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Sort Key": [
+            "id"
+          ],
+          "Sort Method": "quicksort",
+          "Sort Space Used": 25,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 27,
+          "Shared Read Blocks": 2,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "orders",
+              "Alias": "orders",
+              "Startup Cost": 4.56,
+              "Total Cost": 75.6,
+              "Plan Rows": 27,
+              "Plan Width": 8,
+              "Actual Startup Time": 0.052,
+              "Actual Total Time": 0.075,
+              "Actual Rows": 27.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Recheck Cond": "((customer_id = 7) AND (placed_at >= '2026-02-01'::date))",
+              "Rows Removed by Index Recheck": 0,
+              "Exact Heap Blocks": 27,
+              "Lossy Heap Blocks": 0,
+              "Shared Hit Blocks": 27,
+              "Shared Read Blocks": 2,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "orders_customer_date",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 4.56,
+                  "Plan Rows": 27,
+                  "Plan Width": 0,
+                  "Actual Startup Time": 0.036,
+                  "Actual Total Time": 0.036,
+                  "Actual Rows": 27.0,
+                  "Actual Loops": 1,
+                  "Disabled": false,
+                  "Index Cond": "((customer_id = 7) AND (placed_at >= '2026-02-01'::date))",
+                  "Index Searches": 1,
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 2,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 40,
+          "Shared Read Blocks": 1,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 1.058,
+        "Triggers": [],
+        "Execution Time": 0.701
+      }
+    ]
+  },
+  "version": "PostgreSQL 18.7 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit",
+  "status": "passed",
+  "cleanup": "Dropped only the generated schema."
+}

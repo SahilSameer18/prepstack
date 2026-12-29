@@ -1,0 +1,110 @@
+[
+  {
+    "id": "m01-select-normal",
+    "title": "Active customers in one city",
+    "explanation": "Assumed synthetic data. Each returned row is one customer. Both required conditions must hold.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL, city text NOT NULL, active boolean NOT NULL, points integer NOT NULL);\nINSERT INTO customers\nVALUES (1,'Mira','Pune',true,30),(2,'Dev','Pune',false,50),(3,'Mira','Delhi',true,30),(4,'Ira','Pune',true,20);",
+    "sql": "SELECT id, name AS customer_name\nFROM customers\nWHERE active = true AND city = 'Pune'\nORDER BY id;",
+    "columns": [
+      "id",
+      "customer_name"
+    ],
+    "expected": [
+      [
+        "1",
+        "Mira"
+      ],
+      [
+        "4",
+        "Ira"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "customers",
+        "columns": [
+          "id",
+          "name",
+          "city",
+          "active",
+          "points"
+        ],
+        "rows": [
+          [
+            "1",
+            "Mira",
+            "Pune",
+            "true",
+            "30"
+          ],
+          [
+            "2",
+            "Dev",
+            "Pune",
+            "false",
+            "50"
+          ],
+          [
+            "3",
+            "Mira",
+            "Delhi",
+            "true",
+            "30"
+          ],
+          [
+            "4",
+            "Ira",
+            "Pune",
+            "true",
+            "20"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m01-distinct-counterexample",
+    "title": "DISTINCT names hides a person",
+    "explanation": "Assumed synthetic data. Three active customers become two distinct names. This is correct for a list of names but wrong for one message per customer.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL, city text NOT NULL, active boolean NOT NULL, points integer NOT NULL);\nINSERT INTO customers\nVALUES (1,'Mira','Pune',true,30),(2,'Dev','Pune',false,50),(3,'Mira','Delhi',true,30),(4,'Ira','Pune',true,20);",
+    "sql": "SELECT DISTINCT name\nFROM customers\nWHERE active = true\nORDER BY name;",
+    "columns": [
+      "name"
+    ],
+    "expected": [
+      [
+        "Ira"
+      ],
+      [
+        "Mira"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m01-sort-variation",
+    "title": "Fewest points first with a stable tie",
+    "explanation": "Assumed synthetic data. The smallest score comes first. The ID breaks the tie between the two customers with 30 points.",
+    "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL, city text NOT NULL, active boolean NOT NULL, points integer NOT NULL);\nINSERT INTO customers\nVALUES (1,'Mira','Pune',true,30),(2,'Dev','Pune',false,50),(3,'Mira','Delhi',true,30),(4,'Ira','Pune',true,20);",
+    "sql": "SELECT id, name, points\nFROM customers\nWHERE active = true\nORDER BY points ASC, id ASC\nLIMIT 2;",
+    "columns": [
+      "id",
+      "name",
+      "points"
+    ],
+    "expected": [
+      [
+        "4",
+        "Ira",
+        "20"
+      ],
+      [
+        "1",
+        "Mira",
+        "30"
+      ]
+    ],
+    "compare": "ordered"
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "m10-latest",
+    "title": "Latest state with a deliberate winner",
+    "explanation": "Assumed, synthetic data. Assume id is an accepted event tiebreaker. The higher id wins equal timestamps; a repeated state string is not a duplicate event.",
+    "setup": "CREATE TEMP TABLE changes(id int PRIMARY KEY,entity int,at timestamp,state text);\n\nINSERT INTO changes VALUES (1,10,'2026-01-01','new'),(2,10,'2026-01-02','ready'),(3,10,'2026-01-02','sent'),(4,20,'2026-01-01','new');",
+    "sql": "WITH r AS (\n  SELECT *,row_number() OVER (PARTITION BY entity\n    ORDER BY at DESC,id DESC) AS rn\n  FROM changes)\nSELECT entity,id,state\nFROM r\nWHERE rn=1\nORDER BY entity;",
+    "columns": [
+      "entity",
+      "id",
+      "state"
+    ],
+    "expected": [
+      [
+        "10",
+        "3",
+        "sent"
+      ],
+      [
+        "20",
+        "4",
+        "new"
+      ]
+    ],
+    "compare": "ordered",
+    "inputTables": [
+      {
+        "title": "changes",
+        "columns": [
+          "id",
+          "entity",
+          "at",
+          "state"
+        ],
+        "rows": [
+          [
+            "1",
+            "10",
+            "2026-01-01 00:00:00",
+            "new"
+          ],
+          [
+            "2",
+            "10",
+            "2026-01-02 00:00:00",
+            "ready"
+          ],
+          [
+            "3",
+            "10",
+            "2026-01-02 00:00:00",
+            "sent"
+          ],
+          [
+            "4",
+            "20",
+            "2026-01-01 00:00:00",
+            "new"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m10-dedup",
+    "title": "Deduplicate only by the chosen identity",
+    "explanation": "Assumed, synthetic data. Assume source_key identifies a logical import event. Keep the earliest received row; equal payloads with different source keys remain different events.",
+    "setup": "CREATE TEMP TABLE imports(id int PRIMARY KEY,source_key text NOT NULL,payload text);\n\nINSERT INTO imports VALUES (1,'a','paid'),(2,'a','paid'),(3,'b','paid');",
+    "sql": "WITH r AS (\n  SELECT *,row_number() OVER (PARTITION BY source_key\n    ORDER BY id) AS rn\n  FROM imports)\nSELECT id,source_key,payload\nFROM r\nWHERE rn=1\nORDER BY id;",
+    "columns": [
+      "id",
+      "source_key",
+      "payload"
+    ],
+    "expected": [
+      [
+        "1",
+        "a",
+        "paid"
+      ],
+      [
+        "3",
+        "b",
+        "paid"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m10-islands",
+    "title": "Consecutive activity days",
+    "explanation": "Assumed, synthetic data. First collapse repeated activity on one day. Subtracting the day position groups consecutive dates into islands, meaning uninterrupted runs.",
+    "setup": "CREATE TEMP TABLE activity(user_id int,day date);\n\nINSERT INTO activity VALUES (1,'2026-01-01'),(1,'2026-01-01'),(1,'2026-01-02'),(1,'2026-01-04');",
+    "sql": "WITH days AS (\n  SELECT DISTINCT user_id,day\n  FROM activity), numbered AS (\n  SELECT *,day-row_number() OVER (PARTITION BY user_id\n    ORDER BY day)::int AS island\n  FROM days)\nSELECT user_id,min(day) AS start_day,max(day) AS end_day,count(*) AS days\nFROM numbered\nGROUP BY user_id,island\nORDER BY user_id,start_day;",
+    "columns": [
+      "user_id",
+      "start_day",
+      "end_day",
+      "days"
+    ],
+    "expected": [
+      [
+        "1",
+        "2026-01-01",
+        "2026-01-02",
+        "2"
+      ],
+      [
+        "1",
+        "2026-01-04",
+        "2026-01-04",
+        "1"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m10-cohorts",
+    "title": "Calendar-day retention",
+    "explanation": "Assumed, synthetic data. A cohort groups users by signup day. Count each user once on day one; absent activity contributes no retained user. Both users signed up on the same UTC date.",
+    "setup": "CREATE TEMP TABLE users(id int PRIMARY KEY,signed_at timestamptz);\n\nCREATE TEMP TABLE activity(user_id int,at timestamptz);\n\nINSERT INTO users VALUES (1,'2026-01-01 10:00+00'),(2,'2026-01-01 23:00+00');\n\nINSERT INTO activity VALUES (1,'2026-01-02 01:00+00'),(1,'2026-01-02 02:00+00'),(2,'2026-01-03 01:00+00');",
+    "sql": "WITH cohorts AS (\n  SELECT id,(signed_at AT TIME ZONE 'UTC')::date AS cohort\n  FROM users)\nSELECT cohort,count(*) AS users,count(*) FILTER (\n  WHERE EXISTS (\n    SELECT 1\n    FROM activity a\n    WHERE a.user_id=c.id AND (a.at AT TIME ZONE 'UTC')::date=c.cohort+1)) AS day_one_users\nFROM cohorts c\nGROUP BY cohort\nORDER BY cohort;",
+    "columns": [
+      "cohort",
+      "users",
+      "day_one_users"
+    ],
+    "expected": [
+      [
+        "2026-01-01",
+        "2",
+        "1"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m10-funnel",
+    "title": "An ordered two-stage funnel",
+    "explanation": "Assumed, synthetic data. Eligible users have a view. Conversion requires a strictly later buy; purchases before the view do not count. Repeated buys must not multiply users.",
+    "setup": "CREATE TEMP TABLE events(user_id int,kind text,at timestamp);\n\nINSERT INTO events VALUES (1,'view','2026-01-01 10:00'),(1,'buy','2026-01-01 11:00'),(1,'buy','2026-01-01 12:00'),(2,'buy','2026-01-01 09:00'),(2,'view','2026-01-01 10:00');",
+    "sql": "WITH first_view AS (\n  SELECT user_id,min(at) AS viewed\n  FROM events\n  WHERE kind='view'\n  GROUP BY user_id)\nSELECT count(*) AS eligible,count(*) FILTER (\n  WHERE EXISTS (\n    SELECT 1\n    FROM events e\n    WHERE e.user_id=v.user_id AND e.kind='buy' AND e.at>v.viewed)) AS converted\nFROM first_view v;",
+    "columns": [
+      "eligible",
+      "converted"
+    ],
+    "expected": [
+      [
+        "2",
+        "1"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m10-rolling",
+    "title": "Three calendar days, not three observed rows",
+    "explanation": "Assumed, synthetic data. The calendar fills missing January 2 with zero, an explicit no-activity policy. The final three-day total is 0 + 30 + 40 = 70.",
+    "setup": "CREATE TEMP TABLE daily(day date,amount int);\n\nINSERT INTO daily VALUES ('2026-01-01',10),('2026-01-03',30),('2026-01-04',40);",
+    "sql": "WITH calendar AS (\n  SELECT date '2026-01-01'+n AS day\n  FROM generate_series(0,3) AS n), filled AS (\n  SELECT c.day,coalesce(d.amount,0) AS amount\n  FROM calendar c\n  LEFT JOIN daily d USING(day))\nSELECT day,amount,sum(amount) OVER (\n  ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS three_day_total\nFROM filled\nORDER BY day;",
+    "columns": [
+      "day",
+      "amount",
+      "three_day_total"
+    ],
+    "expected": [
+      [
+        "2026-01-01",
+        "10",
+        "10"
+      ],
+      [
+        "2026-01-02",
+        "0",
+        "10"
+      ],
+      [
+        "2026-01-03",
+        "30",
+        "40"
+      ],
+      [
+        "2026-01-04",
+        "40",
+        "70"
+      ]
+    ],
+    "compare": "ordered"
+  },
+  {
+    "id": "m10-keyset",
+    "title": "Continue after both cursor values",
+    "explanation": "Assumed, synthetic data. Assume ascending immutable non-NULL created_at and unique id. Continue after (10:00, 2); ordering only by time would lose the tied third row.",
+    "setup": "CREATE TEMP TABLE feed(id int PRIMARY KEY,created_at timestamp NOT NULL);\n\nINSERT INTO feed VALUES (1,'2026-01-01 09:00'),(2,'2026-01-01 10:00'),(3,'2026-01-01 10:00'),(4,'2026-01-01 11:00');",
+    "sql": "SELECT id,created_at\nFROM feed\nWHERE (created_at,id)>(timestamp '2026-01-01 10:00',2)\nORDER BY created_at,id\nLIMIT 2;",
+    "columns": [
+      "id",
+      "created_at"
+    ],
+    "expected": [
+      [
+        "3",
+        "2026-01-01 10:00:00"
+      ],
+      [
+        "4",
+        "2026-01-01 11:00:00"
+      ]
+    ],
+    "compare": "ordered"
+  }
+]

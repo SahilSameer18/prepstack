@@ -1,0 +1,100 @@
+{
+  "id": "sql-module-window-functions",
+  "slug": "window-functions",
+  "order": 7,
+  "version": 1,
+  "title": "Window functions",
+  "summary": "Compare related rows while keeping each input row.",
+  "goal": "Choose a partition, order and frame that match the question.",
+  "prerequisites": [
+    "grouping-aggregation",
+    "subqueries-ctes"
+  ],
+  "coreRefs": [
+    "dbms-sql/window-functions"
+  ],
+  "sections": [
+    {
+      "id": "window-functions-1",
+      "title": "Keep rows and add context",
+      "paragraphs": [
+        "A window calculation adds a value beside each row. A partition is the group of rows the calculation may look at. Unlike GROUP BY, it keeps those rows separate. Start by saying what one output row means: here it is one scored entry."
+      ],
+      "caseId": "m07-ranks"
+    },
+    {
+      "id": "window-functions-2",
+      "title": "Decide what a tie means",
+      "paragraphs": [
+        "Peers are rows equal on the window's ordering values. ROW_NUMBER assigns positions; a unique id makes that choice stable. RANK gives tied entries the same place and leaves a gap afterward. DENSE_RANK numbers distinct score levels without gaps. Adding id to the ranking order would break the intended score tie."
+      ],
+      "caseId": "m07-top-ties"
+    },
+    {
+      "id": "window-functions-3",
+      "title": "Choose the frame",
+      "paragraphs": [
+        "A frame is the part of a partition used for the current row's calculation. With ORDER BY, the default reaches through the current row's last peer. That makes both tied scores share a running total. For one-row-at-a-time totals, use ROWS and a complete, unique order. The arithmetic is 90, then 90 + 90 = 180, then 180 + 70 = 250."
+      ],
+      "caseId": "m07-frames"
+    },
+    {
+      "id": "window-functions-4",
+      "title": "Look backward and forward",
+      "paragraphs": [
+        "LAG and LEAD read a previous or next row in the window order. They do not invent missing calendar months. PostgreSQL respects NULL values here; it does not implement IGNORE NULLS. A missing preceding row and a preceding row containing NULL can therefore both produce NULL."
+      ],
+      "caseId": "m07-offsets"
+    },
+    {
+      "id": "window-functions-5",
+      "title": "Read LAST_VALUE literally",
+      "paragraphs": [
+        "LAST_VALUE reads the last row of the frame, which may be the current peer group. To ask for the final value in the whole partition, explicitly extend the frame to UNBOUNDED FOLLOWING. Filtering window results belongs in an outer query, after the window values exist."
+      ],
+      "caseId": "m07-last-value"
+    }
+  ],
+  "checkpoint": {
+    "question": "Why can two equal scores get different row numbers but the same rank?",
+    "answer": "The row-number order includes id to choose individual positions; the rank order includes only points to preserve the business tie."
+  },
+  "change": {
+    "prompt": "Change the leaderboard to exactly two entries per team.",
+    "checks": [
+      "Filter ROW_NUMBER <= 2 in an outer query.",
+      "Keep points descending and id as the stable tiebreaker.",
+      "Explain that a tied entry may be excluded."
+    ]
+  },
+  "followups": [
+    {
+      "question": "Does three observed rows mean three calendar days?",
+      "answer": "No. Build or join a calendar first if missing days must take part."
+    },
+    {
+      "question": "What happens for a one-row team?",
+      "answer": "Its row number and ranks are 1; LAG/LEAD have no neighbor."
+    }
+  ],
+  "notesLinks": [
+    {
+      "label": "Review the SQL Notes",
+      "to": "/notes/dbms/dbms-sql"
+    }
+  ],
+  "sources": [
+    {
+      "label": "PostgreSQL 18: Window functions",
+      "url": "https://www.postgresql.org/docs/18/functions-window.html"
+    },
+    {
+      "label": "PostgreSQL 18: Window tutorial",
+      "url": "https://www.postgresql.org/docs/18/tutorial-window.html"
+    },
+    {
+      "label": "PostgreSQL 18: Window syntax",
+      "url": "https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+    }
+  ]
+}

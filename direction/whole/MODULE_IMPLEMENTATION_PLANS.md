@@ -102,7 +102,7 @@ Current direction, 23 December 2026: **DSA thinking and practice**, Java first, 
 
 ## SQL (Phase 5)
 
-**Phase 5.0 complete — 29 December 2026: research/audit/planning only.** The owner approved the SQL desktop/mobile proposal, then explicitly requested research for **0–4 YOE**, at least MAANG-level preparation depth, simple English, cost-effective work and **no application code changes yet**. [Research, primary sources, interview evidence and audit](../../docs/content/source-notes/sql-phase50.md), [approved screens](../../docs/refinement-plans/sql-phase50/) and [protected baseline](../../docs/research/data/sql-phase50-baseline.json) support this section. This is the canonical SQL execution plan, not a second master plan. [Current execution](../../BUILD_CHECKLIST.md#current-execution) tracks approval and progress. SQL is not implemented or published by this planning checkpoint; next implementation is **5.1**, on the owner's instruction.
+**Phase 5.1 and 5.2 technically complete locally — 29 December 2026.** Learn → SQL now opens the approved responsive Overview, one fourteen-module learning path and public lesson readers. Six core and eight advanced lessons use simple English, 69 original worked examples, 14 checkpoints, changed requirements and 33 explained follow-ups for the 0–4 YOE audience. Definitions reuse 16 stable canonical DBMS references; existing eight SQL topics, five quizzes, progress, planner data and the 984-chunk Knowledge manifest are unchanged. All 69 examples passed on isolated PostgreSQL 18.7; 19 focused plan/concurrency/migration checks, seven content/navigation tests, four SQL browser journeys, lint, build and SEO passed. Reading needs no account; downloads run locally. No new backend, browser runner, grading, account evidence, dependencies, paid API or live seed. **Next: 5.3’s 25 standalone exercise families, then 5.4 integration.** Technical checks do not establish hiring readiness. Independent human review, learner/physical-device validation, deployment and live Knowledge publication are separate and not claimed. [Verification](../../TESTING.md#phase-51-and-52-sql-learning--29-december-2026). The [5.0 research ledger](../../docs/content/source-notes/sql-phase50.md), [approved UI](../../docs/refinement-plans/sql-phase50/) and [frozen baseline](../../docs/research/data/sql-phase50-baseline.json) remain historical inputs; the [current checklist](../../BUILD_CHECKLIST.md#current-execution) is authoritative.
 
 ### Outcome and scope
 
@@ -174,7 +174,7 @@ These are versionable **proposed task identities and requirements**, not company
 
 ### Approved UI and interaction contract
 
-Use the [eight desktop references, dark example and mobile captures](../../docs/content/source-notes/sql-phase50.md#approved-visual-direction-and-boundaries). Keep the actual PrepStack navbar/logo, shared theme tokens, existing animations and controls; do not redesign global UI. The proposed URLs below are **future routes**, not current links to publish during planning:
+Use the [eight desktop references, dark example and mobile captures](../../docs/content/source-notes/sql-phase50.md#approved-visual-direction-and-boundaries). Keep the actual PrepStack navbar/logo, shared theme tokens, existing animations and controls; do not redesign global UI. The Overview, curriculum and lesson routes below are implemented in 5.1/5.2. `/sql/practice` currently explains availability and links to working lessons/downloads; its exercise catalogue and detail/hint/solution/reveal screens remain 5.3 scope:
 
 | Surface | Proposed destination / behavior |
 |---|---|
@@ -192,6 +192,8 @@ Phone layouts stack tables/setup/content and contain wide tables/code within the
 **Initial practice runs locally on PostgreSQL, as shown in the approved UI.** Reading requires no installation; supply a clear one-time setup and task README, schema/seed, starter, and separate reference. A beginner should see a first worked example before being asked to configure a database. No web editor/Run button, automatic grader, hosted arbitrary queries, AI coach, required account, saved personal data or new backend is approved here. PGlite/SQLite/WASM execution remains a separate optional prototype requiring licensing, dialect parity, mobile/resource limits and isolation review plus owner approval. Do not silently replace PostgreSQL with SQLite.
 
 ### Five subphases and acceptance
+
+**Execution status:** 5.0, 5.1 and 5.2 complete locally; 5.3 and 5.4 remain unimplemented. The 69 lesson cases are not counted as the 25 standalone exercise families.
 
 | Phase | Deliverable | Checks / exit |
 |---|---|---|
