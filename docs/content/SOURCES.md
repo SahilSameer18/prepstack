@@ -1,5 +1,9 @@
 # Sources
 
+## SQL Phase 5.0 — 29 December 2026
+
+[Research/source and audit ledger](source-notes/sql-phase50.md): 23 opened technical primary pages (PostgreSQL 18 and two MySQL 8.4 portability references), nine employer/candidate/community sources with provenance/role limits, 14-module/25-exercise coverage plan and the approved UI. [Frozen baseline](../research/data/sql-phase50-baseline.json) records eight SQL topic identities, five quiz answer positions, existing source hashes and twenty approved PNG hashes. Prior DBMS execution reports were read; only the local PostgreSQL 18.7 version was inspected now. No SQL query, new lesson, application change, seed, embedding or publication in this research-only batch. Independent review and learner validation are not inferred.
+
 ## Phase 6.4–6.7 — 29 December 2026
 
 [Source and verification ledger](source-notes/lld-phase6467.md) records Java 21 Clock, exact arithmetic, monitor, queue and lifecycle rules; all exercise policies are explicit assumptions. [Current parity](checks/lld-complete-output.json), [41 exported projects](checks/lld-complete-java-output.json) and [24 selected sensitivity checks](checks/lld-complete-mutations-output.json) are separate evidence. Twelve guides, eight cases and ten assignments are in the local production build. Public Knowledge adds 118 explanation units while preserving the prior 866. No live ingestion/provider call; independent review and real learner validation remain pending. Earlier LLD entries below are historical batch records.

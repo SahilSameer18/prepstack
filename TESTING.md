@@ -1,3 +1,16 @@
+## Phase 5.0 SQL research, audit and UI plan — 29 December 2026
+
+Documentation, source research and approved design assets only. No application/Notes/runtime code changed. [Canonical plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#sql-phase-5), [research](docs/content/source-notes/sql-phase50.md), [baseline/UI fingerprints](docs/research/data/sql-phase50-baseline.json).
+
+- Opened 23 technical primary pages and nine qualified employer/candidate/community sources. Source/version/role/access limits are recorded. This is qualitative scope research, not an interview-frequency study or MAANG-readiness certification.
+- Read the complete existing SQL section, shared loader/routes and topic identities; inventoried adjacent DBMS ownership. Eight topics, five Q&A prompts and five quizzes preserved. Historical reports contain 29 SQL-labelled checks and 21 DBMS applied-depth checks; these were read, not rerun or attributed to the new course.
+- `postgres.exe --version` reports PostgreSQL 18.7. No database was started or queried; no package/runtime installed.
+- Fourteen modules / 25 original exercise intents (8 foundation, 9 intermediate, 8 advanced) and five subphases are mapped. No new lessons/exercises or automatic grading are claimed implemented.
+- Twenty approved PNGs copied from the preview into durable docs assets; fingerprints checked. Local references/anchors, plan/count consistency, protected source/catalogue/manifest hashes, unchanged quiz answers and the application diff boundary are checked. Existing local Knowledge remains 984 chunks; no export/seed/embedding/live request.
+- Read-only content governance and `git diff --check` run. Application suites, SQL example execution, builds and lint are intentionally not repeated for docs/static PNG changes. These checks establish inventory/plan compatibility, not technical accuracy of lessons that have not been authored.
+
+UI approval, technical research, implementation/example execution, independent review, learner validation and publication remain distinct. Phase 5.0 is complete; 5.1 implementation awaits the owner's next instruction. Phase 6 release facts are unchanged.
+
 ## Phase 6.4 through 6.7 LLD completion — 29 December 2026
 
 **Owner release acceptance — 29 December 2026:** owner reports checking/reading everything, accepts Phase 6 end to end and approves publication. This is owner acceptance, not independent review or confirmation of deployment/live ingestion. This follow-up changes documentation only; governance and diff checks rerun, no application suites repeated.

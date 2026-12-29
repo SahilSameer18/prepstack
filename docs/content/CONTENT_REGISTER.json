@@ -111538,5 +111538,43 @@
       "review": "Owner reports checking and reading everything",
       "decision": "Complete end to end; approved for publication"
     }
+  },
+  "sqlPreparation": {
+    "phase": "5.0",
+    "date": "2026-12-29",
+    "status": "research-audit-and-ui-planning-complete",
+    "canonicalPlan": "direction/whole/MODULE_IMPLEMENTATION_PLANS.md#sql-phase-5",
+    "research": "docs/content/source-notes/sql-phase50.md",
+    "baseline": "docs/research/data/sql-phase50-baseline.json",
+    "approvedUiDirectory": "docs/refinement-plans/sql-phase50",
+    "ownerDecision": "SQL UI approved; research/planning authorised; no application code changes yet",
+    "planned": {
+      "modules": 14,
+      "foundationExercises": 8,
+      "intermediateExercises": 9,
+      "advancedExercises": 8,
+      "totalExercises": 25,
+      "subphases": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4"
+      ]
+    },
+    "implementedSqlModules": 0,
+    "implementedSqlExercises": 0,
+    "existingSqlTopics": 8,
+    "existingSqlQuizzes": 5,
+    "technicalPrimarySources": 23,
+    "interviewAndFeedbackSources": 9,
+    "newSqlExecution": "not performed",
+    "runtimeVersionInspected": "PostgreSQL 18.7",
+    "independentReview": "pending",
+    "learnerValidation": "pending",
+    "publication": "unimplemented; design approval only",
+    "nextImplementation": "5.1",
+    "progressMigration": false,
+    "liveIngestion": "not performed"
   }
 }

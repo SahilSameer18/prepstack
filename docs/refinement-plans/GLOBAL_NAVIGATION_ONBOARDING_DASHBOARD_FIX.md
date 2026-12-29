@@ -108,7 +108,7 @@ Desktop: **My Plan · DSA · Learn · Practice · Career · Search**, plus a dir
 
 ### Learning and practice within SQL and LLD
 
-SQL and LLD are complete teaching-and-practice modules, not question banks. Phase 5 retains the existing eight DBMS SQL topics and plans 14 learning modules plus 25 initial exercises. Phase 6 plans 12 explanatory guides, eight case studies and ten machine-coding assignments. These are future deliverables, not published counts. Their single navigation homes are under **Learn**; exercises and assignments are reached within the respective module. Do not duplicate the whole module under Practice. Preserve the approved Phase 5/6 content depth and scope.
+SQL and LLD are teaching-and-practice modules, not question banks. SQL Phase 5.0 research/audit and its UI are approved; the existing eight DBMS SQL topics stay intact, and 14 learning modules / 25 exercises remain unimplemented. Follow the [canonical five-subphase SQL plan](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#sql-phase-5). Phase 6 is complete and owner-approved for release: 12 guides / eight cases / ten assignments. Their single navigation homes are under **Learn**; Practice is a tab inside each module, not a second top-level home. Preserve shared navbar/theme/animations, content depth, identities and progress; do not add a live SQL destination before implementation.
 
 ### Upcoming and preview rules
 

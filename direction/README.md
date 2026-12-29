@@ -18,6 +18,7 @@ The [twelve corrective companions](../docs/refinement-plans/) support the existi
 | Need | Where to look |
 | --- | --- |
 | Scope and implementation details | [Content upgrade plan](whole/CONTENT_UPGRADE_MASTER_PLAN_V2.md) and [module plans](whole/MODULE_IMPLEMENTATION_PLANS.md) |
+| Plan SQL teaching and practice | [Phase 5.0–5.4 canonical SQL plan](whole/MODULE_IMPLEMENTATION_PLANS.md#sql-phase-5), [research/audit](../docs/content/source-notes/sql-phase50.md), [approved UI](../docs/refinement-plans/sql-phase50/) |
 | Plan the Roadmaps module | [Phase 8 research and implementation companion](module/ROADMAP_MODULE.md) |
 | Verify content or protect learner progress | [Coverage matrix](whole/CONTENT_COVERAGE_MATRIX.md), [governance standard](whole/CONTENT_GOVERNANCE_STANDARD.md), and [upgrade protection](whole/UPGRADE_PROTECTION_POLICY.md) |
 | Plan DebugLab | [DebugLab v5](../docs/debug-lab/DEBUGLAB_MASTER_PLAN_V5.md). A standalone prototype can follow Phase 2A with owner approval. Integration also needs the Phase 10D My Plan evidence contract. |

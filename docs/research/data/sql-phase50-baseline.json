@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-29",
+  "phase": "5.0",
+  "scope": "Read-only planning baseline; SQL and application execution not rerun.",
+  "runtimeVersionInspection": "postgres (PostgreSQL) 18.7; --version only, no database started",
+  "existingSql": {
+    "sectionId": "dbms-sql",
+    "topicCount": 8,
+    "topics": [
+      {
+        "id": "dbms-sql/what-order-a-query-runs-in",
+        "name": "What order a query runs in",
+        "legacyIndex": 0,
+        "legacyChunkId": "dbms-sql#what-order-a-query-runs-in-0"
+      },
+      {
+        "id": "dbms-sql/null-and-three-valued-logic",
+        "name": "NULL and three-valued logic",
+        "legacyIndex": 1,
+        "legacyChunkId": "dbms-sql#null-and-three-valued-logic-1"
+      },
+      {
+        "id": "dbms-sql/joins",
+        "name": "Joins",
+        "legacyIndex": 2,
+        "legacyChunkId": "dbms-sql#joins-2"
+      },
+      {
+        "id": "dbms-sql/group-by-and-having",
+        "name": "GROUP BY and HAVING",
+        "legacyIndex": 3,
+        "legacyChunkId": "dbms-sql#group-by-and-having-3"
+      },
+      {
+        "id": "dbms-sql/subqueries",
+        "name": "Subqueries",
+        "legacyIndex": 4,
+        "legacyChunkId": "dbms-sql#subqueries-4"
+      },
+      {
+        "id": "dbms-sql/union-intersect-and-except",
+        "name": "UNION, INTERSECT and EXCEPT",
+        "legacyIndex": 5,
+        "legacyChunkId": "dbms-sql#union-intersect-and-except-5"
+      },
+      {
+        "id": "dbms-sql/window-functions",
+        "name": "Window functions",
+        "legacyIndex": 6,
+        "legacyChunkId": "dbms-sql#window-functions-6"
+      },
+      {
+        "id": "dbms-sql/views-and-ctes",
+        "name": "Views and CTEs",
+        "legacyIndex": 7,
+        "legacyChunkId": "dbms-sql#views-and-ctes-7"
+      }
+    ],
+    "questions": 5,
+    "quizzes": [
+      {
+        "question": "In which order are WHERE, GROUP BY and HAVING applied?",
+        "answerIndex": 1,
+        "options": 4
+      },
+      {
+        "question": "customer has Alice, Bob and Carol, and Carol has no orders. What does customer LEFT JOIN orders return for Carol?",
+        "answerIndex": 1,
+        "options": 4
+      },
+      {
+        "question": "Table a has 1, 2, 3 and table b has 2 and NULL. What does SELECT v FROM a WHERE v NOT IN (SELECT v FROM b) return?",
+        "answerIndex": 2,
+        "options": 4
+      },
+      {
+        "question": "What does WHERE salary = NULL return?",
+        "answerIndex": 2,
+        "options": 4
+      },
+      {
+        "question": "Query 1 returns Alice, Bob, Bob and query 2 returns Bob, Dev. How many rows does UNION ALL return?",
+        "answerIndex": 2,
+        "options": 4
+      }
+    ],
+    "historicalSqlChecks": 29
+  },
+  "localKnowledgeChunks": 984,
+  "protectedFiles": {
+    "server/src/modules/notes/content/dbms/dbms-sql.md": "f923cc94d2687198a841c21c5cc7ee1cde5231f2760b802ffeefea9e77a865ca",
+    "server/src/modules/notes/content/dbms/dbms-keys-constraints.md": "1587ff103933ef9fb5a1428ce1e91cb04078d227cc7935d7505add1f6a49f312",
+    "server/src/modules/notes/content/dbms/dbms-indexing-file-organization.md": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
+    "server/src/modules/notes/content/dbms/dbms-transactions.md": "12518eaef4b5dd14524fea907c8537c915deee7b1c9bf1ce1f807f2110ac2af1",
+    "server/src/modules/notes/content/dbms/dbms-concurrency-control.md": "48085975761e8f7aaa6ae747c102c602ed6e8961c4216d5017117d408cc4fda1",
+    "server/src/modules/notes/content/dbms/dbms-advanced-concepts.md": "9c943210318271f153d321b2aaacb734e47182597a9c6920bbd0e96f2e2ac728",
+    "server/src/modules/learning/topicCatalog.json": "4e63afdba605010b974aef18ce237e66d2e89b4004f3336e916db80b5dcc7529",
+    "server/src/modules/plan/planCatalog.json": "669d5206fb3ff3f04c6cfac5019d33401d55420d074d93752ad3335017ab7d01",
+    "server/src/shared/content/roadmapCatalog.json": "7f293e30d6abb4f1f8828b525628b66ca65db3c238ade2b61a59a85e91f411a8",
+    "client/src/data/destinations.js": "5396b18977cf230bef2bfb271b50926c9866b305b80473087a06b86639b13dd8",
+    "client/src/app.routes.jsx": "f479874428ce3168851b780ffa9c0d2f4f4bbd177c31504e1fdf315f9f9e8703",
+    "server/src/modules/knowledge/knowledge-manifest.json": "e6a3ffef0f1303b70576ef71a6138db920f2ffaba6aa70ad5ea88182fd360ec4"
+  },
+  "approvedUiAssets": [
+    {
+      "path": "docs/refinement-plans/sql-phase50/01-overview.png",
+      "sha256": "41333b86ff4a21cdfbc7662bd5d538d3168c2e8ba61de7fa182008282e872146"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/02-curriculum.png",
+      "sha256": "ae38c259f4529cbb3eee94fe78f361267d65ac169f221a832d9ca091ba4daa9b"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/03-lesson.png",
+      "sha256": "90856406c2523ecebbdd2fdf7372fed6aceeabeff35a153f086d0637fbd23dde"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/04-practice.png",
+      "sha256": "a2eeb37faf02f88e9df98fad49a1157022860260c4f54624b86c89e6729b1f0d"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/05-exercise.png",
+      "sha256": "573756615a4530419b6dac4db8301912edf58d37b237fc8f37dbaf29cebc850f"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/06-hints.png",
+      "sha256": "ffa38531f4a890ab38e596a3610a15ea076c37c8ba252873c3d001b65340019b"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/07-solution.png",
+      "sha256": "0041c375a775a2fdf5052cb581393f181eb280b6a7932acc59448cf7db1f0ee8"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/08-reveal.png",
+      "sha256": "4d4e1be2af50bab465f9a86c796476c1f44b9ec1cb22d3ca5df3ba6e5e010e12"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/09-dark-exercise.png",
+      "sha256": "c73881f3248390b7de28845dc9eb6b0f0a2a7ee125361a54027d005cf2c6a585"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/10-mobile-learning.png",
+      "sha256": "46d5302e4df2cee85b4062567c9736fa163296bda40bb9781159b5be225b4b11"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/11-mobile-practice.png",
+      "sha256": "a2ae27896a3c83f6ba8140738ed51b75e9e6b0c3be8f8b4473104eeba47845fc"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/12-mobile-solution.png",
+      "sha256": "3d6e84b64d3c22b526de677613263a67856f11d9dacd2898c5fec714f0b91967"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/mobile-01-overview.png",
+      "sha256": "cf99ffda6587753648a5449cd7eb1ee1f4390b032f5d5e5576e2ea686968ba7e"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/mobile-02-curriculum.png",
+      "sha256": "2d35677368019f3ca2395f07105f92f67ab52d754a4c427320253c7849ad4227"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/mobile-03-lesson.png",
+      "sha256": "dda8c465c0b303711dff710c23c8c534b51a042c00db1ceac874633841896e70"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/mobile-04-practice.png",
+      "sha256": "99dcdf5356964141cd13133e870f3640af3aaf00d1bb864bfa7abaa3cf225056"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/mobile-05-exercise.png",
+      "sha256": "35b5981ce974b54e2c098c1f5d3f136b5e0d13f25a0dfcdff2cceb092a032f90"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/mobile-06-hints.png",
+      "sha256": "cc83ab153d508e360a441cb90397a2e78483ce07e415e782dae02da495c1852d"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/mobile-07-solution.png",
+      "sha256": "479d681105859605b4427b3926d9120562ea9481a44f02cfa50133e6be7f3d33"
+    },
+    {
+      "path": "docs/refinement-plans/sql-phase50/mobile-08-reveal.png",
+      "sha256": "7599e154d40c936099e2158f4fbbfe352658a8c2000cf14626cd040cf8db70cc"
+    }
+  ],
+  "approvedUiDate": "2026-12-29",
+  "applicationImplemented": false,
+  "publication": "not implemented; UI approved only",
+  "planningVerification": {
+    "protectedFileHashes": 12,
+    "approvedPngHashes": 20,
+    "plannedModules": 14,
+    "plannedExerciseCounts": [
+      8,
+      9,
+      8
+    ],
+    "technicalSources": 23,
+    "interviewFeedbackSources": 9,
+    "localLinkTargets": 21,
+    "preservedSqlTopics": 8,
+    "preservedQuizzes": 5,
+    "applicationDiff": "empty",
+    "governance": "passed; inventory check, not new lesson execution",
+    "applicationTestsBuildLint": "not run; documentation and PNGs only"
+  }
+}

@@ -2,6 +2,23 @@
 
 ## Current execution
 
+### Phase 5.0 — complete: SQL research, audit and approved UI, 29 December 2026
+
+Scope authorised: research and plan updates only, with the displayed desktop/mobile UI approved. No application implementation yet. [Canonical plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#sql-phase-5), [research and audit](docs/content/source-notes/sql-phase50.md), [protected baseline/UI hashes](docs/research/data/sql-phase50-baseline.json), [verification](TESTING.md#phase-50-sql-research-audit-and-ui-plan--29-december-2026). Keep this as the only execution checklist.
+
+- [x] Research 0–4 YOE interview depth with primary technical references and clearly qualified employer/candidate/community evidence. MAANG-level depth is the minimum goal, not a verified readiness percentage or hiring guarantee.
+- [x] Audit all eight existing SQL topics, five quizzes, related DBMS ownership and historical PostgreSQL evidence. Freeze identities, answer positions, source/plan/catalogue/manifest hashes; do not rewrite verified material indiscriminately.
+- [x] Define all fourteen modules, prerequisites and normal → counterexample → changed-requirement depth; map all 25 original exercise intents as 8 foundation / 9 intermediate / 8 advanced.
+- [x] Save twenty approved desktop/mobile/dark PNG references durably and specify lesson/sidebar/catalogue/question/hint/solution/reveal states. One SQL home under Learn, one learning path, shared navbar/theme/motion preserved.
+- [x] Confirm backend-free/local PostgreSQL practice and separate unapproved browser execution; reuse the existing native PostgreSQL 18.7 toolchain, with no installation/service/paid API calls in planning.
+- [x] Sync current plans/status/source/evidence docs; verify links, counts, hashes, no application diffs and read-only content governance. No full test/build/lint rerun for documentation and static design assets.
+- [ ] **5.1:** learning reader and core modules 1–6; establish the pinned disposable execution fixtures and one-time setup instructions. Await owner instruction before coding.
+- [ ] **5.2:** complete modules 7–14 and their verified worked cases.
+- [ ] **5.3:** author and execute all 25 original exercise families in 8 → 9 → 8 batches.
+- [ ] **5.4:** compatibility, navigation/search/Knowledge integration, final relevant UI/regression/build checks, documentation and owner release.
+
+Existing Phase 6 acceptance remains complete. No Phase 6 deployment or live Knowledge-ingestion state is changed by this planning task. No SQL Knowledge seed is needed now.
+
 ### Phase 6 — complete and owner-approved for release, 29 December 2026
 
 Owner authorised completion of 6.4–6.7 together and subsequently reports reviewing everything, approves publication and explicitly accepts Phase 6 end to end. Phase 6 is closed; no additional owner approval is required to release its implemented scope. [Canonical scope](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#remaining-phase-6-execution-plan--64-through-67) and [actual verification](TESTING.md#phase-64-through-67-lld-completion--29-december-2026) remain the authority; no replacement master plan.
