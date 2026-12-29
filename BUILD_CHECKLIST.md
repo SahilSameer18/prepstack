@@ -2,6 +2,18 @@
 
 ## Current execution
 
+### Remaining Phase 6 plan — 29 December 2026
+
+Owner requested planning for **6.4 → 6.5 → 6.6 → 6.7**, not implementation of all four at once. [Canonical scope, contracts, order and exits](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#remaining-phase-6-execution-plan--64-through-67). Preserve 12 guides / eight cases / ten assignments, 0–4 YOE, simple English, existing UI/motion/progress and the backend-free/free-tier boundaries. Current implementation remains 12 guides / four full cases / zero assignments.
+
+- [x] Reconcile current code/catalogue and supplied V3 case/assignment/integration requirements; define case-versus-assignment differences and batch exit evidence.
+- [x] Add the requested DSA Knowledge-export hash recheck/refresh step before 6.7 integration. Current `node docs/content/checks/governance-check.cjs` passes; no export/hash change was needed for this planning task. Re-run at implementation entry, verify any source/export delta before refreshing a stale fingerprint, then require green governance.
+- [ ] **6.4:** close the missing executable Parking Lot pricing alternative with version-safe assets; complete Logging, Elevator, fixed-window Rate Limiter and BookMyShow cases, matching diagrams/Java/alternatives/changed tests and focused UI checks. Exit: eight full cases; assignments still zero.
+- [ ] **6.5:** implement the shared Build workspace, guided/independent form context and explicit reference reveal; finish Snake and Ladder, Expense Tracker, Parking Lot, Splitwise and KV/TTL starters, separate references, contracts, tests and defense tasks. Exit: five assignments.
+- [ ] **6.6:** finish Logging, Inventory Reservation, token-bucket Rate Limiter, Job Scheduler and Pub/Sub. Verify required failure/expiry/retry/cancellation/ordering/concurrency boundaries and changed requirements. Exit: ten assignments.
+- [ ] **6.7:** audit complete 12/8/10 scope; finish useful nav/search/OOP/roadmap links, local Knowledge export and spoiler exclusions, exact downloads, all reader/workspace states and final relevant regressions/lint/build/SEO. Record deployment and live ingestion separately; no automatic My Plan changes, account evidence writes or new backend.
+- [x] Sync existing planning/status/reference docs; verify phase/count/ID/link consistency and diff scope. Documentation only; no application suites, build, Java execution, seed or embedding run for planning. The read-only governance baseline command is the only code check performed here.
+
 ### Phase 6.2 and 6.3 — technically complete locally, 29 December 2026
 
 The owner explicitly requested both batches together. This supersedes the earlier stop-before-6.2 and regression-pause notes; later Phase 6 batches remain separate.
