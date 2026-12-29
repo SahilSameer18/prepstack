@@ -1,10 +1,13 @@
 # PrepStack direction
 
+**29 December scope decision:** Phases 12/12A and 13 are removed from active scope; original numbers stay unused. Phase 14 is language-independent Backend Engineering with no Phase 13 dependency. See the [authoritative scope decision](whole/PREPSTACK_MASTER_ROADMAP.md#approved-scope-change--29-december-2026). This does not delete existing content or change code.
+
+
 **Current release decision, 26 December 2026:** the owner approved production publication of everything implemented so far. DSA Thinking and all 16 roadmap readers are enabled in production code; old local-only holds are historical. Publication approval does not claim independent review or deployment. Existing planner goals/progress and the original master phases are preserved. See the [authoritative current checklist](../BUILD_CHECKLIST.md#current-execution). Phase 8A visual roadmap is the next design discussion after this release preparation, not completed scope.
 
 ## Refinement documents and approval
 
-The [twelve corrective companions](../docs/refinement-plans/) support the existing roadmap; they are not twelve parallel implementation queues. The [educational standard and sample screens](../docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) await owner review. Only [Current execution](../BUILD_CHECKLIST.md#current-execution) authorises the next implementation slice. Main phases remain 0–15; independent modules, optional handoffs, free-tier operation and preserved progress remain requirements.
+The [twelve corrective companions](../docs/refinement-plans/) support the existing roadmap; they are not twelve parallel implementation queues. The [educational standard and sample screens](../docs/refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) await owner review. Only [Current execution](../BUILD_CHECKLIST.md#current-execution) authorises the next implementation slice. Original phase identifiers remain 0–15, with 12/12A and 13 removed from active scope; independent modules, optional handoffs, free-tier operation and preserved progress remain requirements.
 
 - **What do we do next?** [Current execution](../BUILD_CHECKLIST.md#current-execution).
 - **What is built and verified?** [Project status](../PROJECT_STATUS.md) and [test evidence](../TESTING.md).

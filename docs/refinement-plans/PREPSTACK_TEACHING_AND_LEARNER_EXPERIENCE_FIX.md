@@ -712,8 +712,8 @@ This is the suggested order for owner confirmation. It reconciles prior advice t
 | 10B | Standalone projects brief usefulness, free fit, saved/export. | No workspace/milestone scheduling. |
 | 10C | Search and Ask grounded clarity. | Citation, actual explanatory utility, assessment boundaries. |
 | 10D | My Plan choice/omissions/next action, recovery and dashboard, then evidence/adaptation/Autopilot slices. | Existing planner invariants, approved contracts, real learner pilot. |
-| 11–12 | DebugLab and Simulations original scope. | Apply same teaching/evidence rules; no hidden answer leaks; no new runner by implication. |
-| 13–14 | JS/TS and Backend original scope. | Concrete mechanism and relevant independent transfer, accurate version/documentation. |
+| 11 | DebugLab scope, including its own local mocks. | Apply teaching/evidence rules; no hidden answer leaks; no standalone Phase 12/12A adapter. |
+| 14 | Language-independent Backend Engineering; Phase 13 removed. | Concrete request/data/failure reasoning, independent transfer and implementation-specific source/version checks. |
 | 15 | End-to-end integration and learning UX validation. | Check full original release gates, learner evidence and limitations; separate extensions. |
 
 ### Proposed timeboxes for corrective discovery, not deadlines

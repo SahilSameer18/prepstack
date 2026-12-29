@@ -2,6 +2,18 @@
 
 ## Current execution
 
+### Approved scope cleanup — 29 December 2026
+
+The owner confirmed complete removal of standalone **12/12A and 13** from active scope after clarification; the table’s reduced-simulation alternative is not adopted. Keep the original numbers unused. **Phase 14 remains language-independent Backend Engineering** with no Phase 13 dependency. [Canonical decision](direction/whole/PREPSTACK_MASTER_ROADMAP.md#approved-scope-change--29-december-2026) · [Backend scope](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14).
+
+- [x] Remove active simulation/JS-TS phase rows, adapters and dependencies; archive the simulation research companion without deleting it.
+- [x] Refocus Phase 14 on practical backend reasoning; retain concrete implementation checks and existing Roadmaps/language resources.
+- [x] Sync the charter, coverage, master/module/refinement plans, status and handoff; preserve completed work and original phase numbers.
+- [x] Verified 27 Markdown-only files, 13 new/changed local links and anchors, retained phase IDs 0–11/14/15, removal of the active 12A row, Phase 14 dependencies, archival status, UTF-8 and `git diff --check`. No code, seeds, build, lint or application tests for documentation-only work.
+
+**Code boundary:** old Upcoming navigation labels for Interview Simulations and JavaScript & TypeScript remain in the app; a future approved UI cleanup must remove those labels. This is not an active content phase or permission to edit code now. Existing module-local practice/DebugLab mocks and My Plan behavior stay intact. Implementation remains paused; 6.2 has not started.
+
+
 ### Phase 6.1 — Foundations I — technically complete locally
 
 **29 December 2026:** owner explicitly authorised 6.1 end to end with no unnecessary tests. This supersedes the previous wait-before-6.1 gate; use the corrected V3 desktop/mobile direction. Only 6.1 is authorised now; retain 12/8/10 overall scope and existing navbar/progress/Today.

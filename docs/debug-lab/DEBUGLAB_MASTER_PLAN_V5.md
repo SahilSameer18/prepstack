@@ -1,5 +1,8 @@
 # PrepStack DebugLab v5.0
 
+**Scope alignment — 29 December 2026:** standalone master Phases 12/12A and the Phase 13 JS/TS curriculum are removed. DebugLab’s own Simulate/mock modes, JavaScript-first exercises and internal numbered delivery phases remain part of this v5 plan; they do not reinstate a standalone simulator or depend on Phase 13. Phase 14 is language-independent backend engineering. See the [owner scope decision](../../direction/whole/PREPSTACK_MASTER_ROADMAP.md#approved-scope-change--29-december-2026).
+
+
 > **Unified master implementation plan** — Interview-first. Engineering-driven. Adaptive.
 
 | Product decision | Direction |

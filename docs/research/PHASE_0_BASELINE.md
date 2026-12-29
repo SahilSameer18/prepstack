@@ -1,5 +1,8 @@
 # Phase 0 baseline
 
+**Later scope decision — 29 December 2026:** this remains a dated baseline. Standalone Phases 12/12A and 13 are now removed from active scope; Phase 14 is language-independent backend engineering. Earlier descriptions below are historical, not current dependencies. See the [current roadmap](../../direction/whole/PREPSTACK_MASTER_ROADMAP.md#approved-scope-change--29-december-2026).
+
+
 **Captured:** 22 December 2026
 
 **Starting revision:** `ce533ae13978372b8a35f4955df9b06222ce9f8b`, branch `main`.

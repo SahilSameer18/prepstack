@@ -93,7 +93,7 @@ Replace plain paragraph rendering of code with safe structured code presentation
 
 ## 9. Phase 3.8.5 — Interview depth
 
-Write standalone natural spoken answers followed by foundation, intermediate, advanced and practical follow-ups. Example: database indexes improve suitable reads but consume storage and add write maintenance; follow with why they help, why not index everything, optimizer decisions and diagnosing slow queries using execution plans. Preserve existing verified questions and link them to Phase 12 simulations rather than duplicating question banks.
+Write standalone natural spoken answers followed by foundation, intermediate, advanced and practical follow-ups. Example: database indexes improve suitable reads but consume storage and add write maintenance; follow with why they help, why not index everything, optimizer decisions and diagnosing slow queries using execution plans. Preserve existing verified questions and their module-local follow-ups; do not create a duplicate question bank or an adapter to removed Phases 12/12A.
 
 ## 10. Phase 3.8.6 — Understanding checks
 
@@ -154,9 +154,7 @@ Backend: inspect existing notes parser/loaders and `server/src/modules/notes/con
 | 9 Content UX | Shared renderer, accessibility, navigation and remaining refinements |
 | 10 Adaptive | Verified evidence and personalized revision |
 | 11 DebugLab | Clear problem statements and feedback |
-| 12 Simulations | Reuse verified interview concepts and follow-ups |
-| 13 JS/TS | Apply teaching standard from first draft |
-| 14 Backend | Progressive engineering depth |
+| 14 Backend Engineering | Language-independent practical depth; reuse verified concepts without duplicating Notes |
 | 15 Integrated validation | End-to-end learning journey, review and release gates |
 
 ## 15. Time-boxed execution

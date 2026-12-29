@@ -81,7 +81,7 @@ Use BUILD_CHECKLIST.md as the single sequence. First review the complete DSA, No
 | `docs/research/STUDENT_CHECK.md` | Phase 0 learner-baseline protocol |
 | `docs/ENGINEERING.md` | Phase 2/2A evidence, catalog and migration contract |
 | `direction/module/ROADMAP_MODULE.md` | Phase 8.2–8.5 / 8A, integration requirements |
-| Other `direction/module/` companions | Assessment, Knowledge, Projects, Analyzer, DebugLab and Simulations |
+| Other `direction/module/` companions | Assessment, Knowledge, Projects, Analyzer and DebugLab; the Simulations companion is archived |
 | Three earlier corrective Markdown files | Existing CS Notes, DSA Thinking and roadmap recommendations |
 
 The inspected revision recorded Phase 8.1 as technically complete locally and 8.2 as the next step. Owner reports reaching approximately 8.2 or 8.3. **The owner may have newer unpushed work.** Record actual HEAD, working-tree changes, tests and statuses before touching anything. No completed phase is reset by this file.
@@ -545,9 +545,7 @@ Keep the original 0–15 labels, the existing master plan, owner-approved order 
 | 10C Knowledge | Grounded selected-task help | Citation, answer gating and fallback |
 | 10D My Plan | Learner profile, scheduler improvements, clarity/recovery, evidence/typed review, Autopilot | All selected correctness, learner and evidence gates |
 | 11 / 11A DebugLab | Approved debugging cases propose activities; verified results adapter | 2A + 10D evidence contract + v5 gates; prototype separate |
-| 12 / 12A Simulations | Schedule eligible rehearsal and record rubric observations | Evidence, valid scenarios and no false readiness |
-| 13 JS/TS | Reuse activity/teaching contract from first draft | Earlier core rollout accepted |
-| 14 Backend | Progressive practical/time-bounded engineering tasks | 13 accepted, appropriate evidence |
+| 14 Backend Engineering | Optional practical/time-bounded engineering tasks from the language-independent curriculum | Relevant verified DBMS/CN/OS and contracts/testing inputs; no Phase 13 dependency |
 | 15 Integrated validation | Full scenario, responsive, security, cost, data and rollback review | Owner approval, content review/pilot/production checks as applicable |
 
 The master phase table labels 10 as a single phase. 10A–10D are existing subphase overlays. Do not add a 16th numbered phase beyond 0–15.

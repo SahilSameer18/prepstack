@@ -1,5 +1,11 @@
 ## Phase 6.0 V3 readiness — 29 December 2026
 
+## Scope/dependency documentation sync — 29 December 2026
+
+Owner confirmed removal of active Phases 12/12A and 13 and language-independent Phase 14 with no Phase 13 dependency. Documentation-only verification passed across 27 Markdown files and 13 new/changed local links/anchors. Checks covered retained main phase identifiers/order, removal of the 12A execution row, new/changed local links and anchors, explicit archival status, dependency/reference consistency and `git diff --check`. Historical research, verified implementation evidence and existing code remain intact. Official MDN JavaScript Guide and TypeScript Handbook resource URLs were opened; no market-uniqueness claim was verified or added. No application tests, build, lint, provider calls or seeds: no code, generated content or runtime configuration changed. Existing Upcoming UI labels remain until separately approved code cleanup.
+
+
+
 ## Phase 6.1 LLD foundations — 29 December 2026
 
 Scope: six guides, the public LLD shell/catalogues, a short Parking Lot allocation example, source-bound snippets, downloadable Java project and tab-only drafts. Overall 12/8/10 scope remains; this is not completion of the later cases or assignments. No server/database/provider changes or live publication.

@@ -91,7 +91,7 @@ Do not claim that following a roadmap makes a person employable or guarantees a 
 | RD-07 | Use curated canonical content and actual references; AI may suggest but cannot invent IDs or silently mutate paths. | Predictability, free-tier sustainability and trust. |
 | RD-08 | Expand the catalog according to evidence, entry-level accessibility, reuse, cost and review capacity. | Avoid adding fashionable but shallow roadmaps. |
 | RD-09 | Pilot one existing track first, then migrate in slices and add new tracks only after gates pass. | Minimize risk while testing the architecture. |
-| RD-10 | Current phase remains roadmap infrastructure/content migration. Treat full JS/TS and backend course expansion as phases 13/14, as the master plan prescribes. | Maintain agreed dependency order. |
+| RD-10 | Current phase remains roadmap infrastructure/content migration. Phase 13 is removed; retain external JS/TS resources. Phase 14 covers language-independent backend engineering. | Maintain agreed dependency order. |
 | RD-11 | All roadmap pages publicly browseable; personalized persistence protected by login. | Preserve the free learning model. |
 | RD-12 | Build original content/UI, use sources responsibly, cite primary documents and review licenses. | Respect intellectual property and avoid cloning competitors. |
 
@@ -147,7 +147,7 @@ README says steps already contain objectives, topics, time ranges, related pract
 - Publishing incomplete placeholder curricula as released role roadmaps.
 - Reproducing competitor diagrams, proprietary UI, source explanations, course content or project prompts.
 - Implementing DebugLab independently here; integrate only via its approved plan/typed references when available.
-- Premature JS/TS or backend deep-course implementation; provide taxonomy and roadmap links now, expand lessons in the master plan's later phases.
+- A standalone JS/TS course is removed. Keep language resources in Roadmaps; do not implement Phase 14 backend lessons as an unapproved roadmap rewrite.
 - Claiming a new market ranking from job boards without a documented sample and methodology.
 
 ## 3. Research methodology and competitor benchmark
@@ -460,7 +460,7 @@ A learner should know target outcomes before starting. Do not need every topic a
 
 ### 8.3 Proposed track-level blueprint (preserve all existing steps; reconcile one-by-one)
 
-These outlines are **planning targets, not a complete syllabus**. Existing content, links and checkpoints must be mapped to them, not removed. Current JS/TS/backend deep content remains later-phase work.
+These outlines are **planning targets, not a complete syllabus**. Existing content, links and checkpoints must be mapped to them, not removed. Standalone JS/TS curriculum is removed; language resources stay linked. Deeper language-independent backend engineering belongs to Phase 14.
 
 | Existing path | Foundation → core progression | Independence/exit project | Advanced / optional |
 |---|---|---|---|
@@ -878,7 +878,7 @@ Responses should distinguish 400 invalid scope/ID, 401 login needed where approp
 | My Plan | Dates/capacity/recovery | Scope → preview → confirm → study/evidence | Authoritative dates; unchanged semantics |
 | Knowledge Engine | Discovery/grounded Q&A | Public registry projection + versioned links | No private user data; same budget/pipeline; deploy status verified first |
 | Dashboard | Continue/action + summaries | Derived state only | No misleading universal readiness score |
-| Interview simulations | Practice/assessment | Role-linked activities when implemented | Role-dependent, rubric truthfulness; no guaranteed interview format |
+| Backend Engineering (Phase 14) | Practical engineering reasoning | Exact released activities where useful | Language-independent core, concrete implementation guarantees; no Phase 13 prerequisite |
 
 ### 13.6 File-level audit and developer work breakdown
 
@@ -950,7 +950,7 @@ The current screen already has expandable milestones and topic summaries. Improv
 | **8.0 — Inspect and protect the current paths** | Complete locally — baseline | Audit all nine paths, current step counts/IDs, aliases, routes, topic links, sources, project/checkpoint content, time estimates and planner projections. Capture a reproducible baseline and saved-plan fixtures. | Know what is actually correct, missing or confusing before changing it. No lost progress, silent ID changes or guessed migration. Previously documented counts are baselines to verify, not assumed current facts. |
 | **8.1 — Make the learning order clear** | Complete locally — research/draft structure | Research each batch and organise clear technical topic groups. Reconcile outcomes and prerequisites. Distinguish required foundations, optional depth and stack alternatives. Give each step a plain goal and an appropriate next action; reuse shared skill IDs where mapped. Validate prerequisite cycles and missing references. | A learner can understand what comes first and why. No unsupported readiness score, fake evidence mapping or forced completion of familiar material. Preserve existing estimates unless a justified, explicitly checked correction is needed. |
 | **8.2 — Build understandable milestone screens** | Complete locally — production reader enabled; verification recorded in TESTING.md | Improve the existing public roadmap list/detail screens with clear topic-group names and previews. Open a group for scope, resources, practice and understanding checks. Keep concise outcomes, prerequisite explanations and honest empty/planned states. Reuse existing theme/components. Keep the existing sign-in flow for saves. | Reduce confusion without adding another dashboard. Keyboard, mobile and screen-reader behavior work; readable without login and no signed-out personal API calls. Build the list before a visual graph. |
-| **8.3 — Make every path actionable** | Complete for the approved local scope; deployment/independent validation separate | Upgrade all nine existing paths and develop qualifying expansion candidates in batches A–F after their research and overlap decisions. Link exact available CS Notes, DSA guides and practice destinations; repair discarded topic precision. Supply original project briefs usable without AI and clear checkpoints for implementation/explanation. Record missing material individually. | Each milestone has a useful learning/practice/checkpoint route. Backend may be the first internal integration example; it is not a required single-milestone pilot pause before drafting the other eight paths. No full JS/TS or Backend course rewrite from phases 13/14. |
+| **8.3 — Make every path actionable** | Complete for the approved local scope; deployment/independent validation separate | Upgrade all nine existing paths and develop qualifying expansion candidates in batches A–F after their research and overlap decisions. Link exact available CS Notes, DSA guides and practice destinations; repair discarded topic precision. Supply original project briefs usable without AI and clear checkpoints for implementation/explanation. Record missing material individually. | Each milestone has a useful learning/practice/checkpoint route. Backend may be the first internal integration example; it is not a required single-milestone pilot pause before drafting the other eight paths. No standalone Phase 13 course; no premature Phase 14 backend curriculum rewrite. |
 | **8.4 — Connect planning and discovery safely** | Complete for the approved local scope; deployment/independent validation separate | Use the existing supported My Plan goals, capacity preview, omissions and confirmation flow. Test save/retry, returning users, changed scope, missed days and saved split/completed/locked items. Reconcile available Knowledge/SEO projections and stable source links; keep draft/release gates. | The roadmap leads into a realistic schedule without replacing an existing plan silently or changing history. No second calendar, automatic AI plan mutation, duplicated completion/evidence store, extra Today controls or automatic support for the seven new candidate goals. Existing nine-path catalog/options and pure generation were checked in 8.0; new integrations still need their own API/compatibility checks. Unmapped goals get an honest fallback. |
 | **8.5 — Finish verification and release preparation** | Complete for the approved local scope; deployment/independent validation separate | Reconcile the nine protected path inventories and all seven candidate dispositions, including batch links, prerequisites, content/source status, estimate arithmetic and project/checkpoint expectations. Run focused checks during work and full server/client/build/lint plus responsive/browser checks at integration. Record rollback, limits and review/publication status. | Concrete local acceptance evidence and a clear handoff. Learner feedback can refine the result and remains pending when unavailable; it is not claimed from automated checks. Independent review and approved live release remain separate gates. |
 
@@ -1017,7 +1017,7 @@ The owner-approved interactive reading map is implemented locally across all six
 - SQL (5) and LLD/machine coding (6) retain their complete agreed scope and return after Career (7). Existing related Notes remain usable; the deferred exercise libraries do not become available merely because a roadmap links their topic.
 - Use checked external resources where appropriate. Otherwise show planned/unavailable internal material honestly, without dead links or completion controls for nonexistent activities.
 - Phase 7 later supplies deeper resume, behavioral and project-defense resources. Phase 8 can use current available career references and attach later approved resources without remaking the paths.
-- DebugLab/simulations integrate after their own activities ship. The seven named expansion candidates follow the current batches; additional career tracks, full skill/evidence inference and adaptive behavior retain their separate approval/dependency boundaries.
+- DebugLab integrates after its own activities ship; the standalone simulation adapter is removed. The seven named expansion candidates follow the current batches; additional career tracks, full skill/evidence inference and adaptive behavior retain their separate approval/dependency boundaries.
 - Research/source reading and simple-English review precede changed curriculum claims. Preserve the nine paths, stable IDs, saved solves/reviews and My Plan Today. Deferred dependencies do not justify weaker content or unsupported claims.
 
 ## 16. Testing, acceptance criteria and learner validation

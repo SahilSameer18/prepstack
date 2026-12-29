@@ -555,10 +555,10 @@ A practical activity is not a read-only link. For example, backend deployment mi
 | Roadmaps | approved skills, DAG, learning milestones, content/resource metadata and roadmap scope | skill/activity proposals; scheduled activities, separate evidence summary; never sets dates directly |
 | Role Analyzer | extraction/mapping to canonical skill proposals and resume match evidence | user-confirmed target/priorities; no readiness score or automatic plan mutation |
 | DSA sheets | sheet membership, canonical problem linkage, attempt outcomes and completion sync | stable IDs, status, effort, hint/solution/independent evidence; plan discovers already-complete tasks |
-| Notes / CS / language (JS/TS etc.) | reviewed content, practice exercises/quizzes, results | approved scope and evidence by evaluation method |
+| Notes / CS / released learning activities | reviewed content, practice exercises/quizzes, results | approved scope and evidence by evaluation method |
 | Project workspace | project milestones, artifact links, rubric, learner notes | schedulable milestone parts; completion and evidence events; no second calendar |
 | DebugLab (phase 11, after validated integration) | safe debugging activities and evidence | candidate/practical results only after its own release gates |
-| Simulations (phase 12) | practice prompts, timing requirements and evaluation | uninterrupted blocks, rubric evidence with evaluation provenance; no hiring predictions |
+| Backend Engineering (Phase 14) | reviewed practical backend tasks, contracts and implementation-specific checks | Optional proposals only after release; My Plan alone sets dates; no Phase 13 dependency |
 | Knowledge Engine | validated retrieval and citations under existing data-access rules | approved private/user context only within authorized single request boundary |
 | Dashboard | non-authoritative presentation of plan/evidence | versioned summaries, never computes magic scores or sets dates |
 

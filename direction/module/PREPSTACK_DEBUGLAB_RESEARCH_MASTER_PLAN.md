@@ -266,7 +266,7 @@ Encourage small experiments, restoring a known baseline and seeking appropriate 
 | Check a skill | Matched unfamiliar form, clear support conditions, optional timing | Scoped task evidence; outside help declaration separate from in-app observations |
 | Review a proposed AI fix | Fixed pre-authored plausible patch and contract, must verify | Critique/test judgment, not proof of live AI prompting skill |
 | AI-assisted lab (conditional) | Explicit assistant/data/cost policy, optional actual tool; verify/explain output | Assisted outcome; don't compare directly with unaided tasks |
-| Interview rehearsal (Phase 12 integration) | Specified format/timing/tools, unscored warm-up, interruption policy | Format practice, not a hiring verdict |
+| DebugLab-local rehearsal | Specified format/timing/tools, unscored warm-up, interruption policy | Retained within DebugLab v5; no removed Phase 12/12A dependency or hiring verdict |
 | Incident diagnosis (later) | Supplied artifacts or approved isolated system; uncertainty explicit | Diagnosis/next-action evidence, repair only if actually implemented/checked |
 
 Support used is not inherently bad. Observe opened hints/solutions, ask neutrally about external help and record unknown where absent. No in-app AI use doesn't prove independent authorship. Tab switching/paste/typing pace are not automatic cheating signals. No proctoring or mandatory screen/voice recording in learning MVP.
@@ -284,7 +284,7 @@ Support used is not inherently bad. Observe opened hints/solutions, ask neutrall
 
 This research proposes six candidate families with up to two forms each. Start with one reviewed static task and use v5 to size the internal alpha and public release. Review each follow-up for a meaningful change in reasoning. Use canonical skills and publish links only for released content.
 
-Author JavaScript first within the approved JavaScript and TypeScript scope. Use existing fundamentals for the early packs and keep advanced JS/TS and backend curriculum expansions in Phases 13–14.
+Keep DebugLab’s approved JavaScript-first runtime scope; removing the Phase 13 curriculum does not remove JS/TS exercises. Link language prerequisites to existing Roadmaps/MDN/TS Handbook. Broader backend engineering belongs to language-independent Phase 14; assess every concrete runtime’s guarantees explicitly.
 
 ### 7.3 Difficulty dimensions
 
@@ -444,7 +444,7 @@ Learner runs code locally, not on PrepStack infrastructure. UI stores optional r
 
 ### 10.4 Selecting runtime and session design
 
-Audit v5, actual stack/content and learner devices first. Choose one language and small dependency profile for reproducibility, then measure friction. Don't force a foundational learner to learn a large framework just to practise diagnosis. Functional/core exercises can use existing content while advanced JS/TS/backend/operational tasks wait for their phase gates. If local setup excludes too many target users, make browser feasibility the next prioritized slice—not a reason to fake an editor or unsafe server runner.
+Audit v5, actual stack/content and learner devices first. Choose one language and small dependency profile for reproducibility, then measure friction. Don't force a foundational learner to learn a large framework just to practise diagnosis. Functional/core exercises can use existing content and external language prerequisites. Backend/operational extensions follow the relevant released activities and Phase 14 scope; no Phase 13 gate remains. If local setup excludes too many target users, make browser feasibility the next prioritized slice—not a reason to fake an editor or unsafe server runner.
 
 
 ## 11. Assessment, alternative fixes and evidence
@@ -718,7 +718,7 @@ Map relevant outcomes to roadmap nodes and assessment evidence without duplicati
 
 Approved public teaching/hint resources can use existing retrieval only under access/version rules. Held-out forms/solutions should not leak through the coaching index. Private code, logs and personal observations do not enter shared retrieval. Role Analyzer may suggest canonical requirements after user confirmation; resume evidence match doesn't become actual debugging competence. No raw resumes in lab context.
 
-Phase 12 simulations can reuse appropriate packs with explicit timing/tools/support, keeping observations comparable only within known conditions. A rehearsal template isn't an official company round unless current public source supports the description. Employer-format content should link source/date and warn when duration/tool permission is unverified, without promising exact questions.
+Standalone Phase 12/12A integration is removed. DebugLab-local mocks may reuse appropriate packs with explicit timing/tools/support, keeping observations comparable only within known conditions. A rehearsal template isn't an official company round unless current public source supports the description. Employer-format content should link source/date and warn when duration/tool permission is unverified, without promising exact questions.
 
 
 ## 16. Reliability, privacy, security, cost and accessibility
@@ -761,11 +761,11 @@ Target WCAG 2.2 [T06], then verify keyboard/focus, readable code and errors, zoo
 | 7 career / 8 roadmaps | Honest debugging evidence interpretation and role mapping, no hiring probability |
 | 9 content UX / 10D My Plan | Common navigation/feedback and the shared My Plan evidence contract |
 | **11A DebugLab integration** | Requires Phase 2A, the Phase 10D evidence contract and v5 gates. Integrate verified activities and adapters. |
-| 12 simulations | Explicitly configured interview variations, duration/tool policies and debrief |
-| 13 JS/TS / 14 backend | Later stack-specific depth and richer app/repo labs, under separate content gates |
+| DebugLab-local mocks (Phase 11) | Retain v5’s configured timing/tool policies and debrief; no standalone Phase 12/12A adapter |
+| 14 Backend Engineering | Language-independent practical depth with verified per-stack app/repo lab variants where useful; no Phase 13 course gate |
 | 15 integrated validation | Whole journey, migration, safety/privacy, performance/cost and learner findings |
 
-This is complementary mapping, not permission to reorder the master plan. Current foundation tasks may use already supported languages/topics; expanded JS/TS/backend curricula remain later. No dependency on a fake live runtime or unpublished module just to browse a roadmap.
+This is complementary mapping, not permission to reorder the master plan. Current foundation tasks may use already supported languages/topics; a standalone JS/TS curriculum is removed and language-independent backend depth belongs to Phase 14. No dependency on a fake live runtime or unpublished module just to browse a roadmap.
 
 ### 17.2 Build slices
 
@@ -873,7 +873,7 @@ The first proposed research task is an untimed static JavaScript exercise with r
 
 ### 20.3 Research completion versus implementation readiness
 
-The research is aligned with the v5 delivery sequence and the Phase 11A integration gate. The remaining evidence comes from the implementation audit, independently reviewed content, delivery checks and learner observation. Later simulations can reuse verified activities under their own phase gates.
+The research is aligned with the v5 delivery sequence and the Phase 11A integration gate. The remaining evidence comes from the implementation audit, independently reviewed content, delivery checks and learner observation. DebugLab-local mocks retain v5’s gates; no standalone simulation phase or adapter remains.
 
 ---
 

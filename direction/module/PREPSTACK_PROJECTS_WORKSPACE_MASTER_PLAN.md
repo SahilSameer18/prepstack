@@ -456,7 +456,7 @@ Defense prompts should ask for concrete examples from the learner's work: what f
 
 ### 10.5 Shared learning reuse
 
-Roadmap checkpoint can display relevant project criterion evidence without duplicating it. Role Analyzer may refer to learner-approved actual project facts when a future feature is explicitly implemented, but its resume evidence match and competency evidence remain separate. Interview simulation can consume a consented project brief/decision summary later; it must not silently ingest private repo/source or claim knowledge of unseen code. Learning records never enter a shared public retrieval index.
+Roadmap checkpoint can display relevant project criterion evidence without duplicating it. Role Analyzer may refer to learner-approved actual project facts when a future feature is explicitly implemented, but its resume evidence match and competency evidence remain separate. Standalone simulation integration is removed with Phases 12/12A. Existing project defense remains within Career; no module may silently ingest private repo/source or claim knowledge of unseen code. Learning records never enter a shared public retrieval index.
 
 
 ## 11. Original project blueprints and acceptance fixtures
@@ -596,7 +596,7 @@ Private Markdown/text export is a follow-up after the workspace pilot. Public ga
 
 ### 12.4 Interview preparation
 
-Offer a concise project discussion card: goal, why chosen approach, hardest bug, how tested, limitation and one future change. Behavioral prompts can reference actual decisions, with no invented STAR story. A future simulation can ask follow-ups using approved summary and declared context. Sharing summary does not grant access to the full private repo or all saved notes. Preserve revision/date so old coaching isn't presented as current artifact review.
+Offer a concise project discussion card: goal, why chosen approach, hardest bug, how tested, limitation and one future change. Behavioral prompts can reference actual decisions, with no invented STAR story. A module-local project-defense prompt can ask follow-ups using approved summary and declared context. Sharing summary does not grant access to the full private repo or all saved notes. Preserve revision/date so old coaching isn't presented as current artifact review.
 
 ---
 
@@ -757,8 +757,8 @@ The master roadmap runs Phase 0–15, including the baseline. Phase 10B owns the
 | 9 content UX | Reusable learning and accessibility patterns |
 | 10B Project Ideas | Quick Idea parity, reviewed blueprint, private workspace and optional milestone preview adapter |
 | 10D My Plan and dashboard | Deeper evidence feedback and adaptive project suggestions as verified activities become available |
-| 11 DebugLab / 12 simulations | Optional project debugging/change-request/defense adapters after their gates |
-| 13 JS/TS / 14 backend | Later stack-specific tasks/variants and reviewed depth expansion |
+| 11 DebugLab | Optional project debugging/change-request adapters after its gates; project defense stays in Career |
+| 14 Backend Engineering | Language-independent practical tasks with concrete, verified implementation variants where approved; no Phase 13 dependency |
 | 15 integrated validation | Whole journey, migration, capacity, accessibility, privacy, cost and learner pilot |
 
 Shared UI/contracts can be prototyped before later subjects are available, but unsupported content must not appear as shipped. The three prior research reports and this one have architectural alignment, not a completed repository-wide conflict audit. Reconcile individual field names, UI assumptions, quotas and source IDs into the actual implementation checklist before coding.

@@ -540,7 +540,7 @@ The initial Phase 10C release links to existing reviewed content. The integratio
 | Projects & Workspace | Explain approved blueprint concepts; link to relevant material | Private project code is not sent/indexed automatically |
 | DebugLab | Route a selected concept to notes or stage-appropriate hint | Avoid exposing diagnosis/solution during a check |
 | Role Analyzer | Explain a mapped topic using approved public material | No raw resume/report ingestion into shared retrieval |
-| Interview Simulation | Supply permitted reference material for debrief | Preserve simulation's configured tool/answer rules |
+| Released module-local practice | Supply permitted help/debrief material | Respect each activity’s answer/exposure rules; no standalone Phase 12/12A adapter |
 | Dashboard | Display existing scoped evidence and recent work | Answer count is not mastery; chat doesn't independently update readiness |
 
 ### 12.4 Safe planning handoff

@@ -1,5 +1,10 @@
 # PrepStack
 
+**Owner scope update — 29 December 2026:** Phases **12/12A (standalone Interview Simulations) and 13 (JS/TS curriculum) are removed from active scope**, including the proposed reduced simulation alternative. Keep phase numbers unchanged. **Phase 14 is language-independent Backend Engineering**, focused on practical request/data/failure/security/testing/operations reasoning; it no longer depends on Phase 13. Use existing Roadmaps and external language references. Existing module-local practice and DebugLab mocks remain. See the [authoritative decision](direction/whole/PREPSTACK_MASTER_ROADMAP.md#approved-scope-change--29-december-2026).
+
+This update changes plans only. Existing code/content/progress and the verified 6.1 work are unchanged. The code still contains Upcoming JS/TS and Interview Simulations navigation labels; removing those labels requires separately approved UI work. Phase 15 validates retained scope only. Further application implementation remains paused while the owner refines the plan.
+
+
 ## Current release status
 
 **29 December update:** Phase 6.1 LLD foundations are implemented locally: six simple-English guides, a short Parking Lot allocation example, tested Java 21 examples and browser-tab notes. Entry: **Learn → LLD & Machine Coding** (`/lld`). [Verification and limits](TESTING.md#phase-61-lld-foundations--29-december-2026). This batch is not claimed deployed or added to Ask; the owner handles deployment and Knowledge integration belongs to 6.7. Phase 7 live checks remain owner-confirmed. Order stays **8 → 7 → 6 → 5**; discuss 6.2 next.

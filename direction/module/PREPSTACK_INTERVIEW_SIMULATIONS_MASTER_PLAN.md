@@ -2,7 +2,7 @@
 
 **Version:** 1.1 | **Research cut-off:** 21 December 2026, Asia/Kolkata | **Owner:** Sahil / PrepStack
 
-**Status:** Proposed scope for Phases 12 and 12A. The [master roadmap](../whole/PREPSTACK_MASTER_ROADMAP.md#flagship-execution-overlay) sets phase dependencies. The [build checklist](../../BUILD_CHECKLIST.md#current-execution) records approved work.
+**Status: archived research; not active implementation scope.** The owner explicitly removed Phases 12 and 12A on 29 December 2026, including any reduced 2–3-round replacement. All implementation sequences, proposed APIs, presets and dependencies below are historical and must not authorise work or block another phase. Preserve the research without deleting existing module-local practice. The [current scope decision](../whole/PREPSTACK_MASTER_ROADMAP.md#approved-scope-change--29-december-2026) supersedes this document; only the [build checklist](../../BUILD_CHECKLIST.md#current-execution) authorises implementation.
 
 > Rehearse a defined interview task, understand the evidence behind the feedback, fix one important weakness, and try a genuinely different task under clearly stated conditions.
 

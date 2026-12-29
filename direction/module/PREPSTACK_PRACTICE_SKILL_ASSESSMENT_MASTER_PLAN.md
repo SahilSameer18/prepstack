@@ -58,7 +58,7 @@ The supplied README and current planning documents were read for this report. Th
 | Project ideas, roadmap checkpoints, behavioral bank | Future reviewed project/defense tasks and role-based practice | Idea generation is not assessed project delivery; future modules gated |
 | Shared content/skill registry, prerequisite DAG and evidence contract in upgrade plan | Use canonical IDs, versions, author/reviewer metadata and adapters | No competing taxonomy, vector store, scheduler or AI budget authority |
 
-The upgrade plan says the Knowledge Engine's deployment status is unverified, and later DebugLab/simulation/JS-TS/backend expansions have their own phases. This report does not assume they are live. Existing reviewed content is preserved; corrections have versioned history. Task counts in this report are proposed pilot scope, not additions already written.
+The upgrade plan says the Knowledge Engine's deployment status is unverified, and DebugLab and language-independent Backend Engineering have their own phases; standalone simulations (12/12A) and the JS/TS curriculum (13) are removed. This report does not assume they are live. Existing reviewed content is preserved; corrections have versioned history. Task counts in this report are proposed pilot scope, not additions already written.
 
 ### 1.3 Intended audience and boundaries
 
@@ -250,7 +250,7 @@ The eight outcome families below are candidates for later batches. Four families
 | OS: process/thread behavior | Reason about defined shared/private state in a small scenario | Reviewed scenario and short explanation; no unsupported platform assumptions |
 | CN: HTTP caching | Apply stated cache directives in a bounded request scenario | Header trace and rationale; source/date/version reviewed |
 
-Use existing content as teaching references after quality checks. Independent forms and delayed forms require original/authorized prompts. Language-specific implementation evidence is limited to the language/runtime checked. A learner using another language can report practice with accurate limitations. Full SQL/machine-coding, DebugLab, simulations, JS/TS and backend expansion follow existing phase gates rather than appearing as placeholder “live” assessments.
+Use existing content as teaching references after quality checks. Independent forms and delayed forms require original/authorized prompts. Language-specific implementation evidence is limited to the language/runtime checked. A learner using another language can report practice with accurate limitations. Full SQL/machine-coding, DebugLab and language-independent backend activities follow their own release gates rather than appearing as placeholder “live” assessments. Removed Phases 12/12A/13 supply no activities or dependencies; existing module-local self-review remains.
 
 ### 6.3 Requirement traceability
 

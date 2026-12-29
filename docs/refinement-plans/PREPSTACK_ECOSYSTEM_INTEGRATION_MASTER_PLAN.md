@@ -74,13 +74,12 @@ Independence means independent product use, not bypassing existing authenticatio
 | DSA Thinking | Pattern reasoning, traces and reasoning practice | Sheet progress or scheduling |
 | DSA Sheets | Sheet membership and problem practice status | Universal mastery, second planner |
 | SQL / LLD / Machine Coding | Their authored practice and assessment criteria | Global progress semantics |
-| JS/TS and Backend curricula | Reviewed concepts and implementation exercises | Separate schedules or skill identities for equivalent concepts |
+| Backend Engineering (Phase 14) | Language-independent practical concepts and checked reference exercises | No duplicate Notes chapters, separate schedule or mandatory language course |
 | Role Analyzer | Job requirements, resume evidence and suggested next actions | Hiring probability, verified competence, schedule writes |
 | Project Ideas | Ideas, blueprints, saved history, export | Project management, GitHub tracking, milestone scheduling |
 | Resume Guide | General resume education, YOE examples, templates and exercises | Job-specific scoring, private resume archive |
 | Behavioral & HR | Authored questions, examples and approved story practice | Fabricated stories, universal readiness score |
 | DebugLab | Debugging exercises and scoped evaluation | Planner or generic skill mastery |
-| Interview Simulations | Interview sessions, rubrics and feedback | Employer-confirmed questions, global readiness score |
 | My Plan | Goals, schedule, time capacity, revision, recovery, confirmed adaptations | Curriculum authoring, report scoring |
 | Dashboard | Read-only overview, recent activity, next-action projection, saved work links | Scheduler, independent recommendation engine |
 | Knowledge Engine | Published-content retrieval, grounded help and discovery | Curriculum ownership, assessment answers, private resume corpus |
@@ -110,8 +109,8 @@ Every new connection needs an integration record: user problem; source and targe
 | Analyzer → My Plan | L3 optional | User-selected gaps, preview, confirm |
 | Resume Guide → Analyzer | L2 optional | Separate consent for resume processing |
 | Project Ideas → My Plan / GitHub / evidence | Deferred | No workspace, tracking or automatic credit |
-| DebugLab / Simulations → Evidence | L1 gated | Actual scoped assessment, provenance and assistance |
-| DebugLab / Simulations → My Plan | L3 optional | Released activities only |
+| DebugLab → Evidence | L1 gated | Actual scoped assessment, provenance and assistance |
+| DebugLab → My Plan | L3 optional | Released activities only |
 | Dashboard → My Plan | L2 essential | Canonical next action; no second workspace |
 | Dashboard → saved work / learning | L2 | Owner-scoped summaries and deep links |
 | Knowledge → study | L2 optional | Contextual help, assessment policy enforced |
@@ -214,9 +213,7 @@ Preserve owner-approved execution order 8 → 7 → 6 → 5 and existing later d
 | 10C | Grounded discovery, context policy, search and retrieval evaluation |
 | 10D | Main integration: evidence producers, My Plan, Dashboard, capacity, recovery and optional handoffs |
 | 11/11A | DebugLab uses released activity/evidence contracts |
-| 12/12A | Simulations use scoped rubrics and same contracts |
-| 13 | JS/TS curriculum uses shared learning structure |
-| 14 | Backend curriculum uses shared learning structure |
+| 14 | Language-independent backend engineering uses the existing teaching structure and concrete implementation evidence; no Phase 13 gate |
 | 15 | End-to-end ecosystem validation, learner pilot and release decision |
 
 ### Work packages

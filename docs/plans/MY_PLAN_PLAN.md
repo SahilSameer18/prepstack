@@ -1,5 +1,8 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**Scope compatibility — 29 December 2026:** standalone simulation phases 12/12A and the Phase 13 JS/TS course are removed from active plans; their proposed adapters no longer block My Plan. Existing planner rehearsal tasks, stored plans, progress and Today are unchanged. Phase 14 language-independent backend activities may integrate only after release with an explicit preview/confirmation. This is Markdown-only work, not a planner migration or an executed scenario test.
+
+
 **Phase 6.1 compatibility, 29 December 2026:** LLD public reading, local Java downloads and browser-tab drafts introduce no planner/evidence/account writes. Existing catalogues, stored snapshots, progress, dates and Today are unchanged. No automatic scheduling integration or migration is added. [Scoped verification](../../TESTING.md#phase-61-lld-foundations--29-december-2026); no unrelated server/planner suite rerun for this frontend/content batch.
 
 

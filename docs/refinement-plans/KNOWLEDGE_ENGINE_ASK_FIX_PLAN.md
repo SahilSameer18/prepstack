@@ -83,7 +83,7 @@ Use existing activity registry and shared evidence contract from Phase 2A/other 
 | Role Analyzer | Explicit selected skill gap only; no raw resume/report by default |
 | Projects | No required connection in the standalone idea/blueprint slice; private briefs excluded from the shared corpus |
 | My Plan | Read current activity context with authorization; propose valid activity, preview and confirm in existing scheduler; never mutate schedule from Ask |
-| DebugLab/Simulations | Later verified activities; help restrictions, post-attempt feedback, no hidden solution leakage |
+| DebugLab and released module-local practice | Later verified activities; help restrictions, post-attempt feedback, no hidden solution leakage; no Phase 12/12A adapter |
 | Dashboard | Link to existing search/Ask; no competing AI recommendations or scheduler |
 
 Phase 10D owns adaptive decisions, reviews, recovery and evidence summary. Knowledge owns discovery and explanation. Assessment owns evaluated evidence. Integrations must remain usable if AI unavailable.

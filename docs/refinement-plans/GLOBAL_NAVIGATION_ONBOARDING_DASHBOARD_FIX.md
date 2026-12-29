@@ -1,5 +1,8 @@
 # PrepStack — Global Navigation, Onboarding & Dashboard Fix
 
+**29 December scope sync:** the active destination map excludes standalone JavaScript & TypeScript and Interview Simulations, removed with Phases 13 and 12/12A. Phase 14 Backend Engineering is language-independent. This documentation-only update does not remove the existing code’s Upcoming labels; track that small UI cleanup separately before claiming navigation matches this map. Existing functions/routes remain intact.
+
+
 **Publication update — 26 December 2026:** the owner approved all implemented content for production. DSA Thinking is now a public header/footer/search destination; the production preview/Upcoming hold for this implemented module is superseded. Its 35 guides and 105 manual tasks retain existing IDs and help semantics. Other unbuilt tools remain Upcoming. No new presentation redesign is included. [Current execution](../../BUILD_CHECKLIST.md#current-execution) and [release verification](../../TESTING.md#production-publication-readiness--26-december-2026) control current status; dated draft-only statements below are historical.
 
 ## Consolidated authority and approval boundary
@@ -78,7 +81,7 @@ These sources support design principles, not proof that the proposed four-catego
 
 ### Navigation phase 1 — final map
 
-The owner started phase 1 of the four-part navigation update on 25 December 2026. This section owns the destination map. [Current execution](../../BUILD_CHECKLIST.md#current-execution) alone tracks implementation. These navigation phases are small delivery slices, not replacements for the sixteen master phases. The earlier Learn/Practice/Career-only arrangement is superseded by this map; current and future DSA destinations stay together.
+The owner started phase 1 of the four-part navigation update on 25 December 2026. This section owns the destination map. [Current execution](../../BUILD_CHECKLIST.md#current-execution) alone tracks implementation. These navigation phases are small delivery slices, not replacements for the original master phase identifiers; 12/12A and 13 were subsequently removed from active scope. The earlier Learn/Practice/Career-only arrangement is superseded by this map; current and future DSA destinations stay together.
 
 Desktop: **My Plan · DSA · Learn · Practice · Career · Search**, plus a direct **Dashboard** entry when signed in and **Account** (or existing sign-in controls). Mobile uses the same order and labels in the existing menu. The logo retains its Home destination. No new global sidebar or mobile bottom bar in this update.
 
@@ -91,10 +94,8 @@ Desktop: **My Plan · DSA · Learn · Practice · Career · Search**, plus a dir
 | Learn | Roadmaps | Find what to learn and in which order | `/roadmaps` | Existing public route; replacement previews remain local and clearly separate |
 | Learn | SQL | Learn SQL through explanations, worked queries and exercises | Not assigned | **Upcoming** |
 | Learn | LLD & Machine Coding | Learn design concepts, study cases and practise implementation | Not assigned | **Upcoming** |
-| Learn | JavaScript & TypeScript | Build language and development foundations | Not assigned | **Upcoming** |
-| Learn | Backend Engineering | Learn backend mechanisms and engineering decisions | Not assigned | **Upcoming**; distinguish this future curriculum from the existing Backend roadmap |
+| Learn | Backend Engineering | Learn how to reason about backend requests, data, failure and operations in any language | Not assigned | **Upcoming Phase 14**; distinct from the existing Backend roadmap; no Phase 13 prerequisite |
 | Practice | DebugLab | Practise finding and fixing bugs | Not assigned | **Upcoming** |
-| Practice | Interview Simulations | Rehearse interview scenarios | Not assigned | **Upcoming** |
 | Career | Role Analyzer | Compare a job description with your resume evidence | `/analyzer` | Existing protected route |
 | Career | Project Ideas | Find a worthwhile project and an approach to building it | `/ai-projects` | Existing protected route; blueprint upgrade remains later scope |
 | Career | Behavioral Prep | Prepare clear answers about your experiences | `/behavioral` | Existing public route |

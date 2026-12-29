@@ -30,8 +30,8 @@ Status key: E = existing observed; P = proposed/planned; V = verification pendin
 | Roadmaps | nine / 83 steps | stable graph, precise links | E/P/V |
 | Adaptive | existing planner, reviews, repair/transfer | shared evidence | E/P/V |
 | DebugLab | v5 plan | separate implementation | P |
-| JS/TS | roadmap resources | final flagship curriculum | P/V |
-| Backend | roadmap and CS overlap | final flagship curriculum | P/V |
+| JS/TS | existing roadmap resources retained | External MDN/TS Handbook references; standalone Phase 13 removed | No new curriculum phase |
+| Backend | roadmap and CS overlap | Phase 14: language-independent request/data/failure/security/testing/operations reasoning | P/V; [scope](MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14) |
 
 ## Roadmap link inventory
 | Roadmap | Steps | Linked | Unlinked |
