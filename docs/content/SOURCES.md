@@ -1,5 +1,9 @@
 # Sources
 
+## Backend Engineering Phase 14 planning — 29 December 2026
+
+[Initial research and full title inventory](source-notes/backend-phase140.md) records 18 selected opened references plus ten additional coordinator source checks, five explicitly qualified first-person accounts, regional employer context and all 31 owner-supplied video titles/durations. The owner confirmed 0–4 YOE and accepted service-led learning. No transcripts/videos are claimed reviewed, no Staff endorsement or independent review is implied, and no national or hiring-readiness conclusion is drawn from selected sources. The existing eight-pillar/32-topic baseline is retained; explicit search and file/object-storage outcomes are proposed for a working 34, pending transcript/gap review and owner agreement. This is planning research, not authored/executed/published lessons or Knowledge ingestion. The [existing Phase 14 plan](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14) owns execution scope.
+
 ## SQL Phase 5.3 and 5.4 — 29 December 2026
 
 All 25 original exercise families have 140 authored fixtures, complete input/output assumptions, progressive hints, explained alternatives and changed requirements. The exercise packets cite 28 distinct primary PostgreSQL 18 URLs. The core author reopened 15 relevant SELECT/aggregate/conditional/window/date/CTE/set/subquery/string/row-comparison/index-ordering references; the advanced author reopened 17 INSERT/UPDATE/transaction/isolation/EXPLAIN/index/window/ALTER references (overlap is not counted as new unique sources). Case data and business policies are explicit synthetic assumptions; no invented company provenance or frequency claim.

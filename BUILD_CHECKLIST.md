@@ -2,6 +2,19 @@
 
 ## Current execution
 
+### Phase 14.0 — research and planning authorised, 0–4 YOE
+
+The owner selects Backend Engineering next, before Phase 9, confirms **0–4 YOE** and accepts service-led learning. Plan it as a flagship standalone public module with optional navigation/prerequisite/Knowledge links and no new scheduler/evidence/progress backend. The owner supplied a **31-video title/duration list**, not transcripts yet. [Canonical Phase 14 plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14), [initial research and complete playlist map](docs/content/source-notes/backend-phase140.md).
+
+- [x] Read the existing Phase 14 scope, preserve the original eight-pillar/32-topic baseline and record the accepted product/teaching boundary.
+- [x] Gather initial attributed first-party engineering, regional employer and practitioner/mistake evidence with clear anecdotal/access limits; staff advice does not certify our curriculum.
+- [x] Map all 31 provided titles and identify explicit search/object-storage candidates; working proposal 34 topics, not a silently approved count.
+- [x] Propose eight implementation subphases (14.0–14.7), including complete learner-facing examples and desktop/mobile UI before coding.
+- [ ] Receive/read/map the actual transcripts; verify claims and gaps against primary docs. No videos/transcripts claimed reviewed from titles.
+- [ ] Settle the final topic order/count, concrete local verification stack and learner-facing/UI proposals with the owner before implementation.
+
+**Now authorised:** research and existing-plan/document consolidation only. **Not started:** application UI, lessons, exercises, new services, runtime changes, seeds or embeddings. Phase 9 is deferred, not removed; all original phase numbers and completed module content/progress remain intact. Source review, execution, independent human review, learner validation and publication are tracked separately. SQL deployment/ingestion was owner-reported “done” after the last checkpoint; this planning task does not independently verify that live state.
+
 ### Phase 5.3–5.4 — technically complete locally, 29 December 2026
 
 The owner authorised both remaining SQL batches end to end, following the approved UI with simple English for 0–4 YOE. This supersedes the prior next-5.3 checkpoint. [Evidence and limits](TESTING.md#phase-53-and-54-sql-practice-and-integration--29-december-2026).

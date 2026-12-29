@@ -400,7 +400,9 @@ Legacy link anchor. **Phase 13 is removed**, not deferred as a standalone JS/TS 
 
 ## Backend engineering (Phase 14)
 
-**Approved plan, 29 December 2026: Thinking Like a Backend Engineer — language-independent.** Eight pillars and **32 focused topics** for 0–4 YOE. Teach how an engineer builds, protects, ships and diagnoses a service through clear decisions and real failure cases. Use simple English without losing technical terms or demanding interview depth. This is an approved syllabus, not implemented lessons, an executed reference service or a proven market advantage. Phase numbers stay unchanged; 12/12A and 13 remain removed.
+**Current planning decision — 29 December 2026:** the owner chooses Backend Engineering before Phase 9 and explicitly confirms **0–4 YOE**, including international learners. The owner accepts a standalone, service-led learning module with lightweight optional links and verified Knowledge export; no application implementation is authorised by this planning task. The earlier **eight-pillar/32-topic** outline remains the baseline. The supplied 31-video title inventory exposes **two proposed explicit additions: search and file/object storage**. Working proposal: eight pillars / 34 topics, pending transcript/coverage review and owner acceptance; do not silently treat that new count as approved or a hard ceiling. No transcripts have been supplied yet. Phase numbers stay unchanged; 12/12A/13 remain removed.
+
+**Quality target:** technically demanding, simple-English backend reasoning for freshers through early-career engineers, with MAANG-level preparation as the owner's minimum aspiration. Published employer expectations, primary technical sources, actual failure checks and useful explanations are evidence; a brand name, video view count or topic count is not proof of interview readiness or market leadership. [Initial research and all 31 source-title mappings](../../docs/content/source-notes/backend-phase140.md).
 
 ### Entry and module boundaries
 
@@ -410,6 +412,7 @@ Use Phase 2/2A's IDs/contracts and relevant verified DBMS, networking and OS mat
 |---|---|---|
 | Computer Networks | HTTP/TCP/TLS/DNS mechanisms | Request behavior, HTTP contracts and client/server failure decisions |
 | DBMS | Indexes, B-trees, WAL, normalization, transactions and isolation mechanisms | Queries, constraints, pools, transaction boundaries and safe schema changes |
+| SQL | Query construction, SQL exercises and database-specific mutation/migration examples | Applying query/write contracts inside a service; link to existing examples rather than duplicate a SQL course |
 | OS | Processes, threads, memory and system calls | Bounded work, resource use, shutdown and diagnosis |
 | System Design | Architectural building blocks and system-level trade-offs, at an appropriate scale | A service's concrete interactions with its datastore, queue and external dependencies |
 | LLD | Responsibilities, contracts, invariants and code structure | Maintainable service boundaries and testable workflows |
@@ -417,13 +420,47 @@ Use Phase 2/2A's IDs/contracts and relevant verified DBMS, networking and OS mat
 
 Own the core engineering decisions needed to build and operate a backend service, not “everything inside and around production.” Short prerequisite recaps are allowed; link to the existing explanation rather than copy chapters. No required Node/Express, standalone language course, new simulator, mandatory Project Ideas connection or second scheduler. My Plan alone owns dates.
 
+
+### Accepted product boundary
+
+- One public learning module at `/backend`, reached through **Learn → Backend Engineering** and Ctrl+K when implemented and released. Use one path; preserve the real navbar/theme/animations.
+- Static prerequisite/next links to exact Notes, SQL, LLD and HLD material; optional discovery links from relevant Roadmap steps. Links do not change completion or schedule anything.
+- Build verified public Knowledge export at final integration; use the existing Search/Ask permission, quota and source-scoping mechanisms. Do not export transcripts, task hints/solutions, expected answers, drafts or private data. No new AI provider or coach.
+- Assign stable namespaced topic/section IDs and content versions in the static catalogue from the first implementation. They reduce future migration work; they do not guarantee zero work or automatically register scheduler/evidence adapters.
+- V1 is public/read-only, with local examples/downloads where useful. No new product backend, database/progress API, personal draft storage, My Plan/evidence writes, forced completion gates or mandatory Project Ideas integration. Future integrations need a separately approved contract.
+- Language-independent teaching uses HTTP, SQL and short labelled pseudocode. Concrete runnable references name one agreed stack/runtime/store and their limits. Do not require several framework-specific copies or claim one stack verifies all implementations. The reference stack is still undecided.
+- Free-tier operation is a constraint. Prefer existing tools, local synthetic dependencies and simulated providers. No mandatory paid cloud, real payment, hosted arbitrary-code runner or live seed during planning.
+
+### Learner and teacher approach
+
+Teach a few evolving cases rather than a catalogue of disconnected articles. Proposed anchors are an **order/reservation service**, a **report/notification worker**, and optional search/upload extensions. Start with one request and one business rule; introduce a datastore, retry, queue, cache or live connection only when the problem supplies a reason. This is a teaching structure, not an instruction to build three production apps or premature microservices.
+
+For each important decision the learner should **predict → observe → explain → change → verify**:
+
+1. Explain the goal and necessary prerequisite in plain English; define technical terms when first used.
+2. Trace the successful request/data/state path with a small visual and accessible text.
+3. Ask the learner to predict a concrete result before showing the explanation.
+4. Introduce one failure, inspect relevant evidence and compare a tempting wrong approach with the safer choice.
+5. Try a small task, then change a condition; compare against an explained self-check and a simpler valid alternative where one exists.
+6. Connect it to interview follow-ups and real work: invariants, tests, compatibility, observability, recovery and a concise explanation of the decision.
+
+One beginner-friendly core and optional deeper work serve the same 0–4 YOE audience. Years are context, not mastery gates. Staff/Principal first-person writing informs quality and trade-offs; it is not a Staff curriculum, a new interview, endorsement or independent review of PrepStack. Include code-reading, small safe changes, hypothesis-driven debugging, restore rehearsal, resource budgets and incident communication inside the existing relevant topics. Avoid mandatory multi-region consensus, platform engineering or Kubernetes internals.
+
+The proposed UI has **Overview / Learn / Practice**, one obvious first step, eight clearly named learning groups and a calm lesson reader. Put a real request/failure example in the opening screen. Keep dense theory, deeper exceptions and answers optional rather than presenting five competing reading modes. Show complete learner-facing lesson/task examples and desktop/mobile screens before application coding; apply existing brand/Taste/Anthropic guidance without redesigning global UI. External learner feedback is useful alongside the build, not a mandatory single-lesson pilot that blocks the full module.
+
 ### Research and authoring workflow
 
-1. Use [Sriniously's Backend from First Principles](https://www.sriniously.com/) as an attributed learning reference and coverage checklist, not a script to reproduce or the sole syllabus authority. The creator's series page was checked; no video is claimed watched by this planning edit.
-2. For each topic, watch/understand the relevant video when accessible, or record exactly which transcript/material was reviewed and the access limit. Never claim a video was reviewed from its title or another person's summary.
-3. Verify each technical rule and important exception against the relevant primary specification or product/version documentation. Separate standards, vendor guarantees, engineering guidance and our own example policies.
-4. Write original plain-English explanations, diagrams/text alternatives, normal/failure traces and a small changed task. Reuse a few evolving order, job and notification cases rather than 32 unrelated systems.
-5. At implementation, run the concrete examples and meaningful failure checks, check answers/follow-ups, review language, verify existing links/progress compatibility and record actual evidence. Source checks, execution, independent review, learner validation and publication are separate.
+1. **Intake the material:** keep a source index with the creator, video title/URL, provided transcript identifier and what was actually reviewed. The supplied playlist contains 31 entries; no transcripts/video review are claimed from that list. Keep raw third-party transcripts as private working inputs, not public course/RAG material by default.
+2. **Read and map each transcript:** record concepts, assumptions, examples, follow-up questions and unclear/outdated claims. Map each entry to existing topics, prerequisite references, proposed additions or overview material. Do not force one video into one lesson or count motivational videos as mandatory technical chapters.
+3. **Research the work and interview depth:** use first-party role frameworks, engineering guidance, public postmortems and clearly attributed practitioner/learner accounts across relevant regions. Distinguish standards, vendor guarantees, individual opinions, anecdotes and curriculum recommendations. Country/job labels and years do not define a universal interview.
+4. **Verify the rules:** reopen the relevant primary specifications and pinned product/runtime documentation. Correct transcript errors and missing exceptions; do not simply rewrite a transcript. Record claim → exact source/version → lesson/task → verification method, including access limits.
+5. **Resolve gaps without duplication:** use the 32 baseline topics plus the two search/storage candidates as a working map. Add a separate topic when it has a distinct learner outcome, prerequisites and task; otherwise improve an existing topic or link to its owner. Present count/scope changes before implementing them.
+6. **Author original teaching:** use simple English, correct technical terms, meaningful diagrams, normal/failure traces, a small task, an unfamiliar variation, interview follow-ups and explained alternatives. Attribute influences; do not publish a transcript-shaped substitute or copy vendor examples wholesale.
+7. **Run the relevant examples and failures:** real databases for database claims, controlled independent sessions for concurrency, fake clocks/providers for deterministic local failures where appropriate, actual downloaded files for local tasks. Do not infer cross-system or cloud guarantees from a mock.
+8. **Review the learner experience and compatibility:** check prerequisite order, language, task clarity, diagrams, keyboard/mobile access, source IDs/versions, existing content/progress and optional navigation. Every batch gets its relevant checks; do not repeat full unrelated suites for copy changes.
+9. **Record evidence and release deliberately:** distinguish source review, technical execution, independent content review, learner/device validation, owner approval, local export and live publication/ingestion. At final integration export only verified original teaching prose; preview actual free-tier embedding delta before any authorised live seed.
+
+This research/verification process applies to all topics, including additions. The research packet should reduce repeated broad research; changed versions or unresolved claims still need targeted checking when authored. No transcript, source-reading, example execution or human endorsement is invented.
 
 **Source map.** These are source entry points and coverage responsibilities, not a claim that every chapter or future lesson is verified. Reopen the exact relevant sections and pin product/specification versions when authoring each batch. No mandatory paid service, live payment or hosted untrusted runner.
 
@@ -454,9 +491,9 @@ Teach a normal path first and keep deeper exceptions reachable. Language-indepen
 
 <a id="practical-learning-progression"></a>
 
-### Syllabus — eight pillars, 32 topics
+### Baseline syllabus — eight pillars, 32 topics; two explicit additions proposed
 
-Numbers are planning labels, not new live activity IDs. The counts below are fixed for this approved outline; subpoints add depth without silently adding extra topics or another course.
+Numbers below preserve the approved 32-topic baseline and existing references; they are not live activity IDs. Search and file/object storage are proposed additions described after the baseline, not silently inserted/re-numbered lessons. The final count follows the transcript/gap audit and owner-approved scope; technical depth must not be cut merely to retain a number.
 
 #### Pillar 1 — Request lifecycle and service structure (6 topics)
 
@@ -514,6 +551,32 @@ Numbers are planning labels, not new live activity IDs. The counts below are fix
 31. **Observability and diagnosis:** structured logs, correlation/trace IDs, latency/traffic/errors/saturation, basic SLIs/SLOs and actionable alerts; trace an incident and record recovery/learning without fabricated metrics.
 32. **Safe shipping:** flags, staged/canary rollout where appropriate, health/readiness, rollback-safe compatibility, recovery and rollback verification; use local/free rehearsal rather than require paid infrastructure.
 
+### Proposed explicit additions from the supplied playlist
+
+The first title inventory makes two outcomes insufficiently explicit in the baseline. These are **proposed core additions**, not authored/verified lessons. Group them with Pillar 4 as **data access, search and object storage**, giving that group seven topics and a working total of 34. Keep baseline planning labels 1–32 stable until the final learner order is approved; use namespaced IDs rather than list positions in implementation.
+
+| Candidate | Teach and practise | Boundary / primary checks |
+|---|---|---|
+| Search in a backend service | Define the search question and permissions; compare exact/filter versus full-text search, relevance/order, bounded queries, index freshness and a failed indexing update. Choose a dedicated engine only when the requirements justify it. | Start with existing database capabilities where appropriate. PostgreSQL 18 [full-text introduction](https://www.postgresql.org/docs/18/textsearch-intro.html) was opened; Elasticsearch product/version guarantees require its own primary-doc review when authored. No “always fastest” claim or required hosted engine. |
+| Files and object storage | Authorised upload/download, metadata versus object ownership, payload/type/size limits, SDK-generated temporary access, overwrite policy, partial failure/orphan cleanup, bounded streaming and cancellation. | [OWASP upload guidance](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) and [S3 presigned uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html) were opened. State actual vendor/SDK rules; use established signing libraries, no custom crypto, no paid bucket required for learning. Local substitutes do not prove cloud-provider semantics. |
+
+Other observed needs usually deepen existing topics: recovery/restore in 18/32; codebase changes and documentation in 4/11/30/32; systematic debugging in 5/15/16/31; resource/cost budgets in 5/14/15/19/28/31; incident updates and help-seeking in 31/32. Keep search/storage first-class if their transcript analysis confirms the distinct teaching work; do not add an infrastructure-product catalogue.
+
+### Proposed eight subphases — implementation waits for the agreed curriculum and UI
+
+| Subphase | Work and why | Evidence / exit |
+|---|---|---|
+| **14.0 Research and transcript audit** | Inspect the current plan, all 31 supplied playlist entries, incoming transcripts, global employer/practitioner evidence, overlap/prerequisites and missing outcomes. | Dated source/coverage map with reviewed versus pending material, proposed final topics and clear provenance. Current work is initial research/planning, not completion of all transcript review. |
+| **14.1 Teaching blueprint and UI approval** | Finalise one learning order, the evolving cases, stable ID/version approach, local reference stack and complete learner-facing examples/screens. | Owner sees Overview/Learn/Practice/lesson/task desktop/mobile proposals before app code. Reference stack and any revised topic count explicitly settled. No mandatory external single-lesson pilot. |
+| **14.2 Trace requests and design contracts** | Pillars 1–2: begin with what a backend does, then request flow, boundaries, validation, layering and API compatibility. | Original understandable lessons, worked flows, small tasks and relevant executable/failure checks; preserve existing Notes. |
+| **14.3 Keep data and changes correct** | Pillars 3–4: retries/idempotency, bounded load, queries/pools/transactions/migrations/cache, with proposed search/storage outcomes if approved. | Normal/repeat/conflict/unknown outcomes, controlled races where claimed, search/storage boundary cases and clear recovery limits. |
+| **14.4 Protect access and run background work** | Pillars 5–6: identity versus ownership, trust boundaries, async acceptance, queue/scheduler behavior and webhooks. | Cross-account/replay/duplicate/out-of-order/failure checks using local synthetic data; provider and broker guarantees explicitly scoped. |
+| **14.5 Operate and ship a service** | Pillars 7–8: real-time choices, bounded connections, configuration, risk-based tests, diagnosis, restoration and safe releases. | Concrete diagnosis/restore/compatibility tasks and measured local evidence, not invented production performance. |
+| **14.6 Connected practice and review** | Combine the existing cases into small feature changes, code-reading tasks, incident investigations and changed requirements with explained self-review. | Reproducible task/reference downloads, normal/wrong/failure/variation coverage and applicable tests; technical checks already run throughout prior batches. No new assessment/evidence backend. |
+| **14.7 Lightweight integration and release** | Navbar/Ctrl+K, exact prerequisite/Roadmap links, public teaching Knowledge export, final accessibility/responsiveness/performance/source checks and docs. | Preserve existing IDs/progress/Today; verify old corpus compatibility and authorised release. Live deployment/embeddings and human/learner review remain distinct facts. |
+
+Do not estimate the full build by counting videos or promise a deadline before transcript coverage and the runnable reference approach are settled. Track completed deliverables and remaining source/execution/UI work in the existing build checklist; no second master plan.
+
 ### Corrected worked example — idempotency keys
 
 **Status:** original design/teaching example, not executed payment code or a completed provider integration. Assumed case: one authenticated account intends to pay **INR 500** for one order. A second click/retry for that action reuses its key; paying again intentionally is a different action.
@@ -564,7 +627,7 @@ Authenticated POST /payments with the same key for one logical action
 
 ### Teaching and verification contract
 
-Implement and release reviewable batches of the approved 32 topics; do not silently add topics or turn pillars into new master phases. Choose concrete reference stack(s), source versions and runnable fixtures at phase entry. Preserve plain English, technical depth, text alternatives, valid alternatives, changed tasks, applicable failure checks and existing progress. A diagram or successful page render is not executable or learner-outcome evidence.
+Implement and release reviewable batches of the agreed curriculum (32-topic baseline plus proposed search/storage additions); do not silently add topics or turn pillars into new master phases. Choose concrete reference stack(s), source versions and runnable fixtures at phase entry. Preserve plain English, technical depth, text alternatives, valid alternatives, changed tasks, applicable failure checks and existing progress. A diagram or successful page render is not executable or learner-outcome evidence.
 
 Record separately: technical/source self-check, actual example execution, independent content review, learner/device validation and publication. No lessons, payment flows or learner outcomes are claimed implemented by this plan update. No live payment/provider calls, new mandatory service, bulk seed or embedding call. Phase 15 validates the retained scope; 12/12A/13 remain removed and are not dependencies.
 

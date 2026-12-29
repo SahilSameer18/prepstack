@@ -1,5 +1,7 @@
 # PrepStack direction
 
+**Current work:** Phase 14 research/planning follows SQL; Phase 9 stays deferred. Use the [single execution checklist](../BUILD_CHECKLIST.md#current-execution) and the [existing Phase 14 section](whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14). No new master plan or application implementation.
+
 **29 December scope decision:** Phases 12/12A and 13 are removed from active scope; original numbers stay unused. Phase 14 is language-independent Backend Engineering with an [approved eight-pillar/32-topic outline](whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14) and no Phase 13 dependency. See the [authoritative scope decision](whole/PREPSTACK_MASTER_ROADMAP.md#approved-scope-change--29-december-2026). Existing content is preserved; the separately authorised navbar change removes only retired entries and updates the Backend description, preserving presentation and behavior.
 
 
