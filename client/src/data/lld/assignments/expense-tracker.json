@@ -1,0 +1,196 @@
+{
+  "id": "lld-practice-expense-tracker",
+  "slug": "expense-tracker",
+  "title": "Expense Tracker",
+  "version": 1,
+  "contractVersion": 1,
+  "testVersion": 1,
+  "intro": "Implement a small expense record book with exact money, inclusive filters and safe edits, then add category totals.",
+  "requirements": [
+    "Implement ExpenseTracker with a fixed nonempty set of nonblank categories. Each Expense has a nonblank ID and title, positive integer amountMinor, configured category and required LocalDate.",
+    "Use one declared currency in integer minor units, such as paise. The code stores amounts, not currency conversion or payment execution. Do not use floating-point amounts.",
+    "Add rejects duplicate IDs. Edit replaces an existing ID only after validating the whole replacement. Delete returns the removed record or an empty Optional for a missing ID.",
+    "List filters by optional category and inclusive from/to dates; null means no filter. Reject unknown categories and reversed date ranges. Sort by date, then ID. total uses the same filters and reports overflow. No persistence or shared-expense settlement is required."
+  ],
+  "invariants": [
+    "A rejected add or edit does not alter stored records.",
+    "Every stored amount is positive and belongs to a configured category.",
+    "Queries cannot expose a mutable internal collection; overflow never returns a wrapped total."
+  ],
+  "examples": {
+    "headers": [
+      "Assumed records / action",
+      "Expected value"
+    ],
+    "rows": [
+      [
+        "Same date: B/Food/100 and A/Food/200",
+        "List order A, B; total 200 + 100 = 300"
+      ],
+      [
+        "Edit A to Food/300",
+        "Total 300 + 100 = 400"
+      ],
+      [
+        "Try editing A to amount 0",
+        "Reject; total remains 400"
+      ],
+      [
+        "Delete A twice",
+        "First returns A; second returns empty"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "id": "expense-tracker-check-1",
+      "label": "Add, duplicate add, valid edit, missing edit and repeated delete."
+    },
+    {
+      "id": "expense-tracker-check-2",
+      "label": "Inclusive same-day filters, stable date/ID order, empty results and invalid filters."
+    },
+    {
+      "id": "expense-tracker-check-3",
+      "label": "Invalid edit preserves prior data; total overflow is visible and records remain."
+    },
+    {
+      "id": "expense-tracker-check-4",
+      "label": "Independent: category report uses current edited records and exact sums."
+    }
+  ],
+  "forms": {
+    "guided": {
+      "label": "Guided",
+      "change": "Build record operations and exact filtered totals.",
+      "requirements": [
+        "Keep category configuration fixed for this task.",
+        "Missing deletion is a normal empty result; a missing edit is rejected."
+      ],
+      "hints": [
+        "Validate a complete Expense before replacing it.",
+        "Share filter semantics between list and total.",
+        "Use exact addition for money totals."
+      ],
+      "defense": [
+        "Why should a rejected edit preserve the old record?",
+        "How do you distinguish no matching data from an invalid filter?"
+      ]
+    },
+    "independent": {
+      "label": "Independent",
+      "change": "Add reportByCategory over current stored expenses.",
+      "requirements": [
+        "Return exact totals only for categories with stored records.",
+        "Moving an expense to another category must update the next report without leaving stale amounts.",
+        "Assume Food/A/100 and Travel/B/50. Edit A to Travel/150: the report becomes Travel=150+50=200, with no Food entry."
+      ],
+      "hints": [
+        "Derive the report from current records before considering cached totals.",
+        "Use overflow detection for each category sum.",
+        "Test an edit that changes both category and amount."
+      ],
+      "defense": [
+        "Would maintaining cached category totals make rejected edits harder?",
+        "What does a category with no records look like in the report?"
+      ]
+    }
+  },
+  "downloads": {
+    "guided": {
+      "starter": "/lld/downloads/expense-tracker-guided-starter-v1.zip",
+      "reference": "/lld/downloads/expense-tracker-guided-reference-v1.zip"
+    },
+    "independent": {
+      "starter": "/lld/downloads/expense-tracker-independent-starter-v1.zip",
+      "reference": "/lld/downloads/expense-tracker-independent-reference-v1.zip"
+    }
+  },
+  "reference": {
+    "guided": [
+      {
+        "title": "Validate before replacement",
+        "paragraphs": [
+          "The reference checks the whole replacement before updating its map. Read list ordering and inclusive date comparisons in the full source; a total failure does not mutate entries."
+        ]
+      },
+      {
+        "title": "Read the source: practice-expense-tracker",
+        "paragraphs": [
+          "Compare this excerpt with the complete source and tests in this form’s reference download. Trace validation, state changes and rejected operations before changing the implementation."
+        ],
+        "codeId": "practice-expense-tracker",
+        "reference": true
+      }
+    ],
+    "independent": [
+      {
+        "title": "Derive reports from current records",
+        "paragraphs": [
+          "The category report sums current expenses with exact addition and returns a copied result. It does not retain stale report entries after an edit or deletion."
+        ]
+      },
+      {
+        "title": "Read the source: practice-expense-tracker",
+        "paragraphs": [
+          "Compare this excerpt with the complete source and tests in this form’s reference download. Trace validation, state changes and rejected operations before changing the implementation."
+        ],
+        "codeId": "practice-expense-tracker",
+        "reference": true
+      }
+    ]
+  },
+  "review": [
+    {
+      "criterion": "Correctness",
+      "weight": 25,
+      "prompt": "Demonstrate rejected-edit safety and exact filtered totals."
+    },
+    {
+      "criterion": "Requirements",
+      "weight": 15,
+      "prompt": "Define missing results, date inclusion, list order and amount units."
+    },
+    {
+      "criterion": "Structure",
+      "weight": 15,
+      "prompt": "Separate expense validation from map replacement and query behavior."
+    },
+    {
+      "criterion": "Tests",
+      "weight": 20,
+      "prompt": "Show invalid edits, same-day filters, overflow and category moves."
+    },
+    {
+      "criterion": "Extensibility",
+      "weight": 10,
+      "prompt": "Add reporting without changing CRUD meaning; CRUD means create, read, update and delete."
+    },
+    {
+      "criterion": "Trade-offs",
+      "weight": 10,
+      "prompt": "Explain a derived report versus maintaining extra cached totals."
+    },
+    {
+      "criterion": "Communication",
+      "weight": 5,
+      "prompt": "Use one small money example and show its arithmetic."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Java 21: exact integer arithmetic and overflow",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html"
+    },
+    {
+      "label": "Java 21: object monitors and synchronization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Validation and errors",
+      "to": "/lld/guides/validation-errors"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "lld-case-rate-limiter",
+  "slug": "rate-limiter",
+  "version": 1,
+  "title": "Rate Limiter",
+  "intro": "Admit requests with a per-key fixed window, make time boundaries testable and expose the burst that this simple algorithm permits.",
+  "download": "/lld/downloads/prepstack-lld-cases-v2.zip",
+  "stages": {
+    "understand": {
+      "title": "Understand admission before timing",
+      "sections": [
+        {
+          "title": "One key spends its allowance",
+          "paragraphs": [
+            "A rate limiter decides whether a request may proceed. Build FixedWindowLimiter: each key, such as a caller ID, gets a positive whole-number limit in each fixed-duration window. A key is an identity chosen by the application; the limiter cannot prove that it represents a real person.",
+            "A fixed window partitions time into non-overlapping ranges of equal length. For nonnegative time t and window length W, the window number is floor(t / W), meaning division rounded down. The start belongs to its window; the next boundary belongs to the next window. Within a key's window, accept until its count reaches the limit, then refuse further requests without spending more permits."
+          ]
+        },
+        {
+          "title": "Time is an explicit input dependency",
+          "paragraphs": [
+            "Supply time through an injected source so tests can choose exact instants. Use nanoseconds, where 1 second is 1,000,000,000 nanoseconds. This bounded exercise starts at a nonnegative reading and requires time never to go backward. Reject a backward reading before changing limiter state.",
+            "Include independent key counters, window rollover and synchronized admission on one instance. Exclude shared quotas across processes, automatic key cleanup, retry queues and token refill. This is a fixed-window case; the later token-bucket assignment has a different contract."
+          ]
+        },
+        {
+          "title": "Assumed normal trace",
+          "paragraphs": ["Assume limit 2, W = 10 nanoseconds and key A. These deliberately small times make the arithmetic visible; they are not suggested production settings. floor(9 / 10) = 0 and floor(10 / 10) = 1."],
+          "table": {
+            "headers": ["Time (ns)", "Window", "Result", "Count after call"],
+            "rows": [["0", "0", "accept", "1"], ["4", "0", "accept", "2"], ["9", "0", "refuse", "2"], ["10", "1", "accept", "1"], ["10", "1", "accept", "2"]]
+          }
+        }
+      ],
+      "task": {
+        "prompt": "In this trace, does refusing the call at time 9 reduce the allowance at time 10?",
+        "hint": "The count belongs to a particular key and window.",
+        "answer": "No. The refused call does not add to the count, and time 10 starts a new fixed window with its own allowance."
+      }
+    },
+    "model": {
+      "title": "Model the atomic decision",
+      "sections": [
+        {
+          "title": "One owner for counters and observed time",
+          "paragraphs": ["FixedWindowLimiter owns the configuration, time dependency and per-key state. Each key's state records a window number and used count. Keep the observed-time guard coordinated with the admission decision, so a rejected backward reading cannot reset or increase a count."],
+          "diagram": {
+            "nodes": [
+              {"name": "FixedWindowLimiter", "members": ["positive limit", "positive windowNanos", "injected time source", "observed-time guard", "per-key states", "tryAcquire"]},
+              {"name": "Key state", "members": ["window number", "used permits"]},
+              {"name": "Time source", "members": ["controlled nonnegative nanosecond reading", "nondecreasing readings"]}
+            ],
+            "relationships": ["One limiter owns a state for each observed key and reads time through its supplied dependency.", "Each key's count applies only to its recorded fixed window; a new window begins with no permits used.", "The caller receives an admission decision and cannot edit the internal counters."]
+          }
+        },
+        {
+          "title": "Protect check and increment together",
+          "paragraphs": [
+            "The invariant is that a key's used count never exceeds its limit in a fixed window. Checking the count and spending the permit must form one protected operation. A synchronized tryAcquire uses the Java object's monitor, its built-in lock, for that entire decision.",
+            "A thread-safe map alone is not enough: two callers could both read the last free permit and both increment. The monitor protects callers sharing this limiter object. It does not coordinate another limiter instance, another process or an external API."
+          ],
+          "flow": {
+            "kind": "flow",
+            "caption": "One admission decision inside the instance monitor",
+            "steps": [{"label": "Validate key"}, {"label": "Read and validate time"}, {"label": "Compute fixed window"}, {"label": "Load or reset key state"}, {"label": "Accept and increment, or refuse"}]
+          }
+        },
+        {
+          "title": "Trace the last permit",
+          "paragraphs": ["Assume limit 2, a key count of 1 and both callers in the same window. If caller A acquires the monitor first, this order is valid. Caller B could win instead."],
+          "table": {
+            "headers": ["Step", "Decision", "Used count"],
+            "rows": [["0", "One permit remains: 2 − 1 = 1", "1"], ["1", "A accepts and increments while holding the monitor", "2"], ["2", "B reads 2 and refuses", "2"]]
+          }
+        },
+        {
+          "title": "The time adapter needs its own contract",
+          "paragraphs": ["System.nanoTime measures elapsed time from an arbitrary origin; its raw result can be negative and is not a calendar timestamp. Do not assume it already meets this case's nonnegative epoch contract. A production adapter needs a documented elapsed-time origin, range and overflow policy. A supplied deterministic source keeps this exercise precise without claiming wall-clock accuracy."]
+        }
+      ],
+      "task": {
+        "prompt": "Why check backward time before resetting a key's window?",
+        "hint": "A failure must not partly modify the state used by the next valid call.",
+        "answer": "Resetting first could erase permits already spent, even though the backward call is rejected. Validate time before any admission-state change."
+      }
+    },
+    "implement": {
+      "title": "Implement boundaries and prove the limits",
+      "sections": [
+        {
+          "title": "Keep one decision small",
+          "paragraphs": ["Follow FixedWindowLimiter in the download. Validate positive limit and window length at construction. Admission reads the injected time under coordination, computes the window, then makes one count decision. It need not calculate a future boundary by multiplying large values just to compare window identities."],
+          "codeId": "fixed-window",
+          "reference": true
+        },
+        {
+          "title": "Requirement checks",
+          "paragraphs": ["Control time directly; do not wait for a real timer. For a last-permit race, release callers together, collect results with bounded waits and assert exactly one success. Such a test checks a meaningful conflict but does not explore every possible interleaving."],
+          "table": {
+            "headers": ["Requirement test label", "Required behavior"],
+            "rows": [["R1: positive configuration", "Reject zero or negative limit/window"], ["R2: limit / equality", "Exactly the configured count accepts in one key/window"], ["R3: boundary", "Last instant before boundary retains count; exact boundary resets"], ["R4: independent keys", "A's spent permits do not spend B's permits"], ["R5: backward / negative time", "Reject before counter mutation; next valid call sees prior state"], ["R6: simultaneous last permit", "Exactly one caller accepts"], ["R7: adjacent-window burst", "Demonstrate the allowed boundary burst rather than claiming a rolling limit"]]
+          }
+        },
+        {
+          "title": "An exact burst counterexample",
+          "paragraphs": ["Assume a fresh limiter with limit 2 and W = 10 ns. Accept two calls at t = 9 and two at t = 10. The per-window counts are each 2, so all four are legal. Yet the rolling interval [9, 19), length 19 − 9 = 10 ns, contains 2 + 2 = 4 accepted calls. Fixed windows do not enforce at most 2 in every rolling interval of length 10.", "The map keeps keys in memory; it has no bounded-retention promise. Define safe cleanup before using it for unbounded caller identities. The in-memory state also disappears on restart."]
+        }
+      ],
+      "task": {
+        "prompt": "A test asserts at most 2 calls in every rolling 10 ns interval. Should this implementation pass it?",
+        "hint": "Use the calls at t = 9 and t = 10.",
+        "answer": "No. That is a stronger contract than fixed-window admission. Keep the burst as a documented test, or change algorithms and requirements together."
+      }
+    },
+    "defend": {
+      "title": "Choose the policy the product needs",
+      "sections": [
+        {
+          "title": "Alternative: an exact sliding log",
+          "paragraphs": ["A sliding log stores accepted timestamps and discards those outside the current interval. Declare its boundary: at time t, count accepted timestamps strictly greater than t − W and at most t. Assume limit 2, W = 10 and two accepted timestamps at 9. At t = 10 both remain, so a third call is refused. At t = 19, time 9 is exactly the excluded lower boundary, so those entries can expire.", "This directly answers a rolling-window requirement, but needs timestamp storage and cleanup. Implement the changed policy separately, repeat the trace and compare memory needs. A weighted estimate of recent windows is another policy; it is not an exact sliding log."]
+        },
+        {
+          "title": "Contrast token buckets and shared ownership",
+          "paragraphs": ["A token bucket refills permits over time up to a capacity. It can permit a saved-up burst, so its contract names both refill rate and capacity rather than promising the fixed-window rule. The separate assignment supplies its own precise requirements; do not relabel this reference.", "A global quota across multiple servers needs shared admission ownership or explicitly partitioned allowances. Neither a local monitor nor a faster map supplies that agreement. Also decide whether a key represents a user, an account or an address, and validate that identity outside the limiter."]
+        }
+      ],
+      "task": {
+        "prompt": "Change the requirement to an exact rolling limit. Which trace distinguishes the new implementation?",
+        "hint": "Compare the same accepted timestamps across an old window boundary.",
+        "answer": "After two accepts at t = 9 with limit 2 and W = 10, a sliding log refuses at t = 10, while the fixed-window baseline accepts. At t = 19 the declared sliding interval excludes time 9. Test both boundaries."
+      }
+    }
+  },
+  "review": [
+    "Correctness: check and spend one permit atomically for the right key and fixed window.",
+    "Requirements: define positive units, boundary inclusion and backward-time rejection.",
+    "Structure: one limiter owns per-key counters, the time source and observed-time validation.",
+    "Tests: exact boundaries, independent keys, invalid time and the simultaneous last permit.",
+    "Extensibility: execute an exact sliding-log variant with an explicit lower-boundary rule.",
+    "Trade-offs: expose adjacent-window bursts, retained keys and single-process limits.",
+    "Communication: distinguish a fixed-window allowance from a rolling limit or token bucket."
+  ],
+  "sources": [
+    {"label": "Java 21: synchronization and monitors", "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"},
+    {"label": "Java 21: nanoTime origin and elapsed-time use", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#nanoTime()"},
+    {"label": "Java 21: exact integer operations and overflow", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html"}
+  ],
+  "prerequisites": [
+    {"label": "Read concurrency", "to": "/lld/guides/concurrency"},
+    {"label": "Read dependency injection and testability", "to": "/lld/guides/dependency-injection-testability"}
+  ]
+}

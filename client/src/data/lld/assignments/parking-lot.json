@@ -1,0 +1,229 @@
+{
+  "id": "lld-practice-parking-lot",
+  "slug": "parking-lot",
+  "title": "Parking Lot",
+  "version": 1,
+  "contractVersion": 1,
+  "testVersion": 1,
+  "intro": "Extend parking allocation with append-only spot registration, then change tariff behavior and test the last-spot conflict.",
+  "requirements": [
+    "Implement ParkingLot with ordered unique SMALL/LARGE spots. A CAR requires LARGE; a MOTORCYCLE can use either. Enter chooses the first eligible free configured spot.",
+    "Admission returns ACCEPTED with a ticket, ALREADY_PARKED for an active vehicle, or FULL without a ticket. Vehicle and spot IDs are nonblank. Rejected entry must not allocate.",
+    "register appends a new unique spot. Reject every duplicate spot ID, including an attempt to change the size of an occupied spot. No edit or removal operation is required.",
+    "Exit uses an injected Clock and Tariff to create a receipt, then releases the allocation. Unknown ticket returns empty; repeat exit returns its original receipt. A receipt is a quote, not a payment.",
+    "Guided hourly pricing charges at least one hour and rounds any partial hour up. Use integer minor units and detect arithmetic overflow. A clock before entry or failed quote must leave the ticket active. No floors, reservations, persistence or payment integration."
+  ],
+  "invariants": [
+    "No active spot or vehicle belongs to two tickets.",
+    "Failed entry, registration or quote cannot discard an existing allocation.",
+    "Repeating an old exit cannot release a later vehicle from the same spot."
+  ],
+  "examples": {
+    "headers": [
+      "Assumption / action",
+      "Result"
+    ],
+    "rows": [
+      [
+        "Only SMALL S; car A enters",
+        "FULL"
+      ],
+      [
+        "Register LARGE L, then enter car A",
+        "ACCEPTED at L"
+      ],
+      [
+        "Register L again as SMALL",
+        "Reject; A remains at L"
+      ],
+      [
+        "Hourly rate 5000; exit at exactly 3600 seconds",
+        "1 × 5000 = 5000 minor units"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "id": "parking-lot-check-1",
+      "label": "Registration makes new eligible capacity available; duplicate registration preserves active tickets."
+    },
+    {
+      "id": "parking-lot-check-2",
+      "label": "Eligibility, duplicate active vehicle, full state, unknown exit and receipt replay."
+    },
+    {
+      "id": "parking-lot-check-3",
+      "label": "Exact hourly boundary, quote overflow and unchanged active allocation after failure."
+    },
+    {
+      "id": "parking-lot-check-4",
+      "label": "Independent: first-hour tariff boundaries and simultaneous last-spot admission."
+    }
+  ],
+  "forms": {
+    "guided": {
+      "label": "Guided",
+      "change": "Add append-only spot registration to the worked-case allocation behavior.",
+      "requirements": [
+        "Keep configured order: newly registered spots come last.",
+        "Use hourly pricing; no occupied spot may be resized by re-registering its ID."
+      ],
+      "hints": [
+        "Reuse the same owner for registration and allocation.",
+        "Obtain fallible clock and sequence values before publishing a ticket.",
+        "Compute a receipt fully before releasing its spot."
+      ],
+      "defense": [
+        "Why is an occupied-spot update rejected rather than silently replacing the Spot?",
+        "How does receipt replay avoid releasing a new visit?"
+      ]
+    },
+    "independent": {
+      "label": "Independent",
+      "change": "Support first-hour-then-later pricing and defend concurrent admission.",
+      "requirements": [
+        "firstHourThen(first,later) charges first for the minimum first hour and later for each additional started hour. Rates may be zero but cannot be negative.",
+        "Assume first=3000, later=1000. Zero duration and exactly one hour cost 3000; one hour plus 1 ns costs 3000+1000=4000; three hours cost 3000+2×1000=5000.",
+        "Two callers competing for one eligible spot must produce exactly one accepted ticket."
+      ],
+      "hints": [
+        "Keep eligibility independent of tariff calculation.",
+        "Use the same rounded-up hour count for both tariff policies.",
+        "Coordinate a conflict test with a barrier and bounded waits."
+      ],
+      "defense": [
+        "Which policy is frozen for an existing lot?",
+        "Why does a thread-safe map alone not protect the last free spot?"
+      ]
+    }
+  },
+  "downloads": {
+    "guided": {
+      "starter": "/lld/downloads/parking-lot-guided-starter-v1.zip",
+      "reference": "/lld/downloads/parking-lot-guided-reference-v1.zip"
+    },
+    "independent": {
+      "starter": "/lld/downloads/parking-lot-independent-starter-v1.zip",
+      "reference": "/lld/downloads/parking-lot-independent-reference-v1.zip"
+    }
+  },
+  "reference": {
+    "guided": [
+      {
+        "title": "Register without replacing ownership",
+        "paragraphs": [
+          "The reference appends new spots and rejects duplicate identities. Enter and exit coordinate the whole workflow on one lot; saved receipts preserve earlier quotes."
+        ]
+      },
+      {
+        "title": "Read the source: practice-parking-enter",
+        "paragraphs": [
+          "Compare this excerpt with the complete source and tests in this form’s reference download. Trace validation, state changes and rejected operations before changing the implementation."
+        ],
+        "codeId": "practice-parking-enter",
+        "reference": true
+      },
+      {
+        "title": "Read the source: practice-parking-exit",
+        "paragraphs": [
+          "Compare this excerpt with the complete source and tests in this form’s reference download. Trace validation, state changes and rejected operations before changing the implementation."
+        ],
+        "codeId": "practice-parking-exit",
+        "reference": true
+      }
+    ],
+    "independent": [
+      {
+        "title": "Change pricing while preserving allocation",
+        "paragraphs": [
+          "Compare hourly and firstHourThen with exactly the same elapsed durations. Both detect overflow; successful quote construction precedes release. The allocation monitor protects one object, not multiple processes."
+        ]
+      },
+      {
+        "title": "Read the source: practice-parking-enter",
+        "paragraphs": [
+          "Compare this excerpt with the complete source and tests in this form’s reference download. Trace validation, state changes and rejected operations before changing the implementation."
+        ],
+        "codeId": "practice-parking-enter",
+        "reference": true
+      },
+      {
+        "title": "Read the source: practice-parking-exit",
+        "paragraphs": [
+          "Compare this excerpt with the complete source and tests in this form’s reference download. Trace validation, state changes and rejected operations before changing the implementation."
+        ],
+        "codeId": "practice-parking-exit",
+        "reference": true
+      },
+      {
+        "title": "Read the source: parking-tariffs",
+        "paragraphs": [
+          "Compare this excerpt with the complete source and tests in this form’s reference download. Trace validation, state changes and rejected operations before changing the implementation."
+        ],
+        "codeId": "parking-tariffs",
+        "reference": true
+      }
+    ]
+  },
+  "review": [
+    {
+      "criterion": "Correctness",
+      "weight": 25,
+      "prompt": "Show eligible allocation and safe receipt replay after spot reuse."
+    },
+    {
+      "criterion": "Requirements",
+      "weight": 15,
+      "prompt": "Define append order, duplicate registration, tariff units and rounding."
+    },
+    {
+      "criterion": "Structure",
+      "weight": 15,
+      "prompt": "Keep tariff behavior separate from spot ownership."
+    },
+    {
+      "criterion": "Tests",
+      "weight": 20,
+      "prompt": "Show registration, failed quote, boundary and last-spot conflict evidence."
+    },
+    {
+      "criterion": "Extensibility",
+      "weight": 10,
+      "prompt": "Preserve both tariff policies with different executed examples."
+    },
+    {
+      "criterion": "Trade-offs",
+      "weight": 10,
+      "prompt": "Explain scans, one monitor and retained history."
+    },
+    {
+      "criterion": "Communication",
+      "weight": 5,
+      "prompt": "Distinguish an in-memory quote from payment and crash recovery."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Java 21: object monitors and synchronization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "Java 21: exact integer arithmetic and overflow",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html"
+    },
+    {
+      "label": "Java 21: injectable Clock and controlled tests",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Contracts",
+      "to": "/lld/guides/contracts"
+    },
+    {
+      "label": "Concurrency",
+      "to": "/lld/guides/concurrency"
+    }
+  ]
+}

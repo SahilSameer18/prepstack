@@ -124,6 +124,8 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
         assert.ok(validRoadmapUrls.has(chunk.url), `Invalid roadmap url: ${chunk.url}`);
       } else if (chunk.sourceType === 'dsa-guide') {
         assert.ok(chunk.url.startsWith('/dsa/thinking/'));
+      } else if (chunk.sourceType === 'lld') {
+        assert.match(chunk.url, /^\/lld\/(guides|cases)\/[a-z0-9-]+(?:\?stage=understand)?$/);
       } else {
         const url = new URL(chunk.url, 'https://example.com');
         assert.equal(url.pathname, '/behavioral');

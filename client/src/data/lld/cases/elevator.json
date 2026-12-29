@@ -1,0 +1,316 @@
+{
+  "id": "lld-case-elevator",
+  "slug": "elevator",
+  "version": 1,
+  "title": "Elevator",
+  "intro": "Model a single car with explicit steps, ordered stops and door rules, then explain what changes when the dispatch policy changes.",
+  "download": "/lld/downloads/prepstack-lld-cases-v2.zip",
+  "stages": {
+    "understand": {
+      "title": "Understand a small simulator",
+      "sections": [
+        {
+          "title": "One request, then one step",
+          "paragraphs": [
+            "Assume one car starts at floor 0 with its door closed. Floors are whole numbers from 0 through the configured top floor, including both ends. The reference accepts a top floor from 1 through 10,000. A request adds a valid destination. A step advances the software model once; it is not a claim about seconds or physical movement.",
+            "If the door is open, the next step closes it without moving. Otherwise, take the first pending stop: if already there, open the door and remove that stop; if elsewhere, move exactly one floor toward it and open on arrival. If there is no stop and the door is closed, a step leaves the car idle."
+          ]
+        },
+        {
+          "title": "Freeze dispatch and scope",
+          "paragraphs": [
+            "Dispatch means choosing which request to serve next. Use FIFO, first in first out: serve unique pending destinations in their accepted order. A duplicate pending floor does not add another stop or jump ahead. A request for the current floor joins this same queue; if it is first, the next eligible step opens the door.",
+            "Include requests, a floor and door snapshot, and deterministic steps that tests control directly. Exclude passenger capacity, sensors, emergencies, motors, hall-call direction, networks and multiple cars. This is a software state-machine exercise, not safety software for a real elevator."
+          ]
+        },
+        {
+          "title": "Assumed ordinary journey",
+          "paragraphs": [
+            "Assume floors 0 through 3, start at 0, and request floor 2. Each moving step changes the floor by 1, so reaching 2 takes 2 moving steps. Opening on arrival happens within the second step."
+          ],
+          "table": {
+            "headers": [
+              "Action",
+              "Floor",
+              "Door",
+              "Pending stops"
+            ],
+            "rows": [
+              [
+                "Request 2",
+                "0",
+                "closed",
+                "[2]"
+              ],
+              [
+                "Step 1",
+                "1",
+                "closed",
+                "[2]"
+              ],
+              [
+                "Step 2",
+                "2",
+                "open",
+                "[]"
+              ],
+              [
+                "Step 3",
+                "2",
+                "closed",
+                "[]"
+              ],
+              [
+                "Step 4",
+                "2",
+                "closed",
+                "[]"
+              ]
+            ]
+          }
+        }
+      ],
+      "task": {
+        "prompt": "At floor 0 with the door closed and no pending stops, request floor 0. Does the request itself open the door?",
+        "hint": "Only one operation advances the simulator.",
+        "answer": "No. It queues floor 0. The next step opens the door and removes that stop; the following step closes it."
+      }
+    },
+    "model": {
+      "title": "Model state before algorithms",
+      "sections": [
+        {
+          "title": "One owner for related state",
+          "paragraphs": [
+            "Elevator owns floor, door state and ordered pending stops. A snapshot is a read-only view, not a way to edit the queue. Keep the floor range fixed. An invariant is a rule that must always hold: the floor stays within range and an open-door step never moves the car."
+          ],
+          "diagram": {
+            "nodes": [
+              {
+                "name": "Elevator",
+                "members": [
+                  "fixed top floor",
+                  "current floor",
+                  "door open / closed",
+                  "ordered unique pending stops",
+                  "request, step and snapshot behavior"
+                ]
+              },
+              {
+                "name": "Pending stop",
+                "members": [
+                  "valid floor number",
+                  "position in FIFO order"
+                ]
+              },
+              {
+                "name": "Snapshot",
+                "members": [
+                  "observed floor",
+                  "observed door",
+                  "copied pending order"
+                ]
+              }
+            ],
+            "relationships": [
+              "One Elevator owns the pending destinations and coordinates every state change.",
+              "A pending destination occurs at most once until served; a later new request may add it again.",
+              "A snapshot describes state without sharing a mutable pending collection with its caller."
+            ]
+          }
+        },
+        {
+          "title": "Door rule before movement",
+          "paragraphs": [
+            "Guard means a condition checked before an action. The open-door guard comes first: close and return. Only a closed-door step considers the queue. Compute the direction from the current floor and queue head; retaining an old direction can send the car away from its next stop."
+          ],
+          "flow": {
+            "kind": "flow",
+            "caption": "Decision order for one explicit step",
+            "steps": [
+              {
+                "label": "Door open? Close only"
+              },
+              {
+                "label": "No stops? Stay idle"
+              },
+              {
+                "label": "At first stop? Open"
+              },
+              {
+                "label": "Otherwise move one floor"
+              },
+              {
+                "label": "Arrival? Remove stop and open"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Trace a direction change",
+          "paragraphs": [
+            "Assume a fresh car at 0 and requests 2, then 1, then 2 again. The duplicate leaves [2, 1]. FIFO does not stop at 1 on the outward journey, because 2 was accepted first."
+          ],
+          "table": {
+            "headers": [
+              "Step",
+              "Result",
+              "Pending stops"
+            ],
+            "rows": [
+              [
+                "1",
+                "Floor 1, closed",
+                "[2, 1]"
+              ],
+              [
+                "2",
+                "Floor 2, open",
+                "[1]"
+              ],
+              [
+                "3",
+                "Floor 2, closed",
+                "[1]"
+              ],
+              [
+                "4",
+                "Floor 1, open",
+                "[]"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Concurrency has a narrow boundary",
+          "paragraphs": [
+            "Keep each request, step and snapshot coordinated on the same object monitor, the Java lock protecting that car's state. Two simultaneous requests have an accepted order determined by that coordination; arrival at the application is not a fair-queue guarantee. Multiple callers must not partly update the queue or observe a floor from one step with a door from another."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Can the car move during the step immediately after reaching a stop?",
+        "hint": "Arrival opened the door.",
+        "answer": "No. The next step closes the door at that floor. A later step may move toward another queued stop."
+      }
+    },
+    "implement": {
+      "title": "Implement explicit transitions",
+      "sections": [
+        {
+          "title": "Keep the transition visible",
+          "paragraphs": [
+            "Follow Elevator in the download. Validate requested floors before mutating the queue. The step excerpt makes the door guard and queue-head policy explicit. There is no hidden timer: tests call steps and compare snapshots."
+          ],
+          "codeId": "elevator-step",
+          "reference": true
+        },
+        {
+          "title": "Requirement checks",
+          "table": {
+            "headers": [
+              "Requirement test label",
+              "Required behavior"
+            ],
+            "rows": [
+              [
+                "E1: normal route",
+                "The 0-to-2 trace matches floor, door and queue at each step"
+              ],
+              [
+                "E2: current floor",
+                "Queue head at the current floor opens on the next eligible step"
+              ],
+              [
+                "E3: duplicate",
+                "A repeated pending floor keeps its original position and appears once"
+              ],
+              [
+                "E4: invalid range",
+                "Reject an out-of-range request without changing state"
+              ],
+              [
+                "E5: door guard",
+                "An open-door step closes only; no simultaneous movement"
+              ],
+              [
+                "E6: reverse / idle",
+                "Serve 2 then 1 in that order; idle steps remain stable"
+              ],
+              [
+                "E7: new visit / snapshot",
+                "Served floor may be requested again; snapshots cannot edit pending stops"
+              ]
+            ]
+          },
+          "paragraphs": []
+        },
+        {
+          "title": "What FIFO fairness actually means",
+          "paragraphs": [
+            "For a finite accepted queue, continued steps reach every queued stop: each target is within a finite floor range, and later requests append rather than overtake. This is fairness for accepted pending stops, not a wait-time promise for passengers or threads. There is no real-time guarantee, and an application that stops calling step stops making progress.",
+            "The simulator retains only pending destinations, not individual passenger requests. Combining duplicates is a deliberate policy, not proof that every passenger's needs have been tracked."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "How would you test an invalid request while the door is open?",
+        "hint": "Compare the full snapshot before and after the rejection.",
+        "answer": "Open at a valid stop, save its snapshot, request a floor outside the range and assert rejection. Check floor, door and pending order are unchanged, then step and verify the door closes normally."
+      }
+    },
+    "defend": {
+      "title": "Change dispatch deliberately",
+      "sections": [
+        {
+          "title": "Alternative: nearest pending stop",
+          "paragraphs": [
+            "A nearest-stop policy chooses the pending floor with the smallest distance; equal distances retain accepted request order. The download includes this nearest-first alternative to the FIFO baseline. Assume start 0 and queued requests [3, 1]. FIFO first travels 0 → 3, distance 3, then 3 → 1, distance 2: total 5 moving steps. Nearest-first travels 0 → 1, distance 1, then 1 → 3, distance 2: total 3 moving steps. Door-close steps are additional and excluded from these distances.",
+            "Run both configured policies on this trace. This one trace does not prove nearest-first is always best. Repeated nearby arrivals can keep a distant request waiting. As a changed task, define an age-based priority for waiting requests, keep door guards unchanged and add a starvation trace, meaning a request can keep losing service to others."
+          ]
+        },
+        {
+          "title": "Changed task: tick source or multiple cars",
+          "paragraphs": [
+            "A scheduler may call step repeatedly, but delayed execution is not physical timing. Java's ScheduledThreadPoolExecutor does not guarantee an enabled task starts at an exact real-time instant. Keep transition tests independent of wall time.",
+            "For multiple cars, introduce a dispatcher that assigns each request to a car and define reassignment and duplicate ownership. Merely storing several Elevator objects does not define which one serves a hall call. Keep hardware safety and network recovery outside this baseline."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "With requests [3, 1] at floor 0, which baseline assertion must change for nearest-first?",
+        "hint": "Change policy expectations while preserving movement and door invariants.",
+        "answer": "The first serviced stop becomes 1 instead of 3. Test the new order and tie-break rule while retaining range checks, one-floor movement and the close-before-move guard."
+      }
+    }
+  },
+  "review": [
+    "Correctness: every step follows the door guard, floor bounds and FIFO queue head.",
+    "Requirements: define explicit steps, duplicates, current-floor requests and idle behavior.",
+    "Structure: one car owns coordinated state; snapshots expose no mutable queue.",
+    "Tests: compare complete traces for arrival, closing, reversal, invalid requests and repeat visits.",
+    "Extensibility: change dispatch with a tie-break rule and preserved movement invariants.",
+    "Trade-offs: explain FIFO ordering, travel distance and the limited fairness guarantee.",
+    "Communication: separate deterministic software behavior from real-time and physical safety claims."
+  ],
+  "sources": [
+    {
+      "label": "Java 21: monitors and synchronized object state",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "Java 21: scheduled execution has no real-time start guarantee",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ScheduledThreadPoolExecutor.html"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Read state machines",
+      "to": "/lld/guides/state-machines"
+    },
+    {
+      "label": "Read contracts",
+      "to": "/lld/guides/contracts"
+    }
+  ]
+}

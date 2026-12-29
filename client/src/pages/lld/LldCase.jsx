@@ -69,6 +69,26 @@ function CaseReader({ item }) {
           {stage.sections.map((section) => (
             <LldSection key={section.title} section={section} />
           ))}
+          {item.slug === 'parking-lot' && ['implement', 'defend'].includes(stageId) && (
+            <div>
+              <LldSection section={{
+                title: 'A separate tariff alternative',
+                reference: true,
+                paragraphs: [
+                  'The original case and its download keep their existing pricing rule. This separate supplement compares two quote strategies: hourly(rate), and firstHourThen(first, later). A tariff quotes a fee; it does not collect a payment.',
+                  'Both strategies charge at least one hour and round any partial hour upward, including a fraction of a second. If roundedHours is that billable duration, hourly charges roundedHours × rate. The alternative charges first + (roundedHours − 1) × later. Negative rates and elapsed time are rejected.',
+                  'Use exact arithmetic and check overflow before changing the active ticket or freeing its spot. The active-ticket and saved-receipt rules still apply. In your defense, explain why quoting is separate from allocation, and show tests at the exact hour, just after it, on invalid input and on overflow.',
+                ],
+                ...(stageId === 'implement' ? { codeId: 'parking-tariffs' } : {}),
+              }} />
+              <p className="lld-small">
+                <a className="lld-inline-link" href="/lld/downloads/prepstack-lld-cases-v2.zip" download>
+                  Download the separate tariff example and tests (.zip)
+                </a>
+                {' '}· this supplement does not replace the original case download below.
+              </p>
+            </div>
+          )}
         </div>
 
         {stageId === 'defend' && (

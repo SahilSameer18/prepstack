@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import foundationSnippets from '../../data/lld/snippets.json' with { type: 'json' };
 import designSnippets from '../../data/lld/designSnippets.json' with { type: 'json' };
+import completionSnippets from '../../data/lld/completionSnippets.json' with { type: 'json' };
 
-const snippets = { ...foundationSnippets, ...designSnippets };
+const snippets = { ...foundationSnippets, ...designSnippets, ...completionSnippets };
 
 export default function LldCode({ id }) {
   const [message, setMessage] = useState('');
   const snippet = snippets[id];
-  if (!snippet) return <p>Example unavailable. Use the downloadable foundation project.</p>;
+  if (!snippet) return <p>Example unavailable. Use this page’s downloadable project.</p>;
 
   async function copy() {
     try {

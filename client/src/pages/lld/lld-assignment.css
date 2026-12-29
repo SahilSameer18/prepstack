@@ -1,0 +1,119 @@
+/* Keep the existing cream/dark editorial tokens and global motion. */
+.lld-assignment-forms {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.lld-assignment-forms a {
+  padding: 14px 2px;
+  border-bottom: 3px solid transparent;
+}
+.lld-assignment-forms a[aria-current] {
+  border-color: var(--brand);
+  color: var(--brand);
+  font-weight: 650;
+}
+.lld-assignment-exposure {
+  padding: 16px 20px;
+  border-left: 3px solid var(--brand);
+  background: var(--inset);
+  font-size: 0.85rem;
+}
+.lld-assignment-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 72px);
+  margin: 38px 0;
+}
+.lld-assignment-contract > * + * {
+  margin-top: 38px;
+}
+.lld-assignment-setup {
+  position: sticky;
+  top: 100px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: var(--inset);
+  border-radius: 6px;
+}
+.lld-assignment-setup ol {
+  padding-left: 22px;
+  margin-bottom: 24px;
+}
+.lld-assignment-setup li + li {
+  margin-top: 10px;
+}
+.lld-assignment-expanded {
+  padding: clamp(24px, 4vw, 48px) 0;
+  border-block: 1px solid var(--line);
+  margin-block: 32px;
+}
+.lld-assignment-expanded > .lld-prose-section {
+  margin-block: 32px;
+}
+.lld-assignment-expanded > h2 {
+  scroll-margin-top: 110px;
+}
+.lld-assignment-rubric > section {
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+}
+.lld-assignment-rubric h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-weight: 600;
+}
+.lld-assignment-rubric h3 span {
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.lld-reference-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  margin: auto;
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--canvas);
+  color: var(--fg);
+}
+.lld-reference-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+.lld-assignment :is(a, button, summary, [tabindex]):focus-visible,
+.lld-reference-dialog :is(button, a):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+}
+.lld-assignment :is(p, li, a, code) {
+  overflow-wrap: anywhere;
+}
+.lld-assignment .lld-code pre code {
+  overflow-wrap: normal;
+}
+#lld-mandatory-tests {
+  scroll-margin-top: 110px;
+}
+.lld-assignment-command {
+  max-width: 100%;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+}
+@media (max-width: 760px) {
+  .lld-assignment-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lld-assignment-setup {
+    position: static;
+    grid-row: 1;
+  }
+  .lld-assignment-forms {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+}

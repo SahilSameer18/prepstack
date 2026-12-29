@@ -1,0 +1,158 @@
+{
+  "id": "lld-case-logging",
+  "slug": "logging",
+  "version": 1,
+  "title": "Logging",
+  "intro": "Route one event to the right local destinations, keep delivery order clear and report failures without hiding successful writes.",
+  "download": "/lld/downloads/prepstack-lld-cases-v2.zip",
+  "stages": {
+    "understand": {
+      "title": "Understand one log event",
+      "sections": [
+        {
+          "title": "Start with the normal path",
+          "paragraphs": [
+            "An application records an event with a level and message. A level says how serious the event is. A formatter turns the event into text. A sink is a destination that accepts that text, such as a local file or a test list. Each sink has its own minimum level, called its threshold.",
+            "Build LogPipeline as one synchronous object: the caller waits while eligible sinks are called. Keep configuration fixed after construction. Include filtering, formatting, writing, flushing and closing. Exclude network delivery, file rotation, background workers and durable retry. This exercise is an original local design, not an implementation of a particular logging framework."
+          ]
+        },
+        {
+          "title": "Make filtering and results precise",
+          "paragraphs": [
+            "Use the reference level order. An event at a sink's threshold qualifies, as does a more serious event. Lower-level events do not reach that sink. A fully filtered event should not need formatting or writing. A qualifying event is formatted once and its text is offered to eligible sinks in configured order.",
+            "An ordinary sink failure must not stop attempts to later eligible sinks. Return a list of failures to the caller after those attempts; an empty list means none of the attempted writes reported failure. This is partial delivery: a reported failure does not undo a write that already succeeded. A clock or formatter failure happens before any sink write. Reject logging after closure, including an otherwise filtered event."
+          ]
+        },
+        {
+          "title": "Assumed routing example",
+          "paragraphs": ["Assume DEBUG is below INFO, which is below ERROR. Configure sink A at INFO and sink B at ERROR, in that order. The table counts attempted writes, not durable storage acknowledgements."],
+          "table": {
+            "headers": ["Event", "Formatter calls", "Attempted writes"],
+            "rows": [["DEBUG: details", "0", "0"], ["INFO: started", "1", "1: A"], ["ERROR: failed", "1", "2: A then B"]]
+          }
+        }
+      ],
+      "task": {
+        "prompt": "A sink accepts INFO and above. Should an INFO event be dropped?",
+        "hint": "Check equality at the boundary, not only levels on either side.",
+        "answer": "No. Threshold equality qualifies. Test INFO itself as well as a lower and higher level."
+      }
+    },
+    "model": {
+      "title": "Model routing and ownership",
+      "sections": [
+        {
+          "title": "Keep responsibilities small",
+          "paragraphs": ["LogPipeline owns the fixed ordered configuration and lifecycle. Its formatter owns representation. Each sink owns its destination and resource behavior. A binding connects a sink to its threshold. This avoids making every destination understand routing."],
+          "diagram": {
+            "nodes": [
+              {"name": "LogPipeline", "members": ["fixed ordered configuration", "formatter", "open / closed lifecycle", "serialized log, flush and close operations"]},
+              {"name": "Sink binding", "members": ["minimum level", "one destination"]},
+              {"name": "Formatter", "members": ["event to text"]},
+              {"name": "Sink", "members": ["write text", "flush output", "close resource"]}
+            ],
+            "relationships": ["LogPipeline uses one formatter and an ordered set of sink bindings.", "Each binding associates a threshold with a sink; sinks perform output, not admission policy.", "The pipeline owns lifecycle calls for its configured sinks; callers must not independently close them during use."]
+          }
+        },
+        {
+          "title": "One ordering boundary",
+          "paragraphs": [
+            "A monitor is the lock attached to a Java object. The pipeline uses one monitor to serialize its operations: only one caller runs that protected workflow at a time. For one event, eligible sinks see configured order. With competing callers, whichever acquires the monitor first runs first; call-start time is not a promised order.",
+            "The lock covers sink calls, so a blocking sink holds up other log, flush and close callers. This is backpressure: slow output makes the producer wait. It buys a simple ordering contract, not low latency or fairness between waiting threads."
+          ],
+          "flow": {
+            "kind": "flow",
+            "caption": "One synchronous logging operation inside the pipeline monitor",
+            "steps": [{"label": "Reject if closed"}, {"label": "Select eligible sinks"}, {"label": "Format once if needed"}, {"label": "Attempt sinks in order"}, {"label": "Report collected failures"}]
+          }
+        },
+        {
+          "title": "Trace a partial failure",
+          "paragraphs": ["Assume the ERROR event from the earlier table, with A throwing an ordinary output exception. Neither the lock nor the collected result makes the two writes a transaction."],
+          "table": {
+            "headers": ["Step", "Action", "Known outcome"],
+            "rows": [["1", "Format once", "One text value"], ["2", "Attempt A", "A fails; save its error"], ["3", "Attempt B", "B succeeds"], ["4", "Report failure", "Caller learns delivery was incomplete"]]
+          }
+        }
+      ],
+      "task": {
+        "prompt": "Why is retrying the whole event after A fails risky?",
+        "hint": "The later sink may already have accepted it.",
+        "answer": "B can receive the event twice. Decide whether duplicates are acceptable or add explicit event identities and destination-specific retry tracking. The baseline does not promise exactly-once delivery."
+      }
+    },
+    "implement": {
+      "title": "Implement and test the contract",
+      "sections": [
+        {
+          "title": "Filter before formatting",
+          "paragraphs": ["Follow LogPipeline in the download. Target IDs must be nonblank and unique; level, sink, formatter and clock are required. Log level and message cannot be null. Retain an immutable configuration snapshot so changing the caller's list cannot reroute later events. The source-bound excerpt shows admission, formatting and isolated sink attempts."],
+          "codeId": "logger-log",
+          "reference": true
+        },
+        {
+          "title": "Flush and close have observable outcomes",
+          "paragraphs": [
+            "Flush asks destinations to flush pending output; it does not make a generic promise that bytes survive a power failure. Attempt all configured sinks even if one ordinary sink call fails, then report the collected failures. The pipeline does not retain an event queue of its own.",
+            "Close is terminal. Flush and close each configured target, including later targets after an earlier failure. A failed flush must not skip that target's close. Each target receives one close attempt; repeating close adds no flush or close calls. Give distinct owned destinations to targets rather than sharing one resource under several IDs. Read closeFailures after closing to inspect the saved failures; close itself returns no result. Later log and flush calls are rejected even when some resource cleanup failed. The reference collects RuntimeException failures, ordinary unchecked exceptions, rather than promising recovery from every possible Java error."
+          ]
+        },
+        {
+          "title": "Requirement checks with observable fakes",
+          "paragraphs": ["Use test sinks that record calls and can throw controlled exceptions. A fake sink is a small replacement used to observe behavior. Coordinate concurrent callers with barriers or latches and bounded waits, rather than guessing timing with sleep."],
+          "table": {
+            "headers": ["Requirement test label", "Required observation"],
+            "rows": [["L1: level boundary", "Below threshold skipped; equality and higher levels delivered"], ["L2: no eligible sink", "No formatter or sink write"], ["L3: format / sink failure", "Formatter failure writes nothing; failed sink does not hide later outcomes"], ["L4: flush / close errors", "Later destinations still attempted; errors are reported"], ["L5: lifecycle", "Close once; repeated close harmless; log after close rejected"], ["L6: caller overlap", "No protected operations overlap; event sink order retained"], ["L7: configuration ownership", "Editing the caller's original list cannot reroute an event"]]
+          }
+        },
+        {
+          "title": "Keep failure claims bounded",
+          "paragraphs": ["The contract handles ordinary reported failures, not process death or recovery from arbitrary fatal VM errors. Writing to a sink may block indefinitely unless that sink provides a bound. A single monitor coordinates one pipeline instance; it does not order every logger in an application or multiple processes."]
+        }
+      ],
+      "task": {
+        "prompt": "Write a test for a close failure in the first sink.",
+        "hint": "Check the next sink, then retry close and attempt logging.",
+        "answer": "Make A throw on close, verify B was still closed, verify a second close adds no close calls and verify a later log is rejected. Inspect the reported failure instead of ignoring it."
+      }
+    },
+    "defend": {
+      "title": "Change and defend delivery policy",
+      "sections": [
+        {
+          "title": "Try another valid routing configuration",
+          "paragraphs": ["Run the same input with A at ERROR and B at INFO. The INFO event now reaches only B; ERROR still reaches A then B. This changes admission without changing the formatter or sink implementations. Explain why copying configuration is enough for this fixed-policy baseline before adding a runtime configuration service."]
+        },
+        {
+          "title": "Changed task: bounded asynchronous output",
+          "paragraphs": [
+            "Asynchronous means the producer can return before output completes. Sketch a bounded queue, which stores at most a configured number of pending events. Choose what a full queue does: block, reject or deliberately drop under a stated rule. Explain which events preserve order and how failures reach the caller or an observer.",
+            "ExecutorService offers lifecycle tools, but choosing an executor alone does not define queue capacity, delivery or shutdown semantics. Decide whether shutdown drains accepted events or cancels them, and what a timeout means. This is an extension to implement and test separately; the synchronous reference does not supply it."
+          ]
+        }
+      ],
+      "task": {
+        "prompt": "Assume queue capacity 2, no worker progress and three new events. What happens to the third?",
+        "hint": "There is no universally correct queue-full policy.",
+        "answer": "Under reject-on-full, two events are accepted and the third is rejected. Under block-on-full, its caller waits. State the chosen policy and test the exact boundary; never claim all three were delivered."
+      }
+    }
+  },
+  "review": [
+    "Correctness: threshold equality, configured sink order and failure isolation match the contract.",
+    "Requirements: distinguish attempted writes, successful writes, flush and durable delivery.",
+    "Structure: fixed routing, formatting and destination ownership have separate responsibilities.",
+    "Tests: observe filtered work, partial failure, overlapping calls and terminal close behavior.",
+    "Extensibility: change thresholds without changing sinks; specify a bounded async variant before coding it.",
+    "Trade-offs: explain blocking output, one monitor and duplicate risk after partial delivery.",
+    "Communication: describe normal routing first and qualify local ordering and recovery claims."
+  ],
+  "sources": [
+    {"label": "Java 21: object monitors and synchronization", "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"},
+    {"label": "Java 21: executor shutdown and task lifecycle, for the asynchronous extension", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html"}
+  ],
+  "prerequisites": [
+    {"label": "Read contracts", "to": "/lld/guides/contracts"},
+    {"label": "Read concurrency", "to": "/lld/guides/concurrency"}
+  ]
+}

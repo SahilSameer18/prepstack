@@ -5,6 +5,8 @@ node_modules/
 dist/
 .tmp/
 docs/content/lld/java-design-v1/target/
+docs/content/lld/java-complete-v1/target/
+docs/content/checks/__pycache__/
 
 # Secrets: real env files are never committed (the .example templates stay tracked)
 .env

@@ -7,6 +7,7 @@ const careerTeaching = require('../../shared/content/careerTeaching.json');
 const careerById = new Map(careerTeaching.questions.map((item) => [item.id, item]));
 const { findTopicIdentity } = require('../learning/topicIdentity');
 const dsaPreview = require('../../shared/content/dsaThinkingPreview.json');
+const lldTeaching = require('../../shared/content/lldTeaching.json');
 
 const CHUNKER_VERSION = 'v2';
 // Static literal requires so server/test/architecture.test.js can verify module boundaries.
@@ -158,6 +159,7 @@ function buildChunks({
   embeddingModel = process.env.EMBEDDING_MODEL || 'gemini-embedding-001',
   embeddingDims = Number(process.env.EMBEDDING_DIMS) || 768,
   includeDsaThinking = true,
+  includeLld = true,
 } = {}) {
   const opts = { embeddingModel, embeddingDims };
   const chunks = [];
@@ -201,6 +203,15 @@ function buildChunks({
           ...opts,
         }),
       );
+
+  if (includeLld) {
+    for (const unit of lldTeaching.units) {
+      chunks.push(makeChunk({
+        chunkId: `lld:${unit.id}`, sourceType: 'lld', subject: 'lld',
+        sectionId: unit.id, title: unit.title, url: unit.url, text: unit.text, ...opts,
+      }));
+    }
+  }
 
   return chunks;
 }

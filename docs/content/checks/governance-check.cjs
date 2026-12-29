@@ -27,6 +27,14 @@ if (register.lldDesignImplementation) {
   exists(batch.sources);
   for (const file of batch.checks) exists(file.split('#')[0]);
   for (const [file, expected] of Object.entries(batch.contentSha256)) {
+    // The original batch's catalogue fingerprint is historical. Its current
+    // replacement is verified by the completion inventory below; old prose and
+    // immutable archives still have to match their original evidence.
+    if (file === 'client/src/data/lld/catalog.json' && register.lldCompletion) {
+      const original = JSON.parse(read('docs/content/checks/lld-design-output.json'));
+      assert.equal(expected, original.contentSha256[file]);
+      continue;
+    }
     assert.equal(hash(read(file).toString('utf8').replace(/\r\n/g, '\n')), expected, `Stale LLD content evidence: ${file}`);
   }
   const assets = JSON.parse(read('docs/content/checks/lld-design-output.json'));
@@ -37,6 +45,28 @@ if (register.lldDesignImplementation) {
   assert.equal(executed.baseline.failures + executed.baseline.errors + executed.baseline.skipped, 0);
   assert.equal(executed.mutations.length, 6);
   assert.ok(executed.mutations.every(item => item.killed && item.assertionFailures > 0));
+}
+if (register.lldCompletion) {
+  const batch = register.lldCompletion;
+  assert.equal(batch.phase, '6.4–6.7');
+  assert.equal(batch.independentReview, 'pending');
+  assert.equal(batch.learnerValidation, 'pending');
+  batch.checks.forEach(file => exists(file.split('#')[0]));
+  exists(batch.sources);
+  const assets = JSON.parse(read('docs/content/checks/lld-complete-output.json'));
+  assert.deepEqual([assets.guides, assets.cases, assets.assignments], [12, 8, 10]);
+  for (const [file, expected] of Object.entries(assets.files)) {
+    assert.equal(hash(read(file)), expected, `Stale completion asset: ${file}`);
+  }
+  const execution = JSON.parse(read('docs/content/checks/lld-complete-java-output.json'));
+  assert.equal(execution.exports.length, 41);
+  assert.ok(execution.exports.every(item => item.verified));
+  for (const item of execution.exports) {
+    assert.equal(hash(read(`client/public/lld/downloads/${item.archive}`)), item.sha256);
+  }
+  const mutations = JSON.parse(read('docs/content/checks/lld-complete-mutations-output.json'));
+  assert.equal(mutations.mutations.length, 24);
+  assert.ok(mutations.mutations.every(item => item.killed && item.assertionFailures > 0));
 }
 // Development guides are tracked separately from the released Notes inventory.
 // A source edit invalidates the recorded self-check; it never grants release.

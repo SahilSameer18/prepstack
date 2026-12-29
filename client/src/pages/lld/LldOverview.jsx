@@ -1,9 +1,13 @@
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Cube, TreeStructure } from '@phosphor-icons/react';
 import Reveal from '../../components/ui/Reveal';
 import ParkingTrace from './ParkingTrace';
 
+const AskPrepStack = lazy(() => import('../../components/notes/AskPrepStack'));
+
 export default function LldOverview() {
+  const [askOpened, setAskOpened] = useState(false);
   return (
     <>
       <Reveal onLoad className="lld-hero">
@@ -56,14 +60,14 @@ export default function LldOverview() {
             'Design',
             'Work from requirements towards a model you can defend.',
             '/lld/cases',
-            'Four worked cases · start with Tic-Tac-Toe',
+            'Eight worked cases · start with Tic-Tac-Toe',
           ],
           [
             '03',
             'Build',
             'Implement a contract locally, then test its edge cases.',
             '/lld/practice',
-            'Assignment curriculum · coming soon',
+            'Ten assignments · starter, tests and separate reference',
           ],
         ].map(([number, title, text, to, detail]) => (
           <div key={number}>
@@ -119,9 +123,20 @@ export default function LldOverview() {
           ))}
         </div>
       </section>
+      <details className="lld-depth" onToggle={(event) => {
+        if (event.currentTarget.open) setAskOpened(true);
+      }}>
+        <summary>Ask about LLD concepts (optional)</summary>
+        <p>Ask a general design question. Your local notes are not attached. Answers explain public material; they do not grade your implementation.</p>
+        {askOpened && (
+          <Suspense fallback={<p role="status">Loading Ask PrepStack…</p>}>
+            <AskPrepStack subject="lld" heading="Ask about low-level design" />
+          </Suspense>
+        )}
+      </details>
       <p className="lld-small lld-release-note">
-        Read without an account. Twelve guides and four worked cases are available now.
-        More cases and machine-coding assignments will follow; they are not required to start.
+        Read without an account. Twelve guides, eight worked cases and ten local Java assignments
+        are available. Reading, practice and self-review do not imply a verified skill level.
       </p>
     </>
   );

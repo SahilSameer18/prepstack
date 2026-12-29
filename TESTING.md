@@ -1,3 +1,31 @@
+## Phase 6.4 through 6.7 LLD completion — 29 December 2026
+
+Local implementation: 12 guides / 8 cases / 10 assignments / 20 forms. No new backend, account writes, automatic planner changes, live seed or provider calls.
+
+| Check | Actual result |
+|---|---|
+| `python docs/content/checks/lld-complete.py` | 41 deterministic ZIPs and exact source excerpts; current content/source/asset inventory in [output](docs/content/checks/lld-complete-output.json). Original foundation and design v1 source/downloads preserved. |
+| `lld-complete-java.py --java-home … --maven … --repository …` | Actual extracted ZIPs, native Windows Java 21 and offline Maven: 20 starters compile with expected TODO test failures; 20 task references plus the case reference pass their supplied tests. [All 41 outcomes and hashes](docs/content/checks/lld-complete-java-output.json). The new authoring project has 53 test methods; exported forms reuse/subset those methods rather than represent independent test inventions. |
+| `lld-complete-mutations.py --java-home … --maven … --repository …` | [24 selected requirement → test → broken-behavior checks](docs/content/checks/lld-complete-mutations-output.json), all caught by assertions. Compilation errors do not count as killed behavior. This is not an exhaustive mutation score. |
+| Focused Vitest | 32 tests / 7 files: LLD content/context/drafts, SEO/public exclusions, shared destinations and roadmap links. |
+| Affected Node tests | 47 tests: LLD/DSA/Career Knowledge preservation, chunking/retrieval/Ask contracts and module architecture. Provider/database behavior uses local fixtures; no live embedding or Atlas call. |
+| Browser | Ten existing/new journeys: initial eight pass plus two corrected-flow reruns pass. All eight cases/four stages at 320/768/1440; ten task routes at 390/768/1440; themes, form drafts, denied storage/clipboard, reference reveal/cancel/Escape/Back/reset/focus and no personal writes. Three expanded independent references additionally checked at 320px. Desktop/mobile captures visually inspected; not a physical-device or screen-reader certification. |
+| Production | `npm run lint`; `npx vite build --configLoader runner`; `node scripts/prerender.mjs`; `node scripts/seo-check.mjs`. 287 pages / 170 indexable / zero SEO warnings. Existing large-bundle warning remains; no new dependency. |
+| Knowledge/governance | 118 allowlisted LLD explanation chunks, 984 local total. Previous 866 IDs/content hashes preserved. Hints, answers, assignments, solutions/source and drafts excluded. Original DSA export fingerprint verified, not blindly refreshed. Historical v1 inventory remains historical; current 12/8/10 assets have separate evidence. No live ingestion performed. |
+
+The first pass found and corrected an Elevator section missing its renderer-required paragraphs, dialog focus wrapping, and a Parking starter's missing private validation helper. A recursive mutation fixture was bounded so failure is an assertion rather than stack exhaustion. Transient cached-JAR/compiler-resource failures were rerun serially; they were not counted as passing. Only changed/failed exports and affected browser flows were repeated after correction.
+
+Reproduce with existing tools; no runtime installation is required by the scripts:
+
+```powershell
+python docs/content/checks/lld-complete.py
+python docs/content/checks/lld-complete-java.py --java-home .tmp/tools/java21/jdk-21.0.13.1+2 --maven .tmp/tools/apache-maven-3.9.9/bin/mvn.cmd --repository .tmp/tools/maven-repository
+python docs/content/checks/lld-complete-mutations.py --java-home .tmp/tools/java21/jdk-21.0.13.1+2 --maven .tmp/tools/apache-maven-3.9.9/bin/mvn.cmd --repository .tmp/tools/maven-repository
+node docs/content/checks/governance-check.cjs
+```
+
+Author source/content self-review is complete. Independent human review, real learner/device/other-OS validation, owner deployment and target/free-tier-checked live Knowledge ingestion remain pending and distinct. Passing local tests is not proof of worldwide-best quality or interview outcomes. The reference scope is one-process teaching software, not durable production infrastructure.
+
 ## Remaining Phase 6 planning — 29 December 2026
 
 Documentation-only plan for 6.4–6.7, reconciled with the supplied V3, current 12/8/10 catalogue identities, existing readers/downloads and previous evidence. It explicitly tracks the missing executable alternate Parking Lot tariff, ten distinct assignment contracts, source-bound starter/reference assets, UI/form/privacy boundaries and Knowledge integration. Counts, local links/anchors and diff scope checked. The owner requested a stale DSA export-hash recovery item: it is included before 6.7; executing `node docs/content/checks/governance-check.cjs` currently passes (5 batches / 66 sections / 467 topics / 2,198 claims / one existing independent-review correction). No source/export/hash change was needed. No client/server suites, lint/build, Java execution, seed or embedding run: no application code/content changed. Future test/implementation statements in the plan are requirements, not completed evidence.

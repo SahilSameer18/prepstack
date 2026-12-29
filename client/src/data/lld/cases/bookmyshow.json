@@ -1,0 +1,166 @@
+{
+  "id": "lld-case-bookmyshow",
+  "slug": "bookmyshow",
+  "version": 1,
+  "title": "BookMyShow",
+  "intro": "Hold a whole set of seats for one show, confirm before the deadline and make retries and expiry safe under competing buyers.",
+  "download": "/lld/downloads/prepstack-lld-cases-v2.zip",
+  "stages": {
+    "understand": {
+      "title": "Understand a temporary seat hold",
+      "sections": [
+        {
+          "title": "Start with one buyer and one show",
+          "paragraphs": [
+            "A hold temporarily reserves a requested set of seats. Its TTL, time to live, is the positive duration for which the buyer may confirm. Before the deadline, confirmation makes the reservation final in this model. Releasing an active hold returns its seats. At or after its deadline, an unconfirmed hold expires.",
+            "Build SeatBookings for configured shows and show-specific seats. Seat A1 in show S1 is different inventory from seat A1 in show S2. Hold all requested seats or none: never reserve half of a buyer's requested set. Include hold IDs, replay, confirmation, release and explicit expiry cleanup. Exclude payments, prices, login, databases and cross-process booking. This is an original exercise using a familiar booking scenario, not a claim about BookMyShow's internal design."
+          ]
+        },
+        {
+          "title": "Identity, rejection and expiry are separate rules",
+          "paragraphs": [
+            "A successful hold records its ID and original request payload, meaning its show, requested seats and duration. Retrying the same ID with the same payload returns the saved hold with its current state and original deadline. It does not restore HELD or refresh the deadline. Reusing that ID with a different payload is a conflict, even after the old hold expires. A replay is not permission to allocate those seats again.",
+            "Confirm and release return a State enum, a named set of possible states, rather than one ambiguous true or false. Missing holds and invalid IDs are rejected. Terminal states are CONFIRMED, RELEASED and EXPIRED; terminal means the state cannot return to HELD. Repeating the matching terminal operation returns its state; EXPIRED stays EXPIRED for either operation. Conflicting transitions, such as releasing CONFIRMED or confirming RELEASED, are rejected without returning seats."
+          ]
+        },
+        {
+          "title": "Assumed normal trace",
+          "paragraphs": ["Assume show S1 has seats A1, A2 and A3. At t = 0 seconds, H1 holds {A1, A2} for 10 seconds, so its deadline is 0 + 10 = 10 seconds. Confirm at t = 9, before the deadline. Counts refer to seats, not hold records."],
+          "table": {
+            "headers": ["Action", "Available", "Active held", "Confirmed"],
+            "rows": [["Initial S1", "3", "0", "0"], ["H1 holds A1 and A2", "1", "2", "0"], ["Confirm H1 at t = 9", "1", "0", "2"], ["Release confirmed H1", "1", "0", "2"]]
+          }
+        }
+      ],
+      "task": {
+        "prompt": "A1 is held for S1. Can another hold reserve A1 for S2?",
+        "hint": "A printed seat label is not the whole inventory identity.",
+        "answer": "Yes, if S2's A1 is available and the request is valid. Ownership belongs to the pair of show and seat, so S1's allocation does not consume S2's seat."
+      }
+    },
+    "model": {
+      "title": "Model ownership and state transitions",
+      "sections": [
+        {
+          "title": "Give one owner the allocation decision",
+          "paragraphs": ["SeatBookings owns show inventory, hold records and request history. A Hold links one ID to one show's seat set, deadline and state. Keep collections copied so callers cannot change seats after validation. A clock dependency supplies testable current time."],
+          "diagram": {
+            "nodes": [
+              {"name": "SeatBookings", "members": ["configured show inventories", "hold records by ID", "original successful request payloads", "clock", "hold, confirm, release and expireDue behavior"]},
+              {"name": "Show inventory", "members": ["show ID", "configured seat IDs", "currently available seats"]},
+              {"name": "Hold", "members": ["hold ID", "show and copied seat set", "deadline", "HELD / CONFIRMED / RELEASED / EXPIRED"]},
+              {"name": "Clock", "members": ["current instant", "controlled test readings"]}
+            ],
+            "relationships": ["SeatBookings owns many shows and many holds; each hold refers to exactly one show.", "A HELD or CONFIRMED seat belongs to at most one allocation within its show.", "Original request identity survives a hold becoming terminal; a retry cannot silently become a new purchase."]
+          }
+        },
+        {
+          "title": "Atomic means the whole seat set",
+          "paragraphs": [
+            "An invariant is a rule every operation must preserve: a show's seat cannot be available and allocated at the same time. Validate the entire requested set and compute its deadline before publishing any ownership. If a seat is unavailable or input is invalid, do not take the remaining free seats.",
+            "Use one Java object monitor, the lock coordinating this booking instance, around availability checks and ownership updates. A thread-safe set alone cannot protect the complete check-then-reserve workflow. Under competing buyers for the same seat, one may succeed and the other must observe that allocation; call-start order is not guaranteed."
+          ],
+          "flow": {
+            "kind": "flow",
+            "caption": "A new hold decision under one instance's coordination",
+            "steps": [{"label": "Validate request"}, {"label": "Resolve replay or conflict"}, {"label": "Check all requested seats"}, {"label": "Compute deadline"}, {"label": "Publish complete hold"}]
+          }
+        },
+        {
+          "title": "Expiry must return seats once",
+          "paragraphs": [
+            "Only HELD can become CONFIRMED, RELEASED or EXPIRED. Confirm before the deadline changes HELD to CONFIRMED without returning seats. Release before the deadline changes HELD to RELEASED and returns seats once. At now >= deadline, confirm or release expires its own HELD record and returns seats once instead of confirming it.",
+            "expireDue is the explicit operation that finds all due HELD records. No background timer runs automatically. A fresh hold does not sweep old records: call expireDue before trying to reuse seats blocked by due holds. A rejected hold must not quietly expire other records or free their seats."
+          ],
+          "table": {
+            "headers": ["Existing state", "Operation / time", "Resulting ownership"],
+            "rows": [["HELD", "Confirm before deadline", "CONFIRMED; seats remain allocated"], ["HELD", "Release before deadline", "RELEASED; seats available"], ["HELD", "Confirm or release at deadline", "EXPIRED; seats available"], ["HELD and due", "expireDue", "EXPIRED; seats available"], ["Any terminal state", "Repeated terminal request", "No further seat return or new allocation"]]
+          }
+        }
+      ],
+      "task": {
+        "prompt": "Why is a free-seat count alone insufficient for a request for {A1, A2}?",
+        "hint": "The buyer asked for identities, not just a quantity.",
+        "answer": "Two free seats could be A2 and A3 while A1 is held. Validate every requested show-seat pair and allocate all of them together, or reject unchanged."
+      }
+    },
+    "implement": {
+      "title": "Implement retry-safe transitions",
+      "sections": [
+        {
+          "title": "Validate everything before taking seats",
+          "paragraphs": ["Follow SeatBookings in the download. IDs are nonblank and case-sensitive. Check the configured show, a nonempty set of distinct configured seats, positive TTL and representable deadline before publishing a new hold. Seat order does not change request identity, but duplicate seat entries are invalid. Store a successful request's identity independently of later status changes. Failed validation or a refused seat set must not partially allocate inventory. The supplied clock must not move backward; a backward reading is rejected."],
+          "codeId": "booking-hold",
+          "reference": true
+        },
+        {
+          "title": "Confirmation checks the exact deadline",
+          "paragraphs": ["The reference checks the saved state before making a transition. now >= deadline means expired; equality does not confirm. Replaying an old successful hold request returns the current saved record with its original deadline. After cleanup, that record says EXPIRED; replay does not create a fresh HELD record. Terminal retries consult history instead of running seat-release logic again."],
+          "codeId": "booking-confirm",
+          "reference": true
+        },
+        {
+          "title": "Assumed expiry and replay trace",
+          "paragraphs": ["Assume a separate S1 with 3 seats. H1 holds 2 seats at t = 0 with TTL 10 seconds. H2 requests one of those seats at t = 10. Although H1 is due, H2 does not run cleanup."],
+          "table": {
+            "headers": ["Action", "Available seats", "H1 state / effect"],
+            "rows": [["H1 created at t = 0", "3 − 2 = 1", "HELD; deadline 10"], ["H2 requests A1 at t = 10", "1", "H2 refused; no sweep"], ["expireDue at t = 10", "1 + 2 = 3", "EXPIRED; seats returned once"], ["Replay H1 with same payload", "3", "Returns EXPIRED with deadline 10; no new allocation"], ["New H3 holds A1", "3 − 1 = 2", "H1 remains EXPIRED"], ["Release H1 again", "2", "No second return; H3 keeps A1"]]
+          }
+        },
+        {
+          "title": "Requirement checks",
+          "paragraphs": ["Use a controlled Clock for before, equal and after readings. Coordinate two buyers with barriers and bounded waits. These tests exercise meaningful conflicts; they do not prove all schedules or cross-process correctness."],
+          "table": {
+            "headers": ["Requirement test label", "Required behavior"],
+            "rows": [["B1: show identity", "S1/A1 and S2/A1 allocate independently"], ["B2: seat-set atomicity", "One unavailable seat rejects the whole set without taking others"], ["B3: validation / deadline", "Invalid IDs, seats, TTL or unrepresentable deadline publish no hold"], ["B4: successful request replay", "Same ID and payload preserve the original hold; conflict rejects"], ["B5: exact expiry", "Before deadline confirms; at deadline expires and returns seats once"], ["B6: terminal retries / reuse", "Repeated release/expiry cannot free a newer hold; confirmed seats never released"], ["B7: two buyers / one seat", "Exactly one accepted allocation on the shared instance"], ["B8: explicit cleanup", "Due holds block fresh requests until explicit expiry; rejected requests do not sweep"]]
+          }
+        },
+        {
+          "title": "State survives retries, not a crash",
+          "paragraphs": ["The monitor only coordinates threads sharing this object. History and inventory are in memory and disappear on restart. Successful hold IDs remain retained in this bounded exercise; a long-running service needs an explicit retention rule. Deleting old identities without defining a retry horizon can let an old request create a new booking."]
+        }
+      ],
+      "task": {
+        "prompt": "Write a regression test for an old release after a new hold takes the same seat.",
+        "hint": "Compare inventory after each terminal retry, not just its returned status.",
+        "answer": "Release or expire H1, create H2 for its freed seat, then repeat H1's release and expiry cleanup. H2 must still own the seat and availability must not increase."
+      }
+    },
+    "defend": {
+      "title": "Change cleanup without changing ownership",
+      "sections": [
+        {
+          "title": "Alternative: explicit cleanup driven by a scheduler",
+          "paragraphs": ["Keep the same ownership transitions but let a scheduler call expireDue. This can improve when due seats become reusable without hiding cleanup inside an unrelated rejected hold. A delayed scheduler does not extend a hold: confirmation still compares the current time to its saved deadline.", "Java's scheduled executor enables delayed work but gives no real-time start guarantee. Test a late cleanup and a confirmation at the exact deadline with a controlled clock. Never rely on the timer firing first to prevent a late confirmation. The baseline requires the caller to invoke cleanup explicitly."]
+        },
+        {
+          "title": "Changed task: expiry-aware admission or multiple servers",
+          "paragraphs": ["If new holds must expire due records as part of admission, state that new contract first. Decide whether a refused hold is allowed to change unrelated expiry state. Add a test that distinguishes the new rule from this reference's unchanged-on-rejection rule.", "With multiple servers, define durable shared ownership and an atomic seat-set operation in the chosen store. A payment step would add pending payment, retry and reconciliation rules; confirmation here is only a local reservation state change. Do not add a network payment call inside the monitor and call the booking crash-safe."]
+        }
+      ],
+      "task": {
+        "prompt": "Confirmation and expiry cleanup both run at the saved deadline. Can confirmation win because it acquires the lock first?",
+        "hint": "The lock decides order; the time comparison decides eligibility.",
+        "answer": "No. At equality, confirmation itself expires a HELD record. Cleanup may expire it first instead, but neither order creates CONFIRMED or returns seats twice."
+      }
+    }
+  },
+  "review": [
+    "Correctness: show-specific seat sets allocate together, and each seat returns at most once.",
+    "Requirements: define successful request replay, payload conflicts, TTL and equality at expiry.",
+    "Structure: one owner coordinates inventory, copied hold data, time and retained request history.",
+    "Tests: whole-set refusal, ID replay after expiry, terminal retries after reuse and competing buyers.",
+    "Extensibility: change cleanup policy explicitly and keep confirmation's deadline check authoritative.",
+    "Trade-offs: explain explicit sweeping, retained history and the single-instance crash boundary.",
+    "Communication: distinguish a local confirmed reservation from payment or a real service's internals."
+  ],
+  "sources": [
+    {"label": "Java 21: monitors and coordinated state", "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"},
+    {"label": "Java 21: injectable Clock and controlled testing", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html"},
+    {"label": "Java 21: scheduled tasks and lack of real-time guarantees", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ScheduledThreadPoolExecutor.html"}
+  ],
+  "prerequisites": [
+    {"label": "Read state machines", "to": "/lld/guides/state-machines"},
+    {"label": "Read concurrency", "to": "/lld/guides/concurrency"}
+  ]
+}

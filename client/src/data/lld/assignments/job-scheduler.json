@@ -1,0 +1,209 @@
+{
+  "id": "lld-practice-job-scheduler",
+  "slug": "job-scheduler",
+  "title": "Job Scheduler",
+  "version": 1,
+  "contractVersion": 1,
+  "testVersion": 1,
+  "intro": "Run due callbacks with explicit state and cancellation rules, then add one deliberate retry for a failed job.",
+  "requirements": [
+    "Implement JobScheduler with an injected Clock, unique nonblank job IDs, required due instants and Runnable callbacks. A Runnable is code the scheduler calls when a job is selected.",
+    "schedule adds PENDING work. runDue is an explicit driver: it selects jobs with due <= current time in due-time order, breaking ties by accepted submission order. No background thread or persistence is required.",
+    "Claim one job as RUNNING under coordination, then execute its callback outside that lock. Record SUCCEEDED or FAILED; catch ordinary RuntimeException failures and continue to other due jobs.",
+    "cancel returns true for PENDING work it cancels and for repeated cancellation. It returns false for missing, RUNNING or completed jobs; it does not interrupt running code.",
+    "close cancels pending jobs, rejects new schedules/retries and is repeatable. Already running callbacks may finish. Duplicate IDs remain unavailable after completion. No exact real-time start, automatic retry, recurring job or cross-process execution guarantee."
+  ],
+  "invariants": [
+    "A claimed job cannot also be successfully cancelled as pending.",
+    "A job runs no earlier than its due check; running callbacks execute outside the scheduler monitor.",
+    "Closure never pretends a running callback has been stopped."
+  ],
+  "examples": {
+    "headers": [
+      "Assumption / action",
+      "Expected observation"
+    ],
+    "rows": [
+      [
+        "Schedule A and B due at t=0; C due at t=1",
+        "All PENDING"
+      ],
+      [
+        "runDue at t=0 with one driver",
+        "A then B; C remains PENDING"
+      ],
+      [
+        "runDue at t=1",
+        "C runs"
+      ],
+      [
+        "Repeat runDue without new work",
+        "No repeated execution"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "id": "job-scheduler-check-1",
+      "label": "Only due work runs; equal due times follow submission order with one driver."
+    },
+    {
+      "id": "job-scheduler-check-2",
+      "label": "Duplicate ID, pending cancellation, repeated cancellation and missing ID."
+    },
+    {
+      "id": "job-scheduler-check-3",
+      "label": "Failed callback does not skip later due work; close cancels pending and rejects new work."
+    },
+    {
+      "id": "job-scheduler-check-4",
+      "label": "Cancellation after start returns false; running work may complete after close."
+    },
+    {
+      "id": "job-scheduler-check-5",
+      "label": "Independent: one explicit retry of FAILED work, no early retry execution and no third attempt."
+    }
+  ],
+  "forms": {
+    "guided": {
+      "label": "Guided",
+      "change": "Drive due work explicitly and make lifecycle states observable.",
+      "requirements": [
+        "Use runDue from the test; never wait for wall time to reach a due instant.",
+        "Use one driver when asserting callback execution order. Concurrent drivers may execute claimed callbacks concurrently."
+      ],
+      "hints": [
+        "Use a priority queue ordered by due time and submission sequence.",
+        "Publish RUNNING before releasing the lock for callback execution.",
+        "Do not hold the scheduler monitor while running external callback code."
+      ],
+      "defense": [
+        "Why is cancel-after-start different from cancelling pending work?",
+        "Which ordering guarantee remains when multiple runDue callers execute callbacks?"
+      ]
+    },
+    "independent": {
+      "label": "Independent",
+      "change": "Add retryFailed for at most one further attempt of a failed job.",
+      "requirements": [
+        "Only FAILED jobs with fewer than two total attempts may be retried. Reject retry of pending, running, successful, cancelled, unknown or exhausted jobs.",
+        "A retry gets a new due time and submission order but retains the same job ID and callback. It is explicit, not an automatic loop.",
+        "Assume the first attempt fails at t=0 and retry due is t=5. A run at t=0 does nothing further; at t=5 the second attempt runs. Reject any third attempt."
+      ],
+      "hints": [
+        "Keep total attempts separate from lifecycle state.",
+        "Return a failed job to the pending queue only after validating retry eligibility.",
+        "A callback may have made an outside change before failing."
+      ],
+      "defense": [
+        "Why can a retry duplicate an external side effect?",
+        "What does closing during a callback permit and prevent?"
+      ]
+    }
+  },
+  "downloads": {
+    "guided": {
+      "starter": "/lld/downloads/job-scheduler-guided-starter-v1.zip",
+      "reference": "/lld/downloads/job-scheduler-guided-reference-v1.zip"
+    },
+    "independent": {
+      "starter": "/lld/downloads/job-scheduler-independent-starter-v1.zip",
+      "reference": "/lld/downloads/job-scheduler-independent-reference-v1.zip"
+    }
+  },
+  "reference": {
+    "guided": [
+      {
+        "title": "Claim under lock, execute outside it",
+        "paragraphs": [
+          "runDue changes a claimed job to RUNNING before executing its callback. Cancellation cannot undo a running claim. Callback failures become results rather than preventing later due work."
+        ]
+      },
+      {
+        "title": "Read the source: practice-job-scheduler",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "practice-job-scheduler",
+        "reference": true
+      }
+    ],
+    "independent": [
+      {
+        "title": "Retry is a new scheduled attempt",
+        "paragraphs": [
+          "retryFailed checks state and attempt count, then queues the same action with a new due time and sequence. The bounded retry count does not make outside effects exactly once."
+        ]
+      },
+      {
+        "title": "Read the source: practice-job-scheduler",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "practice-job-scheduler",
+        "reference": true
+      }
+    ]
+  },
+  "review": [
+    {
+      "criterion": "Correctness",
+      "weight": 25,
+      "prompt": "Show due selection, cancellation and single-claim behavior."
+    },
+    {
+      "criterion": "Requirements",
+      "weight": 15,
+      "prompt": "Define explicit driving, tie order, failure and close semantics."
+    },
+    {
+      "criterion": "Structure",
+      "weight": 15,
+      "prompt": "Keep callbacks outside the state lock and retain terminal history."
+    },
+    {
+      "criterion": "Tests",
+      "weight": 20,
+      "prompt": "Show controlled-clock boundaries, running cancellation and exhausted retries."
+    },
+    {
+      "criterion": "Extensibility",
+      "weight": 10,
+      "prompt": "Add one explicit retry without introducing an uncontrolled retry loop."
+    },
+    {
+      "criterion": "Trade-offs",
+      "weight": 10,
+      "prompt": "Explain in-memory loss, concurrent callback order and side-effect duplication."
+    },
+    {
+      "criterion": "Communication",
+      "weight": 5,
+      "prompt": "Separate no-early-selection from an exact real-time start guarantee."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Java 21: object monitors and synchronization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "Java 21: injectable Clock and controlled testing",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html"
+    },
+    {
+      "label": "Java 21: scheduled work has no exact real-time start guarantee",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ScheduledThreadPoolExecutor.html"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "State machines",
+      "to": "/lld/guides/state-machines"
+    },
+    {
+      "label": "Contracts",
+      "to": "/lld/guides/contracts"
+    }
+  ]
+}

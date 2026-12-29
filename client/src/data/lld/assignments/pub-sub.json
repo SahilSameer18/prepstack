@@ -1,0 +1,211 @@
+{
+  "id": "lld-practice-pub-sub",
+  "slug": "pub-sub",
+  "title": "Pub/Sub",
+  "version": 1,
+  "contractVersion": 1,
+  "testVersion": 1,
+  "intro": "Deliver events to ordered topic subscribers with visible outcomes, then add bounded asynchronous acceptance.",
+  "requirements": [
+    "Implement PubSub with nonblank topic and subscriber IDs and required Consumer<String> handlers. A consumer is a callback that accepts an event. Subscriber IDs are unique within a topic, and may repeat in another topic.",
+    "subscribe adds a handler in registration order; duplicate IDs in that topic reject. unsubscribe returns whether a handler was removed; missing subscriptions return false.",
+    "publish takes a snapshot, a fixed recipient list, at delivery start. Invoke those handlers in registration order outside the registry lock and return one Delivery outcome per recipient. An unknown topic returns an empty list.",
+    "Catch each handler’s RuntimeException, an ordinary unchecked exception, and continue to later handlers. Unsubscribe during a callback affects later publishes, not the already captured recipients.",
+    "Nested publish on the same bus and same delivering thread rejects; its outer handler is reported failed if it does not catch that error. Concurrent publishes have per-publish order only and may overlap callbacks. No replay history, durable broker, global ordering or automatic retry is required."
+  ],
+  "invariants": [
+    "Only the captured recipients of that topic receive a particular delivery.",
+    "One handler’s ordinary failure does not skip later handlers.",
+    "Registry updates cannot mutate a delivery’s captured recipient list."
+  ],
+  "examples": {
+    "headers": [
+      "Assumption / action",
+      "Expected recipients"
+    ],
+    "rows": [
+      [
+        "Topic T registered A then B; another topic has C",
+        "No cross-topic delivery"
+      ],
+      [
+        "Publish first; A unsubscribes B in its callback",
+        "A then B still receive first"
+      ],
+      [
+        "Publish second",
+        "A receives second; B no longer receives"
+      ],
+      [
+        "Publish unknown topic",
+        "0 outcomes"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "id": "pub-sub-check-1",
+      "label": "Topic isolation, registration order, missing subscribers and duplicate IDs."
+    },
+    {
+      "id": "pub-sub-check-2",
+      "label": "Handler failure isolation and unsubscribe during a delivery snapshot."
+    },
+    {
+      "id": "pub-sub-check-3",
+      "label": "Reentrant publish reports the failing outer handler while later handlers still run."
+    },
+    {
+      "id": "pub-sub-check-4",
+      "label": "Independent: finite queue refusal, worker-time recipient selection, drain and after-close rejection."
+    }
+  ],
+  "forms": {
+    "guided": {
+      "label": "Guided",
+      "change": "Deliver synchronously using a copied subscriber list.",
+      "requirements": [
+        "Capture handlers under the registry lock, then release it before callbacks.",
+        "Return a result for every captured subscriber, including a failed one."
+      ],
+      "hints": [
+        "Use an ordered map per topic.",
+        "Copy ID/handler pairs rather than exposing live map entries.",
+        "Use a per-thread guard to bound nested delivery on the same bus."
+      ],
+      "defense": [
+        "Why does B still receive the current event after A unsubscribes it?",
+        "Why is holding the registry lock during callback execution risky?"
+      ]
+    },
+    "independent": {
+      "label": "Independent",
+      "change": "Add AsyncPubSub with one worker and a bounded waiting queue.",
+      "requirements": [
+        "A publish offer returns false if the waiting queue is full and throws after closure begins. Accepted means queued, not delivered or persisted. One active event is additional to the queue capacity.",
+        "Capture recipients when the worker starts delivery, not when the producer enqueues. Handler failures increment an asynchronous failure count without stopping later messages.",
+        "Close stops offers and attempts to drain accepted work. The reference joins for up to 3000 ms and reports a still-running handler; it does not forcibly cancel that handler.",
+        "Assume capacity 1 and event one already captured recipients then blocked. Queue event two, refuse event three, then unsubscribe reader B. B still receives one but not two when its later delivery begins."
+      ],
+      "hints": [
+        "Reuse a single-worker bounded dispatcher.",
+        "Write separate tests for enqueue time and delivery start.",
+        "Use latches to establish the recipient-snapshot boundary."
+      ],
+      "defense": [
+        "Which subscribers should a queued event use after registry changes?",
+        "How does asynchronous failure reporting differ from synchronous Delivery results?",
+        "Why does accepted not imply recoverable delivery after a crash?"
+      ]
+    }
+  },
+  "downloads": {
+    "guided": {
+      "starter": "/lld/downloads/pub-sub-guided-starter-v1.zip",
+      "reference": "/lld/downloads/pub-sub-guided-reference-v1.zip"
+    },
+    "independent": {
+      "starter": "/lld/downloads/pub-sub-independent-starter-v1.zip",
+      "reference": "/lld/downloads/pub-sub-independent-reference-v1.zip"
+    }
+  },
+  "reference": {
+    "guided": [
+      {
+        "title": "Snapshot once for each delivery",
+        "paragraphs": [
+          "The registry is synchronized only while copying recipients. Callbacks run outside it. A per-thread guard rejects recursive publish and each ordinary handler failure becomes an explicit outcome."
+        ]
+      },
+      {
+        "title": "Read the source: practice-pub-sub",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "practice-pub-sub",
+        "reference": true
+      }
+    ],
+    "independent": [
+      {
+        "title": "Choose the recipient observation point",
+        "paragraphs": [
+          "AsyncPubSub enqueues a topic/event pair. The worker later calls PubSub.publish, so recipients are selected at delivery start. The bounded dispatcher preserves queue order and refuses overflow; a drain timeout remains observable."
+        ]
+      },
+      {
+        "title": "Read the source: practice-pub-sub",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "practice-pub-sub",
+        "reference": true
+      },
+      {
+        "title": "Read the source: bounded-dispatch",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "bounded-dispatch",
+        "reference": true
+      }
+    ]
+  },
+  "review": [
+    {
+      "criterion": "Correctness",
+      "weight": 25,
+      "prompt": "Show topic isolation, captured recipient order and failure isolation."
+    },
+    {
+      "criterion": "Requirements",
+      "weight": 15,
+      "prompt": "Define snapshot timing, missing results and nested-publish rejection."
+    },
+    {
+      "criterion": "Structure",
+      "weight": 15,
+      "prompt": "Keep registry coordination separate from external callback execution."
+    },
+    {
+      "criterion": "Tests",
+      "weight": 20,
+      "prompt": "Show unsubscribe-during-delivery, failed handler, queue-full and worker-time selection."
+    },
+    {
+      "criterion": "Extensibility",
+      "weight": 10,
+      "prompt": "Add bounded async delivery while preserving the stated snapshot policy."
+    },
+    {
+      "criterion": "Trade-offs",
+      "weight": 10,
+      "prompt": "Explain callback overlap, queue acceptance and loss on process death."
+    },
+    {
+      "criterion": "Communication",
+      "weight": 5,
+      "prompt": "Distinguish event enqueue order from recipient capture and durable delivery."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Java 21: object monitors and synchronization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "Java 21: task termination and shutdown concepts",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Responsibilities",
+      "to": "/lld/guides/responsibilities"
+    },
+    {
+      "label": "Concurrency",
+      "to": "/lld/guides/concurrency"
+    }
+  ]
+}

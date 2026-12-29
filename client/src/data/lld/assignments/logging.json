@@ -1,0 +1,215 @@
+{
+  "id": "lld-practice-logging",
+  "slug": "logging",
+  "title": "Logging",
+  "version": 1,
+  "contractVersion": 1,
+  "testVersion": 1,
+  "intro": "Build ordered local logging with visible failures, then add a bounded worker queue and explicit shutdown behavior.",
+  "requirements": [
+    "Implement LogPipeline with fixed ordered targets, unique nonblank target IDs, a formatter and injected Clock. Levels are DEBUG < INFO < WARN < ERROR; a target accepts its threshold and higher levels.",
+    "For a qualifying event, observe time and format once, then attempt eligible targets in configured order. A fully filtered event performs no formatting or output. Log level and message cannot be null.",
+    "A sink is an output destination. Catch each sink’s RuntimeException, an ordinary unchecked exception, and continue to later eligible sinks. Return a list of write failures; clock or formatter failure occurs before writes.",
+    "flush attempts every target and returns failures. close flushes and closes each target, retains failures for closeFailures, and becomes terminal. Repeat close adds no calls; later log/flush rejects. Do not share the same sink resource under several target IDs.",
+    "Synchronous calls share one object monitor, the Java lock serializing those operations. Output can block its caller and other callers. No durable delivery, rotation, distributed ordering or automatic retries are required."
+  ],
+  "invariants": [
+    "Filtered events never reach a destination.",
+    "One sink’s ordinary failure does not silently skip later sink outcomes.",
+    "Successful earlier writes are not undone by a later failure; close never reopens the pipeline."
+  ],
+  "examples": {
+    "headers": [
+      "Assumed targets / event",
+      "Required attempts"
+    ],
+    "rows": [
+      [
+        "A threshold INFO; B threshold ERROR",
+        "Configured order A then B"
+      ],
+      [
+        "DEBUG event",
+        "0 formats, 0 writes"
+      ],
+      [
+        "INFO event",
+        "1 format, A only"
+      ],
+      [
+        "ERROR event with A failing",
+        "1 format; attempt A then B; return A’s failure"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "id": "logging-check-1",
+      "label": "Threshold equality, fully filtered work and once-per-event formatting."
+    },
+    {
+      "id": "logging-check-2",
+      "label": "Formatter failure writes nothing; failed sink does not skip the next sink."
+    },
+    {
+      "id": "logging-check-3",
+      "label": "Close flushes/closes once per target, retains failures and rejects later work."
+    },
+    {
+      "id": "logging-check-4",
+      "label": "Independent: bounded queue full refusal, FIFO delivery, failure visibility and drain-on-close."
+    }
+  ],
+  "forms": {
+    "guided": {
+      "label": "Guided",
+      "change": "Build synchronous routing with explicit per-target failure results.",
+      "requirements": [
+        "Use test sinks to observe calls rather than adding file/network dependencies.",
+        "Keep fixed routing separate from formatting and output behavior."
+      ],
+      "hints": [
+        "Select eligible targets before formatting.",
+        "Keep the protected workflow larger than one map update.",
+        "Collect per-target failures instead of throwing at the first destination failure."
+      ],
+      "defense": [
+        "Why can retrying an entire partly delivered event duplicate output?",
+        "What does flush promise, and what does it not prove about power-failure durability?"
+      ]
+    },
+    "independent": {
+      "label": "Independent",
+      "change": "Add AsyncLogger using a finite-capacity, one-worker BoundedDispatcher.",
+      "requirements": [
+        "Offer returns false when the waiting queue is full and throws once closing begins. Capacity counts waiting events; one more event may already be executing. Accepted means queued, not durably delivered.",
+        "One worker handles accepted messages in FIFO order. Formatting and time observation occur on that worker; failures are counted and do not stop later ordinary messages.",
+        "Close stops new offers and attempts to drain before closing the pipeline. The reference waits up to 3000 ms for its worker, then reports a still-running handler; close may be retried. This is a bounded join wait, not cancellation of a stuck sink.",
+        "Assume capacity 1 and a blocked first event: a second may wait; a third is refused. Use latches to hold the worker at the known point."
+      ],
+      "hints": [
+        "Make queue-full policy part of offer, not a silent drop.",
+        "Separate acceptance from eventual output failure.",
+        "Do not let a worker call a close that waits for that same worker."
+      ],
+      "defense": [
+        "What happens to an accepted event if the process dies?",
+        "Why can closing time out even with a finite queue?",
+        "How does worker-time timestamping differ from producer-time timestamping?"
+      ]
+    }
+  },
+  "downloads": {
+    "guided": {
+      "starter": "/lld/downloads/logging-guided-starter-v1.zip",
+      "reference": "/lld/downloads/logging-guided-reference-v1.zip"
+    },
+    "independent": {
+      "starter": "/lld/downloads/logging-independent-starter-v1.zip",
+      "reference": "/lld/downloads/logging-independent-reference-v1.zip"
+    }
+  },
+  "reference": {
+    "guided": [
+      {
+        "title": "Read routing and lifecycle together",
+        "paragraphs": [
+          "The synchronous reference serializes sink calls on one pipeline. It returns per-target write/flush failures and saves close failures. A slow sink remains a deliberate blocking cost."
+        ]
+      },
+      {
+        "title": "Read the source: logger-log",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "logger-log",
+        "reference": true
+      }
+    ],
+    "independent": [
+      {
+        "title": "A bounded queue changes the delivery contract",
+        "paragraphs": [
+          "AsyncLogger delegates to BoundedDispatcher. The finite waiting queue refuses overflow; the single worker preserves queue order. A failed message increments the failure count, and a drain timeout does not pretend to have stopped its callback."
+        ]
+      },
+      {
+        "title": "Read the source: logger-log",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "logger-log",
+        "reference": true
+      },
+      {
+        "title": "Read the source: bounded-dispatch",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "bounded-dispatch",
+        "reference": true
+      }
+    ]
+  },
+  "review": [
+    {
+      "criterion": "Correctness",
+      "weight": 25,
+      "prompt": "Show threshold correctness and later-target delivery after a failure."
+    },
+    {
+      "criterion": "Requirements",
+      "weight": 15,
+      "prompt": "Define queue acceptance, delivery, capacity and post-close results."
+    },
+    {
+      "criterion": "Structure",
+      "weight": 15,
+      "prompt": "Separate routing, formatting, sink behavior and worker ownership."
+    },
+    {
+      "criterion": "Tests",
+      "weight": 20,
+      "prompt": "Show controlled failure, queue-full, drain and after-close checks."
+    },
+    {
+      "criterion": "Extensibility",
+      "weight": 10,
+      "prompt": "Add asynchronous delivery with a declared finite queue policy."
+    },
+    {
+      "criterion": "Trade-offs",
+      "weight": 10,
+      "prompt": "Explain producer blocking versus queue refusal and incomplete drain."
+    },
+    {
+      "criterion": "Communication",
+      "weight": 5,
+      "prompt": "Distinguish accepted, attempted, successful and durable delivery."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Java 21: object monitors and synchronization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "Java 21: injectable Clock and controlled testing",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html"
+    },
+    {
+      "label": "Java 21: task termination and shutdown concepts",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Responsibilities",
+      "to": "/lld/guides/responsibilities"
+    },
+    {
+      "label": "Concurrency",
+      "to": "/lld/guides/concurrency"
+    }
+  ]
+}

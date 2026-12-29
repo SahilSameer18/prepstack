@@ -2,17 +2,20 @@
 
 ## Current execution
 
-### Remaining Phase 6 plan — 29 December 2026
+### Phase 6 — technically complete locally, 29 December 2026
 
-Owner requested planning for **6.4 → 6.5 → 6.6 → 6.7**, not implementation of all four at once. [Canonical scope, contracts, order and exits](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#remaining-phase-6-execution-plan--64-through-67). Preserve 12 guides / eight cases / ten assignments, 0–4 YOE, simple English, existing UI/motion/progress and the backend-free/free-tier boundaries. Current implementation remains 12 guides / four full cases / zero assignments.
+Owner authorised completion of 6.4–6.7 together, superseding the earlier planning-only/one-batch restriction. [Canonical scope](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#remaining-phase-6-execution-plan--64-through-67) and [actual verification](TESTING.md#phase-64-through-67-lld-completion--29-december-2026) remain the authority; no replacement master plan.
 
-- [x] Reconcile current code/catalogue and supplied V3 case/assignment/integration requirements; define case-versus-assignment differences and batch exit evidence.
-- [x] Add the requested DSA Knowledge-export hash recheck/refresh step before 6.7 integration. Current `node docs/content/checks/governance-check.cjs` passes; no export/hash change was needed for this planning task. Re-run at implementation entry, verify any source/export delta before refreshing a stale fingerprint, then require green governance.
-- [ ] **6.4:** close the missing executable Parking Lot pricing alternative with version-safe assets; complete Logging, Elevator, fixed-window Rate Limiter and BookMyShow cases, matching diagrams/Java/alternatives/changed tests and focused UI checks. Exit: eight full cases; assignments still zero.
-- [ ] **6.5:** implement the shared Build workspace, guided/independent form context and explicit reference reveal; finish Snake and Ladder, Expense Tracker, Parking Lot, Splitwise and KV/TTL starters, separate references, contracts, tests and defense tasks. Exit: five assignments.
-- [ ] **6.6:** finish Logging, Inventory Reservation, token-bucket Rate Limiter, Job Scheduler and Pub/Sub. Verify required failure/expiry/retry/cancellation/ordering/concurrency boundaries and changed requirements. Exit: ten assignments.
-- [ ] **6.7:** audit complete 12/8/10 scope; finish useful nav/search/OOP/roadmap links, local Knowledge export and spoiler exclusions, exact downloads, all reader/workspace states and final relevant regressions/lint/build/SEO. Record deployment and live ingestion separately; no automatic My Plan changes, account evidence writes or new backend.
-- [x] Sync existing planning/status/reference docs; verify phase/count/ID/link consistency and diff scope. Documentation only; no application suites, build, Java execution, seed or embedding run for planning. The read-only governance baseline command is the only code check performed here.
+- [x] **6.4:** complete Logging, Elevator, fixed-window Rate Limiter and BookMyShow; add a separately versioned, tested Parking Lot tariff supplement. Eight cases, original v1 assets unchanged.
+- [x] **6.5:** shared Build reader plus Snake and Ladder, Expense Tracker, Parking Lot, Splitwise and KV/TTL. Keep form/version-specific drafts, explicit reveal and honest help context.
+- [x] **6.6:** Logging, Inventory Reservation, token-bucket Rate Limiter, Job Scheduler and Pub/Sub. Ten assignments / twenty forms, separate starter/reference ZIPs, explicit mandatory checks and defense.
+- [x] **6.7:** all 12/8/10 routes, optional OOP/roadmap links, static search, public Knowledge allowlist, assets, responsive/keyboard checks, relevant regressions, lint/build/SEO and documentation.
+- [x] Check DSA Knowledge-export freshness without blindly changing its hash. Original DSA export matches; local manifest totals legitimately increase to 984 with the new LLD units. Governance is checked against current and immutable historical evidence separately.
+- [x] Preserve existing content/progress/IDs, navbar/animations, Today and both original v1 downloads. No practice backend, personal account evidence, seed, provider call or automatic planner integration.
+- [ ] Independent human review and real learner/physical-device/other-OS validation. Author self-checks do not substitute for these.
+- [ ] Owner frontend/backend deployment and target/free-tier-checked Knowledge ingestion. Local delta is 118 LLD units; do not assume a live database's state or silently call an embedding provider.
+
+**Next planned implementation:** Phase 5 SQL, after discussion of its existing plan. Build order remains 8 → 7 → 6 → 5; retired Phases 12/12A/13 remain removed and Phase 14 remains language-independent.
 
 ### Phase 6.2 and 6.3 — technically complete locally, 29 December 2026
 

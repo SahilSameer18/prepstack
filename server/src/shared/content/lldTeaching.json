@@ -1,0 +1,713 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "lld-guide-requirements:overview",
+      "title": "Requirements — Overview",
+      "url": "/lld/guides/requirements",
+      "text": "LLD: Requirements > Overview\n\nBefore drawing classes, describe what a person can do and what must happen next. A requirement is an observable rule, not just a feature name.\n\nWrite a small scope that another person can implement and test."
+    },
+    {
+      "id": "lld-guide-requirements:start-with-one-familiar-action",
+      "title": "Requirements — Start with one familiar action",
+      "url": "/lld/guides/requirements",
+      "text": "LLD: Requirements > Start with one familiar action\n\nImagine a small parking lot. A driver arrives, receives a ticket, parks, then uses that ticket to leave. Start with that story. Do not begin with a list of patterns or a payment architecture.\n\nAsk: who uses this system, which action matters first, and what result will show that it worked? For our teaching example, the actor is a gate attendant. The first action is admitting one vehicle when a spot is free."
+    },
+    {
+      "id": "lld-guide-requirements:turn-vague-words-into-observable-rules",
+      "title": "Requirements — Turn vague words into observable rules",
+      "url": "/lld/guides/requirements",
+      "text": "LLD: Requirements > Turn vague words into observable rules\n\n“Manage parking” leaves too much open. A clearer rule is: entering with a vehicle ID allocates one free spot and returns a ticket containing the spot and entry time. If the lot is full, reject the request and leave existing tickets unchanged.\n\nSeparate input errors from a valid request that cannot succeed. An empty vehicle ID is invalid input. A full lot is a normal business rejection. Both need a defined result."
+    },
+    {
+      "id": "lld-guide-requirements:make-the-smallest-rule-executable",
+      "title": "Requirements — Make the smallest rule executable",
+      "url": "/lld/guides/requirements",
+      "text": "LLD: Requirements > Make the smallest rule executable\n\nThis pure function only answers whether capacity remains. It does not allocate a spot. Keeping that distinction clear prevents a common mistake: checking availability and assuming a reservation now exists."
+    },
+    {
+      "id": "lld-guide-requirements:write-down-scope-and-exclusions",
+      "title": "Requirements — Write down scope and exclusions",
+      "url": "/lld/guides/requirements",
+      "text": "LLD: Requirements > Write down scope and exclusions\n\nFor the first allocation example, include a fixed list of spots, unique vehicle IDs, tickets and entry/exit. Exclude pricing, payments, multiple vehicle sizes, reservations, databases and recovery after a restart. These are scope choices for this example, not a claim that real parking systems never need them.\n\nAn assumption fills a gap temporarily. A requirement is an agreed rule. Say “Assume all spots fit any vehicle; is that acceptable?” instead of hiding that choice inside code."
+    },
+    {
+      "id": "lld-guide-requirements:prepare-for-a-changed-requirement",
+      "title": "Requirements — Prepare for a changed requirement",
+      "url": "/lld/guides/requirements",
+      "text": "LLD: Requirements > Prepare for a changed requirement\n\nNow suppose motorcycles and cars need different spots. The earlier assumption is no longer valid. Add eligibility rules and examples before adding subclasses. A noun such as Vehicle does not automatically deserve its own inheritance tree.\n\nIn an interview, explain what you will implement first and ask which follow-up matters. A useful working slice with clear limits is easier to defend than a large diagram with undefined behavior."
+    },
+    {
+      "id": "lld-guide-entities-values-invariants:overview",
+      "title": "Entities, value objects & invariants — Overview",
+      "url": "/lld/guides/entities-values-invariants",
+      "text": "LLD: Entities, value objects & invariants > Overview\n\nA vehicle, its identifier and a parking rule are different ideas. Give each a clear meaning before choosing classes.\n\nDistinguish identity from value, then protect a rule across every operation."
+    },
+    {
+      "id": "lld-guide-entities-values-invariants:entity-the-same-thing-over-time",
+      "title": "Entities, value objects & invariants — Entity: the same thing over time",
+      "url": "/lld/guides/entities-values-invariants",
+      "text": "LLD: Entities, value objects & invariants > Entity: the same thing over time\n\nAn entity has an identity that remains meaningful when other details change. A parking ticket can keep its ticket ID even if a future requirement adds a payment status. Two tickets issued for separate visits are different tickets, even if the same vehicle returns to the same spot.\n\nChoose identity from the domain rules. Do not assume two objects are the same because their display names match. A vehicle may have many historical tickets; our small example keeps only active tickets."
+    },
+    {
+      "id": "lld-guide-entities-values-invariants:value-object-meaning-comes-from-its-value",
+      "title": "Entities, value objects & invariants — Value object: meaning comes from its value",
+      "url": "/lld/guides/entities-values-invariants",
+      "text": "LLD: Entities, value objects & invariants > Value object: meaning comes from its value\n\nA value object describes a value rather than a separately tracked life. In this example, two VehicleId values containing exactly CAR-A represent the same identifier. CAR-A and car-a are different because this example uses case-sensitive matching. That is an explicit example contract, not a universal rule for registration plates.\n\nA Java record gives component-based equals and hashCode by default. Here the component is an immutable String. Validate before accepting the value so a blank identifier cannot enter the model."
+    },
+    {
+      "id": "lld-guide-entities-values-invariants:equality-matters-when-you-use-a-map",
+      "title": "Entities, value objects & invariants — Equality matters when you use a map",
+      "url": "/lld/guides/entities-values-invariants",
+      "text": "LLD: Entities, value objects & invariants > Equality matters when you use a map\n\nSuppose a map stores CAR-A as a key. Looking it up with a new VehicleId containing CAR-A should find the same entry. The download tests this with a real map lookup, not only an equals assertion.\n\nDo not change fields used by equality while an object is a hash-map key. The Map contract warns that this can make behavior unspecified. An immutable value object avoids that particular risk."
+    },
+    {
+      "id": "lld-guide-entities-values-invariants:invariant-a-rule-that-survives-every-valid-operation",
+      "title": "Entities, value objects & invariants — Invariant: a rule that survives every valid operation",
+      "url": "/lld/guides/entities-values-invariants",
+      "text": "LLD: Entities, value objects & invariants > Invariant: a rule that survives every valid operation\n\nAn invariant is a rule that must remain true after every accepted operation. For parking: a spot has at most one active ticket, a vehicle has at most one active ticket, and available spots equals total spots minus active tickets.\n\nAssumed trace: a lot has 3 spots. Entering one vehicle produces 1 active ticket, so available = 3 − 1 = 2. Closing that ticket produces 0 active tickets, so available = 3 − 0 = 3. Closing it again must not produce a fourth spot."
+    },
+    {
+      "id": "lld-guide-entities-values-invariants:a-record-is-not-automatically-deeply-immutable",
+      "title": "Entities, value objects & invariants — A record is not automatically deeply immutable",
+      "url": "/lld/guides/entities-values-invariants",
+      "text": "LLD: Entities, value objects & invariants > A record is not automatically deeply immutable\n\nA record with a mutable List component still refers to a list whose contents may change. The record prevents replacing the field; it does not freeze the referenced object. Make a defensive copy when the contract requires a snapshot.\n\nThe Parking Lot example copies its spot list and returns an unmodifiable snapshot of active tickets. Its ticket components are themselves immutable values. An unmodifiable collection containing mutable objects would still need more care."
+    },
+    {
+      "id": "lld-guide-entities-values-invariants:go-deeper-choose-the-consistency-boundary",
+      "title": "Entities, value objects & invariants — Go deeper: choose the consistency boundary",
+      "url": "/lld/guides/entities-values-invariants",
+      "text": "LLD: Entities, value objects & invariants > Go deeper: choose the consistency boundary\n\nA consistency boundary is the group of state that must change together to preserve a rule. One spot being free and a ticket being issued belong to the same allocation operation. A thread-safe collection by itself would not make several separate checks and updates atomic.\n\nFor now, identify the rule and its owner. The pilot uses one lot-level lock for correctness and simplicity. It trades throughput for a clear boundary; it does not claim to coordinate multiple server processes."
+    },
+    {
+      "id": "lld-guide-responsibilities:overview",
+      "title": "Responsibilities — Overview",
+      "url": "/lld/guides/responsibilities",
+      "text": "LLD: Responsibilities > Overview\n\nGood design makes it clear where an action belongs. Start with the rule an object protects, not a target number of classes.\n\nAssign behavior to a small set of owners without scattering state or building one giant service."
+    },
+    {
+      "id": "lld-guide-responsibilities:keep-the-rule-near-the-state-it-protects",
+      "title": "Responsibilities — Keep the rule near the state it protects",
+      "url": "/lld/guides/responsibilities",
+      "text": "LLD: Responsibilities > Keep the rule near the state it protects\n\nIn a parking lot, deciding whether a ticket can be issued needs a view of all active allocations. Give that decision to ParkingLot. A gate asks for entry; it should not directly edit a spot list and then separately create a ticket.\n\nIf every caller can change occupancy, every caller must remember the same rules. One missed check can break the whole model. Encapsulation means keeping the state and its allowed changes behind a clear boundary."
+    },
+    {
+      "id": "lld-guide-responsibilities:use-a-responsibility-map-before-a-class-diagram",
+      "title": "Responsibilities — Use a responsibility map before a class diagram",
+      "url": "/lld/guides/responsibilities",
+      "text": "LLD: Responsibilities > Use a responsibility map before a class diagram\n\nFor each important action, name its owner and what it needs. Then follow one normal request through those owners. The small example deliberately avoids pricing and payment classes because those behaviors are outside its scope."
+    },
+    {
+      "id": "lld-guide-responsibilities:avoid-two-independent-versions-of-the-same-fact",
+      "title": "Responsibilities — Avoid two independent versions of the same fact",
+      "url": "/lld/guides/responsibilities",
+      "text": "LLD: Responsibilities > Avoid two independent versions of the same fact\n\nIf both occupiedCount and activeTickets are mutable, an exit might update one and forget the other. This small model derives available capacity from its active tickets. There is less state that can disagree.\n\nThe following methods belong to ParkingLot because it owns both the fixed spots and the active tickets. Returning a snapshot lets callers inspect the result without editing the internal map."
+    },
+    {
+      "id": "lld-guide-responsibilities:cohesion-and-coupling-in-plain-words",
+      "title": "Responsibilities — Cohesion and coupling in plain words",
+      "url": "/lld/guides/responsibilities",
+      "text": "LLD: Responsibilities > Cohesion and coupling in plain words\n\nCohesion describes how closely the responsibilities inside one part belong together. Ticket allocation and closing an active ticket both protect the lot’s allocation rules. Sending email and formatting a dashboard do not need to live there.\n\nCoupling describes how much one part depends on another. Passing an EntryGate interface to a screen can keep the screen independent of the storage choice. An interface is useful when it describes a real boundary; creating one for every class adds work without automatically improving the design."
+    },
+    {
+      "id": "lld-guide-responsibilities:compare-two-tempting-mistakes",
+      "title": "Responsibilities — Compare two tempting mistakes",
+      "url": "/lld/guides/responsibilities",
+      "text": "LLD: Responsibilities > Compare two tempting mistakes\n\nA giant ParkingService that validates forms, allocates spots, calculates prices, stores payments and sends messages has many unrelated reasons to change. Split responsibilities when that separation makes the rules easier to maintain or test.\n\nAt the other extreme, a dozen classes with only getters can push all behavior into one distant coordinator. Data-only values such as Ticket are fine. The problem is having no clear owner for the business rules, not having any data-only class at all."
+    },
+    {
+      "id": "lld-guide-responsibilities:go-deeper-change-one-policy-without-rewriting-everything",
+      "title": "Responsibilities — Go deeper: change one policy without rewriting everything",
+      "url": "/lld/guides/responsibilities",
+      "text": "LLD: Responsibilities > Go deeper: change one policy without rewriting everything\n\nImagine adding a pricing rule. First decide whether pricing changes allocation or only uses a closed visit’s details. If it is separate, a pricing dependency may be useful. Do not introduce Strategy just because the word appears in an interview checklist.\n\nDraw the request as a short sequence: gate asks lot → lot checks its tickets → lot creates a ticket → gate receives it. If the diagram and executable code disagree, fix the design explanation or the code before adding more boxes."
+    },
+    {
+      "id": "lld-guide-contracts:overview",
+      "title": "Contracts — Overview",
+      "url": "/lld/guides/contracts",
+      "text": "LLD: Contracts > Overview\n\nA method name tells you the action. A contract tells you what the caller may send and what the caller can rely on afterwards.\n\nSpecify inputs, results, rejections and state effects before implementing an operation."
+    },
+    {
+      "id": "lld-guide-contracts:start-with-the-caller-s-questions",
+      "title": "Contracts — Start with the caller’s questions",
+      "url": "/lld/guides/contracts",
+      "text": "LLD: Contracts > Start with the caller’s questions\n\nFor enter(vehicle), a caller needs to know what identifies a vehicle, what success returns, which situations reject entry and whether rejection changes anything. Without those details, two correct-looking implementations can behave differently.\n\nA precondition is something required before the operation can succeed. A postcondition is something promised afterwards. Here success means one new active ticket for one previously free spot. Rejection leaves active tickets unchanged."
+    },
+    {
+      "id": "lld-guide-contracts:write-the-contract-next-to-the-interface",
+      "title": "Contracts — Write the contract next to the interface",
+      "url": "/lld/guides/contracts",
+      "text": "LLD: Contracts > Write the contract next to the interface\n\nThis interface gives a common calling shape. Its comments add the behavior that Java’s type system alone does not express. The ParkingLot implementation in the download is tested through this interface."
+    },
+    {
+      "id": "lld-guide-contracts:make-repeated-operations-unambiguous",
+      "title": "Contracts — Make repeated operations unambiguous",
+      "url": "/lld/guides/contracts",
+      "text": "LLD: Contracts > Make repeated operations unambiguous\n\nOur contract rejects entry for a vehicle that is already parked. It does not treat that call as a retry of the original request. Repeating exit for an inactive ticket returns false and makes no further change.\n\nIdempotent means that repeating an operation has the same state effect as performing it once. It does not require identical return values: the first exit returns true, the next false, while the final state stays the same. A request ID for safe entry retries would be a separate feature."
+    },
+    {
+      "id": "lld-guide-contracts:choose-useful-failure-information",
+      "title": "Contracts — Choose useful failure information",
+      "url": "/lld/guides/contracts",
+      "text": "LLD: Contracts > Choose useful failure information\n\nThe sample distinguishes ALREADY_PARKED from FULL in a typed business exception. A caller can display the right explanation without matching an English error message. A null vehicle is invalid input and is rejected before allocation.\n\nThis is one explicit choice, not the only good API design. A result type can also represent expected refusals. Compare caller clarity, the surrounding code conventions and whether failure must be handled explicitly."
+    },
+    {
+      "id": "lld-guide-contracts:trace-the-contract-including-failure",
+      "title": "Contracts — Trace the contract, including failure",
+      "url": "/lld/guides/contracts",
+      "text": "LLD: Contracts > Trace the contract, including failure\n\nAssume a single-spot lot. CAR-A enters and receives ticket 1. CAR-B is refused because the lot is full. The original ticket is unchanged. Closing ticket 1 returns true; closing it again returns false. Available capacity stays 1 after the repeated exit."
+    },
+    {
+      "id": "lld-guide-contracts:go-deeper-substitute-an-implementation-safely",
+      "title": "Contracts — Go deeper: substitute an implementation safely",
+      "url": "/lld/guides/contracts",
+      "text": "LLD: Contracts > Go deeper: substitute an implementation safely\n\nIf a new EntryGate implementation silently evicts a parked car to admit another, it violates this contract even though the Java method signatures match. Behavioral compatibility matters as well as types.\n\nDocument side effects and concurrency guarantees. Our in-memory lot coordinates operations within one instance. It does not promise durable tickets after a restart, remote exactly-once delivery, fairness between threads or coordination across multiple servers."
+    },
+    {
+      "id": "lld-guide-validation-errors:overview",
+      "title": "Validation & errors — Overview",
+      "url": "/lld/guides/validation-errors",
+      "text": "LLD: Validation & errors > Overview\n\nChecking input is only half the job. A rejected update should leave the earlier valid state intact.\n\nSeparate boundary checks from domain rules and calculate fallible values before committing a change."
+    },
+    {
+      "id": "lld-guide-validation-errors:there-are-different-kinds-of-checks",
+      "title": "Validation & errors — There are different kinds of checks",
+      "url": "/lld/guides/validation-errors",
+      "text": "LLD: Validation & errors > There are different kinds of checks\n\nAt a boundary, check whether input has the required shape: is an amount present, is it an integer, and is an identifier supplied? Domain rules decide whether that value makes sense here: does the expense exist, and must the amount be positive?\n\nThe Java model still protects its own rules even if a web form already checked them. A different caller or a future UI can otherwise bypass the form. Show a useful error at the caller’s boundary rather than swallowing it."
+    },
+    {
+      "id": "lld-guide-validation-errors:a-small-exact-money-example",
+      "title": "Validation & errors — A small exact-money example",
+      "url": "/lld/guides/validation-errors",
+      "text": "LLD: Validation & errors > A small exact-money example\n\nAssume an expense ledger uses integer minor units. An amount of 200 means 200 of the chosen currency’s minor units; the example does not mix currencies. Editing lunch from 200 to 250 changes the total to 250. Editing it to −1 is refused, leaving the amount and total at 250.\n\nUsing an integer avoids floating-point rounding for these inputs, but integers can overflow. Math.addExact reports overflow instead of wrapping into an unrelated value. Real money rules also need a currency and a defined rounding policy when splitting amounts."
+    },
+    {
+      "id": "lld-guide-validation-errors:prepare-first-commit-second",
+      "title": "Validation & errors — Prepare first, commit second",
+      "url": "/lld/guides/validation-errors",
+      "text": "LLD: Validation & errors > Prepare first, commit second\n\nThe method first checks the ID and amount. It then calculates the complete next total. Only when both steps succeed does it edit live state. In this single-threaded example there is no partial update from the documented validation and arithmetic failures."
+    },
+    {
+      "id": "lld-guide-validation-errors:test-the-state-after-the-error",
+      "title": "Validation & errors — Test the state after the error",
+      "url": "/lld/guides/validation-errors",
+      "text": "LLD: Validation & errors > Test the state after the error\n\nAn assertThrows alone proves only that an error occurred. Also compare the old expense and total with their values afterwards. Test unknown IDs, non-positive amounts, duplicate additions and overflow.\n\nAssumed overflow case: lunch is 250 and another expense is 1. Replacing lunch with Long.MAX_VALUE requires Long.MAX_VALUE + 1, which cannot fit in a long. The operation must fail while total stays 251 and lunch stays 250. The executable test verifies both."
+    },
+    {
+      "id": "lld-guide-validation-errors:keep-failures-meaningful",
+      "title": "Validation & errors — Keep failures meaningful",
+      "url": "/lld/guides/validation-errors",
+      "text": "LLD: Validation & errors > Keep failures meaningful\n\nInvalid arguments and business refusals should have a clear meaning. Do not catch every exception and return success. Do not expose database details or secrets in a public error. Unexpected infrastructure failures belong at an application boundary that can log safely and return an honest failure.\n\nThe small ledger uses IllegalArgumentException for invalid changes and ArithmeticException for overflow. A larger application may map those to domain-specific results. Follow a consistent contract rather than introducing an exception hierarchy without a caller need."
+    },
+    {
+      "id": "lld-guide-validation-errors:go-deeper-know-what-this-example-does-not-guarantee",
+      "title": "Validation & errors — Go deeper: know what this example does not guarantee",
+      "url": "/lld/guides/validation-errors",
+      "text": "LLD: Validation & errors > Go deeper: know what this example does not guarantee\n\nPrepare-then-commit is not a replacement for a database transaction or concurrency control. This ledger is single-threaded and in-memory. Two concurrent edits would need an agreed coordination strategy.\n\nA change that spans a database and a payment provider has further failure points. Start by naming which state must stay consistent and what recovery means. Do not call an operation atomic just because it sits inside one Java method."
+    },
+    {
+      "id": "lld-guide-dependency-injection-testability:overview",
+      "title": "Dependency injection & testability — Overview",
+      "url": "/lld/guides/dependency-injection-testability",
+      "text": "LLD: Dependency injection & testability > Overview\n\nA dependency is something your code uses to do its work. Pass changeable things in, so a test can control them.\n\nInject time through a constructor and test before, at and after an expiry boundary."
+    },
+    {
+      "id": "lld-guide-dependency-injection-testability:find-the-hidden-dependency",
+      "title": "Dependency injection & testability — Find the hidden dependency",
+      "url": "/lld/guides/dependency-injection-testability",
+      "text": "LLD: Dependency injection & testability > Find the hidden dependency\n\nA pass expires after a chosen lifetime. If the code reads the real clock internally, a test may have to wait or run near a boundary. Time is a dependency even if there is no field called dependency.\n\nDependency injection means supplying a dependency from outside. It does not require Spring, annotations or a container. A constructor receiving a Clock is enough for this example."
+    },
+    {
+      "id": "lld-guide-dependency-injection-testability:specify-the-boundary-before-the-implementation",
+      "title": "Dependency injection & testability — Specify the boundary before the implementation",
+      "url": "/lld/guides/dependency-injection-testability",
+      "text": "LLD: Dependency injection & testability > Specify the boundary before the implementation\n\nAssume a five-minute pass issued at 10:00:00 UTC. It is valid before 10:05:00 and expired exactly at 10:05:00. Five minutes is 5 × 60 = 300 seconds. Choose that rule deliberately; “about five minutes” is not a testable contract.\n\nCapture expiresAt once when the pass is created. Recomputing it from now on every check would move the deadline forward and prevent normal expiry."
+    },
+    {
+      "id": "lld-guide-dependency-injection-testability:inject-only-what-varies",
+      "title": "Dependency injection & testability — Inject only what varies",
+      "url": "/lld/guides/dependency-injection-testability",
+      "text": "LLD: Dependency injection & testability > Inject only what varies\n\nClock supplies the current instant. The pass owns the expiry rule. Production code can supply a system UTC clock; tests can supply a controlled clock. The pass does not need to know which one it received."
+    },
+    {
+      "id": "lld-guide-dependency-injection-testability:test-the-exact-edge-without-sleeping",
+      "title": "Dependency injection & testability — Test the exact edge without sleeping",
+      "url": "/lld/guides/dependency-injection-testability",
+      "text": "LLD: Dependency injection & testability > Test the exact edge without sleeping\n\nThe test clock is a tiny helper in the downloadable test file. Moving it directly lets the test check 299, 300 and 301 seconds after issue. These are controlled inputs, not measured runtime results. No sleep or external service is needed."
+    },
+    {
+      "id": "lld-guide-dependency-injection-testability:do-not-mock-your-own-reasoning-away",
+      "title": "Dependency injection & testability — Do not mock your own reasoning away",
+      "url": "/lld/guides/dependency-injection-testability",
+      "text": "LLD: Dependency injection & testability > Do not mock your own reasoning away\n\nUse the real EntryPass with a controlled dependency. A test that replaces EntryPass itself with a mock and asserts that the mock returns true has not tested the expiry rule.\n\nClock.fixed is useful for a constant instant. The test helper allows the instant to move between assertions. A fake output sink or seeded random source can apply the same idea where output or randomness genuinely affects behavior. Add only the dependencies the contract needs."
+    },
+    {
+      "id": "lld-guide-dependency-injection-testability:go-deeper-wall-clock-time-is-a-policy-choice",
+      "title": "Dependency injection & testability — Go deeper: wall-clock time is a policy choice",
+      "url": "/lld/guides/dependency-injection-testability",
+      "text": "LLD: Dependency injection & testability > Go deeper: wall-clock time is a policy choice\n\nThis pass stores an absolute expiry instant. Moving the wall clock backwards can make an earlier instant appear valid again; that follows this example’s chosen policy. A stopwatch measuring elapsed time needs a monotonic time source, not an assumption that wall time never changes.\n\nAlso specify failure behavior. Clock implementations may fail, so the allocation pilot obtains the current instant before committing a ticket. Tests check that a failing clock leaves the lot unchanged. Dependency injection makes that failure reproducible as well as making happy-path tests faster."
+    },
+    {
+      "id": "lld-guide-state-machines:overview",
+      "title": "State machines — Overview",
+      "url": "/lld/guides/state-machines",
+      "text": "LLD: State machines > Overview\n\nA state machine describes the current situation, the events it accepts and the next situation. Start with a small game, not a diagram full of unfamiliar symbols.\n\nWrite a transition table and reject an invalid event without changing state."
+    },
+    {
+      "id": "lld-guide-state-machines:start-with-one-game",
+      "title": "State machines — Start with one game",
+      "url": "/lld/guides/state-machines",
+      "text": "LLD: State machines > Start with one game\n\nIn Tic-Tac-Toe, X plays first. A player chooses an empty cell. After a valid move the turn changes, unless somebody has won or the board is full. These rules connect state to behavior.\n\nState means information needed to decide the next valid action. Here it includes the board, whose turn it is and whether the game has ended. Storing only PLAYING is not enough to check an occupied cell."
+    },
+    {
+      "id": "lld-guide-state-machines:write-the-transition-before-the-classes",
+      "title": "State machines — Write the transition before the classes",
+      "url": "/lld/guides/state-machines",
+      "text": "LLD: State machines > Write the transition before the classes\n\nA guard is a condition that must be true before an action is accepted. For a move, the game must be playing, the caller must own the turn and the cell must be empty."
+    },
+    {
+      "id": "lld-guide-state-machines:check-first-change-state-second",
+      "title": "State machines — Check first; change state second",
+      "url": "/lld/guides/state-machines",
+      "text": "LLD: State machines > Check first; change state second\n\nThe Java example checks the terminal state, turn, position and cell before writing a mark. Checking for a win comes before checking for a draw, because the last free cell may complete a winning line.\n\nThe default board is 3×3. The executed follow-up supports N×N for 2 ≤ N ≤ 20, with N marks in a full line. It does not silently implement arbitrary K-in-a-row."
+    },
+    {
+      "id": "lld-guide-state-machines:use-an-enum-before-reaching-for-state-classes",
+      "title": "State machines — Use an enum before reaching for State classes",
+      "url": "/lld/guides/state-machines",
+      "text": "LLD: State machines > Use an enum before reaching for State classes\n\nAn enum names a fixed set of situations. An enum plus a transition method is often clearer for a small game. The State pattern moves state-specific behavior into separate objects; use it when the amount of distinct behavior justifies those objects.\n\nDo not store three independent booleans such as won, drawn and playing without a rule that prevents contradictory combinations. One status enum makes those combinations harder to express."
+    },
+    {
+      "id": "lld-guide-state-machines:go-deeper-every-mutation-needs-the-same-boundary",
+      "title": "State machines — Go deeper: every mutation needs the same boundary",
+      "url": "/lld/guides/state-machines",
+      "text": "LLD: State machines > Go deeper: every mutation needs the same boundary\n\nTwo simultaneous moves can both pass an unprotected turn check. The local reference synchronizes move and snapshots on the same game instance. That protects this in-memory object, not two servers or a saved game in a database.\n\nReturning the actual board array would bypass the move rules. The reference returns immutable copies. Its tests also enumerate reachable 3×3 states against a separate eight-line winner check."
+    },
+    {
+      "id": "lld-guide-solid:overview",
+      "title": "SOLID — Overview",
+      "url": "/lld/guides/solid",
+      "text": "LLD: SOLID > Overview\n\nSOLID is a set of design principles about responsibilities, contracts and dependencies. Use it to explain a real change; it is not a target number of classes or interfaces.\n\nExplain each principle with a concrete boundary and a counterexample."
+    },
+    {
+      "id": "lld-guide-solid:single-responsibility-one-coherent-reason-to-change",
+      "title": "SOLID — Single responsibility: one coherent reason to change",
+      "url": "/lld/guides/solid",
+      "text": "LLD: SOLID > Single responsibility: one coherent reason to change\n\nA quote calculator decides a price. A receipt renderer decides how to display it. A repository decides how to save it. Those decisions can change for different reasons, so combining all three makes unrelated edits risky.\n\nThis does not mean every method needs a new class. Keep small behavior together when it changes for the same reason."
+    },
+    {
+      "id": "lld-guide-solid:open-closed-identify-the-variation-that-actually-exists",
+      "title": "SOLID — Open/closed: identify the variation that actually exists",
+      "url": "/lld/guides/solid",
+      "text": "LLD: SOLID > Open/closed: identify the variation that actually exists\n\nOur quote flow multiplies unit price by quantity, then applies a discount policy. Supplying that policy lets the flow accept a new discount without adding another branch to its core arithmetic.\n\nFor two stable choices, a simple conditional can be clearer. Extract a boundary when variation or tests make it useful; do not predict every future promotion."
+    },
+    {
+      "id": "lld-guide-solid:liskov-substitution-preserve-the-promised-behavior",
+      "title": "SOLID — Liskov substitution: preserve the promised behavior",
+      "url": "/lld/guides/solid",
+      "text": "LLD: SOLID > Liskov substitution: preserve the promised behavior\n\nIf a discount promises a result from zero through the subtotal, an implementation that returns a negative price breaks that promise even if its Java method signature matches. The caller checks the result at the boundary; contract tests exercise the supplied policies.\n\nA subtype must not unexpectedly demand stronger inputs or provide weaker results than its declared contract. A read-only store that inherits a required writable operation and always throws is a warning that the shared abstraction may be wrong."
+    },
+    {
+      "id": "lld-guide-solid:interface-segregation-keep-caller-needs-small",
+      "title": "SOLID — Interface segregation: keep caller needs small",
+      "url": "/lld/guides/solid",
+      "text": "LLD: SOLID > Interface segregation: keep caller needs small\n\nA report reader should depend on read(), not on a large interface that also requires delete(), export() and administerUsers(). Smaller role-based interfaces let clients depend on the operations they use.\n\nDo not split an interface only to make it shorter. Split when clients need different responsibilities or implementations cannot honor the combined contract."
+    },
+    {
+      "id": "lld-guide-solid:dependency-inversion-depend-on-the-needed-contract",
+      "title": "SOLID — Dependency inversion: depend on the needed contract",
+      "url": "/lld/guides/solid",
+      "text": "LLD: SOLID > Dependency inversion: depend on the needed contract\n\nThe quote flow accepts a discount function. It does not construct a particular promotion service. The clock examples similarly accept Clock instead of reading the system clock everywhere.\n\nDependency injection is how a caller supplies that dependency. Dependency inversion is the design choice about which contract the higher-level policy depends on. A framework is optional."
+    },
+    {
+      "id": "lld-guide-solid:go-deeper-composition-still-needs-a-contract",
+      "title": "SOLID — Go deeper: composition still needs a contract",
+      "url": "/lld/guides/solid",
+      "text": "LLD: SOLID > Go deeper: composition still needs a contract\n\nWrapping a badly specified dependency does not fix its meaning. State the units, failure behavior and ownership first. In the reference, prices are nonnegative integer minor units, multiplication detects overflow and policies must not increase the subtotal.\n\nThe before/after examples are tested on the same standard and student policies. A new policy is a feature; extracting a policy without changing those outcomes is refactoring."
+    },
+    {
+      "id": "lld-guide-patterns-tradeoffs:overview",
+      "title": "Design patterns & trade-offs — Overview",
+      "url": "/lld/guides/patterns-tradeoffs",
+      "text": "LLD: Design patterns & trade-offs > Overview\n\nName the changing requirement first. Choose a pattern only when it makes that requirement easier to implement, test and explain.\n\nCompare eight patterns with simpler alternatives, and explain when each adds unnecessary complexity."
+    },
+    {
+      "id": "lld-guide-patterns-tradeoffs:start-with-the-force-not-the-pattern-name",
+      "title": "Design patterns & trade-offs — Start with the force, not the pattern name",
+      "url": "/lld/guides/patterns-tradeoffs",
+      "text": "LLD: Design patterns & trade-offs > Start with the force, not the pattern name\n\nA pattern names a recurring design solution and its trade-offs. First describe the requirement that is changing. Then ask whether a simpler function, conditional or constructor already solves it.\n\nThese eight references are a focused set, not a claim that they are the most frequently asked. Every Java example is original and included in the design download. The examples are small demonstrations, not production frameworks."
+    },
+    {
+      "id": "lld-guide-patterns-tradeoffs:strategy-choose-an-algorithm",
+      "title": "Design patterns & trade-offs — Strategy — choose an algorithm",
+      "url": "/lld/guides/patterns-tradeoffs",
+      "text": "LLD: Design patterns & trade-offs > Strategy — choose an algorithm\n\nNeed: use the same quote flow with different discount calculations. Supply a function that accepts a subtotal and returns a valid discounted total. PriceQuotes.STANDARD and STUDENT exercise the same contract.\n\nSimpler alternative: a conditional for two stable choices. Failure: a strategy returning a negative total or mixing rupees with paise violates the shared contract. The boundary check rejects invalid output; it cannot prove every future strategy is correct."
+    },
+    {
+      "id": "lld-guide-patterns-tradeoffs:factory-method-let-a-subtype-choose-the-product",
+      "title": "Design patterns & trade-offs — Factory Method — let a subtype choose the product",
+      "url": "/lld/guides/patterns-tradeoffs",
+      "text": "LLD: Design patterns & trade-offs > Factory Method — let a subtype choose the product\n\nNeed: keep a report workflow fixed while subclasses choose the formatter it uses. ReportJob.run() calls createFormatter(); UppercaseJob and PlainJob provide that creation hook.\n\nA static function that switches on an input is a Simple Factory, not automatically GoF Factory Method. The download runs both approaches. Prefer a constructor or simple factory when you do not need subclass-controlled creation."
+    },
+    {
+      "id": "lld-guide-patterns-tradeoffs:observer-notify-interested-listeners",
+      "title": "Design patterns & trade-offs — Observer — notify interested listeners",
+      "url": "/lld/guides/patterns-tradeoffs",
+      "text": "LLD: Design patterns & trade-offs > Observer — notify interested listeners\n\nNeed: announce an event without hardcoding every listener into its source. Our synchronous EventBus takes a recipient snapshot, calls each listener and returns any RuntimeExceptions after continuing delivery.\n\nSimpler alternative: call one known collaborator directly. Failure: a listener may throw, unsubscribe or run slowly. Our snapshot means an unsubscribe affects later events, not the current recipient list. This bus has no threads, durable queue, retry or exactly-once guarantee."
+    },
+    {
+      "id": "lld-guide-patterns-tradeoffs:decorator-wrap-the-same-contract",
+      "title": "Design patterns & trade-offs — Decorator — wrap the same contract",
+      "url": "/lld/guides/patterns-tradeoffs",
+      "text": "LLD: Design patterns & trade-offs > Decorator — wrap the same contract\n\nNeed: combine optional label formatting without a subclass for every combination. Plain, Brackets and Uppercase all implement Label; wrappers delegate to an inner Label.\n\nSimpler alternative: compose two string functions. Failure: decorators can change order-sensitive behavior or add surprising cost. Do not assume any two wrappers commute. Check the promised output for the specific order you use."
+    },
+    {
+      "id": "lld-guide-patterns-tradeoffs:builder-construct-a-complete-value",
+      "title": "Design patterns & trade-offs — Builder — construct a complete value",
+      "url": "/lld/guides/patterns-tradeoffs",
+      "text": "LLD: Design patterns & trade-offs > Builder — construct a complete value\n\nNeed: collect named options, validate required fields and publish an immutable Message. A builder may be incomplete; build() must not publish an invalid value.\n\nSimpler alternative: a constructor or named factory for a small number of required values. Failure: exposing a mutable builder as the finished message lets later edits change already-issued work. Our built record remains unchanged when the builder is reused."
+    },
+    {
+      "id": "lld-guide-patterns-tradeoffs:state-move-behavior-with-the-current-state",
+      "title": "Design patterns & trade-offs — State — move behavior with the current state",
+      "url": "/lld/guides/patterns-tradeoffs",
+      "text": "LLD: Design patterns & trade-offs > State — move behavior with the current state\n\nNeed: an order accepts send or cancel only while DRAFT. Our Phase objects return the next phase; terminal phases reject those actions. The state changes only after a transition succeeds.\n\nSimpler alternative: the enum transition method from guide 7. Failure: two sources of state, such as an enum and a separate State object, can disagree. This small example uses only the State object and is single-threaded."
+    },
+    {
+      "id": "lld-guide-patterns-tradeoffs:adapter-translate-a-mismatched-interface",
+      "title": "Design patterns & trade-offs — Adapter — translate a mismatched interface",
+      "url": "/lld/guides/patterns-tradeoffs",
+      "text": "LLD: Design patterns & trade-offs > Adapter — translate a mismatched interface\n\nNeed: a legacy sensor reports millimetres while the caller needs centimetres. SensorAdapter converts the units and presents the method the caller expects.\n\nSimpler alternative: one conversion function at the boundary. Failure: a wrapper with a compatible method name but the wrong units is still wrong. The test uses an assumed reading of 25 millimetres and checks 25 / 10.0 = 2.5 centimetres."
+    },
+    {
+      "id": "lld-guide-patterns-tradeoffs:singleton-share-one-explicitly-limited-instance",
+      "title": "Design patterns & trade-offs — Singleton — share one explicitly limited instance",
+      "url": "/lld/guides/patterns-tradeoffs",
+      "text": "LLD: Design patterns & trade-offs > Singleton — share one explicitly limited instance\n\nNeed: occasionally an immutable process-local rules object has one shared identity. The enum example supplies a constant limit. It is not a global connection pool or a shared mutable registry.\n\nSimpler alternative: construct once and pass the instance or an IntSupplier explicitly. One enum instance is local to its defining class loader, not one per distributed system. Safe enum initialization does not make arbitrary mutable fields thread-safe; read the concurrency guide before adding any."
+    },
+    {
+      "id": "lld-guide-concurrency:overview",
+      "title": "Concurrency — Overview",
+      "url": "/lld/guides/concurrency",
+      "text": "LLD: Concurrency > Overview\n\nConcurrency means work can overlap. A race happens when the result depends on an unsafe ordering of shared operations. Trace that ordering before choosing a lock.\n\nProtect one compound rule with one coordination boundary and test a controlled conflict."
+    },
+    {
+      "id": "lld-guide-concurrency:read-the-lost-update-trace",
+      "title": "Concurrency — Read the lost-update trace",
+      "url": "/lld/guides/concurrency",
+      "text": "LLD: Concurrency > Read the lost-update trace\n\nAssume a counter starts at 0. Both callers read 0. Each calculates 1 and writes it back. Two increments have produced 1 instead of 2. Each individual read or write can be visible without the whole read-change-write action being atomic."
+    },
+    {
+      "id": "lld-guide-concurrency:protect-the-rule-not-just-one-line",
+      "title": "Concurrency — Protect the rule, not just one line",
+      "url": "/lld/guides/concurrency",
+      "text": "LLD: Concurrency > Protect the rule, not just one line\n\nAtomic means other participating operations cannot observe or interleave a partial change through the same coordination boundary. A synchronized method acquires the monitor of its object. All operations that access the protected state must follow the same rule.\n\nThe correct counter protects both increment and reading. A volatile field gives visibility/order guarantees for that field, but does not make observed + 1 a compound atomic operation."
+    },
+    {
+      "id": "lld-guide-concurrency:a-safe-collection-is-not-a-complete-transaction",
+      "title": "Concurrency — A safe collection is not a complete transaction",
+      "url": "/lld/guides/concurrency",
+      "text": "LLD: Concurrency > A safe collection is not a complete transaction\n\nA ConcurrentHashMap safely supports its documented individual operations. It does not make check vehicle, find spot, issue ticket and occupy spot across several data structures into one allocation.\n\nOur ParkingGarage holds one monitor across the full allocation and returns snapshots. This is easy to reason about for a small local model. A database or multiple processes needs a different coordination design."
+    },
+    {
+      "id": "lld-guide-concurrency:avoid-holding-locks-across-slow-outside-work",
+      "title": "Concurrency — Avoid holding locks across slow outside work",
+      "url": "/lld/guides/concurrency",
+      "text": "LLD: Concurrency > Avoid holding locks across slow outside work\n\nAn external network call while holding a lock can delay every other caller. Keep critical sections small, but do not move a required check outside the lock and accidentally reintroduce the race.\n\nA safe redesign may reserve an intermediate state, do outside work, then complete or compensate. That adds failure states and belongs in an explicitly changed contract; it is not a free optimization."
+    },
+    {
+      "id": "lld-guide-concurrency:go-deeper-visibility-deadlock-and-snapshots",
+      "title": "Concurrency — Go deeper: visibility, deadlock and snapshots",
+      "url": "/lld/guides/concurrency",
+      "text": "LLD: Concurrency > Go deeper: visibility, deadlock and snapshots\n\nHappens-before is the Java ordering relationship that makes earlier writes visible under defined synchronization rules. Releasing a monitor and later acquiring that same monitor is one such rule.\n\nDeadlock can occur when A holds lock 1 and waits for lock 2 while B holds lock 2 and waits for lock 1. Prefer one lock for this small model; if multiple locks are necessary, define and follow a shared acquisition order. Do not claim fairness from synchronized.\n\nImmutable values and copied snapshots reduce the state callers can change. They do not coordinate a larger mutation by themselves. Even an LRU get changes recency and must follow the cache lock."
+    },
+    {
+      "id": "lld-guide-concurrency:make-a-conflict-reproducible",
+      "title": "Concurrency — Make a conflict reproducible",
+      "url": "/lld/guides/concurrency",
+      "text": "LLD: Concurrency > Make a conflict reproducible\n\nThe deliberately unsafe counter uses a barrier so both callers read before either writes. It demonstrates a lost update without depending on lucky timing. The corrected counter and one-spot garage have bounded concurrent tests.\n\nFutures and barriers have time limits so a broken test fails instead of waiting forever. A passing concurrency test checks selected executions; it is not proof of every possible interleaving. Thread.sleep is not a correctness mechanism."
+    },
+    {
+      "id": "lld-guide-refactoring:overview",
+      "title": "Refactoring — Overview",
+      "url": "/lld/guides/refactoring",
+      "text": "LLD: Refactoring > Overview\n\nRefactoring changes the internal structure while preserving observable behavior. First make the behavior clear enough to detect an accidental change.\n\nRun the same contract checks before and after a small structural change."
+    },
+    {
+      "id": "lld-guide-refactoring:separate-a-refactor-from-a-new-rule",
+      "title": "Refactoring — Separate a refactor from a new rule",
+      "url": "/lld/guides/refactoring",
+      "text": "LLD: Refactoring > Separate a refactor from a new rule\n\nAssume a quote is unit price × quantity, in minor units. Standard orders pay the subtotal. Student orders subtract floor(subtotal / 5). Changing that rounding rule changes behavior; extracting the calculation into a policy need not.\n\nThe assumption is a teaching tariff, not a tax or business rule that applies everywhere."
+    },
+    {
+      "id": "lld-guide-refactoring:capture-the-contract-you-intend-to-preserve",
+      "title": "Refactoring — Capture the contract you intend to preserve",
+      "url": "/lld/guides/refactoring",
+      "text": "LLD: Refactoring > Capture the contract you intend to preserve\n\nRecord valid inputs, boundary outputs and rejections. Both versions reject negative inputs and arithmetic overflow. For the supplied standard and student policies, both return the same total.\n\nA legacy bug is not automatically a rule worth keeping. If you decide to fix a bug, label and test that behavior change separately instead of hiding it inside a refactor."
+    },
+    {
+      "id": "lld-guide-refactoring:make-one-small-extraction",
+      "title": "Refactoring — Make one small extraction",
+      "url": "/lld/guides/refactoring",
+      "text": "LLD: Refactoring > Make one small extraction\n\nThe after version takes the discount calculation as a dependency. It keeps validation and multiplication together, then checks the policy result. Compare it to PriceQuotes.before() in the download.\n\nThe tests compare both versions across 600 assumed price/quantity combinations for each original policy, then exercise negative input, overflow and a broken policy."
+    },
+    {
+      "id": "lld-guide-refactoring:keep-a-simpler-alternative-available",
+      "title": "Refactoring — Keep a simpler alternative available",
+      "url": "/lld/guides/refactoring",
+      "text": "LLD: Refactoring > Keep a simpler alternative available\n\nIf there are only two stable choices, keeping the original conditional can be a good design. The extracted policy becomes useful when callers choose or test discounts independently.\n\nDo not add an abstraction and delete the tests because the new code looks cleaner. Smaller classes do not by themselves prove better behavior."
+    },
+    {
+      "id": "lld-guide-refactoring:go-deeper-preserve-more-than-return-values",
+      "title": "Refactoring — Go deeper: preserve more than return values",
+      "url": "/lld/guides/refactoring",
+      "text": "LLD: Refactoring > Go deeper: preserve more than return values\n\nCallers may depend on exception type, state effects, ordering, repeated-request behavior or a declared performance constraint. List which of these form your contract before changing data structures.\n\nFor LRU, replacing the manual list with LinkedHashMap is valid only if hits and updates keep the same recency order and the null/capacity policies remain unchanged. The two implementations run shared contract tests and seeded operation sequences."
+    },
+    {
+      "id": "lld-guide-interview-delivery:overview",
+      "title": "Interview delivery — Overview",
+      "url": "/lld/guides/interview-delivery",
+      "text": "LLD: Interview delivery > Overview\n\nWork in a visible loop: clarify, model, implement a thin slice, test, then explain a change. The goal is a correct design you can defend, not a memorized class diagram.\n\nDeliver and explain a small working design, including its limits and follow-ups."
+    },
+    {
+      "id": "lld-guide-interview-delivery:clarify-the-smallest-useful-contract",
+      "title": "Interview delivery — Clarify the smallest useful contract",
+      "url": "/lld/guides/interview-delivery",
+      "text": "LLD: Interview delivery > Clarify the smallest useful contract\n\nFor a cache, ask about capacity, nulls, misses, recency and concurrency. For parking, ask about eligible spots, repeated exits and pricing units. Say which assumptions you are making and ask which follow-up matters.\n\nDo not spend the whole discussion listing nouns. A useful first result is an input, expected output and refusal that another person could test."
+    },
+    {
+      "id": "lld-guide-interview-delivery:model-responsibilities-around-the-rule",
+      "title": "Interview delivery — Model responsibilities around the rule",
+      "url": "/lld/guides/interview-delivery",
+      "text": "LLD: Interview delivery > Model responsibilities around the rule\n\nName the state that must stay consistent and give it one owner. Draw the important relationship and walk through one request. Explain why that owner has the information needed to protect the rule.\n\nA game move changes board, turn and status together. A cache hit changes the recency list as well as returning a value. Those details matter more than the number of boxes."
+    },
+    {
+      "id": "lld-guide-interview-delivery:implement-a-thin-working-slice",
+      "title": "Interview delivery — Implement a thin working slice",
+      "url": "/lld/guides/interview-delivery",
+      "text": "LLD: Interview delivery > Implement a thin working slice\n\nStart with a normal action and its important rejection. Compile and test before adding every extension. Keep code legible enough to narrate: validation, calculation, then state publication.\n\nUse the reference downloads in your own editor. PrepStack does not execute your code, submit it for grading or infer independent work from opening a page."
+    },
+    {
+      "id": "lld-guide-interview-delivery:use-a-test-to-explain-your-reasoning",
+      "title": "Interview delivery — Use a test to explain your reasoning",
+      "url": "/lld/guides/interview-delivery",
+      "text": "LLD: Interview delivery > Use a test to explain your reasoning\n\nShow a normal path, a boundary and a failure that leaves state unchanged. Add one controlled conflict only when concurrency is in scope. Explain expected state, not just “it runs”.\n\nFor the assumed LRU trace: put A, put B, get A, put C with capacity 2. B is evicted. Use that concrete expectation before discussing implementation complexity."
+    },
+    {
+      "id": "lld-guide-interview-delivery:change-one-requirement-and-defend-the-cost",
+      "title": "Interview delivery — Change one requirement and defend the cost",
+      "url": "/lld/guides/interview-delivery",
+      "text": "LLD: Interview delivery > Change one requirement and defend the cost\n\nCompare a valid simpler alternative. Explain which guarantee your new choice adds, what complexity it introduces and which assumptions still limit it.\n\nIf you get stuck, state what you know and reduce the problem. A fresher can use a course or personal project example; do not invent production incidents or measurements."
+    },
+    {
+      "id": "lld-guide-interview-delivery:optional-rehearsal-and-honest-self-review",
+      "title": "Interview delivery — Optional rehearsal and honest self-review",
+      "url": "/lld/guides/interview-delivery",
+      "text": "LLD: Interview delivery > Optional rehearsal and honest self-review\n\nBegin untimed. If useful, use the existing 90-minute practice convention: 10 requirements + 15 design + 40 implementation + 15 tests + 10 explanation. Pause when interrupted. This is our practice aid, not a promise about an employer’s format.\n\nThe self-review weights below are a checklist, not an automatic score or hiring prediction. Record which hints or references you used, then try a changed task without them."
+    },
+    {
+      "id": "lld-case-tic-tac-toe:overview",
+      "title": "Tic-Tac-Toe — Overview",
+      "url": "/lld/cases/tic-tac-toe?stage=understand",
+      "text": "LLD: Tic-Tac-Toe > Overview\n\nTwo players, one board. Make every move valid, keep turns consistent and stop when the game ends."
+    },
+    {
+      "id": "lld-case-tic-tac-toe:the-smallest-useful-game",
+      "title": "Tic-Tac-Toe — The smallest useful game",
+      "url": "/lld/cases/tic-tac-toe?stage=understand",
+      "text": "LLD: Tic-Tac-Toe > The smallest useful game\n\nBuild a local game for two human players, X and O. X goes first. The normal board is 3×3; a player wins by filling a complete row, column or diagonal. If all cells are filled with no winner, the game is a draw.\n\nThis is a model and Java library, not a browser game or opponent. Exclude login, networking, AI moves, undo and persistent match history. Opening this worked case does not prove an independent attempt."
+    },
+    {
+      "id": "lld-case-tic-tac-toe:contract-and-refusals",
+      "title": "Tic-Tac-Toe — Contract and refusals",
+      "url": "/lld/cases/tic-tac-toe?stage=understand",
+      "text": "LLD: Tic-Tac-Toe > Contract and refusals\n\nmove(player, row, column) accepts one mark only while PLAYING, only for the current player and only at a valid empty cell. It returns the new status. Wrong turn or a finished game throws IllegalStateException; an invalid/occupied coordinate throws IllegalArgumentException. A null player is rejected.\n\nAny rejection leaves board, turn and status unchanged. board() returns immutable row and board snapshots. After a terminal move, turn() identifies the last player; it is not a playable next turn."
+    },
+    {
+      "id": "lld-case-tic-tac-toe:follow-one-assumed-game",
+      "title": "Tic-Tac-Toe — Follow one assumed game",
+      "url": "/lld/cases/tic-tac-toe?stage=understand",
+      "text": "LLD: Tic-Tac-Toe > Follow one assumed game\n\nCoordinates below start at zero. There is no random input or measured user behavior in this example."
+    },
+    {
+      "id": "lld-case-parking-lot:overview",
+      "title": "Parking Lot — Overview",
+      "url": "/lld/cases/parking-lot?stage=understand",
+      "text": "LLD: Parking Lot > Overview\n\nAllocate an eligible spot, issue a ticket and close the visit safely—even when two gates request the last spot."
+    },
+    {
+      "id": "lld-case-parking-lot:scope-and-explicit-assumptions",
+      "title": "Parking Lot — Scope and explicit assumptions",
+      "url": "/lld/cases/parking-lot?stage=understand",
+      "text": "LLD: Parking Lot > Scope and explicit assumptions\n\nBuild one in-memory garage with an ordered fixed list of SMALL and LARGE spots. A CAR needs LARGE. A MOTORCYCLE fits either. Choose the first eligible free spot in the configured order. Vehicle and spot IDs are nonblank, case-sensitive strings.\n\nInclude admission, active tickets, exit receipts and an injected clock. Exclude reservations, floors, payment providers, databases and crash recovery. The receipt is a calculated price, not a charge. Historical receipts and request IDs stay in memory for this bounded exercise."
+    },
+    {
+      "id": "lld-case-parking-lot:define-every-result",
+      "title": "Parking Lot — Define every result",
+      "url": "/lld/cases/parking-lot?stage=understand",
+      "text": "LLD: Parking Lot > Define every result\n\nenter returns ACCEPTED with a ticket, ALREADY_PARKED if that vehicle has an active ticket, or FULL if no eligible spot is free. Rejected admissions carry no ticket and make no allocation. Invalid input throws instead of returning a business rejection.\n\nexit returns an empty Optional for an unknown ticket, or a Receipt for a known visit. Repeating a successful exit returns its original receipt and never releases another vehicle’s spot. Blank ticket IDs are invalid."
+    },
+    {
+      "id": "lld-case-parking-lot:assumed-tariff-not-a-real-parking-price",
+      "title": "Parking Lot — Assumed tariff, not a real parking price",
+      "url": "/lld/cases/parking-lot?stage=understand",
+      "text": "LLD: Parking Lot > Assumed tariff, not a real parking price\n\nAssume INR with integer paise, an hourly rate of 5,000 paise (₹50), a minimum of one hour and rounding up any partial hour. At entry time itself the fee is one hour. At exactly 3,600 seconds it is still one hour. One nanosecond later it is two."
+    },
+    {
+      "id": "lld-case-parking-lot:first-follow-the-normal-path",
+      "title": "Parking Lot — First follow the normal path",
+      "url": "/lld/cases/parking-lot?stage=understand",
+      "text": "LLD: Parking Lot > First follow the normal path\n\nAssume spot order S1(SMALL), L1(LARGE). A car gets L1; another car receives FULL even though S1 is free. A motorcycle can then get S1. “Any free spot” is not enough: eligibility matters."
+    },
+    {
+      "id": "lld-case-splitwise:overview",
+      "title": "Splitwise-style expense sharing — Overview",
+      "url": "/lld/cases/splitwise?stage=understand",
+      "text": "LLD: Splitwise-style expense sharing > Overview\n\nRecord who paid, preserve every minor unit and settle a direct debt without creating or losing money."
+    },
+    {
+      "id": "lld-case-splitwise:keep-one-currency-and-one-meaning",
+      "title": "Splitwise-style expense sharing — Keep one currency and one meaning",
+      "url": "/lld/cases/splitwise?stage=understand",
+      "text": "LLD: Splitwise-style expense sharing > Keep one currency and one meaning\n\nBuild an original educational expense book for a fixed nonempty group. Choose one three-letter uppercase currency label at construction. All amounts are positive integer minor units; for assumed INR examples, 100 paise is ₹1. The label is not a currency-conversion service.\n\nThe payer must be a registered member and may pay on behalf of other members. Shares may include the payer but need not. The share map must be nonempty, use only members, contain nonnegative values and sum exactly to the positive total."
+    },
+    {
+      "id": "lld-case-splitwise:what-an-expense-and-settlement-mean",
+      "title": "Splitwise-style expense sharing — What an expense and settlement mean",
+      "url": "/lld/cases/splitwise?stage=understand",
+      "text": "LLD: Splitwise-style expense sharing > What an expense and settlement mean\n\nrecordExpense(id, payer, total, shares) adds what each other participant owes the payer. A payer’s own share creates no debt to themself. Opposite debts between the same pair cancel. Operation IDs are unique across expenses and settlements; a duplicate is rejected without change.\n\nsettle(id, debtor, creditor, amount) reduces an existing direct debt between those two members. Reject self-payment, wrong direction and overpayment. This records an assumed settlement; it does not move real money."
+    },
+    {
+      "id": "lld-case-splitwise:equal-does-not-mean-losing-the-remainder",
+      "title": "Splitwise-style expense sharing — Equal does not mean losing the remainder",
+      "url": "/lld/cases/splitwise?stage=understand",
+      "text": "LLD: Splitwise-style expense sharing > Equal does not mean losing the remainder\n\nAssume a tiny 100-paise expense split among A, B and C. Base share is 100 / 3 = 33, with remainder 1. Give the extra paise to the first sorted member ID: A=34, B=33, C=33.\n\nThis deterministic tie rule is an explicit teaching policy. It is not a claim about the real Splitwise product. Exclude multiple currencies, receipt uploads, balances imported from a bank, expense edits/deletes and minimum-transfer debt simplification."
+    },
+    {
+      "id": "lld-case-splitwise:trace-the-net-balances",
+      "title": "Splitwise-style expense sharing — Trace the net balances",
+      "url": "/lld/cases/splitwise?stage=understand",
+      "text": "LLD: Splitwise-style expense sharing > Trace the net balances\n\nA positive net balance means the member should receive money; a negative value means they owe money. Net balances summarize the direct ledger; they do not authorize every possible pairwise payment."
+    },
+    {
+      "id": "lld-case-lru-cache:overview",
+      "title": "LRU Cache — Overview",
+      "url": "/lld/cases/lru-cache?stage=understand",
+      "text": "LLD: LRU Cache > Overview\n\nFind an entry quickly, promote every hit and remove the least recently used entry when capacity is full."
+    },
+    {
+      "id": "lld-case-lru-cache:write-the-exact-cache-contract",
+      "title": "LRU Cache — Write the exact cache contract",
+      "url": "/lld/cases/lru-cache?stage=understand",
+      "text": "LLD: LRU Cache > Write the exact cache contract\n\nA cache stores up to capacity key/value pairs. get(key) returns Optional.empty() on a miss; a hit returns its value and makes that key most recent. put inserts or replaces a value and makes that key most recent. A full insertion evicts the least recent key.\n\nCapacity is a nonnegative entry count, not a memory-byte limit. Zero capacity accepts valid puts but retains nothing. Negative capacity is rejected. Null keys and values are rejected. Keys must keep stable equality and hash codes while stored."
+    },
+    {
+      "id": "lld-case-lru-cache:use-a-trace-before-a-linked-list",
+      "title": "LRU Cache — Use a trace before a linked list",
+      "url": "/lld/cases/lru-cache?stage=understand",
+      "text": "LLD: LRU Cache > Use a trace before a linked list\n\nAssume capacity 2. Order below is least recent → most recent. A miss does not change order. Updating an existing key counts as an access."
+    },
+    {
+      "id": "lld-case-lru-cache:what-is-outside-scope",
+      "title": "LRU Cache — What is outside scope?",
+      "url": "/lld/cases/lru-cache?stage=understand",
+      "text": "LLD: LRU Cache > What is outside scope?\n\nExclude TTL expiry, loading from a backend, disk persistence, distributed caches and memory-byte accounting. These add different eviction, failure and concurrency rules. This case is an in-memory Java data structure.\n\nAn Optional avoids using −1 as a miss when −1 could itself be a valid value. leastToMostRecent() returns an immutable inspection snapshot, not a live view into the list."
+    },
+    {
+      "id": "lld-case-logging:overview",
+      "title": "Logging — Overview",
+      "url": "/lld/cases/logging?stage=understand",
+      "text": "LLD: Logging > Overview\n\nRoute one event to the right local destinations, keep delivery order clear and report failures without hiding successful writes."
+    },
+    {
+      "id": "lld-case-logging:start-with-the-normal-path",
+      "title": "Logging — Start with the normal path",
+      "url": "/lld/cases/logging?stage=understand",
+      "text": "LLD: Logging > Start with the normal path\n\nAn application records an event with a level and message. A level says how serious the event is. A formatter turns the event into text. A sink is a destination that accepts that text, such as a local file or a test list. Each sink has its own minimum level, called its threshold.\n\nBuild LogPipeline as one synchronous object: the caller waits while eligible sinks are called. Keep configuration fixed after construction. Include filtering, formatting, writing, flushing and closing. Exclude network delivery, file rotation, background workers and durable retry. This exercise is an original local design, not an implementation of a particular logging framework."
+    },
+    {
+      "id": "lld-case-logging:make-filtering-and-results-precise",
+      "title": "Logging — Make filtering and results precise",
+      "url": "/lld/cases/logging?stage=understand",
+      "text": "LLD: Logging > Make filtering and results precise\n\nUse the reference level order. An event at a sink's threshold qualifies, as does a more serious event. Lower-level events do not reach that sink. A fully filtered event should not need formatting or writing. A qualifying event is formatted once and its text is offered to eligible sinks in configured order.\n\nAn ordinary sink failure must not stop attempts to later eligible sinks. Return a list of failures to the caller after those attempts; an empty list means none of the attempted writes reported failure. This is partial delivery: a reported failure does not undo a write that already succeeded. A clock or formatter failure happens before any sink write. Reject logging after closure, including an otherwise filtered event."
+    },
+    {
+      "id": "lld-case-logging:assumed-routing-example",
+      "title": "Logging — Assumed routing example",
+      "url": "/lld/cases/logging?stage=understand",
+      "text": "LLD: Logging > Assumed routing example\n\nAssume DEBUG is below INFO, which is below ERROR. Configure sink A at INFO and sink B at ERROR, in that order. The table counts attempted writes, not durable storage acknowledgements."
+    },
+    {
+      "id": "lld-case-elevator:overview",
+      "title": "Elevator — Overview",
+      "url": "/lld/cases/elevator?stage=understand",
+      "text": "LLD: Elevator > Overview\n\nModel a single car with explicit steps, ordered stops and door rules, then explain what changes when the dispatch policy changes."
+    },
+    {
+      "id": "lld-case-elevator:one-request-then-one-step",
+      "title": "Elevator — One request, then one step",
+      "url": "/lld/cases/elevator?stage=understand",
+      "text": "LLD: Elevator > One request, then one step\n\nAssume one car starts at floor 0 with its door closed. Floors are whole numbers from 0 through the configured top floor, including both ends. The reference accepts a top floor from 1 through 10,000. A request adds a valid destination. A step advances the software model once; it is not a claim about seconds or physical movement.\n\nIf the door is open, the next step closes it without moving. Otherwise, take the first pending stop: if already there, open the door and remove that stop; if elsewhere, move exactly one floor toward it and open on arrival. If there is no stop and the door is closed, a step leaves the car idle."
+    },
+    {
+      "id": "lld-case-elevator:freeze-dispatch-and-scope",
+      "title": "Elevator — Freeze dispatch and scope",
+      "url": "/lld/cases/elevator?stage=understand",
+      "text": "LLD: Elevator > Freeze dispatch and scope\n\nDispatch means choosing which request to serve next. Use FIFO, first in first out: serve unique pending destinations in their accepted order. A duplicate pending floor does not add another stop or jump ahead. A request for the current floor joins this same queue; if it is first, the next eligible step opens the door.\n\nInclude requests, a floor and door snapshot, and deterministic steps that tests control directly. Exclude passenger capacity, sensors, emergencies, motors, hall-call direction, networks and multiple cars. This is a software state-machine exercise, not safety software for a real elevator."
+    },
+    {
+      "id": "lld-case-elevator:assumed-ordinary-journey",
+      "title": "Elevator — Assumed ordinary journey",
+      "url": "/lld/cases/elevator?stage=understand",
+      "text": "LLD: Elevator > Assumed ordinary journey\n\nAssume floors 0 through 3, start at 0, and request floor 2. Each moving step changes the floor by 1, so reaching 2 takes 2 moving steps. Opening on arrival happens within the second step."
+    },
+    {
+      "id": "lld-case-rate-limiter:overview",
+      "title": "Rate Limiter — Overview",
+      "url": "/lld/cases/rate-limiter?stage=understand",
+      "text": "LLD: Rate Limiter > Overview\n\nAdmit requests with a per-key fixed window, make time boundaries testable and expose the burst that this simple algorithm permits."
+    },
+    {
+      "id": "lld-case-rate-limiter:one-key-spends-its-allowance",
+      "title": "Rate Limiter — One key spends its allowance",
+      "url": "/lld/cases/rate-limiter?stage=understand",
+      "text": "LLD: Rate Limiter > One key spends its allowance\n\nA rate limiter decides whether a request may proceed. Build FixedWindowLimiter: each key, such as a caller ID, gets a positive whole-number limit in each fixed-duration window. A key is an identity chosen by the application; the limiter cannot prove that it represents a real person.\n\nA fixed window partitions time into non-overlapping ranges of equal length. For nonnegative time t and window length W, the window number is floor(t / W), meaning division rounded down. The start belongs to its window; the next boundary belongs to the next window. Within a key's window, accept until its count reaches the limit, then refuse further requests without spending more permits."
+    },
+    {
+      "id": "lld-case-rate-limiter:time-is-an-explicit-input-dependency",
+      "title": "Rate Limiter — Time is an explicit input dependency",
+      "url": "/lld/cases/rate-limiter?stage=understand",
+      "text": "LLD: Rate Limiter > Time is an explicit input dependency\n\nSupply time through an injected source so tests can choose exact instants. Use nanoseconds, where 1 second is 1,000,000,000 nanoseconds. This bounded exercise starts at a nonnegative reading and requires time never to go backward. Reject a backward reading before changing limiter state.\n\nInclude independent key counters, window rollover and synchronized admission on one instance. Exclude shared quotas across processes, automatic key cleanup, retry queues and token refill. This is a fixed-window case; the later token-bucket assignment has a different contract."
+    },
+    {
+      "id": "lld-case-rate-limiter:assumed-normal-trace",
+      "title": "Rate Limiter — Assumed normal trace",
+      "url": "/lld/cases/rate-limiter?stage=understand",
+      "text": "LLD: Rate Limiter > Assumed normal trace\n\nAssume limit 2, W = 10 nanoseconds and key A. These deliberately small times make the arithmetic visible; they are not suggested production settings. floor(9 / 10) = 0 and floor(10 / 10) = 1."
+    },
+    {
+      "id": "lld-case-bookmyshow:overview",
+      "title": "BookMyShow — Overview",
+      "url": "/lld/cases/bookmyshow?stage=understand",
+      "text": "LLD: BookMyShow > Overview\n\nHold a whole set of seats for one show, confirm before the deadline and make retries and expiry safe under competing buyers."
+    },
+    {
+      "id": "lld-case-bookmyshow:start-with-one-buyer-and-one-show",
+      "title": "BookMyShow — Start with one buyer and one show",
+      "url": "/lld/cases/bookmyshow?stage=understand",
+      "text": "LLD: BookMyShow > Start with one buyer and one show\n\nA hold temporarily reserves a requested set of seats. Its TTL, time to live, is the positive duration for which the buyer may confirm. Before the deadline, confirmation makes the reservation final in this model. Releasing an active hold returns its seats. At or after its deadline, an unconfirmed hold expires.\n\nBuild SeatBookings for configured shows and show-specific seats. Seat A1 in show S1 is different inventory from seat A1 in show S2. Hold all requested seats or none: never reserve half of a buyer's requested set. Include hold IDs, replay, confirmation, release and explicit expiry cleanup. Exclude payments, prices, login, databases and cross-process booking. This is an original exercise using a familiar booking scenario, not a claim about BookMyShow's internal design."
+    },
+    {
+      "id": "lld-case-bookmyshow:identity-rejection-and-expiry-are-separate-rules",
+      "title": "BookMyShow — Identity, rejection and expiry are separate rules",
+      "url": "/lld/cases/bookmyshow?stage=understand",
+      "text": "LLD: BookMyShow > Identity, rejection and expiry are separate rules\n\nA successful hold records its ID and original request payload, meaning its show, requested seats and duration. Retrying the same ID with the same payload returns the saved hold with its current state and original deadline. It does not restore HELD or refresh the deadline. Reusing that ID with a different payload is a conflict, even after the old hold expires. A replay is not permission to allocate those seats again.\n\nConfirm and release return a State enum, a named set of possible states, rather than one ambiguous true or false. Missing holds and invalid IDs are rejected. Terminal states are CONFIRMED, RELEASED and EXPIRED; terminal means the state cannot return to HELD. Repeating the matching terminal operation returns its state; EXPIRED stays EXPIRED for either operation. Conflicting transitions, such as releasing CONFIRMED or confirming RELEASED, are rejected without returning seats."
+    },
+    {
+      "id": "lld-case-bookmyshow:assumed-normal-trace",
+      "title": "BookMyShow — Assumed normal trace",
+      "url": "/lld/cases/bookmyshow?stage=understand",
+      "text": "LLD: BookMyShow > Assumed normal trace\n\nAssume show S1 has seats A1, A2 and A3. At t = 0 seconds, H1 holds {A1, A2} for 10 seconds, so its deadline is 0 + 10 = 10 seconds. Confirm at t = 9, before the deadline. Counts refer to seats, not hold records."
+    }
+  ]
+}

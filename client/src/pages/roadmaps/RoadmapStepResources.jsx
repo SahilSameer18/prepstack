@@ -29,6 +29,13 @@ export default function RoadmapStepResources({ step, isDsa }) {
         </div>
       )}
       {isDsa && <ThinkingLinks step={step.id} />}
+      {step.practice?.some(entry => entry.kind === 'notes' && entry.target.startsWith('oops:')) && (
+        <div>
+          <h3 className="text-base font-semibold text-fg">Try object design (optional)</h3>
+          <p className="mt-2 text-sm text-fg-3">Apply OOP to a small design with Java examples. This does not change your roadmap progress or study schedule.</p>
+          <Link to="/lld/guides/requirements" className="inline-flex min-h-11 items-center gap-2 text-sm text-brand">Start LLD foundations <ArrowRight aria-hidden="true" /></Link>
+        </div>
+      )}
       <div className="divide-y divide-ink/15 border-y border-ink/15">
         {step.checkpoint?.length > 0 && (
           <details className="py-1">

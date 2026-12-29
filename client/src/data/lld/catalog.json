@@ -132,28 +132,28 @@
       "slug": "logging",
       "title": "Logging",
       "summary": "Extensibility and output sinks",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-case-elevator",
       "slug": "elevator",
       "title": "Elevator",
       "summary": "State machines",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-case-rate-limiter",
       "slug": "rate-limiter",
       "title": "Rate Limiter",
       "summary": "Time and concurrency",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-case-bookmyshow",
       "slug": "bookmyshow",
       "title": "BookMyShow",
       "summary": "Reservations and consistency",
-      "status": "planned"
+      "status": "available"
     }
   ],
   "assignments": [
@@ -162,70 +162,70 @@
       "slug": "snake-ladder",
       "title": "Snake and Ladder",
       "summary": "State transitions",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-practice-expense-tracker",
       "slug": "expense-tracker",
       "title": "Expense Tracker",
       "summary": "Exact money",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-practice-parking-lot",
       "slug": "parking-lot",
       "title": "Parking Lot",
       "summary": "Allocation",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-practice-splitwise",
       "slug": "splitwise",
       "title": "Splitwise",
       "summary": "Balances",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-practice-kv-ttl",
       "slug": "kv-ttl",
       "title": "KV / TTL Store",
       "summary": "Expiry",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-practice-logging",
       "slug": "logging",
       "title": "Logging",
       "summary": "Extensibility",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-practice-inventory-reservation",
       "slug": "inventory-reservation",
       "title": "Inventory Reservation",
       "summary": "Atomic updates",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-practice-rate-limiter",
       "slug": "rate-limiter",
       "title": "Rate Limiter",
       "summary": "Time boundaries",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-practice-job-scheduler",
       "slug": "job-scheduler",
       "title": "Job Scheduler",
       "summary": "Scheduling",
-      "status": "planned"
+      "status": "available"
     },
     {
       "id": "lld-practice-pub-sub",
       "slug": "pub-sub",
       "title": "Pub/Sub",
       "summary": "Event delivery",
-      "status": "planned"
+      "status": "available"
     }
   ]
 }

@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-29",
+  "scope": "Selected requirement \u2192 test \u2192 behavior-mutation checks, not exhaustive coverage.",
+  "mutations": [
+    {
+      "id": "game-terminal",
+      "source": "SnakeLadder",
+      "requirement": "Game rejects moves after winning",
+      "test": "SnakeLadderTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "game-turn",
+      "source": "SnakeLadder",
+      "requirement": "Turns advance after a nonwinning move",
+      "test": "SnakeLadderTest#turnsJumpAndExactFinish",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "expense-edit",
+      "source": "ExpenseTracker",
+      "requirement": "Invalid edits leave existing data unchanged",
+      "test": "ExpenseTrackerTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "expense-overflow",
+      "source": "ExpenseTracker",
+      "requirement": "Totals reject integer overflow",
+      "test": "ExpenseTrackerTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "parking-eligibility",
+      "source": "ParkingLot",
+      "requirement": "Cars require large spots",
+      "test": "ParkingLotTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "parking-replay",
+      "source": "ParkingLot",
+      "requirement": "Repeated exit returns saved receipt",
+      "test": "ParkingLotTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "parking-tariff",
+      "source": "ParkingLot",
+      "requirement": "Graduated tariff charges each rounded later hour",
+      "test": "ParkingLotTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "split-overflow",
+      "source": "ExpenseBook",
+      "requirement": "No partial posting on member overflow",
+      "test": "SharedExpensesTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "split-overpayment",
+      "source": "ExpenseBook",
+      "requirement": "Settlement cannot exceed the direct debt",
+      "test": "SharedExpensesTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "kv-deadline",
+      "source": "KvStore",
+      "requirement": "An entry expires exactly at its deadline",
+      "test": "KvStoreTest",
+      "assertionFailures": 2,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "kv-version",
+      "source": "KvStore",
+      "requirement": "Stale compare-and-set cannot replace a newer value",
+      "test": "KvStoreTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "log-level",
+      "source": "LogPipeline",
+      "requirement": "Each sink applies its threshold",
+      "test": "LogPipelineTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "log-close",
+      "source": "LogPipeline",
+      "requirement": "Closed logger rejects further writes",
+      "test": "LogPipelineTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "inventory-stock",
+      "source": "InventoryReservations",
+      "requirement": "Reservation cannot exceed available stock",
+      "test": "InventoryReservationsTest",
+      "assertionFailures": 2,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "inventory-deadline",
+      "source": "InventoryReservations",
+      "requirement": "Confirm at expiry returns EXPIRED",
+      "test": "InventoryReservationsTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "token-refill",
+      "source": "TokenBucketLimiter",
+      "requirement": "No token is created before a full interval",
+      "test": "TokenBucketLimiterTest",
+      "assertionFailures": 3,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "token-empty",
+      "source": "TokenBucketLimiter",
+      "requirement": "Empty bucket rejects without a negative count",
+      "test": "TokenBucketLimiterTest",
+      "assertionFailures": 3,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "job-due",
+      "source": "JobScheduler",
+      "requirement": "Future jobs do not run early",
+      "test": "JobSchedulerTest",
+      "assertionFailures": 2,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "job-retry",
+      "source": "JobScheduler",
+      "requirement": "Explicit retry is allowed only once",
+      "test": "JobSchedulerTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "pubsub-unsubscribe",
+      "source": "PubSub",
+      "requirement": "Unsubscribe affects the next publish",
+      "test": "PubSubTest",
+      "assertionFailures": 2,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "pubsub-reentrant",
+      "source": "PubSub",
+      "requirement": "Reentrant publish is rejected",
+      "test": "PubSubTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "fixed-limit",
+      "source": "FixedWindowLimiter",
+      "requirement": "At most limit accepted requests in one window",
+      "test": "FixedWindowLimiterTest",
+      "assertionFailures": 2,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "elevator-door",
+      "source": "Elevator",
+      "requirement": "Door close is a separate stationary step",
+      "test": "ElevatorTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "id": "seat-deadline",
+      "source": "SeatBookings",
+      "requirement": "A hold cannot confirm at its deadline",
+      "test": "SeatBookingsTest",
+      "assertionFailures": 1,
+      "errors": 0,
+      "killed": true
+    }
+  ]
+}

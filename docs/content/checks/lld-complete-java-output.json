@@ -1,0 +1,542 @@
+{
+  "date": "2026-12-29",
+  "host": "Windows / native Java 21 / offline Maven 3.9.9",
+  "scope": "Actual exported projects; starters compile and produce only expected TODO errors, references pass public tests.",
+  "independentReview": "pending",
+  "learnerValidation": "pending",
+  "exports": [
+    {
+      "archive": "snake-ladder-guided-starter-v1.zip",
+      "sha256": "82908dc9548f6500096088fc8e9e0103efcc77bfc3260022f22205a81fb2801a",
+      "kind": "starter",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 3,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 3,
+      "verified": true
+    },
+    {
+      "archive": "snake-ladder-guided-reference-v1.zip",
+      "sha256": "2c0dab54ec61b3237e88c03e14c5cc88d6078de538468d109f8750ad32be5277",
+      "kind": "reference",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "snake-ladder-independent-starter-v1.zip",
+      "sha256": "98240a0ea9db8c3938cf5f7c541e8fadb55e397bbc274984e748eff41ad2d79a",
+      "kind": "starter",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 4,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 4,
+      "verified": true
+    },
+    {
+      "archive": "snake-ladder-independent-reference-v1.zip",
+      "sha256": "023586a23690b35ce987c8139a4fbc9d85b29f7b84809e9cce856dac7d93fdf6",
+      "kind": "reference",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "expense-tracker-guided-starter-v1.zip",
+      "sha256": "88d9434ce49652f23d82b9036974f644f01b767ee9e7ab51dfd0b30359b1260c",
+      "kind": "starter",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 3,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 3,
+      "verified": true
+    },
+    {
+      "archive": "expense-tracker-guided-reference-v1.zip",
+      "sha256": "1df30d6d80b6e9bcae5cb521a065bf96b3140730939f8476a78ae29165e9990f",
+      "kind": "reference",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "expense-tracker-independent-starter-v1.zip",
+      "sha256": "24e034db1492e97b470c88a00a9fab0d5343a851623fd6277cd1585f5ff6ff91",
+      "kind": "starter",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 4,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 4,
+      "verified": true
+    },
+    {
+      "archive": "expense-tracker-independent-reference-v1.zip",
+      "sha256": "2f86282351a858690785cb47f72baeeef88c60f651995c85bae0b349f5f4bb45",
+      "kind": "reference",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "parking-lot-guided-starter-v1.zip",
+      "sha256": "e0d15ae7698ae2365c234f09367438bd6dfaa11667a7dc6a9da592997e5dfdeb",
+      "kind": "starter",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 3,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 3,
+      "verified": true
+    },
+    {
+      "archive": "parking-lot-guided-reference-v1.zip",
+      "sha256": "5967ffd7b69f0964c0b006c42f8e41de08caadbd7eb31f3245d6d05040c0b8e8",
+      "kind": "reference",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "parking-lot-independent-starter-v1.zip",
+      "sha256": "3e30d1f1aaae396672a02b74a05b9ac3ac82f3fefd37fb86fff2d05a9a3628b5",
+      "kind": "starter",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 5,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 5,
+      "verified": true
+    },
+    {
+      "archive": "parking-lot-independent-reference-v1.zip",
+      "sha256": "0967f7fc8f2cf77e408001d8d423987cad7ea3632ed5db0465acfa87fde289dc",
+      "kind": "reference",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "splitwise-guided-starter-v1.zip",
+      "sha256": "3d4a3585b66a6f330743241a5f3c3353872a1655ed789793f04e633b010c18a3",
+      "kind": "starter",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 3,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 3,
+      "verified": true
+    },
+    {
+      "archive": "splitwise-guided-reference-v1.zip",
+      "sha256": "b1c24d3a3767e7be87c1853353f95c128e5f8b2e7c0082fcc42d5871d3ed6577",
+      "kind": "reference",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "splitwise-independent-starter-v1.zip",
+      "sha256": "cea806867583348f80ad1aed31411d622f4c7f2dea1e731be241bdd0035c646c",
+      "kind": "starter",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 4,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 4,
+      "verified": true
+    },
+    {
+      "archive": "splitwise-independent-reference-v1.zip",
+      "sha256": "11344376d9d73ad237d60141419d949ad25f14fc0064932cb3ef3988dd567ea7",
+      "kind": "reference",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "kv-ttl-guided-starter-v1.zip",
+      "sha256": "a1ca6cf01f98090dd4068c5abc45c305d58c23b6b2d1d14648a63617fd0b13b3",
+      "kind": "starter",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 3,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 3,
+      "verified": true
+    },
+    {
+      "archive": "kv-ttl-guided-reference-v1.zip",
+      "sha256": "f0f3d46c29bd76922f604ff35b4635cb5f4668c89357dbb519281a58added305",
+      "kind": "reference",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "kv-ttl-independent-starter-v1.zip",
+      "sha256": "b63bf1589bbd8120304e3f82a5934049f28cdd05a87c921f5600d2b0a0b622cc",
+      "kind": "starter",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 4,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 4,
+      "verified": true
+    },
+    {
+      "archive": "kv-ttl-independent-reference-v1.zip",
+      "sha256": "9c42a97d555f0b33eafcebee95b960fad9bd8c8860e20a96f6cb47b12d38df73",
+      "kind": "reference",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "logging-guided-starter-v1.zip",
+      "sha256": "b356fb19715a0d5266828f3116390f5954deca30ee04c20f77d8680b4b8a7cfe",
+      "kind": "starter",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 3,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 3,
+      "verified": true
+    },
+    {
+      "archive": "logging-guided-reference-v1.zip",
+      "sha256": "fefd0ec0696306ed1b24d554204d6bb82398fbbce07ced25e388d2611a056724",
+      "kind": "reference",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "logging-independent-starter-v1.zip",
+      "sha256": "d55198f39a8af83e4e6f196e0437281c4a91bfcb9b482994d14a05c75c9b2776",
+      "kind": "starter",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 5,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 5,
+      "verified": true
+    },
+    {
+      "archive": "logging-independent-reference-v1.zip",
+      "sha256": "53094fc15ad76f16d378aea4e3c51d8a5f9a9d2ca77f38fe38f12a8b2e3d2b91",
+      "kind": "reference",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "inventory-reservation-guided-starter-v1.zip",
+      "sha256": "447848dbdf8dbaf49b12dedada9548ad2cc5c281850a00fd212eec63be171000",
+      "kind": "starter",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 3,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 3,
+      "verified": true
+    },
+    {
+      "archive": "inventory-reservation-guided-reference-v1.zip",
+      "sha256": "53264f6c0d5162e34fc8042a339de344a0b958ec6a5ee0411f722371684e8b9c",
+      "kind": "reference",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "inventory-reservation-independent-starter-v1.zip",
+      "sha256": "780e9d3bf1ec05eff9396b8269b45b82c2c2998acd67e22fac43938740faf2cb",
+      "kind": "starter",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 5,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 5,
+      "verified": true
+    },
+    {
+      "archive": "inventory-reservation-independent-reference-v1.zip",
+      "sha256": "79835823ed13b0fe7aba80fa63f2c7b460c8e2d115ef082199ef536659e7ba9c",
+      "kind": "reference",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "rate-limiter-guided-starter-v1.zip",
+      "sha256": "e3cdd52d452b8a007de67555d66ca43399e41dc74e2abda309391974bff86859",
+      "kind": "starter",
+      "counts": {
+        "tests": 3,
+        "failures": 1,
+        "errors": 2,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 2,
+      "verified": true
+    },
+    {
+      "archive": "rate-limiter-guided-reference-v1.zip",
+      "sha256": "faf5dc065850f888b8584186ff2a63ae79c1fd605714136bbb381edb96b3ec3e",
+      "kind": "reference",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "rate-limiter-independent-starter-v1.zip",
+      "sha256": "9208bc640dfc3d5581d14e463f7f204da6b6474bf9e966e93f663ecd7bab93c2",
+      "kind": "starter",
+      "counts": {
+        "tests": 4,
+        "failures": 1,
+        "errors": 3,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 3,
+      "verified": true
+    },
+    {
+      "archive": "rate-limiter-independent-reference-v1.zip",
+      "sha256": "7b811a21f74c2b29b9818a45ebfea9833cb63973d0f1cd72f5411594e11dd2ec",
+      "kind": "reference",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "job-scheduler-guided-starter-v1.zip",
+      "sha256": "d46d04556a71839574cec70a3043b92918b7d2244f2dd57a4ce2e09318d07ec9",
+      "kind": "starter",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 3,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 3,
+      "verified": true
+    },
+    {
+      "archive": "job-scheduler-guided-reference-v1.zip",
+      "sha256": "fe59b57201c752a2b27847d93cb2cd5555a2e85f18e42f82e4cb2e489b365a03",
+      "kind": "reference",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "job-scheduler-independent-starter-v1.zip",
+      "sha256": "e54ded2671ec97e647737732c1593f479e83b47358a2ccfc1ef887fca2225b02",
+      "kind": "starter",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 4,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 4,
+      "verified": true
+    },
+    {
+      "archive": "job-scheduler-independent-reference-v1.zip",
+      "sha256": "4066cfc7c960deba26331915befdcacefb335a40ada046fba4cc1360d92a4e7f",
+      "kind": "reference",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "pub-sub-guided-starter-v1.zip",
+      "sha256": "cd973523bbd13da284f1857ac08b77bf1b547a8326adeefb5722cf7559389d14",
+      "kind": "starter",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 3,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 3,
+      "verified": true
+    },
+    {
+      "archive": "pub-sub-guided-reference-v1.zip",
+      "sha256": "4f3ddfa26633369b04fe3effd28fce7aa55f53920e0c16bad5152b0025ac8012",
+      "kind": "reference",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "pub-sub-independent-starter-v1.zip",
+      "sha256": "a8ef3dd9f53cace26f73c0ecf26625fae4fe654a9a71bb0fdbe92a6a4d483db0",
+      "kind": "starter",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 4,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 4,
+      "verified": true
+    },
+    {
+      "archive": "pub-sub-independent-reference-v1.zip",
+      "sha256": "0632bdec658f9b9d6ebc3c362e3c3920a1e1827e42951b57eca303cc6be40fdf",
+      "kind": "reference",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    },
+    {
+      "archive": "prepstack-lld-cases-v2.zip",
+      "sha256": "a074a2df67a8aaef9fb1e0a9d46dee0b3a23b7f62fafddb5ac63aa147f0c125f",
+      "kind": "reference",
+      "counts": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expectedTodoErrors": 0,
+      "verified": true
+    }
+  ]
+}

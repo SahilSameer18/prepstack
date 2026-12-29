@@ -175,11 +175,11 @@ test('sample trace preserves refusal state and denied browser storage stays hone
 });
 
 test('remaining guides and every worked-case stage fit phone, tablet and desktop', async ({ page }) => {
-  test.setTimeout(120000);
+  test.setTimeout(240000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const guides = ['state-machines', 'solid', 'patterns-tradeoffs', 'concurrency', 'refactoring', 'interview-delivery'];
-  const cases = ['tic-tac-toe', 'parking-lot', 'splitwise', 'lru-cache'];
+  const cases = ['tic-tac-toe', 'parking-lot', 'splitwise', 'lru-cache', 'logging', 'elevator', 'rate-limiter', 'bookmyshow'];
   for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 960 });
     const theme = width === 768 ? 'dark' : 'light';
@@ -191,6 +191,10 @@ test('remaining guides and every worked-case stage fit phone, tablet and desktop
     for (const path of paths) {
       await page.goto(path);
       await expect(page.locator('.lld-module h1')).toBeVisible();
+      if (path.startsWith('/lld/cases/')) {
+        await expect(page.locator('.lld-case h1')).toBeVisible();
+        await expect(page.locator('.lld-case')).not.toContainText('Example unavailable');
+      }
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path).toBe(true);
       if (path.includes('stage=implement')) {
@@ -260,4 +264,174 @@ test('case stage links preserve separate drafts, keyboard focus, Back and the or
   await expect(page.locator('.lld-lesson')).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('not found');
   expect(writes).toEqual([]);
+});
+
+test('all ten assignments and both forms fit phone, tablet and desktop without personal APIs', async ({ page }) => {
+  test.setTimeout(180000);
+  const errors = [];
+  const writes = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => {
+    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method())) writes.push(request.url());
+  });
+  const assignments = ['snake-ladder', 'expense-tracker', 'parking-lot', 'splitwise', 'kv-ttl', 'logging', 'inventory-reservation', 'rate-limiter', 'job-scheduler', 'pub-sub'];
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 940 });
+    const theme = width === 768 ? 'dark' : 'light';
+    await page.addInitScript(value => localStorage.setItem('prepstack-theme', value), theme);
+    for (const slug of assignments) {
+      await page.goto(`/lld/practice/${slug}`);
+      await expect(page.locator('.lld-assignment h1')).toBeVisible();
+      await expect(page.locator('.lld-assignment')).not.toContainText('Example unavailable');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await expect(page.locator('#lld-mandatory-tests li').first()).toBeAttached();
+      const setup = page.getByRole('complementary', { name: 'Set up Java 21' });
+      await expect(setup.getByRole('link', { name: 'Download starter', exact: true })).toHaveAttribute('href', /\.zip$/);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${slug} at ${width}`).toBe(true);
+      if (slug === 'inventory-reservation') {
+        const guidedChange = await page.getByRole('heading', { name: 'Build this version' }).locator('..').locator('p').nth(1).innerText();
+        await page.locator('.lld-assignment-forms a').nth(1).click();
+        await expect(page).toHaveURL(/form=independent/);
+        await expect(page.getByRole('heading', { name: 'Build this version' }).locator('..').locator('p').nth(1)).not.toHaveText(guidedChange);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+        await page.screenshot({ path: test.info().outputPath(`assignment-${width}.png`), fullPage: true });
+      }
+    }
+  }
+  expect(errors).toEqual([]);
+  expect(writes).toEqual([]);
+});
+
+test('assignment forms preserve drafts and help context through keyboard, reference, Back and reset', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.goto('/lld/practice/inventory-reservation');
+  const forms = page.getByRole('navigation', { name: 'Practice form' }).getByRole('link');
+  const draft = page.locator('.lld-draft textarea:visible');
+  const warning = page.locator('.lld-assignment-exposure');
+  await draft.fill('Guided: confirm only a live hold.');
+  await forms.nth(1).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/form=independent/);
+  await expect(draft).toHaveValue('');
+  await draft.fill('Independent: preserve the changed retry contract.');
+  await page.getByText('Open voluntary hints', { exact: true }).click();
+  await expect(warning).toContainText('Help has been opened');
+  await forms.nth(0).click();
+  await expect(draft).toHaveValue('Guided: confirm only a live hold.');
+  await expect(warning).toContainText('Help has been opened');
+
+  const compare = page.getByRole('link', { name: 'Compare with the full reference', exact: true });
+  const dialog = page.getByRole('dialog', { name: 'Reveal the full reference?' });
+  await compare.focus();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Keep working' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(dialog.getByRole('button', { name: 'Reveal reference', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(dialog.getByRole('button', { name: 'Keep working' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(compare).toBeFocused();
+  await expect(page).not.toHaveURL(/view=reference/);
+
+  await compare.click();
+  await dialog.getByRole('button', { name: 'Keep working' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(compare).toBeFocused();
+  await compare.click();
+  await expect(dialog).toBeVisible();
+  await page.goBack();
+  await expect(dialog).toHaveCount(0);
+  await expect(draft).toHaveValue('Guided: confirm only a live hold.');
+
+  await compare.click();
+  await dialog.getByRole('button', { name: 'Reveal reference', exact: true }).click();
+  const referenceHeading = page.getByRole('heading', { name: 'Compare the reasoning and implementation' });
+  await expect(referenceHeading).toBeVisible();
+  await expect(referenceHeading).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Download full reference', exact: true })).toHaveAttribute('href', /\.zip$/);
+  await expect(page.locator('.lld-assignment-expanded')).not.toContainText('Example unavailable');
+  await page.getByRole('link', { name: 'Return to the task', exact: false }).first().click();
+  await expect(referenceHeading).toHaveCount(0);
+  await forms.nth(1).click();
+  await expect(draft).toHaveValue('Independent: preserve the changed retry contract.');
+  await expect(warning).toContainText('Help has been opened');
+  await page.getByRole('link', { name: 'Review & defend', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Review what you can demonstrate' })).toBeFocused();
+  await expect(page.locator('.lld-assignment-rubric > section')).toHaveCount(7);
+  await page.reload();
+  await expect(draft).toHaveValue('Independent: preserve the changed retry contract.');
+  await expect(warning).toContainText('Help has been opened');
+  await page.getByRole('button', { name: 'Reset this form’s help context' }).click();
+  await expect(warning).toContainText('Help has been opened');
+  await expect(draft).toHaveValue('Independent: preserve the changed retry contract.');
+  await compare.click();
+  await expect(dialog).toBeVisible();
+});
+
+test('assignment notes survive form switching in memory and denied clipboard remains usable', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', {
+      configurable: true,
+      get() { throw Error('blocked'); },
+    });
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async () => { throw Error('blocked'); } },
+    });
+  });
+  const writes = [];
+  page.on('request', request => {
+    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method())) writes.push(request.url());
+  });
+  await page.goto('/lld/practice/kv-ttl');
+  const draft = page.locator('.lld-draft textarea:visible');
+  const forms = page.locator('.lld-assignment-forms a');
+  await draft.fill('Memory-only guided expiry notes.');
+  await page.locator('.lld-draft:visible').getByRole('button', { name: 'Copy notes', exact: true }).click();
+  await expect(page.locator('.lld-draft:visible')).toContainText('Copy was blocked');
+  await forms.nth(1).click();
+  await expect(draft).toHaveValue('');
+  await draft.fill('Memory-only independent expiry notes.');
+  await page.getByText('Open voluntary hints', { exact: true }).click();
+  await forms.nth(0).click();
+  await expect(draft).toHaveValue('Memory-only guided expiry notes.');
+  await expect(page.locator('.lld-assignment-exposure')).toContainText('Help has been opened');
+  await expect(page.locator('.lld-assignment-exposure')).toContainText('Context is memory only');
+  await forms.nth(1).click();
+  await expect(draft).toHaveValue('Memory-only independent expiry notes.');
+  await page.reload();
+  await expect(draft).toHaveValue('');
+  await expect(page.locator('.lld-assignment-exposure')).toContainText('Context is memory only');
+  expect(writes).toEqual([]);
+});
+
+test('catalogues expose eight cases and ten tasks while invalid assignment URLs stay safe', async ({ page }) => {
+  await page.goto('/lld/cases');
+  await expect(page.locator('.lld-curriculum-row[href]')).toHaveCount(8);
+  await expect(page.getByRole('status')).toContainText('8 worked cases available now');
+  await page.goto('/lld/practice');
+  await expect(page.locator('.lld-curriculum-row[href]')).toHaveCount(10);
+  await expect(page.getByRole('status')).toContainText('10 assignments available now');
+  await page.getByRole('searchbox', { name: 'Find an assignment' }).fill('no-such-assignment');
+  await expect(page.getByRole('heading', { name: 'No matches' })).toBeVisible();
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(page.locator('.lld-curriculum-row[href]')).toHaveCount(10);
+  await page.goto('/lld/practice/snake-ladder?form=constructor&view=toString');
+  await expect(page.locator('.lld-assignment-forms a').first()).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('.lld-assignment-expanded')).toHaveCount(0);
+  await page.goto('/lld/practice/snake-ladder?form=independent&view=reference');
+  const dialog = page.getByRole('dialog', { name: 'Reveal the full reference?' });
+  await expect(dialog).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Download full reference', exact: true })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL(/form=independent$/);
+  for (const slug of ['constructor', 'toString', '__proto__', 'not-a-real-task']) {
+    await page.goto(`/lld/practice/${slug}`);
+    await expect(page.locator('.lld-assignment')).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('not found');
+  }
 });

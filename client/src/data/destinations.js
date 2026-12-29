@@ -46,6 +46,7 @@ export const DESTINATIONS = [
   ...roadmapCatalog.map((r) => ({ label: `Roadmap: ${r.title}`, to: `/roadmaps/${r.slug}` })),
   ...lldCatalog.guides.filter(guide => guide.status === 'available').map(guide => ({ label: `LLD: ${guide.title}`, to: `/lld/guides/${guide.slug}` })),
   ...lldCatalog.cases.filter(item => item.status === 'available').map(item => ({ label: `LLD: ${item.title}`, to: `/lld/cases/${item.slug}` })),
+  ...lldCatalog.assignments.filter(item => item.status === 'available').map(item => ({ label: `LLD practice: ${item.title}`, to: `/lld/practice/${item.slug}` })),
   { label: "Dashboard", to: "/dashboard" },
   { label: "Profile", to: "/profile" },
   { label: "Privacy policy", to: "/privacy" },

@@ -58,8 +58,9 @@ def main():
     catalog = json.loads((DATA / 'catalog.json').read_text(encoding='utf-8'))
     assert [len(catalog[key]) for key in ['guides', 'cases', 'assignments']] == [12, 8, 10]
     assert all(item['status'] == 'available' for item in catalog['guides'])
-    assert sum(item['status'] == 'available' for item in catalog['cases']) == 4
-    assert all(item['status'] == 'planned' for item in catalog['assignments'])
+    # This immutable v1 check owns the original four cases, not future catalogue
+    # availability. The completion check owns all 12/8/10 current identities.
+    assert all(item['status'] == 'available' for item in catalog['cases'][:4])
     for item in catalog['guides'][6:]:
         guide = json.loads((DATA / (item['slug'] + '.json')).read_text(encoding='utf-8'))
         assert guide['id'] == item['id'] and guide['order'] == item['order']
@@ -94,7 +95,13 @@ def main():
     if args.write:
         target.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     else:
-        assert json.loads(target.read_text(encoding='utf-8')) == report, 'Stale source inventory'
+        recorded = json.loads(target.read_text(encoding='utf-8'))
+        if (ROOT / 'docs/content/checks/lld-complete-output.json').exists():
+            current = json.loads((ROOT / 'docs/content/checks/lld-complete-output.json').read_text(encoding='utf-8'))
+            catalog_path = 'client/src/data/lld/catalog.json'
+            assert current['files'][catalog_path] == hashlib.sha256((DATA / 'catalog.json').read_bytes()).hexdigest()
+            report['contentSha256'][catalog_path] = recorded['contentSha256'][catalog_path]
+        assert recorded == report, 'Stale source inventory'
     print(f'OK: 6 new guides, 4 full cases, {len(snippets)} excerpts; versioned download matches source')
 
 

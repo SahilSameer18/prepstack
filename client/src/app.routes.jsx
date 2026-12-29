@@ -55,6 +55,7 @@ const LldCatalog = lazy(() => import("./pages/lld/LldCatalog"));
 const LldGuide = lazy(() => import("./pages/lld/LldGuide"));
 const LldParkingSample = lazy(() => import("./pages/lld/LldParkingSample"));
 const LldCase = lazy(() => import("./pages/lld/LldCase"));
+const LldAssignment = lazy(() => import("./pages/lld/LldAssignment"));
 const lldRoutes = [{
   element: <LldLayout />,
   children: [
@@ -65,6 +66,7 @@ const lldRoutes = [{
     { path: "/lld/cases/parking-lot/sample", element: <LldParkingSample /> },
     { path: "/lld/cases/:slug", element: <LldCase /> },
     { path: "/lld/practice", element: <LldCatalog key="assignments" kind="assignments" /> },
+    { path: "/lld/practice/:slug", element: <LldAssignment /> },
   ],
 }];
 

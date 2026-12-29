@@ -1,0 +1,70 @@
+{
+  "bounded-dispatch": {
+    "file": "src/main/java/org/prepstack/lld/practice/BoundedDispatcher.java",
+    "code": "public synchronized boolean offer(T event) {\n    Objects.requireNonNull(event);\n    if (!accepting) throw new IllegalStateException(\"Dispatcher closing\");\n    return queue.offer(event);\n}"
+  },
+  "elevator-step": {
+    "file": "src/main/java/org/prepstack/lld/practice/Elevator.java",
+    "code": "public synchronized Snapshot step() {\n    if (state == State.DOOR_OPEN) {\n        state = State.IDLE;\n        return snapshot();\n    }\n    if (stops.isEmpty()) {\n        state = State.IDLE;\n        return snapshot();\n    }\n    int target = nearestFirst ? nearest() : stops.getFirst();\n    if (floor != target) {\n        state = floor < target ? State.UP : State.DOWN;\n        floor += floor < target ? 1 : -1;\n    }\n    if (floor == target) {\n        stops.removeFirstOccurrence(target);\n        state = State.DOOR_OPEN;\n    }\n    return snapshot();\n}"
+  },
+  "practice-expense-tracker": {
+    "file": "src/main/java/org/prepstack/lld/practice/ExpenseTracker.java",
+    "code": "public synchronized void edit(Expense expense) {\n    validate(expense);\n    if (!expenses.containsKey(expense.id())) throw new IllegalArgumentException(\"Unknown expense\");\n    expenses.put(expense.id(), expense);\n}"
+  },
+  "fixed-window": {
+    "file": "src/main/java/org/prepstack/lld/practice/FixedWindowLimiter.java",
+    "code": "public synchronized boolean tryAcquire(String key) {\n    if (key == null || key.isBlank()) throw new IllegalArgumentException(\"Blank key\");\n    long now = ticker.getAsLong();\n    if (now < lastTime) throw new IllegalStateException(\"Time moved backwards\");\n    long window = now / width;\n    Counter current = counters.get(key);\n    int used = current == null || current.window() != window ? 0 : current.count();\n    lastTime = now;\n    if (used == limit) return false;\n    counters.put(key, new Counter(window, used + 1));\n    return true;\n}"
+  },
+  "practice-inventory-reservation": {
+    "file": "src/main/java/org/prepstack/lld/practice/InventoryReservations.java",
+    "code": "public synchronized Reservation reserve(String product, long quantity, Duration ttl, String requestId) {\n    requireId(product);\n    requireId(requestId);\n    if (quantity <= 0 || ttl == null || ttl.isNegative() || ttl.isZero()) throw new IllegalArgumentException(\"Invalid quantity/TTL\");\n    Request request = new Request(product, quantity, ttl);\n    if (requests.containsKey(requestId)) {\n        if (!requests.get(requestId).equals(request)) throw new IllegalArgumentException(\"Conflicting request ID\");\n        return reservations.get(requestId);\n    }\n    Totals old = totals(product);\n    if (old.available() < quantity) throw new IllegalStateException(\"Insufficient stock\");\n    Instant deadline = now().plus(ttl);\n    Totals next = new Totals(old.added(), old.available() - quantity, Math.addExact(old.held(), quantity), old.confirmed());\n    Reservation hold = new Reservation(requestId, product, quantity, deadline, State.HELD);\n    products.put(product, next);\n    reservations.put(requestId, hold);\n    requests.put(requestId, request);\n    return hold;\n}"
+  },
+  "practice-job-scheduler": {
+    "file": "src/main/java/org/prepstack/lld/practice/JobScheduler.java",
+    "code": "public List<Result> runDue() {\n    List<Result> results = new ArrayList<>();\n    while (true) {\n        Job job;\n        synchronized (this) {\n            if (closed || queue.isEmpty()) break;\n            Instant now = Objects.requireNonNull(clock.instant());\n            if (queue.peek().due().isAfter(now)) break;\n            job = queue.remove();\n            states.put(job.id(), State.RUNNING);\n            attempts.put(job.id(), attempts.get(job.id()) + 1);\n        }\n        State outcome = State.SUCCEEDED;\n        String error = null;\n        try { job.action().run(); }\n        catch (RuntimeException failure) { outcome = State.FAILED; error = failure.getMessage(); }\n        synchronized (this) { states.put(job.id(), outcome); }\n        results.add(new Result(job.id(), outcome, error));\n    }\n    return List.copyOf(results);\n}"
+  },
+  "practice-kv-ttl": {
+    "file": "src/main/java/org/prepstack/lld/practice/KvStore.java",
+    "code": "public synchronized Optional<Value> get(String key) {\n    requireKey(key);\n    Value value = entries.get(key);\n    long time = now();\n    if (value != null && time >= value.expiresAt()) {\n        entries.remove(key);\n        return Optional.empty();\n    }\n    return Optional.ofNullable(value);\n}"
+  },
+  "logger-log": {
+    "file": "src/main/java/org/prepstack/lld/practice/LogPipeline.java",
+    "code": "public synchronized List<Failure> log(Level level, String message) {\n    Objects.requireNonNull(level);\n    Objects.requireNonNull(message);\n    if (closed) throw new IllegalStateException(\"Logger closed\");\n    List<Target> selected = targets.stream().filter(target -> level.compareTo(target.minimum()) >= 0).toList();\n    if (selected.isEmpty()) return List.of();\n    String text = Objects.requireNonNull(formatter.apply(new Event(level, message, clock.instant())));\n    List<Failure> failures = new ArrayList<>();\n    for (Target target : selected) {\n        try {\n            target.sink().write(text);\n        } catch (RuntimeException failure) {\n            failures.add(new Failure(target.id(), \"write\", failure.getMessage()));\n        }\n    }\n    return List.copyOf(failures);\n}"
+  },
+  "practice-parking-enter": {
+    "file": "src/main/java/org/prepstack/lld/practice/ParkingLot.java",
+    "code": "public synchronized Admission enter(String vehicle, Kind kind) {\n    requireId(vehicle);\n    Objects.requireNonNull(kind);\n    if (active.values().stream().anyMatch(ticket -> ticket.vehicle().equals(vehicle))) {\n        return new Admission(Status.ALREADY_PARKED, null);\n    }\n    Optional<Spot> free = spots.stream()\n        .filter(spot -> kind == Kind.MOTORCYCLE || spot.size() == Size.LARGE)\n        .filter(spot -> active.values().stream().noneMatch(ticket -> ticket.spot().equals(spot)))\n        .findFirst();\n    if (free.isEmpty()) return new Admission(Status.FULL, null);\n\n    // Obtain fallible values before changing the allocation.\n    long nextId = Math.incrementExact(sequence);\n    Instant now = Objects.requireNonNull(clock.instant());\n    Ticket ticket = new Ticket(\"T\" + nextId, vehicle, free.get(), now);\n    active.put(ticket.id(), ticket);\n    sequence = nextId;\n    return new Admission(Status.ACCEPTED, ticket);\n}"
+  },
+  "practice-parking-exit": {
+    "file": "src/main/java/org/prepstack/lld/practice/ParkingLot.java",
+    "code": "public synchronized Optional<Receipt> exit(String ticketId) {\n    requireId(ticketId);\n    if (closed.containsKey(ticketId)) return Optional.of(closed.get(ticketId));\n    Ticket ticket = active.get(ticketId);\n    if (ticket == null) return Optional.empty();\n    Instant now = clock.instant();\n    Duration elapsed = Duration.between(ticket.enteredAt(), now);\n    if (elapsed.isNegative()) throw new IllegalStateException(\"Clock moved before entry\");\n    long amount = tariff.quote(elapsed);\n    if (amount < 0) throw new IllegalStateException(\"Negative tariff result\");\n    Receipt receipt = new Receipt(ticket, now, amount);\n    closed.put(ticketId, receipt);\n    active.remove(ticketId);\n    return Optional.of(receipt);\n}"
+  },
+  "parking-tariffs": {
+    "file": "src/main/java/org/prepstack/lld/practice/ParkingLot.java",
+    "code": "public static Tariff hourly(long rate) {\n    if (rate < 0) throw new IllegalArgumentException(\"Negative rate\");\n    return elapsed -> Math.multiplyExact(hours(elapsed), rate);\n}\n\npublic static Tariff firstHourThen(long first, long later) {\n    if (first < 0 || later < 0) throw new IllegalArgumentException(\"Negative rate\");\n    return elapsed -> Math.addExact(first, Math.multiplyExact(hours(elapsed) - 1, later));\n}\n\nprivate static long hours(Duration elapsed) {\n    if (elapsed.isNegative()) throw new IllegalArgumentException(\"Negative elapsed time\");\n    long hours = elapsed.getSeconds() / 3600;\n    if (elapsed.getSeconds() % 3600 != 0 || elapsed.getNano() != 0) hours++;\n    return Math.max(1, hours);\n}"
+  },
+  "practice-pub-sub": {
+    "file": "src/main/java/org/prepstack/lld/practice/PubSub.java",
+    "code": "public List<Delivery> publish(String topic, String event) {\n    requireId(topic);\n    Objects.requireNonNull(event);\n    if (delivering.get()) throw new IllegalStateException(\"Reentrant publish is not supported\");\n    List<Map.Entry<String, Consumer<String>>> recipients;\n    synchronized (this) {\n        var subscribers = topics.get(topic);\n        recipients = subscribers == null ? List.of() : subscribers.entrySet().stream()\n            .map(entry -> Map.entry(entry.getKey(), entry.getValue())).toList();\n    }\n    List<Delivery> results = new ArrayList<>();\n    delivering.set(true);\n    try {\n        for (var recipient : recipients) {\n            try {\n                recipient.getValue().accept(event);\n                results.add(new Delivery(recipient.getKey(), true, null));\n            } catch (RuntimeException failure) {\n                results.add(new Delivery(recipient.getKey(), false, failure.getMessage()));\n            }\n        }\n    } finally { delivering.remove(); }\n    return List.copyOf(results);\n}"
+  },
+  "booking-hold": {
+    "file": "src/main/java/org/prepstack/lld/practice/SeatBookings.java",
+    "code": "public synchronized Hold hold(String id, String show, List<String> seats, Duration ttl) {\n    requireId(id);\n    Set<String> valid = show(show);\n    List<String> requested = List.copyOf(seats).stream().sorted().toList();\n    if (requested.isEmpty() || Set.copyOf(requested).size() != requested.size() || !valid.containsAll(requested)) {\n        throw new IllegalArgumentException(\"Invalid seat set\");\n    }\n    if (ttl == null || ttl.isZero() || ttl.isNegative()) throw new IllegalArgumentException(\"Positive TTL required\");\n    Request request = new Request(show, requested, ttl);\n    if (requests.containsKey(id)) {\n        if (!requests.get(id).equals(request)) throw new IllegalArgumentException(\"Conflicting hold ID\");\n        return holds.get(id);\n    }\n    if (requested.stream().anyMatch(seat -> allocated.containsKey(new Seat(show, seat)))) {\n        throw new IllegalStateException(\"A seat is unavailable\");\n    }\n    Instant deadline = now().plus(ttl);\n    Hold hold = new Hold(id, show, requested, deadline, State.HELD);\n    for (String seat : requested) allocated.put(new Seat(show, seat), id);\n    holds.put(id, hold);\n    requests.put(id, request);\n    return hold;\n}"
+  },
+  "booking-confirm": {
+    "file": "src/main/java/org/prepstack/lld/practice/SeatBookings.java",
+    "code": "public synchronized State confirm(String id) { return finish(id, State.CONFIRMED, now()); }\npublic synchronized State release(String id) { return finish(id, State.RELEASED, now()); }\n\nprivate State finish(String id, State requested, Instant time) {\n    requireId(id);\n    Hold old = holds.get(id);\n    if (old == null) throw new IllegalArgumentException(\"Unknown hold\");\n    if (old.state() != State.HELD) {\n        if (old.state() == requested || old.state() == State.EXPIRED) return old.state();\n        throw new IllegalStateException(\"Conflicting terminal transition\");\n    }\n    State next = time.isBefore(old.expiresAt()) ? requested : State.EXPIRED;\n    if (next != State.CONFIRMED) {\n        for (String seat : old.seats()) allocated.remove(new Seat(old.show(), seat));\n    }\n    holds.put(id, new Hold(id, old.show(), old.seats(), old.expiresAt(), next));\n    return next;\n}"
+  },
+  "practice-splitwise": {
+    "file": "src/main/java/org/prepstack/lld/practice/SharedExpenses.java",
+    "code": "public synchronized void addEqualExpense(String groupId, String expenseId, String payer, long total, List<String> participants) {\n    Group group = group(groupId);\n    Map<String, Long> shares = ExpenseBook.equalSplit(total, participants);\n    group.ledger().recordExpense(expenseId, payer, total, shares);\n}"
+  },
+  "practice-snake-ladder": {
+    "file": "src/main/java/org/prepstack/lld/practice/SnakeLadder.java",
+    "code": "public synchronized Move play(int roll) {\n    if (roll < 1 || roll > 6) throw new IllegalArgumentException(\"Roll must be 1 through 6\");\n    if (winner != null) throw new IllegalStateException(\"Game finished\");\n    String player = players.get(turn);\n    int from = positions.get(player);\n    int target = from + roll;\n    if (target > lastSquare) target = clampOvershoot ? lastSquare : from;\n    else target = destination(target);\n    positions.put(player, target);\n    if (target == lastSquare) winner = player;\n    else turn = (turn + 1) % players.size();\n    return new Move(player, from, target, winner != null);\n}"
+  },
+  "practice-rate-limiter": {
+    "file": "src/main/java/org/prepstack/lld/practice/TokenBucketLimiter.java",
+    "code": "public synchronized boolean tryAcquire(String key) {\n    if (key == null || key.isBlank()) throw new IllegalArgumentException(\"Blank key\");\n    long now = ticker.getAsLong();\n    if (now < lastTime) throw new IllegalStateException(\"Time moved backwards\");\n    Bucket old = buckets.getOrDefault(key, new Bucket(capacity, now));\n    long refill = (now - old.refilledAt()) / interval;\n    int tokens = refill >= capacity - old.tokens() ? capacity : old.tokens() + (int) refill;\n    long refilledAt = tokens == capacity ? now : old.refilledAt() + refill * interval;\n    lastTime = now;\n    boolean accepted = tokens > 0;\n    buckets.put(key, new Bucket(accepted ? tokens - 1 : 0, refilledAt));\n    return accepted;\n}"
+  }
+}

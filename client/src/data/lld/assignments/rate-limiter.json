@@ -1,0 +1,201 @@
+{
+  "id": "lld-practice-rate-limiter",
+  "slug": "rate-limiter",
+  "title": "Rate Limiter",
+  "version": 1,
+  "contractVersion": 1,
+  "testVersion": 1,
+  "intro": "Implement whole-token refill with a capped bucket, then verify partial time credit and simultaneous admission.",
+  "requirements": [
+    "Implement TokenBucketLimiter, not the fixed-window worked case. A token is one admission permit. Configure positive integer capacity and positive refill interval in nanoseconds; each new key starts full.",
+    "tryAcquire uses one token if available and returns true; otherwise returns false. Refill one whole token per elapsed interval, never above capacity. There is no fractional token value.",
+    "Keep partial elapsed intervals while the bucket is not full. When refill reaches full capacity, discard excess accumulated time and start the next refill interval at the current reading.",
+    "Use nonblank keys and injected nonnegative, nondecreasing elapsed time. Reject backward time before updating buckets. The observed-time guard applies to this limiter instance, across keys.",
+    "Keep keys independent and coordinate calls sharing this object. No global distributed quota, rolling-window promise, timer thread or automatic key eviction is required. System.nanoTime needs an adapter because its raw origin may be negative."
+  ],
+  "invariants": [
+    "Token count stays between zero and capacity.",
+    "Every accepted call spends exactly one token; refused calls do not spend tokens.",
+    "Idle time cannot accumulate more credit than the full-bucket rule permits."
+  ],
+  "examples": {
+    "headers": [
+      "Assumption: capacity 2, interval 10 ns",
+      "Result"
+    ],
+    "rows": [
+      [
+        "At t=0, three calls for A",
+        "Accept, accept, refuse"
+      ],
+      [
+        "At t=9, call A",
+        "Refuse: no full interval yet"
+      ],
+      [
+        "At t=10, two calls A",
+        "One refill: accept, then refuse"
+      ],
+      [
+        "At t=20, call A",
+        "One further token: accept"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "id": "rate-limiter-check-1",
+      "label": "Initial burst, empty bucket and exact refill boundary."
+    },
+    {
+      "id": "rate-limiter-check-2",
+      "label": "Full-bucket excess credit discarded; distinct keys have independent tokens."
+    },
+    {
+      "id": "rate-limiter-check-3",
+      "label": "Invalid capacity/interval, blank key, backward time and very large elapsed time."
+    },
+    {
+      "id": "rate-limiter-check-4",
+      "label": "Independent: one last-permit winner and partial elapsed credit preserved across refusals."
+    }
+  ],
+  "forms": {
+    "guided": {
+      "label": "Guided",
+      "change": "Build token-bucket admission with an explicit cap and refill rule.",
+      "requirements": [
+        "A key first observed at a later time still starts full at that observation.",
+        "Refill depends on elapsed intervals, not fixed epoch window numbers."
+      ],
+      "hints": [
+        "Store remaining tokens and the refill anchor per key.",
+        "Compute how many whole intervals elapsed before deciding admission.",
+        "Cap before converting a potentially large refill count to an int."
+      ],
+      "defense": [
+        "How does this initial burst differ from fixed-window boundary bursts?",
+        "Why must filling the bucket discard older excess credit?"
+      ]
+    },
+    "independent": {
+      "label": "Independent",
+      "change": "Preserve partial elapsed time and coordinate simultaneous last-permit calls.",
+      "requirements": [
+        "Assume capacity 1 and interval 10 ns. Spend the token at t=0. A refusal at t=6 must not move the refill anchor to 6; the call at t=10 accepts.",
+        "Two callers at the same time with one token remaining produce exactly one true result.",
+        "The read, refill, cap and spend decision must share one coordination boundary."
+      ],
+      "hints": [
+        "A refused request may record observed time without discarding the refill remainder.",
+        "Separate the instance time guard from each bucket’s refill anchor.",
+        "Test with a controlled ticker and bounded concurrent callers."
+      ],
+      "defense": [
+        "Why does resetting the refill anchor on every request penalize a busy caller?",
+        "What state must a shared distributed quota coordinate?"
+      ]
+    }
+  },
+  "downloads": {
+    "guided": {
+      "starter": "/lld/downloads/rate-limiter-guided-starter-v1.zip",
+      "reference": "/lld/downloads/rate-limiter-guided-reference-v1.zip"
+    },
+    "independent": {
+      "starter": "/lld/downloads/rate-limiter-independent-starter-v1.zip",
+      "reference": "/lld/downloads/rate-limiter-independent-reference-v1.zip"
+    }
+  },
+  "reference": {
+    "guided": [
+      {
+        "title": "Refill and spend in one operation",
+        "paragraphs": [
+          "The reference stores tokens and a refill anchor per key. It caps refill before spending and rejects backward instance time. No scheduled refill job is required."
+        ]
+      },
+      {
+        "title": "Read the source: practice-rate-limiter",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "practice-rate-limiter",
+        "reference": true
+      }
+    ],
+    "independent": [
+      {
+        "title": "Retain the incomplete interval",
+        "paragraphs": [
+          "The refill anchor advances only by completed intervals while below capacity. At capacity, it resets to now to discard excess credit. A single monitor prevents two callers spending the last token."
+        ]
+      },
+      {
+        "title": "Read the source: practice-rate-limiter",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "practice-rate-limiter",
+        "reference": true
+      }
+    ]
+  },
+  "review": [
+    {
+      "criterion": "Correctness",
+      "weight": 25,
+      "prompt": "Show exact token counts and one-permit admission safety."
+    },
+    {
+      "criterion": "Requirements",
+      "weight": 15,
+      "prompt": "Define capacity, interval, first observation and full-bucket time discard."
+    },
+    {
+      "criterion": "Structure",
+      "weight": 15,
+      "prompt": "Separate per-key refill state from the shared observed-time guard."
+    },
+    {
+      "criterion": "Tests",
+      "weight": 20,
+      "prompt": "Show partial intervals, cap, independent keys and simultaneous admission."
+    },
+    {
+      "criterion": "Extensibility",
+      "weight": 10,
+      "prompt": "Preserve semantics while adding concurrency checks or a safe time adapter."
+    },
+    {
+      "criterion": "Trade-offs",
+      "weight": 10,
+      "prompt": "Explain allowed bursts and why this is not a strict rolling quota."
+    },
+    {
+      "criterion": "Communication",
+      "weight": 5,
+      "prompt": "Use a short token trace before discussing shared-server limits."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Java 21: object monitors and synchronization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "Java 21: elapsed time and arbitrary nanoTime origin",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#nanoTime()"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Concurrency",
+      "to": "/lld/guides/concurrency"
+    },
+    {
+      "label": "Dependency injection and testability",
+      "to": "/lld/guides/dependency-injection-testability"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // Ask PrepStack grounded Q&A service (RAG Phase 3A).
 // Follows RAG_KNOWLEDGE_PLAN.md §3.1 strictly:
-//   - Notes/DSA by default; public Career guidance only with explicit subject selection.
+//   - Notes/DSA by default; Career/LLD explanations need explicit subject selection.
 //   - Checks answer cache BEFORE calling embeddings/LLM (keyed by corpusVersion from KnowledgeMeta)
 //   - Abstains early (0 LLM calls) below askMinScore; never gates on $text keyword scores (D8)
 //   - D13 reserve check fails closed so Ask never starves Role Analyzer or AI Project Ideas
@@ -221,6 +221,12 @@ async function generateWithReserve({ question, chunks, interviewMode, reservePct
   return null;
 }
 
+function missingContextAnswer(subject) {
+  if (subject === 'lld') return "I couldn't find this in PrepStack's public LLD explanations.";
+  if (subject === 'behavioral') return "I couldn't find this in PrepStack's behavioral guides.";
+  return "I couldn't find this in PrepStack's notes.";
+}
+
 async function askPrepStack({
   userId,
   question,
@@ -263,7 +269,7 @@ async function askPrepStack({
   if (!results.length || results[0].score < askMinScore) {
     return {
       mode: 'abstain',
-      answer: subject === 'behavioral' ? "I couldn't find this in PrepStack's behavioral guides." : "I couldn't find this in PrepStack's notes.",
+      answer: missingContextAnswer(subject),
       citations: [],
       cached: false,
     };
@@ -280,7 +286,7 @@ async function askPrepStack({
   if (parsed.data.insufficientContext) {
     return {
       mode: 'abstain',
-      answer: subject === 'behavioral' ? "I couldn't find this in PrepStack's behavioral guides." : "I couldn't find this in PrepStack's notes.",
+      answer: missingContextAnswer(subject),
       citations: [],
       cached: false,
     };

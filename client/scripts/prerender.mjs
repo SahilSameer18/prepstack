@@ -1,5 +1,7 @@
 import { guideBySlug } from '../src/data/lld/guides.js';
 import { caseBySlug } from '../src/data/lld/cases.js';
+import { assignmentBySlug } from '../src/data/lld/assignments.js';
+import { publicLldContent } from './lld-prerender.mjs';
 // Runs after `vite build`. Turns the single app shell into real per-page HTML so search engines and social apps
 // (which often do NOT run JavaScript) get the right title, description, canonical URL, share image, structured data
 // and readable content for every page. Also writes sitemap.xml, robots.txt, app-shell.html and 404.html.
@@ -66,18 +68,8 @@ const HIDDEN = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;ove
 // a notes section's overview and topic names, a sheet's topics, a roadmap's steps, the behavioral questions.
 const extraFor = (page) => {
   const parts = (page.path || '').split('/').filter(Boolean);
-  if (parts[0] === 'lld' && parts[1] === 'guides' && parts.length === 3) {
-    const guide = guideBySlug[parts[2]];
-    if (guide) return { intro: [guide.intro, ...guide.sections.flatMap(section => section.paragraphs)], heading: 'In this guide', items: guide.sections.map(section => section.title) };
-  }
-  if (parts[0] === 'lld' && parts[1] === 'cases' && parts.length === 3) {
-    const item = caseBySlug[parts[2]];
-    if (item) return {
-      intro: Object.values(item.stages).flatMap(stage => stage.sections.flatMap(section => section.paragraphs)),
-      heading: 'Work through the case',
-      items: Object.values(item.stages).map(stage => stage.title),
-    };
-  }
+  const lld = publicLldContent(page.path, { guides: guideBySlug, cases: caseBySlug, assignments: assignmentBySlug });
+  if (lld) return lld;
   if (parts[0] === 'notes' && parts.length === 3) {
     const body = BODY.notes[parts[1]]?.[parts[2]];
     if (body) return { intro: body.overview, heading: 'Topics in this section', items: body.topics };

@@ -11,6 +11,7 @@
     "knowledge:index": "node scripts/knowledgeIndex.js",
     "build:knowledge-manifest": "node scripts/buildKnowledgeManifest.js",
     "build:career-knowledge": "node scripts/export-career-knowledge.cjs",
+    "build:lld-knowledge": "node scripts/export-lld-knowledge.cjs",
     "build:roadmap-reading": "node scripts/build-roadmap-reading.cjs",
     "seed:knowledge": "node scripts/seedKnowledge.js",
     "seed:all": "node src/modules/sheets/seeds/masterSeed.js",

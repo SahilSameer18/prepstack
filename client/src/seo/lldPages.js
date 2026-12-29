@@ -1,6 +1,20 @@
 import catalog from '../data/lld/catalog.json' with { type: 'json' };
 
 const available = catalog.guides.filter((guide) => guide.status === 'available');
+const availableCases = catalog.cases.filter((item) => item.status === 'available');
+const availableAssignments = catalog.assignments.filter((item) => item.status === 'available');
+const assignmentDescriptions = {
+  'snake-ladder': 'Build a Java Snake and Ladder game with explicit turns, movement rules and terminal states. Test deterministic rolls and a changed task.',
+  'expense-tracker': 'Practice a Java expense tracker with exact money, validation and consistent totals. Define rejected changes and test boundary cases locally.',
+  'parking-lot': 'Build a Java parking lot with clear allocation, ticket and exit rules. Test full capacity, repeated requests and a changed requirement.',
+  splitwise: 'Practice Java expense sharing with exact amounts, balances and repeat handling. Test rejected updates and explain a changed requirement.',
+  'kv-ttl': 'Build a Java key-value store with explicit expiry rules and an injected clock. Test time boundaries, updates and a changed requirement.',
+  logging: 'Practice a Java logging pipeline with levels, formatting and output sinks. Define failures, test behavior and explain a changed requirement.',
+  'inventory-reservation': 'Build Java inventory reservations with explicit stock and hold rules. Test expiry, repeated operations and conflicting local requests.',
+  'rate-limiter': 'Practice a Java rate limiter with exact time and capacity boundaries. Inject a clock, test repeated requests and compare a changed policy.',
+  'job-scheduler': 'Build a Java job scheduler with clear ordering, cancellation and run rules. Test deterministic time and explain a changed requirement.',
+  'pub-sub': 'Practice Java publish and subscribe with explicit delivery and listener rules. Test failures, repeated operations and a changed requirement.',
+};
 const titles = [
   'Requirements: Scope and Acceptance | PrepStack',
   'Entities, Values and Invariants | PrepStack',
@@ -45,14 +59,15 @@ export const lldPages = [
     path: '/lld',
     title: 'LLD & Machine Coding: Java Foundations | PrepStack',
     description:
-      'Learn low-level design through twelve clear guides and four worked Java cases, with explicit rules, tested references and practical self-review.',
+      'Learn low-level design through twelve guides, eight worked Java cases and ten coding assignments, with clear contracts and practical self-review.',
     h1: 'Learn to design software.',
     intro: [
-      'Turn a real problem into clear rules, a small model and code you can explain. Twelve guides and four worked cases are available.',
+      'Turn a real problem into clear rules, a small model and code you can explain. Explore twelve guides, eight worked cases and ten coding assignments.',
     ],
     links: [
       { path: '/lld/guides', label: 'Explore the foundations' },
       { path: '/lld/cases', label: 'Explore worked cases' },
+      { path: '/lld/practice', label: 'Try a coding assignment' },
     ],
     parent: { name: 'Home', path: '/' },
   },
@@ -101,11 +116,11 @@ export const lldPages = [
     path: '/lld/cases',
     title: 'Worked Low-Level Design Case Studies | PrepStack',
     h1: 'Design real systems.',
-    description: 'Study Tic-Tac-Toe, Parking Lot, expense sharing and LRU through clear contracts, object models, tested Java references and case-specific self-review.',
-    intro: ['Four worked cases are available. Start with Tic-Tac-Toe or choose the problem you want to understand.'],
-    links: catalog.cases.filter((item) => item.status === 'available').map((item) => ({ path: `/lld/cases/${item.slug}`, label: item.title })),
+    description: 'Study eight Java design cases, from games and parking to logging, elevators, rate limits and seat bookings, with clear contracts and self-review.',
+    intro: ['Eight worked cases are available. Start with Tic-Tac-Toe or choose the problem you want to understand.'],
+    links: availableCases.map((item) => ({ path: `/lld/cases/${item.slug}`, label: item.title })),
   },
-  ...catalog.cases.filter((item) => item.status === 'available').map((item) => ({
+  ...availableCases.map((item) => ({
     ...base,
     path: `/lld/cases/${item.slug}`,
     title: `${item.title}: Worked Java Design Case | PrepStack`,
@@ -114,21 +129,23 @@ export const lldPages = [
     intro: [item.summary, 'Understand, model, implement and test, then change and defend. References run locally; this is not an automatic assessment.'],
     links: [{ path: '/lld/cases', label: 'All worked cases' }, { path: '/lld/guides', label: 'Foundation guides' }],
   })),
-  // Assignments remain future work, not indexable completed lessons.
-  ...[
-    [
-      '/lld/practice',
-      'Machine Coding Curriculum',
-      'Machine-coding assignments are coming soon. Foundation Java examples are available to run locally.',
-    ],
-  ].map(([path, title, intro]) => ({
+  {
     ...base,
-    path,
-    title: `${title} | PrepStack`,
-    h1: title,
-    description: intro,
-    intro: [intro],
-    noindex: true,
-    links: childLinks,
+    path: '/lld/practice',
+    title: 'Java Machine Coding Assignments | PrepStack',
+    h1: 'Build, test and explain.',
+    description: 'Practice ten Java machine-coding assignments with clear contracts, guided and independent tasks, local tests and honest manual self-review.',
+    intro: ['Choose one of ten versioned coding assignments. Start untimed, test your own implementation locally and explain a changed requirement.'],
+    links: availableAssignments.map((item) => ({ path: `/lld/practice/${item.slug}`, label: item.title })),
+  },
+  ...availableAssignments.map((item) => ({
+    ...base,
+    parent: { name: 'Machine Coding Assignments', path: '/lld/practice' },
+    path: `/lld/practice/${item.slug}`,
+    title: `${item.title}: Java Machine Coding | PrepStack`,
+    h1: item.title,
+    description: assignmentDescriptions[item.slug],
+    intro: [item.summary, 'Read the public contract, write and test your own code locally, then use the manual self-review. This is practice, not verified learner evidence.'],
+    links: [{ path: '/lld/practice', label: 'All coding assignments' }, { path: '/lld/guides', label: 'Foundation guides' }],
   })),
 ];

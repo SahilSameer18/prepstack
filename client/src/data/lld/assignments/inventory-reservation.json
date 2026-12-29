@@ -1,0 +1,207 @@
+{
+  "id": "lld-practice-inventory-reservation",
+  "slug": "inventory-reservation",
+  "title": "Inventory Reservation",
+  "version": 1,
+  "contractVersion": 1,
+  "testVersion": 1,
+  "intro": "Reserve counted stock with retry-safe IDs and exact expiry, then add explicit cleanup and competing-caller checks.",
+  "requirements": [
+    "Implement InventoryReservations with nonblank product and request IDs and an injected Clock. addStock accepts a positive whole quantity and increases both added and available totals with overflow detection.",
+    "reserve requires a known product, positive quantity and positive TTL, meaning time to live. Reserve all requested units or reject. A successful reservation saves request ID, product, quantity, original TTL and deadline.",
+    "Replay the same successful request ID and payload by returning its current saved reservation without refreshing the deadline. A different payload with that ID rejects. Invalid/insufficient requests do not consume their ID or take stock.",
+    "Before the deadline, confirm moves HELD units to CONFIRMED; release returns HELD units to available. At now >= deadline, either operation expires its own HELD reservation and returns units once. Matching terminal requests replay their state; EXPIRED stays EXPIRED. Conflicting terminal transitions reject, including release of confirmed units.",
+    "Time must not go backward. Reserve does not sweep old holds, and totals is not cleanup. No payment, returns after confirmation, durable store or cross-process stock ownership is required."
+  ],
+  "invariants": [
+    "For each product: added = available + held + confirmed.",
+    "All totals stay nonnegative; no units are returned twice.",
+    "A rejected request cannot take units or partly update totals."
+  ],
+  "examples": {
+    "headers": [
+      "Assumed operation",
+      "Added / available / held / confirmed"
+    ],
+    "rows": [
+      [
+        "Add 5 units of P",
+        "5 / 5 / 0 / 0"
+      ],
+      [
+        "Reserve 3 under R",
+        "5 / 2 / 3 / 0"
+      ],
+      [
+        "Confirm R before deadline",
+        "5 / 2 / 0 / 3"
+      ],
+      [
+        "Confirm R again, then try release R",
+        "Still 5 / 2 / 0 / 3; release rejects"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "id": "inventory-reservation-check-1",
+      "label": "Reserve/confirm conservation and no release of confirmed units."
+    },
+    {
+      "id": "inventory-reservation-check-2",
+      "label": "Invalid quantity/TTL, insufficient stock, successful ID replay and payload conflict."
+    },
+    {
+      "id": "inventory-reservation-check-3",
+      "label": "Exact expiry returns units once; backward time rejects."
+    },
+    {
+      "id": "inventory-reservation-check-4",
+      "label": "Independent: expireDue sweeps due holds only, last-unit race and confirm-versus-expiry at the deadline."
+    }
+  ],
+  "forms": {
+    "guided": {
+      "label": "Guided",
+      "change": "Work with quantities and conservation rather than named seats.",
+      "requirements": [
+        "Implement addStock, reserve, confirm, release and totals.",
+        "Expired holds remain allocated until their own confirm/release or an explicit expiry operation processes them."
+      ],
+      "hints": [
+        "Build the next Totals and Reservation before publishing either.",
+        "Retain successful request identity after terminal transitions.",
+        "Keep confirmed stock separate from active held stock."
+      ],
+      "defense": [
+        "Why must release of CONFIRMED reject?",
+        "Why does ID replay return current state but keep the original deadline?"
+      ]
+    },
+    "independent": {
+      "label": "Independent",
+      "change": "Add expireDue and coordinate reservation and expiry conflicts.",
+      "requirements": [
+        "expireDue returns sorted IDs of records changed from HELD to EXPIRED and returns each quantity once. It never changes confirmed units.",
+        "Two callers requesting the last unit produce exactly one reservation.",
+        "At the exact deadline, concurrent confirm and expireDue must leave EXPIRED with the quantity available once, whichever acquires the monitor first.",
+        "Assume 1 unit held until t=10. At t=10, confirmation and sweep result in available=1, held=0, confirmed=0; a repeated sweep changes nothing."
+      ],
+      "hints": [
+        "Use the same transition rule for own-operation expiry and the sweep.",
+        "Protect check-and-reserve as one operation.",
+        "Use a barrier and bounded waits for competing callers."
+      ],
+      "defense": [
+        "Does a timer firing late allow late confirmation?",
+        "Which operation makes due stock reusable when no buyer revisits a hold?",
+        "What new ownership boundary would multiple servers require?"
+      ]
+    }
+  },
+  "downloads": {
+    "guided": {
+      "starter": "/lld/downloads/inventory-reservation-guided-starter-v1.zip",
+      "reference": "/lld/downloads/inventory-reservation-guided-reference-v1.zip"
+    },
+    "independent": {
+      "starter": "/lld/downloads/inventory-reservation-independent-starter-v1.zip",
+      "reference": "/lld/downloads/inventory-reservation-independent-reference-v1.zip"
+    }
+  },
+  "reference": {
+    "guided": [
+      {
+        "title": "Keep a conservation equation beside each transition",
+        "paragraphs": [
+          "The reference computes new immutable totals before storing them and keeps terminal records for retries. Confirmation transfers held to confirmed without returning available stock."
+        ]
+      },
+      {
+        "title": "Read the source: practice-inventory-reservation",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "practice-inventory-reservation",
+        "reference": true
+      }
+    ],
+    "independent": [
+      {
+        "title": "Expiry is a transition, not extra stock",
+        "paragraphs": [
+          "The explicit sweep processes only due HELD records under the same owner as reserve and confirm. The exact-deadline rule prevents confirmation from winning merely because it acquires the lock first."
+        ]
+      },
+      {
+        "title": "Read the source: practice-inventory-reservation",
+        "paragraphs": [
+          "Compare the excerpt with the complete source and tests in the reference download. Check rejected operations and lifecycle behavior as well as the normal path."
+        ],
+        "codeId": "practice-inventory-reservation",
+        "reference": true
+      }
+    ]
+  },
+  "review": [
+    {
+      "criterion": "Correctness",
+      "weight": 25,
+      "prompt": "Prove stock conservation across reserve, confirm, release and expiry."
+    },
+    {
+      "criterion": "Requirements",
+      "weight": 15,
+      "prompt": "Define successful request replay, conflicts, TTL and terminal results."
+    },
+    {
+      "criterion": "Structure",
+      "weight": 15,
+      "prompt": "Keep product totals and reservation history under one owner."
+    },
+    {
+      "criterion": "Tests",
+      "weight": 20,
+      "prompt": "Show exact expiry, failed reservation, duplicate release and last-unit conflict."
+    },
+    {
+      "criterion": "Extensibility",
+      "weight": 10,
+      "prompt": "Add explicit sweeping without silently changing rejected-reserve behavior."
+    },
+    {
+      "criterion": "Trade-offs",
+      "weight": 10,
+      "prompt": "Explain retained IDs, late cleanup and single-process limits."
+    },
+    {
+      "criterion": "Communication",
+      "weight": 5,
+      "prompt": "State why confirmed units stay consumed when release is attempted."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Java 21: object monitors and synchronization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "Java 21: injectable Clock and controlled testing",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html"
+    },
+    {
+      "label": "Java 21: exact arithmetic and overflow",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Entities and invariants",
+      "to": "/lld/guides/entities-values-invariants"
+    },
+    {
+      "label": "State machines",
+      "to": "/lld/guides/state-machines"
+    }
+  ]
+}

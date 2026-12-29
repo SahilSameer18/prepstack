@@ -24,7 +24,8 @@ function AskUsageBadge({ refreshKey }) {
 
 export default function AskPrepStack({ subject = null, heading = "Ask PrepStack" }) {
   const sourceName = subject === 'behavioral' ? 'public Behavioral and project-defense guides'
-    : subject === 'dsa' ? 'DSA Thinking guides' : 'CS notes';
+    : subject === 'dsa' ? 'DSA Thinking guides'
+      : subject === 'lld' ? 'public LLD explanations' : 'CS notes';
   const { user } = useAuth();
   const [question, setQuestion] = useState("");
   const [interviewMode, setInterviewMode] = useState(false);
@@ -98,7 +99,7 @@ export default function AskPrepStack({ subject = null, heading = "Ask PrepStack"
               value={question}
               maxLength={300}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder={subject === 'behavioral' ? 'Ask about preparing a true story or explaining a project…' : subject ? `Ask a question about ${subject.toUpperCase()} notes…` : "Ask a CS fundamentals question…"}
+              placeholder={subject === 'behavioral' ? 'Ask about preparing a true story or explaining a project…' : subject === 'lld' ? 'Ask about requirements, contracts or another LLD concept…' : subject ? `Ask a question about ${subject.toUpperCase()} notes…` : "Ask a CS fundamentals question…"}
               aria-label="Ask PrepStack a question"
               className="w-full rounded-xl border border-ink/[0.12] bg-bg px-4 py-2.5 text-sm text-fg outline-none transition-colors placeholder-faint focus:border-brand"
             />

@@ -20,7 +20,7 @@ const COPY = {
   assignments: {
     title: 'Build working software.',
     intro:
-      'The machine-coding curriculum below is coming soon. For now, run the tested foundation examples locally. There is no browser code runner or assignment submission.',
+      'Read a contract, implement it locally in Java 21, then test and defend your decisions. Each task has guided and independent forms, a starter and a separate reference.',
     label: 'Find an assignment',
   },
 };
@@ -54,8 +54,8 @@ export default function LldCatalog({ kind }) {
               Start with Tic-Tac-Toe <ArrowRight aria-hidden="true" />
             </Link>
           ) : (
-            <Link className="lld-button lld-secondary" to="/lld/guides">
-              Explore the available guides <ArrowRight aria-hidden="true" />
+            <Link className="lld-button" to="/lld/practice/snake-ladder">
+              Start with Snake and Ladder <ArrowRight aria-hidden="true" />
             </Link>
           )}
           <Link className="lld-inline-link" to="/notes/oops/oops-basics">
@@ -82,7 +82,7 @@ export default function LldCatalog({ kind }) {
           ? `${catalog.guides.filter((item) => item.status === 'available').length} guides available now`
           : kind === 'cases'
             ? `${catalog.cases.filter((item) => item.status === 'available').length} worked cases available now`
-            : 'Full assignments coming soon'}
+            : `${catalog.assignments.filter((item) => item.status === 'available').length} assignments available now`}
       </p>
       {rows.length === 0 && (
         <div className="lld-empty">
@@ -101,7 +101,9 @@ export default function LldCatalog({ kind }) {
               ? `/lld/guides/${item.slug}`
               : kind === 'cases' && item.status === 'available'
                 ? `/lld/cases/${item.slug}`
-                : null;
+                : kind === 'assignments' && item.status === 'available'
+                  ? `/lld/practice/${item.slug}`
+                  : null;
           const body = (
             <>
               <span className="lld-row-number">{String(index + 1).padStart(2, '0')}</span>
@@ -115,7 +117,7 @@ export default function LldCatalog({ kind }) {
                 ) : index === 0 ? (
                   'Start here'
                 ) : (
-                  <ArrowRight aria-label={kind === 'cases' ? 'Open case' : 'Open guide'} />
+                  <ArrowRight aria-label={kind === 'cases' ? 'Open case' : kind === 'assignments' ? 'Open assignment' : 'Open guide'} />
                 )}
               </span>
             </>
@@ -141,19 +143,15 @@ export default function LldCatalog({ kind }) {
       </ol>
       {kind === 'assignments' && (
         <aside className="lld-callout">
-          <h2>Want to write code now?</h2>
+          <h2>Start with the rules. Finish with evidence.</h2>
           <p>
-            The original foundation download contains the exact examples used in guides 1–6, with
-            executable tests and setup instructions. It is a teaching project, separate from these
-            future assignments.
+            Download a starter, implement its contract and run the supplied checks on your computer.
+            Hints and references are optional help. Review your own evidence; public tests and a
+            local run do not award a verified score or mastery.
           </p>
-          <a
-            className="lld-inline-link"
-            href="/lld/downloads/prepstack-lld-foundations-v1.zip"
-            download
-          >
-            Download foundation examples (.zip) <ArrowRight aria-hidden="true" />
-          </a>
+          <Link className="lld-inline-link" to="/lld/guides/interview-delivery">
+            Read the interview delivery checklist <ArrowRight aria-hidden="true" />
+          </Link>
         </aside>
       )}
     </div>

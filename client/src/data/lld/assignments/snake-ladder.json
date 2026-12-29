@@ -1,0 +1,196 @@
+{
+  "id": "lld-practice-snake-ladder",
+  "slug": "snake-ladder",
+  "title": "Snake and Ladder",
+  "version": 1,
+  "contractVersion": 1,
+  "testVersion": 1,
+  "intro": "Build a deterministic board game, then change jump and finish rules without losing turn or winner safety.",
+  "requirements": [
+    "Implement SnakeLadder with a fixed finish square from 2 through 10,000, nonempty unique nonblank player IDs and configured jumps. All players start at 0; supplied player order sets turns.",
+    "play accepts a supplied roll from 1 through 6. Invalid rolls reject without consuming a turn. No random dice, console input, account history or network play is required.",
+    "Guided rules apply at most one jump after a valid landing. Overshooting the finish leaves the player in place and consumes the turn. Reaching the finish wins; reject further play.",
+    "A jump starts within 1 through finish minus 1 and ends within 1 through finish. Copy configuration and return snapshots callers cannot edit."
+  ],
+  "invariants": [
+    "Every position remains between 0 and the finish.",
+    "Only the current player moves; a valid nonwinning roll advances exactly one turn.",
+    "Once a winner exists, later play cannot change positions or winner."
+  ],
+  "examples": {
+    "headers": [
+      "Assumption / action",
+      "Result"
+    ],
+    "rows": [
+      [
+        "Finish 10; players A, B; jump 2 → 8",
+        "Both start at 0"
+      ],
+      [
+        "A rolls 2",
+        "0 + 2 = 2, then jump to 8"
+      ],
+      [
+        "B rolls 1",
+        "B reaches 1"
+      ],
+      [
+        "A rolls 2",
+        "8 + 2 = 10; A wins"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "id": "snake-ladder-check-1",
+      "label": "Normal turns, one jump, exact finish and rejected moves after winning."
+    },
+    {
+      "id": "snake-ladder-check-2",
+      "label": "Rolls 0 and 7 reject without changing the next player."
+    },
+    {
+      "id": "snake-ladder-check-3",
+      "label": "Overshoot consumes a turn; duplicate players and jumps from the finish reject."
+    },
+    {
+      "id": "snake-ladder-check-4",
+      "label": "Independent: chained jumps, clamp-on-overshoot and cycle rejection."
+    }
+  ],
+  "forms": {
+    "guided": {
+      "label": "Guided",
+      "change": "Implement the single-jump, exact-finish form from the starter.",
+      "requirements": [
+        "Use chained=false and clampOvershoot=false for the baseline.",
+        "A jump chain 2 → 4 → 8 stops at 4 when first landing on 2."
+      ],
+      "hints": [
+        "Separate validation from a valid turn.",
+        "Compute the destination before updating a position.",
+        "Keep a winner field and expose a read-only position snapshot."
+      ],
+      "defense": [
+        "Why does an invalid roll preserve the turn while overshoot consumes it?",
+        "Which input validation prevents an invalid board from being published?"
+      ]
+    },
+    "independent": {
+      "label": "Independent",
+      "change": "Add chained jumps and an overshoot rule that clamps a move to the finish.",
+      "requirements": [
+        "Support chained=true and clampOvershoot=true without changing the guided defaults.",
+        "Follow jump destinations until no jump remains. Detect a cycle during setup rather than looping during play.",
+        "With finish 10, jumps 2 → 4 → 8 and one player, roll 2 reaches 8; roll 6 clamps to 10 and wins."
+      ],
+      "hints": [
+        "Track visited squares while resolving a chain.",
+        "Keep finish and jump resolution rules separate.",
+        "Test the same board under both configurations."
+      ],
+      "defense": [
+        "What changes in the old single-jump trace?",
+        "Why can a cycle be valid data under one-jump rules but invalid under chaining?"
+      ]
+    }
+  },
+  "downloads": {
+    "guided": {
+      "starter": "/lld/downloads/snake-ladder-guided-starter-v1.zip",
+      "reference": "/lld/downloads/snake-ladder-guided-reference-v1.zip"
+    },
+    "independent": {
+      "starter": "/lld/downloads/snake-ladder-independent-starter-v1.zip",
+      "reference": "/lld/downloads/snake-ladder-independent-reference-v1.zip"
+    }
+  },
+  "reference": {
+    "guided": [
+      {
+        "title": "Follow the turn transition",
+        "paragraphs": [
+          "The reference validates first, computes a single destination and only then stores the new position. Winner and turn updates belong to the same coordinated operation."
+        ]
+      },
+      {
+        "title": "Read the source: practice-snake-ladder",
+        "paragraphs": [
+          "Compare this excerpt with the complete source and tests in this form’s reference download. Trace validation, state changes and rejected operations before changing the implementation."
+        ],
+        "codeId": "practice-snake-ladder",
+        "reference": true
+      }
+    ],
+    "independent": [
+      {
+        "title": "Change policy without changing turn ownership",
+        "paragraphs": [
+          "The complete source supports chained and clamped modes. Compare 2 → 4 with 2 → 4 → 8, then test a cycle and overshoot. These are changed game rules, not fixes to the original contract."
+        ]
+      },
+      {
+        "title": "Read the source: practice-snake-ladder",
+        "paragraphs": [
+          "Compare this excerpt with the complete source and tests in this form’s reference download. Trace validation, state changes and rejected operations before changing the implementation."
+        ],
+        "codeId": "practice-snake-ladder",
+        "reference": true
+      }
+    ]
+  },
+  "review": [
+    {
+      "criterion": "Correctness",
+      "weight": 25,
+      "prompt": "Trace positions, next player and winner after each operation."
+    },
+    {
+      "criterion": "Requirements",
+      "weight": 15,
+      "prompt": "State roll range, overshoot, jump chaining and terminal behavior."
+    },
+    {
+      "criterion": "Structure",
+      "weight": 15,
+      "prompt": "Give one game ownership of its copied board and player state."
+    },
+    {
+      "criterion": "Tests",
+      "weight": 20,
+      "prompt": "Show normal, invalid, overshoot, cycle and after-win assertions."
+    },
+    {
+      "criterion": "Extensibility",
+      "weight": 10,
+      "prompt": "Keep both finish and jump policies explicit."
+    },
+    {
+      "criterion": "Trade-offs",
+      "weight": 10,
+      "prompt": "Explain deterministic supplied rolls versus a random dice adapter."
+    },
+    {
+      "criterion": "Communication",
+      "weight": 5,
+      "prompt": "Describe the normal turn before exceptions and changed rules."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Java 21: object monitors and synchronization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "State machines",
+      "to": "/lld/guides/state-machines"
+    },
+    {
+      "label": "Contracts",
+      "to": "/lld/guides/contracts"
+    }
+  ]
+}

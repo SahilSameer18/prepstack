@@ -110937,8 +110937,8 @@
     "sha256": "c4b8556a59c7afc4ee02819f7dfdd19c4f6b2bb83cb6c9de2971d3d57cc076a7",
     "guides": 35,
     "units": 125,
-    "publishedChunks": 866,
-    "previewChunks": 866,
+    "publishedChunks": 984,
+    "previewChunks": 984,
     "progressMigration": false,
     "independentReview": "pending",
     "release": "owner-approved-for-production"
@@ -111501,5 +111501,36 @@
       "not deployed by agent",
       "finite concurrency and mutation checks, not exhaustive correctness"
     ]
+  },
+  "lldCompletion": {
+    "phase": "6.4–6.7",
+    "date": "2026-12-29",
+    "status": "technically-complete-locally",
+    "technicalCompletion": "passed",
+    "contentReview": "source-checked and author-self-reviewed",
+    "independentReview": "pending",
+    "learnerValidation": "pending",
+    "publication": "included in local production build; owner deployment and live ingestion pending",
+    "implemented": {
+      "guides": 12,
+      "workedCases": 8,
+      "assignments": 10,
+      "forms": 20
+    },
+    "sources": "docs/content/source-notes/lld-phase6467.md",
+    "checks": [
+      "docs/content/checks/lld-complete-output.json",
+      "docs/content/checks/lld-complete-java-output.json",
+      "docs/content/checks/lld-complete-mutations-output.json",
+      "TESTING.md#phase-64-through-67-lld-completion--29-december-2026"
+    ],
+    "knowledge": {
+      "publicLldUnits": 118,
+      "localTotal": 984,
+      "preservedExisting": 866,
+      "liveIngestion": "not performed"
+    },
+    "progressMigration": false,
+    "practiceBackend": false
   }
 }

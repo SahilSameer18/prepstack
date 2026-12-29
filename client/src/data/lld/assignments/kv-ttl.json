@@ -1,0 +1,201 @@
+{
+  "id": "lld-practice-kv-ttl",
+  "slug": "kv-ttl",
+  "title": "KV / TTL Store",
+  "version": 1,
+  "contractVersion": 1,
+  "testVersion": 1,
+  "intro": "Implement expiry-aware values with an injected clock, then reject stale updates using version checks.",
+  "requirements": [
+    "Implement KvStore with nonblank keys, nonnull string values and positive TTL in nanoseconds. TTL means time to live: a value is live only before its saved deadline.",
+    "Supply nonnegative, nondecreasing elapsed nanoseconds through the injected ticker. At now >= expiresAt, get removes that expired value and returns empty. Missing get also returns empty.",
+    "put replaces the prior value with a new monotonically increasing positive version and a new deadline. Validate input and detect deadline/version overflow before replacing the entry.",
+    "delete returns the currently live value if present, then removes the key; an expired or missing value returns empty. An overwrite survives the old value’s deadline.",
+    "No background timer, persistence, eviction limit or distributed ownership is required. System.nanoTime has an arbitrary origin and may be negative; a real adapter must meet the declared elapsed-time contract."
+  ],
+  "invariants": [
+    "A get at the deadline never returns that expired value.",
+    "A failed replacement does not overwrite the prior entry.",
+    "A later value is identified by its own version and deadline, never by an old expiry event."
+  ],
+  "examples": {
+    "headers": [
+      "Assumption / action",
+      "Observed result"
+    ],
+    "rows": [
+      [
+        "At t=0 ns, put A=old with TTL 5",
+        "Deadline 0+5=5"
+      ],
+      [
+        "At t=3, put A=new with TTL 10",
+        "New deadline 3+10=13"
+      ],
+      [
+        "At t=5, get A",
+        "new remains live"
+      ],
+      [
+        "At t=13, get A",
+        "Empty; equality expires"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "id": "kv-ttl-check-1",
+      "label": "Before/at expiry, missing keys and repeated deletion."
+    },
+    {
+      "id": "kv-ttl-check-2",
+      "label": "Overwrite survives old deadline; delete returns the live replacement."
+    },
+    {
+      "id": "kv-ttl-check-3",
+      "label": "Invalid TTL, backward ticker and deadline overflow preserve stored entries."
+    },
+    {
+      "id": "kv-ttl-check-4",
+      "label": "Independent: stale version refusal, expected-version zero on logical absence and one winner under competing updates."
+    }
+  ],
+  "forms": {
+    "guided": {
+      "label": "Guided",
+      "change": "Build explicit get-time expiry and overwrite safety.",
+      "requirements": [
+        "Tests control time directly; do not wait for a timer.",
+        "Return copied immutable Value records with text, version and expiresAt."
+      ],
+      "hints": [
+        "Compute a replacement fully before publishing it.",
+        "Compare using now >= deadline.",
+        "Reuse expiry semantics when implementing delete."
+      ],
+      "defense": [
+        "Why is expiry not an automatic background callback here?",
+        "How would a stale scheduled expiry accidentally delete a newer value?"
+      ]
+    },
+    "independent": {
+      "label": "Independent",
+      "change": "Add putIfVersion for conditional replacement.",
+      "requirements": [
+        "Expected version 0 means no currently live value, including an expired entry. Negative expected versions reject.",
+        "A stale expected version returns false and must not overwrite a newer value. Successful replacement gets a new version and deadline.",
+        "Two callers with the same live expected version may produce only one successful replacement. Expiry observation may remove an expired entry even when a conditional update does not match."
+      ],
+      "hints": [
+        "Compare the live version while holding the same lock as replacement.",
+        "Treat expired as logical absence before checking expected=0.",
+        "Retain validation of value and TTL on a rejected stale call."
+      ],
+      "defense": [
+        "Why is read-then-put in the caller insufficient?",
+        "Which state changes are allowed when checking a logically expired key?"
+      ]
+    }
+  },
+  "downloads": {
+    "guided": {
+      "starter": "/lld/downloads/kv-ttl-guided-starter-v1.zip",
+      "reference": "/lld/downloads/kv-ttl-guided-reference-v1.zip"
+    },
+    "independent": {
+      "starter": "/lld/downloads/kv-ttl-independent-starter-v1.zip",
+      "reference": "/lld/downloads/kv-ttl-independent-reference-v1.zip"
+    }
+  },
+  "reference": {
+    "guided": [
+      {
+        "title": "Expiry belongs to the stored version",
+        "paragraphs": [
+          "The source compares the deadline of the current entry, not an old timeout. A get may remove an expired entry; no sweeper or background task is implied."
+        ]
+      },
+      {
+        "title": "Read the source: practice-kv-ttl",
+        "paragraphs": [
+          "Compare this excerpt with the complete source and tests in this form’s reference download. Trace validation, state changes and rejected operations before changing the implementation."
+        ],
+        "codeId": "practice-kv-ttl",
+        "reference": true
+      }
+    ],
+    "independent": [
+      {
+        "title": "Compare and replace under one owner",
+        "paragraphs": [
+          "putIfVersion coordinates reading the current live version with replacement. It cannot make a caller’s earlier read atomic, but it detects that the value changed before the attempted write."
+        ]
+      },
+      {
+        "title": "Read the source: practice-kv-ttl",
+        "paragraphs": [
+          "Compare this excerpt with the complete source and tests in this form’s reference download. Trace validation, state changes and rejected operations before changing the implementation."
+        ],
+        "codeId": "practice-kv-ttl",
+        "reference": true
+      }
+    ]
+  },
+  "review": [
+    {
+      "criterion": "Correctness",
+      "weight": 25,
+      "prompt": "Demonstrate correct expiry and overwrite survival."
+    },
+    {
+      "criterion": "Requirements",
+      "weight": 15,
+      "prompt": "Define positive TTL, equality, missing results and version-zero meaning."
+    },
+    {
+      "criterion": "Structure",
+      "weight": 15,
+      "prompt": "Give one store ownership of versions, entries and time validation."
+    },
+    {
+      "criterion": "Tests",
+      "weight": 20,
+      "prompt": "Show exact deadlines, failed replacement and competing versioned writes."
+    },
+    {
+      "criterion": "Extensibility",
+      "weight": 10,
+      "prompt": "Add conditional updates without changing ordinary put behavior."
+    },
+    {
+      "criterion": "Trade-offs",
+      "weight": 10,
+      "prompt": "Explain lazy expiry, retained keys and local coordination limits."
+    },
+    {
+      "criterion": "Communication",
+      "weight": 5,
+      "prompt": "Distinguish a saved deadline from an automatic timer."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Java 21: object monitors and synchronization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html"
+    },
+    {
+      "label": "Java 21: exact integer arithmetic and overflow",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html"
+    },
+    {
+      "label": "Java 21: nanoTime and elapsed-time origins",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#nanoTime()"
+    }
+  ],
+  "prerequisites": [
+    {
+      "label": "Dependency injection and testability",
+      "to": "/lld/guides/dependency-injection-testability"
+    }
+  ]
+}
