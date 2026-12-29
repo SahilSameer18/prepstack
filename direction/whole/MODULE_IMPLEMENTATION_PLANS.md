@@ -102,7 +102,9 @@ Current direction, 23 December 2026: **DSA thinking and practice**, Java first, 
 
 ## SQL (Phase 5)
 
-**Phase 5.1 and 5.2 technically complete locally — 29 December 2026.** Learn → SQL now opens the approved responsive Overview, one fourteen-module learning path and public lesson readers. Six core and eight advanced lessons use simple English, 69 original worked examples, 14 checkpoints, changed requirements and 33 explained follow-ups for the 0–4 YOE audience. Definitions reuse 16 stable canonical DBMS references; existing eight SQL topics, five quizzes, progress, planner data and the 984-chunk Knowledge manifest are unchanged. All 69 examples passed on isolated PostgreSQL 18.7; 19 focused plan/concurrency/migration checks, seven content/navigation tests, four SQL browser journeys, lint, build and SEO passed. Reading needs no account; downloads run locally. No new backend, browser runner, grading, account evidence, dependencies, paid API or live seed. **Next: 5.3’s 25 standalone exercise families, then 5.4 integration.** Technical checks do not establish hiring readiness. Independent human review, learner/physical-device validation, deployment and live Knowledge publication are separate and not claimed. [Verification](../../TESTING.md#phase-51-and-52-sql-learning--29-december-2026). The [5.0 research ledger](../../docs/content/source-notes/sql-phase50.md), [approved UI](../../docs/refinement-plans/sql-phase50/) and [frozen baseline](../../docs/research/data/sql-phase50-baseline.json) remain historical inputs; the [current checklist](../../BUILD_CHECKLIST.md#current-execution) is authoritative.
+**Phase 5.0–5.4 technically complete locally — 29 December 2026.** Learn → SQL provides fourteen learning modules, 69 worked lesson cases and 25 original practice families (8 foundation / 9 intermediate / 8 advanced). The approved responsive catalogue, question, progressive hints, confirmed solution, alternatives, changed requirements and separate starter/reference downloads are implemented. All 140 practice fixtures and all 25 actual downloaded starter/reference families passed on isolated PostgreSQL 18.7; 36 controlled practice plan/concurrency checks passed separately. Existing Notes, quizzes, IDs, planner snapshots, progress, Today, navbar and animations are preserved. Optional Notes/roadmap/lesson links and static search/metadata are integrated. The public Knowledge export adds 95 SQL teaching units (1,079 local chunks), preserving all 984 previous IDs/content hashes; exercise hints, answers and private fields are excluded. No new dependency, backend, browser runner, automatic grading, account evidence, paid API or live ingestion. Local production readiness is not deployment or independent review; human review, actual learner/physical-device validation and live publication/ingestion remain separate. [Verification](../../TESTING.md#phase-53-and-54-sql-practice-and-integration--29-december-2026). The existing [5.0 research](../../docs/content/source-notes/sql-phase50.md) and [approved screens](../../docs/refinement-plans/sql-phase50/) remain the design/content inputs; the [current checklist](../../BUILD_CHECKLIST.md#current-execution) is authoritative.
+
+**SQL release approval, 29 December 2026:** owner reports reviewing all content and approves publication plus RAG embeddings. Atlas preflight: 984 unchanged / 95 SQL additions / zero orphans. Live-seed execution permission was declined before process creation; owner deployment/ingestion remain, and independent review is not claimed.
 
 ### Outcome and scope
 
@@ -142,7 +144,7 @@ Recursive/window/date depth can be revisited as needed; the main navigation rema
 
 ### Twenty-five original exercise intents
 
-These are versionable **proposed task identities and requirements**, not company-branded questions or current solved/implemented counts. The UI catalogue labels are illustrative; refine wording while preserving the intent and avoiding duplicate problems. Every family gets a base case, meaningful failure fixtures and a small changed requirement; a variant does not count as another exercise.
+These 25 versioned task families are implemented locally in 5.3, with 140 original fixture cases. They are not company-branded interview questions. Each has a normal example, meaningful edge/counterexample checks, a changed requirement and useful self-review. A variant is not counted as another exercise. The table retains the approved intent; learner-facing titles and canonical sources are under `docs/content/sql/practice/`.
 
 | ID / proposed task | Modules | The central check / changed requirement |
 |---|---|---|
@@ -174,7 +176,7 @@ These are versionable **proposed task identities and requirements**, not company
 
 ### Approved UI and interaction contract
 
-Use the [eight desktop references, dark example and mobile captures](../../docs/content/source-notes/sql-phase50.md#approved-visual-direction-and-boundaries). Keep the actual PrepStack navbar/logo, shared theme tokens, existing animations and controls; do not redesign global UI. The Overview, curriculum and lesson routes below are implemented in 5.1/5.2. `/sql/practice` currently explains availability and links to working lessons/downloads; its exercise catalogue and detail/hint/solution/reveal screens remain 5.3 scope:
+Use the [eight desktop references, dark example and mobile captures](../../docs/content/source-notes/sql-phase50.md#approved-visual-direction-and-boundaries). Keep the actual PrepStack navbar/logo, shared theme tokens, existing animations and controls; do not redesign global UI. All listed Overview, curriculum, lesson, catalogue and question/hint/solution/reveal surfaces are implemented locally. Practice runs locally through PostgreSQL downloads, without browser execution or account progress writes:
 
 | Surface | Proposed destination / behavior |
 |---|---|
@@ -193,7 +195,7 @@ Phone layouts stack tables/setup/content and contain wide tables/code within the
 
 ### Five subphases and acceptance
 
-**Execution status:** 5.0, 5.1 and 5.2 complete locally; 5.3 and 5.4 remain unimplemented. The 69 lesson cases are not counted as the 25 standalone exercise families.
+**Execution status:** 5.0–5.4 complete locally. The fourteen lessons/69 worked cases are separate from 25 practice families/140 fixture cases. All fifty starter/reference archives are generated and verified. Public Knowledge adds 95 explanation-only units; live ingestion, deployment and independent review remain separate facts.
 
 | Phase | Deliverable | Checks / exit |
 |---|---|---|

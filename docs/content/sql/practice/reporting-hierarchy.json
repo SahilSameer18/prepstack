@@ -1,0 +1,481 @@
+{
+  "exercise": {
+    "id": "sql-practice-I16",
+    "code": "I16",
+    "slug": "reporting-hierarchy",
+    "order": 16,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Reporting hierarchy",
+    "summary": "List employees reachable from explicit reporting roots, including each root and the path to each employee.",
+    "task": "List employees reachable from explicit reporting roots, including each root and the path to each employee.",
+    "requirements": [
+      "A root has manager_id NULL. Exclude orphan rows and disconnected cycles.",
+      "Depth is the number of manager links from the root. A path lists IDs from root to employee; never revisit an ID within one path.",
+      "Return one row per reachable employee; order by root_id, depth, id."
+    ],
+    "assumptions": [
+      "All inputs are synthetic assumptions.",
+      "employees: id integer primary key, manager_id nullable integer without a foreign key, name text NOT NULL.",
+      "Missing managers are deliberately allowed as dirty source data. Each employee has at most one manager.",
+      "An explicit root cannot also belong to a manager cycle under this single-parent schema. The path guard still states the no-revisit rule."
+    ],
+    "modules": [
+      "recursive-ctes"
+    ],
+    "skills": [
+      "Recursive CTEs",
+      "Cycle policy",
+      "Hierarchy paths"
+    ],
+    "outputRule": "Return one row per reachable employee; order by root_id, depth, id. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "i16-base",
+    "caseIds": [
+      "i16-base",
+      "i16-edge",
+      "i16-wrong",
+      "i16-changed",
+      "i16-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Define the rows",
+        "body": "A root has manager_id NULL. Exclude orphan rows and disconnected cycles."
+      },
+      {
+        "title": "Choose the operation",
+        "body": "A recursive CTE begins with the explicit roots."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "A disconnected cycle and an orphan have no explicit root, so neither appears; recursion terminates."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "A recursive CTE begins with the explicit roots.",
+        "The recursive part finds children of previously reached employees and appends their IDs to the path.",
+        "A final ORDER BY defines presentation; recursive evaluation order does not define the output order."
+      ],
+      "alternativeCaseId": "i16-alternative",
+      "alternativeExplanation": "PostgreSQL CYCLE tracks visited IDs and stops expanding a cyclic path. Filter cycle-marked rows from the final output; the manual integer path remains the public output.",
+      "edgeChecks": [
+        "A disconnected cycle and an orphan have no explicit root, so neither appears; recursion terminates.",
+        "Stopping after direct reports loses the deeper employee 4."
+      ],
+      "followups": [
+        {
+          "question": "Can explicit-root traversal discover a disconnected cycle?",
+          "answer": "No. Those rows are unreachable from the seed and are deliberately excluded. Reporting every invalid component requires a separately defined audit."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Treat employees whose manager is absent as extra roots, but still exclude disconnected cycles.",
+      "caseId": "i16-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 queries-with",
+        "url": "https://www.postgresql.org/docs/18/queries-with.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "i16-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. Reference result.",
+      "setup": "CREATE TEMP TABLE employees (id integer PRIMARY KEY, manager_id integer, name text NOT NULL);\nINSERT INTO employees VALUES\n('1',NULL,'Head'),\n('2','1','Lead'),\n('3','1','Analyst'),\n('4','2','Engineer'),\n('6','7','Loop A'),\n('7','6','Loop B'),\n('8','99','Orphan');",
+      "sql": "WITH RECURSIVE tree AS (\n    SELECT id, manager_id, id AS root_id, 0 AS depth, ARRAY[id] AS path\n    FROM employees\n    WHERE manager_id IS NULL\n    UNION ALL\n    SELECT e.id, e.manager_id, t.root_id, t.depth + 1, t.path || e.id\n    FROM tree t JOIN employees e ON e.manager_id = t.id\n    WHERE NOT e.id = ANY(t.path)\n)\nSELECT id, root_id, depth, path\nFROM tree\nORDER BY root_id, depth, id;",
+      "columns": [
+        "id",
+        "root_id",
+        "depth",
+        "path"
+      ],
+      "expected": [
+        [
+          "1",
+          "1",
+          "0",
+          "{1}"
+        ],
+        [
+          "2",
+          "1",
+          "1",
+          "{1,2}"
+        ],
+        [
+          "3",
+          "1",
+          "1",
+          "{1,3}"
+        ],
+        [
+          "4",
+          "1",
+          "2",
+          "{1,2,4}"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "employees",
+          "columns": [
+            "id",
+            "manager_id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              null,
+              "Head"
+            ],
+            [
+              "2",
+              "1",
+              "Lead"
+            ],
+            [
+              "3",
+              "1",
+              "Analyst"
+            ],
+            [
+              "4",
+              "2",
+              "Engineer"
+            ],
+            [
+              "6",
+              "7",
+              "Loop A"
+            ],
+            [
+              "7",
+              "6",
+              "Loop B"
+            ],
+            [
+              "8",
+              "99",
+              "Orphan"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i16-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. A disconnected cycle and an orphan have no explicit root, so neither appears; recursion terminates.",
+      "setup": "CREATE TEMP TABLE employees (id integer PRIMARY KEY, manager_id integer, name text NOT NULL);\nINSERT INTO employees VALUES\n('6','7','Loop A'),\n('7','6','Loop B'),\n('8','99','Orphan');",
+      "sql": "WITH RECURSIVE tree AS (\n    SELECT id, manager_id, id AS root_id, 0 AS depth, ARRAY[id] AS path\n    FROM employees\n    WHERE manager_id IS NULL\n    UNION ALL\n    SELECT e.id, e.manager_id, t.root_id, t.depth + 1, t.path || e.id\n    FROM tree t JOIN employees e ON e.manager_id = t.id\n    WHERE NOT e.id = ANY(t.path)\n)\nSELECT id, root_id, depth, path\nFROM tree\nORDER BY root_id, depth, id;",
+      "columns": [
+        "id",
+        "root_id",
+        "depth",
+        "path"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "employees",
+          "columns": [
+            "id",
+            "manager_id",
+            "name"
+          ],
+          "rows": [
+            [
+              "6",
+              "7",
+              "Loop A"
+            ],
+            [
+              "7",
+              "6",
+              "Loop B"
+            ],
+            [
+              "8",
+              "99",
+              "Orphan"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i16-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. Stopping after direct reports loses the deeper employee 4.",
+      "setup": "CREATE TEMP TABLE employees (id integer PRIMARY KEY, manager_id integer, name text NOT NULL);\nINSERT INTO employees VALUES\n('1',NULL,'Head'),\n('2','1','Lead'),\n('3','1','Analyst'),\n('4','2','Engineer'),\n('6','7','Loop A'),\n('7','6','Loop B'),\n('8','99','Orphan');",
+      "sql": "WITH RECURSIVE tree AS (\n    SELECT id, manager_id, id AS root_id, 0 AS depth, ARRAY[id] AS path\n    FROM employees\n    WHERE manager_id IS NULL\n    UNION ALL\n    SELECT e.id, e.manager_id, t.root_id, t.depth + 1, t.path || e.id\n    FROM tree t JOIN employees e ON e.manager_id = t.id\n    WHERE NOT e.id = ANY(t.path) AND t.depth < 1\n)\nSELECT id, root_id, depth, path\nFROM tree\nORDER BY root_id, depth, id;",
+      "columns": [
+        "id",
+        "root_id",
+        "depth",
+        "path"
+      ],
+      "expected": [
+        [
+          "1",
+          "1",
+          "0",
+          "{1}"
+        ],
+        [
+          "2",
+          "1",
+          "1",
+          "{1,2}"
+        ],
+        [
+          "3",
+          "1",
+          "1",
+          "{1,3}"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "employees",
+          "columns": [
+            "id",
+            "manager_id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              null,
+              "Head"
+            ],
+            [
+              "2",
+              "1",
+              "Lead"
+            ],
+            [
+              "3",
+              "1",
+              "Analyst"
+            ],
+            [
+              "4",
+              "2",
+              "Engineer"
+            ],
+            [
+              "6",
+              "7",
+              "Loop A"
+            ],
+            [
+              "7",
+              "6",
+              "Loop B"
+            ],
+            [
+              "8",
+              "99",
+              "Orphan"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i16-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Treat employees whose manager is absent as extra roots, but still exclude disconnected cycles.",
+      "setup": "CREATE TEMP TABLE employees (id integer PRIMARY KEY, manager_id integer, name text NOT NULL);\nINSERT INTO employees VALUES\n('1',NULL,'Head'),\n('2','1','Lead'),\n('3','1','Analyst'),\n('4','2','Engineer'),\n('6','7','Loop A'),\n('7','6','Loop B'),\n('8','99','Orphan');",
+      "sql": "WITH RECURSIVE tree AS (\n    SELECT id, manager_id, id AS root_id, 0 AS depth, ARRAY[id] AS path\n    FROM employees\n    WHERE manager_id IS NULL\n       OR NOT EXISTS (SELECT 1 FROM employees m WHERE m.id = employees.manager_id)\n    UNION ALL\n    SELECT e.id, e.manager_id, t.root_id, t.depth + 1, t.path || e.id\n    FROM tree t JOIN employees e ON e.manager_id = t.id\n    WHERE NOT e.id = ANY(t.path)\n)\nSELECT id, root_id, depth, path\nFROM tree\nORDER BY root_id, depth, id;",
+      "columns": [
+        "id",
+        "root_id",
+        "depth",
+        "path"
+      ],
+      "expected": [
+        [
+          "1",
+          "1",
+          "0",
+          "{1}"
+        ],
+        [
+          "2",
+          "1",
+          "1",
+          "{1,2}"
+        ],
+        [
+          "3",
+          "1",
+          "1",
+          "{1,3}"
+        ],
+        [
+          "4",
+          "1",
+          "2",
+          "{1,2,4}"
+        ],
+        [
+          "8",
+          "8",
+          "0",
+          "{8}"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "employees",
+          "columns": [
+            "id",
+            "manager_id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              null,
+              "Head"
+            ],
+            [
+              "2",
+              "1",
+              "Lead"
+            ],
+            [
+              "3",
+              "1",
+              "Analyst"
+            ],
+            [
+              "4",
+              "2",
+              "Engineer"
+            ],
+            [
+              "6",
+              "7",
+              "Loop A"
+            ],
+            [
+              "7",
+              "6",
+              "Loop B"
+            ],
+            [
+              "8",
+              "99",
+              "Orphan"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i16-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. PostgreSQL CYCLE tracks visited IDs and stops expanding a cyclic path. Filter cycle-marked rows from the final output; the manual integer path remains the public output.",
+      "setup": "CREATE TEMP TABLE employees (id integer PRIMARY KEY, manager_id integer, name text NOT NULL);\nINSERT INTO employees VALUES\n('1',NULL,'Head'),\n('2','1','Lead'),\n('3','1','Analyst'),\n('4','2','Engineer'),\n('6','7','Loop A'),\n('7','6','Loop B'),\n('8','99','Orphan');",
+      "sql": "WITH RECURSIVE tree AS (\n    SELECT id, manager_id, id AS root_id, 0 AS depth, ARRAY[id] AS path\n    FROM employees\n    WHERE manager_id IS NULL\n    UNION ALL\n    SELECT e.id, e.manager_id, t.root_id, t.depth + 1, t.path || e.id\n    FROM tree t JOIN employees e ON e.manager_id = t.id\n) CYCLE id SET is_cycle USING visited\nSELECT id, root_id, depth, path\nFROM tree\nWHERE NOT is_cycle\nORDER BY root_id, depth, id;",
+      "columns": [
+        "id",
+        "root_id",
+        "depth",
+        "path"
+      ],
+      "expected": [
+        [
+          "1",
+          "1",
+          "0",
+          "{1}"
+        ],
+        [
+          "2",
+          "1",
+          "1",
+          "{1,2}"
+        ],
+        [
+          "3",
+          "1",
+          "1",
+          "{1,3}"
+        ],
+        [
+          "4",
+          "1",
+          "2",
+          "{1,2,4}"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "employees",
+          "columns": [
+            "id",
+            "manager_id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              null,
+              "Head"
+            ],
+            [
+              "2",
+              "1",
+              "Lead"
+            ],
+            [
+              "3",
+              "1",
+              "Analyst"
+            ],
+            [
+              "4",
+              "2",
+              "Engineer"
+            ],
+            [
+              "6",
+              "7",
+              "Loop A"
+            ],
+            [
+              "7",
+              "6",
+              "Loop B"
+            ],
+            [
+              "8",
+              "99",
+              "Orphan"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

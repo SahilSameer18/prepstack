@@ -126,6 +126,8 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
         assert.ok(chunk.url.startsWith('/dsa/thinking/'));
       } else if (chunk.sourceType === 'lld') {
         assert.match(chunk.url, /^\/lld\/(guides|cases)\/[a-z0-9-]+(?:\?stage=understand)?$/);
+      } else if (chunk.sourceType === 'sql') {
+        assert.match(chunk.url, /^\/sql\/learn\/[a-z0-9-]+(?:#[a-z0-9-]+)?$/);
       } else {
         const url = new URL(chunk.url, 'https://example.com');
         assert.equal(url.pathname, '/behavioral');

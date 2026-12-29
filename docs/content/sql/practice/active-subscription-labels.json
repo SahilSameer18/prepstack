@@ -1,0 +1,410 @@
+{
+  "exercise": {
+    "id": "sql-practice-F02",
+    "code": "F02",
+    "slug": "active-subscription-labels",
+    "order": 2,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Active subscription labels",
+    "summary": "Label each subscription as of 10 April 2026.",
+    "task": "Label each subscription as of 10 April 2026.",
+    "requirements": [
+      "Disabled takes priority; otherwise NULL end date means open-ended.",
+      "A subscription remains active on its end date.",
+      "Return one row per subscription; order by id ascending."
+    ],
+    "assumptions": [
+      "All input rows are synthetic assumptions.",
+      "subscriptions: id integer primary key; enabled Boolean NOT NULL; ends_on nullable date.",
+      "Use the fixed date 2026-04-10, never the machine clock."
+    ],
+    "modules": [
+      "query-foundations",
+      "expressions-null"
+    ],
+    "skills": [
+      "CASE",
+      "Boolean predicates",
+      "NULL handling"
+    ],
+    "outputRule": "Return one row per subscription; order by id ascending. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "f02-base",
+    "caseIds": [
+      "f02-base",
+      "f02-edge",
+      "f02-wrong",
+      "f02-changed",
+      "f02-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Read the rows",
+        "body": "Check the priority of disabled."
+      },
+      {
+        "title": "Choose a tool",
+        "body": "CASE makes the labels explicit."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "Use IS NULL for a missing date."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "CASE uses the first matching branch.",
+        "NULL is missing information, not an old date.",
+        "Strictly less than keeps the end day active."
+      ],
+      "alternativeCaseId": "f02-alternative",
+      "alternativeExplanation": "Nested CASE separates enabled status from date status. Disabled priority becomes structural, at the cost of deeper nesting.",
+      "edgeChecks": [
+        "Disabled takes priority even when the end date has passed.",
+        "Using <= expires the subscription one day early."
+      ],
+      "followups": [
+        {
+          "question": "Why check disabled before a missing end date?",
+          "answer": "The first true CASE branch supplies the label. A disabled subscription with no end date must remain disabled, so enabled status has priority."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Now the end date is exclusive: a subscription ending today is expired.",
+      "caseId": "f02-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 functions-conditional",
+        "url": "https://www.postgresql.org/docs/18/functions-conditional.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "f02-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. The complete reference result.",
+      "setup": "CREATE TEMP TABLE subscriptions (id integer PRIMARY KEY, enabled boolean NOT NULL, ends_on date);\nINSERT INTO subscriptions VALUES\n('1','t',NULL),\n('2','t','2026-04-10'),\n('3','t','2026-04-09'),\n('4','f',NULL),\n('5','t','2026-04-12');",
+      "sql": "SELECT id,\n       CASE WHEN NOT enabled THEN 'disabled'\n            WHEN ends_on IS NULL THEN 'open-ended'\n            WHEN ends_on < DATE '2026-04-10' THEN 'expired'\n            ELSE 'active' END AS label\nFROM subscriptions\nORDER BY id;",
+      "columns": [
+        "id",
+        "label"
+      ],
+      "expected": [
+        [
+          "1",
+          "open-ended"
+        ],
+        [
+          "2",
+          "active"
+        ],
+        [
+          "3",
+          "expired"
+        ],
+        [
+          "4",
+          "disabled"
+        ],
+        [
+          "5",
+          "active"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "subscriptions",
+          "columns": [
+            "id",
+            "enabled",
+            "ends_on"
+          ],
+          "rows": [
+            [
+              "1",
+              "true",
+              null
+            ],
+            [
+              "2",
+              "true",
+              "2026-04-10"
+            ],
+            [
+              "3",
+              "true",
+              "2026-04-09"
+            ],
+            [
+              "4",
+              "false",
+              null
+            ],
+            [
+              "5",
+              "true",
+              "2026-04-12"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f02-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. Disabled takes priority even when the end date has passed.",
+      "setup": "CREATE TEMP TABLE subscriptions (id integer PRIMARY KEY, enabled boolean NOT NULL, ends_on date);\nINSERT INTO subscriptions VALUES\n('8','f','2020-01-01');",
+      "sql": "SELECT id,\n       CASE WHEN NOT enabled THEN 'disabled'\n            WHEN ends_on IS NULL THEN 'open-ended'\n            WHEN ends_on < DATE '2026-04-10' THEN 'expired'\n            ELSE 'active' END AS label\nFROM subscriptions\nORDER BY id;",
+      "columns": [
+        "id",
+        "label"
+      ],
+      "expected": [
+        [
+          "8",
+          "disabled"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "subscriptions",
+          "columns": [
+            "id",
+            "enabled",
+            "ends_on"
+          ],
+          "rows": [
+            [
+              "8",
+              "false",
+              "2020-01-01"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f02-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. Using <= expires the subscription one day early.",
+      "setup": "CREATE TEMP TABLE subscriptions (id integer PRIMARY KEY, enabled boolean NOT NULL, ends_on date);\nINSERT INTO subscriptions VALUES\n('1','t',NULL),\n('2','t','2026-04-10'),\n('3','t','2026-04-09'),\n('4','f',NULL),\n('5','t','2026-04-12');",
+      "sql": "SELECT id,\n       CASE WHEN NOT enabled THEN 'disabled'\n            WHEN ends_on IS NULL THEN 'open-ended'\n            WHEN ends_on <= DATE '2026-04-10' THEN 'expired'\n            ELSE 'active' END AS label\nFROM subscriptions\nORDER BY id;",
+      "columns": [
+        "id",
+        "label"
+      ],
+      "expected": [
+        [
+          "1",
+          "open-ended"
+        ],
+        [
+          "2",
+          "expired"
+        ],
+        [
+          "3",
+          "expired"
+        ],
+        [
+          "4",
+          "disabled"
+        ],
+        [
+          "5",
+          "active"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "subscriptions",
+          "columns": [
+            "id",
+            "enabled",
+            "ends_on"
+          ],
+          "rows": [
+            [
+              "1",
+              "true",
+              null
+            ],
+            [
+              "2",
+              "true",
+              "2026-04-10"
+            ],
+            [
+              "3",
+              "true",
+              "2026-04-09"
+            ],
+            [
+              "4",
+              "false",
+              null
+            ],
+            [
+              "5",
+              "true",
+              "2026-04-12"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f02-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Now the end date is exclusive: a subscription ending today is expired.",
+      "setup": "CREATE TEMP TABLE subscriptions (id integer PRIMARY KEY, enabled boolean NOT NULL, ends_on date);\nINSERT INTO subscriptions VALUES\n('1','t',NULL),\n('2','t','2026-04-10'),\n('3','t','2026-04-09'),\n('4','f',NULL),\n('5','t','2026-04-12');",
+      "sql": "SELECT id,\n       CASE WHEN NOT enabled THEN 'disabled'\n            WHEN ends_on IS NULL THEN 'open-ended'\n            WHEN ends_on <= DATE '2026-04-10' THEN 'expired'\n            ELSE 'active' END AS label\nFROM subscriptions\nORDER BY id;",
+      "columns": [
+        "id",
+        "label"
+      ],
+      "expected": [
+        [
+          "1",
+          "open-ended"
+        ],
+        [
+          "2",
+          "expired"
+        ],
+        [
+          "3",
+          "expired"
+        ],
+        [
+          "4",
+          "disabled"
+        ],
+        [
+          "5",
+          "active"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "subscriptions",
+          "columns": [
+            "id",
+            "enabled",
+            "ends_on"
+          ],
+          "rows": [
+            [
+              "1",
+              "true",
+              null
+            ],
+            [
+              "2",
+              "true",
+              "2026-04-10"
+            ],
+            [
+              "3",
+              "true",
+              "2026-04-09"
+            ],
+            [
+              "4",
+              "false",
+              null
+            ],
+            [
+              "5",
+              "true",
+              "2026-04-12"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f02-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. Nested CASE separates enabled status from date status. Disabled priority becomes structural, at the cost of deeper nesting.",
+      "setup": "CREATE TEMP TABLE subscriptions (id integer PRIMARY KEY, enabled boolean NOT NULL, ends_on date);\nINSERT INTO subscriptions VALUES\n('1','t',NULL),\n('2','t','2026-04-10'),\n('3','t','2026-04-09'),\n('4','f',NULL),\n('5','t','2026-04-12');",
+      "sql": "SELECT id,\n       CASE WHEN enabled THEN\n           CASE WHEN ends_on IS NULL THEN 'open-ended'\n                WHEN ends_on < DATE '2026-04-10' THEN 'expired'\n                ELSE 'active' END\n       ELSE 'disabled' END AS label\nFROM subscriptions\nORDER BY id;",
+      "columns": [
+        "id",
+        "label"
+      ],
+      "expected": [
+        [
+          "1",
+          "open-ended"
+        ],
+        [
+          "2",
+          "active"
+        ],
+        [
+          "3",
+          "expired"
+        ],
+        [
+          "4",
+          "disabled"
+        ],
+        [
+          "5",
+          "active"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "subscriptions",
+          "columns": [
+            "id",
+            "enabled",
+            "ends_on"
+          ],
+          "rows": [
+            [
+              "1",
+              "true",
+              null
+            ],
+            [
+              "2",
+              "true",
+              "2026-04-10"
+            ],
+            [
+              "3",
+              "true",
+              "2026-04-09"
+            ],
+            [
+              "4",
+              "false",
+              null
+            ],
+            [
+              "5",
+              "true",
+              "2026-04-12"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

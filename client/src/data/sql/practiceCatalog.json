@@ -1,0 +1,473 @@
+[
+  {
+    "id": "sql-practice-F01",
+    "code": "F01",
+    "slug": "first-customer-list",
+    "order": 1,
+    "version": 1,
+    "level": "Foundation",
+    "title": "First customer list",
+    "summary": "List the first two active customers in Kochi, with highest points first.",
+    "modules": [
+      "query-foundations"
+    ],
+    "skills": [
+      "Filtering",
+      "Stable ordering",
+      "Row limits"
+    ]
+  },
+  {
+    "id": "sql-practice-F02",
+    "code": "F02",
+    "slug": "active-subscription-labels",
+    "order": 2,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Active subscription labels",
+    "summary": "Label each subscription as of 10 April 2026.",
+    "modules": [
+      "query-foundations",
+      "expressions-null"
+    ],
+    "skills": [
+      "CASE",
+      "Boolean predicates",
+      "NULL handling"
+    ]
+  },
+  {
+    "id": "sql-practice-F03",
+    "code": "F03",
+    "slug": "customers-without-orders",
+    "order": 3,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Customers without orders",
+    "summary": "Find every customer who has no order.",
+    "modules": [
+      "joins",
+      "subqueries-ctes"
+    ],
+    "skills": [
+      "NOT EXISTS",
+      "Outer joins",
+      "NULL handling"
+    ]
+  },
+  {
+    "id": "sql-practice-F04",
+    "code": "F04",
+    "slug": "order-totals-by-customer",
+    "order": 4,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Order totals by customer",
+    "summary": "Show the order count and total amount for every customer, including customers without orders.",
+    "modules": [
+      "grouping-aggregation",
+      "joins"
+    ],
+    "skills": [
+      "Grouping",
+      "Outer joins",
+      "Count grain"
+    ]
+  },
+  {
+    "id": "sql-practice-F05",
+    "code": "F05",
+    "slug": "products-above-the-average",
+    "order": 5,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Products above the average",
+    "summary": "Find products priced strictly above the average known product price.",
+    "modules": [
+      "grouping-aggregation",
+      "subqueries-ctes"
+    ],
+    "skills": [
+      "Scalar subqueries",
+      "AVG",
+      "NULL handling"
+    ]
+  },
+  {
+    "id": "sql-practice-F06",
+    "code": "F06",
+    "slug": "cities-across-two-lists",
+    "order": 6,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Cities across two lists",
+    "summary": "Combine two city lists into one list of distinct city values.",
+    "modules": [
+      "set-operations"
+    ],
+    "skills": [
+      "UNION",
+      "Duplicate rows",
+      "NULL values"
+    ]
+  },
+  {
+    "id": "sql-practice-F07",
+    "code": "F07",
+    "slug": "monthly-order-counts",
+    "order": 7,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Monthly order counts",
+    "summary": "Count orders in each observed local month from January through March 2026 in Los Angeles.",
+    "modules": [
+      "grouping-aggregation",
+      "dates-timezones"
+    ],
+    "skills": [
+      "Calendar months",
+      "Time zones",
+      "Grouping"
+    ]
+  },
+  {
+    "id": "sql-practice-F08",
+    "code": "F08",
+    "slug": "missing-contact-details",
+    "order": 8,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Missing contact details",
+    "summary": "List contacts missing either an email or a phone after removing leading and trailing space characters.",
+    "modules": [
+      "expressions-null"
+    ],
+    "skills": [
+      "Text normalisation",
+      "NULLIF",
+      "Boolean predicates"
+    ]
+  },
+  {
+    "id": "sql-practice-I09",
+    "code": "I09",
+    "slug": "top-products-per-category",
+    "order": 9,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Top products per category",
+    "summary": "Return at most two products from each category, choosing the highest scores.",
+    "modules": [
+      "window-functions",
+      "query-patterns"
+    ],
+    "skills": [
+      "ROW_NUMBER",
+      "DENSE_RANK",
+      "Ties"
+    ]
+  },
+  {
+    "id": "sql-practice-I10",
+    "code": "I10",
+    "slug": "latest-state-per-entity",
+    "order": 10,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Latest state per entity",
+    "summary": "Find the latest recorded state for each entity.",
+    "modules": [
+      "subqueries-ctes",
+      "window-functions",
+      "query-patterns"
+    ],
+    "skills": [
+      "Latest per entity",
+      "ROW_NUMBER",
+      "DISTINCT ON"
+    ]
+  },
+  {
+    "id": "sql-practice-I11",
+    "code": "I11",
+    "slug": "running-totals-with-tied-times",
+    "order": 11,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Running totals with tied times",
+    "summary": "Show the balance after each ledger row, processing equal-time rows by smaller id first.",
+    "modules": [
+      "window-functions"
+    ],
+    "skills": [
+      "Window frames",
+      "Running totals",
+      "Tied timestamps"
+    ]
+  },
+  {
+    "id": "sql-practice-I12",
+    "code": "I12",
+    "slug": "change-from-previous-period",
+    "order": 12,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Change from the previous period",
+    "summary": "Calculate percentage change from the previous observed sales month, even when calendar months are missing.",
+    "modules": [
+      "window-functions",
+      "dates-timezones"
+    ],
+    "skills": [
+      "LAG",
+      "Missing periods",
+      "Safe numeric division"
+    ]
+  },
+  {
+    "id": "sql-practice-I13",
+    "code": "I13",
+    "slug": "defined-conversion-funnel",
+    "order": 13,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "A defined conversion funnel",
+    "summary": "Measure the signup-to-view-to-buy funnel for users who signed up on 1 July 2026 UTC.",
+    "modules": [
+      "grouping-aggregation",
+      "dates-timezones",
+      "query-patterns"
+    ],
+    "skills": [
+      "Conditional aggregation",
+      "EXISTS",
+      "Event ordering"
+    ]
+  },
+  {
+    "id": "sql-practice-I14",
+    "code": "I14",
+    "slug": "cohort-retention",
+    "order": 14,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Cohort retention",
+    "summary": "For each UTC signup day, report the share of users active on the next UTC calendar day.",
+    "modules": [
+      "dates-timezones",
+      "query-patterns"
+    ],
+    "skills": [
+      "Cohorts",
+      "Calendar days",
+      "Entity deduplication"
+    ]
+  },
+  {
+    "id": "sql-practice-I15",
+    "code": "I15",
+    "slug": "consecutive-activity-days",
+    "order": 15,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Consecutive activity days",
+    "summary": "Find each active user’s longest run of consecutive UTC activity dates.",
+    "modules": [
+      "window-functions",
+      "dates-timezones",
+      "query-patterns"
+    ],
+    "skills": [
+      "Daily deduplication",
+      "LAG",
+      "Gaps and islands"
+    ]
+  },
+  {
+    "id": "sql-practice-I16",
+    "code": "I16",
+    "slug": "reporting-hierarchy",
+    "order": 16,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Reporting hierarchy",
+    "summary": "List employees reachable from explicit reporting roots, including each root and the path to each employee.",
+    "modules": [
+      "recursive-ctes"
+    ],
+    "skills": [
+      "Recursive CTEs",
+      "Cycle policy",
+      "Hierarchy paths"
+    ]
+  },
+  {
+    "id": "sql-practice-I17",
+    "code": "I17",
+    "slug": "stable-feed-pagination",
+    "order": 17,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Stable feed pagination",
+    "summary": "Fetch the next two visible scheduled feed entries after cursor (2026-09-01 10:00 UTC, id 50) in a newest-first feed.",
+    "modules": [
+      "query-foundations",
+      "dates-timezones",
+      "query-patterns",
+      "query-plans-indexes"
+    ],
+    "skills": [
+      "Composite cursors",
+      "Stable ordering",
+      "Snapshot limits"
+    ]
+  },
+  {
+    "id": "sql-practice-A18",
+    "code": "A18",
+    "slug": "net-revenue-without-fanout",
+    "order": 18,
+    "version": 1,
+    "level": "Advanced",
+    "title": "Net revenue without fanout",
+    "summary": "Keep order totals correct when two detail tables meet.",
+    "modules": [
+      "grouping-aggregation",
+      "joins",
+      "query-patterns"
+    ],
+    "skills": [
+      "Aggregation",
+      "Join grain"
+    ]
+  },
+  {
+    "id": "sql-practice-A19",
+    "code": "A19",
+    "slug": "rolling-calendar-metric",
+    "order": 19,
+    "version": 1,
+    "level": "Advanced",
+    "title": "A rolling calendar metric",
+    "summary": "Make a three-day total correct when sales dates are missing.",
+    "modules": [
+      "window-functions",
+      "dates-timezones",
+      "query-patterns"
+    ],
+    "skills": [
+      "Calendar windows",
+      "Missing dates"
+    ]
+  },
+  {
+    "id": "sql-practice-A20",
+    "code": "A20",
+    "slug": "retry-safe-import",
+    "order": 20,
+    "version": 1,
+    "level": "Advanced",
+    "title": "Retry-safe import",
+    "summary": "Keep replays from posting the same amount twice.",
+    "modules": [
+      "safe-data-changes",
+      "transactions"
+    ],
+    "skills": [
+      "Upsert",
+      "Replay safety"
+    ]
+  },
+  {
+    "id": "sql-practice-A21",
+    "code": "A21",
+    "slug": "competing-stock-updates",
+    "order": 21,
+    "version": 1,
+    "level": "Advanced",
+    "title": "Competing stock updates",
+    "summary": "Reserve stock with a guarded change and inspect real waits.",
+    "modules": [
+      "safe-data-changes",
+      "transactions"
+    ],
+    "skills": [
+      "Guarded updates",
+      "Row locks"
+    ]
+  },
+  {
+    "id": "sql-practice-A22",
+    "code": "A22",
+    "slug": "transfer-with-rollback",
+    "order": 22,
+    "version": 1,
+    "level": "Advanced",
+    "title": "A transfer with rollback",
+    "summary": "Keep both account balances unchanged when a transfer fails.",
+    "modules": [
+      "safe-data-changes",
+      "transactions"
+    ],
+    "skills": [
+      "Atomic writes",
+      "Rollback",
+      "Exact amounts"
+    ]
+  },
+  {
+    "id": "sql-practice-A23",
+    "code": "A23",
+    "slug": "diagnose-slow-query",
+    "order": 23,
+    "version": 1,
+    "level": "Advanced",
+    "title": "Diagnose a slow query",
+    "summary": "Read a real plan and compare a matching index without a speed promise.",
+    "modules": [
+      "query-plans-indexes"
+    ],
+    "skills": [
+      "EXPLAIN",
+      "Index trade-offs"
+    ]
+  },
+  {
+    "id": "sql-practice-A24",
+    "code": "A24",
+    "slug": "report-during-concurrent-writes",
+    "order": 24,
+    "version": 1,
+    "level": "Advanced",
+    "title": "A report during concurrent writes",
+    "summary": "Choose whether a multi-query report needs one stable view.",
+    "modules": [
+      "transactions"
+    ],
+    "skills": [
+      "Snapshots",
+      "Report consistency"
+    ]
+  },
+  {
+    "id": "sql-practice-A25",
+    "code": "A25",
+    "slug": "compatible-schema-transition",
+    "order": 25,
+    "version": 1,
+    "level": "Advanced",
+    "title": "A compatible schema transition",
+    "summary": "Change a column through an overlap period with bounded retries.",
+    "modules": [
+      "safe-data-changes",
+      "query-plans-indexes",
+      "transactions",
+      "safe-schema-changes"
+    ],
+    "skills": [
+      "Compatible migrations",
+      "Backfill",
+      "Lock retry"
+    ]
+  }
+]

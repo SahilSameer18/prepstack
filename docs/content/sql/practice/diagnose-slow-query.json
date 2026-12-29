@@ -1,0 +1,355 @@
+{
+  "exercise": {
+    "id": "sql-practice-A23",
+    "code": "A23",
+    "slug": "diagnose-slow-query",
+    "order": 23,
+    "version": 1,
+    "level": "Advanced",
+    "title": "Diagnose a slow query",
+    "summary": "Read a real plan and compare a matching index without a speed promise.",
+    "task": "Save EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) for the customer query before and after adding an index on (customer_id,id). Keep the complete result unchanged.",
+    "requirements": [
+      "Record PostgreSQL version, generated data formulas and ANALYZE state.",
+      "Compare estimates with actual rows, access method, sort and buffer evidence.",
+      "Keep planner defaults; do not force index scans or claim a universal millisecond improvement."
+    ],
+    "assumptions": [
+      "Synthetic events has integer primary key id, non-null integer customer_id and amount, and non-null date day.",
+      "Generate n=1..10000: id=n, customer_id=n%1000, day=2026-01-01+(n%10), amount=n%20. The displayed input table is an explicitly labelled ten-row preview, not the full table; setup.sql generates all rows.",
+      "EXPLAIN ANALYZE executes its statement. This task uses SELECT only. Plans and timings vary with data, statistics, hardware and PostgreSQL settings.",
+      "The complete plan evidence is saved by docs/content/checks/sql-practice-concurrency.py, not asserted from a tiny sample or copied from documentation."
+    ],
+    "modules": [
+      "query-plans-indexes"
+    ],
+    "skills": [
+      "EXPLAIN",
+      "Index trade-offs"
+    ],
+    "outputRule": "The result contract is id, amount for customer 7 from January 1 onwards, ascending id. Plan JSON is separate evidence; its timing text is not a fixed expected output.",
+    "baseCaseId": "a23-base",
+    "caseIds": [
+      "a23-base",
+      "a23-edge",
+      "a23-wrong",
+      "a23-changed",
+      "a23-alternative",
+      "a23-wide"
+    ],
+    "hints": [
+      {
+        "title": "Read the grain",
+        "body": "First write down the exact ten rows the query must preserve."
+      },
+      {
+        "title": "Choose the tool",
+        "body": "Run EXPLAIN ANALYZE on the SELECT, then create a customer/id index and run ANALYZE again."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "An index can cost storage and write work. A broad request may still favor a sequential scan."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "Record the actual plan on generated representative local data before adding the index.",
+        "The leading customer_id key helps the equality filter; id follows the requested order. The day filter remains part of query correctness.",
+        "Compare actual and estimated rows and the chosen nodes. Verify complete ordered results before and after; do not treat lower estimated cost alone as a runtime guarantee."
+      ],
+      "alternativeCaseId": "a23-alternative",
+      "alternativeExplanation": "An index on (customer_id,id) fits this task. If a selective date range becomes the main constraint, compare a date-oriented index against its sorting cost using the new workload.",
+      "edgeChecks": [
+        "An absent customer returns no rows.",
+        "LIMIT changes the business result and must be requested.",
+        "A full-table query may reasonably scan the table."
+      ],
+      "followups": [
+        {
+          "question": "Is the smallest plan cost measured milliseconds?",
+          "answer": "No. Cost is the planner estimate in its configured cost units. Actual timing is measured by ANALYZE and includes measurement overhead."
+        },
+        {
+          "question": "Should every filtered column get an index?",
+          "answer": "No. Indexes use space and add write work. Start with real query shapes, data distribution and measured plans, then keep only useful indexes."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Return only the first three matching IDs. Compare the LIMIT plan and preserve its exact ordering.",
+      "caseId": "a23-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 EXPLAIN",
+        "url": "https://www.postgresql.org/docs/18/using-explain.html"
+      },
+      {
+        "label": "PostgreSQL 18 multicolumn indexes",
+        "url": "https://www.postgresql.org/docs/18/indexes-multicolumn.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "a23-base",
+      "role": "base",
+      "title": "Keep the result contract before changing the plan",
+      "explanation": "Assumed, synthetic data. Ten thousand rows are generated from the stated formulas. The separate check saves actual EXPLAIN ANALYZE JSON before and after the index.",
+      "setup": "CREATE TEMP TABLE events(id int PRIMARY KEY,customer_id int NOT NULL,day date NOT NULL,amount int NOT NULL);\nINSERT INTO events SELECT n,n%1000,date '2026-01-01'+(n%10),n%20 FROM generate_series(1,10000) n;\nANALYZE events;",
+      "sql": "SELECT id,amount FROM events\nWHERE customer_id=7 AND day>=date '2026-01-01'\nORDER BY id;",
+      "columns": [
+        "id",
+        "amount"
+      ],
+      "expected": [
+        [
+          "7",
+          "7"
+        ],
+        [
+          "1007",
+          "7"
+        ],
+        [
+          "2007",
+          "7"
+        ],
+        [
+          "3007",
+          "7"
+        ],
+        [
+          "4007",
+          "7"
+        ],
+        [
+          "5007",
+          "7"
+        ],
+        [
+          "6007",
+          "7"
+        ],
+        [
+          "7007",
+          "7"
+        ],
+        [
+          "8007",
+          "7"
+        ],
+        [
+          "9007",
+          "7"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "events (first 10 of 10000 rows)",
+          "columns": [
+            "id",
+            "customer_id",
+            "day",
+            "amount"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2026-01-02",
+              "1"
+            ],
+            [
+              "2",
+              "2",
+              "2026-01-03",
+              "2"
+            ],
+            [
+              "3",
+              "3",
+              "2026-01-04",
+              "3"
+            ],
+            [
+              "4",
+              "4",
+              "2026-01-05",
+              "4"
+            ],
+            [
+              "5",
+              "5",
+              "2026-01-06",
+              "5"
+            ],
+            [
+              "6",
+              "6",
+              "2026-01-07",
+              "6"
+            ],
+            [
+              "7",
+              "7",
+              "2026-01-08",
+              "7"
+            ],
+            [
+              "8",
+              "8",
+              "2026-01-09",
+              "8"
+            ],
+            [
+              "9",
+              "9",
+              "2026-01-10",
+              "9"
+            ],
+            [
+              "10",
+              "10",
+              "2026-01-01",
+              "10"
+            ]
+          ],
+          "preview": true,
+          "sql": "SELECT id,customer_id,day,amount FROM events ORDER BY id LIMIT 10;"
+        }
+      ]
+    },
+    {
+      "id": "a23-edge",
+      "role": "edge",
+      "title": "A customer with no events has no rows",
+      "explanation": "Assumed, synthetic data. No matching key is an empty result rather than a zero-valued event.",
+      "setup": "CREATE TEMP TABLE events(id int PRIMARY KEY,customer_id int NOT NULL,day date NOT NULL,amount int NOT NULL);\nINSERT INTO events SELECT n,n%1000,date '2026-01-01'+(n%10),n%20 FROM generate_series(1,10000) n;\nANALYZE events;",
+      "sql": "SELECT id,amount FROM events\nWHERE customer_id=1001 AND day>=date '2026-01-01'\nORDER BY id;",
+      "columns": [
+        "id",
+        "amount"
+      ],
+      "expected": [],
+      "compare": "ordered"
+    },
+    {
+      "id": "a23-wrong",
+      "role": "wrong",
+      "title": "Wrong: remove the customer predicate",
+      "explanation": "Assumed, synthetic data. A faster-looking query with different filtering is not an optimization.",
+      "setup": "CREATE TEMP TABLE events(id int PRIMARY KEY,customer_id int NOT NULL,day date NOT NULL,amount int NOT NULL);\nINSERT INTO events SELECT n,n%1000,date '2026-01-01'+(n%10),n%20 FROM generate_series(1,10000) n;\nANALYZE events;",
+      "sql": "SELECT count(*) AS event_count FROM events\nWHERE day>=date '2026-01-01';",
+      "columns": [
+        "event_count"
+      ],
+      "expected": [
+        [
+          "10000"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a23-changed",
+      "role": "changed",
+      "title": "Read only the first three matching IDs",
+      "explanation": "Assumed, synthetic data. A smaller result is now explicitly requested. The customer/id index may serve filtering and order.",
+      "setup": "CREATE TEMP TABLE events(id int PRIMARY KEY,customer_id int NOT NULL,day date NOT NULL,amount int NOT NULL);\nINSERT INTO events SELECT n,n%1000,date '2026-01-01'+(n%10),n%20 FROM generate_series(1,10000) n;\nANALYZE events;",
+      "sql": "SELECT id,amount FROM events\nWHERE customer_id=7 AND day>=date '2026-01-01'\nORDER BY id\nLIMIT 3;",
+      "columns": [
+        "id",
+        "amount"
+      ],
+      "expected": [
+        [
+          "7",
+          "7"
+        ],
+        [
+          "1007",
+          "7"
+        ],
+        [
+          "2007",
+          "7"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a23-alternative",
+      "role": "alternative",
+      "title": "Try an index that matches filter and order",
+      "explanation": "Assumed, synthetic data. The result is unchanged. The supplemental check records real plans rather than hard-coding timings.",
+      "setup": "CREATE TEMP TABLE events(id int PRIMARY KEY,customer_id int NOT NULL,day date NOT NULL,amount int NOT NULL);\nINSERT INTO events SELECT n,n%1000,date '2026-01-01'+(n%10),n%20 FROM generate_series(1,10000) n;\nANALYZE events;\nCREATE INDEX events_customer_id ON events(customer_id,id);\nANALYZE events;",
+      "sql": "SELECT id,amount FROM events\nWHERE customer_id=7 AND day>=date '2026-01-01'\nORDER BY id;",
+      "columns": [
+        "id",
+        "amount"
+      ],
+      "expected": [
+        [
+          "7",
+          "7"
+        ],
+        [
+          "1007",
+          "7"
+        ],
+        [
+          "2007",
+          "7"
+        ],
+        [
+          "3007",
+          "7"
+        ],
+        [
+          "4007",
+          "7"
+        ],
+        [
+          "5007",
+          "7"
+        ],
+        [
+          "6007",
+          "7"
+        ],
+        [
+          "7007",
+          "7"
+        ],
+        [
+          "8007",
+          "7"
+        ],
+        [
+          "9007",
+          "7"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a23-wide",
+      "role": "edge",
+      "title": "A low-selectivity request still returns every fact",
+      "explanation": "Assumed, synthetic data. When nearly every row is needed, a sequential scan can be sensible. Do not force an index as a universal rule.",
+      "setup": "CREATE TEMP TABLE events(id int PRIMARY KEY,customer_id int NOT NULL,day date NOT NULL,amount int NOT NULL);\nINSERT INTO events SELECT n,n%1000,date '2026-01-01'+(n%10),n%20 FROM generate_series(1,10000) n;\nANALYZE events;",
+      "sql": "SELECT count(*) AS event_count FROM events WHERE customer_id>=0;",
+      "columns": [
+        "event_count"
+      ],
+      "expected": [
+        [
+          "10000"
+        ]
+      ],
+      "compare": "ordered"
+    }
+  ]
+}

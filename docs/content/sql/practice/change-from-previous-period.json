@@ -1,0 +1,351 @@
+{
+  "exercise": {
+    "id": "sql-practice-I12",
+    "code": "I12",
+    "slug": "change-from-previous-period",
+    "order": 12,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Change from the previous period",
+    "summary": "Calculate percentage change from the previous observed sales month, even when calendar months are missing.",
+    "task": "Calculate percentage change from the previous observed sales month, even when calendar months are missing.",
+    "requirements": [
+      "Use (current - previous) / previous times 100, rounded to two decimals.",
+      "Return NULL if there is no previous row or its amount is zero.",
+      "Return one row per observed month; order by month."
+    ],
+    "assumptions": [
+      "All inputs are synthetic assumptions.",
+      "monthly_sales: month date primary key, always a month start; amount numeric(10,2) NOT NULL.",
+      "These are already prepared UTC calendar-month totals; missing months have no row."
+    ],
+    "modules": [
+      "window-functions",
+      "dates-timezones"
+    ],
+    "skills": [
+      "LAG",
+      "Missing periods",
+      "Safe numeric division"
+    ],
+    "outputRule": "Return one row per observed month; order by month. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "i12-base",
+    "caseIds": [
+      "i12-base",
+      "i12-edge",
+      "i12-wrong",
+      "i12-changed",
+      "i12-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Define one output row",
+        "body": "Use (current - previous) / previous times 100, rounded to two decimals."
+      },
+      {
+        "title": "Choose the operation",
+        "body": "LAG reads the previous observed row, not an invented missing month."
+      },
+      {
+        "title": "Test a boundary",
+        "body": "A first observed month has no previous amount, even when its value is positive."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "LAG reads the previous observed row, not an invented missing month.",
+        "NULLIF protects the zero denominator and keeps the undefined result missing.",
+        "The base April change is 100 times (45 - 30) / 30 = 50 percent."
+      ],
+      "alternativeCaseId": "i12-alternative",
+      "alternativeExplanation": "A left self-join finds the greatest earlier observed month. It preserves the first row and states the predecessor relationship without a window function.",
+      "edgeChecks": [
+        "A first observed month has no previous amount, even when its value is positive.",
+        "Replacing a zero denominator by one invents a percentage change."
+      ],
+      "followups": [
+        {
+          "question": "Why not default LAG to zero?",
+          "answer": "That would confuse no previous observation with a real previous zero. Keeping previous_amount NULL preserves the distinction, even though both percentage changes are undefined."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Include January through April calendar months, fill missing months with zero, and compare each month to the previous calendar month.",
+      "caseId": "i12-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 functions-window",
+        "url": "https://www.postgresql.org/docs/18/functions-window.html"
+      },
+      {
+        "label": "PostgreSQL 18 functions-conditional",
+        "url": "https://www.postgresql.org/docs/18/functions-conditional.html"
+      },
+      {
+        "label": "PostgreSQL 18 functions-srf",
+        "url": "https://www.postgresql.org/docs/18/functions-srf.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "i12-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. Reference result.",
+      "setup": "CREATE TEMP TABLE monthly_sales (month date PRIMARY KEY, amount numeric(10,2) NOT NULL);\nINSERT INTO monthly_sales VALUES\n('2026-01-01','0.00'),\n('2026-03-01','30.00'),\n('2026-04-01','45.00');",
+      "sql": "WITH previous AS (\n    SELECT month, amount, LAG(amount) OVER (ORDER BY month) AS previous_amount\n    FROM monthly_sales\n)\nSELECT month, previous_amount,\n       ROUND(100.0 * (amount - previous_amount) / NULLIF(previous_amount, 0), 2) AS percent_change\nFROM previous\nORDER BY month;",
+      "columns": [
+        "month",
+        "previous_amount",
+        "percent_change"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          null,
+          null
+        ],
+        [
+          "2026-03-01",
+          "0.00",
+          null
+        ],
+        [
+          "2026-04-01",
+          "30.00",
+          "50.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "monthly_sales",
+          "columns": [
+            "month",
+            "amount"
+          ],
+          "rows": [
+            [
+              "2026-01-01",
+              "0.00"
+            ],
+            [
+              "2026-03-01",
+              "30.00"
+            ],
+            [
+              "2026-04-01",
+              "45.00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i12-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. A first observed month has no previous amount, even when its value is positive.",
+      "setup": "CREATE TEMP TABLE monthly_sales (month date PRIMARY KEY, amount numeric(10,2) NOT NULL);\nINSERT INTO monthly_sales VALUES\n('2026-02-01','12.00');",
+      "sql": "WITH previous AS (\n    SELECT month, amount, LAG(amount) OVER (ORDER BY month) AS previous_amount\n    FROM monthly_sales\n)\nSELECT month, previous_amount,\n       ROUND(100.0 * (amount - previous_amount) / NULLIF(previous_amount, 0), 2) AS percent_change\nFROM previous\nORDER BY month;",
+      "columns": [
+        "month",
+        "previous_amount",
+        "percent_change"
+      ],
+      "expected": [
+        [
+          "2026-02-01",
+          null,
+          null
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "monthly_sales",
+          "columns": [
+            "month",
+            "amount"
+          ],
+          "rows": [
+            [
+              "2026-02-01",
+              "12.00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i12-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. Replacing a zero denominator by one invents a percentage change.",
+      "setup": "CREATE TEMP TABLE monthly_sales (month date PRIMARY KEY, amount numeric(10,2) NOT NULL);\nINSERT INTO monthly_sales VALUES\n('2026-01-01','0.00'),\n('2026-03-01','30.00'),\n('2026-04-01','45.00');",
+      "sql": "WITH previous AS (\n    SELECT month, amount, LAG(amount) OVER (ORDER BY month) AS previous_amount\n    FROM monthly_sales\n)\nSELECT month, previous_amount,\n       ROUND(100.0 * (amount - previous_amount) / COALESCE(NULLIF(previous_amount, 0), 1), 2) AS percent_change\nFROM previous\nORDER BY month;",
+      "columns": [
+        "month",
+        "previous_amount",
+        "percent_change"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          null,
+          null
+        ],
+        [
+          "2026-03-01",
+          "0.00",
+          "3000.00"
+        ],
+        [
+          "2026-04-01",
+          "30.00",
+          "50.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "monthly_sales",
+          "columns": [
+            "month",
+            "amount"
+          ],
+          "rows": [
+            [
+              "2026-01-01",
+              "0.00"
+            ],
+            [
+              "2026-03-01",
+              "30.00"
+            ],
+            [
+              "2026-04-01",
+              "45.00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i12-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Include January through April calendar months, fill missing months with zero, and compare each month to the previous calendar month.",
+      "setup": "CREATE TEMP TABLE monthly_sales (month date PRIMARY KEY, amount numeric(10,2) NOT NULL);\nINSERT INTO monthly_sales VALUES\n('2026-01-01','0.00'),\n('2026-03-01','30.00'),\n('2026-04-01','45.00');",
+      "sql": "WITH calendar AS (\n    SELECT d::date AS month\n    FROM generate_series(DATE '2026-01-01', DATE '2026-04-01', INTERVAL '1 month') d\n), filled AS (\n    SELECT c.month, COALESCE(s.amount, 0)::numeric(10,2) AS amount\n    FROM calendar c LEFT JOIN monthly_sales s USING (month)\n), previous AS (\n    SELECT month, amount, LAG(amount) OVER (ORDER BY month) AS previous_amount\n    FROM filled\n)\nSELECT month, previous_amount,\n       ROUND(100.0 * (amount - previous_amount) / NULLIF(previous_amount, 0), 2) AS percent_change\nFROM previous\nORDER BY month;",
+      "columns": [
+        "month",
+        "previous_amount",
+        "percent_change"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          null,
+          null
+        ],
+        [
+          "2026-02-01",
+          "0.00",
+          null
+        ],
+        [
+          "2026-03-01",
+          "0.00",
+          null
+        ],
+        [
+          "2026-04-01",
+          "30.00",
+          "50.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "monthly_sales",
+          "columns": [
+            "month",
+            "amount"
+          ],
+          "rows": [
+            [
+              "2026-01-01",
+              "0.00"
+            ],
+            [
+              "2026-03-01",
+              "30.00"
+            ],
+            [
+              "2026-04-01",
+              "45.00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i12-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. A left self-join finds the greatest earlier observed month. It preserves the first row and states the predecessor relationship without a window function.",
+      "setup": "CREATE TEMP TABLE monthly_sales (month date PRIMARY KEY, amount numeric(10,2) NOT NULL);\nINSERT INTO monthly_sales VALUES\n('2026-01-01','0.00'),\n('2026-03-01','30.00'),\n('2026-04-01','45.00');",
+      "sql": "SELECT current.month, previous.amount AS previous_amount,\n       ROUND(100.0 * (current.amount - previous.amount) / NULLIF(previous.amount, 0), 2) AS percent_change\nFROM monthly_sales current\nLEFT JOIN monthly_sales previous\n  ON previous.month = (\n      SELECT MAX(older.month) FROM monthly_sales older\n      WHERE older.month < current.month\n  )\nORDER BY current.month;",
+      "columns": [
+        "month",
+        "previous_amount",
+        "percent_change"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          null,
+          null
+        ],
+        [
+          "2026-03-01",
+          "0.00",
+          null
+        ],
+        [
+          "2026-04-01",
+          "30.00",
+          "50.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "monthly_sales",
+          "columns": [
+            "month",
+            "amount"
+          ],
+          "rows": [
+            [
+              "2026-01-01",
+              "0.00"
+            ],
+            [
+              "2026-03-01",
+              "30.00"
+            ],
+            [
+              "2026-04-01",
+              "45.00"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -220,13 +220,26 @@ def preservation():
     baseline = json.loads((ROOT / "docs/research/data/sql-phase50-baseline.json").read_text(encoding="utf-8"))
     exceptions = {"client/src/app.routes.jsx", "client/src/data/destinations.js"}
     preserved = 0
+    additive_manifests = 0
     for name, expected in baseline["protectedFiles"].items():
         if name in exceptions:
             continue  # The owner approved these two navigation changes for this implementation.
-        require(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected,
+        content = (ROOT / name).read_bytes()
+        if name == 'server/src/modules/knowledge/knowledge-manifest.json' and hashlib.sha256(content).hexdigest() != expected:
+            # Phase 5.4 appends SQL teaching. Reconstruct and hash the exact old
+            # manifest; an altered/deleted legacy ID must still fail this guard.
+            manifest = json.loads(content)
+            require(manifest['totalChunks'] == len(manifest['chunkIds']), 'Knowledge count mismatch')
+            original_ids = [identity for identity in manifest['chunkIds'] if not identity.startswith('sql:')]
+            original = {**manifest, 'totalChunks': len(original_ids), 'chunkIds': original_ids}
+            require(hashlib.sha256(json_bytes(original)).hexdigest() == expected, 'Legacy Knowledge manifest changed')
+            additive_manifests += 1
+            continue
+        require(hashlib.sha256(content).hexdigest() == expected,
                 "Protected Phase 5.0 file changed: " + name)
         preserved += 1
-    return f"PASS {preserved} protected Phase 5.0 files byte-exact; only routes/destinations excluded as approved."
+    return (f"PASS {preserved} protected Phase 5.0 files byte-exact; {additive_manifests} additive SQL manifests retain the exact old IDs; "
+            "only routes/destinations excluded as approved.")
 
 
 def binding_lines(notes):

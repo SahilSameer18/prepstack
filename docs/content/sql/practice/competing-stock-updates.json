@@ -1,0 +1,248 @@
+{
+  "exercise": {
+    "id": "sql-practice-A21",
+    "code": "A21",
+    "slug": "competing-stock-updates",
+    "order": 21,
+    "version": 1,
+    "level": "Advanced",
+    "title": "Competing stock updates",
+    "summary": "Reserve stock with a guarded change and inspect real waits.",
+    "task": "Reserve three pens from five available units. Then use two separate sessions to attempt the same reservation before the first commits.",
+    "requirements": [
+      "Subtract from the current stored value, with quantity>=3 in the same UPDATE.",
+      "Treat a zero-row result as a declined reservation.",
+      "Observe session B waiting for A; after A commits, B must return zero rows and final stock must be two."
+    ],
+    "assumptions": [
+      "Synthetic stock has text primary key sku and non-null integer quantity with CHECK(quantity>=0). Requests are validated positive integers.",
+      "Use PostgreSQL Read Committed for the two-session schedule. A opens a transaction and reserves three; B starts its update while A holds the row lock.",
+      "Serial downloadable fixtures are local boundary checks. Actual blocking and outcomes are recorded by docs/content/checks/sql-practice-concurrency.py on the dedicated disposable database."
+    ],
+    "modules": [
+      "safe-data-changes",
+      "transactions"
+    ],
+    "skills": [
+      "Guarded updates",
+      "Row locks"
+    ],
+    "outputRule": "Single reservation returns sku, quantity only if changed. With two competing reservations only one succeeds. For the known-wrong stale-write case, inspect two success reports as well as the final quantity.",
+    "baseCaseId": "a21-base",
+    "caseIds": [
+      "a21-base",
+      "a21-edge",
+      "a21-exact",
+      "a21-wrong",
+      "a21-changed",
+      "a21-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Read the grain",
+        "body": "A reservation is one atomic change to one stock row."
+      },
+      {
+        "title": "Choose the tool",
+        "body": "Put the availability check and subtraction in the same UPDATE."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "A single serial example cannot prove what happens while another session holds a lock."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "UPDATE quantity=quantity-3 uses the stored value rather than a cached application value.",
+        "At Read Committed, a waiting updater rechecks the condition against the updated row after the blocker commits. Two remaining units fail the second guard.",
+        "The dedicated check observes pg_blocking_pids before releasing A. It verifies both returned rows and final stock."
+      ],
+      "alternativeCaseId": "a21-alternative",
+      "alternativeExplanation": "An explicit row lock helps when several decisions need the locked state. Keep the transaction short, inspect missing rows, and use a consistent row order for multiple SKUs.",
+      "edgeChecks": [
+        "Insufficient stock changes no rows.",
+        "An exact request reaches zero.",
+        "Two stale overwrites can both claim success without accounting for both reservations."
+      ],
+      "followups": [
+        {
+          "question": "What changes at Repeatable Read?",
+          "answer": "A concurrent changed row can cause a serialization failure instead of the Read Committed recheck outcome. Roll back and retry the whole transaction, then re-evaluate availability."
+        },
+        {
+          "question": "Does CHECK(quantity>=0) stop every overselling bug?",
+          "answer": "No. A stale overwrite can leave quantity positive while two callers both report success. Check affected rows and use an atomic guarded update."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Release three reserved units instead. Verify two concurrent releases both succeed and final stock is eleven, with no lost update.",
+      "caseId": "a21-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 UPDATE",
+        "url": "https://www.postgresql.org/docs/18/sql-update.html"
+      },
+      {
+        "label": "PostgreSQL 18 isolation",
+        "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+      },
+      {
+        "label": "PostgreSQL 18 locks",
+        "url": "https://www.postgresql.org/docs/18/explicit-locking.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "a21-base",
+      "role": "base",
+      "title": "Reserve only available units",
+      "explanation": "Assumed, synthetic data. This serial fixture checks one write. The separate two-session evidence checks the waiting competitor.",
+      "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\nINSERT INTO stock VALUES ('pen',5);",
+      "sql": "UPDATE stock SET quantity=quantity-3\nWHERE sku='pen' AND quantity>=3\nRETURNING sku,quantity;",
+      "columns": [
+        "sku",
+        "quantity"
+      ],
+      "expected": [
+        [
+          "pen",
+          "2"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "stock",
+          "columns": [
+            "sku",
+            "quantity"
+          ],
+          "rows": [
+            [
+              "pen",
+              "5"
+            ]
+          ]
+        }
+      ],
+      "afterSql": "SELECT sku,quantity FROM stock ORDER BY sku;",
+      "afterExpected": [
+        [
+          "pen",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "a21-edge",
+      "role": "edge",
+      "title": "An insufficient request changes nothing",
+      "explanation": "Assumed, synthetic data. A zero-row result is a declined reservation, not success.",
+      "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\nINSERT INTO stock VALUES ('pen',5);",
+      "sql": "UPDATE stock SET quantity=quantity-6\nWHERE sku='pen' AND quantity>=6\nRETURNING sku,quantity;",
+      "columns": [
+        "sku",
+        "quantity"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "afterSql": "SELECT sku,quantity FROM stock ORDER BY sku;",
+      "afterExpected": [
+        [
+          "pen",
+          "5"
+        ]
+      ]
+    },
+    {
+      "id": "a21-exact",
+      "role": "edge",
+      "title": "An exact reservation reaches zero",
+      "explanation": "Assumed, synthetic data. Zero is allowed by the non-negative check.",
+      "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\nINSERT INTO stock VALUES ('pen',5);",
+      "sql": "UPDATE stock SET quantity=quantity-5\nWHERE sku='pen' AND quantity>=5\nRETURNING sku,quantity;",
+      "columns": [
+        "sku",
+        "quantity"
+      ],
+      "expected": [
+        [
+          "pen",
+          "0"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a21-wrong",
+      "role": "wrong",
+      "title": "Wrong: overwrite using a stale application value",
+      "explanation": "Assumed, synthetic data. Two stale writes both report success, but final quantity represents only one subtraction. This serial counterexample models a stale read; the supplemental script also checks real blocking.",
+      "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\nINSERT INTO stock VALUES ('pen',5);\nCREATE TEMP TABLE reported(sku text,quantity int);",
+      "sql": "WITH changed AS (\n  UPDATE stock SET quantity=2 WHERE sku='pen' RETURNING sku,quantity\n) INSERT INTO reported SELECT * FROM changed;\nWITH changed AS (\n  UPDATE stock SET quantity=2 WHERE sku='pen' RETURNING sku,quantity\n) INSERT INTO reported SELECT * FROM changed;\nSELECT sku,quantity FROM reported ORDER BY sku,quantity;",
+      "columns": [
+        "sku",
+        "quantity"
+      ],
+      "expected": [
+        [
+          "pen",
+          "2"
+        ],
+        [
+          "pen",
+          "2"
+        ]
+      ],
+      "compare": "ordered",
+      "afterSql": "SELECT sku,quantity FROM stock ORDER BY sku;",
+      "afterExpected": [
+        [
+          "pen",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "a21-changed",
+      "role": "changed",
+      "title": "Release a reservation without losing another write",
+      "explanation": "Assumed, synthetic data. The changed operation adds to the current row value; the two-session script verifies two concurrent releases yield eleven.",
+      "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\nINSERT INTO stock VALUES ('pen',5);",
+      "sql": "UPDATE stock SET quantity=quantity+3 WHERE sku='pen' RETURNING sku,quantity;",
+      "columns": [
+        "sku",
+        "quantity"
+      ],
+      "expected": [
+        [
+          "pen",
+          "8"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a21-alternative",
+      "role": "alternative",
+      "title": "Lock then inspect before deciding",
+      "explanation": "Assumed, synthetic data. FOR UPDATE locks the selected row until the transaction ends. A real caller checks the locked value and affected row count before commit.",
+      "setup": "CREATE TEMP TABLE stock(sku text PRIMARY KEY,quantity int NOT NULL CHECK(quantity>=0));\nINSERT INTO stock VALUES ('pen',5);",
+      "sql": "BEGIN;\nSELECT sku,quantity FROM stock WHERE sku='pen' FOR UPDATE;\nUPDATE stock SET quantity=quantity-3\nWHERE sku='pen' AND quantity>=3\nRETURNING sku,quantity;\nCOMMIT;\nSELECT sku,quantity FROM stock ORDER BY sku;",
+      "columns": [
+        "sku",
+        "quantity"
+      ],
+      "expected": [
+        [
+          "pen",
+          "2"
+        ]
+      ],
+      "compare": "ordered"
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "exercise": {
+    "id": "sql-practice-I10",
+    "code": "I10",
+    "slug": "latest-state-per-entity",
+    "order": 10,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Latest state per entity",
+    "summary": "Find the latest recorded state for each entity.",
+    "task": "Find the latest recorded state for each entity.",
+    "requirements": [
+      "Latest means greatest occurred_at; a timestamp tie is won by greatest event_id.",
+      "Entities without events have no output row.",
+      "Return one row per entity with an event; order by entity_id."
+    ],
+    "assumptions": [
+      "All inputs are synthetic assumptions.",
+      "state_events: event_id integer primary key; entity_id integer, occurred_at timestamptz and state text NOT NULL.",
+      "event_id is unique and immutable; it is a tie rule, not a clock."
+    ],
+    "modules": [
+      "subqueries-ctes",
+      "window-functions",
+      "query-patterns"
+    ],
+    "skills": [
+      "Latest per entity",
+      "ROW_NUMBER",
+      "DISTINCT ON"
+    ],
+    "outputRule": "Return one row per entity with an event; order by entity_id. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "i10-base",
+    "caseIds": [
+      "i10-base",
+      "i10-edge",
+      "i10-wrong",
+      "i10-changed",
+      "i10-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Define one output row",
+        "body": "Latest means greatest occurred_at; a timestamp tie is won by greatest event_id."
+      },
+      {
+        "title": "Choose the operation",
+        "body": "Rank events separately for each entity."
+      },
+      {
+        "title": "Test a boundary",
+        "body": "No events mean no inferred entity states."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "Rank events separately for each entity.",
+        "Sort timestamp descending and then the explicit event ID tie rule.",
+        "Choose position one in the next query stage."
+      ],
+      "alternativeCaseId": "i10-alternative",
+      "alternativeExplanation": "PostgreSQL DISTINCT ON keeps the first row for each entity under the complete ordering.",
+      "edgeChecks": [
+        "No events mean no inferred entity states.",
+        "Matching only MAX(timestamp) returns both equal-time events."
+      ],
+      "followups": [
+        {
+          "question": "Can this query recover missing events?",
+          "answer": "No. It selects among supplied events only. A larger event ID is an agreed tie rule, not proof of a later real-world action."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "A corrected import declares the smallest event_id the winner for equal timestamps; apply that rule.",
+      "caseId": "i10-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 functions-window",
+        "url": "https://www.postgresql.org/docs/18/functions-window.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "i10-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. Reference result.",
+      "setup": "CREATE TEMP TABLE state_events (event_id integer PRIMARY KEY, entity_id integer NOT NULL, occurred_at timestamptz NOT NULL, state text NOT NULL);\nINSERT INTO state_events VALUES\n('1','10','2026-05-01 09:00:00+00','open'),\n('2','10','2026-05-01 10:00:00+00','paused'),\n('3','10','2026-05-01 10:00:00+00','closed'),\n('4','20','2026-05-01 08:00:00+00','open');",
+      "sql": "WITH ranked AS (\n    SELECT entity_id, event_id, state,\n           ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY occurred_at DESC, event_id DESC) AS position\n    FROM state_events\n)\nSELECT entity_id, event_id, state\nFROM ranked\nWHERE position = 1\nORDER BY entity_id;",
+      "columns": [
+        "entity_id",
+        "event_id",
+        "state"
+      ],
+      "expected": [
+        [
+          "10",
+          "3",
+          "closed"
+        ],
+        [
+          "20",
+          "4",
+          "open"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "state_events",
+          "columns": [
+            "event_id",
+            "entity_id",
+            "occurred_at",
+            "state"
+          ],
+          "rows": [
+            [
+              "1",
+              "10",
+              "2026-05-01 09:00:00+00",
+              "open"
+            ],
+            [
+              "2",
+              "10",
+              "2026-05-01 10:00:00+00",
+              "paused"
+            ],
+            [
+              "3",
+              "10",
+              "2026-05-01 10:00:00+00",
+              "closed"
+            ],
+            [
+              "4",
+              "20",
+              "2026-05-01 08:00:00+00",
+              "open"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i10-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. No events mean no inferred entity states.",
+      "setup": "CREATE TEMP TABLE state_events (event_id integer PRIMARY KEY, entity_id integer NOT NULL, occurred_at timestamptz NOT NULL, state text NOT NULL);",
+      "sql": "WITH ranked AS (\n    SELECT entity_id, event_id, state,\n           ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY occurred_at DESC, event_id DESC) AS position\n    FROM state_events\n)\nSELECT entity_id, event_id, state\nFROM ranked\nWHERE position = 1\nORDER BY entity_id;",
+      "columns": [
+        "entity_id",
+        "event_id",
+        "state"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "state_events",
+          "columns": [
+            "event_id",
+            "entity_id",
+            "occurred_at",
+            "state"
+          ],
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "i10-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. Matching only MAX(timestamp) returns both equal-time events.",
+      "setup": "CREATE TEMP TABLE state_events (event_id integer PRIMARY KEY, entity_id integer NOT NULL, occurred_at timestamptz NOT NULL, state text NOT NULL);\nINSERT INTO state_events VALUES\n('1','10','2026-05-01 09:00:00+00','open'),\n('2','10','2026-05-01 10:00:00+00','paused'),\n('3','10','2026-05-01 10:00:00+00','closed'),\n('4','20','2026-05-01 08:00:00+00','open');",
+      "sql": "SELECT e.entity_id, e.event_id, e.state\nFROM state_events e\nWHERE e.occurred_at = (\n    SELECT MAX(other.occurred_at)\n    FROM state_events other WHERE other.entity_id = e.entity_id\n)\nORDER BY e.entity_id, e.event_id;",
+      "columns": [
+        "entity_id",
+        "event_id",
+        "state"
+      ],
+      "expected": [
+        [
+          "10",
+          "2",
+          "paused"
+        ],
+        [
+          "10",
+          "3",
+          "closed"
+        ],
+        [
+          "20",
+          "4",
+          "open"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "state_events",
+          "columns": [
+            "event_id",
+            "entity_id",
+            "occurred_at",
+            "state"
+          ],
+          "rows": [
+            [
+              "1",
+              "10",
+              "2026-05-01 09:00:00+00",
+              "open"
+            ],
+            [
+              "2",
+              "10",
+              "2026-05-01 10:00:00+00",
+              "paused"
+            ],
+            [
+              "3",
+              "10",
+              "2026-05-01 10:00:00+00",
+              "closed"
+            ],
+            [
+              "4",
+              "20",
+              "2026-05-01 08:00:00+00",
+              "open"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i10-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. A corrected import declares the smallest event_id the winner for equal timestamps; apply that rule.",
+      "setup": "CREATE TEMP TABLE state_events (event_id integer PRIMARY KEY, entity_id integer NOT NULL, occurred_at timestamptz NOT NULL, state text NOT NULL);\nINSERT INTO state_events VALUES\n('1','10','2026-05-01 09:00:00+00','open'),\n('2','10','2026-05-01 10:00:00+00','paused'),\n('3','10','2026-05-01 10:00:00+00','closed'),\n('4','20','2026-05-01 08:00:00+00','open');",
+      "sql": "WITH ranked AS (\n    SELECT entity_id, event_id, state,\n           ROW_NUMBER() OVER (PARTITION BY entity_id ORDER BY occurred_at DESC, event_id ASC) AS position\n    FROM state_events\n)\nSELECT entity_id, event_id, state\nFROM ranked\nWHERE position = 1\nORDER BY entity_id;",
+      "columns": [
+        "entity_id",
+        "event_id",
+        "state"
+      ],
+      "expected": [
+        [
+          "10",
+          "2",
+          "paused"
+        ],
+        [
+          "20",
+          "4",
+          "open"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "state_events",
+          "columns": [
+            "event_id",
+            "entity_id",
+            "occurred_at",
+            "state"
+          ],
+          "rows": [
+            [
+              "1",
+              "10",
+              "2026-05-01 09:00:00+00",
+              "open"
+            ],
+            [
+              "2",
+              "10",
+              "2026-05-01 10:00:00+00",
+              "paused"
+            ],
+            [
+              "3",
+              "10",
+              "2026-05-01 10:00:00+00",
+              "closed"
+            ],
+            [
+              "4",
+              "20",
+              "2026-05-01 08:00:00+00",
+              "open"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i10-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. PostgreSQL DISTINCT ON keeps the first row for each entity under the complete ordering.",
+      "setup": "CREATE TEMP TABLE state_events (event_id integer PRIMARY KEY, entity_id integer NOT NULL, occurred_at timestamptz NOT NULL, state text NOT NULL);\nINSERT INTO state_events VALUES\n('1','10','2026-05-01 09:00:00+00','open'),\n('2','10','2026-05-01 10:00:00+00','paused'),\n('3','10','2026-05-01 10:00:00+00','closed'),\n('4','20','2026-05-01 08:00:00+00','open');",
+      "sql": "SELECT entity_id, event_id, state\nFROM (\n    SELECT DISTINCT ON (entity_id) entity_id, event_id, state\n    FROM state_events\n    ORDER BY entity_id, occurred_at DESC, event_id DESC\n) latest\nORDER BY entity_id;",
+      "columns": [
+        "entity_id",
+        "event_id",
+        "state"
+      ],
+      "expected": [
+        [
+          "10",
+          "3",
+          "closed"
+        ],
+        [
+          "20",
+          "4",
+          "open"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "state_events",
+          "columns": [
+            "event_id",
+            "entity_id",
+            "occurred_at",
+            "state"
+          ],
+          "rows": [
+            [
+              "1",
+              "10",
+              "2026-05-01 09:00:00+00",
+              "open"
+            ],
+            [
+              "2",
+              "10",
+              "2026-05-01 10:00:00+00",
+              "paused"
+            ],
+            [
+              "3",
+              "10",
+              "2026-05-01 10:00:00+00",
+              "closed"
+            ],
+            [
+              "4",
+              "20",
+              "2026-05-01 08:00:00+00",
+              "open"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

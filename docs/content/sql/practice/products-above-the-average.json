@@ -1,0 +1,337 @@
+{
+  "exercise": {
+    "id": "sql-practice-F05",
+    "code": "F05",
+    "slug": "products-above-the-average",
+    "order": 5,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Products above the average",
+    "summary": "Find products priced strictly above the average known product price.",
+    "task": "Find products priced strictly above the average known product price.",
+    "requirements": [
+      "Ignore missing prices in the average.",
+      "A price equal to the average does not qualify.",
+      "Return one row per product; order by id."
+    ],
+    "assumptions": [
+      "All inputs are synthetic assumptions.",
+      "products: id integer primary key; price nullable numeric(8,2).",
+      "If there are no known prices, return no rows."
+    ],
+    "modules": [
+      "grouping-aggregation",
+      "subqueries-ctes"
+    ],
+    "skills": [
+      "Scalar subqueries",
+      "AVG",
+      "NULL handling"
+    ],
+    "outputRule": "Return one row per product; order by id. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "f05-base",
+    "caseIds": [
+      "f05-base",
+      "f05-edge",
+      "f05-wrong",
+      "f05-changed",
+      "f05-alternative",
+      "f05-empty"
+    ],
+    "hints": [
+      {
+        "title": "Find the output grain",
+        "body": "Ignore missing prices in the average."
+      },
+      {
+        "title": "Choose the operation",
+        "body": "A scalar aggregate returns one average value."
+      },
+      {
+        "title": "Check a boundary",
+        "body": "All missing prices mean a NULL average and no qualifying comparison."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "A scalar aggregate returns one average value.",
+        "AVG ignores NULL prices; the base average is (10 + 20 + 30) / 3 = 20.",
+        "Compare strictly above that value."
+      ],
+      "alternativeCaseId": "f05-alternative",
+      "alternativeExplanation": "A one-row aggregate CTE names the average before comparing.",
+      "edgeChecks": [
+        "All missing prices mean a NULL average and no qualifying comparison.",
+        "Greater than or equal incorrectly includes a price at the average.",
+        "An empty product table returns no rows; AVG over the empty input is NULL."
+      ],
+      "followups": [
+        {
+          "question": "What should an empty products table return?",
+          "answer": "AVG over no rows is NULL. There are also no product rows to compare, so the query returns no rows. Replacing AVG with zero would change the missing-price policy."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Treat missing prices as zero when computing the average, but never return a missing-price product.",
+      "caseId": "f05-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 functions-aggregate",
+        "url": "https://www.postgresql.org/docs/18/functions-aggregate.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "f05-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. Reference result.",
+      "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, price numeric(8,2));\nINSERT INTO products VALUES\n('1','10.00'),\n('2','20.00'),\n('3','30.00'),\n('4',NULL);",
+      "sql": "SELECT id, price\nFROM products\nWHERE price > (SELECT AVG(price) FROM products)\nORDER BY id;",
+      "columns": [
+        "id",
+        "price"
+      ],
+      "expected": [
+        [
+          "3",
+          "30.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "products",
+          "columns": [
+            "id",
+            "price"
+          ],
+          "rows": [
+            [
+              "1",
+              "10.00"
+            ],
+            [
+              "2",
+              "20.00"
+            ],
+            [
+              "3",
+              "30.00"
+            ],
+            [
+              "4",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f05-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. All missing prices mean a NULL average and no qualifying comparison.",
+      "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, price numeric(8,2));\nINSERT INTO products VALUES\n('1',NULL),\n('2',NULL);",
+      "sql": "SELECT id, price\nFROM products\nWHERE price > (SELECT AVG(price) FROM products)\nORDER BY id;",
+      "columns": [
+        "id",
+        "price"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "products",
+          "columns": [
+            "id",
+            "price"
+          ],
+          "rows": [
+            [
+              "1",
+              null
+            ],
+            [
+              "2",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f05-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. Greater than or equal incorrectly includes a price at the average.",
+      "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, price numeric(8,2));\nINSERT INTO products VALUES\n('1','10.00'),\n('2','20.00'),\n('3','30.00'),\n('4',NULL);",
+      "sql": "SELECT id, price\nFROM products\nWHERE price >= (SELECT AVG(price) FROM products)\nORDER BY id;",
+      "columns": [
+        "id",
+        "price"
+      ],
+      "expected": [
+        [
+          "2",
+          "20.00"
+        ],
+        [
+          "3",
+          "30.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "products",
+          "columns": [
+            "id",
+            "price"
+          ],
+          "rows": [
+            [
+              "1",
+              "10.00"
+            ],
+            [
+              "2",
+              "20.00"
+            ],
+            [
+              "3",
+              "30.00"
+            ],
+            [
+              "4",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f05-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Treat missing prices as zero when computing the average, but never return a missing-price product.",
+      "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, price numeric(8,2));\nINSERT INTO products VALUES\n('1','10.00'),\n('2','20.00'),\n('3','30.00'),\n('4',NULL);",
+      "sql": "SELECT id, price\nFROM products\nWHERE price > (SELECT AVG(COALESCE(price, 0)) FROM products)\nORDER BY id;",
+      "columns": [
+        "id",
+        "price"
+      ],
+      "expected": [
+        [
+          "2",
+          "20.00"
+        ],
+        [
+          "3",
+          "30.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "products",
+          "columns": [
+            "id",
+            "price"
+          ],
+          "rows": [
+            [
+              "1",
+              "10.00"
+            ],
+            [
+              "2",
+              "20.00"
+            ],
+            [
+              "3",
+              "30.00"
+            ],
+            [
+              "4",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f05-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. A one-row aggregate CTE names the average before comparing.",
+      "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, price numeric(8,2));\nINSERT INTO products VALUES\n('1','10.00'),\n('2','20.00'),\n('3','30.00'),\n('4',NULL);",
+      "sql": "WITH average_price AS (\n    SELECT AVG(price) AS value FROM products\n)\nSELECT p.id, p.price\nFROM products p CROSS JOIN average_price a\nWHERE p.price > a.value\nORDER BY p.id;",
+      "columns": [
+        "id",
+        "price"
+      ],
+      "expected": [
+        [
+          "3",
+          "30.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "products",
+          "columns": [
+            "id",
+            "price"
+          ],
+          "rows": [
+            [
+              "1",
+              "10.00"
+            ],
+            [
+              "2",
+              "20.00"
+            ],
+            [
+              "3",
+              "30.00"
+            ],
+            [
+              "4",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f05-empty",
+      "role": "edge",
+      "title": "No products",
+      "explanation": "Assumed synthetic data. An empty product table returns no rows; AVG over the empty input is NULL.",
+      "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, price numeric(8,2));",
+      "sql": "SELECT id, price\nFROM products\nWHERE price > (SELECT AVG(price) FROM products)\nORDER BY id;",
+      "columns": [
+        "id",
+        "price"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "products",
+          "columns": [
+            "id",
+            "price"
+          ],
+          "rows": []
+        }
+      ]
+    }
+  ]
+}

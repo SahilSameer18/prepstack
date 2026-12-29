@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-29T16:35:00.408Z",
+  "database": "prepnova",
+  "model": "gemini-embedding-001",
+  "dimensions": 768,
+  "total": 1079,
+  "unchanged": 984,
+  "toEmbed": 95,
+  "sqlToEmbed": 95,
+  "orphans": 0,
+  "charactersToEmbed": 44213,
+  "status": "preflight-passed-live-seed-not-run",
+  "ownerApproval": "Owner reports reviewing all content and approves publication plus RAG/embedding sync on 29 December 2026.",
+  "execution": "Live seed process was rejected by execution permission before creation; no embedding, write or deletion occurred. No retry or bypass.",
+  "expectedCost": "Expected $0 using the owner-confirmed Free Tier key; billing tier was not independently inspected.",
+  "pricingReference": "https://aistudio.google.com/docs/pricing#gemini-embedding",
+  "next": "Owner runs existing incremental Knowledge seed after deployment; final dry-run and live SQL citation check remain."
+}

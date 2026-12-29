@@ -1,0 +1,418 @@
+{
+  "exercise": {
+    "id": "sql-practice-I17",
+    "code": "I17",
+    "slug": "stable-feed-pagination",
+    "order": 17,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Stable feed pagination",
+    "summary": "Fetch the next two visible scheduled feed entries after cursor (2026-09-01 10:00 UTC, id 50) in a newest-first feed.",
+    "task": "Fetch the next two visible scheduled feed entries after cursor (2026-09-01 10:00 UTC, id 50) in a newest-first feed.",
+    "requirements": [
+      "Use the pair published_at and id as the cursor, excluding the cursor itself.",
+      "Exclude unpublished NULL timestamps and invisible rows. Assume sort keys stay fixed during this page sequence.",
+      "Return one row per feed entry; order by published_at descending, then id descending."
+    ],
+    "assumptions": [
+      "All inputs are synthetic assumptions.",
+      "feed: id integer primary key, published_at nullable timestamptz, visible Boolean NOT NULL.",
+      "The cursor may refer to an entry no longer present; use its supplied values.",
+      "Each fixture is one fixed snapshot. Separate requests can see inserts, deletes or visibility changes. A changed publication time can move a row across the cursor; this query alone cannot guarantee a frozen multi-request view.",
+      "An index such as (published_at DESC, id DESC) with a matching visible/non-NULL predicate is a candidate for measurement, not a promised plan or speedup."
+    ],
+    "modules": [
+      "query-foundations",
+      "dates-timezones",
+      "query-patterns",
+      "query-plans-indexes"
+    ],
+    "skills": [
+      "Composite cursors",
+      "Stable ordering",
+      "Snapshot limits"
+    ],
+    "outputRule": "Return one row per feed entry; order by published_at descending, then id descending. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "i17-base",
+    "caseIds": [
+      "i17-base",
+      "i17-edge",
+      "i17-wrong",
+      "i17-changed",
+      "i17-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Define the rows",
+        "body": "Use the pair published_at and id as the cursor, excluding the cursor itself."
+      },
+      {
+        "title": "Choose the operation",
+        "body": "For descending order, the next page contains sort-key pairs smaller than the cursor pair."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "Newer rows and unscheduled rows cannot fill a page after this cursor."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "For descending order, the next page contains sort-key pairs smaller than the cursor pair.",
+        "The unique ID resolves equal publication timestamps.",
+        "Cursor pagination avoids an offset count, but does not create a shared snapshot across requests or make mutable keys safe."
+      ],
+      "alternativeCaseId": "i17-alternative",
+      "alternativeExplanation": "Expand the row comparison into earlier timestamp OR equal timestamp and smaller ID. Parentheses keep the visibility filter attached to both branches.",
+      "edgeChecks": [
+        "Newer rows and unscheduled rows cannot fill a page after this cursor.",
+        "A time-only cursor skips entries with the same timestamp and smaller IDs."
+      ],
+      "followups": [
+        {
+          "question": "Does a composite cursor freeze a feed across requests?",
+          "answer": "No. It gives an unambiguous boundary in each snapshot. Inserts, deletes and mutable publication times can change later pages; frozen reports need a snapshot or version contract."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Fetch the previous page: return the nearest two entries before this cursor in feed order, then display them newest first.",
+      "caseId": "i17-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 sql-select",
+        "url": "https://www.postgresql.org/docs/18/sql-select.html"
+      },
+      {
+        "label": "PostgreSQL 18 functions-comparisons",
+        "url": "https://www.postgresql.org/docs/18/functions-comparisons.html"
+      },
+      {
+        "label": "PostgreSQL 18 indexes-ordering",
+        "url": "https://www.postgresql.org/docs/18/indexes-ordering.html"
+      },
+      {
+        "label": "PostgreSQL 18 indexes-partial",
+        "url": "https://www.postgresql.org/docs/18/indexes-partial.html"
+      },
+      {
+        "label": "PostgreSQL 18 transaction-iso",
+        "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "i17-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. Reference result.",
+      "setup": "CREATE TEMP TABLE feed (id integer PRIMARY KEY, published_at timestamptz, visible boolean NOT NULL);\nINSERT INTO feed VALUES\n('60','2026-09-01 11:00:00+00','t'),\n('55','2026-09-01 10:00:00+00','t'),\n('49','2026-09-01 10:00:00+00','t'),\n('48','2026-09-01 10:00:00+00','t'),\n('47','2026-09-01 09:00:00+00','t'),\n('46',NULL,'t'),\n('45','2026-09-01 08:00:00+00','f');",
+      "sql": "SELECT id, published_at\nFROM feed\nWHERE visible AND published_at IS NOT NULL\n  AND (published_at, id) < (TIMESTAMPTZ '2026-09-01 10:00:00+00', 50)\nORDER BY published_at DESC, id DESC\nLIMIT 2;",
+      "columns": [
+        "id",
+        "published_at"
+      ],
+      "expected": [
+        [
+          "49",
+          "2026-09-01 10:00:00+00"
+        ],
+        [
+          "48",
+          "2026-09-01 10:00:00+00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "feed",
+          "columns": [
+            "id",
+            "published_at",
+            "visible"
+          ],
+          "rows": [
+            [
+              "60",
+              "2026-09-01 11:00:00+00",
+              "true"
+            ],
+            [
+              "55",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "49",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "48",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "47",
+              "2026-09-01 09:00:00+00",
+              "true"
+            ],
+            [
+              "46",
+              null,
+              "true"
+            ],
+            [
+              "45",
+              "2026-09-01 08:00:00+00",
+              "false"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i17-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. Newer rows and unscheduled rows cannot fill a page after this cursor.",
+      "setup": "CREATE TEMP TABLE feed (id integer PRIMARY KEY, published_at timestamptz, visible boolean NOT NULL);\nINSERT INTO feed VALUES\n('70','2026-09-01 12:00:00+00','t'),\n('46',NULL,'t');",
+      "sql": "SELECT id, published_at\nFROM feed\nWHERE visible AND published_at IS NOT NULL\n  AND (published_at, id) < (TIMESTAMPTZ '2026-09-01 10:00:00+00', 50)\nORDER BY published_at DESC, id DESC\nLIMIT 2;",
+      "columns": [
+        "id",
+        "published_at"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "feed",
+          "columns": [
+            "id",
+            "published_at",
+            "visible"
+          ],
+          "rows": [
+            [
+              "70",
+              "2026-09-01 12:00:00+00",
+              "true"
+            ],
+            [
+              "46",
+              null,
+              "true"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i17-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. A time-only cursor skips entries with the same timestamp and smaller IDs.",
+      "setup": "CREATE TEMP TABLE feed (id integer PRIMARY KEY, published_at timestamptz, visible boolean NOT NULL);\nINSERT INTO feed VALUES\n('60','2026-09-01 11:00:00+00','t'),\n('55','2026-09-01 10:00:00+00','t'),\n('49','2026-09-01 10:00:00+00','t'),\n('48','2026-09-01 10:00:00+00','t'),\n('47','2026-09-01 09:00:00+00','t'),\n('46',NULL,'t'),\n('45','2026-09-01 08:00:00+00','f');",
+      "sql": "SELECT id, published_at\nFROM feed\nWHERE visible AND published_at IS NOT NULL\n  AND published_at < TIMESTAMPTZ '2026-09-01 10:00:00+00'\nORDER BY published_at DESC, id DESC\nLIMIT 2;",
+      "columns": [
+        "id",
+        "published_at"
+      ],
+      "expected": [
+        [
+          "47",
+          "2026-09-01 09:00:00+00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "feed",
+          "columns": [
+            "id",
+            "published_at",
+            "visible"
+          ],
+          "rows": [
+            [
+              "60",
+              "2026-09-01 11:00:00+00",
+              "true"
+            ],
+            [
+              "55",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "49",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "48",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "47",
+              "2026-09-01 09:00:00+00",
+              "true"
+            ],
+            [
+              "46",
+              null,
+              "true"
+            ],
+            [
+              "45",
+              "2026-09-01 08:00:00+00",
+              "false"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i17-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Fetch the previous page: return the nearest two entries before this cursor in feed order, then display them newest first.",
+      "setup": "CREATE TEMP TABLE feed (id integer PRIMARY KEY, published_at timestamptz, visible boolean NOT NULL);\nINSERT INTO feed VALUES\n('60','2026-09-01 11:00:00+00','t'),\n('55','2026-09-01 10:00:00+00','t'),\n('49','2026-09-01 10:00:00+00','t'),\n('48','2026-09-01 10:00:00+00','t'),\n('47','2026-09-01 09:00:00+00','t'),\n('46',NULL,'t'),\n('45','2026-09-01 08:00:00+00','f');",
+      "sql": "SELECT id, published_at\nFROM (\n    SELECT id, published_at FROM feed\n    WHERE visible AND published_at IS NOT NULL\n      AND (published_at, id) > (TIMESTAMPTZ '2026-09-01 10:00:00+00', 50)\n    ORDER BY published_at ASC, id ASC\n    LIMIT 2\n) previous_page\nORDER BY published_at DESC, id DESC;",
+      "columns": [
+        "id",
+        "published_at"
+      ],
+      "expected": [
+        [
+          "60",
+          "2026-09-01 11:00:00+00"
+        ],
+        [
+          "55",
+          "2026-09-01 10:00:00+00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "feed",
+          "columns": [
+            "id",
+            "published_at",
+            "visible"
+          ],
+          "rows": [
+            [
+              "60",
+              "2026-09-01 11:00:00+00",
+              "true"
+            ],
+            [
+              "55",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "49",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "48",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "47",
+              "2026-09-01 09:00:00+00",
+              "true"
+            ],
+            [
+              "46",
+              null,
+              "true"
+            ],
+            [
+              "45",
+              "2026-09-01 08:00:00+00",
+              "false"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i17-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. Expand the row comparison into earlier timestamp OR equal timestamp and smaller ID. Parentheses keep the visibility filter attached to both branches.",
+      "setup": "CREATE TEMP TABLE feed (id integer PRIMARY KEY, published_at timestamptz, visible boolean NOT NULL);\nINSERT INTO feed VALUES\n('60','2026-09-01 11:00:00+00','t'),\n('55','2026-09-01 10:00:00+00','t'),\n('49','2026-09-01 10:00:00+00','t'),\n('48','2026-09-01 10:00:00+00','t'),\n('47','2026-09-01 09:00:00+00','t'),\n('46',NULL,'t'),\n('45','2026-09-01 08:00:00+00','f');",
+      "sql": "SELECT id, published_at\nFROM feed\nWHERE visible AND published_at IS NOT NULL\n  AND (published_at < TIMESTAMPTZ '2026-09-01 10:00:00+00'\n       OR (published_at = TIMESTAMPTZ '2026-09-01 10:00:00+00' AND id < 50))\nORDER BY published_at DESC, id DESC\nLIMIT 2;",
+      "columns": [
+        "id",
+        "published_at"
+      ],
+      "expected": [
+        [
+          "49",
+          "2026-09-01 10:00:00+00"
+        ],
+        [
+          "48",
+          "2026-09-01 10:00:00+00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "feed",
+          "columns": [
+            "id",
+            "published_at",
+            "visible"
+          ],
+          "rows": [
+            [
+              "60",
+              "2026-09-01 11:00:00+00",
+              "true"
+            ],
+            [
+              "55",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "49",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "48",
+              "2026-09-01 10:00:00+00",
+              "true"
+            ],
+            [
+              "47",
+              "2026-09-01 09:00:00+00",
+              "true"
+            ],
+            [
+              "46",
+              null,
+              "true"
+            ],
+            [
+              "45",
+              "2026-09-01 08:00:00+00",
+              "false"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

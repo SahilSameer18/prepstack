@@ -388,6 +388,15 @@ export default function NotesDetail() {
 
             {reviewed ? <ReviewedSection section={section} /> : <LegacySection section={section} />}
 
+            {section.id === 'dbms-sql' && (
+              <aside className="my-8 border-l-2 border-brand pl-5">
+                <p className="mb-3 text-fg-2">Want to practise with tables, queries and checked results?</p>
+                <Link to="/sql" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-brand">
+                  Open SQL learning and practice <CaretRight aria-hidden="true" />
+                </Link>
+              </aside>
+            )}
+
             <AskPrepStack subject={subject} heading={`Ask about ${subjectTitle}`} />
 
             <div className="mt-14 grid grid-cols-1 gap-4 border-t border-ink/[0.1] pt-8 sm:grid-cols-2">

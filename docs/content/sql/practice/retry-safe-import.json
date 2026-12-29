@@ -1,0 +1,322 @@
+{
+  "exercise": {
+    "id": "sql-practice-A20",
+    "code": "A20",
+    "slug": "retry-safe-import",
+    "order": 20,
+    "version": 1,
+    "level": "Advanced",
+    "title": "Retry-safe import",
+    "summary": "Keep replays from posting the same amount twice.",
+    "task": "Import each source key once. Accept exact replays, reject a changed amount for an existing key, and report accepted key/amount pairs.",
+    "requirements": [
+      "Collapse identical duplicate input rows.",
+      "Use a unique constraint as the conflict rule. Never add a replayed amount again.",
+      "A key missing from RETURNING is rejected. A SQL error rejects the statement; the caller rolls back its transaction."
+    ],
+    "assumptions": [
+      "Inputs are synthetic. imported.source_key is a text primary key; amount is a positive non-null numeric(10,2). incoming has non-null text keys and numeric(10,2) amounts.",
+      "A key identifies one immutable fact. Exact duplicate key/amount pairs can be collapsed; conflicting pairs in one batch are invalid.",
+      "This stores import facts only. It does not send payments or guarantee exactly-once external effects."
+    ],
+    "modules": [
+      "safe-data-changes",
+      "transactions"
+    ],
+    "skills": [
+      "Upsert",
+      "Replay safety"
+    ],
+    "outputRule": "One row per accepted distinct source key; source_key, amount; order by source_key. Amount has two decimals. Rejected existing-key conflicts return no row.",
+    "baseCaseId": "a20-base",
+    "caseIds": [
+      "a20-base",
+      "a20-edge",
+      "a20-duplicate-conflict",
+      "a20-replay",
+      "a20-wrong",
+      "a20-changed",
+      "a20-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Read the grain",
+        "body": "One source key represents one immutable amount, including across retries."
+      },
+      {
+        "title": "Choose the tool",
+        "body": "Use the primary key with ON CONFLICT and compare the stored and proposed amounts."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "Two identical input rows can collapse. Two different amounts for the same key must not be silently added."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "A primary key stops two stored rows from sharing a source key.",
+        "SELECT DISTINCT removes exact duplicate input pairs. The conflict update accepts only the same amount and keeps it unchanged.",
+        "Check returned keys against the input. A changed amount is rejected, while conflicting same-key input can raise 21000; roll back and fix the input."
+      ],
+      "alternativeCaseId": "a20-alternative",
+      "alternativeExplanation": "Insert-then-compare is useful when separate inserted/stored reporting matters. Keep the comparison in a suitable transaction and define a concurrent correction policy; immutable rows simplify it.",
+      "edgeChecks": [
+        "Replayed batches preserve final balances.",
+        "Changed existing amount returns zero accepted rows.",
+        "Conflicting duplicate input aborts the statement."
+      ],
+      "followups": [
+        {
+          "question": "Can RETURNING trigger an external payment?",
+          "answer": "No. A replay may return the accepted existing key again. Use a separately designed durable outbox and consumer idempotency for external work."
+        },
+        {
+          "question": "Should every error retry automatically?",
+          "answer": "No. Fix invalid input and conflicting business meaning. For transient deadlocks or serialization failures, roll back and retry the whole transaction with a bounded policy."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Allow authoritative corrections: overwrite an existing amount instead of rejecting it. Input keys must still have one agreed value.",
+      "caseId": "a20-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 INSERT conflicts",
+        "url": "https://www.postgresql.org/docs/18/sql-insert.html"
+      },
+      {
+        "label": "PostgreSQL 18 isolation and retries",
+        "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "a20-base",
+      "role": "base",
+      "title": "Accept exact duplicate input and exact replays",
+      "explanation": "Assumed, synthetic data. A source key means one immutable imported amount. Exact duplicate input is collapsed.",
+      "setup": "CREATE TEMP TABLE imported(source_key text PRIMARY KEY,amount numeric(10,2) NOT NULL CHECK(amount>0));\nCREATE TEMP TABLE incoming(source_key text NOT NULL,amount numeric(10,2) NOT NULL);\nINSERT INTO imported VALUES ('existing',12);\nINSERT INTO incoming VALUES ('new',8),('new',8),('existing',12);",
+      "sql": "WITH accepted AS (\n  INSERT INTO imported(source_key,amount)\n  SELECT DISTINCT source_key,amount FROM incoming ORDER BY source_key,amount\n  ON CONFLICT(source_key) DO UPDATE\n  SET amount=imported.amount\n  WHERE imported.amount=excluded.amount\n  RETURNING source_key,amount\n)\nSELECT source_key,amount FROM accepted ORDER BY source_key;",
+      "columns": [
+        "source_key",
+        "amount"
+      ],
+      "expected": [
+        [
+          "existing",
+          "12.00"
+        ],
+        [
+          "new",
+          "8.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "imported",
+          "columns": [
+            "source_key",
+            "amount"
+          ],
+          "rows": [
+            [
+              "existing",
+              "12.00"
+            ]
+          ]
+        },
+        {
+          "title": "incoming",
+          "columns": [
+            "source_key",
+            "amount"
+          ],
+          "rows": [
+            [
+              "new",
+              "8.00"
+            ],
+            [
+              "new",
+              "8.00"
+            ],
+            [
+              "existing",
+              "12.00"
+            ]
+          ]
+        }
+      ],
+      "afterSql": "SELECT source_key,amount FROM imported ORDER BY source_key;",
+      "afterExpected": [
+        [
+          "existing",
+          "12.00"
+        ],
+        [
+          "new",
+          "8.00"
+        ]
+      ]
+    },
+    {
+      "id": "a20-edge",
+      "role": "edge",
+      "title": "Reject a different interpretation of an existing key",
+      "explanation": "Assumed, synthetic data. No accepted row means this key was rejected; it must not be reported as imported.",
+      "setup": "CREATE TEMP TABLE imported(source_key text PRIMARY KEY,amount numeric(10,2) NOT NULL CHECK(amount>0));\nCREATE TEMP TABLE incoming(source_key text NOT NULL,amount numeric(10,2) NOT NULL);\nINSERT INTO imported VALUES ('existing',12);\nINSERT INTO incoming VALUES ('new',8),('new',8),('existing',12);\nTRUNCATE incoming; INSERT INTO incoming VALUES ('existing',99);",
+      "sql": "WITH accepted AS (\n  INSERT INTO imported(source_key,amount)\n  SELECT DISTINCT source_key,amount FROM incoming ORDER BY source_key,amount\n  ON CONFLICT(source_key) DO UPDATE\n  SET amount=imported.amount\n  WHERE imported.amount=excluded.amount\n  RETURNING source_key,amount\n)\nSELECT source_key,amount FROM accepted ORDER BY source_key;",
+      "columns": [
+        "source_key",
+        "amount"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "afterSql": "SELECT source_key,amount FROM imported ORDER BY source_key;",
+      "afterExpected": [
+        [
+          "existing",
+          "12.00"
+        ]
+      ]
+    },
+    {
+      "id": "a20-duplicate-conflict",
+      "role": "edge",
+      "title": "Reject conflicting duplicate keys in one input",
+      "explanation": "Assumed, synthetic data. One statement cannot affect the same target row twice. SQLSTATE 21000 aborts this statement.",
+      "setup": "CREATE TEMP TABLE imported(source_key text PRIMARY KEY,amount numeric(10,2) NOT NULL CHECK(amount>0));\nCREATE TEMP TABLE incoming(source_key text NOT NULL,amount numeric(10,2) NOT NULL);\nINSERT INTO imported VALUES ('existing',12);\nINSERT INTO incoming VALUES ('new',8),('new',8),('existing',12);\nTRUNCATE incoming; INSERT INTO incoming VALUES ('existing',12),('existing',13);",
+      "sql": "WITH accepted AS (\n  INSERT INTO imported(source_key,amount)\n  SELECT DISTINCT source_key,amount FROM incoming ORDER BY source_key,amount\n  ON CONFLICT(source_key) DO UPDATE\n  SET amount=imported.amount\n  WHERE imported.amount=excluded.amount\n  RETURNING source_key,amount\n)\nSELECT source_key,amount FROM accepted ORDER BY source_key;",
+      "columns": [
+        "source_key",
+        "amount"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "expectedSqlState": "21000",
+      "afterSql": "SELECT source_key,amount FROM imported ORDER BY source_key;",
+      "afterExpected": [
+        [
+          "existing",
+          "12.00"
+        ]
+      ]
+    },
+    {
+      "id": "a20-replay",
+      "role": "edge",
+      "title": "Replaying the accepted batch keeps one stored row per key",
+      "explanation": "Assumed, synthetic data. Acceptance may be repeated; a consumer must not treat every returned row as a new external side effect.",
+      "setup": "CREATE TEMP TABLE imported(source_key text PRIMARY KEY,amount numeric(10,2) NOT NULL CHECK(amount>0));\nCREATE TEMP TABLE incoming(source_key text NOT NULL,amount numeric(10,2) NOT NULL);\nINSERT INTO imported VALUES ('existing',12);\nINSERT INTO incoming VALUES ('new',8),('new',8),('existing',12);\nWITH accepted AS (\n  INSERT INTO imported(source_key,amount)\n  SELECT DISTINCT source_key,amount FROM incoming ORDER BY source_key,amount\n  ON CONFLICT(source_key) DO UPDATE\n  SET amount=imported.amount\n  WHERE imported.amount=excluded.amount\n  RETURNING source_key,amount\n)\nSELECT source_key,amount FROM accepted ORDER BY source_key;",
+      "sql": "WITH accepted AS (\n  INSERT INTO imported(source_key,amount)\n  SELECT DISTINCT source_key,amount FROM incoming ORDER BY source_key,amount\n  ON CONFLICT(source_key) DO UPDATE\n  SET amount=imported.amount\n  WHERE imported.amount=excluded.amount\n  RETURNING source_key,amount\n)\nSELECT source_key,amount FROM accepted ORDER BY source_key;",
+      "columns": [
+        "source_key",
+        "amount"
+      ],
+      "expected": [
+        [
+          "existing",
+          "12.00"
+        ],
+        [
+          "new",
+          "8.00"
+        ]
+      ],
+      "compare": "ordered",
+      "afterSql": "SELECT source_key,amount FROM imported ORDER BY source_key;",
+      "afterExpected": [
+        [
+          "existing",
+          "12.00"
+        ],
+        [
+          "new",
+          "8.00"
+        ]
+      ]
+    },
+    {
+      "id": "a20-wrong",
+      "role": "wrong",
+      "title": "Wrong: add the amount again on replay",
+      "explanation": "Assumed, synthetic data. The existing amount doubles even though this is a replay.",
+      "setup": "CREATE TEMP TABLE imported(source_key text PRIMARY KEY,amount numeric(10,2) NOT NULL CHECK(amount>0));\nCREATE TEMP TABLE incoming(source_key text NOT NULL,amount numeric(10,2) NOT NULL);\nINSERT INTO imported VALUES ('existing',12);\nINSERT INTO incoming VALUES ('new',8),('new',8),('existing',12);",
+      "sql": "WITH accepted AS (\n  INSERT INTO imported(source_key,amount)\n  SELECT DISTINCT source_key,amount FROM incoming ORDER BY source_key,amount\n  ON CONFLICT(source_key) DO UPDATE\n  SET amount=imported.amount+excluded.amount\n  RETURNING source_key,amount\n)\nSELECT source_key,amount FROM accepted ORDER BY source_key;",
+      "columns": [
+        "source_key",
+        "amount"
+      ],
+      "expected": [
+        [
+          "existing",
+          "24.00"
+        ],
+        [
+          "new",
+          "8.00"
+        ]
+      ],
+      "compare": "ordered",
+      "afterSql": "SELECT source_key,amount FROM imported ORDER BY source_key;",
+      "afterExpected": [
+        [
+          "existing",
+          "24.00"
+        ],
+        [
+          "new",
+          "8.00"
+        ]
+      ]
+    },
+    {
+      "id": "a20-changed",
+      "role": "changed",
+      "title": "Allow deliberate corrections by overwrite",
+      "explanation": "Assumed, synthetic data. This is a new business rule: the latest authoritative amount replaces the old amount.",
+      "setup": "CREATE TEMP TABLE imported(source_key text PRIMARY KEY,amount numeric(10,2) NOT NULL CHECK(amount>0));\nCREATE TEMP TABLE incoming(source_key text NOT NULL,amount numeric(10,2) NOT NULL);\nINSERT INTO imported VALUES ('existing',12);\nINSERT INTO incoming VALUES ('new',8),('new',8),('existing',12);\nTRUNCATE incoming; INSERT INTO incoming VALUES ('existing',14);",
+      "sql": "WITH accepted AS (\n  INSERT INTO imported(source_key,amount)\n  SELECT DISTINCT source_key,amount FROM incoming ORDER BY source_key,amount\n  ON CONFLICT(source_key) DO UPDATE\n  SET amount=excluded.amount\n  RETURNING source_key,amount\n)\nSELECT source_key,amount FROM accepted ORDER BY source_key;",
+      "columns": [
+        "source_key",
+        "amount"
+      ],
+      "expected": [
+        [
+          "existing",
+          "14.00"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a20-alternative",
+      "role": "alternative",
+      "title": "Insert only and report final stored facts",
+      "explanation": "Assumed, synthetic data. The final comparison distinguishes matching replays from conflicting stored amounts. It is a separate statement, not an atomic external payment workflow.",
+      "setup": "CREATE TEMP TABLE imported(source_key text PRIMARY KEY,amount numeric(10,2) NOT NULL CHECK(amount>0));\nCREATE TEMP TABLE incoming(source_key text NOT NULL,amount numeric(10,2) NOT NULL);\nINSERT INTO imported VALUES ('existing',12);\nINSERT INTO incoming VALUES ('new',8),('new',8),('existing',12);",
+      "sql": "INSERT INTO imported SELECT DISTINCT source_key,amount FROM incoming\nON CONFLICT(source_key) DO NOTHING;\nSELECT i.source_key,i.amount,(i.amount=s.amount) AS accepted\nFROM (SELECT DISTINCT source_key,amount FROM incoming) i\nJOIN imported s USING(source_key) ORDER BY i.source_key,i.amount;",
+      "columns": [
+        "source_key",
+        "amount",
+        "accepted"
+      ],
+      "expected": [
+        [
+          "existing",
+          "12.00",
+          "t"
+        ],
+        [
+          "new",
+          "8.00",
+          "t"
+        ]
+      ],
+      "compare": "ordered"
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "exercise": {
+    "id": "sql-practice-F08",
+    "code": "F08",
+    "slug": "missing-contact-details",
+    "order": 8,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Missing contact details",
+    "summary": "List contacts missing either an email or a phone after removing leading and trailing space characters.",
+    "task": "List contacts missing either an email or a phone after removing leading and trailing space characters.",
+    "requirements": [
+      "Convert empty strings after trimming to NULL.",
+      "Preserve case and internal characters; do not validate email addresses.",
+      "Return one row per contact missing at least one detail; order by id."
+    ],
+    "assumptions": [
+      "All inputs are synthetic assumptions.",
+      "contacts: id integer primary key; email and phone nullable text.",
+      "Only ordinary spaces are trimmed; tabs and newlines are not part of this rule."
+    ],
+    "modules": [
+      "expressions-null"
+    ],
+    "skills": [
+      "Text normalisation",
+      "NULLIF",
+      "Boolean predicates"
+    ],
+    "outputRule": "Return one row per contact missing at least one detail; order by id. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "f08-base",
+    "caseIds": [
+      "f08-base",
+      "f08-edge",
+      "f08-wrong",
+      "f08-changed",
+      "f08-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Find the output grain",
+        "body": "Convert empty strings after trimming to NULL."
+      },
+      {
+        "title": "Choose the operation",
+        "body": "Trim ordinary spaces first."
+      },
+      {
+        "title": "Check a boundary",
+        "body": "A tab is not an ordinary space and remains a present value under this stated rule."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "Trim ordinary spaces first.",
+        "NULLIF turns the resulting empty value into NULL.",
+        "OR means either missing detail is enough."
+      ],
+      "alternativeCaseId": "f08-alternative",
+      "alternativeExplanation": "A CTE gives the cleaning expressions names before filtering.",
+      "edgeChecks": [
+        "A tab is not an ordinary space and remains a present value under this stated rule.",
+        "Checking raw NULL values misses empty strings and space-only values."
+      ],
+      "followups": [
+        {
+          "question": "Does a nonempty cleaned email mean a valid address?",
+          "answer": "No. This query only trims ordinary spaces and detects missing values. Syntax, ownership and delivery checks are separate requirements."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Now return only contacts missing both details.",
+      "caseId": "f08-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 functions-string",
+        "url": "https://www.postgresql.org/docs/18/functions-string.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "f08-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. Reference result.",
+      "setup": "CREATE TEMP TABLE contacts (id integer PRIMARY KEY, email text, phone text);\nINSERT INTO contacts VALUES\n('1',NULL,'123'),\n('2','   ','  '),\n('3',' A@Example.test ',NULL),\n('4','','456'),\n('5','x','y');",
+      "sql": "SELECT id, NULLIF(btrim(email), '') AS email,\n       NULLIF(btrim(phone), '') AS phone\nFROM contacts\nWHERE NULLIF(btrim(email), '') IS NULL\n   OR NULLIF(btrim(phone), '') IS NULL\nORDER BY id;",
+      "columns": [
+        "id",
+        "email",
+        "phone"
+      ],
+      "expected": [
+        [
+          "1",
+          null,
+          "123"
+        ],
+        [
+          "2",
+          null,
+          null
+        ],
+        [
+          "3",
+          "A@Example.test",
+          null
+        ],
+        [
+          "4",
+          null,
+          "456"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "contacts",
+          "columns": [
+            "id",
+            "email",
+            "phone"
+          ],
+          "rows": [
+            [
+              "1",
+              null,
+              "123"
+            ],
+            [
+              "2",
+              "   ",
+              "  "
+            ],
+            [
+              "3",
+              " A@Example.test ",
+              null
+            ],
+            [
+              "4",
+              "",
+              "456"
+            ],
+            [
+              "5",
+              "x",
+              "y"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f08-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. A tab is not an ordinary space and remains a present value under this stated rule.",
+      "setup": "CREATE TEMP TABLE contacts (id integer PRIMARY KEY, email text, phone text);\nINSERT INTO contacts VALUES\n('8','\t','123');",
+      "sql": "SELECT id, NULLIF(btrim(email), '') AS email,\n       NULLIF(btrim(phone), '') AS phone\nFROM contacts\nWHERE NULLIF(btrim(email), '') IS NULL\n   OR NULLIF(btrim(phone), '') IS NULL\nORDER BY id;",
+      "columns": [
+        "id",
+        "email",
+        "phone"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "contacts",
+          "columns": [
+            "id",
+            "email",
+            "phone"
+          ],
+          "rows": [
+            [
+              "8",
+              "\t",
+              "123"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f08-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. Checking raw NULL values misses empty strings and space-only values.",
+      "setup": "CREATE TEMP TABLE contacts (id integer PRIMARY KEY, email text, phone text);\nINSERT INTO contacts VALUES\n('1',NULL,'123'),\n('2','   ','  '),\n('3',' A@Example.test ',NULL),\n('4','','456'),\n('5','x','y');",
+      "sql": "SELECT id, NULLIF(btrim(email), '') AS email,\n       NULLIF(btrim(phone), '') AS phone\nFROM contacts\nWHERE email IS NULL OR phone IS NULL\nORDER BY id;",
+      "columns": [
+        "id",
+        "email",
+        "phone"
+      ],
+      "expected": [
+        [
+          "1",
+          null,
+          "123"
+        ],
+        [
+          "3",
+          "A@Example.test",
+          null
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "contacts",
+          "columns": [
+            "id",
+            "email",
+            "phone"
+          ],
+          "rows": [
+            [
+              "1",
+              null,
+              "123"
+            ],
+            [
+              "2",
+              "   ",
+              "  "
+            ],
+            [
+              "3",
+              " A@Example.test ",
+              null
+            ],
+            [
+              "4",
+              "",
+              "456"
+            ],
+            [
+              "5",
+              "x",
+              "y"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f08-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Now return only contacts missing both details.",
+      "setup": "CREATE TEMP TABLE contacts (id integer PRIMARY KEY, email text, phone text);\nINSERT INTO contacts VALUES\n('1',NULL,'123'),\n('2','   ','  '),\n('3',' A@Example.test ',NULL),\n('4','','456'),\n('5','x','y');",
+      "sql": "SELECT id, NULLIF(btrim(email), '') AS email,\n       NULLIF(btrim(phone), '') AS phone\nFROM contacts\nWHERE NULLIF(btrim(email), '') IS NULL\n   AND NULLIF(btrim(phone), '') IS NULL\nORDER BY id;",
+      "columns": [
+        "id",
+        "email",
+        "phone"
+      ],
+      "expected": [
+        [
+          "2",
+          null,
+          null
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "contacts",
+          "columns": [
+            "id",
+            "email",
+            "phone"
+          ],
+          "rows": [
+            [
+              "1",
+              null,
+              "123"
+            ],
+            [
+              "2",
+              "   ",
+              "  "
+            ],
+            [
+              "3",
+              " A@Example.test ",
+              null
+            ],
+            [
+              "4",
+              "",
+              "456"
+            ],
+            [
+              "5",
+              "x",
+              "y"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f08-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. A CTE gives the cleaning expressions names before filtering.",
+      "setup": "CREATE TEMP TABLE contacts (id integer PRIMARY KEY, email text, phone text);\nINSERT INTO contacts VALUES\n('1',NULL,'123'),\n('2','   ','  '),\n('3',' A@Example.test ',NULL),\n('4','','456'),\n('5','x','y');",
+      "sql": "WITH cleaned AS (\n    SELECT id, NULLIF(btrim(email), '') AS email,\n           NULLIF(btrim(phone), '') AS phone\n    FROM contacts\n)\nSELECT id, email, phone\nFROM cleaned\nWHERE email IS NULL OR phone IS NULL\nORDER BY id;",
+      "columns": [
+        "id",
+        "email",
+        "phone"
+      ],
+      "expected": [
+        [
+          "1",
+          null,
+          "123"
+        ],
+        [
+          "2",
+          null,
+          null
+        ],
+        [
+          "3",
+          "A@Example.test",
+          null
+        ],
+        [
+          "4",
+          null,
+          "456"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "contacts",
+          "columns": [
+            "id",
+            "email",
+            "phone"
+          ],
+          "rows": [
+            [
+              "1",
+              null,
+              "123"
+            ],
+            [
+              "2",
+              "   ",
+              "  "
+            ],
+            [
+              "3",
+              " A@Example.test ",
+              null
+            ],
+            [
+              "4",
+              "",
+              "456"
+            ],
+            [
+              "5",
+              "x",
+              "y"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

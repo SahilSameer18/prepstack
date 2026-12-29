@@ -222,6 +222,7 @@ async function generateWithReserve({ question, chunks, interviewMode, reservePct
 }
 
 function missingContextAnswer(subject) {
+  if (subject === 'sql') return "I couldn't find this in PrepStack's public SQL lessons.";
   if (subject === 'lld') return "I couldn't find this in PrepStack's public LLD explanations.";
   if (subject === 'behavioral') return "I couldn't find this in PrepStack's behavioral guides.";
   return "I couldn't find this in PrepStack's notes.";

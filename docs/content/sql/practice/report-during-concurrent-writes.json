@@ -1,0 +1,303 @@
+{
+  "exercise": {
+    "id": "sql-practice-A24",
+    "code": "A24",
+    "slug": "report-during-concurrent-writes",
+    "order": 24,
+    "version": 1,
+    "level": "Advanced",
+    "title": "A report during concurrent writes",
+    "summary": "Choose whether a multi-query report needs one stable view.",
+    "task": "Use two sessions: A begins a read-only report and reads total 12. B changes account 1 from 5 to 8 and commits. A reads again. Compare Read Committed and Repeatable Read.",
+    "requirements": [
+      "At Read Committed expect 12 then 15.",
+      "At Repeatable Read expect 12 then 12 inside A; after A ends a new transaction sees 15.",
+      "Start the stable report before the first data read, and keep it short."
+    ],
+    "assumptions": [
+      "Synthetic report_totals has integer primary key id and non-null integer amount; starting rows are (1,5),(2,7).",
+      "A snapshot is the committed data a query can see. PostgreSQL Read Committed takes a fresh snapshot per command; Repeatable Read keeps the transaction snapshot established by its first non-control statement.",
+      "The reference fixtures run in one connection and cannot prove inter-session behavior. docs/content/checks/sql-practice-concurrency.py runs the actual A-read/B-commit/A-read schedules on owned connections."
+    ],
+    "modules": [
+      "transactions"
+    ],
+    "skills": [
+      "Snapshots",
+      "Report consistency"
+    ],
+    "outputRule": "The fixture total column is one SUM row, including NULL for no input. Actual two-session evidence records first and second reads and the committed final state for each isolation level.",
+    "baseCaseId": "a24-base",
+    "caseIds": [
+      "a24-base",
+      "a24-edge",
+      "a24-wrong",
+      "a24-changed",
+      "a24-alternative",
+      "a24-own-write"
+    ],
+    "hints": [
+      {
+        "title": "Read the grain",
+        "body": "Does the report need one consistent view across several SELECT statements, or the freshest value each time?"
+      },
+      {
+        "title": "Choose the tool",
+        "body": "Begin a read-only Repeatable Read transaction before the first report SELECT for a stable multi-query view."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "BEGIN alone does not pin a Repeatable Read data snapshot. The first data query establishes it."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "Repeatable Read holds the report view stable across another session's commit. Read-only prevents accidental writes in this report.",
+        "Read Committed is appropriate when the requirement is a fresh committed view per statement; a multi-query report can then mix times.",
+        "The dedicated check resets rows between schedules, records B's committed write and verifies A's two exact results and a new read after A ends."
+      ],
+      "alternativeCaseId": "a24-alternative",
+      "alternativeExplanation": "A single SELECT can calculate related totals with one statement snapshot at Read Committed. Use it when the report fits naturally in one query.",
+      "edgeChecks": [
+        "Empty SUM returns NULL unless the business rule explicitly chooses zero.",
+        "Repeatable Read sees its own writes unless READ ONLY forbids them.",
+        "Long-running snapshots can hold back cleanup; end reports promptly."
+      ],
+      "followups": [
+        {
+          "question": "Does Repeatable Read mean every possible invariant is safe?",
+          "answer": "No. A stable snapshot does not prevent every serialization anomaly. This task is a read-only report consistency exercise, not a general cross-row write protocol."
+        },
+        {
+          "question": "Should the snapshot start at BEGIN?",
+          "answer": "No data snapshot is fixed by BEGIN alone. Establish the report transaction before its first data query; the supplemental check verifies a writer committing before that first read is visible."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Use Read Committed because each statement must see the newest committed total. Record 12 before B commits and 15 afterwards.",
+      "caseId": "a24-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 isolation",
+        "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+      },
+      {
+        "label": "PostgreSQL 18 BEGIN",
+        "url": "https://www.postgresql.org/docs/18/sql-begin.html"
+      },
+      {
+        "label": "PostgreSQL 18 aggregates",
+        "url": "https://www.postgresql.org/docs/18/functions-aggregate.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "a24-base",
+      "role": "base",
+      "title": "Start a stable read-only report",
+      "explanation": "Assumed, synthetic data. This serial fixture checks the transaction syntax and initial total only. The separate two-session schedule proves what a writer changes during an open report.",
+      "setup": "CREATE TEMP TABLE report_totals(id int PRIMARY KEY,amount int NOT NULL);\nINSERT INTO report_totals VALUES (1,5),(2,7);",
+      "compare": "ordered",
+      "steps": [
+        {
+          "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;"
+        },
+        {
+          "sql": "SELECT SUM(amount) AS total FROM report_totals;",
+          "columns": [
+            "total"
+          ],
+          "expected": [
+            [
+              "12"
+            ]
+          ]
+        },
+        {
+          "sql": "COMMIT;"
+        },
+        {
+          "sql": "SELECT SUM(amount) AS total FROM report_totals;",
+          "columns": [
+            "total"
+          ],
+          "expected": [
+            [
+              "12"
+            ]
+          ]
+        }
+      ],
+      "displayStep": 1,
+      "inputTables": [
+        {
+          "title": "report_totals",
+          "columns": [
+            "id",
+            "amount"
+          ],
+          "rows": [
+            [
+              "1",
+              "5"
+            ],
+            [
+              "2",
+              "7"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a24-edge",
+      "role": "edge",
+      "title": "No rows produce an unknown SUM",
+      "explanation": "Assumed, synthetic data. SUM of no values is NULL; zero would be a different report rule.",
+      "setup": "CREATE TEMP TABLE report_totals(id int PRIMARY KEY,amount int NOT NULL);\nINSERT INTO report_totals VALUES (1,5),(2,7);\nDELETE FROM report_totals;",
+      "sql": "SELECT SUM(amount) AS total FROM report_totals;",
+      "columns": [
+        "total"
+      ],
+      "expected": [
+        [
+          null
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a24-wrong",
+      "role": "wrong",
+      "title": "Wrong: stitch reports across separate committed states",
+      "explanation": "Assumed, synthetic data. The first total was 12, but the final total is 15. This serial counterexample models two reads separated by a committed writer; it is not multi-session snapshot evidence.",
+      "setup": "CREATE TEMP TABLE report_totals(id int PRIMARY KEY,amount int NOT NULL);\nINSERT INTO report_totals VALUES (1,5),(2,7);",
+      "sql": "SELECT SUM(amount) AS total FROM report_totals;\nUPDATE report_totals SET amount=8 WHERE id=1;\nSELECT SUM(amount) AS total FROM report_totals;",
+      "columns": [
+        "total"
+      ],
+      "expected": [
+        [
+          "15"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a24-changed",
+      "role": "changed",
+      "title": "Request a fresh committed view per statement",
+      "explanation": "Assumed, synthetic data. Use Read Committed when every statement should see a fresh committed view. The separate-session check records 12 then 15 after another writer commits.",
+      "setup": "CREATE TEMP TABLE report_totals(id int PRIMARY KEY,amount int NOT NULL);\nINSERT INTO report_totals VALUES (1,5),(2,7);",
+      "compare": "ordered",
+      "steps": [
+        {
+          "sql": "BEGIN ISOLATION LEVEL READ COMMITTED READ ONLY;"
+        },
+        {
+          "sql": "SELECT SUM(amount) AS total FROM report_totals;",
+          "columns": [
+            "total"
+          ],
+          "expected": [
+            [
+              "12"
+            ]
+          ]
+        },
+        {
+          "sql": "COMMIT;"
+        },
+        {
+          "sql": "SELECT SUM(amount) AS total FROM report_totals;",
+          "columns": [
+            "total"
+          ],
+          "expected": [
+            [
+              "12"
+            ]
+          ]
+        }
+      ],
+      "displayStep": 1
+    },
+    {
+      "id": "a24-alternative",
+      "role": "alternative",
+      "title": "Read related totals in one statement",
+      "explanation": "Assumed, synthetic data. One SELECT uses one statement snapshot at Read Committed, keeping its related values consistent.",
+      "setup": "CREATE TEMP TABLE report_totals(id int PRIMARY KEY,amount int NOT NULL);\nINSERT INTO report_totals VALUES (1,5),(2,7);",
+      "sql": "SELECT SUM(amount) AS total,\n       SUM(amount) FILTER (WHERE id=1) AS first_amount,\n       SUM(amount) FILTER (WHERE id=2) AS second_amount\nFROM report_totals;",
+      "columns": [
+        "total",
+        "first_amount",
+        "second_amount"
+      ],
+      "expected": [
+        [
+          "12",
+          "5",
+          "7"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a24-own-write",
+      "role": "edge",
+      "title": "Repeatable Read still sees its own writes",
+      "explanation": "Assumed, synthetic data. A stable view of other transactions does not hide this transaction's own changes. Rollback restores the original state.",
+      "setup": "CREATE TEMP TABLE report_totals(id int PRIMARY KEY,amount int NOT NULL);\nINSERT INTO report_totals VALUES (1,5),(2,7);",
+      "compare": "ordered",
+      "steps": [
+        {
+          "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;"
+        },
+        {
+          "sql": "SELECT SUM(amount) AS total FROM report_totals;",
+          "columns": [
+            "total"
+          ],
+          "expected": [
+            [
+              "12"
+            ]
+          ]
+        },
+        {
+          "sql": "UPDATE report_totals SET amount=8 WHERE id=1;"
+        },
+        {
+          "sql": "SELECT SUM(amount) AS total FROM report_totals;",
+          "columns": [
+            "total"
+          ],
+          "expected": [
+            [
+              "15"
+            ]
+          ]
+        },
+        {
+          "sql": "ROLLBACK;"
+        },
+        {
+          "sql": "SELECT SUM(amount) AS total FROM report_totals;",
+          "columns": [
+            "total"
+          ],
+          "expected": [
+            [
+              "12"
+            ]
+          ]
+        }
+      ],
+      "displayStep": 5
+    }
+  ]
+}

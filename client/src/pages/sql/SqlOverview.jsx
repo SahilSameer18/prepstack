@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from '@phosphor-icons/react';
 import Reveal from '../../components/ui/Reveal';
 import { modules } from '../../data/sql/modules';
+import practiceCatalog from '../../data/sql/practiceCatalog.json' with { type: 'json' };
 import SqlExample from './SqlExample';
 export default function SqlOverview() {
   return <>
@@ -12,11 +13,11 @@ export default function SqlOverview() {
         <p className="sql-lead">Understand what a query should return, why it works, and how to catch the mistakes that are easy to miss.</p>
         <div className="sql-actions">
           <Link className="sql-button" to="/sql/learn/query-foundations">Start learning <ArrowRight aria-hidden="true" /></Link>
-          <Link className="sql-button sql-secondary" to="/sql/learn">Browse lessons</Link>
+          <Link className="sql-button sql-secondary" to="/sql/practice">Browse exercises</Link>
         </div>
         <div className="sql-proof">
           <span>{modules.length} available lessons</span>
-          <span>Worked examples</span>
+          <span>{practiceCatalog.length} original exercises</span>
           <span>PostgreSQL</span>
         </div>
       </div>

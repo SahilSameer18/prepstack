@@ -1,0 +1,349 @@
+{
+  "exercise": {
+    "id": "sql-practice-A22",
+    "code": "A22",
+    "slug": "transfer-with-rollback",
+    "order": 22,
+    "version": 1,
+    "level": "Advanced",
+    "title": "A transfer with rollback",
+    "summary": "Keep both account balances unchanged when a transfer fails.",
+    "task": "Move an exact positive amount from account 1 to account 2. Reject invalid requests and missing accounts. Inject a failure after the debit and prove neither balance changed.",
+    "requirements": [
+      "Validate positive finite amounts with at most two decimal places before storing them in fixed-scale balances.",
+      "Reject equal or missing account IDs and insufficient balance.",
+      "Lock both rows in ascending ID order and make debit plus credit atomic."
+    ],
+    "assumptions": [
+      "All money is synthetic and in one assumed currency; there is no bank or payment provider. accounts.id is an integer primary key; balance is non-null non-negative numeric(12,2).",
+      "request contains exactly one row with integer account IDs, unconstrained numeric amount and non-null boolean failure flag. SQL validation handles null/invalid values.",
+      "The local reference uses a DO block, PostgreSQL procedural SQL that runs as one statement, to enforce checks and raise errors. An application can implement the same checked steps inside a single database transaction."
+    ],
+    "modules": [
+      "safe-data-changes",
+      "transactions"
+    ],
+    "skills": [
+      "Atomic writes",
+      "Rollback",
+      "Exact amounts"
+    ],
+    "outputRule": "On success return every account as id, balance in ID order with two decimals. On failure expect an error and unchanged after-state. Total balance remains 120.00.",
+    "baseCaseId": "a22-base",
+    "caseIds": [
+      "a22-base",
+      "a22-edge",
+      "a22-rollback",
+      "a22-invalid",
+      "a22-insufficient",
+      "a22-wrong",
+      "a22-changed",
+      "a22-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Read the grain",
+        "body": "A transfer has one debit and one matching credit. Both must succeed."
+      },
+      {
+        "title": "Choose the tool",
+        "body": "Use an atomic statement or an explicit transaction, with a checked result after every write."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "A zero-row credit is not an SQL error. Check account existence and affected rows."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "Validate the unconstrained request before a fixed-scale column could round it. Reject NaN, infinity, null, zero, negative and sub-cent amounts.",
+        "Lock both existing accounts in a fixed order, then guard the debit with balance>=amount.",
+        "Any raised exception aborts the DO statement, including an error after the debit. An explicit outer transaction must be rolled back after an error."
+      ],
+      "alternativeCaseId": "a22-alternative",
+      "alternativeExplanation": "An explicit BEGIN/ROLLBACK preview is useful for local practice. In a real application, inspect every result and commit only after all checks; never leave a transaction open while waiting on a person.",
+      "edgeChecks": [
+        "Missing target preserves both balances.",
+        "Injected failure restores the debit.",
+        "A full-balance transfer reaches zero without creating money."
+      ],
+      "followups": [
+        {
+          "question": "What should retry after a deadlock?",
+          "answer": "Roll back and retry the entire transfer with bounded backoff. Retrying only the credit could create money. A stable operation key is also needed to handle an uncertain commit acknowledgement safely."
+        },
+        {
+          "question": "Does ordering locks prevent all failures?",
+          "answer": "No. It reduces deadlocks for workflows using the same order. Other tables, timeouts or concurrent constraints can still fail, so retain rollback and a bounded retry policy."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Transfer all 100.00 units from account 1, allowing the source to reach exactly zero.",
+      "caseId": "a22-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 transactions",
+        "url": "https://www.postgresql.org/docs/18/tutorial-transactions.html"
+      },
+      {
+        "label": "PostgreSQL 18 locking",
+        "url": "https://www.postgresql.org/docs/18/explicit-locking.html"
+      },
+      {
+        "label": "PostgreSQL 18 numeric types",
+        "url": "https://www.postgresql.org/docs/18/datatype-numeric.html"
+      },
+      {
+        "label": "PostgreSQL 18 DO",
+        "url": "https://www.postgresql.org/docs/18/sql-do.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "a22-base",
+      "role": "base",
+      "title": "Commit debit and credit together",
+      "explanation": "Assumed, synthetic data. The DO statement is atomic. A real multi-statement caller wraps the whole workflow in BEGIN/COMMIT.",
+      "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance numeric(12,2) NOT NULL CHECK(balance>=0));\nCREATE TEMP TABLE request(source_id int,target_id int,amount numeric,fail_after_debit boolean NOT NULL);\nINSERT INTO accounts VALUES (1,100),(2,20);\nINSERT INTO request VALUES (1,2,30.00,false);",
+      "sql": "DO $transfer$\nDECLARE r record; locked_count int;\nBEGIN\n  SELECT * INTO STRICT r FROM request;\n  IF r.amount IS NULL OR r.amount::text IN ('NaN','Infinity','-Infinity')\n     OR r.amount<=0 OR r.amount<>round(r.amount,2)\n     OR r.source_id IS NULL OR r.target_id IS NULL OR r.source_id=r.target_id THEN\n    RAISE EXCEPTION 'Invalid transfer';\n  END IF;\n  PERFORM id FROM accounts\n  WHERE id IN (r.source_id,r.target_id) ORDER BY id FOR UPDATE;\n  GET DIAGNOSTICS locked_count=ROW_COUNT;\n  IF locked_count<>2 THEN RAISE EXCEPTION 'Both accounts must exist'; END IF;\n  UPDATE accounts SET balance=balance-r.amount\n  WHERE id=r.source_id AND balance>=r.amount;\n  IF NOT FOUND THEN RAISE EXCEPTION 'Insufficient balance'; END IF;\n  IF r.fail_after_debit THEN RAISE EXCEPTION 'Injected failure after debit'; END IF;\n  UPDATE accounts SET balance=balance+r.amount WHERE id=r.target_id;\nEND\n$transfer$;\nSELECT id,balance FROM accounts ORDER BY id;",
+      "columns": [
+        "id",
+        "balance"
+      ],
+      "expected": [
+        [
+          "1",
+          "70.00"
+        ],
+        [
+          "2",
+          "50.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "accounts",
+          "columns": [
+            "id",
+            "balance"
+          ],
+          "rows": [
+            [
+              "1",
+              "100.00"
+            ],
+            [
+              "2",
+              "20.00"
+            ]
+          ]
+        },
+        {
+          "title": "request",
+          "columns": [
+            "source_id",
+            "target_id",
+            "amount",
+            "fail_after_debit"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "30.00",
+              "false"
+            ]
+          ]
+        }
+      ],
+      "afterSql": "SELECT id,balance FROM accounts ORDER BY id;",
+      "afterExpected": [
+        [
+          "1",
+          "70.00"
+        ],
+        [
+          "2",
+          "50.00"
+        ]
+      ]
+    },
+    {
+      "id": "a22-edge",
+      "role": "edge",
+      "title": "A missing target leaves both balances unchanged",
+      "explanation": "Assumed, synthetic data. Check both locked accounts before writing.",
+      "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance numeric(12,2) NOT NULL CHECK(balance>=0));\nCREATE TEMP TABLE request(source_id int,target_id int,amount numeric,fail_after_debit boolean NOT NULL);\nINSERT INTO accounts VALUES (1,100),(2,20);\nINSERT INTO request VALUES (1,2,30.00,false);\nUPDATE request SET target_id=9;",
+      "sql": "DO $transfer$\nDECLARE r record; locked_count int;\nBEGIN\n  SELECT * INTO STRICT r FROM request;\n  IF r.amount IS NULL OR r.amount::text IN ('NaN','Infinity','-Infinity')\n     OR r.amount<=0 OR r.amount<>round(r.amount,2)\n     OR r.source_id IS NULL OR r.target_id IS NULL OR r.source_id=r.target_id THEN\n    RAISE EXCEPTION 'Invalid transfer';\n  END IF;\n  PERFORM id FROM accounts\n  WHERE id IN (r.source_id,r.target_id) ORDER BY id FOR UPDATE;\n  GET DIAGNOSTICS locked_count=ROW_COUNT;\n  IF locked_count<>2 THEN RAISE EXCEPTION 'Both accounts must exist'; END IF;\n  UPDATE accounts SET balance=balance-r.amount\n  WHERE id=r.source_id AND balance>=r.amount;\n  IF NOT FOUND THEN RAISE EXCEPTION 'Insufficient balance'; END IF;\n  IF r.fail_after_debit THEN RAISE EXCEPTION 'Injected failure after debit'; END IF;\n  UPDATE accounts SET balance=balance+r.amount WHERE id=r.target_id;\nEND\n$transfer$;\nSELECT id,balance FROM accounts ORDER BY id;",
+      "columns": [
+        "id",
+        "balance"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "expectedSqlState": "P0001",
+      "afterSql": "SELECT id,balance FROM accounts ORDER BY id;",
+      "afterExpected": [
+        [
+          "1",
+          "100.00"
+        ],
+        [
+          "2",
+          "20.00"
+        ]
+      ]
+    },
+    {
+      "id": "a22-rollback",
+      "role": "edge",
+      "title": "Inject an error after the debit",
+      "explanation": "Assumed, synthetic data. The exception unwinds the DO statement and restores the debit.",
+      "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance numeric(12,2) NOT NULL CHECK(balance>=0));\nCREATE TEMP TABLE request(source_id int,target_id int,amount numeric,fail_after_debit boolean NOT NULL);\nINSERT INTO accounts VALUES (1,100),(2,20);\nINSERT INTO request VALUES (1,2,30.00,false);\nUPDATE request SET fail_after_debit=true;",
+      "sql": "DO $transfer$\nDECLARE r record; locked_count int;\nBEGIN\n  SELECT * INTO STRICT r FROM request;\n  IF r.amount IS NULL OR r.amount::text IN ('NaN','Infinity','-Infinity')\n     OR r.amount<=0 OR r.amount<>round(r.amount,2)\n     OR r.source_id IS NULL OR r.target_id IS NULL OR r.source_id=r.target_id THEN\n    RAISE EXCEPTION 'Invalid transfer';\n  END IF;\n  PERFORM id FROM accounts\n  WHERE id IN (r.source_id,r.target_id) ORDER BY id FOR UPDATE;\n  GET DIAGNOSTICS locked_count=ROW_COUNT;\n  IF locked_count<>2 THEN RAISE EXCEPTION 'Both accounts must exist'; END IF;\n  UPDATE accounts SET balance=balance-r.amount\n  WHERE id=r.source_id AND balance>=r.amount;\n  IF NOT FOUND THEN RAISE EXCEPTION 'Insufficient balance'; END IF;\n  IF r.fail_after_debit THEN RAISE EXCEPTION 'Injected failure after debit'; END IF;\n  UPDATE accounts SET balance=balance+r.amount WHERE id=r.target_id;\nEND\n$transfer$;\nSELECT id,balance FROM accounts ORDER BY id;",
+      "columns": [
+        "id",
+        "balance"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "expectedSqlState": "P0001",
+      "afterSql": "SELECT id,balance FROM accounts ORDER BY id;",
+      "afterExpected": [
+        [
+          "1",
+          "100.00"
+        ],
+        [
+          "2",
+          "20.00"
+        ]
+      ]
+    },
+    {
+      "id": "a22-invalid",
+      "role": "edge",
+      "title": "Reject a sub-cent amount before casting it",
+      "explanation": "Assumed, synthetic data. An unconstrained numeric request preserves the extra decimal places so validation can reject rather than silently round.",
+      "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance numeric(12,2) NOT NULL CHECK(balance>=0));\nCREATE TEMP TABLE request(source_id int,target_id int,amount numeric,fail_after_debit boolean NOT NULL);\nINSERT INTO accounts VALUES (1,100),(2,20);\nINSERT INTO request VALUES (1,2,30.00,false);\nUPDATE request SET amount=0.001;",
+      "sql": "DO $transfer$\nDECLARE r record; locked_count int;\nBEGIN\n  SELECT * INTO STRICT r FROM request;\n  IF r.amount IS NULL OR r.amount::text IN ('NaN','Infinity','-Infinity')\n     OR r.amount<=0 OR r.amount<>round(r.amount,2)\n     OR r.source_id IS NULL OR r.target_id IS NULL OR r.source_id=r.target_id THEN\n    RAISE EXCEPTION 'Invalid transfer';\n  END IF;\n  PERFORM id FROM accounts\n  WHERE id IN (r.source_id,r.target_id) ORDER BY id FOR UPDATE;\n  GET DIAGNOSTICS locked_count=ROW_COUNT;\n  IF locked_count<>2 THEN RAISE EXCEPTION 'Both accounts must exist'; END IF;\n  UPDATE accounts SET balance=balance-r.amount\n  WHERE id=r.source_id AND balance>=r.amount;\n  IF NOT FOUND THEN RAISE EXCEPTION 'Insufficient balance'; END IF;\n  IF r.fail_after_debit THEN RAISE EXCEPTION 'Injected failure after debit'; END IF;\n  UPDATE accounts SET balance=balance+r.amount WHERE id=r.target_id;\nEND\n$transfer$;\nSELECT id,balance FROM accounts ORDER BY id;",
+      "columns": [
+        "id",
+        "balance"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "expectedSqlState": "P0001",
+      "afterSql": "SELECT id,balance FROM accounts ORDER BY id;",
+      "afterExpected": [
+        [
+          "1",
+          "100.00"
+        ],
+        [
+          "2",
+          "20.00"
+        ]
+      ]
+    },
+    {
+      "id": "a22-insufficient",
+      "role": "edge",
+      "title": "Reject a transfer above the source balance",
+      "explanation": "Assumed, synthetic data. The debit guard fails; the credit never executes.",
+      "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance numeric(12,2) NOT NULL CHECK(balance>=0));\nCREATE TEMP TABLE request(source_id int,target_id int,amount numeric,fail_after_debit boolean NOT NULL);\nINSERT INTO accounts VALUES (1,100),(2,20);\nINSERT INTO request VALUES (1,2,30.00,false);\nUPDATE request SET amount=101;",
+      "sql": "DO $transfer$\nDECLARE r record; locked_count int;\nBEGIN\n  SELECT * INTO STRICT r FROM request;\n  IF r.amount IS NULL OR r.amount::text IN ('NaN','Infinity','-Infinity')\n     OR r.amount<=0 OR r.amount<>round(r.amount,2)\n     OR r.source_id IS NULL OR r.target_id IS NULL OR r.source_id=r.target_id THEN\n    RAISE EXCEPTION 'Invalid transfer';\n  END IF;\n  PERFORM id FROM accounts\n  WHERE id IN (r.source_id,r.target_id) ORDER BY id FOR UPDATE;\n  GET DIAGNOSTICS locked_count=ROW_COUNT;\n  IF locked_count<>2 THEN RAISE EXCEPTION 'Both accounts must exist'; END IF;\n  UPDATE accounts SET balance=balance-r.amount\n  WHERE id=r.source_id AND balance>=r.amount;\n  IF NOT FOUND THEN RAISE EXCEPTION 'Insufficient balance'; END IF;\n  IF r.fail_after_debit THEN RAISE EXCEPTION 'Injected failure after debit'; END IF;\n  UPDATE accounts SET balance=balance+r.amount WHERE id=r.target_id;\nEND\n$transfer$;\nSELECT id,balance FROM accounts ORDER BY id;",
+      "columns": [
+        "id",
+        "balance"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "expectedSqlState": "P0001",
+      "afterSql": "SELECT id,balance FROM accounts ORDER BY id;",
+      "afterExpected": [
+        [
+          "1",
+          "100.00"
+        ],
+        [
+          "2",
+          "20.00"
+        ]
+      ]
+    },
+    {
+      "id": "a22-wrong",
+      "role": "wrong",
+      "title": "Wrong: ignore a missing target",
+      "explanation": "Assumed, synthetic data. Two updates can finish without an SQL error even when the credit affects zero rows. Total money falls from 120 to 90.",
+      "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance numeric(12,2) NOT NULL CHECK(balance>=0));\nCREATE TEMP TABLE request(source_id int,target_id int,amount numeric,fail_after_debit boolean NOT NULL);\nINSERT INTO accounts VALUES (1,100),(2,20);\nINSERT INTO request VALUES (1,2,30.00,false);",
+      "sql": "UPDATE accounts SET balance=balance-30 WHERE id=1;\nUPDATE accounts SET balance=balance+30 WHERE id=9;\nSELECT id,balance FROM accounts ORDER BY id;",
+      "columns": [
+        "id",
+        "balance"
+      ],
+      "expected": [
+        [
+          "1",
+          "70.00"
+        ],
+        [
+          "2",
+          "20.00"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a22-changed",
+      "role": "changed",
+      "title": "Transfer the entire remaining balance",
+      "explanation": "Assumed, synthetic data. The rule allows an exact balance transfer. The total remains 120.",
+      "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance numeric(12,2) NOT NULL CHECK(balance>=0));\nCREATE TEMP TABLE request(source_id int,target_id int,amount numeric,fail_after_debit boolean NOT NULL);\nINSERT INTO accounts VALUES (1,100),(2,20);\nINSERT INTO request VALUES (1,2,30.00,false);\nUPDATE request SET amount=100;",
+      "sql": "DO $transfer$\nDECLARE r record; locked_count int;\nBEGIN\n  SELECT * INTO STRICT r FROM request;\n  IF r.amount IS NULL OR r.amount::text IN ('NaN','Infinity','-Infinity')\n     OR r.amount<=0 OR r.amount<>round(r.amount,2)\n     OR r.source_id IS NULL OR r.target_id IS NULL OR r.source_id=r.target_id THEN\n    RAISE EXCEPTION 'Invalid transfer';\n  END IF;\n  PERFORM id FROM accounts\n  WHERE id IN (r.source_id,r.target_id) ORDER BY id FOR UPDATE;\n  GET DIAGNOSTICS locked_count=ROW_COUNT;\n  IF locked_count<>2 THEN RAISE EXCEPTION 'Both accounts must exist'; END IF;\n  UPDATE accounts SET balance=balance-r.amount\n  WHERE id=r.source_id AND balance>=r.amount;\n  IF NOT FOUND THEN RAISE EXCEPTION 'Insufficient balance'; END IF;\n  IF r.fail_after_debit THEN RAISE EXCEPTION 'Injected failure after debit'; END IF;\n  UPDATE accounts SET balance=balance+r.amount WHERE id=r.target_id;\nEND\n$transfer$;\nSELECT id,balance FROM accounts ORDER BY id;",
+      "columns": [
+        "id",
+        "balance"
+      ],
+      "expected": [
+        [
+          "1",
+          "0.00"
+        ],
+        [
+          "2",
+          "120.00"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a22-alternative",
+      "role": "alternative",
+      "title": "Preview then roll the complete transfer back",
+      "explanation": "Assumed, synthetic data. An explicit transaction can roll back the complete statement. The preview is not a payment execution.",
+      "setup": "CREATE TEMP TABLE accounts(id int PRIMARY KEY,balance numeric(12,2) NOT NULL CHECK(balance>=0));\nCREATE TEMP TABLE request(source_id int,target_id int,amount numeric,fail_after_debit boolean NOT NULL);\nINSERT INTO accounts VALUES (1,100),(2,20);\nINSERT INTO request VALUES (1,2,30.00,false);",
+      "sql": "BEGIN;\nDO $transfer$\nDECLARE r record; locked_count int;\nBEGIN\n  SELECT * INTO STRICT r FROM request;\n  IF r.amount IS NULL OR r.amount::text IN ('NaN','Infinity','-Infinity')\n     OR r.amount<=0 OR r.amount<>round(r.amount,2)\n     OR r.source_id IS NULL OR r.target_id IS NULL OR r.source_id=r.target_id THEN\n    RAISE EXCEPTION 'Invalid transfer';\n  END IF;\n  PERFORM id FROM accounts\n  WHERE id IN (r.source_id,r.target_id) ORDER BY id FOR UPDATE;\n  GET DIAGNOSTICS locked_count=ROW_COUNT;\n  IF locked_count<>2 THEN RAISE EXCEPTION 'Both accounts must exist'; END IF;\n  UPDATE accounts SET balance=balance-r.amount\n  WHERE id=r.source_id AND balance>=r.amount;\n  IF NOT FOUND THEN RAISE EXCEPTION 'Insufficient balance'; END IF;\n  IF r.fail_after_debit THEN RAISE EXCEPTION 'Injected failure after debit'; END IF;\n  UPDATE accounts SET balance=balance+r.amount WHERE id=r.target_id;\nEND\n$transfer$;\nSELECT id,balance FROM accounts ORDER BY id;\nROLLBACK;\nSELECT id,balance FROM accounts ORDER BY id;",
+      "columns": [
+        "id",
+        "balance"
+      ],
+      "expected": [
+        [
+          "1",
+          "100.00"
+        ],
+        [
+          "2",
+          "20.00"
+        ]
+      ],
+      "compare": "ordered"
+    }
+  ]
+}

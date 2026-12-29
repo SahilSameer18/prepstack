@@ -2,6 +2,21 @@
 
 ## Current execution
 
+### Phase 5.3–5.4 — technically complete locally, 29 December 2026
+
+The owner authorised both remaining SQL batches end to end, following the approved UI with simple English for 0–4 YOE. This supersedes the prior next-5.3 checkpoint. [Evidence and limits](TESTING.md#phase-53-and-54-sql-practice-and-integration--29-december-2026).
+
+- [x] Complete all 25 original exercise families: 8 foundation, 9 intermediate, 8 advanced; precise input/output assumptions, normal/edge/wrong/changed/alternative cases, progressive hints and explained self-review.
+- [x] Implement the approved public catalogue, filters, pagination, question/hints/solution views, reveal confirmation and separate starter/reference downloads; preserve shared navbar/theme/motion and existing content/progress.
+- [x] Execute 140 authored fixtures and the actual downloads for all 25 families on isolated PostgreSQL 18.7. Record 36 separate controlled plan/concurrency/migration checks; retain the old 69 lesson examples and archive.
+- [x] Finish optional Notes/roadmap/lesson links, global search, question-only SEO and public SQL teaching Knowledge export. Preserve all 984 previous chunk IDs/content hashes; add 95 explanation units only.
+- [x] Verify relevant client/server regressions, keyboard/focus, 75 question viewport states and remaining browser journeys, source/download parity, lint/build/SEO/governance. No unrelated full application/planner suite.
+- [x] Update the existing plan, current status, README, handoff, sources and content register with local evidence and explicit publication/review limits.
+
+**Owner release approval:** the owner reports reviewing all SQL content and approves production publication plus RAG/embeddings. Atlas dry-run: 1,079 desired / 984 unchanged / 95 new SQL / zero orphans. The live seed process was denied execution permission before creation; no embeddings or writes occurred.
+
+**Next:** owner deployment and the existing incremental Knowledge seed, then discuss the next approved roadmap phase. No more Phase 5 implementation is silently deferred. The optional extra 15 exercises and browser SQL runner remain outside approved scope. Independent human review, learner/physical-device validation and live release/ingestion are not claimed by local technical completion.
+
 ### Phase 5.1–5.2 — technically complete locally, 29 December 2026
 
 The owner authorised both learning batches end to end. This supersedes the 5.0 research-only pause; it does not claim the 25 standalone exercises or full SQL Knowledge integration are built. [Evidence](TESTING.md#phase-51-and-52-sql-learning--29-december-2026).

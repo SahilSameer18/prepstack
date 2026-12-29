@@ -1,4 +1,5 @@
 import { modules as sqlModules } from './sql/modules.js';
+import sqlPracticeCatalog from './sql/practiceCatalog.json' with { type: 'json' };
 import lldCatalog from './lld/catalog.json' with { type: 'json' };
 import roadmapCatalog from "./roadmapDirectory.json" with { type: 'json' };
 
@@ -49,6 +50,8 @@ export const DESTINATIONS = [
   ...lldCatalog.cases.filter(item => item.status === 'available').map(item => ({ label: `LLD: ${item.title}`, to: `/lld/cases/${item.slug}` })),
   ...lldCatalog.assignments.filter(item => item.status === 'available').map(item => ({ label: `LLD practice: ${item.title}`, to: `/lld/practice/${item.slug}` })),
   ...sqlModules.map(item => ({ label: `SQL: ${item.title}`, to: `/sql/learn/${item.slug}`, aliases: item.slug.replaceAll("-", " ") })),
+  { label: 'SQL practice', to: '/sql/practice', aliases: 'queries exercises PostgreSQL' },
+  ...sqlPracticeCatalog.map(item => ({ label: `SQL exercise: ${item.title}`, to: `/sql/practice/${item.slug}`, aliases: item.skills.join(' ') })),
   { label: "Dashboard", to: "/dashboard" },
   { label: "Profile", to: "/profile" },
   { label: "Privacy policy", to: "/privacy" },

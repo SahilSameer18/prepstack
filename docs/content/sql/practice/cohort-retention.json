@@ -1,0 +1,544 @@
+{
+  "exercise": {
+    "id": "sql-practice-I14",
+    "code": "I14",
+    "slug": "cohort-retention",
+    "order": 14,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Cohort retention",
+    "summary": "For each UTC signup day, report the share of users active on the next UTC calendar day.",
+    "task": "For each UTC signup day, report the share of users active on the next UTC calendar day.",
+    "requirements": [
+      "A cohort is the group sharing the same signup date in UTC.",
+      "Each user counts once, however many qualifying activity events they have.",
+      "Return one row per nonempty signup cohort; order by cohort_day."
+    ],
+    "assumptions": [
+      "All inputs are synthetic assumptions.",
+      "users: id integer primary key; signed_up_at timestamptz NOT NULL.",
+      "activity: id integer primary key; user_id integer NOT NULL foreign key; occurred_at timestamptz NOT NULL.",
+      "The fixture is observed through 4 July UTC, after all target days; no incomplete observation window is included."
+    ],
+    "modules": [
+      "dates-timezones",
+      "query-patterns"
+    ],
+    "skills": [
+      "Cohorts",
+      "Calendar days",
+      "Entity deduplication"
+    ],
+    "outputRule": "Return one row per nonempty signup cohort; order by cohort_day. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "i14-base",
+    "caseIds": [
+      "i14-base",
+      "i14-edge",
+      "i14-wrong",
+      "i14-changed",
+      "i14-alternative",
+      "i14-midnight-boundaries"
+    ],
+    "hints": [
+      {
+        "title": "Define one output row",
+        "body": "A cohort is the group sharing the same signup date in UTC."
+      },
+      {
+        "title": "Choose the operation",
+        "body": "EXISTS produces one retained flag per user."
+      },
+      {
+        "title": "Test a boundary",
+        "body": "A cohort remains visible with zero retained users when there is no activity."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "EXISTS produces one retained flag per user.",
+        "Calendar day one can begin minutes after signup; it differs from an elapsed 24-hour delay.",
+        "Group user flags by the explicit UTC signup date."
+      ],
+      "alternativeCaseId": "i14-alternative",
+      "alternativeExplanation": "COUNT DISTINCT on user IDs repairs the left-join row multiplication; do not count distinct timestamps or names.",
+      "edgeChecks": [
+        "A cohort remains visible with zero retained users when there is no activity.",
+        "Raw joined rows count user 1 twice, inflating both the cohort size and retained count.",
+        "The exact start of the next UTC day qualifies; the exact start of the following day does not."
+      ],
+      "followups": [
+        {
+          "question": "What if a cohort has not reached its target day?",
+          "answer": "Its retention is incomplete. Exclude it with a stated cutoff or label it incomplete; do not treat future target days as failed retention."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Keep UTC signup-date cohorts, but count activity from 24 elapsed hours after each signup up to, but excluding, 48 elapsed hours after signup.",
+      "caseId": "i14-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 functions-datetime",
+        "url": "https://www.postgresql.org/docs/18/functions-datetime.html"
+      },
+      {
+        "label": "PostgreSQL 18 functions-subquery",
+        "url": "https://www.postgresql.org/docs/18/functions-subquery.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "i14-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. Reference result.",
+      "setup": "CREATE TEMP TABLE users (id integer PRIMARY KEY, signed_up_at timestamptz NOT NULL);\nINSERT INTO users VALUES\n('1','2026-07-01 23:50:00+00'),\n('2','2026-07-01 12:00:00+00'),\n('3','2026-07-02 10:00:00+00');\nCREATE TEMP TABLE activity (id integer PRIMARY KEY, user_id integer NOT NULL REFERENCES users(id), occurred_at timestamptz NOT NULL);\nINSERT INTO activity VALUES\n('1','1','2026-07-02 00:10:00+00'),\n('2','1','2026-07-02 00:20:00+00'),\n('3','2','2026-07-03 11:00:00+00'),\n('4','3','2026-07-03 01:00:00+00');",
+      "sql": "WITH flags AS (\n    SELECT u.id, (u.signed_up_at AT TIME ZONE 'UTC')::date AS cohort_day,\n           EXISTS (\n               SELECT 1 FROM activity a\n               WHERE a.user_id = u.id\n                 AND (a.occurred_at AT TIME ZONE 'UTC')::date\n                     = (u.signed_up_at AT TIME ZONE 'UTC')::date + 1\n           ) AS retained\n    FROM users u\n)\nSELECT cohort_day, COUNT(*) AS cohort_size,\n       COUNT(*) FILTER (WHERE retained) AS retained_users,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE retained) / COUNT(*), 2) AS retention_percent\nFROM flags\nGROUP BY cohort_day\nORDER BY cohort_day;",
+      "columns": [
+        "cohort_day",
+        "cohort_size",
+        "retained_users",
+        "retention_percent"
+      ],
+      "expected": [
+        [
+          "2026-07-01",
+          "2",
+          "1",
+          "50.00"
+        ],
+        [
+          "2026-07-02",
+          "1",
+          "1",
+          "100.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "users",
+          "columns": [
+            "id",
+            "signed_up_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "2026-07-01 23:50:00+00"
+            ],
+            [
+              "2",
+              "2026-07-01 12:00:00+00"
+            ],
+            [
+              "3",
+              "2026-07-02 10:00:00+00"
+            ]
+          ]
+        },
+        {
+          "title": "activity",
+          "columns": [
+            "id",
+            "user_id",
+            "occurred_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2026-07-02 00:10:00+00"
+            ],
+            [
+              "2",
+              "1",
+              "2026-07-02 00:20:00+00"
+            ],
+            [
+              "3",
+              "2",
+              "2026-07-03 11:00:00+00"
+            ],
+            [
+              "4",
+              "3",
+              "2026-07-03 01:00:00+00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i14-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. A cohort remains visible with zero retained users when there is no activity.",
+      "setup": "CREATE TEMP TABLE users (id integer PRIMARY KEY, signed_up_at timestamptz NOT NULL);\nINSERT INTO users VALUES\n('1','2026-07-01 23:50:00+00'),\n('2','2026-07-01 12:00:00+00'),\n('3','2026-07-02 10:00:00+00');\nCREATE TEMP TABLE activity (id integer PRIMARY KEY, user_id integer NOT NULL REFERENCES users(id), occurred_at timestamptz NOT NULL);",
+      "sql": "WITH flags AS (\n    SELECT u.id, (u.signed_up_at AT TIME ZONE 'UTC')::date AS cohort_day,\n           EXISTS (\n               SELECT 1 FROM activity a\n               WHERE a.user_id = u.id\n                 AND (a.occurred_at AT TIME ZONE 'UTC')::date\n                     = (u.signed_up_at AT TIME ZONE 'UTC')::date + 1\n           ) AS retained\n    FROM users u\n)\nSELECT cohort_day, COUNT(*) AS cohort_size,\n       COUNT(*) FILTER (WHERE retained) AS retained_users,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE retained) / COUNT(*), 2) AS retention_percent\nFROM flags\nGROUP BY cohort_day\nORDER BY cohort_day;",
+      "columns": [
+        "cohort_day",
+        "cohort_size",
+        "retained_users",
+        "retention_percent"
+      ],
+      "expected": [
+        [
+          "2026-07-01",
+          "2",
+          "0",
+          "0.00"
+        ],
+        [
+          "2026-07-02",
+          "1",
+          "0",
+          "0.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "users",
+          "columns": [
+            "id",
+            "signed_up_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "2026-07-01 23:50:00+00"
+            ],
+            [
+              "2",
+              "2026-07-01 12:00:00+00"
+            ],
+            [
+              "3",
+              "2026-07-02 10:00:00+00"
+            ]
+          ]
+        },
+        {
+          "title": "activity",
+          "columns": [
+            "id",
+            "user_id",
+            "occurred_at"
+          ],
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "i14-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. Raw joined rows count user 1 twice, inflating both the cohort size and retained count.",
+      "setup": "CREATE TEMP TABLE users (id integer PRIMARY KEY, signed_up_at timestamptz NOT NULL);\nINSERT INTO users VALUES\n('1','2026-07-01 23:50:00+00'),\n('2','2026-07-01 12:00:00+00'),\n('3','2026-07-02 10:00:00+00');\nCREATE TEMP TABLE activity (id integer PRIMARY KEY, user_id integer NOT NULL REFERENCES users(id), occurred_at timestamptz NOT NULL);\nINSERT INTO activity VALUES\n('1','1','2026-07-02 00:10:00+00'),\n('2','1','2026-07-02 00:20:00+00'),\n('3','2','2026-07-03 11:00:00+00'),\n('4','3','2026-07-03 01:00:00+00');",
+      "sql": "SELECT (u.signed_up_at AT TIME ZONE 'UTC')::date AS cohort_day,\n       COUNT(*) AS cohort_size, COUNT(a.id) AS retained_users,\n       ROUND(100.0 * COUNT(a.id) / COUNT(*), 2) AS retention_percent\nFROM users u\nLEFT JOIN activity a ON a.user_id = u.id\n  AND (a.occurred_at AT TIME ZONE 'UTC')::date = (u.signed_up_at AT TIME ZONE 'UTC')::date + 1\nGROUP BY 1\nORDER BY 1;",
+      "columns": [
+        "cohort_day",
+        "cohort_size",
+        "retained_users",
+        "retention_percent"
+      ],
+      "expected": [
+        [
+          "2026-07-01",
+          "3",
+          "2",
+          "66.67"
+        ],
+        [
+          "2026-07-02",
+          "1",
+          "1",
+          "100.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "users",
+          "columns": [
+            "id",
+            "signed_up_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "2026-07-01 23:50:00+00"
+            ],
+            [
+              "2",
+              "2026-07-01 12:00:00+00"
+            ],
+            [
+              "3",
+              "2026-07-02 10:00:00+00"
+            ]
+          ]
+        },
+        {
+          "title": "activity",
+          "columns": [
+            "id",
+            "user_id",
+            "occurred_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2026-07-02 00:10:00+00"
+            ],
+            [
+              "2",
+              "1",
+              "2026-07-02 00:20:00+00"
+            ],
+            [
+              "3",
+              "2",
+              "2026-07-03 11:00:00+00"
+            ],
+            [
+              "4",
+              "3",
+              "2026-07-03 01:00:00+00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i14-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Keep UTC signup-date cohorts, but count activity from 24 elapsed hours after each signup up to, but excluding, 48 elapsed hours after signup.",
+      "setup": "CREATE TEMP TABLE users (id integer PRIMARY KEY, signed_up_at timestamptz NOT NULL);\nINSERT INTO users VALUES\n('1','2026-07-01 23:50:00+00'),\n('2','2026-07-01 12:00:00+00'),\n('3','2026-07-02 10:00:00+00');\nCREATE TEMP TABLE activity (id integer PRIMARY KEY, user_id integer NOT NULL REFERENCES users(id), occurred_at timestamptz NOT NULL);\nINSERT INTO activity VALUES\n('1','1','2026-07-02 00:10:00+00'),\n('2','1','2026-07-02 00:20:00+00'),\n('3','2','2026-07-03 11:00:00+00'),\n('4','3','2026-07-03 01:00:00+00');",
+      "sql": "WITH flags AS (\n    SELECT u.id, (u.signed_up_at AT TIME ZONE 'UTC')::date AS cohort_day,\n           EXISTS (\n               SELECT 1 FROM activity a\n               WHERE a.user_id = u.id\n                 AND a.occurred_at >= u.signed_up_at + INTERVAL '24 hours'\n                 AND a.occurred_at < u.signed_up_at + INTERVAL '48 hours'\n           ) AS retained\n    FROM users u\n)\nSELECT cohort_day, COUNT(*) AS cohort_size,\n       COUNT(*) FILTER (WHERE retained) AS retained_users,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE retained) / COUNT(*), 2) AS retention_percent\nFROM flags\nGROUP BY cohort_day\nORDER BY cohort_day;",
+      "columns": [
+        "cohort_day",
+        "cohort_size",
+        "retained_users",
+        "retention_percent"
+      ],
+      "expected": [
+        [
+          "2026-07-01",
+          "2",
+          "1",
+          "50.00"
+        ],
+        [
+          "2026-07-02",
+          "1",
+          "0",
+          "0.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "users",
+          "columns": [
+            "id",
+            "signed_up_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "2026-07-01 23:50:00+00"
+            ],
+            [
+              "2",
+              "2026-07-01 12:00:00+00"
+            ],
+            [
+              "3",
+              "2026-07-02 10:00:00+00"
+            ]
+          ]
+        },
+        {
+          "title": "activity",
+          "columns": [
+            "id",
+            "user_id",
+            "occurred_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2026-07-02 00:10:00+00"
+            ],
+            [
+              "2",
+              "1",
+              "2026-07-02 00:20:00+00"
+            ],
+            [
+              "3",
+              "2",
+              "2026-07-03 11:00:00+00"
+            ],
+            [
+              "4",
+              "3",
+              "2026-07-03 01:00:00+00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i14-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. COUNT DISTINCT on user IDs repairs the left-join row multiplication; do not count distinct timestamps or names.",
+      "setup": "CREATE TEMP TABLE users (id integer PRIMARY KEY, signed_up_at timestamptz NOT NULL);\nINSERT INTO users VALUES\n('1','2026-07-01 23:50:00+00'),\n('2','2026-07-01 12:00:00+00'),\n('3','2026-07-02 10:00:00+00');\nCREATE TEMP TABLE activity (id integer PRIMARY KEY, user_id integer NOT NULL REFERENCES users(id), occurred_at timestamptz NOT NULL);\nINSERT INTO activity VALUES\n('1','1','2026-07-02 00:10:00+00'),\n('2','1','2026-07-02 00:20:00+00'),\n('3','2','2026-07-03 11:00:00+00'),\n('4','3','2026-07-03 01:00:00+00');",
+      "sql": "SELECT (u.signed_up_at AT TIME ZONE 'UTC')::date AS cohort_day,\n       COUNT(DISTINCT u.id) AS cohort_size, COUNT(DISTINCT a.user_id) AS retained_users,\n       ROUND(100.0 * COUNT(DISTINCT a.user_id) / COUNT(DISTINCT u.id), 2) AS retention_percent\nFROM users u\nLEFT JOIN activity a ON a.user_id = u.id\n  AND (a.occurred_at AT TIME ZONE 'UTC')::date = (u.signed_up_at AT TIME ZONE 'UTC')::date + 1\nGROUP BY 1\nORDER BY 1;",
+      "columns": [
+        "cohort_day",
+        "cohort_size",
+        "retained_users",
+        "retention_percent"
+      ],
+      "expected": [
+        [
+          "2026-07-01",
+          "2",
+          "1",
+          "50.00"
+        ],
+        [
+          "2026-07-02",
+          "1",
+          "1",
+          "100.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "users",
+          "columns": [
+            "id",
+            "signed_up_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "2026-07-01 23:50:00+00"
+            ],
+            [
+              "2",
+              "2026-07-01 12:00:00+00"
+            ],
+            [
+              "3",
+              "2026-07-02 10:00:00+00"
+            ]
+          ]
+        },
+        {
+          "title": "activity",
+          "columns": [
+            "id",
+            "user_id",
+            "occurred_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2026-07-02 00:10:00+00"
+            ],
+            [
+              "2",
+              "1",
+              "2026-07-02 00:20:00+00"
+            ],
+            [
+              "3",
+              "2",
+              "2026-07-03 11:00:00+00"
+            ],
+            [
+              "4",
+              "3",
+              "2026-07-03 01:00:00+00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i14-midnight-boundaries",
+      "role": "edge",
+      "title": "Exact UTC day boundaries",
+      "explanation": "Assumed synthetic data. The exact start of the next UTC day qualifies; the exact start of the following day does not.",
+      "setup": "CREATE TEMP TABLE users (id integer PRIMARY KEY, signed_up_at timestamptz NOT NULL);\nCREATE TEMP TABLE activity (id integer PRIMARY KEY, user_id integer NOT NULL REFERENCES users(id), occurred_at timestamptz NOT NULL);\nINSERT INTO users VALUES (1,'2026-07-01 12:00:00+00'),(2,'2026-07-01 12:00:00+00');\nINSERT INTO activity VALUES (1,1,'2026-07-02 00:00:00+00'),(2,2,'2026-07-03 00:00:00+00');",
+      "sql": "WITH flags AS (\n    SELECT u.id, (u.signed_up_at AT TIME ZONE 'UTC')::date AS cohort_day,\n           EXISTS (\n               SELECT 1 FROM activity a\n               WHERE a.user_id = u.id\n                 AND (a.occurred_at AT TIME ZONE 'UTC')::date\n                     = (u.signed_up_at AT TIME ZONE 'UTC')::date + 1\n           ) AS retained\n    FROM users u\n)\nSELECT cohort_day, COUNT(*) AS cohort_size,\n       COUNT(*) FILTER (WHERE retained) AS retained_users,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE retained) / COUNT(*), 2) AS retention_percent\nFROM flags\nGROUP BY cohort_day\nORDER BY cohort_day;",
+      "columns": [
+        "cohort_day",
+        "cohort_size",
+        "retained_users",
+        "retention_percent"
+      ],
+      "expected": [
+        [
+          "2026-07-01",
+          "2",
+          "1",
+          "50.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "users",
+          "columns": [
+            "id",
+            "signed_up_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "2026-07-01 12:00:00+00"
+            ],
+            [
+              "2",
+              "2026-07-01 12:00:00+00"
+            ]
+          ]
+        },
+        {
+          "title": "activity",
+          "columns": [
+            "id",
+            "user_id",
+            "occurred_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2026-07-02 00:00:00+00"
+            ],
+            [
+              "2",
+              "2",
+              "2026-07-03 00:00:00+00"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

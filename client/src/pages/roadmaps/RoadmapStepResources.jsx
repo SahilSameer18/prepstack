@@ -29,6 +29,13 @@ export default function RoadmapStepResources({ step, isDsa }) {
         </div>
       )}
       {isDsa && <ThinkingLinks step={step.id} />}
+      {step.practice?.some(entry => entry.kind === 'notes' && entry.target === 'dbms:dbms-sql') && (
+        <div>
+          <h3 className="text-base font-semibold text-fg">Try SQL with real tables</h3>
+          <p className="mt-2 text-sm text-fg-3">Work through queries and practise on PostgreSQL. Your roadmap progress and study schedule stay the same.</p>
+          <Link to="/sql" className="inline-flex min-h-11 items-center gap-2 text-sm text-brand">Open SQL learning and practice <ArrowRight aria-hidden="true" /></Link>
+        </div>
+      )}
       {step.practice?.some(entry => entry.kind === 'notes' && entry.target.startsWith('oops:')) && (
         <div>
           <h3 className="text-base font-semibold text-fg">Try object design (optional)</h3>

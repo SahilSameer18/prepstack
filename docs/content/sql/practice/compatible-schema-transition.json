@@ -1,0 +1,382 @@
+{
+  "exercise": {
+    "id": "sql-practice-A25",
+    "code": "A25",
+    "slug": "compatible-schema-transition",
+    "order": 25,
+    "version": 1,
+    "level": "Advanced",
+    "title": "A compatible schema transition",
+    "summary": "Change a column through an overlap period with bounded retries.",
+    "task": "Move profiles.label to display_name while old readers and writers still use label. Add the column first, backfill one ID-bounded batch, and keep both reader forms working.",
+    "requirements": [
+      "Keep label while any old client uses it. New writers must keep label and display_name in sync during overlap.",
+      "Use a fallback reader and restartable bounded backfill. Do not enforce the new non-null rule until old writers have retired and backfill is complete.",
+      "Demonstrate lock_timeout, rollback and retry after an owned blocker ends using the dedicated two-session check."
+    ],
+    "assumptions": [
+      "Synthetic profiles has integer primary key id and non-null text label. The new display_name is nullable text during overlap.",
+      "This reference illustrates a controlled local transition, not a full rolling-deployment framework or zero-wait guarantee. New and old clients are simulated SQL statements.",
+      "During overlap label remains the authoritative value. New writers update both values in the same statement/transaction; old writers update label only. The fallback handles missing new values, but deployments must prevent stale new values after old writers change an already backfilled row: keep new readers on label until old writers retire, or coordinate a dual-write bridge before enabling those readers.",
+      "The fixture reader comparison covers static names and old inserts. Do not use COALESCE alone as a general solution for concurrent old updates.",
+      "Owned two-session lock/retry evidence is in docs/content/checks/sql-practice-concurrency.py; each ordinary fixture uses a fresh connection and temporary tables."
+    ],
+    "modules": [
+      "safe-data-changes",
+      "query-plans-indexes",
+      "transactions",
+      "safe-schema-changes"
+    ],
+    "skills": [
+      "Compatible migrations",
+      "Backfill",
+      "Lock retry"
+    ],
+    "outputRule": "During expansion return id, old_reader, new_reader in ID order. Base after-state proves one row remains unbackfilled. Only the changed task removes label and returns id, display_name.",
+    "baseCaseId": "a25-base",
+    "caseIds": [
+      "a25-base",
+      "a25-edge",
+      "a25-retry",
+      "a25-validation",
+      "a25-wrong",
+      "a25-changed",
+      "a25-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Read the grain",
+        "body": "A schema change affects running readers and writers, not only stored rows."
+      },
+      {
+        "title": "Choose the tool",
+        "body": "Expand with a nullable column, keep compatibility, then backfill bounded ranges with a null guard."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "NOT VALID still checks new writes. A lock timeout needs rollback before retrying a failed explicit transaction."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "Adding a nullable column preserves the old schema contract while a bounded backfill begins.",
+        "For real old-update overlap, coordinate a bridge or delay new-reader cutover: COALESCE cannot detect a non-null but stale display_name.",
+        "After old writers retire, finish/verify the backfill, add and validate a constraint, then retire old readers before dropping label.",
+        "SET LOCAL lock_timeout bounds a DDL lock wait inside a transaction. A timeout aborts that transaction; roll back and retry the whole migration step after the blocker ends."
+      ],
+      "alternativeCaseId": "a25-alternative",
+      "alternativeExplanation": "PostgreSQL transactional DDL lets an unreleased additive change be rolled back. Application rollback after a release needs an explicit compatibility decision; do not drop data still required by a client.",
+      "edgeChecks": [
+        "Old inserts remain readable during expansion.",
+        "Restarted null-only backfill preserves existing completed values.",
+        "Validation fails with unfilled rows.",
+        "An early rename breaks old readers."
+      ],
+      "followups": [
+        {
+          "question": "Can NOT VALID be used with every constraint?",
+          "answer": "No. This exercise uses a CHECK constraint. Check the supported constraint forms in ALTER TABLE; do not assume UNIQUE or every constraint accepts this option."
+        },
+        {
+          "question": "Is lock_timeout enough to make a migration safe?",
+          "answer": "No. It bounds lock waiting, not total work or load. Bound backfill size and statement duration, monitor impact, and retry only after rollback with a limited policy."
+        },
+        {
+          "question": "How do you handle old writers changing existing names?",
+          "answer": "During overlap, keep reading the authoritative label or deploy a tested bridge that maintains both columns for every writer. A one-off backfill plus COALESCE can return stale names."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Assume every old reader and writer has retired. Finish backfill, validate display_name, enforce non-null, and remove label.",
+      "caseId": "a25-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 ALTER TABLE",
+        "url": "https://www.postgresql.org/docs/18/sql-altertable.html"
+      },
+      {
+        "label": "PostgreSQL 18 modifying tables",
+        "url": "https://www.postgresql.org/docs/18/ddl-alter.html"
+      },
+      {
+        "label": "PostgreSQL 18 lock timeout",
+        "url": "https://www.postgresql.org/docs/18/runtime-config-client.html#GUC-LOCK-TIMEOUT"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "a25-base",
+      "role": "base",
+      "title": "Expand first and keep both readers working",
+      "explanation": "Assumed, synthetic data. A nullable new column lets old writers continue. The new reader falls back to label while backfill is incomplete.",
+      "setup": "CREATE TEMP TABLE profiles(id int PRIMARY KEY,label text NOT NULL);\nINSERT INTO profiles VALUES (1,'Ada'),(2,'Lin');",
+      "sql": "ALTER TABLE profiles ADD COLUMN display_name text;\nUPDATE profiles SET display_name=label WHERE display_name IS NULL AND id<=1;\nSELECT id,label AS old_reader,\n       COALESCE(display_name,label) AS new_reader\nFROM profiles ORDER BY id;",
+      "columns": [
+        "id",
+        "old_reader",
+        "new_reader"
+      ],
+      "expected": [
+        [
+          "1",
+          "Ada",
+          "Ada"
+        ],
+        [
+          "2",
+          "Lin",
+          "Lin"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "profiles",
+          "columns": [
+            "id",
+            "label"
+          ],
+          "rows": [
+            [
+              "1",
+              "Ada"
+            ],
+            [
+              "2",
+              "Lin"
+            ]
+          ]
+        }
+      ],
+      "afterSql": "SELECT id,label,display_name FROM profiles ORDER BY id;",
+      "afterExpected": [
+        [
+          "1",
+          "Ada",
+          "Ada"
+        ],
+        [
+          "2",
+          "Lin",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "a25-edge",
+      "role": "edge",
+      "title": "An old writer inserts during the transition",
+      "explanation": "Assumed, synthetic data. Old inserts omit display_name. The fallback reader still works; do not add a rejecting constraint while old writers remain.",
+      "setup": "CREATE TEMP TABLE profiles(id int PRIMARY KEY,label text NOT NULL);\nINSERT INTO profiles VALUES (1,'Ada'),(2,'Lin');",
+      "sql": "ALTER TABLE profiles ADD COLUMN display_name text;\nUPDATE profiles SET display_name=label WHERE display_name IS NULL AND id<=1;\nINSERT INTO profiles(id,label) VALUES (3,'Mira');\nSELECT id,label AS old_reader,\n       COALESCE(display_name,label) AS new_reader\nFROM profiles ORDER BY id;",
+      "columns": [
+        "id",
+        "old_reader",
+        "new_reader"
+      ],
+      "expected": [
+        [
+          "1",
+          "Ada",
+          "Ada"
+        ],
+        [
+          "2",
+          "Lin",
+          "Lin"
+        ],
+        [
+          "3",
+          "Mira",
+          "Mira"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a25-retry",
+      "role": "edge",
+      "title": "Restart a bounded backfill without changing completed rows",
+      "explanation": "Assumed, synthetic data. The null guard makes this batch restartable. It does not overwrite a value already supplied by a new writer.",
+      "setup": "CREATE TEMP TABLE profiles(id int PRIMARY KEY,label text NOT NULL);\nINSERT INTO profiles VALUES (1,'Ada'),(2,'Lin');",
+      "sql": "ALTER TABLE profiles ADD COLUMN display_name text;\nUPDATE profiles SET display_name=label WHERE display_name IS NULL AND id<=1;\nUPDATE profiles SET display_name=label WHERE display_name IS NULL AND id<=1;\nSELECT id,label AS old_reader,\n       COALESCE(display_name,label) AS new_reader\nFROM profiles ORDER BY id;",
+      "columns": [
+        "id",
+        "old_reader",
+        "new_reader"
+      ],
+      "expected": [
+        [
+          "1",
+          "Ada",
+          "Ada"
+        ],
+        [
+          "2",
+          "Lin",
+          "Lin"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a25-validation",
+      "role": "edge",
+      "title": "Validation finds an unfinished backfill",
+      "explanation": "Assumed, synthetic data. NOT VALID skips checking existing rows when this CHECK is added, but validation fails while row 2 is null. New writes must satisfy the check immediately after it is added. The explicit transaction rolls back the failed migration attempt, including its partial backfill and new column; the final result shows the original rows.",
+      "setup": "CREATE TEMP TABLE profiles(id int PRIMARY KEY,label text NOT NULL);\nINSERT INTO profiles VALUES (1,'Ada'),(2,'Lin');",
+      "compare": "ordered",
+      "afterSql": "SELECT id,label FROM profiles ORDER BY id;",
+      "afterExpected": [
+        [
+          "1",
+          "Ada"
+        ],
+        [
+          "2",
+          "Lin"
+        ]
+      ],
+      "steps": [
+        {
+          "sql": "BEGIN;"
+        },
+        {
+          "sql": "ALTER TABLE profiles ADD COLUMN display_name text;"
+        },
+        {
+          "sql": "UPDATE profiles SET display_name=label WHERE display_name IS NULL AND id<=1;"
+        },
+        {
+          "sql": "ALTER TABLE profiles ADD CONSTRAINT display_required CHECK(display_name IS NOT NULL) NOT VALID;"
+        },
+        {
+          "sql": "ALTER TABLE profiles VALIDATE CONSTRAINT display_required;",
+          "expectedSqlState": "23514"
+        },
+        {
+          "sql": "ROLLBACK;"
+        },
+        {
+          "sql": "SELECT id,label FROM profiles ORDER BY id;",
+          "columns": [
+            "id",
+            "label"
+          ],
+          "expected": [
+            [
+              "1",
+              "Ada"
+            ],
+            [
+              "2",
+              "Lin"
+            ]
+          ]
+        }
+      ],
+      "displayStep": 6
+    },
+    {
+      "id": "a25-wrong",
+      "role": "wrong",
+      "title": "Wrong: rename before old readers are retired",
+      "explanation": "Assumed, synthetic data. An old reader fails with undefined column after the rename. A direct rename does not provide a compatibility window. The explicit transaction is rolled back after the expected error, restoring label for old readers. The final result shows this recovery; it does not make the early rename safe to release.",
+      "setup": "CREATE TEMP TABLE profiles(id int PRIMARY KEY,label text NOT NULL);\nINSERT INTO profiles VALUES (1,'Ada'),(2,'Lin');",
+      "compare": "ordered",
+      "afterSql": "SELECT id,label FROM profiles ORDER BY id;",
+      "afterExpected": [
+        [
+          "1",
+          "Ada"
+        ],
+        [
+          "2",
+          "Lin"
+        ]
+      ],
+      "steps": [
+        {
+          "sql": "BEGIN;"
+        },
+        {
+          "sql": "ALTER TABLE profiles RENAME COLUMN label TO display_name;"
+        },
+        {
+          "sql": "SELECT id,label FROM profiles ORDER BY id;",
+          "expectedSqlState": "42703"
+        },
+        {
+          "sql": "ROLLBACK;"
+        },
+        {
+          "sql": "SELECT id,label FROM profiles ORDER BY id;",
+          "columns": [
+            "id",
+            "label"
+          ],
+          "expected": [
+            [
+              "1",
+              "Ada"
+            ],
+            [
+              "2",
+              "Lin"
+            ]
+          ]
+        }
+      ],
+      "displayStep": 4
+    },
+    {
+      "id": "a25-changed",
+      "role": "changed",
+      "title": "Contract after all old clients have retired",
+      "explanation": "Assumed, synthetic data. Only the changed requirement authorizes retiring old readers and writers, enforcing the final rule and dropping the old column. Reconcile every difference from the authoritative label after old writers retire, including any stale non-null value.",
+      "setup": "CREATE TEMP TABLE profiles(id int PRIMARY KEY,label text NOT NULL);\nINSERT INTO profiles VALUES (1,'Ada'),(2,'Lin');",
+      "sql": "ALTER TABLE profiles ADD COLUMN display_name text;\nUPDATE profiles SET display_name=label WHERE display_name IS NULL AND id<=1;\nUPDATE profiles SET display_name=label WHERE display_name IS DISTINCT FROM label;\nALTER TABLE profiles ADD CONSTRAINT display_required CHECK(display_name IS NOT NULL) NOT VALID;\nALTER TABLE profiles VALIDATE CONSTRAINT display_required;\nALTER TABLE profiles ALTER COLUMN display_name SET NOT NULL;\nALTER TABLE profiles DROP CONSTRAINT display_required;\nALTER TABLE profiles DROP COLUMN label;\nSELECT id,display_name FROM profiles ORDER BY id;",
+      "columns": [
+        "id",
+        "display_name"
+      ],
+      "expected": [
+        [
+          "1",
+          "Ada"
+        ],
+        [
+          "2",
+          "Lin"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a25-alternative",
+      "role": "alternative",
+      "title": "Roll back an additive schema step before release",
+      "explanation": "Assumed, synthetic data. The old reader remains usable after transactional DDL rollback. After new clients depend on a column, removing it is no longer a safe application rollback.",
+      "setup": "CREATE TEMP TABLE profiles(id int PRIMARY KEY,label text NOT NULL);\nINSERT INTO profiles VALUES (1,'Ada'),(2,'Lin');",
+      "sql": "BEGIN;\nALTER TABLE profiles ADD COLUMN display_name text;\nROLLBACK;\nSELECT id,label FROM profiles ORDER BY id;",
+      "columns": [
+        "id",
+        "label"
+      ],
+      "expected": [
+        [
+          "1",
+          "Ada"
+        ],
+        [
+          "2",
+          "Lin"
+        ]
+      ],
+      "compare": "ordered"
+    }
+  ]
+}

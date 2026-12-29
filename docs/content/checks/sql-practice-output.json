@@ -1,0 +1,800 @@
+{
+  "scope": "Original practice on isolated synthetic local PostgreSQL; no independent learner/production-readiness claim.",
+  "version": "18.7",
+  "families": 25,
+  "cases": 140,
+  "checks": [
+    {
+      "id": "a18-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "a18-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "a18-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "a18-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a18-empty",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a18-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "a19-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "a19-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "a19-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "a19-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a19-outside",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a19-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "a20-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "a20-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "a20-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "a20-duplicate-conflict",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a20-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a20-replay",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a20-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "a21-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "a21-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "a21-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "a21-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a21-exact",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a21-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "a22-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "a22-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "a22-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "a22-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a22-insufficient",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a22-invalid",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a22-rollback",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a22-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "a23-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "a23-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "a23-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "a23-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a23-wide",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a23-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "a24-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "a24-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "a24-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "a24-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a24-own-write",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a24-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "a25-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "a25-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "a25-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "a25-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a25-retry",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a25-validation",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "a25-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "f01-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "f01-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "f01-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "f01-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "f01-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "f02-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "f02-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "f02-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "f02-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "f02-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "f03-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "f03-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "f03-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "f03-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "f03-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "f04-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "f04-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "f04-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "f04-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "f04-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "f05-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "f05-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "f05-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "f05-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "f05-empty",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "f05-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "f06-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "f06-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "f06-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "f06-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "f06-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "f07-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "f07-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "f07-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "f07-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "f07-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "f08-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "f08-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "f08-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "f08-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "f08-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "i09-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "i09-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "i09-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "i09-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "i09-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "i10-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "i10-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "i10-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "i10-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "i10-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "i11-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "i11-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "i11-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "i11-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "i11-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "i12-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "i12-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "i12-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "i12-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "i12-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "i13-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "i13-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "i13-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "i13-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "i13-strict-boundaries",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "i13-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "i14-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "i14-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "i14-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "i14-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "i14-midnight-boundaries",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "i14-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "i15-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "i15-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "i15-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "i15-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "i15-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "i16-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "i16-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "i16-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "i16-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "i16-wrong",
+      "role": "wrong",
+      "status": "passed"
+    },
+    {
+      "id": "i17-alternative",
+      "role": "alternative",
+      "status": "passed"
+    },
+    {
+      "id": "i17-base",
+      "role": "base",
+      "status": "passed"
+    },
+    {
+      "id": "i17-changed",
+      "role": "changed",
+      "status": "passed"
+    },
+    {
+      "id": "i17-edge",
+      "role": "edge",
+      "status": "passed"
+    },
+    {
+      "id": "i17-wrong",
+      "role": "wrong",
+      "status": "passed"
+    }
+  ],
+  "downloadedStarterAndReferenceFamilies": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "I09",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14",
+    "I15",
+    "I16",
+    "I17",
+    "A18",
+    "A19",
+    "A20",
+    "A21",
+    "A22",
+    "A23",
+    "A24",
+    "A25"
+  ],
+  "bindings": {
+    "canonicalSources": "4bc8c24d8784b1afd0115c61b69a4fe3b8815b397ddd2abca5da048a14fd58e3",
+    "verifier": "57292d8bec4a8460eb9e31610da333fa9ae89611537025155f8c55987dba62b8",
+    "lessonModules": "9c35778f04abecade66961c4008526af271a83212feff8df73ffcbd04752afa5",
+    "lessonFixtures": "f08e2e286f8524422edccbefb1fa62813352ccd1e7c99ea17791158bc7647e5a",
+    "artifacts": {
+      "client/src/data/sql/practiceContent.json": "60d3b6838fdadd8a67c68a9db0a153bfd30ce243b7f323ca5e0fb7915449732d",
+      "client/src/data/sql/practiceCatalog.json": "9b940830ebf1cf18267a793d3ee5db2f23f40112973c6b0f0f77045379a500d5",
+      "client/public/sql/downloads/practice/first-customer-list-starter-v1.zip": "389dd0bb6c8a0e6dc8b12e55d5bb47ca244c449ef7c2bd084cedf3f587010937",
+      "client/public/sql/downloads/practice/first-customer-list-reference-v1.zip": "dedbfd3c868dba7a7a1d743a1dc5c50dd193b24216dd69d1fec03e77a36c31a9",
+      "client/public/sql/downloads/practice/active-subscription-labels-starter-v1.zip": "1efe4584d71e8a7e3ef310c6ad45c0fd8266389d27c79112e7da68a3fa86c781",
+      "client/public/sql/downloads/practice/active-subscription-labels-reference-v1.zip": "41742059a88036f7ee2d12d0d04cec6f3c998140a5449c9eead6147234c113c2",
+      "client/public/sql/downloads/practice/customers-without-orders-starter-v1.zip": "546dd49b232ea79c70c99727aee1b5dc753acaf8af3e26adde5740c5e81d8482",
+      "client/public/sql/downloads/practice/customers-without-orders-reference-v1.zip": "4ce4aed41c83f9b374d68c1938bad26b45b22396d4b88a2920cf942dca409476",
+      "client/public/sql/downloads/practice/order-totals-by-customer-starter-v1.zip": "edf676ec221ec38b3b0e2ab090366218570e6dfc13f0aa8b793231f0d6dd5d84",
+      "client/public/sql/downloads/practice/order-totals-by-customer-reference-v1.zip": "758cb74337287edb0828322dd84e81ebe1e70ca63042c8ee1bd2e6b18d6f2d38",
+      "client/public/sql/downloads/practice/products-above-the-average-starter-v1.zip": "869d700e0e49df387878333b448a15348085fce336aca3df05b7675172729849",
+      "client/public/sql/downloads/practice/products-above-the-average-reference-v1.zip": "d84f80d8cb134f9db0ed68735e6e103a52e7413070dde0b31d3655f1cdcf24a7",
+      "client/public/sql/downloads/practice/cities-across-two-lists-starter-v1.zip": "0f63e0ae97496e637e1917c0086dac0a55cb5c380aead6df1a262fcc4dde96ef",
+      "client/public/sql/downloads/practice/cities-across-two-lists-reference-v1.zip": "a14a5dc07548a9ffb7625c9d4a0c05e7185a3146a018f6b0c769d5b4744fc421",
+      "client/public/sql/downloads/practice/monthly-order-counts-starter-v1.zip": "06c1ebce7fd6fcd7927db049f5a9b257088ab7e5a401d21ce5b99638a861a72f",
+      "client/public/sql/downloads/practice/monthly-order-counts-reference-v1.zip": "a4d3d0d3a02e4530c11c33c63e8d4df2edddf4da905c330153713d4d8eef04be",
+      "client/public/sql/downloads/practice/missing-contact-details-starter-v1.zip": "f0723dd5edf900e66d456aeefd1df67632757dc7e9df4dd42248f6ddbe379c1a",
+      "client/public/sql/downloads/practice/missing-contact-details-reference-v1.zip": "3e741195e88c74c0e7e2157939192f37f3b876860e15f2d54a93eab07e142799",
+      "client/public/sql/downloads/practice/top-products-per-category-starter-v1.zip": "1d01dce9a9dc2c8bfe93799dd9d110f2bb1132af1080918adf40a40611483820",
+      "client/public/sql/downloads/practice/top-products-per-category-reference-v1.zip": "dab9faa5484a1f53776c56c0109174a3e8210695f276d7094c330d10cb28b00e",
+      "client/public/sql/downloads/practice/latest-state-per-entity-starter-v1.zip": "e98f3b299e262d9f7e8eff52e5e8ecc8670555ef0363f4fd88ad3d84144513d9",
+      "client/public/sql/downloads/practice/latest-state-per-entity-reference-v1.zip": "6712b06e0a3c47c84a2bc5961f37f4f23a845fb493b638e3388f3bbfc8605ebd",
+      "client/public/sql/downloads/practice/running-totals-with-tied-times-starter-v1.zip": "1b138caa134e35885696b7bb9e37decd18a1e6900f3208de0c6d6646c0b9188a",
+      "client/public/sql/downloads/practice/running-totals-with-tied-times-reference-v1.zip": "502395df06faf36e8ff8a1a834880b0f1e910a8dbfbb8f8724ba96d9f0fccc0f",
+      "client/public/sql/downloads/practice/change-from-previous-period-starter-v1.zip": "e116c7c2efff5c5c4a6ad93cefc0da341529e0e0988390e122b9085ded07eaf4",
+      "client/public/sql/downloads/practice/change-from-previous-period-reference-v1.zip": "15551449d1d8d0d301edd1b54bda46fc39d3702c164b77f3e86206b7b8d2aa2b",
+      "client/public/sql/downloads/practice/defined-conversion-funnel-starter-v1.zip": "e19c2c61e57ad1353be3d8976df17a9b968f593db8e93c5fd4fa79ee713e6444",
+      "client/public/sql/downloads/practice/defined-conversion-funnel-reference-v1.zip": "e193a94bbc5de7e201ed1cf920b9cd13c5216bc7439b142fa0bf3f1674ffdb29",
+      "client/public/sql/downloads/practice/cohort-retention-starter-v1.zip": "929aa8f2e483186487c4191b028e521c95eb8d72a9689395c22df21493ddda50",
+      "client/public/sql/downloads/practice/cohort-retention-reference-v1.zip": "8f633e17af5f6e28841220c0aac855e921129deb64b3022354259f9b456310c6",
+      "client/public/sql/downloads/practice/consecutive-activity-days-starter-v1.zip": "0e4a0ac03b37669c913778d91ef0f9c60a3ed63f8aa7b5c6fdde534923d1bbc6",
+      "client/public/sql/downloads/practice/consecutive-activity-days-reference-v1.zip": "bb4fefc2d51a7ec3189637a2f2771596e0742821963f9c2ad75e1e0a35268a31",
+      "client/public/sql/downloads/practice/reporting-hierarchy-starter-v1.zip": "719c669ab9fa152f56a54ea37a4db50baed11679f9ed1e7a822b87ca10f29896",
+      "client/public/sql/downloads/practice/reporting-hierarchy-reference-v1.zip": "167f01d602b4b52baea242606678c7d95d32a08ed74e6d82371a5063ecdf8c23",
+      "client/public/sql/downloads/practice/stable-feed-pagination-starter-v1.zip": "e447a1db23e8f8ff3b6c1ab651c0143bdac28f9ef8dea3562352a5f75d1e178e",
+      "client/public/sql/downloads/practice/stable-feed-pagination-reference-v1.zip": "2d6fa9047e4d4eaace3bbe7ec0250ec078eaa14d059c09f2e156ada5a30a837a",
+      "client/public/sql/downloads/practice/net-revenue-without-fanout-starter-v1.zip": "d0265fd2a258dc04912258ad8476212bca95da9104bf030d55268d622943c1f7",
+      "client/public/sql/downloads/practice/net-revenue-without-fanout-reference-v1.zip": "a6fd4a5a0e35a03fe53efd58da2b6b5cbe946109566057b24bdc5c94e666f598",
+      "client/public/sql/downloads/practice/rolling-calendar-metric-starter-v1.zip": "816ebd5ae6ac0f7e93c49005dcf6cf7025da6e824ea1922d7c055bc6690fc390",
+      "client/public/sql/downloads/practice/rolling-calendar-metric-reference-v1.zip": "0f01f1ae1479bfa417eba52d9496e969ee5eb5898be41eff15540f46a830cfe0",
+      "client/public/sql/downloads/practice/retry-safe-import-starter-v1.zip": "c224f1021eabb16c27138cd9b17b76d46486bb475768a063d4474ce49a5a764d",
+      "client/public/sql/downloads/practice/retry-safe-import-reference-v1.zip": "95a6888a1959c80151571f1dad360b411c45ce17d78be9142183ee91a4550780",
+      "client/public/sql/downloads/practice/competing-stock-updates-starter-v1.zip": "717ba112a3723570c5ea090c5362c166ff496bb15ed3ab521ece2d9200430e7b",
+      "client/public/sql/downloads/practice/competing-stock-updates-reference-v1.zip": "3d4734b5284fbcd1df3bdf82308ec4855d1a3717dfb8b147cfc2740d674ef0a7",
+      "client/public/sql/downloads/practice/transfer-with-rollback-starter-v1.zip": "0996e0fcfe0b67b2be8fe33bcc5b0357a3e560bca12ebec17aed05fe41a76dd4",
+      "client/public/sql/downloads/practice/transfer-with-rollback-reference-v1.zip": "1db74eca77368b2d9987b459484dc16ff5174a671150163b9729eaf307feaebb",
+      "client/public/sql/downloads/practice/diagnose-slow-query-starter-v1.zip": "7f719acd437ab080c6b1a1f4b87493854918998be4ebd5a1e3f112ce5d47c102",
+      "client/public/sql/downloads/practice/diagnose-slow-query-reference-v1.zip": "68f942e24c52b5f7efab9cc36ab96d7b0e4e6a55e6a62a03e57e0b17c5006fcb",
+      "client/public/sql/downloads/practice/report-during-concurrent-writes-starter-v1.zip": "9818eefd15a8910cbcb1f81d4a1d653cc6b1328b5de27dcfffa292a2fac10f6f",
+      "client/public/sql/downloads/practice/report-during-concurrent-writes-reference-v1.zip": "a30a0d7e1d5a1a602458cf7218378686d9e4614f7f101784b22b95e0be5ff0c0",
+      "client/public/sql/downloads/practice/compatible-schema-transition-starter-v1.zip": "f413b04d4abfc15aca9f5d8d3ac1777703840fcc834049abe7b0046e020135d3",
+      "client/public/sql/downloads/practice/compatible-schema-transition-reference-v1.zip": "de4b9722d83778c3a400842d0539cb2a7a6d7cb11df3646a56c406810a3cd8aa"
+    }
+  },
+  "downloadedSharedSessionKits": [
+    "A21",
+    "A24"
+  ],
+  "limits": "Serial checks do not prove concurrency; see separate controlled evidence. No live seed or paid API."
+}

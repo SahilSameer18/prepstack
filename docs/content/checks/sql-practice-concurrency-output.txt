@@ -1,0 +1,1163 @@
+{
+  "scope": "Synthetic local practice schedules, not production race or speed guarantees.",
+  "checkedAt": "2026-12-29T15:58:16.560911+00:00",
+  "dsn": "host=127.0.0.1 port=54339 dbname=prepstack_sql_learning user=prepstack_sql connect_timeout=5",
+  "schema": "sql_practice_cb94ce8c68fa4900",
+  "checks": [
+    {
+      "name": "pinned major PostgreSQL version",
+      "actual": [
+        [
+          "18"
+        ]
+      ],
+      "expected": [
+        [
+          "18"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "independent owned connections",
+      "actual": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "A21 A reserves three",
+      "actual": [
+        [
+          "pen",
+          "2"
+        ]
+      ],
+      "expected": [
+        [
+          "pen",
+          "2"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A21 competing reservation observed B blocked by A",
+      "actual": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "A21 competing reservation B returned rows",
+      "actual": [],
+      "expected": [],
+      "status": "passed"
+    },
+    {
+      "name": "A21 final available units",
+      "actual": [
+        [
+          "pen",
+          "2"
+        ]
+      ],
+      "expected": [
+        [
+          "pen",
+          "2"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A21 changed A releases three",
+      "actual": [
+        [
+          "pen",
+          "8"
+        ]
+      ],
+      "expected": [
+        [
+          "pen",
+          "8"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A21 changed concurrent release observed B blocked by A",
+      "actual": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "A21 changed concurrent release B returned rows",
+      "actual": [
+        [
+          "pen",
+          "11"
+        ]
+      ],
+      "expected": [
+        [
+          "pen",
+          "11"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A21 changed final units include both releases",
+      "actual": [
+        [
+          "11"
+        ]
+      ],
+      "expected": [
+        [
+          "11"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A21 wrong A cached read",
+      "actual": [
+        [
+          "5"
+        ]
+      ],
+      "expected": [
+        [
+          "5"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A21 wrong B cached read",
+      "actual": [
+        [
+          "5"
+        ]
+      ],
+      "expected": [
+        [
+          "5"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A21 wrong A stale overwrite claims success",
+      "actual": [
+        [
+          "pen",
+          "2"
+        ]
+      ],
+      "expected": [
+        [
+          "pen",
+          "2"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A21 wrong stale overwrite observed B blocked by A",
+      "actual": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "A21 wrong stale overwrite B returned rows",
+      "actual": [
+        [
+          "pen",
+          "2"
+        ]
+      ],
+      "expected": [
+        [
+          "pen",
+          "2"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A21 wrong two successes accounted for only one reservation",
+      "actual": [
+        [
+          "2"
+        ]
+      ],
+      "expected": [
+        [
+          "2"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A24 READ COMMITTED first read",
+      "actual": [
+        [
+          "12"
+        ]
+      ],
+      "expected": [
+        [
+          "12"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A24 READ COMMITTED B committed update",
+      "actual": [
+        [
+          "1",
+          "8"
+        ]
+      ],
+      "expected": [
+        [
+          "1",
+          "8"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A24 READ COMMITTED read after B commit",
+      "actual": [
+        [
+          "15"
+        ]
+      ],
+      "expected": [
+        [
+          "15"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A24 READ COMMITTED next transaction sees writer",
+      "actual": [
+        [
+          "15"
+        ]
+      ],
+      "expected": [
+        [
+          "15"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A24 REPEATABLE READ first read",
+      "actual": [
+        [
+          "12"
+        ]
+      ],
+      "expected": [
+        [
+          "12"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A24 REPEATABLE READ B committed update",
+      "actual": [
+        [
+          "1",
+          "8"
+        ]
+      ],
+      "expected": [
+        [
+          "1",
+          "8"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A24 REPEATABLE READ read after B commit",
+      "actual": [
+        [
+          "12"
+        ]
+      ],
+      "expected": [
+        [
+          "12"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A24 REPEATABLE READ next transaction sees writer",
+      "actual": [
+        [
+          "15"
+        ]
+      ],
+      "expected": [
+        [
+          "15"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A24 BEGIN does not pin snapshot before first data read",
+      "actual": [
+        [
+          "15"
+        ]
+      ],
+      "expected": [
+        [
+          "15"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A23 complete result before index",
+      "actual": [
+        [
+          "7",
+          "7"
+        ],
+        [
+          "1007",
+          "7"
+        ],
+        [
+          "2007",
+          "7"
+        ],
+        [
+          "3007",
+          "7"
+        ],
+        [
+          "4007",
+          "7"
+        ],
+        [
+          "5007",
+          "7"
+        ],
+        [
+          "6007",
+          "7"
+        ],
+        [
+          "7007",
+          "7"
+        ],
+        [
+          "8007",
+          "7"
+        ],
+        [
+          "9007",
+          "7"
+        ]
+      ],
+      "expected": [
+        [
+          "7",
+          "7"
+        ],
+        [
+          "1007",
+          "7"
+        ],
+        [
+          "2007",
+          "7"
+        ],
+        [
+          "3007",
+          "7"
+        ],
+        [
+          "4007",
+          "7"
+        ],
+        [
+          "5007",
+          "7"
+        ],
+        [
+          "6007",
+          "7"
+        ],
+        [
+          "7007",
+          "7"
+        ],
+        [
+          "8007",
+          "7"
+        ],
+        [
+          "9007",
+          "7"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A23 complete ordered result preserved",
+      "actual": [
+        [
+          "7",
+          "7"
+        ],
+        [
+          "1007",
+          "7"
+        ],
+        [
+          "2007",
+          "7"
+        ],
+        [
+          "3007",
+          "7"
+        ],
+        [
+          "4007",
+          "7"
+        ],
+        [
+          "5007",
+          "7"
+        ],
+        [
+          "6007",
+          "7"
+        ],
+        [
+          "7007",
+          "7"
+        ],
+        [
+          "8007",
+          "7"
+        ],
+        [
+          "9007",
+          "7"
+        ]
+      ],
+      "expected": [
+        [
+          "7",
+          "7"
+        ],
+        [
+          "1007",
+          "7"
+        ],
+        [
+          "2007",
+          "7"
+        ],
+        [
+          "3007",
+          "7"
+        ],
+        [
+          "4007",
+          "7"
+        ],
+        [
+          "5007",
+          "7"
+        ],
+        [
+          "6007",
+          "7"
+        ],
+        [
+          "7007",
+          "7"
+        ],
+        [
+          "8007",
+          "7"
+        ],
+        [
+          "9007",
+          "7"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A23 plan actual rows equal returned rows",
+      "actual": 10.0,
+      "expected": 10,
+      "status": "passed"
+    },
+    {
+      "name": "A23 changed LIMIT output",
+      "actual": [
+        [
+          "7",
+          "7"
+        ],
+        [
+          "1007",
+          "7"
+        ],
+        [
+          "2007",
+          "7"
+        ]
+      ],
+      "expected": [
+        [
+          "7",
+          "7"
+        ],
+        [
+          "1007",
+          "7"
+        ],
+        [
+          "2007",
+          "7"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A25 bounded DDL wait reaches lock_timeout",
+      "actual": "55P03",
+      "expected": "55P03",
+      "status": "passed"
+    },
+    {
+      "name": "A25 timeout leaves explicit transaction aborted",
+      "actual": "25P02",
+      "expected": "25P02",
+      "status": "passed"
+    },
+    {
+      "name": "A25 retry adds exactly one column",
+      "actual": [
+        [
+          "1"
+        ]
+      ],
+      "expected": [
+        [
+          "1"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A25 old and fallback readers agree after old insert",
+      "actual": [
+        [
+          "1",
+          "Ada",
+          "Ada"
+        ],
+        [
+          "2",
+          "Lin",
+          "Lin"
+        ],
+        [
+          "3",
+          "Mira",
+          "Mira"
+        ]
+      ],
+      "expected": [
+        [
+          "1",
+          "Ada",
+          "Ada"
+        ],
+        [
+          "2",
+          "Lin",
+          "Lin"
+        ],
+        [
+          "3",
+          "Mira",
+          "Mira"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A25 COALESCE alone cannot fix stale non-null backfill",
+      "actual": [
+        [
+          "Ada edited",
+          "Ada"
+        ]
+      ],
+      "expected": [
+        [
+          "Ada edited",
+          "Ada"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A25 reconciliation before cutover",
+      "actual": [
+        [
+          "1",
+          "Ada edited",
+          "Ada edited"
+        ],
+        [
+          "2",
+          "Lin",
+          "Lin"
+        ],
+        [
+          "3",
+          "Mira",
+          "Mira"
+        ]
+      ],
+      "expected": [
+        [
+          "1",
+          "Ada edited",
+          "Ada edited"
+        ],
+        [
+          "2",
+          "Lin",
+          "Lin"
+        ],
+        [
+          "3",
+          "Mira",
+          "Mira"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "A25 final new-only reader",
+      "actual": [
+        [
+          "1",
+          "Ada edited"
+        ],
+        [
+          "2",
+          "Lin"
+        ],
+        [
+          "3",
+          "Mira"
+        ]
+      ],
+      "expected": [
+        [
+          "1",
+          "Ada edited"
+        ],
+        [
+          "2",
+          "Lin"
+        ],
+        [
+          "3",
+          "Mira"
+        ]
+      ],
+      "status": "passed"
+    }
+  ],
+  "schedules": [
+    {
+      "exercise": "A21",
+      "requirement": "reserve",
+      "steps": [
+        "Start quantity 5",
+        "A BEGIN Read Committed",
+        "A reserves 3 and returns 2",
+        "B submits guarded reserve 3",
+        "Admin observes B blocked by A",
+        "A COMMIT",
+        "B returns zero rows",
+        "Final quantity 2"
+      ]
+    },
+    {
+      "exercise": "A21",
+      "requirement": "changed release",
+      "steps": [
+        "Start quantity 5",
+        "A releases 3 and returns 8 inside BEGIN",
+        "B release waits; pg_blocking_pids confirms A",
+        "A COMMIT",
+        "B returns 11",
+        "Final quantity 11"
+      ]
+    },
+    {
+      "exercise": "A24",
+      "requirement": "READ COMMITTED",
+      "steps": [
+        "Reset total to 12",
+        "A BEGIN READ COMMITTED READ ONLY",
+        "A first SELECT",
+        "B UPDATE amount=8 WHERE id=1 in autocommit",
+        "A second SELECT",
+        "A COMMIT",
+        "A new SELECT"
+      ],
+      "first": [
+        [
+          "12"
+        ]
+      ],
+      "second": [
+        [
+          "15"
+        ]
+      ],
+      "afterCommit": [
+        [
+          "15"
+        ]
+      ]
+    },
+    {
+      "exercise": "A24",
+      "requirement": "REPEATABLE READ",
+      "steps": [
+        "Reset total to 12",
+        "A BEGIN REPEATABLE READ READ ONLY",
+        "A first SELECT",
+        "B UPDATE amount=8 WHERE id=1 in autocommit",
+        "A second SELECT",
+        "A COMMIT",
+        "A new SELECT"
+      ],
+      "first": [
+        [
+          "12"
+        ]
+      ],
+      "second": [
+        [
+          "12"
+        ]
+      ],
+      "afterCommit": [
+        [
+          "15"
+        ]
+      ]
+    },
+    {
+      "exercise": "A25",
+      "requirement": "bounded expansion and retirement",
+      "steps": [
+        "A holds ACCESS SHARE after SELECT in BEGIN",
+        "B BEGIN and SET LOCAL lock_timeout=250ms",
+        "B ALTER reaches 55P03; next statement returns 25P02",
+        "B ROLLBACK; A ROLLBACK",
+        "B retries entire migration transaction successfully",
+        "Restartable ID-bounded backfill",
+        "Old INSERT remains readable",
+        "Old UPDATE demonstrates stale fallback hazard",
+        "Assume old writers retired; reconcile authoritative labels",
+        "Validate and enforce non-null; assume old readers retired; drop old column"
+      ]
+    }
+  ],
+  "plans": {
+    "assumptions": [
+      "Synthetic events has integer primary key id, non-null integer customer_id and amount, and non-null date day.",
+      "Generate n=1..10000: id=n, customer_id=n%1000, day=2026-01-01+(n%10), amount=n%20. The displayed input table is an explicitly labelled ten-row preview, not the full table; setup.sql generates all rows.",
+      "EXPLAIN ANALYZE executes its statement. This task uses SELECT only. Plans and timings vary with data, statistics, hardware and PostgreSQL settings.",
+      "The complete plan evidence is saved by docs/content/checks/sql-practice-concurrency.py, not asserted from a tiny sample or copied from documentation."
+    ],
+    "query": "SELECT id,amount FROM events\nWHERE customer_id=7 AND day>=date '2026-01-01'\nORDER BY id;",
+    "before": [
+      {
+        "Plan": {
+          "Node Type": "Sort",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 205.17,
+          "Total Cost": 205.19,
+          "Plan Rows": 10,
+          "Plan Width": 8,
+          "Actual Startup Time": 0.591,
+          "Actual Total Time": 0.592,
+          "Actual Rows": 10.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Sort Key": [
+            "id"
+          ],
+          "Sort Method": "quicksort",
+          "Sort Space Used": 25,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 55,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "events",
+              "Alias": "events",
+              "Startup Cost": 0.0,
+              "Total Cost": 205.0,
+              "Plan Rows": 10,
+              "Plan Width": 8,
+              "Actual Startup Time": 0.015,
+              "Actual Total Time": 0.585,
+              "Actual Rows": 10.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "((day >= '2026-01-01'::date) AND (customer_id = 7))",
+              "Rows Removed by Filter": 9990,
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 55,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.079,
+        "Triggers": [],
+        "Execution Time": 0.607
+      }
+    ],
+    "after": [
+      {
+        "Plan": {
+          "Node Type": "Sort",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 31.89,
+          "Total Cost": 31.91,
+          "Plan Rows": 10,
+          "Plan Width": 8,
+          "Actual Startup Time": 0.064,
+          "Actual Total Time": 0.065,
+          "Actual Rows": 10.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Sort Key": [
+            "id"
+          ],
+          "Sort Method": "quicksort",
+          "Sort Space Used": 25,
+          "Sort Space Type": "Memory",
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 10,
+          "Local Read Blocks": 2,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "events",
+              "Alias": "events",
+              "Startup Cost": 4.36,
+              "Total Cost": 31.72,
+              "Plan Rows": 10,
+              "Plan Width": 8,
+              "Actual Startup Time": 0.05,
+              "Actual Total Time": 0.059,
+              "Actual Rows": 10.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Recheck Cond": "(customer_id = 7)",
+              "Rows Removed by Index Recheck": 0,
+              "Filter": "(day >= '2026-01-01'::date)",
+              "Rows Removed by Filter": 0,
+              "Exact Heap Blocks": 10,
+              "Lossy Heap Blocks": 0,
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 10,
+              "Local Read Blocks": 2,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "events_customer_id",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 4.36,
+                  "Plan Rows": 10,
+                  "Plan Width": 0,
+                  "Actual Startup Time": 0.034,
+                  "Actual Total Time": 0.034,
+                  "Actual Rows": 10.0,
+                  "Actual Loops": 1,
+                  "Disabled": false,
+                  "Index Cond": "(customer_id = 7)",
+                  "Index Searches": 1,
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 2,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 32,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 1,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.337,
+        "Triggers": [],
+        "Execution Time": 0.079
+      }
+    ],
+    "changed": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.29,
+          "Total Cost": 13.48,
+          "Plan Rows": 3,
+          "Plan Width": 8,
+          "Actual Startup Time": 0.004,
+          "Actual Total Time": 0.005,
+          "Actual Rows": 3.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 5,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "events_customer_id",
+              "Relation Name": "events",
+              "Alias": "events",
+              "Startup Cost": 0.29,
+              "Total Cost": 44.28,
+              "Plan Rows": 10,
+              "Plan Width": 8,
+              "Actual Startup Time": 0.004,
+              "Actual Total Time": 0.005,
+              "Actual Rows": 3.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Index Cond": "(customer_id = 7)",
+              "Rows Removed by Index Recheck": 0,
+              "Filter": "(day >= '2026-01-01'::date)",
+              "Rows Removed by Filter": 0,
+              "Index Searches": 1,
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 5,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.038,
+        "Triggers": [],
+        "Execution Time": 0.012
+      }
+    ],
+    "interpretation": "Compare Plan Rows with Actual Rows, scan and sort nodes, buffer blocks and timing. No fixed runtime threshold or forced node type."
+  },
+  "sourceBindings": {
+    "docs/content/checks/sql-practice-concurrency.py": "04b4bf913da9ecf0104942307264b073af94ee2f8d121cc84854de419af720bc",
+    "docs/content/sql/practice/compatible-schema-transition.json": "8bb05f0e5eed17ba30813dca552d51c61003b8224e69bb0e19338c5c9f7189b5",
+    "docs/content/sql/practice/competing-stock-updates.json": "06cfc9383eb7134a4041f4d3eb99575ee86252b49c63f321af7f288bde91ece8",
+    "docs/content/sql/practice/diagnose-slow-query.json": "3d28da775f72c9d7a99ec869a41862919f7c0fbe148b75f26e95b7ea95aacc38",
+    "docs/content/sql/practice/net-revenue-without-fanout.json": "77a9ca1fba85d3e8e7c5d78c02b08e424b535d7956a0fea09ef0c91f27bcad86",
+    "docs/content/sql/practice/report-during-concurrent-writes.json": "eaf74727866c1f4e8ac6afd4bdc10504acda3b3dd8fb7de966eccbec460be063",
+    "docs/content/sql/practice/retry-safe-import.json": "b42bf25e8eb0678b3c15c2b6ed118768ce9b7f0ad8c17cdd61a77b540f24abea",
+    "docs/content/sql/practice/rolling-calendar-metric.json": "39f7a6f1eedb136f5115e5b62e1bfd17fccc368cd0c77e6183b8368161f0a441",
+    "docs/content/sql/practice/transfer-with-rollback.json": "f5404d0832d9efd0a14d0fb5dc0c6f638726c48f94b6c5ed70c47f4ed1f4f788"
+  },
+  "primarySourcesReopened": [
+    "https://www.postgresql.org/docs/18/datatype-numeric.html",
+    "https://www.postgresql.org/docs/18/ddl-alter.html",
+    "https://www.postgresql.org/docs/18/explicit-locking.html",
+    "https://www.postgresql.org/docs/18/functions-aggregate.html",
+    "https://www.postgresql.org/docs/18/functions-srf.html",
+    "https://www.postgresql.org/docs/18/indexes-multicolumn.html",
+    "https://www.postgresql.org/docs/18/queries-table-expressions.html",
+    "https://www.postgresql.org/docs/18/runtime-config-client.html#GUC-LOCK-TIMEOUT",
+    "https://www.postgresql.org/docs/18/sql-altertable.html",
+    "https://www.postgresql.org/docs/18/sql-begin.html",
+    "https://www.postgresql.org/docs/18/sql-do.html",
+    "https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS",
+    "https://www.postgresql.org/docs/18/sql-insert.html",
+    "https://www.postgresql.org/docs/18/sql-update.html",
+    "https://www.postgresql.org/docs/18/transaction-iso.html",
+    "https://www.postgresql.org/docs/18/tutorial-transactions.html",
+    "https://www.postgresql.org/docs/18/using-explain.html"
+  ],
+  "version": "PostgreSQL 18.7 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit",
+  "status": "passed",
+  "cleanup": "Dropped only generated schema sql_practice_cb94ce8c68fa4900",
+  "bindingCorrections": [
+    {
+      "source": "docs/content/sql/practice/transfer-with-rollback.json",
+      "previousSha256": "4c590d8f35b948d03e567c4686fc9c165098997c6ba9b79596fa8be731a379a6",
+      "sha256": "f5404d0832d9efd0a14d0fb5dc0c6f638726c48f94b6c5ed70c47f4ed1f4f788",
+      "note": "Display-only correction: base request input boolean uses canonical PostgreSQL boolean::text false instead of wire-format f. SQL and concurrency semantics unchanged; original 36-check execution timestamp retained; concurrency schedules were not rerun for this display correction."
+    },
+    {
+      "source": "docs/content/sql/practice/compatible-schema-transition.json",
+      "previousSha256": "b581a28b8dc9fcdd80e981a6efa5c7d72e84814b8948ece90a900bf2fe7ca68c",
+      "sha256": "8bb05f0e5eed17ba30813dca552d51c61003b8224e69bb0e19338c5c9f7189b5",
+      "correctedAt": "2026-12-29T16:09:24.417405+00:00",
+      "note": "A25 wrong and validation fixtures now use explicit BEGIN/error/ROLLBACK steps so psql statement dispatch and libpq execute the same recovery. Targeted scripts were run via psql -X on the fixed dedicated database; both exited 0 with expected error and restored state. Original 36 concurrency checks were not rerun; original execution timestamp retained.",
+      "targetedPsqlResults": [
+        {
+          "case": "a25-wrong",
+          "expectedSqlState": "42703",
+          "observedSqlState": "42703",
+          "afterRollback": [
+            [
+              "1",
+              "Ada"
+            ],
+            [
+              "2",
+              "Lin"
+            ]
+          ],
+          "restored": true
+        },
+        {
+          "case": "a25-validation",
+          "expectedSqlState": "23514",
+          "observedSqlState": "23514",
+          "afterRollback": [
+            [
+              "1",
+              "Ada"
+            ],
+            [
+              "2",
+              "Lin"
+            ]
+          ],
+          "remainingNewColumns": "0"
+        }
+      ]
+    }
+  ]
+}

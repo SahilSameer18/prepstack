@@ -86,14 +86,14 @@ test('overview, curriculum and practice have working public destinations and exp
   await page.getByRole('link', { name: 'Start learning', exact: true }).click();
   await expect(page).toHaveURL(/\/sql\/learn\/query-foundations$/);
   await page.goto('/sql/practice');
-  await expect(page.locator('.sql-practice-next')).toContainText('A separate exercise collection is being prepared.');
+  await expect(page.locator('.sql-practice-catalog')).toContainText('25 exercises');
+  await page.goto('/sql/learn/joins');
   const downloadLink = page.getByRole('link', { name: 'Download worked examples' });
   await expect(downloadLink).toHaveAttribute('href', '/sql/downloads/prepstack-sql-lessons-v1.zip');
   const download = page.waitForEvent('download');
   await downloadLink.click();
   expect((await download).suggestedFilename()).toBe('prepstack-sql-lessons-v1.zip');
-  await page.getByRole('link', { name: 'Work through joins' }).click();
-  await expect(page).toHaveURL(/\/sql\/learn\/joins$/);
+  await expect(page.getByRole('link', { name: 'Find related exercises' })).toHaveAttribute('href', '/sql/practice?module=joins');
 });
 
 test('mobile picker supports repeated toggles, keyboard selection and Back navigation', async ({ page }) => {

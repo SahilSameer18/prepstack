@@ -18,7 +18,9 @@ const NotesDetail = lazy(() => import("./pages/csNotes/NotesDetail"));
 const Roadmap = lazy(() => import("./pages/roadmaps/Roadmap"));
 const RoadmapDetail = lazy(() => import("./pages/roadmaps/RoadmapDetail"));
 // Legacy preview links redirect to the public canonical roadmap pages.
-const RoadmapPreviewDetail = lazy(() => import("./pages/roadmaps/RoadmapPreviewDetail"));
+const RoadmapPreviewDetail = lazy(
+  () => import("./pages/roadmaps/RoadmapPreviewDetail"),
+);
 const AIProjectIdeas = lazy(() => import("./pages/project/AIProjectIdeas"));
 const Analyzer = lazy(() => import("./pages/analyzer/Analyzer"));
 const AnalyzerReport = lazy(() => import("./pages/analyzer/AnalyzerReport"));
@@ -37,17 +39,23 @@ const MyPlanStudy = lazy(() => import("./pages/MyPlanStudy"));
 const ThinkingLayout = lazy(() => import("./pages/dsaThinking/ThinkingLayout"));
 const ThinkingIndex = lazy(() => import("./pages/dsaThinking/ThinkingIndex"));
 const ThinkingGuide = lazy(() => import("./pages/dsaThinking/ThinkingGuide"));
-const ThinkingPractice = lazy(() => import("./pages/dsaThinking/ThinkingPractice"));
-const ThinkingPracticeSets = lazy(() => import("./pages/dsaThinking/ThinkingPracticeSets"));
-const thinkingRoutes = [{
-  element: <ThinkingLayout />,
-  children: [
-    { path: "/dsa/thinking", element: <ThinkingIndex /> },
-    { path: "/dsa/thinking/:patternId", element: <ThinkingGuide /> },
-    { path: "/dsa/practice/:taskId", element: <ThinkingPractice /> },
-    { path: "/dsa/practice", element: <ThinkingPracticeSets /> },
-  ],
-}];
+const ThinkingPractice = lazy(
+  () => import("./pages/dsaThinking/ThinkingPractice"),
+);
+const ThinkingPracticeSets = lazy(
+  () => import("./pages/dsaThinking/ThinkingPracticeSets"),
+);
+const thinkingRoutes = [
+  {
+    element: <ThinkingLayout />,
+    children: [
+      { path: "/dsa/thinking", element: <ThinkingIndex /> },
+      { path: "/dsa/thinking/:patternId", element: <ThinkingGuide /> },
+      { path: "/dsa/practice/:taskId", element: <ThinkingPractice /> },
+      { path: "/dsa/practice", element: <ThinkingPracticeSets /> },
+    ],
+  },
+];
 
 const LldLayout = lazy(() => import("./pages/lld/LldLayout"));
 const LldOverview = lazy(() => import("./pages/lld/LldOverview"));
@@ -56,34 +64,46 @@ const LldGuide = lazy(() => import("./pages/lld/LldGuide"));
 const LldParkingSample = lazy(() => import("./pages/lld/LldParkingSample"));
 const LldCase = lazy(() => import("./pages/lld/LldCase"));
 const LldAssignment = lazy(() => import("./pages/lld/LldAssignment"));
-const lldRoutes = [{
-  element: <LldLayout />,
-  children: [
-    { path: "/lld", element: <LldOverview /> },
-    { path: "/lld/guides", element: <LldCatalog key="guides" kind="guides" /> },
-    { path: "/lld/guides/:slug", element: <LldGuide /> },
-    { path: "/lld/cases", element: <LldCatalog key="cases" kind="cases" /> },
-    { path: "/lld/cases/parking-lot/sample", element: <LldParkingSample /> },
-    { path: "/lld/cases/:slug", element: <LldCase /> },
-    { path: "/lld/practice", element: <LldCatalog key="assignments" kind="assignments" /> },
-    { path: "/lld/practice/:slug", element: <LldAssignment /> },
-  ],
-}];
+const lldRoutes = [
+  {
+    element: <LldLayout />,
+    children: [
+      { path: "/lld", element: <LldOverview /> },
+      {
+        path: "/lld/guides",
+        element: <LldCatalog key="guides" kind="guides" />,
+      },
+      { path: "/lld/guides/:slug", element: <LldGuide /> },
+      { path: "/lld/cases", element: <LldCatalog key="cases" kind="cases" /> },
+      { path: "/lld/cases/parking-lot/sample", element: <LldParkingSample /> },
+      { path: "/lld/cases/:slug", element: <LldCase /> },
+      {
+        path: "/lld/practice",
+        element: <LldCatalog key="assignments" kind="assignments" />,
+      },
+      { path: "/lld/practice/:slug", element: <LldAssignment /> },
+    ],
+  },
+];
 
 const SqlLayout = lazy(() => import("./pages/sql/SqlLayout"));
 const SqlOverview = lazy(() => import("./pages/sql/SqlOverview"));
 const SqlLearn = lazy(() => import("./pages/sql/SqlLearn"));
 const SqlLesson = lazy(() => import("./pages/sql/SqlLesson"));
 const SqlPractice = lazy(() => import("./pages/sql/SqlPractice"));
-const sqlRoutes = [{
-  element: <SqlLayout />,
-  children: [
-    { path: "/sql", element: <SqlOverview /> },
-    { path: "/sql/learn", element: <SqlLearn /> },
-    { path: "/sql/learn/:slug", element: <SqlLesson /> },
-    { path: "/sql/practice", element: <SqlPractice /> },
-  ],
-}];
+const SqlExercise = lazy(() => import("./pages/sql/SqlExercise"));
+const sqlRoutes = [
+  {
+    element: <SqlLayout />,
+    children: [
+      { path: "/sql", element: <SqlOverview /> },
+      { path: "/sql/learn", element: <SqlLearn /> },
+      { path: "/sql/learn/:slug", element: <SqlLesson /> },
+      { path: "/sql/practice", element: <SqlPractice /> },
+      { path: "/sql/practice/:slug", element: <SqlExercise /> },
+    ],
+  },
+];
 
 export const router = createBrowserRouter([
   {

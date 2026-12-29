@@ -1,0 +1,477 @@
+{
+  "exercise": {
+    "id": "sql-practice-F04",
+    "code": "F04",
+    "slug": "order-totals-by-customer",
+    "order": 4,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Order totals by customer",
+    "summary": "Show the order count and total amount for every customer, including customers without orders.",
+    "task": "Show the order count and total amount for every customer, including customers without orders.",
+    "requirements": [
+      "Count order IDs, not joined rows.",
+      "Keep customers with the same name separate; equal amounts are separate orders.",
+      "Return one row per customer; order by customer id."
+    ],
+    "assumptions": [
+      "All input rows are synthetic assumptions.",
+      "customers: id integer primary key, name text NOT NULL.",
+      "orders: id integer primary key, customer_id integer NOT NULL foreign key, amount numeric(10,2) NOT NULL."
+    ],
+    "modules": [
+      "grouping-aggregation",
+      "joins"
+    ],
+    "skills": [
+      "Grouping",
+      "Outer joins",
+      "Count grain"
+    ],
+    "outputRule": "Return one row per customer; order by customer id. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "f04-base",
+    "caseIds": [
+      "f04-base",
+      "f04-edge",
+      "f04-wrong",
+      "f04-changed",
+      "f04-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Read the rows",
+        "body": "Start with all customers."
+      },
+      {
+        "title": "Choose a tool",
+        "body": "Group by the customer ID."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "Do not remove equal amounts with DISTINCT."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "A left join retains every customer.",
+        "COUNT ignores NULL order IDs.",
+        "SUM has no non-null values for an unmatched customer; COALESCE supplies zero."
+      ],
+      "alternativeCaseId": "f04-alternative",
+      "alternativeExplanation": "Correlated aggregate subqueries calculate each customer independently; syntax alone does not establish which plan is faster.",
+      "edgeChecks": [
+        "No orders means zero count and zero amount for every customer.",
+        "COUNT(*) counts the placeholder row from the left join."
+      ],
+      "followups": [
+        {
+          "question": "Why would SUM(DISTINCT amount) be wrong?",
+          "answer": "Different orders can have the same amount. DISTINCT would add that amount once; customer 1 has two separate 12.00 orders."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Show only customers whose total is at least 20.00.",
+      "caseId": "f04-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 functions-aggregate",
+        "url": "https://www.postgresql.org/docs/18/functions-aggregate.html"
+      },
+      {
+        "label": "PostgreSQL 18 queries-table-expressions",
+        "url": "https://www.postgresql.org/docs/18/queries-table-expressions.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "f04-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. The complete reference result.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers VALUES\n('1','Ravi'),\n('2','Ravi'),\n('3','Uma');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL REFERENCES customers(id), amount numeric(10,2) NOT NULL);\nINSERT INTO orders VALUES\n('31','1','12.00'),\n('32','1','12.00'),\n('33','2','7.50');",
+      "sql": "SELECT c.id, c.name, COUNT(o.id) AS order_count,\n       COALESCE(SUM(o.amount), 0)::numeric(10,2) AS total\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY c.id;",
+      "columns": [
+        "id",
+        "name",
+        "order_count",
+        "total"
+      ],
+      "expected": [
+        [
+          "1",
+          "Ravi",
+          "2",
+          "24.00"
+        ],
+        [
+          "2",
+          "Ravi",
+          "1",
+          "7.50"
+        ],
+        [
+          "3",
+          "Uma",
+          "0",
+          "0.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              "Ravi"
+            ],
+            [
+              "2",
+              "Ravi"
+            ],
+            [
+              "3",
+              "Uma"
+            ]
+          ]
+        },
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "customer_id",
+            "amount"
+          ],
+          "rows": [
+            [
+              "31",
+              "1",
+              "12.00"
+            ],
+            [
+              "32",
+              "1",
+              "12.00"
+            ],
+            [
+              "33",
+              "2",
+              "7.50"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f04-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. No orders means zero count and zero amount for every customer.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers VALUES\n('1','Ravi'),\n('2','Ravi'),\n('3','Uma');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL REFERENCES customers(id), amount numeric(10,2) NOT NULL);",
+      "sql": "SELECT c.id, c.name, COUNT(o.id) AS order_count,\n       COALESCE(SUM(o.amount), 0)::numeric(10,2) AS total\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY c.id;",
+      "columns": [
+        "id",
+        "name",
+        "order_count",
+        "total"
+      ],
+      "expected": [
+        [
+          "1",
+          "Ravi",
+          "0",
+          "0.00"
+        ],
+        [
+          "2",
+          "Ravi",
+          "0",
+          "0.00"
+        ],
+        [
+          "3",
+          "Uma",
+          "0",
+          "0.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              "Ravi"
+            ],
+            [
+              "2",
+              "Ravi"
+            ],
+            [
+              "3",
+              "Uma"
+            ]
+          ]
+        },
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "customer_id",
+            "amount"
+          ],
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "f04-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. COUNT(*) counts the placeholder row from the left join.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers VALUES\n('1','Ravi'),\n('2','Ravi'),\n('3','Uma');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL REFERENCES customers(id), amount numeric(10,2) NOT NULL);\nINSERT INTO orders VALUES\n('31','1','12.00'),\n('32','1','12.00'),\n('33','2','7.50');",
+      "sql": "SELECT c.id, c.name, COUNT(*) AS order_count,\n       COALESCE(SUM(o.amount), 0)::numeric(10,2) AS total\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY c.id;",
+      "columns": [
+        "id",
+        "name",
+        "order_count",
+        "total"
+      ],
+      "expected": [
+        [
+          "1",
+          "Ravi",
+          "2",
+          "24.00"
+        ],
+        [
+          "2",
+          "Ravi",
+          "1",
+          "7.50"
+        ],
+        [
+          "3",
+          "Uma",
+          "1",
+          "0.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              "Ravi"
+            ],
+            [
+              "2",
+              "Ravi"
+            ],
+            [
+              "3",
+              "Uma"
+            ]
+          ]
+        },
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "customer_id",
+            "amount"
+          ],
+          "rows": [
+            [
+              "31",
+              "1",
+              "12.00"
+            ],
+            [
+              "32",
+              "1",
+              "12.00"
+            ],
+            [
+              "33",
+              "2",
+              "7.50"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f04-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Show only customers whose total is at least 20.00.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers VALUES\n('1','Ravi'),\n('2','Ravi'),\n('3','Uma');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL REFERENCES customers(id), amount numeric(10,2) NOT NULL);\nINSERT INTO orders VALUES\n('31','1','12.00'),\n('32','1','12.00'),\n('33','2','7.50');",
+      "sql": "SELECT c.id, c.name, COUNT(o.id) AS order_count,\n       COALESCE(SUM(o.amount), 0)::numeric(10,2) AS total\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nHAVING COALESCE(SUM(o.amount), 0) >= 20\nORDER BY c.id;",
+      "columns": [
+        "id",
+        "name",
+        "order_count",
+        "total"
+      ],
+      "expected": [
+        [
+          "1",
+          "Ravi",
+          "2",
+          "24.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              "Ravi"
+            ],
+            [
+              "2",
+              "Ravi"
+            ],
+            [
+              "3",
+              "Uma"
+            ]
+          ]
+        },
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "customer_id",
+            "amount"
+          ],
+          "rows": [
+            [
+              "31",
+              "1",
+              "12.00"
+            ],
+            [
+              "32",
+              "1",
+              "12.00"
+            ],
+            [
+              "33",
+              "2",
+              "7.50"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f04-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. Correlated aggregate subqueries calculate each customer independently; syntax alone does not establish which plan is faster.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers VALUES\n('1','Ravi'),\n('2','Ravi'),\n('3','Uma');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer NOT NULL REFERENCES customers(id), amount numeric(10,2) NOT NULL);\nINSERT INTO orders VALUES\n('31','1','12.00'),\n('32','1','12.00'),\n('33','2','7.50');",
+      "sql": "SELECT c.id, c.name,\n       (SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.id) AS order_count,\n       COALESCE((SELECT SUM(o.amount) FROM orders o WHERE o.customer_id = c.id), 0)::numeric(10,2) AS total\nFROM customers c\nORDER BY c.id;",
+      "columns": [
+        "id",
+        "name",
+        "order_count",
+        "total"
+      ],
+      "expected": [
+        [
+          "1",
+          "Ravi",
+          "2",
+          "24.00"
+        ],
+        [
+          "2",
+          "Ravi",
+          "1",
+          "7.50"
+        ],
+        [
+          "3",
+          "Uma",
+          "0",
+          "0.00"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              "Ravi"
+            ],
+            [
+              "2",
+              "Ravi"
+            ],
+            [
+              "3",
+              "Uma"
+            ]
+          ]
+        },
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "customer_id",
+            "amount"
+          ],
+          "rows": [
+            [
+              "31",
+              "1",
+              "12.00"
+            ],
+            [
+              "32",
+              "1",
+              "12.00"
+            ],
+            [
+              "33",
+              "2",
+              "7.50"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

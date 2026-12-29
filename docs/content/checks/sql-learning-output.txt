@@ -75,12 +75,12 @@ PASS sql-overview-customer-orders
 PASS 14 module contracts; 16 stable shared Notes references.
 PASS 69 independent SQL cases, declared input tables, result columns/rows, SQLSTATE and after-state contracts.
 Download SHA256: 4bae9e7937bf2b022062f176005f25ddea066e748485c426c1c7b919a5e52522
-PASS 10 protected Phase 5.0 files byte-exact; only routes/destinations excluded as approved.
+PASS 9 protected Phase 5.0 files byte-exact; 1 additive SQL manifests retain the exact old IDs; only routes/destinations excluded as approved.
 BIND Fixtures SHA256: dca6ec409636c56da3a89846ff50f79a8191dbaf16103536e744e32861d7040b
 BIND Modules SHA256: 470b5808b2e65ad606f6e46df325c44a2f2e152ac070336762893f9681fd0767
 BIND Canonical Notes sources SHA256: 89993d0d22864a5eda57ed0d214e22688d41b33a72fca2c33ff03f22f7f347b3
 BIND Research source notes SHA256: 9bd97f12ce179ddbd2a2042f6d765380056357646fa18982e87daa6a89cb274d
-BIND Verifier source SHA256: 3884edf596ee89b693974e7c0dbbe98186002920e18f407a287bd4705acf20b8
+BIND Verifier source SHA256: 5bcadafe4580b53acd8ba2afd9ce7efdc7e620c0fb13a20467b494bc02dfdf7d
 BIND Generated JSON SHA256: 23ed0c56d1affd70ece09ba22dc54825640e21cd3c3ee88969548340d4a89879
 BIND Download ZIP SHA256: df4a99f8bee18d738b495b70f94db1a2163a85510abe5e0e0ccff97c0c6730f3
 Generated JSON and deterministic ZIP checked byte-for-byte when run without --write.

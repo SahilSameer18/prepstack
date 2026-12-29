@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "sql-module-dates-timezones:dates-timezones-1",
+      "title": "Dates and time zones: Choose what a value means",
+      "url": "/sql/learn/dates-timezones#dates-timezones-1",
+      "text": "SQL: Dates and time zones > Choose what a value means\n\nA timestamp without time zone is a local date and clock reading. A timestamptz represents an instant; PostgreSQL stores it internally in UTC and displays it in the session zone. It does not remember the original zone name. Store that name separately when the business needs it."
+    },
+    {
+      "id": "sql-module-dates-timezones:dates-timezones-2",
+      "title": "Dates and time zones: Name the reporting calendar",
+      "url": "/sql/learn/dates-timezones#dates-timezones-2",
+      "text": "SQL: Dates and time zones > Name the reporting calendar\n\nAn instant can fall on different dates in different zones. Choose the reporting zone before extracting a day or month. AT TIME ZONE interprets a timestamp as a local clock in a named zone; applied to timestamptz it instead returns that zone's local clock."
+    },
+    {
+      "id": "sql-module-dates-timezones:dates-timezones-3",
+      "title": "Dates and time zones: Use two boundaries",
+      "url": "/sql/learn/dates-timezones#dates-timezones-3",
+      "text": "SQL: Dates and time zones > Use two boundaries\n\nA half-open range includes its start and excludes its end. This includes midnight once across adjacent reports and avoids guessing an end-of-day fractional second. Derive both local midnights in America/New_York and compare the original instant column against them."
+    },
+    {
+      "id": "sql-module-dates-timezones:dates-timezones-4",
+      "title": "Dates and time zones: Expect daylight-saving changes",
+      "url": "/sql/learn/dates-timezones#dates-timezones-4",
+      "text": "SQL: Dates and time zones > Expect daylight-saving changes\n\nDaylight saving time changes local clock offsets during the year. A fixed offset cannot describe that whole calendar. The spring day's elapsed time is 23 hours and the autumn day's is 25 in this example. Adding a fixed 24 hours is a different question from finding the next local midnight."
+    },
+    {
+      "id": "sql-module-dates-timezones:dates-timezones-5",
+      "title": "Dates and time zones: Reject hidden assumptions",
+      "url": "/sql/learn/dates-timezones#dates-timezones-5",
+      "text": "SQL: Dates and time zones > Reject hidden assumptions\n\nA local clock during a repeated or skipped hour needs an explicit interpretation policy. Prefer an offset-bearing instant when recording an event. Avoid mixing timestamp and timestamptz in comparisons without deciding the zone: session settings can otherwise supply an unintended interpretation."
+    },
+    {
+      "id": "sql-module-dates-timezones:intro",
+      "title": "Dates and time zones: Learning goal",
+      "url": "/sql/learn/dates-timezones",
+      "text": "SQL: Dates and time zones > Learning goal\n\nBuild reliable reporting boundaries in a named time zone."
+    },
+    {
+      "id": "sql-module-expressions-null:contact",
+      "title": "Calculate values and handle missing data: Define blank before calling it missing",
+      "url": "/sql/learn/expressions-null#contact",
+      "text": "SQL: Calculate values and handle missing data > Define blank before calling it missing\n\nFor this exercise only, leading/trailing ordinary spaces are ignored and empty text counts as missing. TRIM removes those surrounding spaces; NULLIF converts the resulting empty text to NULL; COALESCE supplies the display label. This does not remove every possible whitespace character or validate an email address.\n\nLOWER changes case. A policy that lowercases a contact field needs a reason and a locale assumption. LIKE uses % for any sequence and _ for one character; a literal wildcard needs escaping. PostgreSQL ILIKE is its case-insensitive extension, not a portable spelling of LIKE."
+    },
+    {
+      "id": "sql-module-expressions-null:intro",
+      "title": "Calculate values and handle missing data: Learning goal",
+      "url": "/sql/learn/expressions-null",
+      "text": "SQL: Calculate values and handle missing data > Learning goal\n\nExplain missing-data and denominator policies before calculating a value."
+    },
+    {
+      "id": "sql-module-expressions-null:labels",
+      "title": "Calculate values and handle missing data: Turn requirements into labels",
+      "url": "/sql/learn/expressions-null#labels",
+      "text": "SQL: Calculate values and handle missing data > Turn requirements into labels\n\nAssume the report day is 1 February 2026. An enabled subscription is current when its end date is missing or is on/after that day. CASE checks its WHEN conditions in order and returns the first true branch. Put the disabled rule first so a missing end date never revives a disabled subscription.\n\nAn expression calculates a value from inputs. CASE, arithmetic and text functions are expressions; they do not change the stored row. CASE result branches need compatible types. A missing ELSE produces NULL when no branch matches."
+    },
+    {
+      "id": "sql-module-expressions-null:ratios",
+      "title": "Calculate values and handle missing data: Choose types before division",
+      "url": "/sql/learn/expressions-null#ratios",
+      "text": "SQL: Calculate values and handle missing data > Choose types before division\n\nInteger division drops the fractional part toward zero. Casting its already-truncated answer to numeric is too late. Cast an operand first, or use a numeric literal before dividing. A cast explicitly asks for a type conversion; it does not make invalid text convertible.\n\nOur rate policy is: zero eligible users means the rate is unavailable, represented by NULL. NULLIF turns that denominator into NULL. ROUND sets two displayed decimal places. COALESCE would replace NULL with a chosen fallback, but displaying zero would claim a measured zero rate."
+    },
+    {
+      "id": "sql-module-expressions-null:types",
+      "title": "Calculate values and handle missing data: Exact values and display rules",
+      "url": "/sql/learn/expressions-null#types",
+      "text": "SQL: Calculate values and handle missing data > Exact values and display rules\n\nUse numeric for exact decimal amounts and specify needed precision and scale, the total digits and digits after the decimal point. A numeric(6,2) column rounds stored values to two fractional digits and rejects values that cannot fit. real and double precision are approximate binary types; their extra speed or range does not make them exact money storage.\n\nKeep calculation precision until the report boundary. Rounding each item before summing can answer a different question from rounding the final total. Decide which rule the business requires."
+    },
+    {
+      "id": "sql-module-expressions-null:unknown",
+      "title": "Calculate values and handle missing data: A missing value is not a false value",
+      "url": "/sql/learn/expressions-null#unknown",
+      "text": "SQL: Calculate values and handle missing data > A missing value is not a false value\n\nThe shared reference explains unknown, the third result of a Boolean expression. This fixture keeps the comparison result visible beside the original date. WHERE retains only true, so comparing a missing end date with today cannot implement an open-ended subscription rule by itself.\n\nUse IS NULL to test missingness. Ordinary equality to NULL does not test it. NOT unknown remains unknown; adding NOT does not repair a missing-data policy."
+    },
+    {
+      "id": "sql-module-grouping-aggregation:counts",
+      "title": "Summarize the right rows: Count rows, known values or entities?",
+      "url": "/sql/learn/grouping-aggregation#counts",
+      "text": "SQL: Summarize the right rows > Count rows, known values or entities?\n\nA row count and a count of recorded amounts answer different questions. An order can exist with its amount missing. AVG uses only recorded amounts, so it is not automatically revenue divided by all orders. Decide whether missing values mean unknown, zero or invalid data.\n\nConditional aggregation computes several summaries from the same groups. FILTER narrows the inputs of a particular aggregate. A CASE expression can also feed an aggregate; ensure its ELSE policy matches the intended count or total."
+    },
+    {
+      "id": "sql-module-grouping-aggregation:empty",
+      "title": "Summarize the right rows: No rows differs from a missing amount",
+      "url": "/sql/learn/grouping-aggregation#empty",
+      "text": "SQL: Summarize the right rows > No rows differs from a missing amount\n\nWithout GROUP BY, an aggregate query over empty input still produces one summary row. COUNT is zero while SUM and AVG are NULL. With GROUP BY, empty input makes no groups and therefore no result rows. These are different output contracts.\n\nCOALESCE can present an empty sum as zero if the report requires it. Keep enough information to distinguish no orders from existing orders with unrecorded amounts; a fallback value alone loses that distinction."
+    },
+    {
+      "id": "sql-module-grouping-aggregation:groups",
+      "title": "Summarize the right rows: Describe one summary row",
+      "url": "/sql/learn/grouping-aggregation#groups",
+      "text": "SQL: Summarize the right rows > Describe one summary row\n\nOur assumed order table has one row per order, identified by id. We want one row per customer with enough paid orders. First keep paid input rows with WHERE. Then group by customer_id. Finally use HAVING to keep only groups meeting the threshold.\n\nBefore running the query, list the qualifying order IDs in each group. Adding amounts is now simple arithmetic. Do not group on a name merely because the display asks for it; different customers may share that name."
+    },
+    {
+      "id": "sql-module-grouping-aggregation:intro",
+      "title": "Summarize the right rows: Learning goal",
+      "url": "/sql/learn/grouping-aggregation",
+      "text": "SQL: Summarize the right rows > Learning goal\n\nDefend a total using counts, missing-value checks and the result grain."
+    },
+    {
+      "id": "sql-module-grouping-aggregation:preserve",
+      "title": "Summarize the right rows: Include customers with no orders",
+      "url": "/sql/learn/grouping-aggregation#preserve",
+      "text": "SQL: Summarize the right rows > Include customers with no orders\n\nThis next variation uses LEFT JOIN, explained in the following lesson, to keep every customer. Count the nonnullable order ID, not the joined row: an unmatched customer still has one placeholder row. Keep both order_count and known_amounts beside the display total.\n\nHere the display requirement says zero when nothing can be summed. The accompanying counts show why that zero appeared. If the business needs unknown revenue rather than a display fallback, retain the NULL total."
+    },
+    {
+      "id": "sql-module-grouping-aggregation:valid",
+      "title": "Summarize the right rows: Grouping rules and safe extensions",
+      "url": "/sql/learn/grouping-aggregation#valid",
+      "text": "SQL: Summarize the right rows > Grouping rules and safe extensions\n\nOrdinarily, selected columns outside an aggregate must be grouped. PostgreSQL also recognizes a functional dependency when a base table primary key is included: that key fixes the other columns from that table. Do not generalize this to every unique-looking column, joined result or database engine. Group explicit IDs and labels for a readable portable starting point.\n\nWhen joining two child collections, adding GROUP BY afterwards does not undo the multiplied inputs. The next lesson traces that failure and reduces each child to the required grain before joining. For order-sensitive aggregates such as a text list, place ordering inside the aggregate rather than relying on the input scan order."
+    },
+    {
+      "id": "sql-module-joins:cross-self",
+      "title": "Combine tables without losing the question: Use deliberate combinations and aliases",
+      "url": "/sql/learn/joins#cross-self",
+      "text": "SQL: Combine tables without losing the question > Use deliberate combinations and aliases\n\nA cross join produces every pair. It can intentionally build a size/color grid, but an accidental missing relationship can be expensive and incorrect. A self join uses two aliases of the same table, for example employee and manager. The aliases represent different roles, not two copies of stored data."
+    },
+    {
+      "id": "sql-module-joins:fanout",
+      "title": "Combine tables without losing the question: Two child tables multiply each other",
+      "url": "/sql/learn/joins#fanout",
+      "text": "SQL: Combine tables without losing the question > Two child tables multiply each other\n\nAssume an order has two items and two refunds. The join makes each item pair with each refund: two times two gives four rows. An item amount repeats per refund and a refund amount repeats per item. Inspect those intermediate rows before adding SUM."
+    },
+    {
+      "id": "sql-module-joins:filter",
+      "title": "Combine tables without losing the question: Moving a predicate changes the question",
+      "url": "/sql/learn/joins#filter",
+      "text": "SQL: Combine tables without losing the question > Moving a predicate changes the question\n\nThe counterexample starts with all orders matching each customer, then WHERE removes rows whose order status is not paid. The NULL-extended row fails that filter too, so some customers disappear. Decide whether you want all customers with optional paid details, or only customers with paid orders.\n\nFor an absence test, use a right-side key that cannot be NULL in a real matched row. Testing a nullable amount for NULL would confuse a missing amount with a missing order. NOT EXISTS in the next lesson expresses absence without building a joined result."
+    },
+    {
+      "id": "sql-module-joins:forms",
+      "title": "Combine tables without losing the question: Recognize the other join shapes",
+      "url": "/sql/learn/joins#forms",
+      "text": "SQL: Combine tables without losing the question > Recognize the other join shapes\n\nA right join preserves its right input and can often be written more readably by swapping the tables in a left join. A full join keeps unmatched rows from both sides, useful for reconciliation. The example preserves the unassigned order as well as customers without orders. PostgreSQL supports FULL JOIN; MySQL 8.4 has no direct FULL OUTER JOIN form."
+    },
+    {
+      "id": "sql-module-joins:intro",
+      "title": "Combine tables without losing the question: Learning goal",
+      "url": "/sql/learn/joins",
+      "text": "SQL: Combine tables without losing the question > Learning goal\n\nPredict joined rows before choosing a join or calculating totals."
+    },
+    {
+      "id": "sql-module-joins:match",
+      "title": "Combine tables without losing the question: Trace pairs using IDs",
+      "url": "/sql/learn/joins#match",
+      "text": "SQL: Combine tables without losing the question > Trace pairs using IDs\n\nThe assumed customer table has unique IDs; the order table can hold many orders per customer. Joining their keys creates one row for each matching customer/order pair. A shared display name is not a relationship. Joining on name could connect different people.\n\nStart by tracing each order ID. A customer with two matching orders appears twice, which is correct for one row per order. If the requested result is one row per customer, you still need an existence test or an intentional summary."
+    },
+    {
+      "id": "sql-module-joins:preserve",
+      "title": "Combine tables without losing the question: Decide which missing rows to keep",
+      "url": "/sql/learn/joins#preserve",
+      "text": "SQL: Combine tables without losing the question > Decide which missing rows to keep\n\nA left join can preserve a customer even when no right-side row matches the ON condition. Here only paid orders qualify as matches. A customer whose only order is pending therefore gets a NULL-extended right side. Look at the order ID to see which result rows are placeholders."
+    },
+    {
+      "id": "sql-module-joins:repair",
+      "title": "Combine tables without losing the question: Reduce each child before joining",
+      "url": "/sql/learn/joins#repair",
+      "text": "SQL: Combine tables without losing the question > Reduce each child before joining\n\nThe fresh variation asks for one net amount per order. Aggregate items to one row per order and refunds to one row per order independently, then join those summaries. This makes each summary match at most once. Equal-valued real items must still both count; DISTINCT amount cannot repair the grain.\n\nThe fallback zero is safe here only under the stated assumption: no item/refund rows mean no posted item/refund amount. Missing monetary values would need a separate policy."
+    },
+    {
+      "id": "sql-module-query-foundations:duplicates",
+      "title": "Read rows and ask a clear question: Repeated values are not repeated people",
+      "url": "/sql/learn/query-foundations#duplicates",
+      "text": "SQL: Read rows and ask a clear question > Repeated values are not repeated people\n\nThe next query intentionally asks for names. DISTINCT removes repeated complete output rows; it cannot recover the customer IDs you left out. A messaging job that deduplicates on name loses a real customer. Keep the key whenever the question is about people."
+    },
+    {
+      "id": "sql-module-query-foundations:filters",
+      "title": "Read rows and ask a clear question: Combine conditions deliberately",
+      "url": "/sql/learn/query-foundations#filters",
+      "text": "SQL: Read rows and ask a clear question > Combine conditions deliberately\n\nComparisons such as =, < and >= produce conditions. AND requires both conditions; OR permits either. Parentheses show which conditions belong together. If the rule is active AND (Pune OR Delhi), an inactive customer in Delhi must still be excluded. Build that counterexample whenever a filter mixes AND and OR.\n\nAS gives an output column a readable alias, or temporary name. It does not rename stored data. Use the original input expression in WHERE: an output alias is not available there at the same query level."
+    },
+    {
+      "id": "sql-module-query-foundations:intro",
+      "title": "Read rows and ask a clear question: Learning goal",
+      "url": "/sql/learn/query-foundations",
+      "text": "SQL: Read rows and ask a clear question > Learning goal\n\nDescribe what one output row represents before writing a query."
+    },
+    {
+      "id": "sql-module-query-foundations:meaning",
+      "title": "Read rows and ask a clear question: Meaning and execution are different",
+      "url": "/sql/learn/query-foundations#meaning",
+      "text": "SQL: Read rows and ask a clear question > Meaning and execution are different\n\nUse the shared query-order reference to reason about what the clauses mean. PostgreSQL can choose a physical plan, the actual method of reading and combining rows, that differs from this teaching sequence while preserving the result. A query that looks first in the text is not necessarily performed first."
+    },
+    {
+      "id": "sql-module-query-foundations:order",
+      "title": "Read rows and ask a clear question: A first page needs a tie rule",
+      "url": "/sql/learn/query-foundations#order",
+      "text": "SQL: Read rows and ask a clear question > A first page needs a tie rule\n\nORDER BY states the promised result order. LIMIT keeps only a bounded number of rows after that ordering. Points alone can tie, so order by points descending and then unique id ascending. An insertion order or a previous result does not promise the order of a later query.\n\nThe fresh requirement below asks for a different first page: active customers with the fewest points first. Translate the changed rule into both direction and tie handling; do not merely change LIMIT."
+    },
+    {
+      "id": "sql-module-query-foundations:start",
+      "title": "Read rows and ask a clear question: Begin with a table",
+      "url": "/sql/learn/query-foundations#start",
+      "text": "SQL: Read rows and ask a clear question > Begin with a table\n\nA table holds rows with named columns. In this assumed customer table, each row describes one customer. The integer id is its primary key: it identifies a row and cannot repeat or be NULL. Two customers may share a name. A column has a type: points is an integer, active is a Boolean true/false value, and name is text.\n\nOur first question is: which active customers in Pune should receive a message? The output needs their IDs and names, not every stored field. FROM chooses the input table, WHERE keeps qualifying rows, and SELECT chooses the output expressions. Read the input and predict the IDs before opening the result."
+    },
+    {
+      "id": "sql-module-query-patterns:intro",
+      "title": "Query patterns: Learning goal",
+      "url": "/sql/learn/query-patterns",
+      "text": "SQL: Query patterns > Learning goal\n\nState identity, time, ties and output grain before choosing a pattern."
+    },
+    {
+      "id": "sql-module-query-patterns:query-patterns-1",
+      "title": "Query patterns: Latest means an ordered choice",
+      "url": "/sql/learn/query-patterns#query-patterns-1",
+      "text": "SQL: Query patterns > Latest means an ordered choice\n\nOne latest state per entity needs an ordering rule and a winner for equal timestamps. Rank within each entity and filter outside. Top-N per group uses the same structure; use ROW_NUMBER for exactly N entries or a score rank to include business ties."
+    },
+    {
+      "id": "sql-module-query-patterns:query-patterns-2",
+      "title": "Query patterns: Deduplication needs an identity",
+      "url": "/sql/learn/query-patterns#query-patterns-2",
+      "text": "SQL: Query patterns > Deduplication needs an identity\n\nDeduplication means retaining one row for a declared logical identity. DISTINCT on the displayed payload can erase different events. Partition by the source key and choose a retained row deliberately. If repeated keys disagree, decide whether to reject, keep earliest, or keep latest before writing data."
+    },
+    {
+      "id": "sql-module-query-patterns:query-patterns-3",
+      "title": "Query patterns: Find gaps and islands",
+      "url": "/sql/learn/query-patterns#query-patterns-3",
+      "text": "SQL: Query patterns > Find gaps and islands\n\nAn island is a consecutive run. Reduce activity to one row per user per reporting day first. On consecutive dates, day minus row position stays constant; a missing date changes that grouping key. A weekend-skipping business calendar needs a different sequence."
+    },
+    {
+      "id": "sql-module-query-patterns:query-patterns-4",
+      "title": "Query patterns: Define cohorts and denominators",
+      "url": "/sql/learn/query-patterns#query-patterns-4",
+      "text": "SQL: Query patterns > Define cohorts and denominators\n\nA cohort is a group sharing a starting condition. Here it is the UTC signup date; day-one retention means any activity on the next calendar date, not within 24 hours. The denominator is two signed-up users, and one returns, so retention is 1 / 2. EXISTS prevents repeated activity from increasing the count."
+    },
+    {
+      "id": "sql-module-query-patterns:query-patterns-5",
+      "title": "Query patterns: Require ordered funnel stages",
+      "url": "/sql/learn/query-patterns#query-patterns-5",
+      "text": "SQL: Query patterns > Require ordered funnel stages\n\nA funnel measures movement through stated stages. Define eligibility, stage order and the allowed time window. Here eligibility is a view, and any strictly later buy converts once. The example has no maximum conversion delay; add one if required. Counting raw joined events would overcount repeated purchases."
+    },
+    {
+      "id": "sql-module-query-patterns:query-patterns-6",
+      "title": "Query patterns: Build the calendar before rolling",
+      "url": "/sql/learn/query-patterns#query-patterns-6",
+      "text": "SQL: Query patterns > Build the calendar before rolling\n\nA rolling metric moves its window along time. Three observed rows can span more than three days. This example creates every date and treats absent activity as zero, then takes three rows. That zero policy is unsuitable when absence means unknown data."
+    },
+    {
+      "id": "sql-module-query-patterns:query-patterns-7",
+      "title": "Query patterns: Page using the whole order",
+      "url": "/sql/learn/query-patterns#query-patterns-7",
+      "text": "SQL: Query patterns > Page using the whole order\n\nKeyset pagination continues after the last ordered key. The composite cursor includes both time and id. Mixed directions or NULL sort keys need a corresponding predicate. A cursor does not freeze the dataset: changing sort keys or committed rows can change later pages. A CTE names steps; PostgreSQL may fold a side-effect-free CTE into its parent rather than storing it separately."
+    },
+    {
+      "id": "sql-module-query-plans-indexes:intro",
+      "title": "Query plans and indexes: Learning goal",
+      "url": "/sql/learn/query-plans-indexes",
+      "text": "SQL: Query plans and indexes > Learning goal\n\nInvestigate a plan without inventing speed guarantees."
+    },
+    {
+      "id": "sql-module-query-plans-indexes:query-plans-indexes-1",
+      "title": "Query plans and indexes: First prove the answer",
+      "url": "/sql/learn/query-plans-indexes#query-plans-indexes-1",
+      "text": "SQL: Query plans and indexes > First prove the answer\n\nAn execution plan describes how PostgreSQL intends to obtain rows. Before tuning, verify the query's result and representative input sizes. An index is an extra lookup structure with storage and write costs. This small example checks correctness after adding one; it cannot establish production performance."
+    },
+    {
+      "id": "sql-module-query-plans-indexes:query-plans-indexes-2",
+      "title": "Query plans and indexes: Read the tree from its inputs",
+      "url": "/sql/learn/query-plans-indexes#query-plans-indexes-2",
+      "text": "SQL: Query plans and indexes > Read the tree from its inputs\n\nA sequential scan examines table rows. An index scan follows an index and may fetch table rows. A filter discards rows after a node produces candidates. Join nodes combine inputs; nested loop, hash and merge joins suit different circumstances. Follow rows upward and ask where estimates or repeated work grow."
+    },
+    {
+      "id": "sql-module-query-plans-indexes:query-plans-indexes-3",
+      "title": "Query plans and indexes: Separate estimates from execution",
+      "url": "/sql/learn/query-plans-indexes#query-plans-indexes-3",
+      "text": "SQL: Query plans and indexes > Separate estimates from execution\n\nEXPLAIN gives estimates. Cost is in planner units, not milliseconds. EXPLAIN ANALYZE executes the statement and adds observed rows, timing and loops. Compare estimated rows to actual rows at the same node; actual rows are reported per loop when a node repeats. BUFFERS can add block-access information.\n\nThe accompanying local PostgreSQL 18.7 check uses 30,000 synthetic orders and fresh statistics. Its unindexed customer/date query used a sequential scan; after adding the matching index it used a bitmap index scan feeding a bitmap heap scan. Both produced the same 27 ordered rows, with 27 estimated rows at the scan. These are recorded outcomes for that generated dataset, not a promised plan or speedup."
+    },
+    {
+      "id": "sql-module-query-plans-indexes:query-plans-indexes-4",
+      "title": "Query plans and indexes: Choose columns for the actual predicates",
+      "url": "/sql/learn/query-plans-indexes#query-plans-indexes-4",
+      "text": "SQL: Query plans and indexes > Choose columns for the actual predicates\n\nFor a multicolumn B-tree, leading equality conditions and the first range condition usually narrow the scanned portion. The example pairs customer equality with a date range. PostgreSQL 18 can sometimes use skip scan without a leading-column equality, so 'the index is unusable' is too absolute. Check the measured plan."
+    },
+    {
+      "id": "sql-module-query-plans-indexes:query-plans-indexes-5",
+      "title": "Query plans and indexes: Consider expressions and selectivity",
+      "url": "/sql/learn/query-plans-indexes#query-plans-indexes-5",
+      "text": "SQL: Query plans and indexes > Consider expressions and selectivity\n\nSelectivity means the fraction of rows a condition keeps. When most rows qualify, a sequential scan may cost less than many index lookups. Small tables can also favor a scan. Statistics, data distribution and expression matching matter. An expression index can support the matching expression; verify the actual plan rather than assuming it is chosen."
+    },
+    {
+      "id": "sql-module-query-plans-indexes:query-plans-indexes-6",
+      "title": "Query plans and indexes: Use a disposable measurement boundary",
+      "url": "/sql/learn/query-plans-indexes#query-plans-indexes-6",
+      "text": "SQL: Query plans and indexes > Use a disposable measurement boundary\n\nEXPLAIN ANALYZE on UPDATE or DELETE really changes rows. Rollback can undo ordinary transactional table changes, but sequence advances and external side effects are not universally undone. Use disposable local data. Record PostgreSQL version, input size, statistics, query, index definitions and real plans; compare answers before comparing work."
+    },
+    {
+      "id": "sql-module-recursive-ctes:intro",
+      "title": "Recursive CTEs: Learning goal",
+      "url": "/sql/learn/recursive-ctes",
+      "text": "SQL: Recursive CTEs > Learning goal\n\nExplain each round, unreachable rows and cycle protection."
+    },
+    {
+      "id": "sql-module-recursive-ctes:recursive-ctes-1",
+      "title": "Recursive CTEs: Start with one known row",
+      "url": "/sql/learn/recursive-ctes#recursive-ctes-1",
+      "text": "SQL: Recursive CTEs > Start with one known row\n\nA recursive CTE is a named query that refers to its own earlier results. Its starting term supplies roots. Its recursive term finds the next rows. Think in rounds: Ari, then Bo, then Cy. PostgreSQL evaluates a working set repeatedly; the final display order is a separate choice."
+    },
+    {
+      "id": "sql-module-recursive-ctes:recursive-ctes-2",
+      "title": "Recursive CTEs: Explain why it stops",
+      "url": "/sql/learn/recursive-ctes#recursive-ctes-2",
+      "text": "SQL: Recursive CTEs > Explain why it stops\n\nThe example carries a path: a list of visited ids. It accepts a child only when that id is absent from the path. In a finite graph this prevents revisiting a node on that path. A depth cap can bound work, but it also truncates answers; it must be a stated requirement, not a hidden fix."
+    },
+    {
+      "id": "sql-module-recursive-ctes:recursive-ctes-3",
+      "title": "Recursive CTEs: Choose nodes or paths",
+      "url": "/sql/learn/recursive-ctes#recursive-ctes-3",
+      "text": "SQL: Recursive CTEs > Choose nodes or paths\n\nUNION removes duplicate complete rows. If path or depth changes, revisiting the same node may still produce a different row. It is not a universal cycle guard. In a diamond, two paths to one node can be useful results. Deduplicate node ids at the end only when the question asks for reachable nodes."
+    },
+    {
+      "id": "sql-module-recursive-ctes:recursive-ctes-4",
+      "title": "Recursive CTEs: Handle missing and disconnected data",
+      "url": "/sql/learn/recursive-ctes#recursive-ctes-4",
+      "text": "SQL: Recursive CTEs > Handle missing and disconnected data\n\nAn orphan points to a missing parent. A walk starting at a valid root never reaches it. A graph can also contain a disconnected cycle with no root. Decide whether to reject such data, report it separately, or start from a specified node. An empty root selection returns no rows."
+    },
+    {
+      "id": "sql-module-recursive-ctes:recursive-ctes-5",
+      "title": "Recursive CTEs: Separate traversal and presentation",
+      "url": "/sql/learn/recursive-ctes#recursive-ctes-5",
+      "text": "SQL: Recursive CTEs > Separate traversal and presentation\n\nORDER BY on the final query gives a display order; it does not force the engine to visit rows in that order. PostgreSQL also provides SEARCH for ordering information and CYCLE for cycle marking. Either approach still needs a clear choice of identity and intended output."
+    },
+    {
+      "id": "sql-module-safe-data-changes:intro",
+      "title": "Safe data changes: Learning goal",
+      "url": "/sql/learn/safe-data-changes",
+      "text": "SQL: Safe data changes > Learning goal\n\nCheck affected rows, constraints and resulting state."
+    },
+    {
+      "id": "sql-module-safe-data-changes:safe-data-changes-1",
+      "title": "Safe data changes: Make the precondition part of the write",
+      "url": "/sql/learn/safe-data-changes#safe-data-changes-1",
+      "text": "SQL: Safe data changes > Make the precondition part of the write\n\nDML means statements that change data: INSERT, UPDATE and DELETE. Here the invariant, a rule that must remain true, is nonnegative stock. The guarded UPDATE checks availability and subtracts in one statement. RETURNING reports rows actually changed; a zero-row result needs an application decision."
+    },
+    {
+      "id": "sql-module-safe-data-changes:safe-data-changes-2",
+      "title": "Safe data changes: Handle the no-change path",
+      "url": "/sql/learn/safe-data-changes#safe-data-changes-2",
+      "text": "SQL: Safe data changes > Handle the no-change path\n\nA missing sku and insufficient quantity both produce no row in this example. Distinguish them only if the product needs different responses, using a deliberate concurrency policy. Validate that requested quantity is a positive integer at the application boundary. CHECK is a final database safeguard, not request validation.\n\nA separate two-session local check starts with five units. Session A reserves three without committing. Session B requests three and is observed waiting for A. After A commits, B rechecks the guard and changes no row; two units remain. This demonstrates this guarded update and schedule, rather than every possible inventory workflow."
+    },
+    {
+      "id": "sql-module-safe-data-changes:safe-data-changes-3",
+      "title": "Safe data changes: Choose the conflict contract",
+      "url": "/sql/learn/safe-data-changes#safe-data-changes-3",
+      "text": "SQL: Safe data changes > Choose the conflict contract\n\nAn upsert inserts or updates on a supported unique conflict. The primary key declares which sku is unique. excluded holds the proposed values. This example overwrites quantity; an additive restock has different replay behavior. Atomic insert-or-update does not enforce every business rule or make external effects atomic."
+    },
+    {
+      "id": "sql-module-safe-data-changes:safe-data-changes-4",
+      "title": "Safe data changes: Reject ambiguous input",
+      "url": "/sql/learn/safe-data-changes#safe-data-changes-4",
+      "text": "SQL: Safe data changes > Reject ambiguous input\n\nA single ON CONFLICT DO UPDATE statement cannot affect one target row twice. Deduplicate or reject repeated proposed keys before retrying. For UPDATE FROM, ensure at most one source row matches each target; otherwise the chosen source match is not reliably predictable."
+    },
+    {
+      "id": "sql-module-safe-data-changes:safe-data-changes-5",
+      "title": "Safe data changes: Verify deletion and key semantics",
+      "url": "/sql/learn/safe-data-changes#safe-data-changes-5",
+      "text": "SQL: Safe data changes > Verify deletion and key semantics\n\nA DELETE without a suitable WHERE may remove every row. Check returned identities and survivors on disposable data first. Unique keys ordinarily allow multiple NULLs; PostgreSQL's NULLS NOT DISTINCT changes that rule. Choose whether missing keys are valid identities before upserting them."
+    },
+    {
+      "id": "sql-module-safe-data-changes:safe-data-changes-6",
+      "title": "Safe data changes: Keep portability explicit",
+      "url": "/sql/learn/safe-data-changes#safe-data-changes-6",
+      "text": "SQL: Safe data changes > Keep portability explicit\n\nPostgreSQL uses an explicit ON CONFLICT target. MySQL's ON DUPLICATE KEY UPDATE follows its own unique-key conflict rules; do not paste one dialect into another. A read-then-insert sequence alone cannot arbitrate concurrent callers. Use the declared constraint and handle independent errors."
+    },
+    {
+      "id": "sql-module-safe-schema-changes:intro",
+      "title": "Safe schema changes: Learning goal",
+      "url": "/sql/learn/safe-schema-changes",
+      "text": "SQL: Safe schema changes > Learning goal\n\nDesign an additive transition with verification and a recovery path."
+    },
+    {
+      "id": "sql-module-safe-schema-changes:safe-schema-changes-1",
+      "title": "Safe schema changes: Expand before replacing",
+      "url": "/sql/learn/safe-schema-changes#safe-schema-changes-1",
+      "text": "SQL: Safe schema changes > Expand before replacing\n\nA migration changes stored structure or data. A compatible transition lets old and new application versions overlap. Add a nullable column first, let new readers fall back to the old value, and keep the old column until old code is retired. Changing a name in one step can break still-running readers."
+    },
+    {
+      "id": "sql-module-safe-schema-changes:safe-schema-changes-2",
+      "title": "Safe schema changes: Backfill in bounded work",
+      "url": "/sql/learn/safe-schema-changes#safe-schema-changes-2",
+      "text": "SQL: Safe schema changes > Backfill in bounded work\n\nA backfill fills existing rows. Use stable key ranges and a restart condition such as the NULL guard here. Production batch size depends on table size, traffic and measured load; the two-row fixture establishes behavior, not a safe deployment batch size. During overlap, define which writers maintain both columns and how conflicting updates are resolved."
+    },
+    {
+      "id": "sql-module-safe-schema-changes:safe-schema-changes-3",
+      "title": "Safe schema changes: Enforce future writes and inspect old data",
+      "url": "/sql/learn/safe-schema-changes#safe-schema-changes-3",
+      "text": "SQL: Safe schema changes > Enforce future writes and inspect old data\n\nNOT VALID can defer existing-row checks for supported constraint types while checking subsequent writes. It is not supported for every constraint. The example adds a CHECK, demonstrates rejection and validation failure, repairs old data, then validates. PostgreSQL 18 also supports this option for foreign-key and not-null constraints."
+    },
+    {
+      "id": "sql-module-safe-schema-changes:safe-schema-changes-4",
+      "title": "Safe schema changes: Budget locks explicitly",
+      "url": "/sql/learn/safe-schema-changes#safe-schema-changes-4",
+      "text": "SQL: Safe schema changes > Budget locks explicitly\n\nALTER TABLE normally takes ACCESS EXCLUSIVE unless its subcommand documents a weaker lock; combined changes take the strongest needed lock. Validation of this CHECK uses a weaker lock than many table changes. Even a short command can wait behind other work. Choose lock and statement time limits and an operational retry plan before applying it to a live table."
+    },
+    {
+      "id": "sql-module-safe-schema-changes:safe-schema-changes-5",
+      "title": "Safe schema changes: Know concurrent index limits",
+      "url": "/sql/learn/safe-schema-changes#safe-schema-changes-5",
+      "text": "SQL: Safe schema changes > Know concurrent index limits\n\nCREATE INDEX CONCURRENTLY allows normal writes during the build but adds work and waits. It cannot run inside a transaction block. Failure can leave an invalid index that must be inspected and repaired or dropped before retrying; a failed concurrent unique build may still enforce uniqueness. Concurrent does not mean no lock, no load or automatic recovery.\n\nThe separate local check attempts a concurrent unique index over duplicate labels and receives a uniqueness error. It checks that the leftover index is invalid, drops that index, repairs the duplicate row and successfully rebuilds it. Another two-session check holds a reader transaction open: ALTER TABLE hits the configured lock timeout, then succeeds after that reader rolls back. These controlled outcomes do not measure production waiting or prove every failed unique build enforces uniqueness."
+    },
+    {
+      "id": "sql-module-safe-schema-changes:safe-schema-changes-6",
+      "title": "Safe schema changes: Contract only after verification",
+      "url": "/sql/learn/safe-schema-changes#safe-schema-changes-6",
+      "text": "SQL: Safe schema changes > Contract only after verification\n\nAfter checking data and moving every reader and writer, a later release can remove fallback logic and obsolete columns. Keep that destructive cleanup separate and explicitly approved. Check partial backfills, failed validation, restart behavior and old/new reader compatibility before considering the transition ready. The local examples do not establish production lock duration."
+    },
+    {
+      "id": "sql-module-set-operations:all",
+      "title": "Combine results with a duplicate policy: Repeated observations are valid rows",
+      "url": "/sql/learn/set-operations#all",
+      "text": "SQL: Combine results with a duplicate policy > Repeated observations are valid rows\n\nThe counterexample keeps every occurrence. Three observations from one list and two from the other are five rows, not one city. Replacing UNION ALL with UNION would silently change an event count. Conversely, using UNION ALL for a unique picker creates repeated choices."
+    },
+    {
+      "id": "sql-module-set-operations:except",
+      "title": "Combine results with a duplicate policy: Subtract occurrences deliberately",
+      "url": "/sql/learn/set-operations#except",
+      "text": "SQL: Combine results with a duplicate policy > Subtract occurrences deliberately\n\nEXCEPT asks which left-side rows are absent on the right; EXCEPT ALL subtracts occurrence counts down to zero. The variation uses explicit repeated values so the difference cannot hide behind unique inputs. These are directional operations: swapping left and right can change the answer."
+    },
+    {
+      "id": "sql-module-set-operations:intersect",
+      "title": "Combine results with a duplicate policy: Membership and shared occurrences differ",
+      "url": "/sql/learn/set-operations#intersect",
+      "text": "SQL: Combine results with a duplicate policy > Membership and shared occurrences differ\n\nINTERSECT asks which complete rows appear in both inputs and normally returns each once. INTERSECT ALL keeps the smaller occurrence count from the two sides. With two Pune rows on the left and three on the right, two shared occurrences survive. NULL rows participate in this duplicate comparison too; this is not ordinary NULL = NULL filtering."
+    },
+    {
+      "id": "sql-module-set-operations:intro",
+      "title": "Combine results with a duplicate policy: Learning goal",
+      "url": "/sql/learn/set-operations",
+      "text": "SQL: Combine results with a duplicate policy > Learning goal\n\nPredict complete-row duplicate counts and make type and ordering rules explicit."
+    },
+    {
+      "id": "sql-module-set-operations:precedence",
+      "title": "Combine results with a duplicate policy: Group operations and order the final result",
+      "url": "/sql/learn/set-operations#precedence",
+      "text": "SQL: Combine results with a duplicate policy > Group operations and order the final result\n\nINTERSECT binds more tightly than UNION and EXCEPT. UNION and EXCEPT associate left to right. Use parentheses to show the intended combinations rather than expecting a reader to remember precedence.\n\nORDER BY at the end orders the combined result. A branch-local LIMIT or ORDER BY needs parentheses around that branch and does not establish the final output order. The final ORDER BY for a set result can use its output column name or position, not arbitrary input expressions."
+    },
+    {
+      "id": "sql-module-set-operations:shape",
+      "title": "Combine results with a duplicate policy: Compatible columns do not prove compatible meaning",
+      "url": "/sql/learn/set-operations#shape",
+      "text": "SQL: Combine results with a duplicate policy > Compatible columns do not prove compatible meaning\n\nBoth branches need the same number of columns and types that PostgreSQL can reconcile in each position. Column names alone do not align the data: positions do. Cast deliberately when a common representation is intended. A customer ID and an order ID can both be integers while representing different things.\n\nThis example deliberately returns two columns. Adding the source label means the same city from different sources is no longer the same complete row. State the desired grain again whenever the selected shape changes."
+    },
+    {
+      "id": "sql-module-set-operations:union",
+      "title": "Combine results with a duplicate policy: Start with the output contract",
+      "url": "/sql/learn/set-operations#union",
+      "text": "SQL: Combine results with a duplicate policy > Start with the output contract\n\nAssume two independent lists of city observations. One result row should represent a city value, regardless of how often observed. UNION fits that requirement. It compares complete output rows and removes repeated rows, including repeated NULL rows for duplicate elimination.\n\nIf one output row instead represents an observation, repeated occurrences matter. UNION ALL keeps them. The result does not remember a source unless you explicitly select a source column; adding that column also changes which complete rows can be duplicates."
+    },
+    {
+      "id": "sql-module-subqueries-ctes:correlated",
+      "title": "Ask about other rows with subqueries: Make the comparison relative to each row",
+      "url": "/sql/learn/subqueries-ctes#correlated",
+      "text": "SQL: Ask about other rows with subqueries > Make the comparison relative to each row\n\nA correlated subquery refers to the surrounding row. The variation compares each product against the known-price average in its own category. The aliases show which product supplies the category and which products supply the average. The threshold changes with the outer category; it is not the global average.\n\nEXISTS asks whether a matching row exists. Its selected values usually do not matter, so SELECT 1 is a useful convention. Several matches do not duplicate the outer row. Do not put side effects in an existence test or assume its subquery will run to completion."
+    },
+    {
+      "id": "sql-module-subqueries-ctes:empty",
+      "title": "Ask about other rows with subqueries: An empty membership input is its own case",
+      "url": "/sql/learn/subqueries-ctes#empty",
+      "text": "SQL: Ask about other rows with subqueries > An empty membership input is its own case\n\nWhen the right-side query returns no rows, IN is false and NOT IN is true, including for our missing outer key. Predict the empty case separately instead of applying the nonempty-NULL intuition. For a nonempty right side, a missing outer key generally leaves equality membership unknown.\n\nA rewrite from NOT IN to NOT EXISTS needs the same missing-key requirements, not just similar-looking syntax. Duplicate blocked rows do not affect existence; duplicate candidate rows would remain separate outer rows unless the task says otherwise."
+    },
+    {
+      "id": "sql-module-subqueries-ctes:exists",
+      "title": "Ask about other rows with subqueries: State the meaning of absence",
+      "url": "/sql/learn/subqueries-ctes#exists",
+      "text": "SQL: Ask about other rows with subqueries > State the meaning of absence\n\nAssume candidates are allowed when there is no blocked row with an equal lookup key. The fixture includes a matching key, an unmatched key and a missing outer key. NOT EXISTS keeps the latter two because ordinary equality does not make a missing key match anything.\n\nThat last outcome is a policy choice. If missing candidate keys must be rejected, add an explicit non-NULL requirement. If missing should match missing, use a NULL-safe comparison deliberately. These are different requirements, not interchangeable rewrites."
+    },
+    {
+      "id": "sql-module-subqueries-ctes:intro",
+      "title": "Ask about other rows with subqueries: Learning goal",
+      "url": "/sql/learn/subqueries-ctes",
+      "text": "SQL: Ask about other rows with subqueries > Learning goal\n\nChoose an expression that preserves the requested rows and explain its boundary cases."
+    },
+    {
+      "id": "sql-module-subqueries-ctes:membership",
+      "title": "Ask about other rows with subqueries: Expose the NULL trap instead of memorizing a ban",
+      "url": "/sql/learn/subqueries-ctes#membership",
+      "text": "SQL: Ask about other rows with subqueries > Expose the NULL trap instead of memorizing a ban\n\nIN tests membership in a single-column result here. A matching value makes IN true; no match with a NULL on the right can leave the answer unknown. NOT IN then remains unknown, and WHERE discards it. The visible Boolean columns below show why a nonmatching key can disappear."
+    },
+    {
+      "id": "sql-module-subqueries-ctes:scalar",
+      "title": "Ask about other rows with subqueries: Compare a value with a summary",
+      "url": "/sql/learn/subqueries-ctes#scalar",
+      "text": "SQL: Ask about other rows with subqueries > Compare a value with a summary\n\nA scalar subquery supplies one value. Here a summary of all known product prices supplies the comparison threshold. Compute that average by hand first: (10 + 30 + 40) / 3. The product with a missing price is neither above nor below the threshold.\n\nA scalar subquery must return one column and at most one row. Zero rows means NULL; more than one row is an error. An aggregate without GROUP BY still returns one row even on empty input, but its AVG can be NULL. Do not add LIMIT 1 to hide ambiguous data without a winner rule."
+    },
+    {
+      "id": "sql-module-subqueries-ctes:stages",
+      "title": "Ask about other rows with subqueries: Name stages to make the grain readable",
+      "url": "/sql/learn/subqueries-ctes#stages",
+      "text": "SQL: Ask about other rows with subqueries > Name stages to make the grain readable\n\nWITH names query stages, called common table expressions or CTEs, for one statement. In this example, paid_totals has one row per customer before the final filter. Naming that grain makes it easier to see why the final result has one row per qualifying customer. A derived table in FROM could express the same stage.\n\nA CTE is not a promise of a stored temporary result or a performance improvement. PostgreSQL can fold an eligible nonrecursive, side-effect-free CTE into its parent. Repeated references commonly favor materialization; MATERIALIZED and NOT MATERIALIZED affect that choice under their documented conditions. Examine a real plan before making a performance claim."
+    },
+    {
+      "id": "sql-module-subqueries-ctes:views",
+      "title": "Ask about other rows with subqueries: Reuse a query with the right scope",
+      "url": "/sql/learn/subqueries-ctes#views",
+      "text": "SQL: Ask about other rows with subqueries > Reuse a query with the right scope\n\nA view names a query for reuse beyond a single statement; an ordinary view does not itself store the query result. Use the shared Notes reference for the existing view explanation. A CTE is local to its statement. Neither a readable name nor a view alone establishes secure access; permissions and the view configuration still matter.\n\nUse the query-plans lesson later to compare alternative shapes on representative data. A join, correlated subquery and CTE are ways to state work; none is always the fastest spelling."
+    },
+    {
+      "id": "sql-module-transactions:intro",
+      "title": "Transactions and isolation: Learning goal",
+      "url": "/sql/learn/transactions",
+      "text": "SQL: Transactions and isolation > Learning goal\n\nUse commit, rollback and savepoints with the correct PostgreSQL snapshot contract."
+    },
+    {
+      "id": "sql-module-transactions:transactions-1",
+      "title": "Transactions and isolation: Group one business change",
+      "url": "/sql/learn/transactions#transactions-1",
+      "text": "SQL: Transactions and isolation > Group one business change\n\nA transaction groups statements into one unit. BEGIN starts it; COMMIT keeps it; ROLLBACK cancels ordinary transactional changes. A transfer needs both account updates or neither. In application code, check each affected-row result and roll back if the debit or credit did not occur; zero changed rows is not automatically an SQL error."
+    },
+    {
+      "id": "sql-module-transactions:transactions-2",
+      "title": "Transactions and isolation: Recover after an error",
+      "url": "/sql/learn/transactions#transactions-2",
+      "text": "SQL: Transactions and isolation > Recover after an error\n\nAn error inside a transaction leaves it aborted: ordinary work cannot continue until rollback. The fixture forces failure after a successful first write and checks the restored balances. Keep network calls and user interaction outside long open transactions where possible."
+    },
+    {
+      "id": "sql-module-transactions:transactions-3",
+      "title": "Transactions and isolation: Use a savepoint deliberately",
+      "url": "/sql/learn/transactions#transactions-3",
+      "text": "SQL: Transactions and isolation > Use a savepoint deliberately\n\nA savepoint is a recoverable marker inside a transaction. ROLLBACK TO discards work after the marker while preserving earlier work. Use this for an optional part only when partial continuation matches the business rule; it would be wrong to keep just the debit of a transfer."
+    },
+    {
+      "id": "sql-module-transactions:transactions-4",
+      "title": "Transactions and isolation: Name the snapshot contract",
+      "url": "/sql/learn/transactions#transactions-4",
+      "text": "SQL: Transactions and isolation > Name the snapshot contract\n\nA snapshot is the database view a statement reads. PostgreSQL defaults to Read Committed: successive statements may see newly committed changes. Its Read Uncommitted behaves like Read Committed. Repeatable Read keeps a transaction snapshot and prevents phantoms in PostgreSQL, yet can allow serialization anomalies: a result incompatible with running transactions one after another.\n\nIn the controlled two-session check, A reads five under Read Committed, B changes it to eight and commits, and A then reads eight. In a separate Repeatable Read transaction, A reads eight, B changes it to eleven and commits, and A still reads eight. Each schedule waits for B's commit before A reads again. This checks repeated-read visibility, not every isolation anomaly."
+    },
+    {
+      "id": "sql-module-transactions:transactions-5",
+      "title": "Transactions and isolation: Plan for conflicts and retries",
+      "url": "/sql/learn/transactions#transactions-5",
+      "text": "SQL: Transactions and isolation > Plan for conflicts and retries\n\nSerializable protects committed results by rejecting conflicting transactions when necessary. The application must retry the whole transaction from its beginning, including decisions based on reads. Constraints, guarded atomic updates or suitable row locks can protect specific invariants. BEGIN alone does not fix check-then-write races. Locks can wait and deadlock; keep work short and use a consistent lock order."
+    },
+    {
+      "id": "sql-module-transactions:transactions-6",
+      "title": "Transactions and isolation: Do not infer gapless numbering",
+      "url": "/sql/learn/transactions#transactions-6",
+      "text": "SQL: Transactions and isolation > Do not infer gapless numbering\n\nSequence allocations survive rollback. Gaps therefore do not prove a missing committed record. A single-session example cannot establish concurrent snapshot behavior or race safety; those claims need controlled independent sessions and recorded outcomes."
+    },
+    {
+      "id": "sql-module-window-functions:intro",
+      "title": "Window functions: Learning goal",
+      "url": "/sql/learn/window-functions",
+      "text": "SQL: Window functions > Learning goal\n\nChoose a partition, order and frame that match the question."
+    },
+    {
+      "id": "sql-module-window-functions:window-functions-1",
+      "title": "Window functions: Keep rows and add context",
+      "url": "/sql/learn/window-functions#window-functions-1",
+      "text": "SQL: Window functions > Keep rows and add context\n\nA window calculation adds a value beside each row. A partition is the group of rows the calculation may look at. Unlike GROUP BY, it keeps those rows separate. Start by saying what one output row means: here it is one scored entry."
+    },
+    {
+      "id": "sql-module-window-functions:window-functions-2",
+      "title": "Window functions: Decide what a tie means",
+      "url": "/sql/learn/window-functions#window-functions-2",
+      "text": "SQL: Window functions > Decide what a tie means\n\nPeers are rows equal on the window's ordering values. ROW_NUMBER assigns positions; a unique id makes that choice stable. RANK gives tied entries the same place and leaves a gap afterward. DENSE_RANK numbers distinct score levels without gaps. Adding id to the ranking order would break the intended score tie."
+    },
+    {
+      "id": "sql-module-window-functions:window-functions-3",
+      "title": "Window functions: Choose the frame",
+      "url": "/sql/learn/window-functions#window-functions-3",
+      "text": "SQL: Window functions > Choose the frame\n\nA frame is the part of a partition used for the current row's calculation. With ORDER BY, the default reaches through the current row's last peer. That makes both tied scores share a running total. For one-row-at-a-time totals, use ROWS and a complete, unique order. The arithmetic is 90, then 90 + 90 = 180, then 180 + 70 = 250."
+    },
+    {
+      "id": "sql-module-window-functions:window-functions-4",
+      "title": "Window functions: Look backward and forward",
+      "url": "/sql/learn/window-functions#window-functions-4",
+      "text": "SQL: Window functions > Look backward and forward\n\nLAG and LEAD read a previous or next row in the window order. They do not invent missing calendar months. PostgreSQL respects NULL values here; it does not implement IGNORE NULLS. A missing preceding row and a preceding row containing NULL can therefore both produce NULL."
+    },
+    {
+      "id": "sql-module-window-functions:window-functions-5",
+      "title": "Window functions: Read LAST_VALUE literally",
+      "url": "/sql/learn/window-functions#window-functions-5",
+      "text": "SQL: Window functions > Read LAST_VALUE literally\n\nLAST_VALUE reads the last row of the frame, which may be the current peer group. To ask for the final value in the whole partition, explicitly extend the frame to UNBOUNDED FOLLOWING. Filtering window results belongs in an outer query, after the window values exist."
+    }
+  ]
+}

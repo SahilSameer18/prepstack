@@ -1,4 +1,5 @@
 import { modules } from '../data/sql/modules.js';
+import practiceCatalog from '../data/sql/practiceCatalog.json' with { type: 'json' };
 
 const base = {
   kind: 'index',
@@ -42,11 +43,20 @@ export const sqlPages = [
   {
     ...base,
     path: '/sql/practice',
-    noindex: true,
-    title: 'SQL Practice: What Is Available | PrepStack',
+    title: 'SQL Practice: 25 Original Exercises | PrepStack',
     h1: 'Make the query make sense.',
-    description: 'Use worked SQL examples and changed requirements in the learning path now. The separate SQL exercise collection is not available yet.',
-    intro: ['The learning modules are available. Standalone SQL exercises are a separate, unfinished batch.'],
-    links: [{ path: '/sql/learn', label: 'Open the learning path' }],
+    description: 'Practise 25 original PostgreSQL exercises, from filtering and joins to safe writes and transactions, with sample data, hints and local downloads.',
+    intro: ['Choose one of eight foundation, nine intermediate and eight advanced questions. Work locally and compare your results.'],
+    links: practiceCatalog.map((item) => ({ path: `/sql/practice/${item.slug}`, label: item.title })),
   },
+  ...practiceCatalog.map((item) => ({
+    ...base,
+    parent: { name: 'SQL practice', path: '/sql/practice' },
+    path: `/sql/practice/${item.slug}`,
+    title: `${item.title} | PrepStack`,
+    h1: item.title,
+    description: `Practise SQL with ${item.title.toLowerCase()}: sample data, expected results, progressive hints, local files and explained solutions.`,
+    intro: [item.summary, 'Use PostgreSQL locally. Self-review is not automatic grading or saved completion.'],
+    links: [{ path: '/sql/practice', label: 'All SQL exercises' }],
+  })),
 ];

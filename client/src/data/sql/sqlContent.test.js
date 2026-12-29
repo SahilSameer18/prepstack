@@ -34,6 +34,19 @@ describe('public SQL learning content', () => {
     expect(result.items).toEqual(['Public heading']);
     expect(JSON.stringify(result)).not.toContain('HIDDEN_');
     expect(publicSqlContent('/sql/learn/__proto__', [publicLesson])).toBeNull();
-    expect(sqlPages.find((page) => page.path === '/sql/practice').noindex).toBe(true);
+    expect(sqlPages.find((page) => page.path === '/sql/practice').noindex).not.toBe(true);
+  });
+
+  it('prerenders only public exercise requirements and preserves question routes', () => {
+    const exercise = {
+      slug: 'fixture', task: 'Find customers with no orders.',
+      assumptions: ['An order has one customer.'], requirements: ['Return each customer once.'],
+      hints: [{ body: 'HIDDEN_HINT' }], solution: { reasoning: ['HIDDEN_ANSWER'] },
+    };
+    const result = publicSqlContent('/sql/practice/fixture', [], [exercise]);
+    expect(result.items).toEqual(exercise.requirements);
+    expect(JSON.stringify(result)).not.toContain('HIDDEN_');
+    expect(sqlPages.filter((page) => /^\/sql\/practice\/[^/]+$/.test(page.path))).toHaveLength(25);
+    expect(publicSqlContent('/sql/practice/__proto__', [], [exercise])).toBeNull();
   });
 });

@@ -1,5 +1,11 @@
 # Sources
 
+## SQL Phase 5.3 and 5.4 — 29 December 2026
+
+All 25 original exercise families have 140 authored fixtures, complete input/output assumptions, progressive hints, explained alternatives and changed requirements. The exercise packets cite 28 distinct primary PostgreSQL 18 URLs. The core author reopened 15 relevant SELECT/aggregate/conditional/window/date/CTE/set/subquery/string/row-comparison/index-ordering references; the advanced author reopened 17 INSERT/UPDATE/transaction/isolation/EXPLAIN/index/window/ALTER references (overlap is not counted as new unique sources). Case data and business policies are explicit synthetic assumptions; no invented company provenance or frequency claim.
+
+[Actual PostgreSQL and downloaded-file evidence](checks/sql-practice-output.json), [controlled schedules/plans/source bindings](checks/sql-practice-concurrency-output.txt), [existing lesson compatibility](checks/sql-learning-output.txt) and [integration checks/limits](../../TESTING.md#phase-53-and-54-sql-practice-and-integration--29-december-2026) record local behavior. Input Boolean display and psql transaction-boundary defects were corrected before final parity checks. Public Knowledge exports 95 lesson-prose units, excluding all practice answers/hints and preserving all 984 earlier IDs/content hashes. Human review, learner validation, deployment and live ingestion remain separate; no paid/provider call occurred.
+
 ## SQL Phase 5.1 and 5.2 — 29 December 2026
 
 Fourteen original learning modules use the [5.0 research and interview-depth ledger](source-notes/sql-phase50.md) plus 34 distinct in-lesson source URLs, principally PostgreSQL 18 documentation, with explicitly scoped MySQL portability references. Sources were reopened for NULL/conditional/aggregate rules, joins and cardinality, subqueries/set multiplicity, window frames, recursion, dates/zones, constraints/upsert, plans/indexes, transaction snapshots and compatible migrations. Exact labels/URLs live alongside each module in `client/src/data/sql/modules/`; core definitions are generated from 16 existing canonical DBMS topics rather than independently rewritten. All people, data and business rules in worked cases are synthetic teaching assumptions, not company interview questions or evidence of interview frequency.

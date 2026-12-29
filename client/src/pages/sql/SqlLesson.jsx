@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, DownloadSimple } from '@phosphor-icons/react';
 import SelectField from '../../components/ui/SelectField';
 import { modules, moduleBySlug } from '../../data/sql/modules';
 import { sharedNotesById } from '../../data/sql/content';
 import SqlExample from './SqlExample';
+import AskPrepStack from '../../components/notes/AskPrepStack';
 export default function SqlLesson() {
   const {
     slug
@@ -12,6 +13,7 @@ export default function SqlLesson() {
   const location = useLocation();
   const navigate = useNavigate();
   const headingRef = useRef(null);
+  const [showAsk, setShowAsk] = useState(false);
   const pickerNavigationRef = useRef(false);
   const module = Object.hasOwn(moduleBySlug, slug) ? moduleBySlug[slug] : null;
   useEffect(() => {
@@ -161,6 +163,11 @@ export default function SqlLesson() {
           </p>
         </details>)}
       </section>}
+      <section className="sql-callout">
+        <h2>Put this idea into practice.</h2>
+        <p>Try a separate question with clear input data and a result to check.</p>
+        <Link className="sql-text-link" to={`/sql/practice?module=${module.slug}`}>Find related exercises <ArrowRight aria-hidden="true" /></Link>
+      </section>
       <section className="sql-download-row">
         <div>
           <h2>Try the examples locally.</h2>
@@ -181,6 +188,12 @@ export default function SqlLesson() {
         </p>)}
         <p className="sql-small">Independent review and learner validation remain pending. Opening a lesson or copying SQL does not record a solved attempt.</p>
       </details>
+      <section className="sql-followups">
+        <button className="sql-button sql-secondary" type="button" aria-expanded={showAsk} aria-controls="sql-concept-help" onClick={() => setShowAsk(!showAsk)}>
+          {showAsk ? 'Close concept help' : 'Ask about a SQL concept'}
+        </button>
+        {showAsk && <div id="sql-concept-help"><AskPrepStack key={module.slug} subject="sql" heading="Ask about SQL concepts" /></div>}
+      </section>
       <nav className="sql-article-bottom" aria-label="Previous and next SQL lessons">
         <Link className="sql-text-link" to={previous ? `/sql/learn/${previous.slug}` : '/sql/learn'}>
           <ArrowLeft aria-hidden="true" />

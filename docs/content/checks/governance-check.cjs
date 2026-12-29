@@ -19,6 +19,29 @@ const oneOf = (value, allowed, label) => assert.ok(allowed.includes(value), `Inv
 const byId = items => new Map(items.map(item => [item.id, item]));
 
 assert.equal(register.schemaVersion, 1, 'Unsupported register version');
+if (register.sqlCompletion) {
+  const batch = register.sqlCompletion;
+  const executed = JSON.parse(read('docs/content/checks/sql-practice-output.json'));
+  const practiceDirectory = path.resolve(root, 'docs/content/sql/practice');
+  const files = fs.readdirSync(practiceDirectory).filter(file => file.endsWith('.json')).sort();
+  const sourceManifest = files.map(file => `docs/content/sql/practice/${file}:${hash(read(`docs/content/sql/practice/${file}`))}`).join('\n');
+  assert.equal(hash(sourceManifest), executed.bindings.canonicalSources, 'SQL practice source checks are stale');
+  assert.equal(hash(read('docs/content/checks/sql-practice.py')), executed.bindings.verifier, 'SQL practice verifier checks are stale');
+  assert.equal(executed.families, 25);
+  assert.equal(executed.checks.length, executed.cases);
+  assert.ok(executed.checks.every(check => check.status === 'passed'));
+  assert.equal(new Set(executed.downloadedStarterAndReferenceFamilies).size, 25);
+  for (const [file, digest] of Object.entries(executed.bindings.artifacts)) assert.equal(hash(read(file)), digest, `Stale SQL artifact: ${file}`);
+  const sql = require('../../../server/scripts/export-sql-knowledge.cjs');
+  assert.deepEqual(JSON.parse(read('server/src/shared/content/sqlTeaching.json')), sql.buildSqlKnowledge());
+  const { buildChunks, sha256 } = require('../../../server/src/modules/knowledge/chunker');
+  const baselineSql = JSON.parse(read('docs/research/data/sql-phase5354-knowledge-baseline.json'));
+  const legacy = buildChunks({ includeSql: false });
+  assert.equal(legacy.length, baselineSql.chunks);
+  assert.equal(sha256(JSON.stringify(legacy.map(chunk => [chunk.chunkId, chunk.contentHash]))), baselineSql.contentDigest);
+  assert.equal(buildChunks().length, batch.knowledge.localTotal);
+  assert.equal(batch.progressMigration, false);
+}
 if (register.lldDesignImplementation) {
   const batch = register.lldDesignImplementation;
   assert.equal(batch.phase, '6.2–6.3');

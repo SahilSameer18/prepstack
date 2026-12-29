@@ -1,3 +1,59 @@
+## Phase 5.3 and 5.4 SQL practice and integration — 29 December 2026
+
+Locally implemented all 25 original exercise families (8 foundation / 9 intermediate / 8 advanced), the approved catalogue/question/hints/solution/reveal UI, fifty separate starter/reference ZIPs and final optional integration. Canonical exercise packets are `docs/content/sql/practice/*.json`; generated client data/downloads are checked against those sources. The existing fourteen lessons and original lesson archive remain intact.
+
+Executed evidence:
+
+- **140/140 PostgreSQL 18.7 practice fixtures:** fresh connections, declared full/explicitly labelled preview input snapshots, columns, complete ordered/bag results, duplicate/NULL behavior, expected SQLSTATEs, transactional steps and after-state. Normal, meaningful edge, known-wrong, changed and alternative cases are present for every family. [Report and artifact/source hashes](docs/content/checks/sql-practice-output.json).
+- **All 25 downloaded starter/reference families:** actual extracted reference scripts ran through `psql`; actual starters ran with the authored base answer inserted into the distributed blank answer file in one connection. Starters contain no reference SQL in expected-step metadata. This is fifty archives, not fifty exercise families. A21/A24 also contain `two-session.md`, committed shared-table setup and separate session files: blank in starters, implemented in references. The distributed shared setup was checked on two owned connections; temporary tables are explicitly limited to serial samples. A real download check caught libpq implicit-batch versus psql autocommit behavior in two A25 examples; explicit BEGIN/error/ROLLBACK steps now reproduce the same outcome in both.
+- **36 controlled practice checks:** observed guarded-stock blocking and changed release behavior, a stale-overwrite counterexample, Read Committed/Repeatable Read schedules and the first-read snapshot boundary, actual before/after/LIMIT plans, migration lock timeout/aborted transaction/rollback/retry and writer-compatibility recovery. [Exact schedules/plans and source bindings](docs/content/checks/sql-practice-concurrency-output.txt). Later input-display and explicit-transaction corrections record targeted verification without pretending the 36 checks were rerun.
+- **69 existing lesson fixtures rechecked** after the compatibility guard learned to verify an additive SQL manifest against the exact old manifest hash. Nine protected files remain byte-exact and the old manifest IDs remain exact; no Notes/quiz/planner data changes. [Lesson evidence](docs/content/checks/sql-learning-output.txt).
+- **28 affected server tests:** SQL Knowledge allowlist/model/preservation, existing LLD/DSA/Knowledge retrieval/citation/manifest behavior and backend module-boundary architecture. Ingestion/replay tests use local MongoDB fixtures and mocked embeddings, never Atlas or a real provider. **13 focused client tests:** SQL content/prerender leakage, shared destinations and existing roadmap links. No full application/planner suite.
+- **Six new practice browser journeys:** all 25 question pages at 1440/390/320 (75 states), source-correct inputs, no pre-reveal answer SQL, filtering/pagination/clear/Back, progressive hints, native reveal confirmation/cancel/Escape/Tab/focus/direct URL, downloads, Copy success/failure and no account API writes. The affected existing SQL learning journeys were checked separately where applicable. Desktop Chrome viewport emulation is not physical-phone or cross-browser validation.
+- Lint/build and question-only prerender/SEO pass: **329 pages / 212 indexable / zero SEO warnings**. JSON import-attribute warnings introduced during integration were fixed; the existing large-chunk advisory remains. Read-only governance/source/export/download parity and final diff checks pass.
+
+Knowledge: `npm run build:sql-knowledge` exports **95** lesson goal/section prose units; exercise prompts, hints, reference queries, expected results and private fields are excluded. Both local manifest aliases now contain **1,079** IDs. The SQL test pins every prior 984 ID/content hash and its baseline digest. Search includes released SQL explanations; SQL Ask explicitly scopes to those explanations and keeps normal notes queries separate. The optional concept-help form mounts only when opened. No inference/embedding/seed write was made. A subsequent owner-approved read-only Atlas preflight confirmed 1,079 desired / 984 unchanged / 95 to embed / zero orphans; the live seed execution request was declined before process creation. [Safe preflight/release evidence](docs/content/checks/sql-knowledge-live-output.json).
+
+Relevant reproduction commands (from repository root unless shown):
+
+```powershell
+# Offline: no DB, app bootstrap, .env or provider.
+python docs/content/checks/sql-practice.py
+python docs/content/checks/sql-learning.py
+node docs/content/checks/governance-check.cjs
+
+# Only when the dedicated disposable PostgreSQL 18 cluster is already running on 54339:
+python docs/content/checks/sql-practice.py --run-sql --downloads
+python docs/content/checks/sql-practice-concurrency.py --pg-bin .tmp/phase31/runtime/pgsql/bin
+
+cd server
+npm run build:sql-knowledge
+npm run build:knowledge-manifest
+node scripts/buildKnowledgeManifest.js --dsa-preview
+node --test --test-concurrency=2 --test-force-exit test/sql-knowledge.test.js test/lld-knowledge.test.js test/knowledge-phase1.test.js test/dsa-integration.test.js test/architecture.test.js
+
+cd ../client
+npx vitest run --configLoader runner src/data/sql/sqlContent.test.js src/data/destinations.test.js src/pages/roadmaps/roadmapLinks.test.js
+npm run lint
+npx vite build --configLoader runner
+node scripts/prerender.mjs
+node scripts/seo-check.mjs
+```
+
+Browser specs: `client/e2e/sql-practice.spec.js` and the affected `sql-learning.spec.js`, explicitly selected against a temporary production preview at 5176 without managed servers. No install or paid service. The approved design is preserved; relevant Taste/Anthropic guidance refines typography, spacing and behavior, not a global redesign.
+
+**Owner release approval:** on 29 December the owner reports reviewing all SQL content and approves publication and embedding sync. This is owner acceptance, not independent review. The read-only Atlas preflight passed; the subsequent live-seed execution permission was declined, so the owner-run commands below are still pending.
+
+**Owner release steps:** push through the existing GitHub → Vercel/Render workflow. Notes content is unchanged, so no Notes reseed is needed. After verifying the intended live target/free-tier configuration, run the existing Knowledge dry-run, incremental seed and final dry-run from `server`:
+
+```powershell
+npm run seed:knowledge -- --dry-run
+npm run seed:knowledge -- --pace 1500
+npm run seed:knowledge -- --dry-run
+```
+
+Exactly 95 additions is expected only if the target already has the previous 984 matching chunks/model/dimensions; the actual dry-run is authoritative. No monetary/quota promise or live success is inferred. Verify SQL citations/search on the deployed revision after ingestion. Independent human content review, real learner comprehension and physical-device/other-browser validation remain pending; local completion is not a hiring-readiness certificate.
+
 ## Phase 5.1 and 5.2 SQL learning — 29 December 2026
 
 Local implementation of fourteen modules (six core/eight advanced), 69 original worked examples and the approved responsive public reader. Existing Notes, progress, planner catalogues and the local Knowledge manifest remain unchanged. These are lesson examples, not the 25 standalone Phase 5.3 exercises.

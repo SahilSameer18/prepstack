@@ -42,10 +42,10 @@ describe('Public LLD Knowledge explanations', () => {
   });
 
   it('appends LLD without changing any of the 866 released IDs or content hashes', async () => {
-    const baseline = buildChunks({ includeLld: false });
+    const baseline = buildChunks({ includeLld: false, includeSql: false });
     assert.equal(baseline.length, 866);
     assert.equal(sha256(JSON.stringify(baseline.map((chunk) => [chunk.chunkId, chunk.contentHash]))), '5748c00a6c00e19b33d4fa720b84d34c40b6893b71506859e8c390b01dc8183d');
-    const all = buildChunks();
+    const all = buildChunks({ includeSql: false });
     assert.deepEqual(all.slice(0, baseline.length), baseline);
     assert.equal(all.length, baseline.length + teaching.units.length);
     assert.equal(new Set(all.map((chunk) => chunk.chunkId)).size, all.length);

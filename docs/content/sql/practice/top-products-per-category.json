@@ -1,0 +1,410 @@
+{
+  "exercise": {
+    "id": "sql-practice-I09",
+    "code": "I09",
+    "slug": "top-products-per-category",
+    "order": 9,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Top products per category",
+    "summary": "Return at most two products from each category, choosing the highest scores.",
+    "task": "Return at most two products from each category, choosing the highest scores.",
+    "requirements": [
+      "Choose individual rows, not distinct score levels.",
+      "For equal scores prefer smaller product id.",
+      "Return one row per chosen product; order by category, score descending, then id."
+    ],
+    "assumptions": [
+      "All inputs are synthetic assumptions.",
+      "products: id integer primary key; category text and score integer NOT NULL.",
+      "A category with fewer than two products returns every product."
+    ],
+    "modules": [
+      "window-functions",
+      "query-patterns"
+    ],
+    "skills": [
+      "ROW_NUMBER",
+      "DENSE_RANK",
+      "Ties"
+    ],
+    "outputRule": "Return one row per chosen product; order by category, score descending, then id. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "i09-base",
+    "caseIds": [
+      "i09-base",
+      "i09-edge",
+      "i09-wrong",
+      "i09-changed",
+      "i09-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Define one output row",
+        "body": "Choose individual rows, not distinct score levels."
+      },
+      {
+        "title": "Choose the operation",
+        "body": "ROW_NUMBER assigns a separate position to every row within a category."
+      },
+      {
+        "title": "Test a boundary",
+        "body": "A small category returns one row without a placeholder."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "ROW_NUMBER assigns a separate position to every row within a category.",
+        "The product id breaks score ties only for row selection; it is not a new business score.",
+        "Filter the positions in an outer query."
+      ],
+      "alternativeCaseId": "i09-alternative",
+      "alternativeExplanation": "Count products that come before each product under the same complete ordering. This is an alternative expression, not a speed claim.",
+      "edgeChecks": [
+        "A small category returns one row without a placeholder.",
+        "DENSE_RANK chooses score levels and can return more than two rows."
+      ],
+      "followups": [
+        {
+          "question": "Should id appear in DENSE_RANK ordering for the changed task?",
+          "answer": "No. A unique ID would separate equal scores into different score levels. Rank only by score, then use id for display order."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Return every product in the top two distinct score levels per category; keep all score ties.",
+      "caseId": "i09-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 functions-window",
+        "url": "https://www.postgresql.org/docs/18/functions-window.html"
+      },
+      {
+        "label": "PostgreSQL 18 sql-select",
+        "url": "https://www.postgresql.org/docs/18/sql-select.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "i09-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. Reference result.",
+      "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, category text NOT NULL, score integer NOT NULL);\nINSERT INTO products VALUES\n('1','Books','90'),\n('2','Books','90'),\n('3','Books','80'),\n('4','Books','70'),\n('5','Games','50');",
+      "sql": "WITH ranked AS (\n    SELECT id, category, score,\n           ROW_NUMBER() OVER (PARTITION BY category ORDER BY score DESC, id) AS position\n    FROM products\n)\nSELECT id, category, score\nFROM ranked\nWHERE position <= 2\nORDER BY category, score DESC, id;",
+      "columns": [
+        "id",
+        "category",
+        "score"
+      ],
+      "expected": [
+        [
+          "1",
+          "Books",
+          "90"
+        ],
+        [
+          "2",
+          "Books",
+          "90"
+        ],
+        [
+          "5",
+          "Games",
+          "50"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "products",
+          "columns": [
+            "id",
+            "category",
+            "score"
+          ],
+          "rows": [
+            [
+              "1",
+              "Books",
+              "90"
+            ],
+            [
+              "2",
+              "Books",
+              "90"
+            ],
+            [
+              "3",
+              "Books",
+              "80"
+            ],
+            [
+              "4",
+              "Books",
+              "70"
+            ],
+            [
+              "5",
+              "Games",
+              "50"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i09-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. A small category returns one row without a placeholder.",
+      "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, category text NOT NULL, score integer NOT NULL);\nINSERT INTO products VALUES\n('8','Solo','0');",
+      "sql": "WITH ranked AS (\n    SELECT id, category, score,\n           ROW_NUMBER() OVER (PARTITION BY category ORDER BY score DESC, id) AS position\n    FROM products\n)\nSELECT id, category, score\nFROM ranked\nWHERE position <= 2\nORDER BY category, score DESC, id;",
+      "columns": [
+        "id",
+        "category",
+        "score"
+      ],
+      "expected": [
+        [
+          "8",
+          "Solo",
+          "0"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "products",
+          "columns": [
+            "id",
+            "category",
+            "score"
+          ],
+          "rows": [
+            [
+              "8",
+              "Solo",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i09-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. DENSE_RANK chooses score levels and can return more than two rows.",
+      "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, category text NOT NULL, score integer NOT NULL);\nINSERT INTO products VALUES\n('1','Books','90'),\n('2','Books','90'),\n('3','Books','80'),\n('4','Books','70'),\n('5','Games','50');",
+      "sql": "WITH ranked AS (\n    SELECT id, category, score,\n           DENSE_RANK() OVER (PARTITION BY category ORDER BY score DESC) AS position\n    FROM products\n)\nSELECT id, category, score\nFROM ranked\nWHERE position <= 2\nORDER BY category, score DESC, id;",
+      "columns": [
+        "id",
+        "category",
+        "score"
+      ],
+      "expected": [
+        [
+          "1",
+          "Books",
+          "90"
+        ],
+        [
+          "2",
+          "Books",
+          "90"
+        ],
+        [
+          "3",
+          "Books",
+          "80"
+        ],
+        [
+          "5",
+          "Games",
+          "50"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "products",
+          "columns": [
+            "id",
+            "category",
+            "score"
+          ],
+          "rows": [
+            [
+              "1",
+              "Books",
+              "90"
+            ],
+            [
+              "2",
+              "Books",
+              "90"
+            ],
+            [
+              "3",
+              "Books",
+              "80"
+            ],
+            [
+              "4",
+              "Books",
+              "70"
+            ],
+            [
+              "5",
+              "Games",
+              "50"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i09-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Return every product in the top two distinct score levels per category; keep all score ties.",
+      "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, category text NOT NULL, score integer NOT NULL);\nINSERT INTO products VALUES\n('1','Books','90'),\n('2','Books','90'),\n('3','Books','80'),\n('4','Books','70'),\n('5','Games','50');",
+      "sql": "WITH ranked AS (\n    SELECT id, category, score,\n           DENSE_RANK() OVER (PARTITION BY category ORDER BY score DESC) AS position\n    FROM products\n)\nSELECT id, category, score\nFROM ranked\nWHERE position <= 2\nORDER BY category, score DESC, id;",
+      "columns": [
+        "id",
+        "category",
+        "score"
+      ],
+      "expected": [
+        [
+          "1",
+          "Books",
+          "90"
+        ],
+        [
+          "2",
+          "Books",
+          "90"
+        ],
+        [
+          "3",
+          "Books",
+          "80"
+        ],
+        [
+          "5",
+          "Games",
+          "50"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "products",
+          "columns": [
+            "id",
+            "category",
+            "score"
+          ],
+          "rows": [
+            [
+              "1",
+              "Books",
+              "90"
+            ],
+            [
+              "2",
+              "Books",
+              "90"
+            ],
+            [
+              "3",
+              "Books",
+              "80"
+            ],
+            [
+              "4",
+              "Books",
+              "70"
+            ],
+            [
+              "5",
+              "Games",
+              "50"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i09-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. Count products that come before each product under the same complete ordering. This is an alternative expression, not a speed claim.",
+      "setup": "CREATE TEMP TABLE products (id integer PRIMARY KEY, category text NOT NULL, score integer NOT NULL);\nINSERT INTO products VALUES\n('1','Books','90'),\n('2','Books','90'),\n('3','Books','80'),\n('4','Books','70'),\n('5','Games','50');",
+      "sql": "SELECT p.id, p.category, p.score\nFROM products p\nWHERE (\n    SELECT COUNT(*) FROM products other\n    WHERE other.category = p.category\n      AND (other.score > p.score OR (other.score = p.score AND other.id < p.id))\n) < 2\nORDER BY p.category, p.score DESC, p.id;",
+      "columns": [
+        "id",
+        "category",
+        "score"
+      ],
+      "expected": [
+        [
+          "1",
+          "Books",
+          "90"
+        ],
+        [
+          "2",
+          "Books",
+          "90"
+        ],
+        [
+          "5",
+          "Games",
+          "50"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "products",
+          "columns": [
+            "id",
+            "category",
+            "score"
+          ],
+          "rows": [
+            [
+              "1",
+              "Books",
+              "90"
+            ],
+            [
+              "2",
+              "Books",
+              "90"
+            ],
+            [
+              "3",
+              "Books",
+              "80"
+            ],
+            [
+              "4",
+              "Books",
+              "70"
+            ],
+            [
+              "5",
+              "Games",
+              "50"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

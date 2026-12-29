@@ -1,0 +1,350 @@
+{
+  "exercise": {
+    "id": "sql-practice-A19",
+    "code": "A19",
+    "slug": "rolling-calendar-metric",
+    "order": 19,
+    "version": 1,
+    "level": "Advanced",
+    "title": "A rolling calendar metric",
+    "summary": "Make a three-day total correct when sales dates are missing.",
+    "task": "Show January 1 through January 5, 2026, with each daily total and the total for that day plus the prior two report days.",
+    "requirements": [
+      "Show every calendar date, even without sales.",
+      "Combine multiple sales on one day before applying the window.",
+      "Start fresh on January 1; do not include earlier sales."
+    ],
+    "assumptions": [
+      "All data is synthetic. sales.day is a non-null date and amount is a non-null non-negative integer. Multiple rows per date are allowed.",
+      "Dates already mean the agreed reporting calendar; this exercise has no timestamp or timezone conversion.",
+      "A missing date means zero sales. The first two windows use only days since the report start."
+    ],
+    "modules": [
+      "window-functions",
+      "dates-timezones",
+      "query-patterns"
+    ],
+    "skills": [
+      "Calendar windows",
+      "Missing dates"
+    ],
+    "outputRule": "One row per calendar day; day, daily_total, rolling_total; ascending day. Totals are integer sums with no NULLs.",
+    "baseCaseId": "a19-base",
+    "caseIds": [
+      "a19-base",
+      "a19-edge",
+      "a19-outside",
+      "a19-wrong",
+      "a19-changed",
+      "a19-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Read the grain",
+        "body": "Several sales may occur on the same day. Get one total per day."
+      },
+      {
+        "title": "Choose the tool",
+        "body": "Generate every report day, fill missing totals with zero, then use a three-row window."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "Three rows mean three days only after the calendar has exactly one row per day."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "Aggregate sales by day so duplicate dates do not widen the window.",
+        "Create the complete date series and left join sales totals.",
+        "On a dense calendar, ROWS BETWEEN 2 PRECEDING AND CURRENT ROW means the required three report days."
+      ],
+      "alternativeCaseId": "a19-alternative",
+      "alternativeExplanation": "A per-date range sum is easy to compare against the window. It can perform repeated work; use measured plans for a large report.",
+      "edgeChecks": [
+        "Empty sales still returns five zero rows.",
+        "January 1 sales fall out on January 4.",
+        "Sales before the chosen report start are deliberately excluded."
+      ],
+      "followups": [
+        {
+          "question": "What changes if the first day must include two earlier calendar days?",
+          "answer": "Build the calendar and daily inputs from two days before the display start. Calculate windows first, then filter displayed days outside that calculation."
+        },
+        {
+          "question": "Can a RANGE window replace the calendar?",
+          "answer": "It can define a date interval on observed rows, but it does not create missing output dates. A complete daily report still needs a calendar."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Use a two-day window: each day plus yesterday, still starting fresh on January 1.",
+      "caseId": "a19-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 window frames",
+        "url": "https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS"
+      },
+      {
+        "label": "PostgreSQL 18 series",
+        "url": "https://www.postgresql.org/docs/18/functions-srf.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "a19-base",
+      "role": "base",
+      "title": "Fill days before the three-day window",
+      "explanation": "Assumed, synthetic data. January 4 includes January 2, 3 and 4, not the three latest sales rows.",
+      "setup": "CREATE TEMP TABLE sales(day date NOT NULL,amount int NOT NULL CHECK(amount>=0));\nINSERT INTO sales VALUES ('2026-01-01',5),('2026-01-01',2),('2026-01-04',9);",
+      "sql": "WITH calendar AS (\n  SELECT date '2026-01-01'+n AS day FROM generate_series(0,4) n\n), daily AS (\n  SELECT day,SUM(amount) AS total FROM sales GROUP BY day\n)\nSELECT c.day,COALESCE(d.total,0) AS daily_total,\n       SUM(COALESCE(d.total,0)) OVER (\n         ORDER BY c.day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n       ) AS rolling_total\nFROM calendar c LEFT JOIN daily d ON d.day=c.day\nORDER BY c.day;",
+      "columns": [
+        "day",
+        "daily_total",
+        "rolling_total"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          "7",
+          "7"
+        ],
+        [
+          "2026-01-02",
+          "0",
+          "7"
+        ],
+        [
+          "2026-01-03",
+          "0",
+          "7"
+        ],
+        [
+          "2026-01-04",
+          "9",
+          "9"
+        ],
+        [
+          "2026-01-05",
+          "0",
+          "9"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "sales",
+          "columns": [
+            "day",
+            "amount"
+          ],
+          "rows": [
+            [
+              "2026-01-01",
+              "5"
+            ],
+            [
+              "2026-01-01",
+              "2"
+            ],
+            [
+              "2026-01-04",
+              "9"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a19-edge",
+      "role": "edge",
+      "title": "A report with no sales still has days",
+      "explanation": "Assumed, synthetic data. No sale means zero, not an unknown observation in this task.",
+      "setup": "CREATE TEMP TABLE sales(day date NOT NULL,amount int NOT NULL CHECK(amount>=0));\nINSERT INTO sales VALUES ('2026-01-01',5),('2026-01-01',2),('2026-01-04',9);\nDELETE FROM sales;",
+      "sql": "WITH calendar AS (\n  SELECT date '2026-01-01'+n AS day FROM generate_series(0,4) n\n), daily AS (\n  SELECT day,SUM(amount) AS total FROM sales GROUP BY day\n)\nSELECT c.day,COALESCE(d.total,0) AS daily_total,\n       SUM(COALESCE(d.total,0)) OVER (\n         ORDER BY c.day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n       ) AS rolling_total\nFROM calendar c LEFT JOIN daily d ON d.day=c.day\nORDER BY c.day;",
+      "columns": [
+        "day",
+        "daily_total",
+        "rolling_total"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          "0",
+          "0"
+        ],
+        [
+          "2026-01-02",
+          "0",
+          "0"
+        ],
+        [
+          "2026-01-03",
+          "0",
+          "0"
+        ],
+        [
+          "2026-01-04",
+          "0",
+          "0"
+        ],
+        [
+          "2026-01-05",
+          "0",
+          "0"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a19-outside",
+      "role": "edge",
+      "title": "Ignore sales outside the report window",
+      "explanation": "Assumed, synthetic data. The report explicitly starts fresh on January 1; no earlier-day carry-in is requested.",
+      "setup": "CREATE TEMP TABLE sales(day date NOT NULL,amount int NOT NULL CHECK(amount>=0));\nINSERT INTO sales VALUES ('2026-01-01',5),('2026-01-01',2),('2026-01-04',9);\nINSERT INTO sales VALUES ('2025-12-31',100),('2026-01-06',100);",
+      "sql": "WITH calendar AS (\n  SELECT date '2026-01-01'+n AS day FROM generate_series(0,4) n\n), daily AS (\n  SELECT day,SUM(amount) AS total FROM sales GROUP BY day\n)\nSELECT c.day,COALESCE(d.total,0) AS daily_total,\n       SUM(COALESCE(d.total,0)) OVER (\n         ORDER BY c.day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n       ) AS rolling_total\nFROM calendar c LEFT JOIN daily d ON d.day=c.day\nORDER BY c.day;",
+      "columns": [
+        "day",
+        "daily_total",
+        "rolling_total"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          "7",
+          "7"
+        ],
+        [
+          "2026-01-02",
+          "0",
+          "7"
+        ],
+        [
+          "2026-01-03",
+          "0",
+          "7"
+        ],
+        [
+          "2026-01-04",
+          "9",
+          "9"
+        ],
+        [
+          "2026-01-05",
+          "0",
+          "9"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a19-wrong",
+      "role": "wrong",
+      "title": "Wrong: count observed days instead of calendar days",
+      "explanation": "Assumed, synthetic data. The missing days disappear and the January 1 total incorrectly remains on January 4.",
+      "setup": "CREATE TEMP TABLE sales(day date NOT NULL,amount int NOT NULL CHECK(amount>=0));\nINSERT INTO sales VALUES ('2026-01-01',5),('2026-01-01',2),('2026-01-04',9);",
+      "sql": "WITH daily AS (SELECT day,SUM(amount) AS daily_total FROM sales GROUP BY day)\nSELECT day,daily_total,\n       SUM(daily_total) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS rolling_total\nFROM daily ORDER BY day;",
+      "columns": [
+        "day",
+        "daily_total",
+        "rolling_total"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          "7",
+          "7"
+        ],
+        [
+          "2026-01-04",
+          "9",
+          "16"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a19-changed",
+      "role": "changed",
+      "title": "Use a two-day calendar window",
+      "explanation": "Assumed, synthetic data. The changed width includes today and yesterday.",
+      "setup": "CREATE TEMP TABLE sales(day date NOT NULL,amount int NOT NULL CHECK(amount>=0));\nINSERT INTO sales VALUES ('2026-01-01',5),('2026-01-01',2),('2026-01-04',9);",
+      "sql": "WITH calendar AS (\n  SELECT date '2026-01-01'+n AS day FROM generate_series(0,4) n\n), daily AS (\n  SELECT day,SUM(amount) AS total FROM sales GROUP BY day\n)\nSELECT c.day,COALESCE(d.total,0) AS daily_total,\n       SUM(COALESCE(d.total,0)) OVER (\n         ORDER BY c.day ROWS BETWEEN 1 PRECEDING AND CURRENT ROW\n       ) AS rolling_total\nFROM calendar c LEFT JOIN daily d ON d.day=c.day\nORDER BY c.day;",
+      "columns": [
+        "day",
+        "daily_total",
+        "rolling_total"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          "7",
+          "7"
+        ],
+        [
+          "2026-01-02",
+          "0",
+          "7"
+        ],
+        [
+          "2026-01-03",
+          "0",
+          "0"
+        ],
+        [
+          "2026-01-04",
+          "9",
+          "9"
+        ],
+        [
+          "2026-01-05",
+          "0",
+          "9"
+        ]
+      ],
+      "compare": "ordered"
+    },
+    {
+      "id": "a19-alternative",
+      "role": "alternative",
+      "title": "Sum directly over each date range",
+      "explanation": "Assumed, synthetic data. A date predicate defines the same calendar interval, without relying on row spacing.",
+      "setup": "CREATE TEMP TABLE sales(day date NOT NULL,amount int NOT NULL CHECK(amount>=0));\nINSERT INTO sales VALUES ('2026-01-01',5),('2026-01-01',2),('2026-01-04',9);",
+      "sql": "SELECT date '2026-01-01'+n AS day,\n       COALESCE((SELECT SUM(amount) FROM sales WHERE day=date '2026-01-01'+n),0) AS daily_total,\n       COALESCE((SELECT SUM(amount) FROM sales WHERE day BETWEEN date '2026-01-01'+GREATEST(0,n-2) AND date '2026-01-01'+n),0) AS rolling_total\nFROM generate_series(0,4) n ORDER BY day;",
+      "columns": [
+        "day",
+        "daily_total",
+        "rolling_total"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          "7",
+          "7"
+        ],
+        [
+          "2026-01-02",
+          "0",
+          "7"
+        ],
+        [
+          "2026-01-03",
+          "0",
+          "7"
+        ],
+        [
+          "2026-01-04",
+          "9",
+          "9"
+        ],
+        [
+          "2026-01-05",
+          "0",
+          "9"
+        ]
+      ],
+      "compare": "ordered"
+    }
+  ]
+}

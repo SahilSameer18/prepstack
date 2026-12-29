@@ -1,0 +1,314 @@
+{
+  "exercise": {
+    "id": "sql-practice-F07",
+    "code": "F07",
+    "slug": "monthly-order-counts",
+    "order": 7,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Monthly order counts",
+    "summary": "Count orders in each observed local month from January through March 2026 in Los Angeles.",
+    "task": "Count orders in each observed local month from January through March 2026 in Los Angeles.",
+    "requirements": [
+      "Use America/Los_Angeles calendar boundaries, not UTC months.",
+      "Include the start boundary and exclude 1 April local midnight.",
+      "Return one row per month containing an order; order by month."
+    ],
+    "assumptions": [
+      "All inputs are synthetic assumptions.",
+      "orders: id integer primary key; placed_at timestamptz NOT NULL.",
+      "Months are displayed as their first date; report range is fixed."
+    ],
+    "modules": [
+      "grouping-aggregation",
+      "dates-timezones"
+    ],
+    "skills": [
+      "Calendar months",
+      "Time zones",
+      "Grouping"
+    ],
+    "outputRule": "Return one row per month containing an order; order by month. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "f07-base",
+    "caseIds": [
+      "f07-base",
+      "f07-edge",
+      "f07-wrong",
+      "f07-changed",
+      "f07-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Find the output grain",
+        "body": "Use America/Los_Angeles calendar boundaries, not UTC months."
+      },
+      {
+        "title": "Choose the operation",
+        "body": "Convert each instant to the reporting zone before finding its month."
+      },
+      {
+        "title": "Check a boundary",
+        "body": "No orders produce no observed months."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "Convert each instant to the reporting zone before finding its month.",
+        "Filter with local-midnight instants and a half-open range.",
+        "March has no rows and is absent until the changed task adds a calendar."
+      ],
+      "alternativeCaseId": "f07-alternative",
+      "alternativeExplanation": "Join orders to explicit local-month ranges and remove empty months. Removing HAVING supports the changed task. Convert each boundary separately to respect zone offsets.",
+      "edgeChecks": [
+        "No orders produce no observed months.",
+        "UTC bucketing puts the January local order in February."
+      ],
+      "followups": [
+        {
+          "question": "Why use a start-inclusive, end-exclusive time range?",
+          "answer": "Adjacent reports share a boundary without double counting. Explicit local-midnight instants also apply the zone at each boundary, including offset changes."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Include all three months, showing zero for a month without orders.",
+      "caseId": "f07-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 functions-datetime",
+        "url": "https://www.postgresql.org/docs/18/functions-datetime.html"
+      },
+      {
+        "label": "PostgreSQL 18 functions-srf",
+        "url": "https://www.postgresql.org/docs/18/functions-srf.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "f07-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. Reference result.",
+      "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY, placed_at timestamptz NOT NULL);\nINSERT INTO orders VALUES\n('1','2026-01-01 00:30:00+00'),\n('2','2026-02-01 07:59:59+00'),\n('3','2026-02-01 08:00:00+00'),\n('4','2026-04-01 07:00:00+00');",
+      "sql": "SELECT date_trunc('month', placed_at AT TIME ZONE 'America/Los_Angeles')::date AS month,\n       COUNT(*) AS order_count\nFROM orders\nWHERE placed_at >= TIMESTAMPTZ '2026-01-01 00:00:00 America/Los_Angeles'\n  AND placed_at < TIMESTAMPTZ '2026-04-01 00:00:00 America/Los_Angeles'\nGROUP BY 1\nORDER BY month;",
+      "columns": [
+        "month",
+        "order_count"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          "1"
+        ],
+        [
+          "2026-02-01",
+          "1"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "placed_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "2026-01-01 00:30:00+00"
+            ],
+            [
+              "2",
+              "2026-02-01 07:59:59+00"
+            ],
+            [
+              "3",
+              "2026-02-01 08:00:00+00"
+            ],
+            [
+              "4",
+              "2026-04-01 07:00:00+00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f07-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. No orders produce no observed months.",
+      "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY, placed_at timestamptz NOT NULL);",
+      "sql": "SELECT date_trunc('month', placed_at AT TIME ZONE 'America/Los_Angeles')::date AS month,\n       COUNT(*) AS order_count\nFROM orders\nWHERE placed_at >= TIMESTAMPTZ '2026-01-01 00:00:00 America/Los_Angeles'\n  AND placed_at < TIMESTAMPTZ '2026-04-01 00:00:00 America/Los_Angeles'\nGROUP BY 1\nORDER BY month;",
+      "columns": [
+        "month",
+        "order_count"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "placed_at"
+          ],
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "f07-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. UTC bucketing puts the January local order in February.",
+      "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY, placed_at timestamptz NOT NULL);\nINSERT INTO orders VALUES\n('1','2026-01-01 00:30:00+00'),\n('2','2026-02-01 07:59:59+00'),\n('3','2026-02-01 08:00:00+00'),\n('4','2026-04-01 07:00:00+00');",
+      "sql": "SELECT date_trunc('month', placed_at AT TIME ZONE 'UTC')::date AS month,\n       COUNT(*) AS order_count\nFROM orders\nWHERE placed_at >= TIMESTAMPTZ '2026-01-01 00:00:00 America/Los_Angeles'\n  AND placed_at < TIMESTAMPTZ '2026-04-01 00:00:00 America/Los_Angeles'\nGROUP BY 1\nORDER BY month;",
+      "columns": [
+        "month",
+        "order_count"
+      ],
+      "expected": [
+        [
+          "2026-02-01",
+          "2"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "placed_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "2026-01-01 00:30:00+00"
+            ],
+            [
+              "2",
+              "2026-02-01 07:59:59+00"
+            ],
+            [
+              "3",
+              "2026-02-01 08:00:00+00"
+            ],
+            [
+              "4",
+              "2026-04-01 07:00:00+00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f07-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Include all three months, showing zero for a month without orders.",
+      "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY, placed_at timestamptz NOT NULL);\nINSERT INTO orders VALUES\n('1','2026-01-01 00:30:00+00'),\n('2','2026-02-01 07:59:59+00'),\n('3','2026-02-01 08:00:00+00'),\n('4','2026-04-01 07:00:00+00');",
+      "sql": "WITH months AS (\n    SELECT d::date AS month\n    FROM generate_series(DATE '2026-01-01', DATE '2026-03-01', INTERVAL '1 month') d\n), counts AS (\nSELECT date_trunc('month', placed_at AT TIME ZONE 'America/Los_Angeles')::date AS month,\n       COUNT(*) AS order_count\nFROM orders\nWHERE placed_at >= TIMESTAMPTZ '2026-01-01 00:00:00 America/Los_Angeles'\n  AND placed_at < TIMESTAMPTZ '2026-04-01 00:00:00 America/Los_Angeles'\nGROUP BY 1\n\n)\nSELECT m.month, COALESCE(c.order_count, 0) AS order_count\nFROM months m LEFT JOIN counts c USING (month)\nORDER BY m.month;",
+      "columns": [
+        "month",
+        "order_count"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          "1"
+        ],
+        [
+          "2026-02-01",
+          "1"
+        ],
+        [
+          "2026-03-01",
+          "0"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "placed_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "2026-01-01 00:30:00+00"
+            ],
+            [
+              "2",
+              "2026-02-01 07:59:59+00"
+            ],
+            [
+              "3",
+              "2026-02-01 08:00:00+00"
+            ],
+            [
+              "4",
+              "2026-04-01 07:00:00+00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f07-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. Join orders to explicit local-month ranges and remove empty months. Removing HAVING supports the changed task. Convert each boundary separately to respect zone offsets.",
+      "setup": "CREATE TEMP TABLE orders (id integer PRIMARY KEY, placed_at timestamptz NOT NULL);\nINSERT INTO orders VALUES\n('1','2026-01-01 00:30:00+00'),\n('2','2026-02-01 07:59:59+00'),\n('3','2026-02-01 08:00:00+00'),\n('4','2026-04-01 07:00:00+00');",
+      "sql": "WITH months AS (\n    SELECT d::date AS month\n    FROM generate_series(DATE '2026-01-01', DATE '2026-03-01', INTERVAL '1 month') d\n)\nSELECT m.month, COUNT(o.id) AS order_count\nFROM months m\nLEFT JOIN orders o\n  ON o.placed_at >= (m.month::timestamp AT TIME ZONE 'America/Los_Angeles')\n AND o.placed_at < ((m.month + INTERVAL '1 month') AT TIME ZONE 'America/Los_Angeles')\nGROUP BY m.month\nHAVING COUNT(o.id) > 0\nORDER BY m.month;",
+      "columns": [
+        "month",
+        "order_count"
+      ],
+      "expected": [
+        [
+          "2026-01-01",
+          "1"
+        ],
+        [
+          "2026-02-01",
+          "1"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "placed_at"
+          ],
+          "rows": [
+            [
+              "1",
+              "2026-01-01 00:30:00+00"
+            ],
+            [
+              "2",
+              "2026-02-01 07:59:59+00"
+            ],
+            [
+              "3",
+              "2026-02-01 08:00:00+00"
+            ],
+            [
+              "4",
+              "2026-04-01 07:00:00+00"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

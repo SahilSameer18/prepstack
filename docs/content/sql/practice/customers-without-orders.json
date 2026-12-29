@@ -1,0 +1,403 @@
+{
+  "exercise": {
+    "id": "sql-practice-F03",
+    "code": "F03",
+    "slug": "customers-without-orders",
+    "order": 3,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Customers without orders",
+    "summary": "Find every customer who has no order.",
+    "task": "Find every customer who has no order.",
+    "requirements": [
+      "An order with no customer belongs to no customer.",
+      "Several orders from one customer must not change membership.",
+      "Return one row per unmatched customer; order by customer id."
+    ],
+    "assumptions": [
+      "All input rows are synthetic assumptions.",
+      "customers: id integer primary key, name text NOT NULL; duplicate names allowed.",
+      "orders: id integer primary key, customer_id nullable integer foreign key to customers.id."
+    ],
+    "modules": [
+      "joins",
+      "subqueries-ctes"
+    ],
+    "skills": [
+      "NOT EXISTS",
+      "Outer joins",
+      "NULL handling"
+    ],
+    "outputRule": "Return one row per unmatched customer; order by customer id. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "f03-base",
+    "caseIds": [
+      "f03-base",
+      "f03-edge",
+      "f03-wrong",
+      "f03-changed",
+      "f03-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Read the rows",
+        "body": "Begin with customers."
+      },
+      {
+        "title": "Choose a tool",
+        "body": "Ask whether a matching order exists."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "Test a NULL customer_id in the order table."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "NOT EXISTS checks each customer ID.",
+        "Duplicate orders do not multiply the output.",
+        "Matching on IDs preserves customers with duplicate names."
+      ],
+      "alternativeCaseId": "f03-alternative",
+      "alternativeExplanation": "A left join followed by a NULL check on the non-null order primary key also finds unmatched customers.",
+      "edgeChecks": [
+        "With no orders, all customers qualify.",
+        "A NULL in NOT IN makes unmatched comparisons unknown, so these customers disappear."
+      ],
+      "followups": [
+        {
+          "question": "Can NOT IN be made safe here?",
+          "answer": "Filtering NULL customer IDs from the subquery makes NOT IN safe because the outer customer primary key is never NULL. NOT EXISTS states the rule without needing that extra filter."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Return customers with at least one order instead.",
+      "caseId": "f03-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 functions-subquery",
+        "url": "https://www.postgresql.org/docs/18/functions-subquery.html"
+      },
+      {
+        "label": "PostgreSQL 18 queries-table-expressions",
+        "url": "https://www.postgresql.org/docs/18/queries-table-expressions.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "f03-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. The complete reference result.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers VALUES\n('1','Noor'),\n('2','Pia'),\n('3','Noor');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer REFERENCES customers(id));\nINSERT INTO orders VALUES\n('21','1'),\n('22','1'),\n('23',NULL);",
+      "sql": "SELECT c.id, c.name\nFROM customers c\nWHERE NOT EXISTS (\n    SELECT 1 FROM orders o WHERE o.customer_id = c.id\n)\nORDER BY c.id;",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "expected": [
+        [
+          "2",
+          "Pia"
+        ],
+        [
+          "3",
+          "Noor"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              "Noor"
+            ],
+            [
+              "2",
+              "Pia"
+            ],
+            [
+              "3",
+              "Noor"
+            ]
+          ]
+        },
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "customer_id"
+          ],
+          "rows": [
+            [
+              "21",
+              "1"
+            ],
+            [
+              "22",
+              "1"
+            ],
+            [
+              "23",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f03-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. With no orders, all customers qualify.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers VALUES\n('1','Noor'),\n('2','Pia'),\n('3','Noor');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer REFERENCES customers(id));",
+      "sql": "SELECT c.id, c.name\nFROM customers c\nWHERE NOT EXISTS (\n    SELECT 1 FROM orders o WHERE o.customer_id = c.id\n)\nORDER BY c.id;",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "expected": [
+        [
+          "1",
+          "Noor"
+        ],
+        [
+          "2",
+          "Pia"
+        ],
+        [
+          "3",
+          "Noor"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              "Noor"
+            ],
+            [
+              "2",
+              "Pia"
+            ],
+            [
+              "3",
+              "Noor"
+            ]
+          ]
+        },
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "customer_id"
+          ],
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "f03-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. A NULL in NOT IN makes unmatched comparisons unknown, so these customers disappear.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers VALUES\n('1','Noor'),\n('2','Pia'),\n('3','Noor');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer REFERENCES customers(id));\nINSERT INTO orders VALUES\n('21','1'),\n('22','1'),\n('23',NULL);",
+      "sql": "SELECT id, name\nFROM customers\nWHERE id NOT IN (SELECT customer_id FROM orders)\nORDER BY id;",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              "Noor"
+            ],
+            [
+              "2",
+              "Pia"
+            ],
+            [
+              "3",
+              "Noor"
+            ]
+          ]
+        },
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "customer_id"
+          ],
+          "rows": [
+            [
+              "21",
+              "1"
+            ],
+            [
+              "22",
+              "1"
+            ],
+            [
+              "23",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f03-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Return customers with at least one order instead.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers VALUES\n('1','Noor'),\n('2','Pia'),\n('3','Noor');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer REFERENCES customers(id));\nINSERT INTO orders VALUES\n('21','1'),\n('22','1'),\n('23',NULL);",
+      "sql": "SELECT c.id, c.name\nFROM customers c\nWHERE EXISTS (\n    SELECT 1 FROM orders o WHERE o.customer_id = c.id\n)\nORDER BY c.id;",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "expected": [
+        [
+          "1",
+          "Noor"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              "Noor"
+            ],
+            [
+              "2",
+              "Pia"
+            ],
+            [
+              "3",
+              "Noor"
+            ]
+          ]
+        },
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "customer_id"
+          ],
+          "rows": [
+            [
+              "21",
+              "1"
+            ],
+            [
+              "22",
+              "1"
+            ],
+            [
+              "23",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f03-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. A left join followed by a NULL check on the non-null order primary key also finds unmatched customers.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL);\nINSERT INTO customers VALUES\n('1','Noor'),\n('2','Pia'),\n('3','Noor');\nCREATE TEMP TABLE orders (id integer PRIMARY KEY, customer_id integer REFERENCES customers(id));\nINSERT INTO orders VALUES\n('21','1'),\n('22','1'),\n('23',NULL);",
+      "sql": "SELECT c.id, c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL\nORDER BY c.id;",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "expected": [
+        [
+          "2",
+          "Pia"
+        ],
+        [
+          "3",
+          "Noor"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              "1",
+              "Noor"
+            ],
+            [
+              "2",
+              "Pia"
+            ],
+            [
+              "3",
+              "Noor"
+            ]
+          ]
+        },
+        {
+          "title": "orders",
+          "columns": [
+            "id",
+            "customer_id"
+          ],
+          "rows": [
+            [
+              "21",
+              "1"
+            ],
+            [
+              "22",
+              "1"
+            ],
+            [
+              "23",
+              null
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,10 @@ import { describe, expect, it, vi } from "vitest";
 import { isDestinationActive, matchDestinations, NAVIGATION_GROUPS } from "./destinations";
 
 describe("navigation destinations", () => {
+  it("finds SQL practice and individual exercises through the shared search", () => {
+    expect(matchDestinations('SQL practice')[0].to).toBe('/sql/practice');
+    expect(matchDestinations('SQL exercise transfer')[0].to).toBe('/sql/practice/transfer-with-rollback');
+  });
   it("distinguishes sheet, thinking and practice routes", () => {
     for (const path of ["/dsa/thinking", "/dsa/thinking/fixed-window", "/dsa/practice", "/dsa/practice/task-1"]) {
       expect(isDestinationActive(path, "/dsa")).toBe(false);

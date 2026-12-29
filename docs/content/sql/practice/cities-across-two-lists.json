@@ -1,0 +1,412 @@
+{
+  "exercise": {
+    "id": "sql-practice-F06",
+    "code": "F06",
+    "slug": "cities-across-two-lists",
+    "order": 6,
+    "version": 1,
+    "level": "Foundation",
+    "title": "Cities across two lists",
+    "summary": "Combine two city lists into one list of distinct city values.",
+    "task": "Combine two city lists into one list of distinct city values.",
+    "requirements": [
+      "Repeated city values count once, including a missing city value.",
+      "Use both lists; neither list has row IDs.",
+      "Return one row per distinct city value; alphabetical order with NULL last."
+    ],
+    "assumptions": [
+      "All inputs are synthetic assumptions.",
+      "north_cities and south_cities: city nullable text; duplicate rows allowed.",
+      "The fixture uses ASCII city names under the checker locale."
+    ],
+    "modules": [
+      "set-operations"
+    ],
+    "skills": [
+      "UNION",
+      "Duplicate rows",
+      "NULL values"
+    ],
+    "outputRule": "Return one row per distinct city value; alphabetical order with NULL last. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "f06-base",
+    "caseIds": [
+      "f06-base",
+      "f06-edge",
+      "f06-wrong",
+      "f06-changed",
+      "f06-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Find the output grain",
+        "body": "Repeated city values count once, including a missing city value."
+      },
+      {
+        "title": "Choose the operation",
+        "body": "UNION removes duplicate result rows."
+      },
+      {
+        "title": "Check a boundary",
+        "body": "An empty first list must not hide the second list."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "UNION removes duplicate result rows.",
+        "It also combines the two NULL rows into one result row.",
+        "A final ORDER BY applies to the combined result."
+      ],
+      "alternativeCaseId": "f06-alternative",
+      "alternativeExplanation": "Append all rows, then remove duplicate values once.",
+      "edgeChecks": [
+        "An empty first list must not hide the second list.",
+        "UNION ALL preserves repeated rows and violates the distinct-list task."
+      ],
+      "followups": [
+        {
+          "question": "Does UNION promise sorted output?",
+          "answer": "No. Set combination determines which rows remain, not their display order. The final ORDER BY is required even if a plan happens to sort."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Preserve every list entry, including repeated cities and NULL entries.",
+      "caseId": "f06-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 queries-union",
+        "url": "https://www.postgresql.org/docs/18/queries-union.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "f06-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. Reference result.",
+      "setup": "CREATE TEMP TABLE north_cities (city text);\nINSERT INTO north_cities VALUES\n('Agra'),\n('Agra'),\n('Bhopal'),\n(NULL);\nCREATE TEMP TABLE south_cities (city text);\nINSERT INTO south_cities VALUES\n('Agra'),\n('Chennai'),\n(NULL);",
+      "sql": "SELECT city FROM north_cities\nUNION\nSELECT city FROM south_cities\nORDER BY city NULLS LAST;",
+      "columns": [
+        "city"
+      ],
+      "expected": [
+        [
+          "Agra"
+        ],
+        [
+          "Bhopal"
+        ],
+        [
+          "Chennai"
+        ],
+        [
+          null
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "north_cities",
+          "columns": [
+            "city"
+          ],
+          "rows": [
+            [
+              "Agra"
+            ],
+            [
+              "Agra"
+            ],
+            [
+              "Bhopal"
+            ],
+            [
+              null
+            ]
+          ]
+        },
+        {
+          "title": "south_cities",
+          "columns": [
+            "city"
+          ],
+          "rows": [
+            [
+              "Agra"
+            ],
+            [
+              "Chennai"
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f06-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. An empty first list must not hide the second list.",
+      "setup": "CREATE TEMP TABLE north_cities (city text);\nCREATE TEMP TABLE south_cities (city text);\nINSERT INTO south_cities VALUES\n('Agra'),\n('Chennai'),\n(NULL);",
+      "sql": "SELECT city FROM north_cities\nUNION\nSELECT city FROM south_cities\nORDER BY city NULLS LAST;",
+      "columns": [
+        "city"
+      ],
+      "expected": [
+        [
+          "Agra"
+        ],
+        [
+          "Chennai"
+        ],
+        [
+          null
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "north_cities",
+          "columns": [
+            "city"
+          ],
+          "rows": []
+        },
+        {
+          "title": "south_cities",
+          "columns": [
+            "city"
+          ],
+          "rows": [
+            [
+              "Agra"
+            ],
+            [
+              "Chennai"
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f06-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. UNION ALL preserves repeated rows and violates the distinct-list task.",
+      "setup": "CREATE TEMP TABLE north_cities (city text);\nINSERT INTO north_cities VALUES\n('Agra'),\n('Agra'),\n('Bhopal'),\n(NULL);\nCREATE TEMP TABLE south_cities (city text);\nINSERT INTO south_cities VALUES\n('Agra'),\n('Chennai'),\n(NULL);",
+      "sql": "SELECT city FROM north_cities\nUNION ALL\nSELECT city FROM south_cities\nORDER BY city NULLS LAST;",
+      "columns": [
+        "city"
+      ],
+      "expected": [
+        [
+          "Agra"
+        ],
+        [
+          "Agra"
+        ],
+        [
+          "Agra"
+        ],
+        [
+          "Bhopal"
+        ],
+        [
+          "Chennai"
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "north_cities",
+          "columns": [
+            "city"
+          ],
+          "rows": [
+            [
+              "Agra"
+            ],
+            [
+              "Agra"
+            ],
+            [
+              "Bhopal"
+            ],
+            [
+              null
+            ]
+          ]
+        },
+        {
+          "title": "south_cities",
+          "columns": [
+            "city"
+          ],
+          "rows": [
+            [
+              "Agra"
+            ],
+            [
+              "Chennai"
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f06-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Preserve every list entry, including repeated cities and NULL entries.",
+      "setup": "CREATE TEMP TABLE north_cities (city text);\nINSERT INTO north_cities VALUES\n('Agra'),\n('Agra'),\n('Bhopal'),\n(NULL);\nCREATE TEMP TABLE south_cities (city text);\nINSERT INTO south_cities VALUES\n('Agra'),\n('Chennai'),\n(NULL);",
+      "sql": "SELECT city FROM north_cities\nUNION ALL\nSELECT city FROM south_cities\nORDER BY city NULLS LAST;",
+      "columns": [
+        "city"
+      ],
+      "expected": [
+        [
+          "Agra"
+        ],
+        [
+          "Agra"
+        ],
+        [
+          "Agra"
+        ],
+        [
+          "Bhopal"
+        ],
+        [
+          "Chennai"
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "north_cities",
+          "columns": [
+            "city"
+          ],
+          "rows": [
+            [
+              "Agra"
+            ],
+            [
+              "Agra"
+            ],
+            [
+              "Bhopal"
+            ],
+            [
+              null
+            ]
+          ]
+        },
+        {
+          "title": "south_cities",
+          "columns": [
+            "city"
+          ],
+          "rows": [
+            [
+              "Agra"
+            ],
+            [
+              "Chennai"
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f06-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. Append all rows, then remove duplicate values once.",
+      "setup": "CREATE TEMP TABLE north_cities (city text);\nINSERT INTO north_cities VALUES\n('Agra'),\n('Agra'),\n('Bhopal'),\n(NULL);\nCREATE TEMP TABLE south_cities (city text);\nINSERT INTO south_cities VALUES\n('Agra'),\n('Chennai'),\n(NULL);",
+      "sql": "SELECT DISTINCT city\nFROM (\n    SELECT city FROM north_cities\n    UNION ALL\n    SELECT city FROM south_cities\n) combined\nORDER BY city NULLS LAST;",
+      "columns": [
+        "city"
+      ],
+      "expected": [
+        [
+          "Agra"
+        ],
+        [
+          "Bhopal"
+        ],
+        [
+          "Chennai"
+        ],
+        [
+          null
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "north_cities",
+          "columns": [
+            "city"
+          ],
+          "rows": [
+            [
+              "Agra"
+            ],
+            [
+              "Agra"
+            ],
+            [
+              "Bhopal"
+            ],
+            [
+              null
+            ]
+          ]
+        },
+        {
+          "title": "south_cities",
+          "columns": [
+            "city"
+          ],
+          "rows": [
+            [
+              "Agra"
+            ],
+            [
+              "Chennai"
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "exercise": {
+    "id": "sql-practice-I11",
+    "code": "I11",
+    "slug": "running-totals-with-tied-times",
+    "order": 11,
+    "version": 1,
+    "level": "Intermediate",
+    "title": "Running totals with tied times",
+    "summary": "Show the balance after each ledger row, processing equal-time rows by smaller id first.",
+    "task": "Show the balance after each ledger row, processing equal-time rows by smaller id first.",
+    "requirements": [
+      "Restart the running sum for each account.",
+      "Include the current row and every earlier row in the stated order.",
+      "Return one row per ledger entry; order by account_id, posted_at, id."
+    ],
+    "assumptions": [
+      "All inputs are synthetic assumptions.",
+      "ledger: id integer primary key; account_id integer, posted_at timestamptz, amount integer NOT NULL.",
+      "The starting balance is zero; negative amounts reduce it."
+    ],
+    "modules": [
+      "window-functions"
+    ],
+    "skills": [
+      "Window frames",
+      "Running totals",
+      "Tied timestamps"
+    ],
+    "outputRule": "Return one row per ledger entry; order by account_id, posted_at, id. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "i11-base",
+    "caseIds": [
+      "i11-base",
+      "i11-edge",
+      "i11-wrong",
+      "i11-changed",
+      "i11-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Define one output row",
+        "body": "Restart the running sum for each account."
+      },
+      {
+        "title": "Choose the operation",
+        "body": "Use a window sum so each ledger row remains visible."
+      },
+      {
+        "title": "Test a boundary",
+        "body": "A zero amount still produces a ledger row."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "Use a window sum so each ledger row remains visible.",
+        "An explicit ROWS frame describes a balance after each row.",
+        "The id makes equal-time row order deterministic."
+      ],
+      "alternativeCaseId": "i11-alternative",
+      "alternativeExplanation": "A correlated sum includes exactly the rows at or before the current complete sort key.",
+      "edgeChecks": [
+        "A zero amount still produces a ledger row.",
+        "A RANGE frame with only time includes every equal-time peer, so the first row jumps to 30."
+      ],
+      "followups": [
+        {
+          "question": "Why explicitly name a ROWS frame with a unique sort key?",
+          "answer": "It documents the row-by-row balance rule. Removing id from a default peer frame can change tied-time balances; an explicit frame keeps the choice visible."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Each equal-time group must see its shared balance after all entries at that time; keep one result per ledger row.",
+      "caseId": "i11-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 functions-window",
+        "url": "https://www.postgresql.org/docs/18/functions-window.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "i11-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. Reference result.",
+      "setup": "CREATE TEMP TABLE ledger (id integer PRIMARY KEY, account_id integer NOT NULL, posted_at timestamptz NOT NULL, amount integer NOT NULL);\nINSERT INTO ledger VALUES\n('1','5','2026-06-01 10:00:00+00','10'),\n('2','5','2026-06-01 10:00:00+00','20'),\n('3','5','2026-06-01 11:00:00+00','-5'),\n('4','6','2026-06-01 10:00:00+00','7');",
+      "sql": "SELECT id, account_id,\n       SUM(amount) OVER (\n           PARTITION BY account_id ORDER BY posted_at, id\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n       ) AS running_total\nFROM ledger\nORDER BY account_id, posted_at, id;",
+      "columns": [
+        "id",
+        "account_id",
+        "running_total"
+      ],
+      "expected": [
+        [
+          "1",
+          "5",
+          "10"
+        ],
+        [
+          "2",
+          "5",
+          "30"
+        ],
+        [
+          "3",
+          "5",
+          "25"
+        ],
+        [
+          "4",
+          "6",
+          "7"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "ledger",
+          "columns": [
+            "id",
+            "account_id",
+            "posted_at",
+            "amount"
+          ],
+          "rows": [
+            [
+              "1",
+              "5",
+              "2026-06-01 10:00:00+00",
+              "10"
+            ],
+            [
+              "2",
+              "5",
+              "2026-06-01 10:00:00+00",
+              "20"
+            ],
+            [
+              "3",
+              "5",
+              "2026-06-01 11:00:00+00",
+              "-5"
+            ],
+            [
+              "4",
+              "6",
+              "2026-06-01 10:00:00+00",
+              "7"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i11-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. A zero amount still produces a ledger row.",
+      "setup": "CREATE TEMP TABLE ledger (id integer PRIMARY KEY, account_id integer NOT NULL, posted_at timestamptz NOT NULL, amount integer NOT NULL);\nINSERT INTO ledger VALUES\n('9','5','2026-06-01 10:00:00+00','0');",
+      "sql": "SELECT id, account_id,\n       SUM(amount) OVER (\n           PARTITION BY account_id ORDER BY posted_at, id\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n       ) AS running_total\nFROM ledger\nORDER BY account_id, posted_at, id;",
+      "columns": [
+        "id",
+        "account_id",
+        "running_total"
+      ],
+      "expected": [
+        [
+          "9",
+          "5",
+          "0"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "ledger",
+          "columns": [
+            "id",
+            "account_id",
+            "posted_at",
+            "amount"
+          ],
+          "rows": [
+            [
+              "9",
+              "5",
+              "2026-06-01 10:00:00+00",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i11-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. A RANGE frame with only time includes every equal-time peer, so the first row jumps to 30.",
+      "setup": "CREATE TEMP TABLE ledger (id integer PRIMARY KEY, account_id integer NOT NULL, posted_at timestamptz NOT NULL, amount integer NOT NULL);\nINSERT INTO ledger VALUES\n('1','5','2026-06-01 10:00:00+00','10'),\n('2','5','2026-06-01 10:00:00+00','20'),\n('3','5','2026-06-01 11:00:00+00','-5'),\n('4','6','2026-06-01 10:00:00+00','7');",
+      "sql": "SELECT id, account_id,\n       SUM(amount) OVER (\n           PARTITION BY account_id ORDER BY posted_at\n           RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n       ) AS running_total\nFROM ledger\nORDER BY account_id, posted_at, id;",
+      "columns": [
+        "id",
+        "account_id",
+        "running_total"
+      ],
+      "expected": [
+        [
+          "1",
+          "5",
+          "30"
+        ],
+        [
+          "2",
+          "5",
+          "30"
+        ],
+        [
+          "3",
+          "5",
+          "25"
+        ],
+        [
+          "4",
+          "6",
+          "7"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "ledger",
+          "columns": [
+            "id",
+            "account_id",
+            "posted_at",
+            "amount"
+          ],
+          "rows": [
+            [
+              "1",
+              "5",
+              "2026-06-01 10:00:00+00",
+              "10"
+            ],
+            [
+              "2",
+              "5",
+              "2026-06-01 10:00:00+00",
+              "20"
+            ],
+            [
+              "3",
+              "5",
+              "2026-06-01 11:00:00+00",
+              "-5"
+            ],
+            [
+              "4",
+              "6",
+              "2026-06-01 10:00:00+00",
+              "7"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i11-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Each equal-time group must see its shared balance after all entries at that time; keep one result per ledger row.",
+      "setup": "CREATE TEMP TABLE ledger (id integer PRIMARY KEY, account_id integer NOT NULL, posted_at timestamptz NOT NULL, amount integer NOT NULL);\nINSERT INTO ledger VALUES\n('1','5','2026-06-01 10:00:00+00','10'),\n('2','5','2026-06-01 10:00:00+00','20'),\n('3','5','2026-06-01 11:00:00+00','-5'),\n('4','6','2026-06-01 10:00:00+00','7');",
+      "sql": "SELECT id, account_id,\n       SUM(amount) OVER (\n           PARTITION BY account_id ORDER BY posted_at\n           RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n       ) AS running_total\nFROM ledger\nORDER BY account_id, posted_at, id;",
+      "columns": [
+        "id",
+        "account_id",
+        "running_total"
+      ],
+      "expected": [
+        [
+          "1",
+          "5",
+          "30"
+        ],
+        [
+          "2",
+          "5",
+          "30"
+        ],
+        [
+          "3",
+          "5",
+          "25"
+        ],
+        [
+          "4",
+          "6",
+          "7"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "ledger",
+          "columns": [
+            "id",
+            "account_id",
+            "posted_at",
+            "amount"
+          ],
+          "rows": [
+            [
+              "1",
+              "5",
+              "2026-06-01 10:00:00+00",
+              "10"
+            ],
+            [
+              "2",
+              "5",
+              "2026-06-01 10:00:00+00",
+              "20"
+            ],
+            [
+              "3",
+              "5",
+              "2026-06-01 11:00:00+00",
+              "-5"
+            ],
+            [
+              "4",
+              "6",
+              "2026-06-01 10:00:00+00",
+              "7"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i11-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. A correlated sum includes exactly the rows at or before the current complete sort key.",
+      "setup": "CREATE TEMP TABLE ledger (id integer PRIMARY KEY, account_id integer NOT NULL, posted_at timestamptz NOT NULL, amount integer NOT NULL);\nINSERT INTO ledger VALUES\n('1','5','2026-06-01 10:00:00+00','10'),\n('2','5','2026-06-01 10:00:00+00','20'),\n('3','5','2026-06-01 11:00:00+00','-5'),\n('4','6','2026-06-01 10:00:00+00','7');",
+      "sql": "SELECT e.id, e.account_id,\n       (SELECT SUM(p.amount) FROM ledger p\n        WHERE p.account_id = e.account_id\n          AND (p.posted_at, p.id) <= (e.posted_at, e.id)) AS running_total\nFROM ledger e\nORDER BY e.account_id, e.posted_at, e.id;",
+      "columns": [
+        "id",
+        "account_id",
+        "running_total"
+      ],
+      "expected": [
+        [
+          "1",
+          "5",
+          "10"
+        ],
+        [
+          "2",
+          "5",
+          "30"
+        ],
+        [
+          "3",
+          "5",
+          "25"
+        ],
+        [
+          "4",
+          "6",
+          "7"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "ledger",
+          "columns": [
+            "id",
+            "account_id",
+            "posted_at",
+            "amount"
+          ],
+          "rows": [
+            [
+              "1",
+              "5",
+              "2026-06-01 10:00:00+00",
+              "10"
+            ],
+            [
+              "2",
+              "5",
+              "2026-06-01 10:00:00+00",
+              "20"
+            ],
+            [
+              "3",
+              "5",
+              "2026-06-01 11:00:00+00",
+              "-5"
+            ],
+            [
+              "4",
+              "6",
+              "2026-06-01 10:00:00+00",
+              "7"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

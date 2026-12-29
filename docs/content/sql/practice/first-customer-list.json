@@ -1,0 +1,419 @@
+{
+  "exercise": {
+    "id": "sql-practice-F01",
+    "code": "F01",
+    "slug": "first-customer-list",
+    "order": 1,
+    "version": 1,
+    "level": "Foundation",
+    "title": "First customer list",
+    "summary": "List the first two active customers in Kochi, with highest points first.",
+    "task": "List the first two active customers in Kochi, with highest points first.",
+    "requirements": [
+      "Require both active and city Kochi.",
+      "Break equal points by smaller id.",
+      "Return one row per selected customer; order by points descending, then id ascending."
+    ],
+    "assumptions": [
+      "All input rows are synthetic assumptions.",
+      "customers: id integer primary key; name/city text, active boolean, points integer, all NOT NULL."
+    ],
+    "modules": [
+      "query-foundations"
+    ],
+    "skills": [
+      "Filtering",
+      "Stable ordering",
+      "Row limits"
+    ],
+    "outputRule": "Return one row per selected customer; order by points descending, then id ascending. Return exactly the columns shown in the expected result. NULL means missing.",
+    "baseCaseId": "f01-base",
+    "caseIds": [
+      "f01-base",
+      "f01-edge",
+      "f01-wrong",
+      "f01-changed",
+      "f01-alternative"
+    ],
+    "hints": [
+      {
+        "title": "Read the rows",
+        "body": "Write both conditions before sorting."
+      },
+      {
+        "title": "Choose a tool",
+        "body": "Use ORDER BY followed by LIMIT."
+      },
+      {
+        "title": "Check the boundary",
+        "body": "Add the unique id after points."
+      }
+    ],
+    "solution": {
+      "reasoning": [
+        "Apply both filters before taking two rows.",
+        "The id resolves points ties, so the chosen rows are stable."
+      ],
+      "alternativeCaseId": "f01-alternative",
+      "alternativeExplanation": "FETCH FIRST is a standard row-limit spelling with the same exact two-row rule. WITH TIES would need a separately agreed tie policy.",
+      "edgeChecks": [
+        "An inactive customer must not fill an empty result.",
+        "OR accepts rows that meet only one condition."
+      ],
+      "followups": [
+        {
+          "question": "Why must id follow points in the ordering?",
+          "answer": "Several customers can have the same points. Sorting by unique id makes both the chosen two rows and their display order deterministic."
+        }
+      ]
+    },
+    "changed": {
+      "prompt": "Keep the same filter and two-row limit, but return the smallest IDs first.",
+      "caseId": "f01-changed"
+    },
+    "sources": [
+      {
+        "label": "PostgreSQL 18 sql-select",
+        "url": "https://www.postgresql.org/docs/18/sql-select.html"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "f01-base",
+      "role": "base",
+      "title": "Worked reference",
+      "explanation": "Assumed synthetic data. The complete reference result.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL, city text NOT NULL, active boolean NOT NULL, points integer NOT NULL);\nINSERT INTO customers VALUES\n('11','Asha','Kochi','t','25'),\n('12','Ben','Kochi','t','40'),\n('13','Cara','Kochi','t','40'),\n('14','Dia','Kochi','f','90'),\n('15','Eli','Surat','t','70');",
+      "sql": "SELECT id, name, points\nFROM customers\nWHERE active AND city = 'Kochi'\nORDER BY points DESC, id ASC\nLIMIT 2;",
+      "columns": [
+        "id",
+        "name",
+        "points"
+      ],
+      "expected": [
+        [
+          "12",
+          "Ben",
+          "40"
+        ],
+        [
+          "13",
+          "Cara",
+          "40"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name",
+            "city",
+            "active",
+            "points"
+          ],
+          "rows": [
+            [
+              "11",
+              "Asha",
+              "Kochi",
+              "true",
+              "25"
+            ],
+            [
+              "12",
+              "Ben",
+              "Kochi",
+              "true",
+              "40"
+            ],
+            [
+              "13",
+              "Cara",
+              "Kochi",
+              "true",
+              "40"
+            ],
+            [
+              "14",
+              "Dia",
+              "Kochi",
+              "false",
+              "90"
+            ],
+            [
+              "15",
+              "Eli",
+              "Surat",
+              "true",
+              "70"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f01-edge",
+      "role": "edge",
+      "title": "Boundary check",
+      "explanation": "Assumed synthetic data. An inactive customer must not fill an empty result.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL, city text NOT NULL, active boolean NOT NULL, points integer NOT NULL);\nINSERT INTO customers VALUES\n('1','Only','Kochi','f','99');",
+      "sql": "SELECT id, name, points\nFROM customers\nWHERE active AND city = 'Kochi'\nORDER BY points DESC, id ASC\nLIMIT 2;",
+      "columns": [
+        "id",
+        "name",
+        "points"
+      ],
+      "expected": [],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name",
+            "city",
+            "active",
+            "points"
+          ],
+          "rows": [
+            [
+              "1",
+              "Only",
+              "Kochi",
+              "false",
+              "99"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f01-wrong",
+      "role": "wrong",
+      "title": "Known wrong approach",
+      "explanation": "Assumed synthetic data. OR accepts rows that meet only one condition.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL, city text NOT NULL, active boolean NOT NULL, points integer NOT NULL);\nINSERT INTO customers VALUES\n('11','Asha','Kochi','t','25'),\n('12','Ben','Kochi','t','40'),\n('13','Cara','Kochi','t','40'),\n('14','Dia','Kochi','f','90'),\n('15','Eli','Surat','t','70');",
+      "sql": "SELECT id, name, points\nFROM customers\nWHERE active OR city = 'Kochi'\nORDER BY points DESC, id ASC\nLIMIT 2;",
+      "columns": [
+        "id",
+        "name",
+        "points"
+      ],
+      "expected": [
+        [
+          "14",
+          "Dia",
+          "90"
+        ],
+        [
+          "15",
+          "Eli",
+          "70"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name",
+            "city",
+            "active",
+            "points"
+          ],
+          "rows": [
+            [
+              "11",
+              "Asha",
+              "Kochi",
+              "true",
+              "25"
+            ],
+            [
+              "12",
+              "Ben",
+              "Kochi",
+              "true",
+              "40"
+            ],
+            [
+              "13",
+              "Cara",
+              "Kochi",
+              "true",
+              "40"
+            ],
+            [
+              "14",
+              "Dia",
+              "Kochi",
+              "false",
+              "90"
+            ],
+            [
+              "15",
+              "Eli",
+              "Surat",
+              "true",
+              "70"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f01-changed",
+      "role": "changed",
+      "title": "Changed requirement",
+      "explanation": "Assumed synthetic data. Keep the same filter and two-row limit, but return the smallest IDs first.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL, city text NOT NULL, active boolean NOT NULL, points integer NOT NULL);\nINSERT INTO customers VALUES\n('11','Asha','Kochi','t','25'),\n('12','Ben','Kochi','t','40'),\n('13','Cara','Kochi','t','40'),\n('14','Dia','Kochi','f','90'),\n('15','Eli','Surat','t','70');",
+      "sql": "SELECT id, name, points\nFROM customers\nWHERE active AND city = 'Kochi'\nORDER BY id ASC\nLIMIT 2;",
+      "columns": [
+        "id",
+        "name",
+        "points"
+      ],
+      "expected": [
+        [
+          "11",
+          "Asha",
+          "25"
+        ],
+        [
+          "12",
+          "Ben",
+          "40"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name",
+            "city",
+            "active",
+            "points"
+          ],
+          "rows": [
+            [
+              "11",
+              "Asha",
+              "Kochi",
+              "true",
+              "25"
+            ],
+            [
+              "12",
+              "Ben",
+              "Kochi",
+              "true",
+              "40"
+            ],
+            [
+              "13",
+              "Cara",
+              "Kochi",
+              "true",
+              "40"
+            ],
+            [
+              "14",
+              "Dia",
+              "Kochi",
+              "false",
+              "90"
+            ],
+            [
+              "15",
+              "Eli",
+              "Surat",
+              "true",
+              "70"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f01-alternative",
+      "role": "alternative",
+      "title": "Another correct approach",
+      "explanation": "Assumed synthetic data. FETCH FIRST is a standard row-limit spelling with the same exact two-row rule. WITH TIES would need a separately agreed tie policy.",
+      "setup": "CREATE TEMP TABLE customers (id integer PRIMARY KEY, name text NOT NULL, city text NOT NULL, active boolean NOT NULL, points integer NOT NULL);\nINSERT INTO customers VALUES\n('11','Asha','Kochi','t','25'),\n('12','Ben','Kochi','t','40'),\n('13','Cara','Kochi','t','40'),\n('14','Dia','Kochi','f','90'),\n('15','Eli','Surat','t','70');",
+      "sql": "SELECT id, name, points\nFROM customers\nWHERE active AND city = 'Kochi'\nORDER BY points DESC, id ASC\nFETCH FIRST 2 ROWS ONLY;",
+      "columns": [
+        "id",
+        "name",
+        "points"
+      ],
+      "expected": [
+        [
+          "12",
+          "Ben",
+          "40"
+        ],
+        [
+          "13",
+          "Cara",
+          "40"
+        ]
+      ],
+      "compare": "ordered",
+      "inputTables": [
+        {
+          "title": "customers",
+          "columns": [
+            "id",
+            "name",
+            "city",
+            "active",
+            "points"
+          ],
+          "rows": [
+            [
+              "11",
+              "Asha",
+              "Kochi",
+              "true",
+              "25"
+            ],
+            [
+              "12",
+              "Ben",
+              "Kochi",
+              "true",
+              "40"
+            ],
+            [
+              "13",
+              "Cara",
+              "Kochi",
+              "true",
+              "40"
+            ],
+            [
+              "14",
+              "Dia",
+              "Kochi",
+              "false",
+              "90"
+            ],
+            [
+              "15",
+              "Eli",
+              "Surat",
+              "true",
+              "70"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
