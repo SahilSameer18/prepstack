@@ -1,0 +1,114 @@
+{
+  "id": "lld-guide-contracts",
+  "slug": "contracts",
+  "version": 1,
+  "title": "Contracts",
+  "question": "What does calling this method promise?",
+  "intro": "A method name tells you the action. A contract tells you what the caller may send and what the caller can rely on afterwards.",
+  "outcome": "Specify inputs, results, rejections and state effects before implementing an operation.",
+  "prerequisite": {
+    "label": "Java interfaces",
+    "to": "/notes/oops/oops-abstraction"
+  },
+  "sections": [
+    {
+      "title": "Start with the caller’s questions",
+      "paragraphs": [
+        "For enter(vehicle), a caller needs to know what identifies a vehicle, what success returns, which situations reject entry and whether rejection changes anything. Without those details, two correct-looking implementations can behave differently.",
+        "A precondition is something required before the operation can succeed. A postcondition is something promised afterwards. Here success means one new active ticket for one previously free spot. Rejection leaves active tickets unchanged."
+      ]
+    },
+    {
+      "title": "Write the contract next to the interface",
+      "paragraphs": [
+        "This interface gives a common calling shape. Its comments add the behavior that Java’s type system alone does not express. The ParkingLot implementation in the download is tested through this interface."
+      ],
+      "codeId": "contract"
+    },
+    {
+      "title": "Make repeated operations unambiguous",
+      "paragraphs": [
+        "Our contract rejects entry for a vehicle that is already parked. It does not treat that call as a retry of the original request. Repeating exit for an inactive ticket returns false and makes no further change.",
+        "Idempotent means that repeating an operation has the same state effect as performing it once. It does not require identical return values: the first exit returns true, the next false, while the final state stays the same. A request ID for safe entry retries would be a separate feature."
+      ]
+    },
+    {
+      "title": "Choose useful failure information",
+      "paragraphs": [
+        "The sample distinguishes ALREADY_PARKED from FULL in a typed business exception. A caller can display the right explanation without matching an English error message. A null vehicle is invalid input and is rejected before allocation.",
+        "This is one explicit choice, not the only good API design. A result type can also represent expected refusals. Compare caller clarity, the surrounding code conventions and whether failure must be handled explicitly."
+      ]
+    },
+    {
+      "title": "Trace the contract, including failure",
+      "paragraphs": [
+        "Assume a single-spot lot. CAR-A enters and receives ticket 1. CAR-B is refused because the lot is full. The original ticket is unchanged. Closing ticket 1 returns true; closing it again returns false. Available capacity stays 1 after the repeated exit."
+      ],
+      "table": {
+        "headers": [
+          "Operation",
+          "Result",
+          "Active tickets afterwards"
+        ],
+        "rows": [
+          [
+            "enter(CAR-A)",
+            "Ticket 1 for P1",
+            "1"
+          ],
+          [
+            "enter(CAR-B)",
+            "FULL",
+            "1"
+          ],
+          [
+            "exit(1)",
+            "true",
+            "0"
+          ],
+          [
+            "exit(1)",
+            "false",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Go deeper: substitute an implementation safely",
+      "paragraphs": [
+        "If a new EntryGate implementation silently evicts a parked car to admit another, it violates this contract even though the Java method signatures match. Behavioral compatibility matters as well as types.",
+        "Document side effects and concurrency guarantees. Our in-memory lot coordinates operations within one instance. It does not promise durable tickets after a restart, remote exactly-once delivery, fairness between threads or coordination across multiple servers."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "An implementation returns null when full instead of the documented typed rejection. Is matching the interface signature enough?",
+    "answer": "No. Callers rely on the failure behavior as well as the method signature. Change the agreed contract and callers together, or preserve the documented rejection."
+  },
+  "exercise": {
+    "prompt": "Write a contract for cancelReservation(id). Define an unknown ID, an already cancelled ID and an already confirmed reservation.",
+    "check": [
+      "Choose an explicit result for each state.",
+      "State which accepted operation changes availability.",
+      "Ensure a repeated cancellation cannot return capacity twice.",
+      "Explain whether your method is idempotent."
+    ]
+  },
+  "followups": [
+    "Can an idempotent operation return different results on retries?",
+    "What does the caller know after a rejection?",
+    "Which guarantees would need durable storage?"
+  ],
+  "sources": [
+    {
+      "label": "Java interfaces and contracts",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html"
+    },
+    {
+      "label": "JUnit 5.11.4 user guide",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    }
+  ],
+  "order": 4
+}

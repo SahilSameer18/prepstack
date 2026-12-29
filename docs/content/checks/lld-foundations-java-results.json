@@ -1,0 +1,43 @@
+{
+  "scope": "Actual distributed ZIP, extracted to a clean workspace directory; mvnw.cmd test",
+  "date": "2026-12-29",
+  "host": "Windows x64",
+  "runtime": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+  "maven": "3.9.9",
+  "wrapperPlugin": "3.3.4",
+  "compilerPlugin": "3.13.0",
+  "surefire": "3.5.2",
+  "junit": "5.11.4",
+  "tests": 16,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "testCases": [
+    "constructorCopiesAndValidatesSpots",
+    "ledgerValidationAndOverflowNeverPartiallyEdit",
+    "capacityRules(int, int, boolean)[1]",
+    "capacityRules(int, int, boolean)[2]",
+    "capacityRules(int, int, boolean)[3]",
+    "capacityRules(int, int, boolean)[4]",
+    "rejectsImpossibleCounts(int, int)[1]",
+    "rejectsImpossibleCounts(int, int)[2]",
+    "rejectsImpossibleCounts(int, int)[3]",
+    "valueEqualityAndHashLookup",
+    "expiryIncludesTheExactBoundary",
+    "clockFailureDoesNotAllocate",
+    "normalContractAndRepeatedExit",
+    "lastSpotHasOneWinner",
+    "rejectionPreservesStateAndReturnsTypedReason",
+    "invalidLifetimeIsRejected"
+  ],
+  "downloadSha256": "f3f9d011bb785d76098f3842f2f17a82b08382a6e3005a3d8fa1d4364196cb89",
+  "jdkArchiveSha256": "bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2",
+  "mavenArchiveSha512": "8beac8d11ef208f1e2a8df0682b9448a9a363d2ad13ca74af43705549e72e74c9378823bf689287801cbbfc2f6ea9596201d19ccacfdfb682ee8a2ff4c4418ba",
+  "sourceInventorySha256": "a85693d48ab735d1d7768532f6e8fcfef9a63eae4de8f8363eddf5aab51a0c3b",
+  "limits": [
+    "macOS/Linux wrapper scripts supplied but not executed natively",
+    "A concurrency test does not prove all possible interleavings",
+    "No human independent review or learner outcome validation",
+    "No external API calls, Atlas seeds or deployment"
+  ]
+}

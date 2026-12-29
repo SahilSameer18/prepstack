@@ -2,7 +2,21 @@
 
 ## Current execution
 
-### Phase 6.0 — preparation verified; responsive-view approval pending
+### Phase 6.1 — Foundations I — technically complete locally
+
+**29 December 2026:** owner explicitly authorised 6.1 end to end with no unnecessary tests. This supersedes the previous wait-before-6.1 gate; use the corrected V3 desktop/mobile direction. Only 6.1 is authorised now; retain 12/8/10 overall scope and existing navbar/progress/Today.
+
+- [x] Validate native Java 21 LTS, exact portable build/JUnit versions and runnable foundation project without changing system Java or adding a service.
+- [x] Author six complete source-led guides, stable metadata/IDs and an original Parking Lot teaching sample with executable checks and source-bound snippets.
+- [x] Implement the public module shell/catalogues/reader/sample, canonical links/search/SEO and accurate availability for later content.
+- [x] Implement bounded task/version-scoped session drafts with Copy/export/Clear, explicit browser-storage limits and visible memory fallback; no backend or provider sharing.
+- [x] Run focused Java/content/draft/browser checks, then one final lint/build/SEO pass; investigate actual failures without repeated unrelated suites.
+- [x] Review the final diff and update existing status/testing/source register/plans with execution evidence and limits. Stop before 6.2.
+
+
+**Actual evidence:** 16 Java tests on native Java 21, 16 focused client tests, four browser journeys (including affected-case reruns), six selected killed mutations, corrected lint, production build and SEO (263 pages / 145 indexable / zero warnings). [Verification](TESTING.md#phase-61-lld-foundations--29-december-2026). Human/learner/device review and deployment remain separate; no Knowledge ingestion until 6.7. Next: discuss 6.2.
+
+### Phase 6.0 — historical preparation checkpoint, superseded by 6.1 authorisation
 
 **29 December 2026:** owner supplied V3 plus seven desktop references and requested the eight-subphase plan followed by execution. Treat this as authority to reconcile the corrected V3 direction and execute 6.0 preparation; do not mark later subphases complete. Preserve **8 → 7 → 6 → 5**, **12 guides / eight cases / ten assignments**, 0–4 YOE and MAANG-minimum depth with simple English.
 
@@ -13,7 +27,7 @@
 - [x] Inspect routes, reusable components, OOP prerequisites, evidence compatibility, runtime and build baseline without touching secrets or installed software.
 - [x] Produce corrected responsive/reference-review proposals using the supplied direction, preserving the actual navbar/logo; verify their key transitions, navigation and layout.
 - [x] Record actual readiness checks, limitations and next 6.1 work in status/handoff/testing.
-- [ ] Owner reviews the corrected mobile/expanded views before 6.1 application coding. Native LTS/build validation is the first 6.1 setup gate, not a claim inferred from Java 27 compiling older source.
+- [x] Owner subsequently authorised 6.1; the previous mobile/expanded-view gate is superseded, not a claim of independent learner review. Historical requirement: owner reviews the corrected mobile/expanded views before 6.1 application coding. Native LTS/build validation is the first 6.1 setup gate, not a claim inferred from Java 27 compiling older source.
 
 **Authority:** [Phase 6 specification](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#lld-and-machine-coding-phase-6), [research/resources](docs/content/source-notes/lld-phase60.md), [reference archive](docs/refinement-plans/phase6-ui/README.md). The original ten confusing boards remain superseded. Reference pictures are not working software, checked Java or publication evidence. No new paid service, remote runner, backend practice store, scheduler or changes to Today.
 

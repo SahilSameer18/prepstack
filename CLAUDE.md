@@ -4,7 +4,7 @@
 
 0. **Starting fresh or switching agents?** Read `docs/HANDOFF.md` first (also in `AGENTS.md`).
 1. **Read [Project status](PROJECT_STATUS.md) and [Current execution](BUILD_CHECKLIST.md#current-execution) first.** Use Current execution for work the owner has approved. The [master roadmap](direction/whole/PREPSTACK_MASTER_ROADMAP.md) defines long-term phase dependencies. When a slice starts, finishes or changes, update the current checklist, status and the relevant plan.
-2. **The owner decides; you recommend.** Give a recommendation, then ask. Never record your own pick as decided. The owner started My plan Phase 0 on 13 Nov 2026; the LLD notes are still planned (see `PROJECT_STATUS.md` for the current order).
+2. **The owner decides; you recommend.** Give a recommendation, then ask. Never record your own pick as decided. The owner started My plan Phase 0 on 13 Nov 2026; Phase 6.1 LLD foundations are implemented locally; later LLD batches remain phased (see `PROJECT_STATUS.md` and Current execution).
 3. **Git:** never stage, commit or push. Give the `git add` and one-line `git commit -m` commands instead. No `Co-Authored-By` or other trailers. Never touch `server/.env`. Never use ports 3000 or 5173 for throwaway checks (use 3100 and 5175).
 4. **Content rules** (full rules: `docs/content/NOTES_TEMPLATE.md`, `docs/content/REVIEW_CHECKLIST.md`, `direction/whole/CONTENT_GOVERNANCE_STANDARD.md`; historical improvement scope: root `IMPROVEMENT_PLAN.md` section 6):
    - Every fact comes from a primary source that was actually read; interview sites and the owner's notes only choose topics and questions. Restate in your own words; never copy.

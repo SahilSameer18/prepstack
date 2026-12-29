@@ -13,7 +13,7 @@ describe("navigation destinations", () => {
   });
 
   it("keeps upcoming modules out of destination search", () => {
-    for (const label of ["DebugLab", "Interview Simulations", "LLD", "Backend Engineering"]) {
+    for (const label of ["DebugLab", "Interview Simulations", "Backend Engineering"]) {
       expect(matchDestinations(label)).toEqual([]);
     }
     expect(NAVIGATION_GROUPS.find(group => group.name === "Learn").links.find(link => link.label === "SQL").to).toBeUndefined();

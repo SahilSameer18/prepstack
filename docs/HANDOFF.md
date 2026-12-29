@@ -1,16 +1,14 @@
 # Handoff: how to continue PrepStack with a different AI agent
 
-## Current handoff — Phase 6.0, 29 December 2026
+## Current handoff — Phase 6.1, 29 December 2026
 
-**6.0 preparation is verified; 6.1 has not started.** Owner supplied V3 and seven desktop references, requested execution, then confirmed **one subphase at a time**. Reconciled the existing eight-part plan (12 guides / eight cases / ten assignments; order 8 → 7 → 6 → 5), recorded reference/state/source corrections, actual route/OOP/evidence/runtime baseline and no-backend practice notes. The original ten UI boards remain superseded.
+**Phase 6.1 is technically complete locally.** Six original foundation guides, the public Overview/Learn/Design/Build shell, a short Parking Lot allocation example and the tested Java download are implemented. Open **Learn → LLD & Machine Coding → Start learning** (`/lld`). The later catalogue entries are honestly marked Coming soon: zero full cases and zero machine-coding assignments are counted finished.
 
-New owner decision: bounded per-tab sessionStorage notes with Copy/export/Clear and visible memory fallback; no account backend or automatic AI sharing. The proposed seven core layouts plus expanded review/reference were checked at 320/390/768/1440 in light/dark (72 states), plus eight focused interactions. App code, progress, Today, database and provider state are untouched. Native Java 21 LTS/build/JUnit validation remains the first 6.1 setup check; only Java 27 and no Maven on PATH are currently observed.
+Native Temurin 21.0.13.1+2-LTS / Maven 3.9.9 / JUnit 5.11.4 passed 16 Java tests, including execution of the actual downloadable ZIP. Six selected behavioral mutations were detected. Sixteen focused client tests and four browser journeys passed across representative 320/390/768/1440 layouts; lint corrections, production build and SEO checks passed. [Exact checks and limits](../TESTING.md#phase-61-lld-foundations--29-december-2026).
 
-Review the corrected responsive/expanded views before application coding. Their screenshots, transitions and pseudocode are proposals, not finished lessons, checked Java, downloadable projects or real learner/device acceptance. Follow Current execution; report 6.0 and **wait for the owner before starting 6.1**.
+Practice notes are bounded per-activity/version sessionStorage with Copy/download/Clear and honest memory fallback; no backend, account save, automatic AI sharing or evidence writes. Navbar, theme/motion, existing progress and My Plan Today remain unchanged. Human independent review, real learner/physical-device/other-OS validation and live deployment are separate and pending. Knowledge export belongs to 6.7; no seed or paid provider call ran.
 
-[Reference/derived-screen gallery](../docs/refinement-plans/phase6-ui/v3/README.md) · [Readiness evidence](../docs/content/checks/lld-phase60-output.json) · [Current execution](../BUILD_CHECKLIST.md#current-execution).
-
-**Phase 7 live follow-up:** owner confirmed live checks passed; the older Render incident below is historical.
+Owner authorised 6.1 after reviewing the previous plan. The old wait-before-6.1 gate is superseded. **Stop here; discuss 6.2 next.** Overall scope stays 12 guides / eight full cases / ten assignments, and build order remains **8 → 7 → 6 → 5**.
 
 ## Phase 7 final handoff — 26 December 2026
 

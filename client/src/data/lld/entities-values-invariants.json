@@ -1,0 +1,96 @@
+{
+  "id": "lld-guide-entities-values-invariants",
+  "slug": "entities-values-invariants",
+  "version": 1,
+  "title": "Entities, value objects & invariants",
+  "question": "What must always remain true?",
+  "intro": "A vehicle, its identifier and a parking rule are different ideas. Give each a clear meaning before choosing classes.",
+  "outcome": "Distinguish identity from value, then protect a rule across every operation.",
+  "prerequisite": {
+    "label": "Java classes, equality and objects",
+    "to": "/notes/oops/oops-basics"
+  },
+  "sections": [
+    {
+      "title": "Entity: the same thing over time",
+      "paragraphs": [
+        "An entity has an identity that remains meaningful when other details change. A parking ticket can keep its ticket ID even if a future requirement adds a payment status. Two tickets issued for separate visits are different tickets, even if the same vehicle returns to the same spot.",
+        "Choose identity from the domain rules. Do not assume two objects are the same because their display names match. A vehicle may have many historical tickets; our small example keeps only active tickets."
+      ]
+    },
+    {
+      "title": "Value object: meaning comes from its value",
+      "paragraphs": [
+        "A value object describes a value rather than a separately tracked life. In this example, two VehicleId values containing exactly CAR-A represent the same identifier. CAR-A and car-a are different because this example uses case-sensitive matching. That is an explicit example contract, not a universal rule for registration plates.",
+        "A Java record gives component-based equals and hashCode by default. Here the component is an immutable String. Validate before accepting the value so a blank identifier cannot enter the model."
+      ],
+      "codeId": "value-object"
+    },
+    {
+      "title": "Equality matters when you use a map",
+      "paragraphs": [
+        "Suppose a map stores CAR-A as a key. Looking it up with a new VehicleId containing CAR-A should find the same entry. The download tests this with a real map lookup, not only an equals assertion.",
+        "Do not change fields used by equality while an object is a hash-map key. The Map contract warns that this can make behavior unspecified. An immutable value object avoids that particular risk."
+      ]
+    },
+    {
+      "title": "Invariant: a rule that survives every valid operation",
+      "paragraphs": [
+        "An invariant is a rule that must remain true after every accepted operation. For parking: a spot has at most one active ticket, a vehicle has at most one active ticket, and available spots equals total spots minus active tickets.",
+        "Assumed trace: a lot has 3 spots. Entering one vehicle produces 1 active ticket, so available = 3 − 1 = 2. Closing that ticket produces 0 active tickets, so available = 3 − 0 = 3. Closing it again must not produce a fourth spot."
+      ],
+      "bullets": [
+        "Check the initial state, not only mutations. Duplicate spot IDs are rejected.",
+        "Keep state private; callers cannot add active tickets directly.",
+        "Derive a count from authoritative state when maintaining another count would add avoidable risk."
+      ]
+    },
+    {
+      "title": "A record is not automatically deeply immutable",
+      "paragraphs": [
+        "A record with a mutable List component still refers to a list whose contents may change. The record prevents replacing the field; it does not freeze the referenced object. Make a defensive copy when the contract requires a snapshot.",
+        "The Parking Lot example copies its spot list and returns an unmodifiable snapshot of active tickets. Its ticket components are themselves immutable values. An unmodifiable collection containing mutable objects would still need more care."
+      ]
+    },
+    {
+      "title": "Go deeper: choose the consistency boundary",
+      "paragraphs": [
+        "A consistency boundary is the group of state that must change together to preserve a rule. One spot being free and a ticket being issued belong to the same allocation operation. A thread-safe collection by itself would not make several separate checks and updates atomic.",
+        "For now, identify the rule and its owner. The pilot uses one lot-level lock for correctness and simplicity. It trades throughput for a clear boundary; it does not claim to coordinate multiple server processes."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "If exit(ticketId) is called twice, should the lot gain two free spots?",
+    "answer": "No. Only the first call closes an active ticket. The second returns false and leaves the state unchanged. This preserves available = total spots − active tickets."
+  },
+  "exercise": {
+    "prompt": "Model a library copy ID and a loan. Which one has a life cycle, and what must remain true when a copy is borrowed?",
+    "check": [
+      "Distinguish a physical copy from a book title.",
+      "Give each loan its own identity.",
+      "State at most one active loan per copy.",
+      "Explain how a repeated return preserves that rule."
+    ]
+  },
+  "followups": [
+    "Why is a mutable map key risky?",
+    "Would a record containing an ArrayList be deeply immutable?",
+    "Which data must change together?"
+  ],
+  "sources": [
+    {
+      "label": "Java record semantics",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html"
+    },
+    {
+      "label": "Java Map: keys and immutable copies",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html"
+    },
+    {
+      "label": "Java Language Specification: synchronization",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1"
+    }
+  ],
+  "order": 2
+}

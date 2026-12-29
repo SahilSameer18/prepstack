@@ -1,0 +1,109 @@
+{
+  "id": "lld-guide-requirements",
+  "slug": "requirements",
+  "version": 1,
+  "title": "Requirements",
+  "question": "What should this software actually do?",
+  "intro": "Before drawing classes, describe what a person can do and what must happen next. A requirement is an observable rule, not just a feature name.",
+  "outcome": "Write a small scope that another person can implement and test.",
+  "prerequisite": {
+    "label": "Read a Java method and an if statement",
+    "to": "/roadmaps/java-spring#java-language-basics"
+  },
+  "sections": [
+    {
+      "title": "Start with one familiar action",
+      "paragraphs": [
+        "Imagine a small parking lot. A driver arrives, receives a ticket, parks, then uses that ticket to leave. Start with that story. Do not begin with a list of patterns or a payment architecture.",
+        "Ask: who uses this system, which action matters first, and what result will show that it worked? For our teaching example, the actor is a gate attendant. The first action is admitting one vehicle when a spot is free."
+      ]
+    },
+    {
+      "title": "Turn vague words into observable rules",
+      "paragraphs": [
+        "“Manage parking” leaves too much open. A clearer rule is: entering with a vehicle ID allocates one free spot and returns a ticket containing the spot and entry time. If the lot is full, reject the request and leave existing tickets unchanged.",
+        "Separate input errors from a valid request that cannot succeed. An empty vehicle ID is invalid input. A full lot is a normal business rejection. Both need a defined result."
+      ],
+      "table": {
+        "headers": [
+          "Situation (assumed inputs)",
+          "Expected result"
+        ],
+        "rows": [
+          [
+            "Capacity 3, occupied 2",
+            "Entry is allowed: 2 < 3."
+          ],
+          [
+            "Capacity 3, occupied 3",
+            "Entry is refused: 3 < 3 is false."
+          ],
+          [
+            "Capacity 0, occupied 0",
+            "Entry is refused. An empty lot has no spots."
+          ],
+          [
+            "Capacity 3, occupied 4",
+            "Reject the impossible count; do not silently repair it."
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Make the smallest rule executable",
+      "paragraphs": [
+        "This pure function only answers whether capacity remains. It does not allocate a spot. Keeping that distinction clear prevents a common mistake: checking availability and assuming a reservation now exists."
+      ],
+      "codeId": "requirements",
+      "bullets": [
+        "capacity: the total number of spots.",
+        "occupied: how many spots are already in use.",
+        "Return true only when occupied is smaller than capacity.",
+        "Throw an error for counts that cannot describe a valid lot."
+      ]
+    },
+    {
+      "title": "Write down scope and exclusions",
+      "paragraphs": [
+        "For the first allocation example, include a fixed list of spots, unique vehicle IDs, tickets and entry/exit. Exclude pricing, payments, multiple vehicle sizes, reservations, databases and recovery after a restart. These are scope choices for this example, not a claim that real parking systems never need them.",
+        "An assumption fills a gap temporarily. A requirement is an agreed rule. Say “Assume all spots fit any vehicle; is that acceptable?” instead of hiding that choice inside code."
+      ]
+    },
+    {
+      "title": "Prepare for a changed requirement",
+      "paragraphs": [
+        "Now suppose motorcycles and cars need different spots. The earlier assumption is no longer valid. Add eligibility rules and examples before adding subclasses. A noun such as Vehicle does not automatically deserve its own inheritance tree.",
+        "In an interview, explain what you will implement first and ask which follow-up matters. A useful working slice with clear limits is easier to defend than a large diagram with undefined behavior."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "There is one free spot. Two gates both see it as free. Has the capacity check alone guaranteed a safe allocation?",
+    "answer": "No. Reading a free count does not reserve a spot. The check and allocation must be coordinated as one operation. The small Parking Lot example shows this after the normal entry path."
+  },
+  "exercise": {
+    "prompt": "Write requirements for borrowing one library book. Include one success, one refusal, one repeated request and one explicit exclusion.",
+    "check": [
+      "State who borrows and what identifies the book.",
+      "Define what happens when the book is already on loan.",
+      "State whether repeating the same request returns the old loan or rejects it.",
+      "Keep all three behaviors consistent with your chosen scope."
+    ]
+  },
+  "followups": [
+    "Which assumptions would you confirm before implementing?",
+    "What must remain unchanged after a rejection?",
+    "What changes if requests are retried?"
+  ],
+  "sources": [
+    {
+      "label": "Java interfaces and contracts",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html"
+    },
+    {
+      "label": "JUnit 5.11.4 user guide",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    }
+  ],
+  "order": 1
+}

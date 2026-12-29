@@ -111390,5 +111390,61 @@
       "independentReview": "pending",
       "learnerAndPhysicalDeviceValidation": "pending"
     }
+  },
+  "lldFoundationsImplementation": {
+    "date": "2026-12-29",
+    "phase": "6.1",
+    "baselineRevision": "92cc269",
+    "technicalStatus": "self-checked locally",
+    "independentReview": "pending",
+    "learnerExperienceValidation": "pending",
+    "publication": "included in local production build; live deployment not performed",
+    "ownerAuthority": "explicit 6.1 implementation request; stop before 6.2",
+    "overallScope": {
+      "guides": 12,
+      "workedCases": 8,
+      "assignments": 10
+    },
+    "implemented": {
+      "guides": 6,
+      "shortTeachingPilots": 1,
+      "completeWorkedCases": 0,
+      "assignments": 0
+    },
+    "sources": "docs/content/source-notes/lld-phase61.md",
+    "checks": [
+      "docs/content/checks/lld-foundations-output.json",
+      "docs/content/checks/lld-foundations-java-results.json",
+      "docs/content/checks/lld-foundations-mutations-output.json",
+      "TESTING.md#phase-61-lld-foundations--29-december-2026"
+    ],
+    "contentSha256": {
+      "client/src/data/lld/catalog.json": "e1306c2462b40bed62fd9607cf74115712317964729a0ce5e481c0e774a69114",
+      "client/src/data/lld/contracts.json": "fa6053ef34d4cfdc94e3d83c396e6d6626d53a031101773db2f8d334e29a09db",
+      "client/src/data/lld/dependency-injection-testability.json": "52c7bea274a35c9a195cbbd1fcbc6f3ce7616e8fdb2f89a8767f81d0bcf81c22",
+      "client/src/data/lld/entities-values-invariants.json": "594361656cb77116e12827adf3c3193295b92589f6095ad514b7e4eaf9cf7c82",
+      "client/src/data/lld/requirements.json": "1fc8df362188a2ac671f3f79f0c21bf5407422a9e3d4281877c069f91a63ee4c",
+      "client/src/data/lld/responsibilities.json": "bf590c7db58120e5adae7d1f366131491568cd0021d8ee54a59a1f283d9267d6",
+      "client/src/data/lld/snippets.json": "c92821da188938e73f747b1a3c4abee6d652e11306a3c40e9e6f10a6d8f57bd8",
+      "client/src/data/lld/validation-errors.json": "fd851db1fefbe58034bcc3517f8960b974a18f02fa8096f4b9f5038470108b1d"
+    },
+    "claimScopes": {
+      "LLD61-01": "Java interfaces; domain contract is original and explicitly scoped",
+      "LLD61-02": "records, shallow immutability and equality",
+      "LLD61-03": "map keys and unmodifiable snapshots",
+      "LLD61-04": "exact integer arithmetic and overflow",
+      "LLD61-05": "injected Clock and chosen absolute expiry policy",
+      "LLD61-06": "one-instance monitor boundary, not distributed locking",
+      "LLD61-07": "JUnit execution is not independent review",
+      "LLD61-08": "Maven wrapper distribution and first-use dependency download"
+    },
+    "dataBoundary": "bounded task/version sessionStorage; no backend/evidence/planner writes",
+    "knowledgeStatus": "not exported/embedded; integration is 6.7",
+    "limitations": [
+      "other-OS native execution pending",
+      "human independent review pending",
+      "real learner and physical-device validation pending",
+      "no live deployment performed"
+    ]
   }
 }

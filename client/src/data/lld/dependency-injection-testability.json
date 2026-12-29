@@ -1,0 +1,86 @@
+{
+  "id": "lld-guide-dependency-injection-testability",
+  "slug": "dependency-injection-testability",
+  "version": 1,
+  "title": "Dependency injection & testability",
+  "question": "How can we test time without waiting?",
+  "intro": "A dependency is something your code uses to do its work. Pass changeable things in, so a test can control them.",
+  "outcome": "Inject time through a constructor and test before, at and after an expiry boundary.",
+  "prerequisite": {
+    "label": "Constructors and interfaces",
+    "to": "/notes/oops/oops-constructors"
+  },
+  "sections": [
+    {
+      "title": "Find the hidden dependency",
+      "paragraphs": [
+        "A pass expires after a chosen lifetime. If the code reads the real clock internally, a test may have to wait or run near a boundary. Time is a dependency even if there is no field called dependency.",
+        "Dependency injection means supplying a dependency from outside. It does not require Spring, annotations or a container. A constructor receiving a Clock is enough for this example."
+      ]
+    },
+    {
+      "title": "Specify the boundary before the implementation",
+      "paragraphs": [
+        "Assume a five-minute pass issued at 10:00:00 UTC. It is valid before 10:05:00 and expired exactly at 10:05:00. Five minutes is 5 × 60 = 300 seconds. Choose that rule deliberately; “about five minutes” is not a testable contract.",
+        "Capture expiresAt once when the pass is created. Recomputing it from now on every check would move the deadline forward and prevent normal expiry."
+      ]
+    },
+    {
+      "title": "Inject only what varies",
+      "paragraphs": [
+        "Clock supplies the current instant. The pass owns the expiry rule. Production code can supply a system UTC clock; tests can supply a controlled clock. The pass does not need to know which one it received."
+      ],
+      "codeId": "clock"
+    },
+    {
+      "title": "Test the exact edge without sleeping",
+      "paragraphs": [
+        "The test clock is a tiny helper in the downloadable test file. Moving it directly lets the test check 299, 300 and 301 seconds after issue. These are controlled inputs, not measured runtime results. No sleep or external service is needed."
+      ],
+      "codeId": "clock-test"
+    },
+    {
+      "title": "Do not mock your own reasoning away",
+      "paragraphs": [
+        "Use the real EntryPass with a controlled dependency. A test that replaces EntryPass itself with a mock and asserts that the mock returns true has not tested the expiry rule.",
+        "Clock.fixed is useful for a constant instant. The test helper allows the instant to move between assertions. A fake output sink or seeded random source can apply the same idea where output or randomness genuinely affects behavior. Add only the dependencies the contract needs."
+      ]
+    },
+    {
+      "title": "Go deeper: wall-clock time is a policy choice",
+      "paragraphs": [
+        "This pass stores an absolute expiry instant. Moving the wall clock backwards can make an earlier instant appear valid again; that follows this example’s chosen policy. A stopwatch measuring elapsed time needs a monotonic time source, not an assumption that wall time never changes.",
+        "Also specify failure behavior. Clock implementations may fail, so the allocation pilot obtains the current instant before committing a ticket. Tests check that a failing clock leaves the lot unchanged. Dependency injection makes that failure reproducible as well as making happy-path tests faster."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "Why is calling now() inside every method harder to test than accepting a Clock?",
+    "answer": "The method secretly chooses real time, so the caller cannot set exact boundary inputs. Accepting a Clock keeps the real rule intact while a test controls the instant deterministically."
+  },
+  "exercise": {
+    "prompt": "Design a one-time invitation that expires at an instant. Write three boundary tests and decide what happens after it has been used.",
+    "check": [
+      "Define whether equality with the expiry instant means expired.",
+      "Supply time through a dependency.",
+      "Test just before, exactly at and just after expiry.",
+      "Keep the used/unused rule distinct from the time rule."
+    ]
+  },
+  "followups": [
+    "When is a fixed clock enough?",
+    "What should happen if obtaining time fails?",
+    "When would elapsed time need a monotonic source?"
+  ],
+  "sources": [
+    {
+      "label": "Java Clock: controlled time for tests",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html"
+    },
+    {
+      "label": "JUnit 5.11.4 user guide",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    }
+  ],
+  "order": 6
+}

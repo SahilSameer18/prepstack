@@ -1,3 +1,4 @@
+import lldCatalog from './lld/catalog.json' with { type: 'json' };
 import roadmapCatalog from "./roadmapDirectory.json" with { type: 'json' };
 
 // Only implemented public destinations have links. Unbuilt modules stay Upcoming.
@@ -10,7 +11,7 @@ export const NAVIGATION_GROUPS = [
     { label: "CS Notes", to: "/notes" },
     { label: "Roadmaps", to: "/roadmaps" },
     { label: "SQL", description: "Learn SQL and practise queries" },
-    { label: "LLD & Machine Coding", description: "Learn design and build small applications" },
+    { label: "LLD & Machine Coding", to: "/lld", aliases: "low level design OOD Java machine coding", description: "Learn design and build small applications" },
     { label: "JavaScript & TypeScript", description: "Learn language and development foundations" },
     { label: "Backend Engineering", description: "Learn how backend systems work" },
   ] },
@@ -45,6 +46,8 @@ export const DESTINATIONS = [
   ...[["Operating Systems", "os"], ["DBMS", "dbms"], ["Computer Networks", "cn"], ["OOP in Java", "oops"], ["System Design", "hld"]]
     .map(([name, slug]) => ({ label: `Notes: ${name}`, to: `/notes/${slug}` })),
   ...roadmapCatalog.map((r) => ({ label: `Roadmap: ${r.title}`, to: `/roadmaps/${r.slug}` })),
+  ...lldCatalog.guides.filter(guide => guide.status === 'available').map(guide => ({ label: `LLD: ${guide.title}`, to: `/lld/guides/${guide.slug}` })),
+  { label: "LLD: Parking Lot allocation example", to: "/lld/cases/parking-lot" },
   { label: "Dashboard", to: "/dashboard" },
   { label: "Profile", to: "/profile" },
   { label: "Privacy policy", to: "/privacy" },

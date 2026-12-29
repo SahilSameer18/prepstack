@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "guides": [
+    {
+      "id": "lld-guide-requirements",
+      "slug": "requirements",
+      "title": "Requirements",
+      "summary": "Write a small scope that another person can implement and test.",
+      "order": 1,
+      "status": "available"
+    },
+    {
+      "id": "lld-guide-entities-values-invariants",
+      "slug": "entities-values-invariants",
+      "title": "Entities, value objects & invariants",
+      "summary": "Distinguish identity from value, then protect a rule across every operation.",
+      "order": 2,
+      "status": "available"
+    },
+    {
+      "id": "lld-guide-responsibilities",
+      "slug": "responsibilities",
+      "title": "Responsibilities",
+      "summary": "Assign behavior to a small set of owners without scattering state or building one giant service.",
+      "order": 3,
+      "status": "available"
+    },
+    {
+      "id": "lld-guide-contracts",
+      "slug": "contracts",
+      "title": "Contracts",
+      "summary": "Specify inputs, results, rejections and state effects before implementing an operation.",
+      "order": 4,
+      "status": "available"
+    },
+    {
+      "id": "lld-guide-validation-errors",
+      "slug": "validation-errors",
+      "title": "Validation & errors",
+      "summary": "Separate boundary checks from domain rules and calculate fallible values before committing a change.",
+      "order": 5,
+      "status": "available"
+    },
+    {
+      "id": "lld-guide-dependency-injection-testability",
+      "slug": "dependency-injection-testability",
+      "title": "Dependency injection & testability",
+      "summary": "Inject time through a constructor and test before, at and after an expiry boundary.",
+      "order": 6,
+      "status": "available"
+    },
+    {
+      "id": "lld-guide-state-machines",
+      "slug": "state-machines",
+      "title": "State machines",
+      "summary": "Model valid states and transitions.",
+      "order": 7,
+      "status": "planned"
+    },
+    {
+      "id": "lld-guide-solid",
+      "slug": "solid",
+      "title": "SOLID",
+      "summary": "Explain design principles through a real change.",
+      "order": 8,
+      "status": "planned"
+    },
+    {
+      "id": "lld-guide-patterns-tradeoffs",
+      "slug": "patterns-tradeoffs",
+      "title": "Design patterns & trade-offs",
+      "summary": "Choose a pattern for a concrete variation.",
+      "order": 9,
+      "status": "planned"
+    },
+    {
+      "id": "lld-guide-concurrency",
+      "slug": "concurrency",
+      "title": "Concurrency",
+      "summary": "Protect rules when operations overlap.",
+      "order": 10,
+      "status": "planned"
+    },
+    {
+      "id": "lld-guide-refactoring",
+      "slug": "refactoring",
+      "title": "Refactoring",
+      "summary": "Improve structure without changing behavior.",
+      "order": 11,
+      "status": "planned"
+    },
+    {
+      "id": "lld-guide-interview-delivery",
+      "slug": "interview-delivery",
+      "title": "Interview delivery",
+      "summary": "Clarify, design, implement, test and defend.",
+      "order": 12,
+      "status": "planned"
+    }
+  ],
+  "cases": [
+    {
+      "id": "lld-case-tic-tac-toe",
+      "slug": "tic-tac-toe",
+      "title": "Tic-Tac-Toe",
+      "summary": "Turns, game rules and valid moves",
+      "status": "planned"
+    },
+    {
+      "id": "lld-case-parking-lot",
+      "slug": "parking-lot",
+      "title": "Parking Lot",
+      "summary": "Allocation and invariants",
+      "status": "sample"
+    },
+    {
+      "id": "lld-case-splitwise",
+      "slug": "splitwise",
+      "title": "Splitwise",
+      "summary": "Money and balances",
+      "status": "planned"
+    },
+    {
+      "id": "lld-case-lru-cache",
+      "slug": "lru-cache",
+      "title": "LRU Cache",
+      "summary": "Eviction and data structures",
+      "status": "planned"
+    },
+    {
+      "id": "lld-case-logging",
+      "slug": "logging",
+      "title": "Logging",
+      "summary": "Extensibility and output sinks",
+      "status": "planned"
+    },
+    {
+      "id": "lld-case-elevator",
+      "slug": "elevator",
+      "title": "Elevator",
+      "summary": "State machines",
+      "status": "planned"
+    },
+    {
+      "id": "lld-case-rate-limiter",
+      "slug": "rate-limiter",
+      "title": "Rate Limiter",
+      "summary": "Time and concurrency",
+      "status": "planned"
+    },
+    {
+      "id": "lld-case-bookmyshow",
+      "slug": "bookmyshow",
+      "title": "BookMyShow",
+      "summary": "Reservations and consistency",
+      "status": "planned"
+    }
+  ],
+  "assignments": [
+    {
+      "id": "lld-practice-snake-ladder",
+      "slug": "snake-ladder",
+      "title": "Snake and Ladder",
+      "summary": "State transitions",
+      "status": "planned"
+    },
+    {
+      "id": "lld-practice-expense-tracker",
+      "slug": "expense-tracker",
+      "title": "Expense Tracker",
+      "summary": "Exact money",
+      "status": "planned"
+    },
+    {
+      "id": "lld-practice-parking-lot",
+      "slug": "parking-lot",
+      "title": "Parking Lot",
+      "summary": "Allocation",
+      "status": "planned"
+    },
+    {
+      "id": "lld-practice-splitwise",
+      "slug": "splitwise",
+      "title": "Splitwise",
+      "summary": "Balances",
+      "status": "planned"
+    },
+    {
+      "id": "lld-practice-kv-ttl",
+      "slug": "kv-ttl",
+      "title": "KV / TTL Store",
+      "summary": "Expiry",
+      "status": "planned"
+    },
+    {
+      "id": "lld-practice-logging",
+      "slug": "logging",
+      "title": "Logging",
+      "summary": "Extensibility",
+      "status": "planned"
+    },
+    {
+      "id": "lld-practice-inventory-reservation",
+      "slug": "inventory-reservation",
+      "title": "Inventory Reservation",
+      "summary": "Atomic updates",
+      "status": "planned"
+    },
+    {
+      "id": "lld-practice-rate-limiter",
+      "slug": "rate-limiter",
+      "title": "Rate Limiter",
+      "summary": "Time boundaries",
+      "status": "planned"
+    },
+    {
+      "id": "lld-practice-job-scheduler",
+      "slug": "job-scheduler",
+      "title": "Job Scheduler",
+      "summary": "Scheduling",
+      "status": "planned"
+    },
+    {
+      "id": "lld-practice-pub-sub",
+      "slug": "pub-sub",
+      "title": "Pub/Sub",
+      "summary": "Event delivery",
+      "status": "planned"
+    }
+  ]
+}

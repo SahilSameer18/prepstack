@@ -1,6 +1,6 @@
 # Phase 6 V3 — reference direction and responsive review
 
-**29 December 2026 · Current work: 6.0 only.** Owner supplied the seven desktop references and requested execution one subphase at a time. The original ten-board concept is superseded. The supplied pictures establish the desktop direction; corrections below override their illustrative text. Derived views are for owner review, not production screenshots or validated lessons/downloads. No 6.1 application coding yet.
+**Historical 6.0 design proposal. Current implementation: 6.1 completed locally, 29 December 2026.** See [actual implementation evidence](../../../../TESTING.md#phase-61-lld-foundations--29-december-2026). The following describes the earlier proposal checkpoint, not the current build. Owner supplied the seven desktop references and requested execution one subphase at a time. The original ten-board concept is superseded. The supplied pictures establish the desktop direction; corrections below override their illustrative text. Derived views are for owner review, not production screenshots or validated lessons/downloads. 6.1 was subsequently authorised and implemented; do not treat this historical proposal as the current completion record.
 
 [Authoritative eight-subphase plan](../../../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#lld-and-machine-coding-phase-6) · [Research and readiness evidence](../../../content/source-notes/lld-phase60.md#phase-60-execution-and-v3-reconciliation--29-december-2026) · [Open the local proposal](proposal.html)
 

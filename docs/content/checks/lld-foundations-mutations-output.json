@@ -1,0 +1,36 @@
+{
+  "scope": "Six selected mandatory behaviors, not an exhaustive mutation score",
+  "downloadSha256": "f3f9d011bb785d76098f3842f2f17a82b08382a6e3005a3d8fa1d4364196cb89",
+  "results": [
+    {
+      "mutation": "full-capacity-accepted",
+      "behavioralAssertionFailures": 2,
+      "killed": true
+    },
+    {
+      "mutation": "blank-value-accepted",
+      "behavioralAssertionFailures": 1,
+      "killed": true
+    },
+    {
+      "mutation": "exit-does-not-close",
+      "behavioralAssertionFailures": 1,
+      "killed": true
+    },
+    {
+      "mutation": "overflow-silently-wraps",
+      "behavioralAssertionFailures": 1,
+      "killed": true
+    },
+    {
+      "mutation": "expiry-boundary-late",
+      "behavioralAssertionFailures": 1,
+      "killed": true
+    },
+    {
+      "mutation": "occupied-spot-reused",
+      "behavioralAssertionFailures": 2,
+      "killed": true
+    }
+  ]
+}

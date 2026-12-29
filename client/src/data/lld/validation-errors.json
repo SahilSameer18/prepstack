@@ -1,0 +1,90 @@
+{
+  "id": "lld-guide-validation-errors",
+  "slug": "validation-errors",
+  "version": 1,
+  "title": "Validation & errors",
+  "question": "How do we refuse a request without damaging state?",
+  "intro": "Checking input is only half the job. A rejected update should leave the earlier valid state intact.",
+  "outcome": "Separate boundary checks from domain rules and calculate fallible values before committing a change.",
+  "prerequisite": {
+    "label": "Java exceptions and resource handling",
+    "to": "/notes/oops/oops-exceptions-resources"
+  },
+  "sections": [
+    {
+      "title": "There are different kinds of checks",
+      "paragraphs": [
+        "At a boundary, check whether input has the required shape: is an amount present, is it an integer, and is an identifier supplied? Domain rules decide whether that value makes sense here: does the expense exist, and must the amount be positive?",
+        "The Java model still protects its own rules even if a web form already checked them. A different caller or a future UI can otherwise bypass the form. Show a useful error at the caller’s boundary rather than swallowing it."
+      ]
+    },
+    {
+      "title": "A small exact-money example",
+      "paragraphs": [
+        "Assume an expense ledger uses integer minor units. An amount of 200 means 200 of the chosen currency’s minor units; the example does not mix currencies. Editing lunch from 200 to 250 changes the total to 250. Editing it to −1 is refused, leaving the amount and total at 250.",
+        "Using an integer avoids floating-point rounding for these inputs, but integers can overflow. Math.addExact reports overflow instead of wrapping into an unrelated value. Real money rules also need a currency and a defined rounding policy when splitting amounts."
+      ]
+    },
+    {
+      "title": "Prepare first, commit second",
+      "paragraphs": [
+        "The method first checks the ID and amount. It then calculates the complete next total. Only when both steps succeed does it edit live state. In this single-threaded example there is no partial update from the documented validation and arithmetic failures."
+      ],
+      "codeId": "validation"
+    },
+    {
+      "title": "Test the state after the error",
+      "paragraphs": [
+        "An assertThrows alone proves only that an error occurred. Also compare the old expense and total with their values afterwards. Test unknown IDs, non-positive amounts, duplicate additions and overflow.",
+        "Assumed overflow case: lunch is 250 and another expense is 1. Replacing lunch with Long.MAX_VALUE requires Long.MAX_VALUE + 1, which cannot fit in a long. The operation must fail while total stays 251 and lunch stays 250. The executable test verifies both."
+      ]
+    },
+    {
+      "title": "Keep failures meaningful",
+      "paragraphs": [
+        "Invalid arguments and business refusals should have a clear meaning. Do not catch every exception and return success. Do not expose database details or secrets in a public error. Unexpected infrastructure failures belong at an application boundary that can log safely and return an honest failure.",
+        "The small ledger uses IllegalArgumentException for invalid changes and ArithmeticException for overflow. A larger application may map those to domain-specific results. Follow a consistent contract rather than introducing an exception hierarchy without a caller need."
+      ]
+    },
+    {
+      "title": "Go deeper: know what this example does not guarantee",
+      "paragraphs": [
+        "Prepare-then-commit is not a replacement for a database transaction or concurrency control. This ledger is single-threaded and in-memory. Two concurrent edits would need an agreed coordination strategy.",
+        "A change that spans a database and a payment provider has further failure points. Start by naming which state must stay consistent and what recovery means. Do not call an operation atomic just because it sits inside one Java method."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "A method updates the expense map, then calculates the new total and throws on overflow. Is checking the input first sufficient?",
+    "answer": "No. The map has already changed. Calculate the candidate total before changing either live value, then test that both remain unchanged on every documented rejection."
+  },
+  "exercise": {
+    "prompt": "An edit changes an order quantity. Stock must stay non-negative. Write the order of validation, calculation and mutation for your chosen single-threaded model.",
+    "check": [
+      "Check that the order exists and quantity is valid.",
+      "Calculate the stock difference before changing live state.",
+      "Reject an insufficient-stock update without changing either object.",
+      "State that concurrent changes need additional coordination."
+    ]
+  },
+  "followups": [
+    "Where should errors become user-facing messages?",
+    "What can overflow even when the input is positive?",
+    "How would the answer change with concurrent updates?"
+  ],
+  "sources": [
+    {
+      "label": "Java exact integer arithmetic",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html#addExact(long,long)"
+    },
+    {
+      "label": "Java Map: keys and immutable copies",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html"
+    },
+    {
+      "label": "JUnit 5.11.4 user guide",
+      "url": "https://docs.junit.org/5.11.4/user-guide/"
+    }
+  ],
+  "order": 5
+}

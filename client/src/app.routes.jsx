@@ -49,11 +49,29 @@ const thinkingRoutes = [{
   ],
 }];
 
+const LldLayout = lazy(() => import("./pages/lld/LldLayout"));
+const LldOverview = lazy(() => import("./pages/lld/LldOverview"));
+const LldCatalog = lazy(() => import("./pages/lld/LldCatalog"));
+const LldGuide = lazy(() => import("./pages/lld/LldGuide"));
+const LldParkingSample = lazy(() => import("./pages/lld/LldParkingSample"));
+const lldRoutes = [{
+  element: <LldLayout />,
+  children: [
+    { path: "/lld", element: <LldOverview /> },
+    { path: "/lld/guides", element: <LldCatalog key="guides" kind="guides" /> },
+    { path: "/lld/guides/:slug", element: <LldGuide /> },
+    { path: "/lld/cases", element: <LldCatalog key="cases" kind="cases" /> },
+    { path: "/lld/cases/parking-lot", element: <LldParkingSample /> },
+    { path: "/lld/practice", element: <LldCatalog key="assignments" kind="assignments" /> },
+  ],
+}];
+
 export const router = createBrowserRouter([
   {
     element: <MainLayout />,
     children: [
       ...thinkingRoutes,
+      ...lldRoutes,
 
       { path: "/", element: <Home /> },
       { path: "/my-plan", element: <MyPlan /> },

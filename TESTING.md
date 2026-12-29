@@ -1,5 +1,50 @@
 ## Phase 6.0 V3 readiness — 29 December 2026
 
+## Phase 6.1 LLD foundations — 29 December 2026
+
+Scope: six guides, the public LLD shell/catalogues, a short Parking Lot allocation example, source-bound snippets, downloadable Java project and tab-only drafts. Overall 12/8/10 scope remains; this is not completion of the later cases or assignments. No server/database/provider changes or live publication.
+
+| Check actually run | Result |
+|---|---|
+| Native Java project, then independently extracted public ZIP through `mvnw.cmd test` | 16 tests per run; zero failures/errors/skips. Temurin 21.0.13.1+2-LTS, Maven 3.9.9, compiler 3.13.0, Surefire 3.5.2, JUnit 5.11.4. This is native Java 21, not Java 27 with only a release flag. |
+| Source/snippet/download parity | Six guides, eight marked excerpts, fifteen project files; deterministic ZIP matches canonical source and licenses. |
+| Six selected mandatory-behavior mutations in ignored copies | All detected by failing behavioral assertions: full capacity, blank ID, exit state, arithmetic overflow, exact expiry and occupied-spot reuse. Not an exhaustive mutation score. |
+| Focused Vitest: draft storage, LLD catalogue/navigation, existing navigation and SEO pages | Four files, sixteen tests passed. No full client/server suites. |
+| Playwright/Chrome | Four distinct journeys passed across focused runs. Public start/read/navigation, storage reload/isolation, Copy/export/Clear, real project download, thirteen route/viewport/theme states across all six guides and module screens, 320/390/768/1440 widths, mobile second-tap close/keyboard selection/heading focus, trace state and denied browser APIs. No page errors/overflow in the checked states. |
+| ESLint | Full client lint first found one JSX callback binding warning; corrected. Targeted lint of the new implementation passed, including the final formatting pass. |
+| Production Vite build (runner config), prerender, SEO | Passed. 263 pages / 145 indexable URLs / zero SEO warnings. Existing DSA import-attribute and large-chunk advisories remain; no new LLD import warning. |
+| Visual inspection | Actual light desktop overview/catalogue and light/dark mobile screens inspected; labels, readable hierarchy, contained code scrolling and existing navbar/theme preserved. An invalid UTF-8 mobile separator was corrected and the affected layout check rerun. |
+
+Browser checks initially exposed an accessibility-selector issue in the test (the open Radix menu hides background controls) and a missing wait for option focus before a keyboard action. Corrected the test without forcing clicks or bypassing keyboard behavior. The final mobile menu check passes. Added actual heading focus on guide changes. Only affected browser checks were rerun; previous passing draft/trace journeys were not repeatedly replayed. A temporary formatter in the ignored workspace cache improved new-file readability; no project dependency or lockfile changed.
+
+Reproduce the scoped checks from the repository root (Java 21 JDK required; wrapper downloads pinned build dependencies on first use):
+
+```powershell
+python docs/content/checks/lld-foundations.py
+cd docs/content/lld/java
+.\mvnw.cmd test
+cd ../../../..
+cd client
+npm test -- --configLoader runner src/pages/lld/draftStorage.test.js src/data/lld/catalog.test.js src/data/destinations.test.js src/seo/pages.test.js
+npm run lint
+node node_modules/vite/bin/vite.js build --configLoader runner
+node scripts/prerender.mjs
+node scripts/seo-check.mjs
+```
+
+Browser spec: `client/e2e/lld.spec.js`; run against a built isolated preview at **5176** with Chrome/reduced motion. The local `.tmp/run-lld-browser.mjs` wrapper closes preview connections after the run. It does not use owner port 5173. Screenshot paths are under `.tmp/lld-browser-results/`; temporary screenshots are not new shipped product assets. Source/reference proposal screenshots remain historical in `docs/refinement-plans/phase6-ui/v3/`.
+
+Selected Java mutations can be reproduced offline after the Maven cache is populated:
+
+```powershell
+python docs/content/checks/lld-foundations-mutations.py --java-home <Java-21-JDK-directory> --maven <mvn.cmd-or-mvn-path> --repository <populated-Maven-cache>
+```
+
+Evidence: [sources/depth/limits](docs/content/source-notes/lld-phase61.md), [source parity](docs/content/checks/lld-foundations-output.json), [actual ZIP execution](docs/content/checks/lld-foundations-java-results.json), [mutations](docs/content/checks/lld-foundations-mutations-output.json).
+
+Content self-review is complete for this batch; independent human review and real learner comprehension are **pending**. macOS/Linux scripts are supplied but were not natively executed; physical phones/cross-browser/live checks remain separate. No mastery score, hiring guarantee, account evidence, planner migration or schedule change. No Notes/Knowledge seed or embedding call; LLD public Knowledge export is **6.7**. Owner handles deployment. Stop before 6.2.
+
+
 Only **6.0 preparation** executed; 6.1 application coding has not started. Owner supplied V3/seven desktop references and requested one subphase at a time. Scope remains 12 guides / eight cases / ten assignments. [Recorded results and source hashes](docs/content/checks/lld-phase60-output.json) · [Reference/derived-screen gallery](docs/refinement-plans/phase6-ui/v3/README.md).
 
 - Existing-branch audit: route/navigation/OOP and shared-evidence contracts read; no LLD route yet. `source: lld` exists, but arbitrary LLD activity kinds are not supported; do not forge a mapping. App/progress/Today source remains unchanged.

@@ -1,11 +1,16 @@
 # Sources
 
+## Phase 6.1 foundation sources — 29 December 2026
+
+[Source/depth map and execution boundaries](source-notes/lld-phase61.md) records original six-guide teaching, primary Java 21 semantics, pinned JUnit/Maven tooling and exact self-check limits. [Actual ZIP execution](checks/lld-foundations-java-results.json), [source/snippet/download parity](checks/lld-foundations-output.json) and [six selected behavioral mutations](checks/lld-foundations-mutations-output.json) separate executable evidence from independent content review and learner outcomes. Human review and live publication remain pending. Public Knowledge export is 6.7; no seed/provider call ran.
+
+
 ## Phase 6 sources and readiness — 28–29 December 2026
 
 [LLD/machine-coding evidence and owner-resource reconciliation](source-notes/lld-phase60.md) records opened employer/learning/Java sources, public workflow references and access limits. The supplied cheat sheet is research input, not production-ready code or interview-frequency evidence. No new Java example or exercise has been implemented/tested by this planning task. The original 12/8/10 scope is retained; UI concepts were superseded after owner feedback. Independent content review, learner validation and publication remain separate.
 
 
-**29 December execution:** [V3 reconciliation and baseline](source-notes/lld-phase60.md#phase-60-execution-and-v3-reconciliation--29-december-2026) records source-citation corrections, seven actual reference assets, browser-only note policy and strict evidence-kind/runtime limitations. The responsive prototypes are checked design artifacts, not published content or native Java verification. Owner accepts one subphase at a time; no 6.1 implementation yet.
+**29 December execution:** [V3 reconciliation and baseline](source-notes/lld-phase60.md#phase-60-execution-and-v3-reconciliation--29-december-2026) records source-citation corrections, seven actual reference assets, browser-only note policy and strict evidence-kind/runtime limitations. The responsive prototypes are checked design artifacts, not published content or native Java verification. Owner accepts one subphase at a time; this is the historical 6.0 readiness record; current 6.1 implementation is recorded above.
 
 ## Phase 7.3 acceptance — 26 December 2026
 

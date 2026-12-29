@@ -1,0 +1,24 @@
+{
+  "scope": "Phase 6.1 generated-content parity; Java execution recorded separately",
+  "guides": 6,
+  "snippets": 8,
+  "projectFiles": 15,
+  "downloadSha256": "f3f9d011bb785d76098f3842f2f17a82b08382a6e3005a3d8fa1d4364196cb89",
+  "sourceSha256": {
+    "docs/content/lld/java/.gitignore": "b53ee26e6ff1da219b0563333a76d2c9ec19eec713d6ee54e11a1edacb0e9f3d",
+    "docs/content/lld/java/.mvn/wrapper/maven-wrapper.properties": "80dcf2b2c959abf1e60ac233d6130e6974ed002e8a2ac33d37e28f98df742724",
+    "docs/content/lld/java/LICENSE": "96a1715eb32dbfc2113d1fe604166d602e5dd4dc709c575a47d2990c92028664",
+    "docs/content/lld/java/mvnw": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02",
+    "docs/content/lld/java/mvnw.cmd": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+    "docs/content/lld/java/pom.xml": "ff1c30e9ec4e2441e2a55068ab21010234010244c30a84af4fe8960fa822aaab",
+    "docs/content/lld/java/README.md": "4a6f3baacc10836c677bac5cbd8eec044b9cc97e2719f645531462bc1ed979e2",
+    "docs/content/lld/java/src/main/java/org/prepstack/lld/foundations/EntryGate.java": "7510b7e7cc01669320010c1d661fde594a086df8657d53447326947ebb9bfd8b",
+    "docs/content/lld/java/src/main/java/org/prepstack/lld/foundations/EntryPass.java": "04045760715e1b135760793b8d8c268b6204690baf2a18d4be796099201ead09",
+    "docs/content/lld/java/src/main/java/org/prepstack/lld/foundations/ExpenseLedger.java": "0506f6822d9a882cf090af6503fc57691b2edf66c386ae23ef5d433bef4fcd18",
+    "docs/content/lld/java/src/main/java/org/prepstack/lld/foundations/ParkingLot.java": "e918c5154764ef45fc3534672da3624d6d222f0fe7146b934c6943034d0e21ca",
+    "docs/content/lld/java/src/main/java/org/prepstack/lld/foundations/ParkingRules.java": "112abf4d05e61c9db4473cd255f543c0938b8b311f9610f4f4325dc611e1000a",
+    "docs/content/lld/java/src/main/java/org/prepstack/lld/foundations/VehicleId.java": "4906ee39ec46735026811edd70c66ec56c1eeb0c7f0cd8eb2b3fa35cc7b30a82",
+    "docs/content/lld/java/src/test/java/org/prepstack/lld/foundations/FoundationsTest.java": "79da4b2ec6ff23ecbe62b79e7967e5699b2383b5bc305afec80508d87d1bfdc9",
+    "docs/content/lld/java/WRAPPER-LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+}

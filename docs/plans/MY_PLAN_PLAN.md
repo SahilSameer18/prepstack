@@ -1,5 +1,8 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**Phase 6.1 compatibility, 29 December 2026:** LLD public reading, local Java downloads and browser-tab drafts introduce no planner/evidence/account writes. Existing catalogues, stored snapshots, progress, dates and Today are unchanged. No automatic scheduling integration or migration is added. [Scoped verification](../../TESTING.md#phase-61-lld-foundations--29-december-2026); no unrelated server/planner suite rerun for this frontend/content batch.
+
+
 **Cross-module correction compatibility, 26 December 2026:** original question IDs/content 1–50 remain unchanged; 51–65 extend the bank for new plan/Analyzer use. Existing plans retain stored snapshots. Roadmap topic links change only navigation; the nine planner catalogs, stable topic/step IDs, progress schema, review dates and Today are unchanged. [Affected generator/catalog/Notes checks](../../TESTING.md#cross-module-gap-correction--26-december-2026) pass. No plan regeneration or account data migration was performed.
 
 **Phase 7.2 compatibility, 26 December 2026:** Behavioral retains the original 50 client/server question IDs/text/order. New follow-ups, examples, Story Bank and project-defense drafts are client-only practice with no completion/evidence/scheduling writes. My Plan catalogs, stored plans, dates, progress and Today are untouched. [Focused checks](../../TESTING.md#phase-72-behavioral-and-project-defense--26-december-2026).

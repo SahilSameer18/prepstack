@@ -1,0 +1,119 @@
+{
+  "id": "lld-guide-responsibilities",
+  "slug": "responsibilities",
+  "version": 1,
+  "title": "Responsibilities",
+  "question": "Which object should own this rule?",
+  "intro": "Good design makes it clear where an action belongs. Start with the rule an object protects, not a target number of classes.",
+  "outcome": "Assign behavior to a small set of owners without scattering state or building one giant service.",
+  "prerequisite": {
+    "label": "Objects and relationships",
+    "to": "/notes/oops/oops-relationships"
+  },
+  "sections": [
+    {
+      "title": "Keep the rule near the state it protects",
+      "paragraphs": [
+        "In a parking lot, deciding whether a ticket can be issued needs a view of all active allocations. Give that decision to ParkingLot. A gate asks for entry; it should not directly edit a spot list and then separately create a ticket.",
+        "If every caller can change occupancy, every caller must remember the same rules. One missed check can break the whole model. Encapsulation means keeping the state and its allowed changes behind a clear boundary."
+      ]
+    },
+    {
+      "title": "Use a responsibility map before a class diagram",
+      "paragraphs": [
+        "For each important action, name its owner and what it needs. Then follow one normal request through those owners. The small example deliberately avoids pricing and payment classes because those behaviors are outside its scope."
+      ],
+      "table": {
+        "headers": [
+          "Part",
+          "Responsibility",
+          "Does not own"
+        ],
+        "rows": [
+          [
+            "VehicleId",
+            "Validate and compare an identifier",
+            "Spot allocation"
+          ],
+          [
+            "ParkingLot",
+            "Allocate and close active tickets",
+            "Screen rendering or payment"
+          ],
+          [
+            "Ticket",
+            "Record an accepted vehicle, spot and entry time",
+            "Finding a free spot"
+          ],
+          [
+            "Clock",
+            "Provide the current instant",
+            "Deciding parking rules"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Avoid two independent versions of the same fact",
+      "paragraphs": [
+        "If both occupiedCount and activeTickets are mutable, an exit might update one and forget the other. This small model derives available capacity from its active tickets. There is less state that can disagree.",
+        "The following methods belong to ParkingLot because it owns both the fixed spots and the active tickets. Returning a snapshot lets callers inspect the result without editing the internal map."
+      ],
+      "codeId": "ownership"
+    },
+    {
+      "title": "Cohesion and coupling in plain words",
+      "paragraphs": [
+        "Cohesion describes how closely the responsibilities inside one part belong together. Ticket allocation and closing an active ticket both protect the lot’s allocation rules. Sending email and formatting a dashboard do not need to live there.",
+        "Coupling describes how much one part depends on another. Passing an EntryGate interface to a screen can keep the screen independent of the storage choice. An interface is useful when it describes a real boundary; creating one for every class adds work without automatically improving the design."
+      ]
+    },
+    {
+      "title": "Compare two tempting mistakes",
+      "paragraphs": [
+        "A giant ParkingService that validates forms, allocates spots, calculates prices, stores payments and sends messages has many unrelated reasons to change. Split responsibilities when that separation makes the rules easier to maintain or test.",
+        "At the other extreme, a dozen classes with only getters can push all behavior into one distant coordinator. Data-only values such as Ticket are fine. The problem is having no clear owner for the business rules, not having any data-only class at all."
+      ]
+    },
+    {
+      "title": "Go deeper: change one policy without rewriting everything",
+      "paragraphs": [
+        "Imagine adding a pricing rule. First decide whether pricing changes allocation or only uses a closed visit’s details. If it is separate, a pricing dependency may be useful. Do not introduce Strategy just because the word appears in an interview checklist.",
+        "Draw the request as a short sequence: gate asks lot → lot checks its tickets → lot creates a ticket → gate receives it. If the diagram and executable code disagree, fix the design explanation or the code before adding more boxes."
+      ]
+    }
+  ],
+  "checkpoint": {
+    "question": "Should the UI decrement a free-spots count after enter returns?",
+    "answer": "No. The lot owns allocation and derives availability from its active tickets. The UI displays the returned result and asks for the current view; it does not maintain a second authoritative parking state."
+  },
+  "exercise": {
+    "prompt": "Add a requirement to send a receipt after a ticket closes. Decide where that behavior belongs and what happens if delivery fails.",
+    "check": [
+      "Keep closing a ticket distinct from formatting a receipt.",
+      "Define whether delivery failure can undo a valid exit.",
+      "Name a narrow dependency only if it helps the chosen boundary.",
+      "Explain how you would test a failed delivery without sending real mail."
+    ]
+  },
+  "followups": [
+    "When would you split this class?",
+    "Why is a data-only Ticket acceptable here?",
+    "Which rule could be broken if callers edited tickets directly?"
+  ],
+  "sources": [
+    {
+      "label": "Java Map: keys and immutable copies",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html"
+    },
+    {
+      "label": "Java interfaces and contracts",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html"
+    },
+    {
+      "label": "Java Clock: controlled time for tests",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html"
+    }
+  ],
+  "order": 3
+}
