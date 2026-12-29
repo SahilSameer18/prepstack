@@ -31,7 +31,7 @@ Status key: E = existing observed; P = proposed/planned; V = verification pendin
 | Adaptive | existing planner, reviews, repair/transfer | shared evidence | E/P/V |
 | DebugLab | v5 plan | separate implementation | P |
 | JS/TS | existing roadmap resources retained | External MDN/TS Handbook references; standalone Phase 13 removed | No new curriculum phase |
-| Backend | roadmap and CS overlap | Phase 14: language-independent request/data/failure/security/testing/operations reasoning | P/V; [scope](MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14) |
+| Backend | roadmap and CS overlap | Phase 14: eight pillars / 32 language-independent backend topics, including practical failure/recovery tasks | Approved outline; implementation/verification pending; [scope](MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14) |
 
 ## Roadmap link inventory
 | Roadmap | Steps | Linked | Unlinked |

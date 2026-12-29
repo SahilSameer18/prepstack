@@ -1,6 +1,6 @@
 # PrepStack direction
 
-**29 December scope decision:** Phases 12/12A and 13 are removed from active scope; original numbers stay unused. Phase 14 is language-independent Backend Engineering with no Phase 13 dependency. See the [authoritative scope decision](whole/PREPSTACK_MASTER_ROADMAP.md#approved-scope-change--29-december-2026). This does not delete existing content or change code.
+**29 December scope decision:** Phases 12/12A and 13 are removed from active scope; original numbers stay unused. Phase 14 is language-independent Backend Engineering with an [approved eight-pillar/32-topic outline](whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14) and no Phase 13 dependency. See the [authoritative scope decision](whole/PREPSTACK_MASTER_ROADMAP.md#approved-scope-change--29-december-2026). Existing content is preserved; the separately authorised navbar change removes only retired entries and updates the Backend description, preserving presentation and behavior.
 
 
 **Current release decision, 26 December 2026:** the owner approved production publication of everything implemented so far. DSA Thinking and all 16 roadmap readers are enabled in production code; old local-only holds are historical. Publication approval does not claim independent review or deployment. Existing planner goals/progress and the original master phases are preserved. See the [authoritative current checklist](../BUILD_CHECKLIST.md#current-execution). Phase 8A visual roadmap is the next design discussion after this release preparation, not completed scope.

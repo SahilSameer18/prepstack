@@ -201,34 +201,173 @@ Legacy link anchor. **Phase 13 is removed**, not deferred as a standalone JS/TS 
 
 ## Backend engineering (Phase 14)
 
-**Approved direction, 29 December 2026:** “How to think like a backend engineer,” independent of a required programming language or framework. Target 0–4 YOE with simple English, correct technical terms and demanding interview/practical depth. This is planned scope, not an implemented course or a proven market advantage.
+**Approved plan, 29 December 2026: Thinking Like a Backend Engineer — language-independent.** Eight pillars and **32 focused topics** for 0–4 YOE. Teach how an engineer builds, protects, ships and diagnoses a service through clear decisions and real failure cases. Use simple English without losing technical terms or demanding interview depth. This is an approved syllabus, not implemented lessons, an executed reference service or a proven market advantage. Phase numbers stay unchanged; 12/12A and 13 remain removed.
 
 ### Entry and module boundaries
 
-Use Phase 2/2A's IDs/contracts and relevant verified DBMS, networking and OS material from Phase 3. Reuse Phase 6 contracts/testability where a task needs them. Basic programming in any one language is a learner prerequisite, not a dependency on removed Phase 13. Explain a missing prerequisite and link to the appropriate existing resource; do not require every learner to finish unrelated modules first.
+Use Phase 2/2A's IDs/contracts and relevant verified DBMS, networking and OS material from Phase 3. Reuse Phase 6 contracts/testability where a task needs them. Basic programming in any one language is a learner prerequisite, not a dependency on removed Phase 13. Link missing prerequisites instead of requiring an unrelated whole course.
 
-CS Notes explain mechanisms; System Design covers architectural trade-offs; LLD covers responsibilities/contracts/code structure; Roadmaps give learning order and stack resources. Phase 14 applies these ideas to correct, secure, testable and operable backend behavior. Link to existing explanations instead of copying their chapters. No new mandatory integration with Project Ideas, a second scheduler, a standalone interview-simulation module or a JS/TS course.
+| Existing module | Owns | Phase 14 applies it to |
+|---|---|---|
+| Computer Networks | HTTP/TCP/TLS/DNS mechanisms | Request behavior, HTTP contracts and client/server failure decisions |
+| DBMS | Indexes, B-trees, WAL, normalization, transactions and isolation mechanisms | Queries, constraints, pools, transaction boundaries and safe schema changes |
+| OS | Processes, threads, memory and system calls | Bounded work, resource use, shutdown and diagnosis |
+| System Design | Architectural building blocks and system-level trade-offs, at an appropriate scale | A service's concrete interactions with its datastore, queue and external dependencies |
+| LLD | Responsibilities, contracts, invariants and code structure | Maintainable service boundaries and testable workflows |
+| Roadmaps | Learning order and language/framework resources | Exact prerequisite links and optional implementation choices |
 
-### Practical learning progression
+Own the core engineering decisions needed to build and operate a backend service, not “everything inside and around production.” Short prerequisite recaps are allowed; link to the existing explanation rather than copy chapters. No required Node/Express, standalone language course, new simulator, mandatory Project Ideas connection or second scheduler. My Plan alone owns dates.
 
-| Focus | Learner should be able to do |
+### Research and authoring workflow
+
+1. Use [Sriniously's Backend from First Principles](https://www.sriniously.com/) as an attributed learning reference and coverage checklist, not a script to reproduce or the sole syllabus authority. The creator's series page was checked; no video is claimed watched by this planning edit.
+2. For each topic, watch/understand the relevant video when accessible, or record exactly which transcript/material was reviewed and the access limit. Never claim a video was reviewed from its title or another person's summary.
+3. Verify each technical rule and important exception against the relevant primary specification or product/version documentation. Separate standards, vendor guarantees, engineering guidance and our own example policies.
+4. Write original plain-English explanations, diagrams/text alternatives, normal/failure traces and a small changed task. Reuse a few evolving order, job and notification cases rather than 32 unrelated systems.
+5. At implementation, run the concrete examples and meaningful failure checks, check answers/follow-ups, review language, verify existing links/progress compatibility and record actual evidence. Source checks, execution, independent review, learner validation and publication are separate.
+
+**Source map.** These are source entry points and coverage responsibilities, not a claim that every chapter or future lesson is verified. Reopen the exact relevant sections and pin product/specification versions when authoring each batch. No mandatory paid service, live payment or hosted untrusted runner.
+
+| Area | References | Scope rule |
+|---|---|---|
+| HTTP, APIs, errors | [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html), [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html), [OpenAPI](https://spec.openapis.org/oas/latest.html) | Separate protocol semantics, description format and our chosen API error contract. |
+| Reliability and retries | AWS: [timeouts/backoff/jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/), [safe idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/); [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests) | Stripe behavior is API-version-specific; do not generalize one vendor's replay or retention policy. |
+| Database usage and migrations | [PostgreSQL documentation](https://www.postgresql.org/docs/), [ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html), [LIMIT/OFFSET](https://www.postgresql.org/docs/current/queries-limit.html) | State the engine/version, lock behavior and compatibility assumptions. A generic migration guide cannot establish every database's guarantees. |
+| Security and auth | [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), [OWASP API Security](https://owasp.org/www-project-api-security/), [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749.html), [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html) | RFC 6749 defines OAuth 2.0; RFC 9700 updates security best practice. Teach authorization independently of token format. |
+| Jobs, messaging and real-time | [RabbitMQ reliability](https://www.rabbitmq.com/docs/reliability), [Kafka docs](https://kafka.apache.org/documentation/), [MDN SSE](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events), [MDN WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) | Delivery, ordering, acknowledgements and dead-letter behavior depend on broker/client/configuration; do not treat all systems alike. |
+| Observability and operations | [Google SRE monitoring](https://sre.google/sre-book/monitoring-distributed-systems/), [SRE service-level objectives](https://sre.google/sre-book/service-level-objectives/), [OpenTelemetry](https://opentelemetry.io/docs/concepts/observability-primer/) | Apply measured signals and service objectives to a small service; no invented production measurements. |
+| Testing and configuration | [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html), [Twelve-Factor App](https://12factor.net/) | Engineering guidance, not universal protocol requirements; choose tests from the actual risks. |
+
+### Consistent topic format
+
+Use this authoring checklist, not eight compulsory UI cards or an accordion wall:
+
+1. **The problem:** a small observable failure and why it matters.
+2. **Short answer:** two or three clear sentences a learner can explain, with technical terms defined.
+3. **Diagram/request flow:** meaningful state/data movement and a text alternative.
+4. **How to think:** assumptions, decision rules, trade-offs and HTTP, SQL or clearly labelled pseudocode.
+5. **Where it breaks:** important failure paths, boundary cases and remaining guarantees.
+6. **Try it, then change one condition:** a concrete task, expected result, an explained self-check and an unfamiliar variation.
+7. **Interview follow-ups:** two or three probing questions with reasoned answers, not a standalone simulation round or hiring score.
+8. **Sources and verification:** exact sources/versions, what ran, what remains untested and separate review/publication status.
+
+Teach a normal path first and keep deeper exceptions reachable. Language-independent does not mean implementation-free: any runnable reference names its actual language, runtime, datastore and guarantees. Choose the reference implementation(s) with the owner at phase entry; passing one stack does not verify all stacks. A learner may implement the shared task contract in another stack with honest evidence limits.
+
+<a id="practical-learning-progression"></a>
+
+### Syllabus — eight pillars, 32 topics
+
+Numbers are planning labels, not new live activity IDs. The counts below are fixed for this approved outline; subpoints add depth without silently adding extra topics or another course.
+
+#### Pillar 1 — Request lifecycle and service structure (6 topics)
+
+1. **End-to-end request lifecycle:** trace ingress, routing, middleware, handler, domain work and response; identify where errors and cancellation go.
+2. **Serialization and deserialization:** JSON/binary boundaries, schema/data shape, content type and payload limits; distinguish decoding from validation.
+3. **Request context and middleware:** authentication, correlation IDs, logging, error handling and ordering; propagate deadlines safely without logging secrets.
+4. **Clean layering:** handlers/controllers, services/business rules and data access; choose boundaries for a reason rather than require identical layers everywhere.
+5. **I/O-bound and CPU-bound work:** diagnose waiting versus computation, bound concurrency and explain runtime-specific blocking behavior.
+6. **Stateless/stateful behavior and graceful shutdown:** locate state, stop taking work, drain/cancel within a deadline and recover interrupted operations.
+
+#### Pillar 2 — API and data contract design (5 topics)
+
+7. **Resource modeling and HTTP semantics:** define inputs/results and the roles of 400, 401, 403, 404, 409, 422, 429 and 503; verify each applicable standard, including 429's separate definition.
+8. **Consistent error contracts:** apply RFC 9457 where appropriate, document error types and avoid sensitive implementation details.
+9. **Validation and safe transformations:** check untrusted inputs, size/range/shape, normalization and files where relevant; preserve meaning across boundaries.
+10. **Offset and cursor pagination:** use a deterministic order and tie-breaker, compare query cost and concurrent-change behavior; a large offset may be inefficient, not inherently broken.
+11. **OpenAPI, versioning and compatibility:** describe the contract, compare old/new consumers and use additive/deprecation strategies; connect to schema evolution in topic 18.
+
+#### Pillar 3 — Safe mutations and reliability (3 topics)
+
+12. **Idempotency keys:** logical action identity, atomic local coordination, parameter matching, external-provider uncertainty, replay/retention contract and recovery; see the corrected example below.
+13. **Timeouts, deadlines and retries:** select retryable failures, cap attempts/time, use backoff/jitter, propagate cancellation and avoid multiplicative retry storms.
+14. **Rate limiting and backpressure:** bound incoming/in-flight work, queues and memory; distinguish caller quotas, concurrency limits and overload refusal.
+
+#### Pillar 4 — Database integration in production (5 topics)
+
+15. **Connection pooling:** budget connections across instances, bound acquisition/wait times and release resources; a new connection per request adds overhead and can exhaust limits, not inevitably kill every database.
+16. **N+1, batching and reads:** inspect actual queries, bound batch sizes/results and verify indexing/query plans using the chosen datastore.
+17. **Transaction boundaries and external calls:** keep transactions short; normally avoid holding database locks across remote calls. Explain the consistency/recovery design and any justified exception, rather than state a universal ban.
+18. **Compatible schema migrations:** expand/contract, staged backfills, lock/statement limits, old/new app coexistence and rollback constraints; “zero downtime” is a conditional goal, not a guarantee for every DDL operation.
+19. **Application caching:** choose the source of truth, handle stale reads, stampedes, invalidation and failed cache updates; link to HLD for broader architecture.
+
+#### Pillar 5 — Authentication, authorization and API security (3 topics)
+
+20. **Authentication versus authorization:** verify identity separately from permissions and object ownership; handle cross-account access safely.
+21. **Session designs and token choices:** server-held sessions, opaque tokens and JWT trade-offs, revocation, rotation, expiry, cookie/CSRF considerations and relevant OAuth boundaries; JWT is a token format, not the opposite of a session.
+22. **API trust boundaries:** mass assignment, injection prevention, SSRF where relevant, safe audit logging and applicable OWASP API risks; use established libraries, not custom security primitives.
+
+#### Pillar 6 — Async processing and background work (4 topics)
+
+23. **Synchronous versus asynchronous work:** choose the response/acceptance contract, expose job state and handle failure between database state and message publication, including an outbox where justified.
+24. **Scheduling versus queuing:** cron/scheduled triggers versus workers; missed/overlapping runs, time zones, cancellation and bounded shutdown.
+25. **Delivery, acknowledgement and consumers:** at-least-once assumptions, duplicate-safe effects, poison messages, retry/dead-letter policies and reconciliation; scope ordering and transaction guarantees to the actual broker and external system.
+26. **Reliable webhooks:** verify signatures with supported libraries/SDKs, reject invalid requests, bound replay/duplicate processing and handle retry/out-of-order delivery with an explicit contract.
+
+#### Pillar 7 — Real-time backend patterns (2 topics)
+
+27. **Polling, long polling, SSE and WebSockets:** choose from directionality, latency, reconnect behavior and deployment constraints, not novelty.
+28. **Connection lifecycle and capacity:** heartbeats, authorization lifetime, reconnection/backoff, resume gaps, slow consumers and basic multi-instance delivery; keep broad scaling theory in HLD.
+
+#### Pillar 8 — Configuration, testing, observability and shipping (4 topics)
+
+29. **Configuration and secrets:** validated startup config, safe secret injection/rotation and environment parity; fail fast on invalid required config, with explicit dependency readiness policy.
+30. **Risk-based testing:** unit checks for rules, real-database integration checks for actual database behavior, contract tests for boundaries and selected failure/concurrency tests; mocks alone do not verify a database or provider.
+31. **Observability and diagnosis:** structured logs, correlation/trace IDs, latency/traffic/errors/saturation, basic SLIs/SLOs and actionable alerts; trace an incident and record recovery/learning without fabricated metrics.
+32. **Safe shipping:** flags, staged/canary rollout where appropriate, health/readiness, rollback-safe compatibility, recovery and rollback verification; use local/free rehearsal rather than require paid infrastructure.
+
+### Corrected worked example — idempotency keys
+
+**Status:** original design/teaching example, not executed payment code or a completed provider integration. Assumed case: one authenticated account intends to pay **INR 500** for one order. A second click/retry for that action reuses its key; paying again intentionally is a different action.
+
+**Problem.** The provider accepts the payment but the response is lost. Retrying blindly could create another charge. A local “in progress” row alone does not settle whether the provider already performed the effect.
+
+**Short answer.** An idempotency key identifies one logical action across retries. The service coordinates that action durably and follows a documented replay/recovery contract. Idempotence concerns the effect of repetition; it does not universally promise an identical HTTP response or exactly-once behavior across independent systems.
+
+**Chosen example contract.** Authorize the caller before looking up or replaying private operation data. Scope the key to `(account_id, operation, idempotency_key)`; derive account identity from authenticated context. Compare a stable representation of the meaningful validated request fields, including order, amount, currency and payee. Do not hash arbitrary raw JSON bytes and confuse field ordering with changed intent. A fingerprint is an implementation detail using established libraries, not a substitute for validation.
+
+```text
+Authenticated POST /payments with the same key for one logical action
+  -> validate, authorize, derive operation scope and request fingerprint
+  -> atomically claim or read a durable operation (chosen store: database)
+       different fingerprint -> 409 conflict (this example's API policy)
+       completed/terminal    -> return the stored safe result per contract
+       running/uncertain     -> 202 + authorized operation-status location
+       newly claimed         -> persist intent and stable provider key; commit
+  -> call provider outside the short local transaction, using that provider key
+       known outcome         -> durably finalize operation and replayable result
+       timeout/crash         -> outcome remains uncertain; reconcile, do not charge anew
+```
+
+409 for changed intent and 202 for an unfinished operation are explicit example policies, not universal idempotency requirements. A documented wait/retry or another suitable contract may be valid. Store/replay the chosen status/body and safe metadata without replaying sensitive/session headers blindly.
+
+**How to think.** A unique constraint plus an atomic claim is the chosen local coordination mechanism, not the only possible design. Persist the business intent, fingerprint and provider-key mapping before the external call. Guard local state transitions/worker ownership; a lost or expired local claim must not cause a new provider key to be generated. For mutations wholly within one database, coordinate the deduplication record and business mutation in a transaction. A local transaction cannot make an external provider call atomic with our database.
+
+**The important crash window.** If the provider accepts payment and the process crashes before finalizing locally, recovery resumes/reconciles the same operation. Within the provider's documented contract/window, retry with the same saved provider key or query using a supported operation/reference identifier. Do not assume every provider exposes lookup by idempotency key. If the outcome cannot be established safely, keep it uncertain and reconcile/escalate; do not issue a fresh charge just to clear an “in progress” row. A timeout or HTTP 500 alone does not establish that the provider performed no effect; never infer a terminal business failure from that status alone.
+
+**Replay and retention.** Stripe currently documents different API v1 and v2 behavior: v1 saves status/body once execution begins, including some error results; v2 may continue failed/partial work and return an updated result. Those are vendor/version contracts, not our universal definition. Document local and provider retention separately. Twenty-four hours is not a general TTL recommendation. Cleanup, an expired key or a lost cache entry must not erase an unresolved payment intent or imply that repeating the charge is safe. Keep appropriate durable business records; Redis may assist coordination/caching but a bare evictable cache is not a sufficient payment recovery design.
+
+**Where it breaks and planned verification.** These are required checks to implement later, not tests run during this documentation update:
+
+| Scenario | Expected reasoning/state |
 |---|---|
-| Requirements and invariants | Turn a feature into observable success/refusal rules, name state that must remain valid and define what failure means. |
-| Request lifecycle and API contracts | Trace an HTTP request through validation, authorization, domain logic and persistence; specify errors, pagination and compatibility. |
-| Data and transactions | Choose constraints and transaction boundaries; reason about query plans, indexes, migrations and what must change together. |
-| Concurrency and retries | Trace competing updates, lost responses and duplicate requests; design bounded retries and idempotent operations with explicit guarantees. |
-| Partial failure and asynchronous work | Handle timeouts, failed dependencies, queue redelivery, cancellation and compensation without pretending the whole workflow is one transaction. |
-| Security and trust boundaries | Separate authentication from authorization, check ownership, validate untrusted input and protect secrets and sensitive logs. |
-| Verification and diagnosis | Write normal/boundary/failure/conflict checks, reproduce a defect, inspect useful logs/metrics/traces and explain remaining uncertainty. |
-| Performance, delivery and recovery | Measure before optimizing, discuss cache consistency, bound resource use, evolve safely and explain deployment, rollback and recovery. |
+| Duplicate request after completion | Same logical effect; authorized replay follows the chosen result contract. |
+| Same key, assumed amount INR 900 instead of INR 500 | Changed intent is rejected without another provider call. |
+| Two servers claim simultaneously | One local operation owns the action; conflict paths read that operation rather than blindly calling again. |
+| Crash before provider call | Resume the saved intent with the same provider key; do not create a new logical action. |
+| Provider accepts, local response/finalization is lost | Keep/recover uncertain state and reconcile within provider guarantees; no new charge key. |
+| Slow original worker and a recovery worker overlap | Local transitions are guarded; external retry safety still relies on the provider contract, not lease expiry alone. |
+| Provider key window expires while outcome is unknown | Reconcile/escalate using durable references; do not assume retry is safe. |
+| Different account requests the key/status | Enforce ownership before disclosing or replaying operation data. |
+
+**Try it and change one condition.** Draw the crash point after provider acceptance and list the durable facts needed to recover. Then assume the provider's retry window has expired. **Explained self-check:** reuse the saved operation identity and supported provider references; an unknown outcome requires reconciliation, not a new payment attempt. There is no unconditional cross-system exactly-once guarantee from our unique row.
+
+**Interview follow-ups.** Why is the constraint not enough for external effects? What if a worker loses its claim but its network request is still running? How does recovery change when the provider's deduplication window expires? Expected answers must identify the consistency boundary, uncertain state, durable identity and actual provider guarantees, not repeat a pattern name. See [AWS's atomicity/replay discussion](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) and [Stripe's versioned contract](https://docs.stripe.com/api/idempotent_requests).
 
 ### Teaching and verification contract
 
-Begin with a small end-to-end case such as placing an order: normal request first, then invalid input, duplicate retry, concurrent stock changes and a dependency failing after one step succeeds. Use request-flow diagrams, schemas, HTTP examples, state traces, failure tables, SQL where appropriate and clearly labelled pseudocode. Keep first steps small; add deeper failure/change questions progressively.
+Implement and release reviewable batches of the approved 32 topics; do not silently add topics or turn pillars into new master phases. Choose concrete reference stack(s), source versions and runnable fixtures at phase entry. Preserve plain English, technical depth, text alternatives, valid alternatives, changed tasks, applicable failure checks and existing progress. A diagram or successful page render is not executable or learner-outcome evidence.
 
-Language-independent does not mean implementation-free. Any executable reference must name its actual language, runtime, database and tested guarantees; a passing Java/Node/Python implementation is not evidence that every stack behaves identically. Choose reference implementations and exact syllabus counts at phase entry with the owner. Do not mandate Node/Express, reproduce full language/framework lessons or promise every stack a complete reference app. Offer task contracts learners can implement in their preferred stack.
-
-Each released batch needs original worked cases, expected state/output, meaningful failure and change exercises, source/version checks, executable evidence for the concrete reference, text alternatives for diagrams and clear self-review/independent-review status. Keep free-tier/local-first operation, optional handoffs, stable progress and My Plan's scheduling authority. No universal readiness percentage or hiring guarantee. Phase 15 checks this retained scope; Phases 12/12A/13 are not prerequisites.
+Record separately: technical/source self-check, actual example execution, independent content review, learner/device validation and publication. No lessons, payment flows or learner outcomes are claimed implemented by this plan update. No live payment/provider calls, new mandatory service, bulk seed or embedding call. Phase 15 validates the retained scope; 12/12A/13 remain removed and are not dependencies.
 
 ## F01–F03 My Plan flagship upgrade (Phase 10, baseline work in 0–2)
 Inspect planGenerator.js, plan.model.js, planLearning.js, roadmapMilestones.js, StudyReview.jsx, plan routes/controllers/recovery and existing analyzer-plan tests. Reopen MY_PLAN_PLAN, MY_PLAN_COVERAGE_PLAN, MY_PLAN_DEPTH_LEVELS_PLAN and MY_PLAN_LEARNING_AUDIT. Preserve goal/pace/study-style options, rest/light days, 85% planned capacity and existing review allocation, split tasks, known problems, sprint pause/resume, previews, 600-item and 200-attempt historical limits. Confirm exact semantics before editing.

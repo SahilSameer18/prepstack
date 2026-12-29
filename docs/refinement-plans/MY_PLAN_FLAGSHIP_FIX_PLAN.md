@@ -545,7 +545,7 @@ Keep the original 0–15 labels, the existing master plan, owner-approved order 
 | 10C Knowledge | Grounded selected-task help | Citation, answer gating and fallback |
 | 10D My Plan | Learner profile, scheduler improvements, clarity/recovery, evidence/typed review, Autopilot | All selected correctness, learner and evidence gates |
 | 11 / 11A DebugLab | Approved debugging cases propose activities; verified results adapter | 2A + 10D evidence contract + v5 gates; prototype separate |
-| 14 Backend Engineering | Optional practical/time-bounded engineering tasks from the language-independent curriculum | Relevant verified DBMS/CN/OS and contracts/testing inputs; no Phase 13 dependency |
+| 14 Backend Engineering | Optional tasks from the [eight-pillar/32-topic backend plan](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14); My Plan retains scheduling authority | Relevant verified DBMS/CN/OS and contracts/testing inputs; no Phase 13 dependency |
 | 15 Integrated validation | Full scenario, responsive, security, cost, data and rollback review | Owner approval, content review/pilot/production checks as applicable |
 
 The master phase table labels 10 as a single phase. 10A–10D are existing subphase overlays. Do not add a 16th numbered phase beyond 0–15.

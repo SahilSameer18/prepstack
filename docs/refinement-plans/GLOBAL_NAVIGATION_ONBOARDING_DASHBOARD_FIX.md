@@ -1,6 +1,6 @@
 # PrepStack — Global Navigation, Onboarding & Dashboard Fix
 
-**29 December scope sync:** the active destination map excludes standalone JavaScript & TypeScript and Interview Simulations, removed with Phases 13 and 12/12A. Phase 14 Backend Engineering is language-independent. This documentation-only update does not remove the existing code’s Upcoming labels; track that small UI cleanup separately before claiming navigation matches this map. Existing functions/routes remain intact.
+**29 December scope sync:** the active destination map excludes standalone JavaScript & TypeScript and Interview Simulations, removed with Phases 13 and 12/12A. Phase 14 Backend Engineering is language-independent. The owner subsequently authorised the matching navbar change. The shared desktop/mobile destination map now removes those two retired labels and describes Backend Engineering as language-independent. Existing styles, animations and routes remain intact. The approved [Phase 14 outline](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14) has eight pillars / 32 topics; its lessons remain unbuilt.
 
 
 **Publication update — 26 December 2026:** the owner approved all implemented content for production. DSA Thinking is now a public header/footer/search destination; the production preview/Upcoming hold for this implemented module is superseded. Its 35 guides and 105 manual tasks retain existing IDs and help semantics. Other unbuilt tools remain Upcoming. No new presentation redesign is included. [Current execution](../../BUILD_CHECKLIST.md#current-execution) and [release verification](../../TESTING.md#production-publication-readiness--26-december-2026) control current status; dated draft-only statements below are historical.
@@ -94,7 +94,7 @@ Desktop: **My Plan · DSA · Learn · Practice · Career · Search**, plus a dir
 | Learn | Roadmaps | Find what to learn and in which order | `/roadmaps` | Existing public route; replacement previews remain local and clearly separate |
 | Learn | SQL | Learn SQL through explanations, worked queries and exercises | Not assigned | **Upcoming** |
 | Learn | LLD & Machine Coding | Learn design concepts, study cases and practise implementation | Not assigned | **Upcoming** |
-| Learn | Backend Engineering | Learn how to reason about backend requests, data, failure and operations in any language | Not assigned | **Upcoming Phase 14**; distinct from the existing Backend roadmap; no Phase 13 prerequisite |
+| Learn | Backend Engineering | Learn how to think like a backend engineer, in any language | Not assigned | **Upcoming Phase 14**; distinct from the existing Backend roadmap; no Phase 13 prerequisite |
 | Practice | DebugLab | Practise finding and fixing bugs | Not assigned | **Upcoming** |
 | Career | Role Analyzer | Compare a job description with your resume evidence | `/analyzer` | Existing protected route |
 | Career | Project Ideas | Find a worthwhile project and an approach to building it | `/ai-projects` | Existing protected route; blueprint upgrade remains later scope |

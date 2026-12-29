@@ -758,7 +758,7 @@ The master roadmap runs Phase 0–15, including the baseline. Phase 10B owns the
 | 10B Project Ideas | Quick Idea parity, reviewed blueprint, private workspace and optional milestone preview adapter |
 | 10D My Plan and dashboard | Deeper evidence feedback and adaptive project suggestions as verified activities become available |
 | 11 DebugLab | Optional project debugging/change-request adapters after its gates; project defense stays in Career |
-| 14 Backend Engineering | Language-independent practical tasks with concrete, verified implementation variants where approved; no Phase 13 dependency |
+| 14 Backend Engineering | Optional tasks from the [eight-pillar/32-topic backend outline](../whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14), with verified concrete implementation variants; no Phase 13 dependency |
 | 15 integrated validation | Whole journey, migration, capacity, accessibility, privacy, cost and learner pilot |
 
 Shared UI/contracts can be prototyped before later subjects are available, but unsupported content must not appear as shipped. The three prior research reports and this one have architectural alignment, not a completed repository-wide conflict audit. Reconcile individual field names, UI assumptions, quotas and source IDs into the actual implementation checklist before coding.

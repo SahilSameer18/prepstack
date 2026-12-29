@@ -1,6 +1,15 @@
 ## Phase 6.0 V3 readiness — 29 December 2026
 
+## Phase 14 syllabus and navbar alignment — 29 December 2026
+
+Approved plan only: eight pillars / 32 ordered topics, original idempotency/crash/recovery example, explicit source/claim limits and per-topic practice. Course/reference execution, human review and learner outcomes remain pending. No new master plan or live learning content. Owner subsequently authorised the only runtime change: remove the retired JS/TS and Interview Simulations items and update the Backend Engineering description in the destination map shared by desktop/mobile Navbar. Navbar components, styles, animations, existing routes and planner/progress remain unchanged.
+
+**Executed checks:** `cd client; node node_modules/vitest/vitest.mjs run --configLoader runner src/data/destinations.test.js` — one file / five tests passed. Changed-file ESLint passed for `src/data/destinations.js` and its test. Documentation checks passed: eight pillars / 32 ordered topics (6/5/3/5/3/4/2/4), 16 new/changed local links, preserved legacy anchors, no Phase 13 dependency, corrected example/evidence wording and `git diff --check`. The diff contains 22 Markdown files and only the two authorised navigation JavaScript files. Source browsing distinguishes the creator page and inspected primary/vendor documentation from future per-topic source leads. Video review and executable payment validation are not claimed. No full application/server suite, production build, browser rerun, seed, embedding or live payment call: the functional change is confined to navigation metadata and its focused regression.
+
+
 ## Scope/dependency documentation sync — 29 December 2026
+
+Historical documentation-only checkpoint; the later owner-authorised navbar update is recorded above.
 
 Owner confirmed removal of active Phases 12/12A and 13 and language-independent Phase 14 with no Phase 13 dependency. Documentation-only verification passed across 27 Markdown files and 13 new/changed local links/anchors. Checks covered retained main phase identifiers/order, removal of the 12A execution row, new/changed local links and anchors, explicit archival status, dependency/reference consistency and `git diff --check`. Historical research, verified implementation evidence and existing code remain intact. Official MDN JavaScript Guide and TypeScript Handbook resource URLs were opened; no market-uniqueness claim was verified or added. No application tests, build, lint, provider calls or seeds: no code, generated content or runtime configuration changed. Existing Upcoming UI labels remain until separately approved code cleanup.
 

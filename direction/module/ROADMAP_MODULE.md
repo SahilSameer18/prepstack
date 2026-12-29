@@ -878,7 +878,7 @@ Responses should distinguish 400 invalid scope/ID, 401 login needed where approp
 | My Plan | Dates/capacity/recovery | Scope → preview → confirm → study/evidence | Authoritative dates; unchanged semantics |
 | Knowledge Engine | Discovery/grounded Q&A | Public registry projection + versioned links | No private user data; same budget/pipeline; deploy status verified first |
 | Dashboard | Continue/action + summaries | Derived state only | No misleading universal readiness score |
-| Backend Engineering (Phase 14) | Practical engineering reasoning | Exact released activities where useful | Language-independent core, concrete implementation guarantees; no Phase 13 prerequisite |
+| Backend Engineering (Phase 14) | Practical engineering reasoning | Exact released activities where useful | [Eight pillars / 32 planned topics](../whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14); concrete implementation guarantees, no Phase 13 prerequisite |
 
 ### 13.6 File-level audit and developer work breakdown
 

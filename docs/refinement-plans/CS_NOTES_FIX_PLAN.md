@@ -154,7 +154,7 @@ Backend: inspect existing notes parser/loaders and `server/src/modules/notes/con
 | 9 Content UX | Shared renderer, accessibility, navigation and remaining refinements |
 | 10 Adaptive | Verified evidence and personalized revision |
 | 11 DebugLab | Clear problem statements and feedback |
-| 14 Backend Engineering | Language-independent practical depth; reuse verified concepts without duplicating Notes |
+| 14 Backend Engineering | [Eight pillars / 32 backend topics](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14); reuse verified concepts without duplicating Notes |
 | 15 Integrated validation | End-to-end learning journey, review and release gates |
 
 ## 15. Time-boxed execution

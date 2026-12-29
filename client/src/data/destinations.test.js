@@ -13,10 +13,21 @@ describe("navigation destinations", () => {
   });
 
   it("keeps upcoming modules out of destination search", () => {
-    for (const label of ["DebugLab", "Interview Simulations", "Backend Engineering"]) {
+    for (const label of ["DebugLab", "Backend Engineering"]) {
       expect(matchDestinations(label)).toEqual([]);
     }
     expect(NAVIGATION_GROUPS.find(group => group.name === "Learn").links.find(link => link.label === "SQL").to).toBeUndefined();
+  });
+
+  it("removes retired curriculum entries and keeps Backend Engineering honestly upcoming", () => {
+    const links = NAVIGATION_GROUPS.flatMap(group => group.links);
+    expect(links.some(link => link.label === "JavaScript & TypeScript")).toBe(false);
+    expect(links.some(link => link.label === "Interview Simulations")).toBe(false);
+    const backend = links.find(link => link.label === "Backend Engineering");
+    expect(backend.description).toContain("in any language");
+    expect(backend.to).toBeUndefined();
+    expect(NAVIGATION_GROUPS.find(group => group.name === "Practice").links.map(link => link.label)).toEqual(["DebugLab"]);
+    expect(links.find(link => link.label === "LLD & Machine Coding").to).toBe("/lld");
   });
 
   it("keeps current and old project names searchable at the same URL", () => {

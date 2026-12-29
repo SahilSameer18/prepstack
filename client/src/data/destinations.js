@@ -12,12 +12,10 @@ export const NAVIGATION_GROUPS = [
     { label: "Roadmaps", to: "/roadmaps" },
     { label: "SQL", description: "Learn SQL and practise queries" },
     { label: "LLD & Machine Coding", to: "/lld", aliases: "low level design OOD Java machine coding", description: "Learn design and build small applications" },
-    { label: "JavaScript & TypeScript", description: "Learn language and development foundations" },
-    { label: "Backend Engineering", description: "Learn how backend systems work" },
+    { label: "Backend Engineering", description: "Learn how to think like a backend engineer, in any language" },
   ] },
   { name: "Practice", links: [
     { label: "DebugLab", description: "Practise finding and fixing bugs" },
-    { label: "Interview Simulations", description: "Rehearse interview scenarios" },
   ] },
   { name: "Career", links: [
     { label: "Role Analyzer", to: "/analyzer" },

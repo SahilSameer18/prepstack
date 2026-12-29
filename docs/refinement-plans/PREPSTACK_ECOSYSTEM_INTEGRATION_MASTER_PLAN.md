@@ -213,7 +213,7 @@ Preserve owner-approved execution order 8 → 7 → 6 → 5 and existing later d
 | 10C | Grounded discovery, context policy, search and retrieval evaluation |
 | 10D | Main integration: evidence producers, My Plan, Dashboard, capacity, recovery and optional handoffs |
 | 11/11A | DebugLab uses released activity/evidence contracts |
-| 14 | Language-independent backend engineering uses the existing teaching structure and concrete implementation evidence; no Phase 13 gate |
+| 14 | [Eight-pillar/32-topic backend plan](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14), existing teaching structure and concrete implementation evidence; no Phase 13 gate |
 | 15 | End-to-end ecosystem validation, learner pilot and release decision |
 
 ### Work packages

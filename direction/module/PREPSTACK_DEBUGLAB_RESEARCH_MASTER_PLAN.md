@@ -762,7 +762,7 @@ Target WCAG 2.2 [T06], then verify keyboard/focus, readable code and errors, zoo
 | 9 content UX / 10D My Plan | Common navigation/feedback and the shared My Plan evidence contract |
 | **11A DebugLab integration** | Requires Phase 2A, the Phase 10D evidence contract and v5 gates. Integrate verified activities and adapters. |
 | DebugLab-local mocks (Phase 11) | Retain v5’s configured timing/tool policies and debrief; no standalone Phase 12/12A adapter |
-| 14 Backend Engineering | Language-independent practical depth with verified per-stack app/repo lab variants where useful; no Phase 13 course gate |
+| 14 Backend Engineering | Optional diagnostic applications of the [eight-pillar/32-topic backend outline](../whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14), with verified per-stack variants; no Phase 13 gate |
 | 15 integrated validation | Whole journey, migration, safety/privacy, performance/cost and learner findings |
 
 This is complementary mapping, not permission to reorder the master plan. Current foundation tasks may use already supported languages/topics; a standalone JS/TS curriculum is removed and language-independent backend depth belongs to Phase 14. No dependency on a fake live runtime or unpublished module just to browse a roadmap.

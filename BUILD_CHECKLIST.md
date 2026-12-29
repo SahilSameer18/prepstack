@@ -2,6 +2,16 @@
 
 ## Current execution
 
+### Phase 14 plan and navbar alignment — 29 December 2026
+
+Owner approved the [eight-pillar/32-topic backend plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14) with the review corrections, then explicitly authorised matching navbar changes. This does not authorise course implementation or restart Phase 6.2.
+
+- [x] Update the existing Phase 14 section, source/workflow boundaries, per-topic practice and corrected idempotency/crash/retention example; no new master plan.
+- [x] Sync related roadmap/coverage/charter/module/refinement references; retain removed 12/12A/13 and unchanged phase numbers/dependencies.
+- [x] Remove retired JS/TS and Interview Simulations navbar items from the shared desktop/mobile map; keep Backend Engineering honestly Upcoming with its new description. Preserve navbar presentation/motion and all existing destinations.
+- [x] Verified eight pillars / 32 sequential topics (6/5/3/5/3/4/2/4), 16 new/changed local links, legacy anchors, retained phase IDs/dependencies and the corrected example. Five focused destination tests, changed-file lint and `git diff --check` pass. Diff scope: 22 Markdown files plus the authorised destination map/test; no browser/full-suite/build/seed/payment run.
+
+
 ### Approved scope cleanup — 29 December 2026
 
 The owner confirmed complete removal of standalone **12/12A and 13** from active scope after clarification; the table’s reduced-simulation alternative is not adopted. Keep the original numbers unused. **Phase 14 remains language-independent Backend Engineering** with no Phase 13 dependency. [Canonical decision](direction/whole/PREPSTACK_MASTER_ROADMAP.md#approved-scope-change--29-december-2026) · [Backend scope](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14).
@@ -11,7 +21,7 @@ The owner confirmed complete removal of standalone **12/12A and 13** from active
 - [x] Sync the charter, coverage, master/module/refinement plans, status and handoff; preserve completed work and original phase numbers.
 - [x] Verified 27 Markdown-only files, 13 new/changed local links and anchors, retained phase IDs 0–11/14/15, removal of the active 12A row, Phase 14 dependencies, archival status, UTF-8 and `git diff --check`. No code, seeds, build, lint or application tests for documentation-only work.
 
-**Code boundary:** old Upcoming navigation labels for Interview Simulations and JavaScript & TypeScript remain in the app; a future approved UI cleanup must remove those labels. This is not an active content phase or permission to edit code now. Existing module-local practice/DebugLab mocks and My Plan behavior stay intact. Implementation remains paused; 6.2 has not started.
+**Follow-up completed:** the owner subsequently authorised removal of the two retired Upcoming navbar labels; that narrow change is tracked above. No removed curriculum phase is reinstated. Existing module-local practice/DebugLab mocks and My Plan behavior stay intact. Implementation remains paused; 6.2 has not started.
 
 
 ### Phase 6.1 — Foundations I — technically complete locally

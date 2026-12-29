@@ -1,5 +1,10 @@
 # Sources
 
+## Phase 14 approved syllabus and reference check — 29 December 2026
+
+The [existing Phase 14 plan](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14) now owns eight pillars / 32 planned topics, the research workflow, source map and corrected idempotency/recovery example. Creator page, HTTP/error/security RFCs, OpenAPI, AWS retry/idempotency guidance, Stripe's versioned contract, PostgreSQL ALTER TABLE, RabbitMQ reliability, Kafka documentation entry point, MDN SSE, OWASP ASVS, Google SRE monitoring, OpenTelemetry, Practical Test Pyramid and Twelve-Factor entry points were opened during planning. Stripe's API v1/v2 replay and key-retention distinctions were read directly; AWS's atomicity/semantic-replay discussion and PostgreSQL pagination/locking guidance were checked in this conversation. Other linked pages are per-topic source leads, not a completed lesson audit. No playlist/video is claimed watched and no payment/reference implementation ran. Full topic-level claim checks, version pinning, executable fixtures, independent review and publication remain future batch work. No Notes/Knowledge content, corpus or embedding change.
+
+
 ## Phase 6.1 foundation sources — 29 December 2026
 
 [Source/depth map and execution boundaries](source-notes/lld-phase61.md) records original six-guide teaching, primary Java 21 semantics, pinned JUnit/Maven tooling and exact self-check limits. [Actual ZIP execution](checks/lld-foundations-java-results.json), [source/snippet/download parity](checks/lld-foundations-output.json) and [six selected behavioral mutations](checks/lld-foundations-mutations-output.json) separate executable evidence from independent content review and learner outcomes. Human review and live publication remain pending. Public Knowledge export is 6.7; no seed/provider call ran.
