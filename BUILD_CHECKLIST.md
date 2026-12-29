@@ -2,19 +2,23 @@
 
 ## Current execution
 
+### Phase 6.0 — preparation verified; responsive-view approval pending
 
-### Phase 6.0 — written planning complete; visual approval pending
+**29 December 2026:** owner supplied V3 plus seven desktop references and requested the eight-subphase plan followed by execution. Treat this as authority to reconcile the corrected V3 direction and execute 6.0 preparation; do not mark later subphases complete. Preserve **8 → 7 → 6 → 5**, **12 guides / eight cases / ten assignments**, 0–4 YOE and MAANG-minimum depth with simple English.
 
-**28 December 2026 owner decisions:** execute **8 → 7 → 6 → 5**; target **0–4 YOE** and at least MAANG-level interview preparation depth, with simple wording and no content compromise. Phase 6 depends on shared Phase 2 contracts and Phase 3 OOP, not Phase 5 SQL. The owner confirmed Phase 7 live checks passed; the earlier Render incident is historical.
+**Storage decision:** owner says “no backend, do whatever is best” for Phase 6 practice notes. Use bounded, versioned per-tab `sessionStorage` drafts with clear status, Copy/export and Clear; memory fallback if storage fails. Browser session restoration/duplicated tabs can retain/copy data; do not promise secure erasure on tab close or cross-tab/device/account sync. No personal-data API, evidence write or automatic AI sharing.
 
-- [x] Reconcile the existing Phase 6, OOP, teaching and assessment plans; retain 12 guides, eight cases and ten assignments.
-- [x] Record primary-source learning/employer/technical research, owner resources and cheat-sheet corrections, with access/reuse limits.
-- [x] Define exactly eight subphases (6.0–6.7), one learner journey, authoring/verification requirements, module responsibilities and explicit runtime/storage decision gates in the existing module plan.
-- [x] Record that the initial ten UI boards were shown and found confusing; mark them superseded. The owner will provide reference pictures. No replacement UI generated or application code authorised by completing the written plan.
-- [x] Verify documentation paths/anchors, 12/8/10 coverage, eight subphases, execution-order consistency and diff scope; record planning-only results in TESTING.md.
-- [ ] After the owner's references arrive: propose the complete desktop/mobile flow and important states, obtain design approval, then authorise 6.1 application implementation separately.
+- [x] Reconcile V3 into the existing specification; retain the single execution checklist and exact eight subphases.
+- [x] Save supplied desktop references and their hashes; record corrections and verify source/candidate citation fixes.
+- [x] Inspect routes, reusable components, OOP prerequisites, evidence compatibility, runtime and build baseline without touching secrets or installed software.
+- [x] Produce corrected responsive/reference-review proposals using the supplied direction, preserving the actual navbar/logo; verify their key transitions, navigation and layout.
+- [x] Record actual readiness checks, limitations and next 6.1 work in status/handoff/testing.
+- [ ] Owner reviews the corrected mobile/expanded views before 6.1 application coding. Native LTS/build validation is the first 6.1 setup gate, not a claim inferred from Java 27 compiling older source.
 
-**Authority:** [Phase 6 specification](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#lld-and-machine-coding-phase-6), [research/resources](docs/content/source-notes/lld-phase60.md), [superseded concept archive](docs/refinement-plans/phase6-ui/README.md). This is the single execution checklist; other documents specify scope and evidence, not another backlog. Written planning is complete; 6.0's visual-approval gate remains open. No application tests/build, provider calls, seed, migration or deployment is required for this documentation-only task.
+**Authority:** [Phase 6 specification](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#lld-and-machine-coding-phase-6), [research/resources](docs/content/source-notes/lld-phase60.md), [reference archive](docs/refinement-plans/phase6-ui/README.md). The original ten confusing boards remain superseded. Reference pictures are not working software, checked Java or publication evidence. No new paid service, remote runner, backend practice store, scheduler or changes to Today.
+
+
+**Executed:** [readiness results](docs/content/checks/lld-phase60-output.json), [all reference/derived screens](docs/refinement-plans/phase6-ui/v3/README.md), [verification scope](TESTING.md#phase-60-v3-readiness--29-december-2026). Prototype checks: 72 layout states and eight interactions; no app source or personal backend change. **Stop here after the 6.0 report; wait for the owner before 6.1.**
 
 ### Phase 7.3 — technically complete locally
 
@@ -27,7 +31,7 @@ Owner authorised completion of the entire Phase 7. Preserve the four resumes, th
 
 Owner supplied successful Notes seed and Knowledge ingestion logs: 866 unchanged chunks after ingestion, zero pending embeddings/orphans, corpus `3878e5e891c91daf`. Independent review, learner testing and physical-device validation remain distinct from technical completion. Main build order remains **8 → 7 → 6 → 5**.
 
-**Evidence:** [final acceptance](TESTING.md#phase-73-final-career-acceptance--26-december-2026). Independent/learner/device review remains unverified. Public Career/download samples pass; authenticated live acceptance is blocked by the existing Render backend’s **503 Service Suspended** response. Owner deploys final 7.3 UI/focus changes; no reseed needed. Next: Phase 6 planning and UI review, then Phase 5 SQL. Earlier checkboxes below retain historical checkpoint status.
+**Evidence:** [final acceptance](TESTING.md#phase-73-final-career-acceptance--26-december-2026). Independent/learner/device review remains unverified. The owner subsequently confirmed live checks passed; the earlier Render **503 Service Suspended** observation is historical. No reseed needed for UI-only changes. Next: Phase 6 planning and UI review, then Phase 5 SQL. Earlier checkboxes below retain historical checkpoint status.
 
 ### Cross-module gap correction — implemented and checked locally
 

@@ -1,0 +1,90 @@
+{
+  "phase": "6.0",
+  "date": "2026-12-29",
+  "baselineRevision": "3b348ce",
+  "status": "preparation-verified; owner responsive/expanded-view acceptance pending; 6.1 not started",
+  "coreScope": {
+    "guides": 12,
+    "cases": 8,
+    "assignments": 10,
+    "subphases": 8
+  },
+  "prototypeChecks": {
+    "command": "node docs/content/checks/check-lld-phase60.mjs",
+    "captureCommand": "node docs/content/checks/check-lld-phase60.mjs --capture",
+    "layoutStates": 72,
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "coreLayouts": 7,
+    "expandedTaskLayouts": 2,
+    "interactionChecks": [
+      "Primary start opens Requirements with a concrete example.",
+      "Accepted/rejected/reset parking states agree.",
+      "Inventory confirmation leaves available 2, active held 0, confirmed 3.",
+      "Per-tab notes survive refresh, clear, and do not enter localStorage.",
+      "Reference reveal, Escape focus and Back retain task context.",
+      "Independent mode remains selected on the task.",
+      "Guide search exposes an empty state and resets all twelve guides.",
+      "Unavailable sessionStorage leaves a usable memory draft and a clear warning."
+    ],
+    "pageErrors": [],
+    "networkWrites": [],
+    "screenshots": 18,
+    "ownerDesktopReferences": 7
+  },
+  "runtime": {
+    "observedJava": "27",
+    "observedJavac": "27",
+    "mavenOnPath": false,
+    "nativeLtsExecution": "not performed; no native LTS found in checked locations",
+    "wsl": "enumeration denied in this environment",
+    "candidate": "native Java 21 LTS; exact free distribution/build/JUnit pin and validation at 6.1 entry"
+  },
+  "storage": {
+    "ownerDecision": "no backend; delegated best browser behavior",
+    "chosen": "per-tab sessionStorage notes; bounded task/version key; Copy/export/Clear; visible memory fallback",
+    "accountSync": false,
+    "automaticAiSharing": false,
+    "prototypeOnly": true
+  },
+  "sourceHashes": {
+    "client/src/app.routes.jsx": "554c8dd1c83150f3f198bc8f5fe62a3a7b2003fa78a3445423306a1686334254",
+    "client/src/data/destinations.js": "f89ca0c924b9624cb7874fd408c6ed7e931a11f981b263ddce719c3d652c589d",
+    "server/src/modules/learning/learning.constants.js": "6c0c28c162d5796f56f12796c61b2c667a8c1edadd48e0221e976e2e6b027aeb",
+    "server/src/modules/learning/learning.validators.js": "3ad23e7cb93813e6052793881ef2c5d48348d1c380a4d50cec12b60dc68c67ab",
+    "server/src/modules/learning/learning.routes.js": "6edd334b8d902e590568ab933cebfaeb990f405e79ca0ec8ced63d3bf2d89717",
+    "docs/refinement-plans/phase6-ui/v3/proposal.html": "d1f08e184325c1015c780f9ab0f1850a8507942990b281cf427d7c7b8182d391",
+    "docs/refinement-plans/phase6-ui/v3/proposal.css": "82d23881fb447477f2bef8e0b954da0a4d3a4fbe6c9d69552820b92f1f7084ae",
+    "docs/refinement-plans/phase6-ui/v3/proposal.js": "d2dbded26ab41ed3db7d5879e4f1b65a65d1949f6e84e8294dcce011022a0bde"
+  },
+  "applicationFilesChanged": false,
+  "notClaimed": [
+    "published curriculum or actual Java starter/reference",
+    "native JDK/Maven/JUnit or Linux/macOS verification",
+    "real learner, physical-device or screen-reader acceptance",
+    "trusted learner evidence, grading or hiring readiness",
+    "new backend, database, embedding, seeding or deployment"
+  ],
+  "documentationChecks": {
+    "localLinksAndAnchors": 66,
+    "originalReferenceHashes": 7,
+    "readinessSourceHashes": 8,
+    "scopeAndPhaseCounts": "passed",
+    "applicationDiff": "none",
+    "governance": {
+      "sections": 66,
+      "topics": 467,
+      "claims": 2198,
+      "existingAwaitingReviewCorrections": 1
+    },
+    "whitespaceDiff": "passed"
+  }
+}

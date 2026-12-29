@@ -1,10 +1,16 @@
 # PrepStack project status
 
-## Phase 6 planning — 28 December 2026
+## Phase 6.0 readiness — 29 December 2026
 
-**Written Phase 6 planning is complete.** Owner-approved order is **8 → 7 → 6 → 5**; the existing module specification defines eight subphases (6.0–6.7), all 12 guides / eight cases / ten assignments, research, teaching/evaluation boundaries and acceptance gates. The owner found the initial screens confusing and will supply reference pictures. Those concepts are superseded; visual design/approval is the remaining 6.0 gate before 6.1 application coding. Use [Current execution](BUILD_CHECKLIST.md#current-execution); the existing module plan remains the specification, not a new master plan. No Phase 6 application code is authorised yet.
+**6.0 preparation is verified; 6.1 has not started.** Owner supplied V3 and seven desktop references, requested execution, then confirmed **one subphase at a time**. Reconciled the existing eight-part plan (12 guides / eight cases / ten assignments; order 8 → 7 → 6 → 5), recorded reference/state/source corrections, actual route/OOP/evidence/runtime baseline and no-backend practice notes. The original ten UI boards remain superseded.
 
-**Phase 7 live follow-up:** the owner confirmed the live check passed and everything is good. This is owner-reported acceptance, not an agent rerun; the earlier Render 503 observation below is historical and no longer an active blocker. Independent Career review and real-device validation remain separate.
+New owner decision: bounded per-tab sessionStorage notes with Copy/export/Clear and visible memory fallback; no account backend or automatic AI sharing. The proposed seven core layouts plus expanded review/reference were checked at 320/390/768/1440 in light/dark (72 states), plus eight focused interactions. App code, progress, Today, database and provider state are untouched. Native Java 21 LTS/build/JUnit validation remains the first 6.1 setup check; only Java 27 and no Maven on PATH are currently observed.
+
+Review the corrected responsive/expanded views before application coding. Their screenshots, transitions and pseudocode are proposals, not finished lessons, checked Java, downloadable projects or real learner/device acceptance. Follow Current execution; report 6.0 and **wait for the owner before starting 6.1**.
+
+[Reference/derived-screen gallery](docs/refinement-plans/phase6-ui/v3/README.md) · [Readiness evidence](docs/content/checks/lld-phase60-output.json) · [Current execution](BUILD_CHECKLIST.md#current-execution).
+
+**Phase 7 live follow-up:** owner confirmed live checks passed; the older Render incident below is historical.
 
 ## Phase 7 complete locally — 26 December 2026
 

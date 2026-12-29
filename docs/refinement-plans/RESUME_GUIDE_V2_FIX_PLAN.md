@@ -15,7 +15,7 @@ Final integration adds optional example → project defense → bullet worksheet
 | Technical | 7.0–7.3 complete locally; final 7.3 frontend revision awaits owner deployment |
 | Content | Self-reviewed against recorded sources; independent Career review pending; fictional examples are not hiring evidence |
 | Learner experience | Browser/visual checks recorded; actual learners, physical devices and screen readers not certified |
-| Publication | Owner reported previous code deployment and successful Notes/Knowledge ingestion (866 unchanged; corpus `3878e5e891c91daf`). Public Career/download samples return 200. Live authenticated acceptance is blocked by Render **503 Service Suspended** |
+| Publication | Owner reported previous code deployment and successful Notes/Knowledge ingestion (866 unchanged; corpus `3878e5e891c91daf`). Public Career/download samples return 200. Owner subsequently confirms live checks passed; the earlier Render **503 Service Suspended** observation is historical |
 
 Do not rerun embeddings for these UI-only changes. Resume stays protected; Behavioral stays public. No account storage, mandatory AI, new scheduling behavior or owner LaTeX integration. Next module is Phase 6 LLD/machine coding (planning authorised), following **8 → 7 → 6 → 5**. Earlier checkpoints below retain historical decisions/results; they do not reopen completed 7.3 work.
 

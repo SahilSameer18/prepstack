@@ -1,4 +1,8 @@
-# Phase 6 UI concepts — superseded, not approved
+# Phase 6 UI reference archive
+
+**Current direction, 29 December:** the owner has now supplied seven V3 references. See the [current reference/correction and responsive review](v3/README.md). The ten old boards below remain superseded; they are not the current UI specification.
+
+## Historical ten-board proposal — superseded
 
 **Owner decision, 28 December 2026:** these initial screens felt confusing. The owner will supply reference pictures. Do not implement, treat as accepted design, regenerate, or publish these screens while completing the written plan.
 

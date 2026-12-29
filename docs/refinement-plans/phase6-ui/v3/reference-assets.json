@@ -1,0 +1,40 @@
+{
+  "status": "owner-supplied desktop visual direction; written corrections override illustrative details",
+  "assets": [
+    {
+      "screen": "01-overview",
+      "file": "01-overview-reference.png",
+      "sha256": "243c247c456105036a7182726016649a1eb04cfcc661d87cdd10063256eaf943"
+    },
+    {
+      "screen": "02-learn",
+      "file": "02-learn-reference.png",
+      "sha256": "1c209bed0855a567f5221dadd058274d7191ef28d3ea529336e12677d18c0a09"
+    },
+    {
+      "screen": "03-lesson",
+      "file": "03-lesson-reference.png",
+      "sha256": "f0abe08a7617bda14356307ac10553a07c4b6303fc2c2fe3a573dd1ed6081cde"
+    },
+    {
+      "screen": "04-design",
+      "file": "04-design-reference.png",
+      "sha256": "55856034998aaad0b0ca607be52772323614ee987c981c9157c0779f2b789eb4"
+    },
+    {
+      "screen": "05-case",
+      "file": "05-case-reference.png",
+      "sha256": "cc04d11b93fa70031cf6405790c5569b2c6685373c36ee9ab7a0825e01897a57"
+    },
+    {
+      "screen": "06-build",
+      "file": "06-build-reference.png",
+      "sha256": "6167667200026f59956f80c8b6ccded777fa6233818dc1dfab5b1fc0ae8dd829"
+    },
+    {
+      "screen": "07-assignment",
+      "file": "07-assignment-reference.png",
+      "sha256": "06d3504ab9c872622de4b21eaeb72cb5477110dab825d3c68513a8c97b0f97a2"
+    }
+  ]
+}

@@ -1,8 +1,11 @@
 # Sources
 
-## Phase 6 planning sources — 28 December 2026
+## Phase 6 sources and readiness — 28–29 December 2026
 
 [LLD/machine-coding evidence and owner-resource reconciliation](source-notes/lld-phase60.md) records opened employer/learning/Java sources, public workflow references and access limits. The supplied cheat sheet is research input, not production-ready code or interview-frequency evidence. No new Java example or exercise has been implemented/tested by this planning task. The original 12/8/10 scope is retained; UI concepts were superseded after owner feedback. Independent content review, learner validation and publication remain separate.
+
+
+**29 December execution:** [V3 reconciliation and baseline](source-notes/lld-phase60.md#phase-60-execution-and-v3-reconciliation--29-december-2026) records source-citation corrections, seven actual reference assets, browser-only note policy and strict evidence-kind/runtime limitations. The responsive prototypes are checked design artifacts, not published content or native Java verification. Owner accepts one subphase at a time; no 6.1 implementation yet.
 
 ## Phase 7.3 acceptance — 26 December 2026
 
