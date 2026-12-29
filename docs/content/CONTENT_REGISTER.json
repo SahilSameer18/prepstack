@@ -111505,12 +111505,12 @@
   "lldCompletion": {
     "phase": "6.4–6.7",
     "date": "2026-12-29",
-    "status": "technically-complete-locally",
+    "status": "owner-approved-for-production",
     "technicalCompletion": "passed",
-    "contentReview": "source-checked and author-self-reviewed",
+    "contentReview": "source-checked, author-self-reviewed and owner-reviewed (owner report)",
     "independentReview": "pending",
     "learnerValidation": "pending",
-    "publication": "included in local production build; owner deployment and live ingestion pending",
+    "publication": "owner-approved for release; deployment and live Knowledge ingestion unconfirmed",
     "implemented": {
       "guides": 12,
       "workedCases": 8,
@@ -111531,6 +111531,12 @@
       "liveIngestion": "not performed"
     },
     "progressMigration": false,
-    "practiceBackend": false
+    "practiceBackend": false,
+    "ownerAcceptance": {
+      "date": "2026-12-29",
+      "scope": "Phase 6.0–6.7; 12 guides, 8 cases, 10 assignments",
+      "review": "Owner reports checking and reading everything",
+      "decision": "Complete end to end; approved for publication"
+    }
   }
 }

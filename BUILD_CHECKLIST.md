@@ -2,9 +2,9 @@
 
 ## Current execution
 
-### Phase 6 — technically complete locally, 29 December 2026
+### Phase 6 — complete and owner-approved for release, 29 December 2026
 
-Owner authorised completion of 6.4–6.7 together, superseding the earlier planning-only/one-batch restriction. [Canonical scope](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#remaining-phase-6-execution-plan--64-through-67) and [actual verification](TESTING.md#phase-64-through-67-lld-completion--29-december-2026) remain the authority; no replacement master plan.
+Owner authorised completion of 6.4–6.7 together and subsequently reports reviewing everything, approves publication and explicitly accepts Phase 6 end to end. Phase 6 is closed; no additional owner approval is required to release its implemented scope. [Canonical scope](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#remaining-phase-6-execution-plan--64-through-67) and [actual verification](TESTING.md#phase-64-through-67-lld-completion--29-december-2026) remain the authority; no replacement master plan.
 
 - [x] **6.4:** complete Logging, Elevator, fixed-window Rate Limiter and BookMyShow; add a separately versioned, tested Parking Lot tariff supplement. Eight cases, original v1 assets unchanged.
 - [x] **6.5:** shared Build reader plus Snake and Ladder, Expense Tracker, Parking Lot, Splitwise and KV/TTL. Keep form/version-specific drafts, explicit reveal and honest help context.
@@ -12,8 +12,8 @@ Owner authorised completion of 6.4–6.7 together, superseding the earlier plann
 - [x] **6.7:** all 12/8/10 routes, optional OOP/roadmap links, static search, public Knowledge allowlist, assets, responsive/keyboard checks, relevant regressions, lint/build/SEO and documentation.
 - [x] Check DSA Knowledge-export freshness without blindly changing its hash. Original DSA export matches; local manifest totals legitimately increase to 984 with the new LLD units. Governance is checked against current and immutable historical evidence separately.
 - [x] Preserve existing content/progress/IDs, navbar/animations, Today and both original v1 downloads. No practice backend, personal account evidence, seed, provider call or automatic planner integration.
-- [ ] Independent human review and real learner/physical-device/other-OS validation. Author self-checks do not substitute for these.
-- [ ] Owner frontend/backend deployment and target/free-tier-checked Knowledge ingestion. Local delta is 118 LLD units; do not assume a live database's state or silently call an embedding provider.
+- [x] Owner content review, end-to-end acceptance and publication approval recorded on 29 December 2026. Independent human review and real learner/physical-device/other-OS validation are separate assurance work, not claimed completed or additional owner-approval gates.
+**Release operations:** the owner handles GitHub → Vercel/Render deployment. Deployment and target/free-tier-checked live Knowledge ingestion are not yet confirmed for this release. Local delta: 118 LLD units. Approval does not imply deployment or authorise an unverified paid provider call.
 
 **Next planned implementation:** Phase 5 SQL, after discussion of its existing plan. Build order remains 8 → 7 → 6 → 5; retired Phases 12/12A/13 remain removed and Phase 14 remains language-independent.
 
