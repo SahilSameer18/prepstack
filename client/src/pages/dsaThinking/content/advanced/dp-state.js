@@ -15,12 +15,20 @@ const subpatterns = [{
     steps: [step(['F(4)', '3'], [4], 'A later call reuses it.'), step(['F(5)', '5'], [5], 'Combine cached earlier states.'), step(['F(6)', '8'], [6], 'Memoization changes repeated work, not the recurrence.')],
     expected: '8',
     code: `static BigInteger memoFibonacci(int n) {
-    if (n < 0) throw new IllegalArgumentException();
-    return fibonacciVisit(n,new BigInteger[n+1]);
+    if (n < 0) {
+        throw new IllegalArgumentException();
+    }
+    return fibonacciVisit(n, new BigInteger[n + 1]);
 }
+
 static BigInteger fibonacciVisit(int n, BigInteger[] memo) {
-    if (n < 2) return BigInteger.valueOf(n);
-    if (memo[n] == null) memo[n] = fibonacciVisit(n-1,memo).add(fibonacciVisit(n-2,memo));
+    if (n < 2) {
+        return BigInteger.valueOf(n);
+    }
+    if (memo[n] == null) {
+        memo[n] = fibonacciVisit(n - 1, memo)
+            .add(fibonacciVisit(n - 2, memo));
+    }
     return memo[n];
 }`
   })
@@ -40,15 +48,26 @@ static BigInteger fibonacciVisit(int n, BigInteger[] memo) {
     steps: [step(['0', '[1,1,1]'], [0, 1, 2], 'Only rightward paths along the top.'), step(['1', '[1,0,1]'], [3, 4, 5], 'The final cell receives only the path from above.')],
     expected: '1',
     code: `static BigInteger gridPaths(int[][] blocked) {
-    if (blocked.length == 0 || blocked[0].length == 0) return BigInteger.ZERO;
-    int rows = blocked.length, columns = blocked[0].length;
-    BigInteger[][] ways = new BigInteger[rows][columns];
-    for (int r = 0; r < rows; r++) for (int c = 0; c < columns; c++) {
-        if (blocked[r][c] == 1) ways[r][c] = BigInteger.ZERO;
-        else if (r == 0 && c == 0) ways[r][c] = BigInteger.ONE;
-        else ways[r][c] = (r == 0 ? BigInteger.ZERO : ways[r-1][c]).add(c == 0 ? BigInteger.ZERO : ways[r][c-1]);
+    if (blocked.length == 0 || blocked[0].length == 0) {
+        return BigInteger.ZERO;
     }
-    return ways[rows-1][columns-1];
+    int rows = blocked.length;
+    int columns = blocked[0].length;
+    BigInteger[][] ways = new BigInteger[rows][columns];
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < columns; c++) {
+            if (blocked[r][c] == 1) {
+                ways[r][c] = BigInteger.ZERO;
+            } else if (r == 0 && c == 0) {
+                ways[r][c] = BigInteger.ONE;
+            } else {
+                BigInteger above = r == 0 ? BigInteger.ZERO : ways[r - 1][c];
+                BigInteger left = c == 0 ? BigInteger.ZERO : ways[r][c - 1];
+                ways[r][c] = above.add(left);
+            }
+        }
+    }
+    return ways[rows - 1][columns - 1];
 }`
   })
 }, {
@@ -67,11 +86,25 @@ static BigInteger fibonacciVisit(int n, BigInteger[] memo) {
     steps: [step(['4 + 1 + 1', '3'], [2, 0], 'A greedy candidate.'), step(['3 + 3', '2'], [1], 'The exact-state recurrence finds a better one.')],
     expected: '2',
     code: `static int minimumCoins(int[] coins, int amount) {
-    if (amount < 0 || amount > 10000) throw new IllegalArgumentException();
-    for (int coin : coins) if (coin <= 0) throw new IllegalArgumentException();
-    int[] best = new int[amount+1]; Arrays.fill(best,amount+1); best[0] = 0;
-    for (int sum = 1; sum <= amount; sum++) for (int coin : coins)
-        if (coin <= sum) best[sum] = Math.min(best[sum],best[sum-coin]+1);
+    if (amount < 0 || amount > 10000) {
+        throw new IllegalArgumentException();
+    }
+    for (int coin : coins) {
+        if (coin <= 0) {
+            throw new IllegalArgumentException();
+        }
+    }
+    int[] best = new int[amount + 1];
+    Arrays.fill(best, amount + 1);
+    best[0] = 0;
+
+    for (int sum = 1; sum <= amount; sum++) {
+        for (int coin : coins) {
+            if (coin <= sum) {
+                best[sum] = Math.min(best[sum], best[sum - coin] + 1);
+            }
+        }
+    }
     return best[amount] > amount ? -1 : best[amount];
 }`
   })

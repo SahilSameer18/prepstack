@@ -63,20 +63,25 @@ const markDone = (items, key, info) => {
   const item = items[at];
   if (item.doneAt) return { error: 'already-done', items };
   if (item.skipped) return { error: 'skipped', items };
-  const next = items.map((it) => ({ ...it }));
-  next[at] = { ...item, doneAt: info.doneAt, completedStudyDay: info.doneDay };
-  const parts = next.filter((it) => baseId(it) === baseId(item));
-  if (parts.some((p) => !p.doneAt || p.unscheduledMinutes)) return { items: next, started: false };
-  if (!isReviewable(item)) return { items: next, started: false };
   let name;
   if (item.type === 'notes') {
     name = 'notes';
     if (info.quizScore !== undefined && !(Number.isInteger(info.quizScore) && info.quizScore >= 0 && info.quizScore <= 5)) return { error: 'bad-quiz-score', items };
-  } else {
+  } else if (item.type === 'dsa') {
     if (!RESULTS.includes(info.result)) return { error: 'result-required', items };
     name = info.result;
   }
-  next[at] = { ...next[at], result: item.type === 'notes' ? null : info.result, quizScore: item.type === 'notes' ? (info.quizScore ?? null) : null, reviewLadder: name, reviewStage: 0, reviewBaseDay: info.doneDay, nextReviewDay: addDays(info.doneDay, LADDERS[name][0]), lastFailedDay: null };
+  const next = items.map((it) => ({ ...it }));
+  next[at] = { ...item, doneAt: info.doneAt, completedStudyDay: info.doneDay };
+  // Keep the outcome of every completed part, even before the whole exercise is done.
+  if (isReviewable(item)) {
+    next[at].result = item.type === 'dsa' ? info.result : null;
+    next[at].quizScore = item.type === 'notes' ? (info.quizScore ?? null) : null;
+  }
+  const parts = next.filter((it) => baseId(it) === baseId(item));
+  if (parts.some((p) => !p.doneAt || p.unscheduledMinutes)) return { items: next, started: false };
+  if (!isReviewable(item)) return { items: next, started: false };
+  next[at] = { ...next[at], reviewLadder: name, reviewStage: 0, reviewBaseDay: info.doneDay, nextReviewDay: addDays(info.doneDay, LADDERS[name][0]), lastFailedDay: null };
   return { items: next, started: true };
 };
 

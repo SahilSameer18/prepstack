@@ -1,5 +1,7 @@
 # Plan: My plan (the goal planner, B5), end to end (version 9, 13 Nov 2026)
 
+**Split outcome correction — 29 December 2026:** `markDone` validates and stores the DSA result or notes quiz score for every completed split part, before deciding whether the full exercise is ready for a review. Undo clears the undone part's evidence and the exercise's ladder; other completed parts retain their outcomes. The final part still selects the existing review ladder; no new outcome aggregation policy, progress migration, date changes or Today controls. Existing stored evidence is not reconstructed. The intentional DBMS indexing clarification raised its derived reading estimate by one minute, adding three minutes to the 12-week acceptance total (8,780); coverage still leaves 45 items out. [Focused checks](../../TESTING.md#reported-regression-fixes--29-december-2026).
+
 **Scope compatibility — 29 December 2026:** standalone simulation phases 12/12A and the Phase 13 JS/TS course are removed from active plans; their proposed adapters no longer block My Plan. Existing planner rehearsal tasks, stored plans, progress and Today are unchanged. Phase 14 language-independent backend activities may integrate only after release with an explicit preview/confirmation. The later eight-pillar/32-topic Phase 14 plan and navbar-only update introduce no planner writes or migrations; no planner scenario test is claimed for that work.
 
 

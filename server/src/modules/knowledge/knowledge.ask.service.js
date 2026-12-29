@@ -59,7 +59,8 @@ async function getCorpusVersion() {
     const meta = await KnowledgeMeta.findOne({ key: 'corpus' }).select('corpusVersion').lean();
     return meta?.corpusVersion || 'v0';
   } catch {
-    return 'v0';
+    // A failed lookup must not reuse answers cached for a genuinely unversioned corpus.
+    throw new AppError(503, 'Knowledge content version is temporarily unavailable. Please try again.');
   }
 }
 

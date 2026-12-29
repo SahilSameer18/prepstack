@@ -149,10 +149,48 @@ describe('the review ladder (decisions 20 to 22)', () => {
     assert.ok(parts.length >= 2);
     const firstPart = adj.markDone(s.items, parts[0].key, { doneAt: 'x', doneDay: '2026-11-16', result: 'alone' });
     assert.equal(firstPart.started, false);
+    assert.equal(firstPart.items.find((item) => item.key === parts[0].key).result, 'alone');
     assert.equal(firstPart.items.some((i) => i.nextReviewDay), false);
     const last = parts.filter((p) => p.link === parts[0].link);
     let items = s.items;
     last.forEach((p, k) => { const r = adj.markDone(items, p.key, { doneAt: 'x', doneDay: '2026-11-17', result: 'alone' }); items = r.items; assert.equal(r.started, k === last.length - 1); });
+  });
+  it('validates and keeps each split part outcome without starting an incomplete exercise review', () => {
+    const s = makeStored({ hoursByWeekday: [1, 1, 1, 1, 1, 0, 0], restDay: null });
+    const part = s.items.find((item) => item.type === 'dsa' && item.part);
+    const original = structuredClone(s.items);
+    for (const result of [undefined, 'maybe']) {
+      const invalid = adj.markDone(s.items, part.key, { doneAt: 'x', doneDay: '2026-11-16', result });
+      assert.equal(invalid.error, 'result-required');
+      assert.strictEqual(invalid.items, s.items);
+    }
+    for (const result of ['alone', 'hints', 'solution']) {
+      const saved = adj.markDone(s.items, part.key, { doneAt: 'x', doneDay: '2026-11-16', result });
+      assert.equal(saved.items.find((item) => item.key === part.key).result, result);
+      assert.equal(saved.started, false);
+    }
+
+    // Notes use quiz evidence, even if an unrelated DSA result was also supplied.
+    const notes = [
+      { ...part, type: 'notes', key: 'note:1', ref: 'notes:os:split', part: { n: 1, of: 2 } },
+      { ...part, type: 'notes', key: 'note:2', ref: 'notes:os:split', part: { n: 2, of: 2 } },
+    ];
+    const invalid = adj.markDone(notes, 'note:1', { doneAt: 'x', doneDay: '2026-11-16', quizScore: 6 });
+    assert.equal(invalid.error, 'bad-quiz-score');
+    assert.strictEqual(invalid.items, notes);
+    const first = adj.markDone(notes, 'note:1', { doneAt: 'x', doneDay: '2026-11-16', quizScore: 2, result: 'alone' });
+    assert.equal(first.started, false);
+    assert.equal(first.items[0].quizScore, 2);
+    assert.equal(first.items[0].result, null);
+    const last = adj.markDone(first.items, 'note:2', { doneAt: 'y', doneDay: '2026-11-17', quizScore: 4 });
+    assert.equal(last.started, true);
+    assert.deepEqual(last.items.map((item) => item.quizScore), [2, 4]);
+    assert.equal(last.items[1].reviewLadder, 'notes');
+    const remainder = adj.markDone([{ ...part, unscheduledMinutes: 10 }], part.key, { doneAt: 'x', doneDay: '2026-11-16', result: 'hints' });
+    assert.equal(remainder.started, false);
+    assert.equal(remainder.items[0].result, 'hints');
+    assert.equal(remainder.items[0].nextReviewDay, part.nextReviewDay);
+    assert.deepEqual(s.items, original);
   });
   it('a passed review moves to the next gap, counted from the first solve, and the item is retired after the last gap', () => {
     let items = tick(stored.items, first.key, '2026-11-16', { result: 'hints' }); // days 3, 14, 45

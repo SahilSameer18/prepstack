@@ -1,7 +1,5 @@
-import { catalog } from './thinkingCatalog';
+import { catalog, guideManifest } from './thinkingCatalog';
 import { assertGuide } from './guideValidation';
-import manifest from './content/linear/manifest.json' with { type: 'json' };
-import advancedManifest from './content/advanced/manifest.json' with { type: 'json' };
 
 // Owner-approved guides load on demand. Their authored versions stay unchanged
 // so existing task IDs, help tracking and indexed source references remain valid.
@@ -42,7 +40,7 @@ const developmentGuides = {
   'string-matching': () => import('./content/advanced/string-matching.js'),
   'range-structures': () => import('./content/advanced/range-structures.js'),
 };
-const taskSources = new Map([...manifest, ...advancedManifest].flatMap((entry) => entry.taskIds.map((id) => [id, entry.patternId])));
+const taskSources = new Map(guideManifest.flatMap((entry) => entry.taskIds.map((id) => [id, entry.patternId])));
 
 export const availablePatternIds = Object.keys(developmentGuides);
 export const hasDevelopmentGuide = (patternId) => Object.hasOwn(developmentGuides, patternId);

@@ -818,7 +818,7 @@
   {
     "id": "dsa-guide-dp-state:memo-complete-state",
     "guideId": "dsa-guide-dp-state",
-    "version": "19c63da91d54cf08682353f936811105ff5d8bdf15956cec567fada38526a75b",
+    "version": "245af1a977318c22b48f236002fd6d35dc9a82a732b80c522257b772cb28ca27",
     "title": "Dynamic programming (DP): state and transitions — Cache a result only under a complete state key",
     "url": "/dsa/thinking/dp-state#subpattern-memo-complete-state",
     "text": "Write the state meaning before dimensions, loops or a copied DP template.\n\nWhen: The same recursive subproblem repeats and its answer depends only on the cached arguments.\n\nHow to think: Define F(n), its bases and dependencies. Use a separate uncomputed marker rather than assuming zero means missing.\n\nWhy: Every result is computed once and reused for later identical states. The recurrence still needs a correctness argument.\n\nFailure: Omitting remaining capacity, position or another relevant choice from the key mixes different subproblems. Memoization does not remove recursive stack depth.\n\nCosts: Fibonacci here uses O(n) states/additions and stack depth. BigInteger addition/storage depend on bit length. Use small n for recursive demonstrations.\n\nExample: Assumption: F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2). Find F(6). Inputs are non-null. Positions start at 0.\n\nF(4) | 3. A later call reuses it.\n\nF(5) | 5. Combine cached earlier states.\n\nF(6) | 8. Memoization changes repeated work, not the recurrence.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html"
@@ -826,7 +826,7 @@
   {
     "id": "dsa-guide-dp-state:grid-dependency-order",
     "guideId": "dsa-guide-dp-state",
-    "version": "19c63da91d54cf08682353f936811105ff5d8bdf15956cec567fada38526a75b",
+    "version": "245af1a977318c22b48f236002fd6d35dc9a82a732b80c522257b772cb28ca27",
     "title": "Dynamic programming (DP): state and transitions — Build states after their dependencies",
     "url": "/dsa/thinking/dp-state#subpattern-grid-dependency-order",
     "text": "Write the state meaning before dimensions, loops or a copied DP template.\n\nWhen: Count paths from top-left to bottom-right with only right/down moves and blocked cells.\n\nHow to think: ways[r][c] means the number of valid paths ending at that cell. Add the top and left states; a blocked cell has zero.\n\nWhy: Every arriving path has exactly one final move, from top or left. Those alternatives are disjoint. Row-major order computes both first.\n\nFailure: An empty or blocked start has no path. Allowing upward/leftward moves changes the dependency graph and may create cycles.\n\nCosts: O(rows × columns) BigInteger additions and state entries; bit costs depend on path counts. Rectangular grid, 0=open, 1=blocked.\n\nExample: Assumption: Grid [[0,0,0],[0,1,0]], right/down moves only. Inputs are non-null. Positions start at 0.\n\n0 | [1,1,1]. Only rightward paths along the top.\n\n1 | [1,0,1]. The final cell receives only the path from above.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html"
@@ -834,7 +834,7 @@
   {
     "id": "dsa-guide-dp-state:minimum-unreachable-state",
     "guideId": "dsa-guide-dp-state",
-    "version": "19c63da91d54cf08682353f936811105ff5d8bdf15956cec567fada38526a75b",
+    "version": "245af1a977318c22b48f236002fd6d35dc9a82a732b80c522257b772cb28ca27",
     "title": "Dynamic programming (DP): state and transitions — Choose base and impossible states for the objective",
     "url": "/dsa/thinking/dp-state#subpattern-minimum-unreachable-state",
     "text": "Write the state meaning before dimensions, loops or a copied DP template.\n\nWhen: Minimize the number of reusable positive coin values needed for an exact small amount.\n\nHow to think: best[s] is the minimum count for exact sum s. Set best[0]=0 and other states to an unreachable sentinel; try a final coin.\n\nWhy: Every nonempty solution ends with one coin, leaving a smaller exact amount. Minimizing over valid final choices covers all solutions.\n\nFailure: Zero initial values for impossible amounts invent free solutions. Greedy largest-first fails for some coin systems. Zero/negative coin values violate progress.\n\nCosts: O(amount × coin count) time and O(amount) space; amount ≤ 10000, positive int coins. Return -1 when impossible; amount zero needs zero coins.\n\nExample: Assumption: Coins [1,3,4], amount 6. Inputs are non-null. Positions start at 0.\n\n4 + 1 + 1 | 3. A greedy candidate.\n\n3 + 3 | 2. The exact-state recurrence finds a better one.\n\nSources: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html https://cp-algorithms.com/dynamic_programming/knapsack.html"

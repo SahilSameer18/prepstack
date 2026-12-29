@@ -257,6 +257,34 @@ describe('Knowledge Phase 3A: Ask PrepStack backend & safety rules', () => {
     assert.equal(llmCalls, 2);
   });
 
+  it('refuses a cached v0 answer when reading the corpus version fails', async (t) => {
+    await KnowledgeMeta.deleteMany({});
+    const input = {
+      userId: user._id,
+      question: 'Explain Coffman conditions',
+      embedFn: async () => unitVec(0),
+      generateFn: async ({ chunks }) => ({
+        answer: chunks[0].text,
+        citations: [{ sectionId: 'os-deadlocks', quote: chunks[0].text }],
+        insufficientContext: false,
+      }),
+    };
+    const first = await askPrepStack(input);
+    assert.equal(first.mode, 'llm');
+    assert.equal(first.cached, false);
+    assert.equal((await askPrepStack(input)).cached, true);
+
+    t.mock.method(KnowledgeMeta, 'findOne', () => ({
+      select: () => ({ lean: async () => { throw new Error('private database connection detail'); } }),
+    }));
+    await assert.rejects(askPrepStack({
+      ...input,
+      embedFn: async () => assert.fail('must not embed after a metadata failure'),
+      generateFn: async () => assert.fail('must not generate after a metadata failure'),
+    }), (error) => error.statusCode === 503 && error.message === 'Knowledge content version is temporarily unavailable. Please try again.');
+    assert.equal(await KnowledgeAskUsage.countDocuments({ user: user._id }), 1);
+  });
+
   it('serves and caches verified source excerpts only, then returns 429 at daily cap', async () => {
     let llmCalls = 0;
     const first = await askPrepStack({

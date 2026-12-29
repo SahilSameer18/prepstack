@@ -249,6 +249,7 @@ describe('Phase 4: Plan Items API', () => {
       assert.equal((await patchItem(acct, parts[0].id, { done: true, result: 'alone' })).status, 200);
       assert.equal(await solved(), false, 'part 1 is not the whole problem');
       const mid = (await getPlan(acct)).body.data.plan.items.filter((i) => i.link === first.link);
+      assert.equal(mid.find((item) => item.id === parts[0].id).result, 'alone');
       assert.ok(mid.slice(1).every((i) => !i.solvedOnSheet && !i.doneAt), 'the other parts are still open');
 
       for (const p of parts.slice(1)) assert.equal((await patchItem(acct, p.id, { done: true, result: 'alone' })).status, 200);
@@ -257,6 +258,9 @@ describe('Phase 4: Plan Items API', () => {
 
       assert.equal((await patchItem(acct, parts[0].id, { done: false })).status, 200);
       assert.equal(await solved(), false, 'unticking one part takes the problem off the sheet again');
+      const savedParts = (await Plan.findOne({ user: acct.id })).items.filter((item) => item.link === first.link);
+      assert.equal(savedParts.find((item) => String(item._id) === parts[0].id).result, null);
+      assert.ok(savedParts.filter((item) => String(item._id) !== parts[0].id).every((item) => item.doneAt && item.result === 'alone'), 'other completed parts retain their results');
       assert.ok(!(await Plan.findOne({ user: acct.id })).items.some((i) => i.link === first.link && i.nextReviewDay), 'and the ladder is cleared');
     });
   });

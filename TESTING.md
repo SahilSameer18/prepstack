@@ -1,3 +1,22 @@
+## Reported regression fixes — 29 December 2026
+
+**Reproduced before editing:** roadmap source-hash failure and 8,780 versus 8,777 generator assertion. `4e10eca` intentionally fixed sheet-topic URLs; its DBMS indexing clarification changed 2,715 → 2,801 counted words, hence 14 → 15 reading minutes. Replaying with only the prior estimate restores exactly 8,777; current coverage is 8,780 with the same 45 left-out items. The Phase 8.0 historical baseline is unchanged; the test pins the reviewed topic-link and split-result changes explicitly.
+
+**Behavior corrected:** split DSA results and notes quiz scores are validated/saved even before the exercise is complete. Incomplete/unscheduled parts do not start a review. Undoing one part preserves other completed parts' evidence and resets the shared review. Ask returns a safe 503 on corpus-version lookup failure, rather than interpreting an operational failure as an absent `v0` record. A genuine missing metadata record retains existing `v0` behavior.
+
+**Executed checks:**
+
+- `cd server; node --test test/plan-generator.test.js test/plan-adjust.test.js test/plan-learning.test.js` — **103 passed**.
+- `cd server; node --test --test-force-exit test/knowledge-phase3.test.js test/plan-items.test.js` — **34 passed**, using local in-memory MongoDB and provider stubs. Includes invalid/partial outcomes, retained notes scores, no input mutation, unscheduled remainder, API undo/sheet sync and a primed `v0` cache followed by a metadata failure (503; no extra embeddings/generation/quota use).
+- `cd client; node node_modules/vitest/vitest.mjs run --configLoader runner src/pages/roadmaps/roadmapPreview.test.js src/pages/roadmaps/roadmapLinks.test.js src/pages/dsaThinking/thinking.test.js` — **47 passed**, including all 59 roadmap sheet targets, guide/task lookup and practice-set coverage.
+- `node docs/content/checks/dsa-advanced-check.cjs` — **20 guides / 66 displayed Java results / 34,311 reference assertions passed**. Three DP snippets now use clear blocks, separate statements and named intermediate values. Evidence fingerprints refreshed. Compiler: installed Java 27 with `--release 21`, not native Java 21 verification for this batch.
+- Local DSA Knowledge export, Knowledge manifest and SEO content rebuilt. All **125 exported guide units** retain identical IDs/text excluding version metadata; **866 manifest chunk IDs** remain unchanged. No new embedding is needed for the formatting-only change.
+- Full client `npm run lint` passed; changed-file lint passed again after the manifest fix. Default `npm run build` was blocked by this sandbox's esbuild config-loader parent-directory access. Equivalent production steps passed with `node node_modules/vite/bin/vite.js build --configLoader runner`, `node scripts/prerender.mjs`, `node scripts/seo-check.mjs`: **263 pages / 145 indexable / zero SEO warnings**.
+
+**Build warning diagnosis:** both JSON warnings reproduced even though authored `with { type: 'json' }` declarations matched. Installed Vite 7.3.7's build import-analysis transform strips attributes in the lazy-loader module. Moving manifests into the existing static `thinkingCatalog.js` and sharing them with guide/task/practice lookup removes both warnings; final build log confirms neither remains. Existing bundle-size advisory remains (main/react-pdf chunks); no dependency or global build-target change.
+
+**Limits:** focused suites, not every server/client test or a browser/mobile visual rerun. Java formatting and existing reference assertions do not establish learner comprehension. No live deployment, data migration, account data edits, Atlas, paid API, seed or embedding call. Previously missing split outcomes cannot be recovered automatically. Phase 6.2/6.3 research is saved separately and remains paused during this correction.
+
 ## Phase 6.0 V3 readiness — 29 December 2026
 
 ## Phase 14 syllabus and navbar alignment — 29 December 2026

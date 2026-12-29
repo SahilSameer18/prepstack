@@ -1,7 +1,6 @@
-import linear from './content/linear/manifest.json' with { type: 'json' };
-import advanced from './content/advanced/manifest.json' with { type: 'json' };
+import { guideManifest } from './thinkingCatalog';
 
-const families = [...linear, ...advanced];
+const families = guideManifest;
 const core = families.filter(entry => entry.patternId !== 'range-structures');
 
 // Fixed neutral IDs keep mixed practice deterministic and inspectable. Neither

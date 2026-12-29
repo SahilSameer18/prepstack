@@ -328,7 +328,8 @@ describe('acceptance example: big-tech SDE interview, Monday to Friday 3 hours, 
   // The last Saturday's mock block is gone from each of the three plans (9, 5 and 3 became 8, 4 and 2): the last days hold only CS notes now, and a mock needs unsolved core problems after it.
   // Phases 3.1–3.4 add DBMS, OS, Networking and Java OOP depth: the real syllabus is now 12,488 minutes after the applied-depth follow-up.
   // Refresh these content-dependent examples; retain capacity, fairness and no-loss assertions below.
-  for (const [weeks, mocks, behavioral, planned, leftOut] of [[12, 8, 12, 8777, 45], [8, 4, 12, 6061, 86], [6, 2, 12, 4559, 111]]) {
+  // 4e10eca: indexing clarification raised DBMS read time 14 → 15 min (3 × reading + 5).
+  for (const [weeks, mocks, behavioral, planned, leftOut] of [[12, 8, 12, 8780, 45], [8, 4, 12, 6061, 86], [6, 2, 12, 4559, 111]]) {
     it(`${weeks} weeks: fair share, no day above 85 percent, ${mocks} mock blocks, ${behavioral} behavioral questions, nothing silently lost`, () => {
       const plan = generatePlan({ ...input, weeks }, data);
       const c = plan.coverage;

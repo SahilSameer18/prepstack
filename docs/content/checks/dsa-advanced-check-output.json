@@ -32,7 +32,7 @@
       "docs/content/checks/dsa-advanced-check.cjs",
       "docs/content/checks/dsa-advanced-reference.java"
     ],
-    "sha256": "82124775ea6df74c227366d87b9130ec20f193101796cde9c326c9fb90f70b5e"
+    "sha256": "8a3e4375b279092cf7bf86cc93a8634079e49d590aec0febb7c9bb84bcf8ace3"
   },
   "compiler": "javac 27",
   "target": "Java 21 release target on installed JVM, not a native Java 21 runtime",
@@ -251,7 +251,7 @@
     {
       "id": "dsa-guide-dp-state",
       "version": "development-dsa-dp-state-v1",
-      "sha256": "19c63da91d54cf08682353f936811105ff5d8bdf15956cec567fada38526a75b",
+      "sha256": "245af1a977318c22b48f236002fd6d35dc9a82a732b80c522257b772cb28ca27",
       "subpatterns": [
         "memo-complete-state",
         "grid-dependency-order",

@@ -602,7 +602,8 @@ const updateItem = async (req, res, next) => {
           item.quizScore = null;
           clearLadder(item);
           if (wasFull) { // the whole problem was done: it is not any more, and its review ladder (kept on one part) goes
-            for (const p of partsOf(doc, item)) { p.result = null; p.quizScore = null; clearLadder(p); }
+            // Other completed parts keep their own outcomes; only the shared review is reset.
+            for (const p of partsOf(doc, item)) clearLadder(p);
             if (item.type === 'dsa' && item.link) {
               dsaSync = { sheet: item.sheet || doc.sheetSlug, link: item.link, isDone: false };
               doc.solvedLinks = doc.solvedLinks.filter((link) => problemIdentity(link) !== problemIdentity(item.link));

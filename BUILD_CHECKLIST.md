@@ -2,6 +2,14 @@
 
 ## Current execution
 
+### Reported regression fixes — 29 December 2026
+
+- [x] Reproduce both red tests; trace `4e10eca` topic-link change and the DBMS indexing reading estimate (14 → 15 minutes). Preserve the historical roadmap baseline and pin reviewed source changes explicitly; update only the affected 12-week total (8,777 → 8,780, same 45 items left out).
+- [x] Save/validate each split part's activity-specific result before the completion guard. Keep other completed parts' evidence on undo; start reviews only after every part and remainder is complete.
+- [x] Return an operational 503 when Ask cannot read the corpus version; prove a cached `v0` answer is not served and no extra provider/quota work occurs.
+- [x] Remove both reproduced Vite JSON-attribute warnings through shared static catalogue metadata. Format three DP Java snippets and rerun their existing compiler/reference checks.
+- [x] Run focused regressions and final lint/build/prerender/SEO; refresh local exports and [verification record](TESTING.md#reported-regression-fixes--29-december-2026). No full unrelated suites, deployment, paid APIs, Atlas or embeddings. Phase 6.2/6.3 research/planning remains paused, not implemented.
+
 ### Phase 14 plan and navbar alignment — 29 December 2026
 
 Owner approved the [eight-pillar/32-topic backend plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14) with the review corrections, then explicitly authorised matching navbar changes. This does not authorise course implementation or restart Phase 6.2.
