@@ -1,0 +1,218 @@
+{
+  "scope": "Isolated UI proposal, no app or backend tests",
+  "screenshots": [
+    "01-desktop-overview",
+    "02-desktop-curriculum",
+    "03-desktop-lesson",
+    "03b-desktop-full-lesson",
+    "04-desktop-request-diagram",
+    "04b-desktop-unprotected-retry",
+    "05-desktop-external-boundary",
+    "06-desktop-recovery",
+    "07-desktop-practice",
+    "08-desktop-self-review",
+    "09-desktop-sources",
+    "10-desktop-dark-reader",
+    "11-mobile-overview",
+    "12-mobile-curriculum",
+    "13-mobile-reader",
+    "14-mobile-request-diagram",
+    "15-mobile-external-boundary",
+    "16-mobile-practice",
+    "17-mobile-self-review",
+    "18-mobile-sources"
+  ],
+  "layouts": [
+    {
+      "width": 1440,
+      "view": "overview",
+      "page": 1440,
+      "viewport": 1440
+    },
+    {
+      "width": 1440,
+      "view": "curriculum",
+      "page": 1440,
+      "viewport": 1440
+    },
+    {
+      "width": 1440,
+      "view": "lesson",
+      "page": 1440,
+      "viewport": 1440
+    },
+    {
+      "width": 1440,
+      "view": "practice",
+      "page": 1440,
+      "viewport": 1440
+    },
+    {
+      "width": 1440,
+      "view": "sources",
+      "page": 1440,
+      "viewport": 1440
+    },
+    {
+      "width": 1024,
+      "view": "overview",
+      "page": 1024,
+      "viewport": 1024
+    },
+    {
+      "width": 1024,
+      "view": "curriculum",
+      "page": 1024,
+      "viewport": 1024
+    },
+    {
+      "width": 1024,
+      "view": "lesson",
+      "page": 1024,
+      "viewport": 1024
+    },
+    {
+      "width": 1024,
+      "view": "practice",
+      "page": 1024,
+      "viewport": 1024
+    },
+    {
+      "width": 1024,
+      "view": "sources",
+      "page": 1024,
+      "viewport": 1024
+    },
+    {
+      "width": 768,
+      "view": "overview",
+      "page": 768,
+      "viewport": 768
+    },
+    {
+      "width": 768,
+      "view": "curriculum",
+      "page": 768,
+      "viewport": 768
+    },
+    {
+      "width": 768,
+      "view": "lesson",
+      "page": 768,
+      "viewport": 768
+    },
+    {
+      "width": 768,
+      "view": "practice",
+      "page": 768,
+      "viewport": 768
+    },
+    {
+      "width": 768,
+      "view": "sources",
+      "page": 768,
+      "viewport": 768
+    },
+    {
+      "width": 390,
+      "view": "overview",
+      "page": 390,
+      "viewport": 390
+    },
+    {
+      "width": 390,
+      "view": "curriculum",
+      "page": 390,
+      "viewport": 390
+    },
+    {
+      "width": 390,
+      "view": "lesson",
+      "page": 390,
+      "viewport": 390
+    },
+    {
+      "width": 390,
+      "view": "practice",
+      "page": 390,
+      "viewport": 390
+    },
+    {
+      "width": 390,
+      "view": "sources",
+      "page": 390,
+      "viewport": 390
+    },
+    {
+      "width": 320,
+      "view": "overview",
+      "page": 320,
+      "viewport": 320
+    },
+    {
+      "width": 320,
+      "view": "curriculum",
+      "page": 320,
+      "viewport": 320
+    },
+    {
+      "width": 320,
+      "view": "lesson",
+      "page": 320,
+      "viewport": 320
+    },
+    {
+      "width": 320,
+      "view": "practice",
+      "page": 320,
+      "viewport": 320
+    },
+    {
+      "width": 320,
+      "view": "sources",
+      "page": 320,
+      "viewport": 320
+    }
+  ],
+  "measurements": {
+    "fonts": {
+      "geist": true,
+      "mono": true
+    },
+    "stateText": "13px",
+    "navigation": [
+      {
+        "label": "Overview",
+        "right": 137
+      },
+      {
+        "label": "Curriculum",
+        "right": 253
+      },
+      {
+        "label": "Lesson",
+        "right": 370
+      }
+    ]
+  },
+  "pageErrors": [],
+  "checks": [
+    "Three visible top-level destinations",
+    "Protected/unprotected retry model",
+    "Per-actor state and knowledge",
+    "Prediction feedback",
+    "Explanation rubric; no automatic grading",
+    "Memory-only drafts clear on reload",
+    "Source links and lesson deep links",
+    "Keyboard theme activation",
+    "25 responsive screen combinations"
+  ],
+  "additionalChecks": {
+    "outline": "Cross a system boundary",
+    "mobile": {
+      "firstDiagramY": 750,
+      "title": "The order exists. The reply never arrived."
+    },
+    "galleryBoards": 2
+  }
+}
