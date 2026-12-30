@@ -1,0 +1,180 @@
+{
+  "slug": "concurrency",
+  "title": "Keep useful work moving without losing correctness",
+  "deck": "Waiting, running and being allowed to run are different states, and async syntax does not remove resource limits.",
+  "goal": "Explain concurrency versus parallel execution, bound work and protect shared invariants across realistic interleavings.",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/request-context",
+      "label": "Request lifetime and context"
+    },
+    {
+      "to": "/backend/lessons/service-structure",
+      "label": "Business invariants"
+    }
+  ],
+  "sources": [
+    {
+      "id": "loop",
+      "title": "Node — Don't block the event loop or worker pool",
+      "kind": "Official documentation",
+      "url": "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop",
+      "scope": "Fresh cached primary reading: event loop, worker pool, partition/offload, JSON work and bounded callbacks. Runtime-specific, not all-language behavior."
+    },
+    {
+      "id": "workers",
+      "title": "Node 24 — Worker threads",
+      "kind": "Official documentation",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/worker_threads.html",
+      "scope": "Fresh cached reading: CPU-intensive work, built-in asynchronous I/O, worker pools and explicit shared/transferred memory."
+    },
+    {
+      "id": "context",
+      "title": "Go — context package",
+      "kind": "Official documentation",
+      "url": "https://pkg.go.dev/context",
+      "scope": "Fresh cached reading: cancellation propagation and concurrent context use; no general goroutine/thread-count claim."
+    },
+    {
+      "id": "memory",
+      "title": "The Go Memory Model",
+      "kind": "Language memory model",
+      "url": "https://go.dev/ref/mem",
+      "scope": "Earlier actual primary reading in batch 5: synchronization and ownership. Fresh reopen not performed here; lock examples remain conceptual."
+    }
+  ],
+  "sections": [
+    {
+      "id": "waiting-running",
+      "title": "Many tasks in progress need not run together",
+      "paragraphs": [
+        "Concurrency means dealing with overlapping operations in progress. Parallelism means work executes at the same time on available execution resources. An operation waiting for a network reply is still in progress and may retain memory, a socket or a database connection. Ready means eligible to run; it does not mean currently executing. These distinctions help locate a bottleneck rather than blaming the programming language.",
+        "A workload is I/O-bound when waiting for input/output mainly limits progress under the measured conditions; CPU-bound means computation mainly limits it. One database request includes local parsing, a wait and remote database work. Large JSON parsing is CPU work too. Neither category is a permanent property of an endpoint, and illustrative wait percentages are not measurements of every server's wasted capacity."
+      ],
+      "sourceIds": [
+        "loop",
+        "workers"
+      ]
+    },
+    {
+      "id": "state-machine",
+      "title": "Walk two requests through one execution lane",
+      "paragraphs": [
+        "Assume request A computes its accepted query, sends an asynchronous storage read and waits. The execution lane can handle B while A waits. When A's result arrives, A becomes ready; it resumes when scheduled and builds its response. Suspension preserves the state needed to continue, such as local variables and the next step. It does not finish the request or release every held resource.",
+        "A state-machine drawing is a useful model for async/await, not a claim that every compiler emits identical code. An async function containing a long synchronous loop can still block its execution lane. In Node, the event loop executes JavaScript callbacks and a worker pool supports selected operations. Worker threads are another API useful for CPU-intensive JavaScript; ordinary asynchronous I/O does not automatically benefit from putting each request in a new worker."
+      ],
+      "diagram": {
+        "title": "Waiting is an opportunity, not completion",
+        "stages": [
+          {
+            "title": "A running",
+            "detail": "A validates input and starts its context-aware storage read.",
+            "state": "A running; B ready"
+          },
+          {
+            "title": "A waiting",
+            "detail": "A saves continuation state; the execution lane is available.",
+            "state": "A waiting; B running"
+          },
+          {
+            "title": "A ready",
+            "detail": "Storage result arrives; A is eligible but may wait for the current callback.",
+            "state": "A ready; B running"
+          },
+          {
+            "title": "A resumes",
+            "detail": "A checks result/cancellation and serializes bounded output.",
+            "state": "A running"
+          },
+          {
+            "title": "Cleanup",
+            "detail": "Success, failure and cancellation all release owned resources.",
+            "state": "finished or cancelled"
+          }
+        ],
+        "kind": "timeline"
+      },
+      "sourceIds": [
+        "loop",
+        "workers",
+        "context"
+      ]
+    },
+    {
+      "id": "stale-check-race",
+      "title": "One execution lane can still have a race",
+      "paragraphs": [
+        "Assume one local reservation slot is free. A reads free and waits before saving. B reads the same free state and also waits. A resumes and confirms the slot; B resumes and confirms it too. Two requests received confirmation for one slot. The issue is a stale check across suspension, even without simultaneous instructions. Call this a logical race; do not confuse every such failure with a language-level data race.",
+        "Protect the entire check-and-change invariant at its authoritative boundary. An in-process mutex, a lock permitting one owner at a time, can work for genuinely process-local state only when every access follows it. A single state-owning task receiving messages can also work if no alternate shared mutation escapes. Multiple app processes require coordination at shared authoritative state, such as an appropriate atomic database operation. A lock around only the final assignment does not repair an earlier stale check."
+      ],
+      "prediction": {
+        "question": "Two handlers never execute JavaScript simultaneously. Can both still reserve the same last slot?",
+        "choices": [
+          {
+            "text": "No; a single execution lane prevents every race.",
+            "feedback": "An await can separate checking from changing. Another handler can pass the same stale check in between.",
+            "correct": false
+          },
+          {
+            "text": "Yes; the full invariant needs protection across interleaving.",
+            "feedback": "Correct. Show the check-wait-check-resume schedule and protect the authoritative decision.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "loop",
+        "memory"
+      ]
+    },
+    {
+      "id": "bounded-work",
+      "title": "Bound tasks, queues and cleanup",
+      "paragraphs": [
+        "Starting every independent call at once can exhaust memory, sockets, provider limits or the database pool. Use an explicit active-work limit and bounded waiting policy. Cheap suspended tasks still retain state. When one branch of a fan-out fails, decide which siblings should stop, how to await their cleanup and whether any completed effects remain. Cancellation is cooperative and requires observed signals.",
+        "More threads or workers can add coordination and memory costs instead of useful speed. Partition long work into bounded turns when appropriate, or offload suitable CPU work to a bounded pool; measure the chosen runtime. Avoid locks held across slow external calls without a justified design. Consistent lock ordering helps avoid deadlock, where each owner waits on another; repeated retries can also fail to make progress. Check throughput, latency distribution, errors and resource use rather than naming one approach universally fastest."
+      ],
+      "sourceIds": [
+        "loop",
+        "workers",
+        "context",
+        "memory"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "A handler maps every supplied ID to a simultaneous remote request, then waits for all results. A large input overwhelms the connection pool.",
+    "known": "Input size is externally controlled. Each task may wait while retaining state.",
+    "unknown": "The safe shared capacity, queue limit and whether the remote client observes cancellation.",
+    "question": "Define a bounded execution policy and failure cleanup.",
+    "reasoning": "Limit input and active fan-out, bound queued work and assign a deadline. Reuse capacity rather than creating unlimited workers. On failure, cancel work that should stop, await owned cleanup and release capacity exactly once. Preserve completed effects rather than assuming cancellation reversed them.",
+    "checks": [
+      "Active work never exceeds the configured limit.",
+      "Queued work is bounded and excess admission has a deliberate result.",
+      "Controlled last-slot interleaving cannot double-confirm.",
+      "Failure/cancellation releases every permit and connection."
+    ],
+    "mistakes": [
+      {
+        "title": "Async means parallel",
+        "text": "Find actual waits and CPU execution before selecting a concurrency mechanism."
+      }
+    ],
+    "changed": {
+      "question": "The same reservation service now runs in two processes. Is a local mutex enough?",
+      "answer": "No. Each process has its own lock. Protect the shared invariant in the shared authoritative system and verify competing processes, while retaining local resource bounds."
+    },
+    "followups": [
+      "What memory survives a wait?",
+      "Which CPU work blocks unrelated requests in this runtime?"
+    ]
+  },
+  "verification": [
+    "Barrier-controlled stale-check race",
+    "Bounded admission/queue/fan-out occupancy",
+    "Real runtime CPU-blocking versus I/O-wait observation",
+    "Cleanup after sibling failure and cancellation",
+    "Cross-process invariant enforcement"
+  ],
+  "version": "1.0.0"
+}

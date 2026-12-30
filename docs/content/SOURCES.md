@@ -1,5 +1,9 @@
 # Sources
 
+## Backend Phase 14.2 and 14.3 — 30 December 2026
+
+Twenty original lesson records under `client/src/data/backend/lessons/` bind each section to named primary sources. The existing idempotency lesson is extended, not duplicated. [Request/contract research](source-notes/backend-phase142-research.md), [data/reliability research](source-notes/backend-phase143-research.md), [36-page retrieval provenance](checks/backend-primary-sources-output.json) and [scoped execution/coverage](checks/backend-phase142143-output.json) complement the six historical transcript reviews below. References include pinned HTTP/JSON/error RFCs, OpenAPI 3.1.1, Node 24, PostgreSQL 18, first-party pooling/AWS/Redis/S3 and OWASP material. Relevant passages were read; retrieval alone does not verify every claim. Local Node/HTTP/SQL checks are distinguished from synthetic provider workflows. Human review, learner validation, publication and live Knowledge ingestion are not inferred.
+
 ## Backend Engineering Phase 14.1 — 30 December 2026
 
 [Original lesson/source bindings](source-notes/backend-phase141.md) record targeted reopening of RFC 9110 §9.2.2, AWS Builders’ Library safe idempotent APIs, PostgreSQL 18 constraints and Stripe’s version-specific idempotency contract. The public lesson, trace and local reference are original teaching with invented fixture identities. [Verification and limits](checks/backend-phase141-output.json) separate synthetic workflow execution, PostgreSQL verification (subsequently owner-confirmed correct; no logs supplied or agent rerun), UI checks and human/learner/release status. No raw transcript is published or embedded, and no live provider/Atlas operation occurred.

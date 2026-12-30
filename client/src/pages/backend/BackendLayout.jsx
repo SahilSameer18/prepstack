@@ -1,9 +1,10 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { IDEMPOTENCY_PATH } from "../../data/backend/lesson";
+import { firstBackendTopicPath } from "../../data/backend/catalog";
 import "./backend.css";
 
 export default function BackendLayout() {
   const { pathname } = useLocation();
+  const topicPath = pathname.match(/^\/backend\/lessons\/[^/]+/)?.[0] || firstBackendTopicPath();
   return (
     <div className="backend-module">
       <header className="be-module-nav">
@@ -16,8 +17,8 @@ export default function BackendLayout() {
           </NavLink>
           <NavLink to="/backend/curriculum">Curriculum</NavLink>
           <NavLink
-            to={IDEMPOTENCY_PATH}
-            className={pathname.startsWith(IDEMPOTENCY_PATH) ? "active" : ""}
+            to={topicPath}
+            className={pathname.startsWith("/backend/lessons/") ? "active" : ""}
           >
             Lesson
           </NavLink>

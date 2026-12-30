@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
 import catalog from "../../data/backend/catalog.json" with { type: "json" };
-import { IDEMPOTENCY_PATH } from "../../data/backend/lesson";
+import { availableBackendTopics, firstBackendTopicPath, backendTopicPath } from "../../data/backend/catalog";
 
 export default function BackendCurriculum() {
   const [query, setQuery] = useState("");
@@ -44,14 +44,13 @@ export default function BackendCurriculum() {
             Follow the groups in order as the course grows. Already know the
             foundations? Choose a situation you cannot yet explain.
           </p>
-          <Link className="be-button" to={IDEMPOTENCY_PATH}>
+          <Link className="be-button" to={firstBackendTopicPath()}>
             Open the available lesson <ArrowRight />
           </Link>
           <p className="be-caption">
             8 groups · 34 topics in the outline.
             <br />
-            Idempotency is the first complete lesson. Other topics are being
-            prepared.
+            {availableBackendTopics.length} lessons are available. Other topics remain outlines.
           </p>
         </aside>
         <div>
@@ -94,7 +93,7 @@ export default function BackendCurriculum() {
                   <Link
                     className="be-topic-row be-topic-available"
                     key={topic.id}
-                    to={IDEMPOTENCY_PATH}
+                    to={backendTopicPath(topic.slug)}
                   >
                     <div>
                       <h3>{topic.title}</h3>

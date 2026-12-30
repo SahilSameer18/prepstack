@@ -1,0 +1,145 @@
+{
+  "slug": "timeouts-and-retries",
+  "title": "Spend one deadline across all attempts",
+  "deck": "A timeout bounds waiting. It does not tell you whether the other system finished.",
+  "goal": "Choose a single retry owner, respect an overall time budget and recover uncertain effects safely.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/transactions",
+      "label": "Local commit and remote outcomes"
+    },
+    {
+      "to": "/backend/lessons/idempotency",
+      "label": "One identity for repeated intent"
+    }
+  ],
+  "sources": [
+    {
+      "id": "retries",
+      "title": "AWS: Timeouts, retries and backoff with jitter",
+      "kind": "first-party engineering reference",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "scope": "Connection/request timeouts, multiplicative retries, backoff, jitter, retry budgets and uncertain side effects."
+    }
+  ],
+  "sections": [
+    {
+      "id": "boundary",
+      "title": "Name what the timer includes",
+      "paragraphs": [
+        "A report request waits on a dependency. Without a finite timeout it can keep memory, a connection or another scarce resource for an unreasonable time. A timeout says how long this caller is prepared to wait. It does not prove the dependency stopped or that a side effect was absent. Cancellation can reduce wasted work when supported, but is not a remote rollback promise.",
+        "A connection timeout covers establishing a connection; a request timeout covers the client's documented request interval. Verify whether DNS, connection setup, TLS, pool wait and response-body reading are included. A timer around a socket read may restart on each read and leave the whole operation effectively unbounded. Prefer a well-tested client's controls and pin their behavior in the reference. Choose values using measured downstream latency and a chosen false-timeout tolerance, with network and cold-connection costs included."
+      ],
+      "sourceIds": [
+        "retries"
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "Subtract elapsed time before trying again",
+      "paragraphs": [
+        "An overall deadline is the latest useful completion time for the entire action. Each attempt and each delay must fit inside the remaining budget. Original example, assumptions: an action has 1,000 ms; validation and local work use 100 ms; reserve 100 ms for responding. That leaves 1,000 − 100 − 100 = 800 ms for dependency attempts and delays. A 300 ms failed attempt, a 100 ms delay and a second 300 ms attempt use 700 ms. Another full 300 ms attempt cannot fit in the remaining 100 ms.",
+        "These are invented teaching inputs, not recommended production values. Use a monotonic elapsed-time clock for the local budget so a wall-clock adjustment does not extend it. Before sleeping or starting an attempt, recompute remaining time. A useful implementation may choose a shorter final attempt or stop; it must not silently grant each retry a fresh 1,000 ms. Propagate cancellation and remaining budgets where the downstream protocol supports them."
+      ],
+      "diagram": {
+        "title": "One budget, two attempts",
+        "stages": [
+          {
+            "title": "Budget starts",
+            "detail": "1,000 ms total minus 100 ms initial work and 100 ms response reserve leaves 800 ms.",
+            "state": "active"
+          },
+          {
+            "title": "Retry consumes time",
+            "detail": "First attempt 300 ms plus delay 100 ms plus second attempt 300 ms consumes 700 of the 800 ms.",
+            "state": "warning"
+          },
+          {
+            "title": "Stop or shorten",
+            "detail": "Only 100 ms remains. A new 300 ms attempt would violate the original deadline.",
+            "state": "success"
+          }
+        ],
+        "kind": "timeline"
+      },
+      "sourceIds": [
+        "retries"
+      ]
+    },
+    {
+      "id": "owner",
+      "title": "Retries multiply when every layer owns them",
+      "paragraphs": [
+        "An SDK, service and caller may all retry the same action. Original example, assumption: three layers allow three total attempts each. In the worst failure path the dependency receives 3 × 3 × 3 = 27 attempts for one original action. 'Three retries' is ambiguous: state whether the initial attempt is included. Counting four total attempts at each layer would instead give 4 × 4 × 4 = 64.",
+        "Choose one retry owner for a dependency operation and inspect hidden SDK defaults. Retry only failures the actual contract marks as potentially recoverable, and only while the action remains useful. Validation or permission rejection usually needs corrected input or access rather than the same request repeated. A server error is not a universal retry instruction either: permanent faults and overloaded services may only become busier. Circuit breakers can temporarily stop calls after a failure threshold, but add open/recovery states that need tests; they are not a substitute for finite attempts."
+      ],
+      "prediction": {
+        "question": "The payment reply timed out. Is a new action ID a safe retry?",
+        "choices": [
+          {
+            "text": "Yes, timeout proves no charge happened",
+            "feedback": "The provider may have completed and only the reply was lost. A new identity can create another effect.",
+            "correct": false
+          },
+          {
+            "text": "Keep the original identity and reconcile its result",
+            "feedback": "Correct. The idempotency contract and authoritative status decide whether to repeat, wait or return the existing result.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "retries"
+      ]
+    },
+    {
+      "id": "spread",
+      "title": "Back off, add jitter and cap the load",
+      "paragraphs": [
+        "Backoff increases the delay between attempts. A cap prevents delay growth from becoming impractical, but a capped delay alone can make every client retry at the same rhythm. Jitter adds a bounded random spread so recovering clients do not all arrive together. Record the selected delay and remaining budget, and use a seeded random source in deterministic tests. Jitter does not create capacity or make an unsafe operation safe.",
+        "A retry budget limits repeat work in addition to the per-request attempt limit. A token bucket can permit a controlled burst of retries and a bounded ongoing rate. Stop when retries no longer improve useful completion or when the dependency is saturated. If a response supplies a documented retry delay, account for that delay within the same overall deadline rather than sleeping indefinitely.",
+        "Recovery needs honest states. A caller can know that it stopped waiting without knowing the action's final result. Return a stable status reference when the contract supports later lookup. Keep original intent, authorization scope and action identity unchanged across safe retries; changing the payload is a new decision, not an invisible recovery step."
+      ],
+      "sourceIds": [
+        "retries"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "A checkout service times out under load. Its HTTP client, service wrapper and gateway each permit three total attempts.",
+    "known": "Assume a 1,000 ms overall budget and a payment action with a stable identity.",
+    "unknown": "Timer coverage, SDK defaults, actual provider outcome and useful capacity during recovery.",
+    "question": "Bound the worst repeat load and explain what should happen after an uncertain payment timeout.",
+    "reasoning": "Three retrying layers can make 27 downstream attempts. Choose one owner, enforce elapsed-time and attempt budgets, add bounded jitter and reconcile payment with the original identity. Separately observe success, timeout, repeat load and saturation; shorter successful latency alone is not recovery evidence.",
+    "checks": [
+      "Advance a fake clock through attempts and sleeps without exceeding the deadline.",
+      "Reject a retry whose selected delay cannot fit.",
+      "Simulate a completed effect with a lost reply and preserve the action identity."
+    ],
+    "mistakes": [
+      {
+        "title": "Infinite retries with exponential backoff",
+        "text": "A delay cap still permits unbounded lifetime and ongoing load."
+      },
+      {
+        "title": "Cancel means undone",
+        "text": "The remote service may already have committed its effect."
+      }
+    ],
+    "changed": {
+      "question": "What if the operation is a read with no side effects?",
+      "answer": "Duplicate-effect risk is lower, but retries still consume capacity and may return a newer version. Keep the deadline, attempt cap, cancellation and load budget. Decide whether a partial result or stale permitted value is useful rather than retrying automatically."
+    },
+    "followups": [
+      "Why do connection setup costs matter after deployment?",
+      "Which observations distinguish a timeout from a confirmed rejection?"
+    ]
+  },
+  "verification": [
+    "Proposed fake-clock-overall-deadline",
+    "Proposed retry-layer-amplification",
+    "Proposed deterministic-jitter-bounds",
+    "Proposed lost-reply-same-action-reconciliation"
+  ]
+}

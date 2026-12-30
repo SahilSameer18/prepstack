@@ -110,12 +110,8 @@ const BackendOverview = lazy(() => import("./pages/backend/BackendOverview"));
 const BackendCurriculum = lazy(
   () => import("./pages/backend/BackendCurriculum"),
 );
-const BackendLessonLayout = lazy(() =>
-  import("./pages/backend/BackendLesson").then((module) => ({
-    default: module.BackendLessonLayout,
-  })),
-);
-const BackendLesson = lazy(() => import("./pages/backend/BackendLesson"));
+const BackendLessonLayout = lazy(() => import("./pages/backend/BackendReaderLayout"));
+const BackendLesson = lazy(() => import("./pages/backend/BackendTopic"));
 const BackendPractice = lazy(() => import("./pages/backend/BackendPractice"));
 const BackendSources = lazy(() => import("./pages/backend/BackendSources"));
 const backendRoutes = [
@@ -126,7 +122,7 @@ const backendRoutes = [
       { index: true, element: <BackendOverview /> },
       { path: "curriculum", element: <BackendCurriculum /> },
       {
-        path: "lessons/idempotency",
+        path: "lessons/:slug",
         element: <BackendLessonLayout />,
         children: [
           { index: true, element: <BackendLesson /> },

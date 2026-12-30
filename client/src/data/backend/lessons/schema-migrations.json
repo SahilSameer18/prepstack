@@ -1,0 +1,163 @@
+{
+  "slug": "schema-migrations",
+  "title": "Change the schema while old code still runs",
+  "deck": "Separate adding a new shape, moving data and removing the old contract.",
+  "goal": "Plan a compatible rollout, resume a backfill and state the limits of rollback.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/transactions",
+      "label": "Atomic changes and locks"
+    },
+    {
+      "to": "/backend/lessons/database-reads",
+      "label": "Indexes and access paths"
+    }
+  ],
+  "sources": [
+    {
+      "id": "alter",
+      "title": "PostgreSQL 18: ALTER TABLE",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/18/sql-altertable.html",
+      "scope": "Lock modes, rewrite conditions, defaults, NOT VALID and later validation."
+    },
+    {
+      "id": "index",
+      "title": "PostgreSQL 18: CREATE INDEX",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/18/sql-createindex.html",
+      "scope": "Concurrent index builds, invalid results, transaction-block restrictions."
+    },
+    {
+      "id": "locks",
+      "title": "PostgreSQL 18: Explicit locking",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+      "scope": "Conflicting locks, waits and deadlocks."
+    }
+  ],
+  "sections": [
+    {
+      "id": "compatibility",
+      "title": "The schema is shared by more than one version",
+      "paragraphs": [
+        "A schema migration changes the database's structure or stored representation. During a rolling deployment old and new application versions may run together. A rename that looks harmless in one code checkout can immediately break the older version's SQL. Include workers, scripts, reports and rollback versions when deciding who still depends on a column.",
+        "Use expand, backfill, validate and contract as separate decisions. Expand adds a compatible representation. New code learns to work during the transition. Backfill converts existing records in bounded steps. Validation proves the required condition. Contract removes the old representation only after no supported reader or writer needs it. This sequence is a design strategy; PostgreSQL executes the individual statements with their documented locks and rewrite behavior."
+      ],
+      "sourceIds": [
+        "alter",
+        "locks"
+      ]
+    },
+    {
+      "id": "worked-change",
+      "title": "Add a new value without erasing a newer write",
+      "paragraphs": [
+        "Original example, assumptions: an order has a legacy delivery_note and the new application introduces instructions. Add a nullable instructions column first. During coexistence define which field is authoritative and keep both writers compatible; merely telling new code to write both does not update old writers. A temporary compatible write path or a deliberate no-old-writers gate is required before the new field can be trusted.",
+        "Backfill by stable primary-key ranges and a condition such as instructions IS NULL, using an explicit conversion. Assumption: 2,500 rows and batches of 500 require ceil(2,500 / 500) = 5 batches. Save a checkpoint only after its batch commits. If the process crashes after commit but before saving the checkpoint, repeating the batch must not overwrite newer converted data. Also make a final repair scan: a high-water mark alone can miss rows changed or created behind it."
+      ],
+      "diagram": {
+        "title": "Compatible migration states",
+        "stages": [
+          {
+            "title": "Expand",
+            "detail": "Old column remains. New nullable column is added; both deployed versions can still read and write under an explicit compatibility rule.",
+            "state": "active"
+          },
+          {
+            "title": "Backfill and validate",
+            "detail": "Committed bounded batches convert old rows; repeated batches preserve newer writes; repair scan finds gaps.",
+            "state": "warning"
+          },
+          {
+            "title": "Contract later",
+            "detail": "Only after all supported writers/readers have switched and constraints validate may the old field be removed.",
+            "state": "success"
+          }
+        ],
+        "kind": "timeline"
+      },
+      "sourceIds": [
+        "alter"
+      ]
+    },
+    {
+      "id": "locks",
+      "title": "Small SQL text can cause large blocking work",
+      "paragraphs": [
+        "A migration's text length does not describe its cost. Many ALTER TABLE forms acquire ACCESS EXCLUSIVE unless the documentation says otherwise. A migration can wait behind an old transaction and then block later work. Set a deliberate lock-wait budget and observe blockers. A metadata-only change can still need a lock; 'no table rewrite' does not mean 'no operational risk'.",
+        "In PostgreSQL 18, adding a column with an appropriate non-volatile default can store the default in metadata without rewriting existing rows. A volatile default and several other forms can require a rewrite. Type changes can also rewrite a table and rebuild indexes, subject to documented exceptions. Check the exact version and statement before promising an instant change. Use realistic disposable data and a controlled concurrent session to inspect behavior, not a universal timing claim."
+      ],
+      "sourceIds": [
+        "alter",
+        "locks"
+      ]
+    },
+    {
+      "id": "validation-rollback",
+      "title": "Prove the new rule before removing the old escape hatch",
+      "paragraphs": [
+        "For supported foreign-key and check-constraint changes, NOT VALID can avoid the initial scan while enforcing the constraint for new changes; later VALIDATE CONSTRAINT checks existing rows with its documented lock. Verify which constraint forms support the option. It is not permission to leave old invalid data hidden forever. Record failed validation and a bounded repair procedure.",
+        "CREATE INDEX CONCURRENTLY reduces interference with writes but takes additional work, waits on relevant transactions and cannot run inside an ordinary transaction block. A failed concurrent build can leave an invalid index that needs inspection and repair. A migration framework that wraps everything in one transaction must account for this exception explicitly.",
+        "Rollback has two meanings: returning application code to an earlier version and undoing data changes. They are not equivalent. Once a column is dropped, values may be gone; once new code writes a richer representation, old code may not understand it. Keep the expansion compatible long enough to allow code rollback, preserve data where needed and prefer a forward repair when a reverse conversion loses information. Backup restore is a separate operation with its own verified recovery limits."
+      ],
+      "prediction": {
+        "question": "The new release works on a fresh database. Can the old column be dropped immediately?",
+        "choices": [
+          {
+            "text": "Yes, a fresh install proves migration safety",
+            "feedback": "It says nothing about existing rows, mixed versions, workers or rollback compatibility.",
+            "correct": false
+          },
+          {
+            "text": "Wait for backfill, validation and retirement of old readers/writers",
+            "feedback": "Correct. The removal gate depends on actual deployed dependencies and data evidence.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "alter",
+        "index",
+        "locks"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "A release replaces delivery_note with instructions while old workers remain deployed.",
+    "known": "Assume 2,500 existing orders and 500-row backfill batches. Newer writes must not be overwritten.",
+    "unknown": "Old-writer retirement, conversion failures, long transactions, interrupted batch state and reverse-conversion safety.",
+    "question": "Write the compatible stages and the evidence required before dropping the old column.",
+    "reasoning": "Add the new nullable representation, define coexistence writes, run five assumed batches with durable checkpoints and safe repetition, repair gaps, validate the new rule and switch all consumers. Remove the old field only after supported old readers and writers are gone. Preserve a code rollback path before contraction; do not claim data rollback is automatic.",
+    "checks": [
+      "Run old/new read-write fixtures against each migration stage.",
+      "Crash after batch commit and repeat without overwriting a newer value.",
+      "Hold a competing transaction and inspect lock wait/timeout behavior."
+    ],
+    "mistakes": [
+      {
+        "title": "Dual write only in new code",
+        "text": "Old code may still change only the legacy field, so the two copies diverge."
+      },
+      {
+        "title": "One huge backfill transaction",
+        "text": "It lengthens lock/resource lifetime and makes restart less controlled."
+      }
+    ],
+    "changed": {
+      "question": "What if conversion loses information?",
+      "answer": "Treat the change as potentially irreversible. Retain the original data through the verification window, define how rejected rows are repaired, and plan forward recovery. A reverse migration script cannot recover facts already discarded."
+    },
+    "followups": [
+      "Why can a failed concurrent index build leave cleanup work?",
+      "Which evidence distinguishes a safe code rollback from data restoration?"
+    ]
+  },
+  "verification": [
+    "Proposed mixed-version-schema-contract",
+    "Proposed interrupted-idempotent-backfill",
+    "Proposed constraint-validation-and-lock-wait",
+    "Proposed concurrent-index-failure-inspection"
+  ]
+}

@@ -12,8 +12,8 @@
         "question": "Where does a request go?",
         "scope": "Client/server trust, routes, path/query parameters, matching/fallback, method handling, proxies and connection reuse; HTTP versions/TLS link to CN.",
         "verification": "Trace client → proxy → router → handler → response. Check matched, missing, ambiguous and wrong-method requests, including cancellation.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.serialization",
@@ -23,8 +23,8 @@
         "question": "What crosses the wire?",
         "scope": "Serialization/deserialization, JSON types and encoding, absent/null, dates/numbers, payload limits, malformed content, negotiation/compression and streaming boundaries.",
         "verification": "Bytes → parser → validated value. Check malformed/oversized bodies and values that change meaning across representations.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.request-context",
@@ -34,8 +34,8 @@
         "question": "What belongs to this request?",
         "scope": "Middleware order, identity, request/trace ID, deadline, cancellation, cleanup and safe propagation across async work.",
         "verification": "Nested request lifetime and context ownership. Check missing context, concurrent isolation and work that outlives its caller.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.service-structure",
@@ -45,8 +45,8 @@
         "question": "Who owns each decision?",
         "scope": "Handlers, service/business rules and data access; domain errors, dependency direction, test seams and simpler valid alternatives. No compulsory repository for every table.",
         "verification": "Responsibility map and one success/failure call trace. Check that changing transport does not move business rules into routes.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.concurrency",
@@ -56,8 +56,8 @@
         "question": "Why can a server wait or stall?",
         "scope": "I/O versus CPU, concurrency versus parallelism, threads/event loops/async state machines, virtual threads/goroutines as scoped examples, bounded tasks, locks/channels, logical races, leaks and multi-replica invariants.",
         "verification": "Waiting/ready/running lanes plus competing updates. Check overlap, CPU blocking, bounded admission and a controlled race; runtime behavior needs its named runtime.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.graceful-shutdown",
@@ -67,8 +67,8 @@
         "question": "What survives a restart?",
         "scope": "Statelessness, process/instance state, ephemeral disk, startup/readiness, signals, draining, deadlines, resource cleanup and graceful-shutdown limits.",
         "verification": "Accept → drain → finish/cancel → close. Check an in-flight request/job during stop and forced termination; shutdown is not guaranteed delivery.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       }
     ]
   },
@@ -85,8 +85,8 @@
         "question": "What should this API promise?",
         "scope": "Resources/actions, REST constraints versus common HTTP API conventions, CRUD, safe/idempotent semantics, status decisions, headers, conditional requests and compatibility.",
         "verification": "Request/response contract with changed resource state. Check normal, absent, conflicting and unauthorised requests without claiming one universal status policy.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.error-contracts",
@@ -96,8 +96,8 @@
         "question": "How does failure reach the caller safely?",
         "scope": "Domain versus dependency failures, RFC 9457-style problem details, field errors, global boundaries, correlation and safe disclosure.",
         "verification": "Failure origin → translation → client action. Check expected errors and unexpected faults without leaking internals.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.validation",
@@ -107,8 +107,8 @@
         "question": "What input can we accept?",
         "scope": "Parse, syntactic/semantic/cross-field validation, safe transformation, binding/allowlists, size/type limits and ownership checks as a separate responsibility.",
         "verification": "Untrusted bytes → allowed fields → business rules. Check coercion surprises, missing/null fields, forbidden fields and cross-field conflicts.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.pagination",
@@ -118,8 +118,8 @@
         "question": "How do lists stay usable as data changes?",
         "scope": "Filtering/sorting, stable tie-breaks, bounded limits, offset versus cursor, opaque cursor validation and changing-data consistency.",
         "verification": "Two pages across insert/delete. Check ties, malformed cursor, empty page, concurrent changes and query-plan assumptions.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.openapi",
@@ -129,8 +129,8 @@
         "question": "How do clients and servers agree over time?",
         "scope": "Version-pinned OpenAPI, operations/schemas/errors, code-first/design-first, lint/mock/generation and contract checks, deprecation and expand/contract compatibility. Generated types/defaults do not enforce runtime permission or business rules.",
         "verification": "Spec → client/server → conformance and drift checks. Check old/new clients, breaking diff and declared versus actual error/body.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       }
     ]
   },
@@ -147,7 +147,7 @@
         "question": "What if this action is retried?",
         "scope": "Logical action keys, request fingerprint, scoped atomic claim, in-progress/replay behavior, retention, provider idempotency and unknown outcomes/reconciliation.",
         "verification": "State machine and crash/timeout timeline below. Check simultaneous duplicates, changed payload, lost reply, expired record and crash after remote success.",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "status": "available"
       },
       {
@@ -158,8 +158,8 @@
         "question": "When should we wait, retry or stop?",
         "scope": "End-to-end budgets, connect/read/overall timeouts, cancellation versus undo, retry ownership, bounded attempts, exponential backoff/jitter, circuit/failure containment and recovery.",
         "verification": "Timeline with one exhausted budget and amplified attempts. Fake-clock checks for retryable/permanent/uncertain failures and capped load.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.backpressure",
@@ -169,8 +169,8 @@
         "question": "How do we avoid doing more work than we can finish?",
         "scope": "Rate limits versus concurrency/admission limits, bounded queues, backpressure, fairness, load shedding and fleet budgets.",
         "verification": "Arrival/service/queue occupancy and overload response. Check bursts, saturation, slow dependencies and recovery without unbounded memory.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       }
     ]
   },
@@ -187,8 +187,8 @@
         "question": "How many database connections can we afford?",
         "scope": "Pool acquire/release, waiting/timeouts, leaks, internal/external pooling and replica/fleet connection budgets.",
         "verification": "Occupied/free/waiting slots. Check exhausted pool, failed transaction cleanup and total budget arithmetic; a mock cannot prove DB limits.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.database-reads",
@@ -198,8 +198,8 @@
         "question": "Why is this read slow or stale?",
         "scope": "Schema/types/constraints and seeding as applied recaps; SQL/NoSQL choice, N+1/batching, indexes/query plans, bounded reads, read-replica freshness and database-specific behavior.",
         "verification": "Query fan-out and measured plan versus expectation. Run real DB fixtures/plans with pinned version; avoid universal index/benchmark claims.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.transactions",
@@ -209,8 +209,8 @@
         "question": "Which changes must succeed together?",
         "scope": "Invariants, atomic updates, uniqueness/isolation/locks, transaction boundaries, conflict retry and external calls/unknown outcomes. Keep remote work out of long-held DB transactions; it does not become atomic by moving it.",
         "verification": "Two sessions competing and a DB/remote failure gap. Check rollback, commit, duplicates and concurrent updates in independent DB sessions.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.schema-migrations",
@@ -220,8 +220,8 @@
         "question": "How do we change a live schema safely?",
         "scope": "Expand/backfill/validate/contract, lock and capacity costs, resumable migrations, old/new readers/writers, restore and rollback limits.",
         "verification": "Mixed-version timeline. Check interrupted/repeated backfill and both application versions before destructive contraction.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.caching",
@@ -231,8 +231,8 @@
         "question": "When does a cache lie or overload the database?",
         "scope": "Local/shared/network/CDN cache scopes, source of truth, policies/eviction/TTL, invalidation/refill races, stampedes, hit ratio, stale reads and fallback capacity. DNS/hardware caches remain linked context.",
         "verification": "Stale refill timeline and miss burst. Check expiry, concurrent refresh, cache loss and authorisation-sensitive keys.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.search",
@@ -242,8 +242,8 @@
         "question": "How do we search useful, current, permitted data?",
         "scope": "Exact/filter versus full-text, inverted indexes, tokenisation/relevance, sorting/pagination, PostgreSQL versus a justified dedicated engine, source/index freshness, outbox/reindex and benchmark method.",
         "verification": "Source write → indexing → visible result, including deletion/permission changes. Check stale/deleted/forbidden results and interrupted reindex; pin engine guarantees.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.object-storage",
@@ -253,8 +253,8 @@
         "question": "How do files get in and out safely?",
         "scope": "Block/file/object model, keys/metadata/planes/durability context, conditional writes, bounded streaming, presigned access/POST-policy limits, owner/size/type/quota checks and quarantine. Include DB/object partial failure, cleanup safety, multipart sizing/caps/completion-body errors/abort/resume, opaque ETags/explicit checksums, Range/version integrity, private CDN access, HLS/DASH context and storage/request/egress costs.",
         "verification": "Upload/DB state machine, multipart timeline and authorised download flow. Check abandoned versus completed cleanup, overwrite/reuse, interrupted parts, integrity and concurrent finalisation. Local doubles prove our state machine, not provider guarantees.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       }
     ]
   },

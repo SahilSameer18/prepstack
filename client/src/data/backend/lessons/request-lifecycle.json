@@ -1,0 +1,175 @@
+{
+  "slug": "request-lifecycle",
+  "title": "Follow one request to its outcome",
+  "deck": "A route match is the start of the application decision, not proof that the request succeeded.",
+  "goal": "Locate parsing, policy, business work and response boundaries in a complete HTTP request.",
+  "prerequisites": [],
+  "sources": [
+    {
+      "id": "routing",
+      "title": "Express — routing",
+      "kind": "Official documentation",
+      "url": "https://expressjs.com/en/guide/routing.html",
+      "scope": "Fresh cached primary reading: route paths, methods, query exclusion and parameters; framework-specific matching."
+    },
+    {
+      "id": "middleware",
+      "title": "Express — using middleware",
+      "kind": "Official documentation",
+      "url": "https://expressjs.com/en/guide/using-middleware.html",
+      "scope": "Fresh cached primary reading: request-response-next, continuation, terminal responses and error middleware."
+    },
+    {
+      "id": "http",
+      "title": "RFC 9110 — HTTP semantics",
+      "kind": "Standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "scope": "Method, target, representation and response semantics; 404/405, 413/415 and GET content."
+    },
+    {
+      "id": "runtime",
+      "title": "Node 24 — HTTP",
+      "kind": "Official documentation",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/http.html",
+      "scope": "Fresh cached reading: request receipt timeout, response completion and connection lifecycle; runtime-specific."
+    }
+  ],
+  "sections": [
+    {
+      "id": "request-inputs",
+      "title": "Name the boundaries first",
+      "paragraphs": [
+        "Assume a signed-in caller wants to create an order. The client sends POST /orders?preview=false with Content-Type application/json and a JSON body. The method states the requested operation. The path identifies the target; the query supplies additional input. Headers carry metadata. None of these fields becomes trusted merely because the request reached the server.",
+        "DNS lookup, connection establishment and HTTPS transport can fail before an application receives any HTTP request. A browser may also make separate requests for HTML, scripts and images. Once this request reaches the application, a router selects handlers using its own matching rules. Express combines method and route path, excluding the query string from path matching. A fixed route pattern can still return changing data."
+      ],
+      "sourceIds": [
+        "routing",
+        "http"
+      ]
+    },
+    {
+      "id": "order-walkthrough",
+      "title": "Trace the successful order",
+      "paragraphs": [
+        "Our chosen pipeline establishes safe correlation metadata, checks supported content type and size, parses JSON, validates accepted fields, establishes the verified actor, and calls the order use case. The exact order can vary where the selected authentication mechanism needs particular input. The invariant is that unbounded parsing and protected business work cannot happen before their required safeguards.",
+        "The use case verifies that the caller may order for the requested account and applies business rules. Data access performs the intended storage operation. After confirmed creation, the HTTP boundary returns 201 with the public order representation and its location. The response serializer chooses fields explicitly. A socket write finishing is transport evidence; it does not prove the client read or displayed the order."
+      ],
+      "diagram": {
+        "title": "An order from bytes to result",
+        "stages": [
+          {
+            "title": "Receive",
+            "detail": "POST /orders?preview=false arrives with declared JSON content.",
+            "state": "untrusted request"
+          },
+          {
+            "title": "Match",
+            "detail": "Method and path choose the order handler; preview remains query input.",
+            "state": "handler selected"
+          },
+          {
+            "title": "Bound and parse",
+            "detail": "Allowed media type and size precede building a JSON value.",
+            "state": "parsed values"
+          },
+          {
+            "title": "Validate and decide",
+            "detail": "Check input, verified actor, allowed account and business rules.",
+            "state": "accepted command"
+          },
+          {
+            "title": "Persist",
+            "detail": "Perform the protected change under its stated atomicity rules.",
+            "state": "order created"
+          },
+          {
+            "title": "Respond",
+            "detail": "Map confirmed creation to 201 and safe public fields.",
+            "state": "response sent; receipt unknown"
+          }
+        ],
+        "kind": "flow"
+      },
+      "sourceIds": [
+        "routing",
+        "middleware",
+        "http",
+        "runtime"
+      ]
+    },
+    {
+      "id": "early-exits",
+      "title": "Failures leave through different doors",
+      "paragraphs": [
+        "Malformed JSON never becomes a business command. Oversized input and unsupported media types should fail before the service does useful work. A missing resource path differs from a known target with an unsupported method: HTTP defines 404 and 405 separately, and 405 includes Allow. A framework may require explicit application handling to provide the intended distinction; do not infer it from a fallback route.",
+        "The specific failure to avoid is registering a broad parameter route before a literal route so /orders/recent is treated as an order ID. Declare precedence deliberately and verify it on the chosen framework. Nested paths also do not prove relationships: /accounts/A/orders/B must check that the order belongs to the permitted account. A valid route and opaque ID provide no authorization."
+      ],
+      "sourceIds": [
+        "routing",
+        "http"
+      ]
+    },
+    {
+      "id": "lifetime-and-evidence",
+      "title": "End each path once",
+      "paragraphs": [
+        "In Express, middleware must either finish the response or pass control onward. Doing neither leaves a request waiting; doing both can run work after a response or attempt another send. Error paths also have ownership. Once response headers or a stream have started, sending a replacement JSON error may be impossible. Handle failures before and after that boundary differently.",
+        "Request-receipt timeouts, business deadlines and idle connection timeouts cover different periods. Name the period being limited. Cancellation must be passed to operations that observe it; losing the client does not undo a committed order. Preserve a way to identify the operation when a response is lost, then follow the idempotency lesson rather than blindly creating another order."
+      ],
+      "prediction": {
+        "question": "The database confirms the order, then the connection drops. Is the order known to have failed?",
+        "choices": [
+          {
+            "text": "Yes; the client saw no success response.",
+            "feedback": "A lost reply does not undo a completed change. The client lacks the result, not necessarily the effect.",
+            "correct": false
+          },
+          {
+            "text": "No; inspect the durable operation before repeating it.",
+            "feedback": "Correct. Separate application state from response delivery and use the operation's recovery contract.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "middleware",
+        "runtime",
+        "http"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "A POST order request hangs after a validator finds a missing quantity. Its middleware neither returns an error response nor continues.",
+    "known": "No service call has happened. The validator owns deciding whether its input is acceptable.",
+    "unknown": "Which terminal/error continuation convention the chosen framework expects.",
+    "question": "Repair the path and name the evidence that no order was created.",
+    "reasoning": "Use the framework's documented error path or send the documented validation response, then stop that branch. Observe a zero service-call count and unchanged order state. A timeout alone is poor evidence because it does not locate where work stopped.",
+    "checks": [
+      "Matched route, missing route and known path with wrong method.",
+      "Literal/parameter overlap and repeated query fields.",
+      "Malformed and oversized input; unsupported content type.",
+      "Early denial never invokes protected work; one response per path."
+    ],
+    "mistakes": [
+      {
+        "title": "Route equals permission",
+        "text": "Match the target, then enforce account/object/action policy."
+      }
+    ],
+    "changed": {
+      "question": "The service has already committed when response writing fails. Should the handler report a rollback?",
+      "answer": "No. Record the committed outcome and delivery failure separately. Recovery must retrieve or safely replay that operation; it cannot claim the write vanished."
+    },
+    "followups": [
+      "Where could a request fail before HTTP exists?",
+      "Which timeout actually covers service execution?"
+    ]
+  },
+  "verification": [
+    "Pinned framework route-precedence and 404/405 behavior",
+    "Actual parser size/media-type failure paths",
+    "Single terminal response and no downstream work after denial",
+    "Cancelled request versus already-committed state"
+  ],
+  "version": "1.0.0"
+}

@@ -104,3 +104,28 @@
 @media(max-width:800px){.be-module-nav{gap:18px;flex-wrap:wrap;padding:14px 0 0;min-height:auto;row-gap:0}.be-module-name{width:100%;font-size:.95rem}.be-module-nav nav{gap:30px}.be-module-nav nav a{padding:14px 0}.be-hero{grid-template-columns:1fr;padding-top:10px;gap:36px}.be-hero h1{font-size:clamp(2.6rem,7vw,3.5rem)}.be-hero .be-lead{max-width:42ch}.be-learning-band{grid-template-columns:1fr;gap:16px}.be-start-grid{grid-template-columns:1fr}.be-curriculum-layout{grid-template-columns:1fr;gap:30px}.be-curriculum-aside{position:static}.be-curriculum-aside .be-caption{max-width:60ch}.be-reader-layout{grid-template-columns:1fr}.be-reader-side{display:none}.be-reader-tools{gap:24px}.be-lesson-layout{gap:26px}.be-outline nav{font-size:.72rem}.be-article{max-width:70ch}.be-footer{flex-direction:column;gap:8px}.be-source-row{grid-template-columns:1fr;gap:10px}.be-topic-row summary>span{font-size:.65rem}.be-topic-row summary{gap:8px}.be-start-link{grid-template-columns:65px 1fr 18px;gap:12px}}
 @media(max-width:420px){.be-trace{padding:17px}.be-trace-heading{gap:10px}.be-trace-heading>span{font-size:.62rem}.be-segment button{font-size:.68rem}.be-trace dl>div{grid-template-columns:85px 1fr;padding:10px;font-size:.7rem}.be-trace-controls .be-button{padding:11px 14px}.be-audience{gap:6px 14px}.be-actions>.be-button{padding:12px 16px}.be-section-heading{align-items:flex-start;flex-direction:column;gap:12px}.be-known{grid-template-columns:1fr}.be-quiet-panel{padding:21px}.be-prediction{padding:18px}.be-topic-available{align-items:flex-start;flex-direction:column;gap:12px}.be-topic-row h3{font-size:.88rem}.be-topic-row summary>span{max-width:45px;white-space:normal}.be-reader-tools{gap:20px}.be-reader-tools a{font-size:.75rem}}
 @media(prefers-reduced-motion:reduce){.backend-module *{scroll-behavior:auto!important;transition:none!important}.be-button:hover{transform:none}}
+
+/* Reusable topic reading primitives retain the existing colour/motion system. */
+.be-article ul,.be-practice ul{list-style:disc;padding-left:22px;margin:18px 0}
+.be-article ol,.be-practice ol{list-style:decimal}
+.be-section-sources{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.75rem!important;color:var(--muted)!important}
+.be-mechanism{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:22px;margin:26px 0!important}
+.be-mechanism figcaption{font-weight:600;line-height:1.5;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.be-mechanism figcaption>span{font-size:.7rem;font-weight:400;color:var(--muted)}
+.be-mechanism-stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;list-style:none!important;padding:0!important;margin:20px 0!important}
+.be-mechanism-stops li{padding:0!important;margin:0!important}
+.be-mechanism-stops button{display:flex;gap:8px;width:100%;height:100%;text-align:left;font-size:.75rem;line-height:1.5;padding:12px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--inset);color:var(--muted)}
+.be-mechanism-stops button[aria-current=step]{border-color:var(--brand);color:var(--fg);background:color-mix(in srgb,var(--brand) 9%,var(--card))}
+.be-mechanism-stops button>span{color:var(--brand);font-family:var(--font-mono)}
+.be-mechanism-detail{min-height:130px;border-left:2px solid var(--brand);padding-left:16px;margin:20px 0}
+.be-mechanism-detail p{font-size:.92rem;margin:12px 0}.be-mechanism-detail dt{font-size:.72rem;color:var(--muted)}.be-mechanism-detail dd{font-size:.86rem;line-height:1.65;margin-top:5px}
+.be-mechanism .be-disclosure{margin-bottom:0}
+.be-topic-pagination{display:flex;justify-content:space-between;gap:25px;border-top:1px solid var(--line);padding-top:25px;margin-top:40px}
+.be-topic-pagination a{display:flex;align-items:center;gap:12px;font-size:.75rem;color:var(--muted);max-width:48%;line-height:1.5}.be-topic-pagination strong{display:block;color:var(--fg);font-size:.875rem;font-weight:600;margin-top:6px}
+@media(max-width:500px){.be-mechanism{padding:16px}.be-mechanism-stops{grid-template-columns:1fr 1fr}.be-mechanism-detail{min-height:180px}.be-topic-pagination{gap:18px}.be-topic-pagination a{font-size:.7rem}}
+
+/* Timeline, state and resource-ledger variants use the same accessible trace controls. */
+.be-mechanism-timeline .be-mechanism-stops{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:12px!important;padding-left:18px!important}
+.be-mechanism-timeline .be-mechanism-stops li{position:relative;margin:7px 0!important}.be-mechanism-timeline .be-mechanism-stops li:before{content:'';position:absolute;left:-24px;top:18px;width:10px;height:10px;border-radius:50%;border:2px solid var(--brand);background:var(--card)}
+.be-mechanism-ledger .be-mechanism-stops{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.be-mechanism-ledger .be-mechanism-stops button{border-radius:0;border:0;border-bottom:1px solid var(--line);background:transparent;padding:13px}.be-mechanism-ledger .be-mechanism-stops button[aria-current=step]{border-left:3px solid var(--brand);background:var(--inset)}
+.be-mechanism-state .be-mechanism-stops button{border-radius:18px;justify-content:center;align-items:center;text-align:center}.be-mechanism-state .be-mechanism-stops button[aria-current=step]{box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 18%,transparent)}

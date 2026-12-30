@@ -1,0 +1,213 @@
+{
+  "slug": "validation",
+  "title": "Accept the meaning you intended",
+  "deck": "A valid JSON value can still ask for the wrong action or create far too much work.",
+  "goal": "Define bounded input rules, preserve meaningful distinctions and enforce business invariants beyond the HTTP form.",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/serialization",
+      "label": "Wire representations"
+    },
+    {
+      "to": "/backend/lessons/service-structure",
+      "label": "Service responsibilities"
+    }
+  ],
+  "sources": [
+    {
+      "id": "schema",
+      "title": "JSON Schema — Validation 2020-12",
+      "kind": "Standard",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation.html",
+      "scope": "Fresh cached primary reading: type, enum, numeric bounds, required/dependentRequired, format vocabularies and default annotations."
+    },
+    {
+      "id": "http",
+      "title": "RFC 9110 — client errors",
+      "kind": "Standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5",
+      "scope": "400, 409, 413, 415 and 422 distinctions; example policies are labeled."
+    },
+    {
+      "id": "input",
+      "title": "OWASP — Input Validation Cheat Sheet",
+      "kind": "Primary security guidance",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "scope": "Earlier actual primary reading recorded in batch 2: syntax/semantics, allowlists and normalization; fresh retrieval not performed here."
+    },
+    {
+      "id": "constraints",
+      "title": "PostgreSQL 18 — constraints",
+      "kind": "Official documentation",
+      "url": "https://www.postgresql.org/docs/18/ddl-constraints.html",
+      "scope": "Earlier actual primary reading in batch 2: persistent invariants; engine execution belongs to the database batch."
+    }
+  ],
+  "sections": [
+    {
+      "id": "boundary-rules",
+      "title": "Separate syntax, shape and business meaning",
+      "paragraphs": [
+        "Parsing asks whether the bytes form a supported representation. Structural validation asks whether fields have the accepted presence, types and bounds. Semantic validation asks whether values make sense together. Authorization asks whether this caller may perform the action. A single schema cannot prove all four. Client-side validation helps someone correct a form quickly; the server must enforce its own boundary for every client.",
+        "Assume a stock request accepts productId as nonempty text and quantity as a positive whole number. A JSON body with quantity as an object parses successfully but fails its schema. A well-formed request can still fail because the product is inactive or the caller cannot use the account. Do not label every storage exception as invalid client input; an outage remains a server/dependency failure."
+      ],
+      "sourceIds": [
+        "schema",
+        "http",
+        "input"
+      ]
+    },
+    {
+      "id": "worked-validation",
+      "title": "Walk an input through exact rules",
+      "paragraphs": [
+        "Assume this API documents a page size from 1 through 50 and defaults to 20 only when the parameter is absent. These are example choices, not production recommendations. A request with no limit becomes 20. A request with limit=12 becomes integer 12 after the complete raw text matches the allowed integer grammar. limit=12junk is rejected rather than partly parsed as 12. Repeated limit keys are rejected under this chosen contract.",
+        "Now accept an order-edit body with an optional note and quantity. Missing note leaves it unchanged; null clears it. Quantity must be a positive integer, and unknown writable fields are rejected. Return field paths such as items[1].quantity with safe explanations, without echoing secrets or the entire submitted body. Limit collection length and total payload work before evaluating every nested field."
+      ],
+      "table": {
+        "headers": [
+          "Input",
+          "Chosen outcome",
+          "Why"
+        ],
+        "rows": [
+          [
+            "limit absent",
+            "20",
+            "Documented absence default"
+          ],
+          [
+            "limit=12",
+            "12",
+            "Complete integer input within bounds"
+          ],
+          [
+            "limit=12junk",
+            "Validation error",
+            "No partial conversion"
+          ],
+          [
+            "limit=2&limit=3",
+            "Validation error",
+            "Ambiguous repeated field"
+          ],
+          [
+            "note:null",
+            "Clear note",
+            "Explicit clearing instruction"
+          ]
+        ]
+      },
+      "diagram": {
+        "title": "Preserve meaning while accepting input",
+        "stages": [
+          {
+            "title": "Bound",
+            "detail": "Reject excessive bytes, depth and collection length before expensive work.",
+            "state": "bounded input"
+          },
+          {
+            "title": "Parse",
+            "detail": "Build values using supported media type and parser.",
+            "state": "untrusted structure"
+          },
+          {
+            "title": "Convert deliberately",
+            "detail": "Match full lexical input, convert allowed query types, preserve field presence.",
+            "state": "candidate input"
+          },
+          {
+            "title": "Validate",
+            "detail": "Check type, range, cross-field relations and unknown-field policy.",
+            "state": "accepted boundary value"
+          },
+          {
+            "title": "Enforce business invariant",
+            "detail": "Use current protected state and atomic persistence when the rule requires it.",
+            "state": "allowed effect"
+          }
+        ],
+        "kind": "flow"
+      },
+      "sourceIds": [
+        "schema",
+        "input"
+      ]
+    },
+    {
+      "id": "normalization-risks",
+      "title": "A transformation can change the request",
+      "paragraphs": [
+        "Normalization means converting equivalent representations into an agreed form. It must preserve the meaning your domain expects. Trimming an identifier or lowercasing an entire email address is not automatically safe. Phone numbers need country/context rules; adding a plus sign cannot establish validity. Calendar-day validation also differs from converting an instant between time zones.",
+        "A common failure is accepting a date-like string because the schema contains format, while the chosen validator only records that keyword as an annotation. JSON Schema 2020-12 distinguishes format annotation from the optional assertion vocabulary. Configure and test the actual validator, or apply an explicit application check. A declared default likewise should not be assumed to mutate missing input. Learn the library's behavior instead of inferring runtime transformations from documentation keywords."
+      ],
+      "prediction": {
+        "question": "The schema says format: date-time. Is invalid timestamp rejection proven?",
+        "choices": [
+          {
+            "text": "Yes; every validator enforces all formats.",
+            "feedback": "Format support and assertion configuration differ. The schema alone is insufficient evidence.",
+            "correct": false
+          },
+          {
+            "text": "No; verify configured assertion behavior or an explicit check.",
+            "feedback": "Correct. Test a bad timestamp against the selected validator and configuration.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "schema",
+        "input"
+      ]
+    },
+    {
+      "id": "invariants-and-errors",
+      "title": "Keep rules true after the boundary",
+      "paragraphs": [
+        "Cross-field checks catch requests whose individually valid fields conflict, such as an end time before a start time or a required partner field absent when a condition holds. They still cannot guarantee mutable shared facts stay true. Checking that stock exists and writing later can race with another request. The business workflow and persistence boundary must protect the invariant, a rule that must always hold.",
+        "Document which errors map to malformed input, unsupported media, oversized content, invalid semantic content and current-state conflict. A consistent 400-versus-422 policy is an API choice within their meanings. Validation is also not a replacement for parameterized data access, safe output handling or object permission checks. Keep those defenses at their own boundaries and link their deeper lessons."
+      ],
+      "sourceIds": [
+        "schema",
+        "http",
+        "constraints",
+        "input"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "A query parser turns limit=8oops into 8, turns an empty value into the default, and trusts a supplied ownerId.",
+    "known": "The API promises complete integers, an absence-only default and identity established by the server.",
+    "unknown": "How duplicate keys are parsed and whether the current schema library mutates values.",
+    "question": "Define the accepted input pipeline and three negative cases.",
+    "reasoning": "Inspect raw presence and duplicates, match the full allowed integer syntax, convert once, then enforce bounds. Distinguish absent from empty. Ignore or reject ownerId as an identity claim and use verified actor context. Reject malformed, empty and repeated limit values under this stated contract.",
+    "checks": [
+      "Absent/null/empty/wrong-type cases remain distinct.",
+      "Full-string conversion rejects suffixes, fractions and repeated keys as specified.",
+      "Configured formats and defaults behave as documented.",
+      "Concurrent valid requests cannot violate the persistent invariant."
+    ],
+    "mistakes": [
+      {
+        "title": "Clean every string",
+        "text": "Use field-specific semantics. Unexplained normalization can corrupt valid input."
+      }
+    ],
+    "changed": {
+      "question": "An import job bypasses HTTP validation. May it create a negative quantity?",
+      "answer": "No. Wire checks are transport-specific, but the business invariant must hold for all callers and be enforced at the appropriate workflow/persistence boundary."
+    },
+    "followups": [
+      "Which rule requires current data?",
+      "Which error details help correction without exposing internals?"
+    ]
+  },
+  "verification": [
+    "Raw query lexical/duplicate/absence matrix",
+    "Selected schema library format/default configuration",
+    "Safe bounded error paths",
+    "Business invariant through non-HTTP and concurrent callers"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,304 @@
+{
+  "scope": "Static schema/source binding/identity integrity, not proof of teaching quality or every claim.",
+  "topics": [
+    {
+      "id": "backend.request-lifecycle",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 608,
+      "sourceIds": [
+        "routing",
+        "middleware",
+        "http",
+        "runtime"
+      ],
+      "sha256": "d72c12fac38d513380d5220e250092fa22a76a0f12f32e5907928d891fa37c5a"
+    },
+    {
+      "id": "backend.serialization",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 626,
+      "sourceIds": [
+        "json",
+        "schema",
+        "time",
+        "protobuf"
+      ],
+      "sha256": "ed6378df10d1b92a0c1a58959a625a1b773b097c6d64c31e10119cec181d00dc"
+    },
+    {
+      "id": "backend.request-context",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 624,
+      "sourceIds": [
+        "context",
+        "async",
+        "middleware",
+        "fetch"
+      ],
+      "sha256": "6bcf4589dee5851b11f4d41b5b863c02623618ca5bcd4e47a6c491f7cbe1c6eb"
+    },
+    {
+      "id": "backend.service-structure",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 609,
+      "sourceIds": [
+        "middleware",
+        "context",
+        "http",
+        "transaction"
+      ],
+      "sha256": "623856ee6d7d8b74cbe0ebed7f2a5a344071a946ba50fe150918ad19ce1266cb"
+    },
+    {
+      "id": "backend.concurrency",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 680,
+      "sourceIds": [
+        "loop",
+        "workers",
+        "context",
+        "memory"
+      ],
+      "sha256": "7ad032597dc9b2d7211f7263d05af4ff8af31a78d54244bf35a828c0bfafee48"
+    },
+    {
+      "id": "backend.graceful-shutdown",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 674,
+      "sourceIds": [
+        "http",
+        "process",
+        "context",
+        "db"
+      ],
+      "sha256": "7b57daa1026ee6a29b25b768a38cfa165943b3386e7130d708fd2e0b30581a79"
+    },
+    {
+      "id": "backend.http-contracts",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 632,
+      "sourceIds": [
+        "http",
+        "rest",
+        "patch",
+        "fetch"
+      ],
+      "sha256": "5b7abaee2be3306575cf86236c042cbfa6f8e10980f20063d3318c95c6754a57"
+    },
+    {
+      "id": "backend.error-contracts",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 643,
+      "sourceIds": [
+        "problem",
+        "http",
+        "middleware",
+        "errors"
+      ],
+      "sha256": "f954433106d4e3c2f1fe63726d5c7ef35e5e0ae117aa1087eb8b83447415532f"
+    },
+    {
+      "id": "backend.validation",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 633,
+      "sourceIds": [
+        "schema",
+        "http",
+        "input",
+        "constraints"
+      ],
+      "sha256": "1c6a5f4eaac0ae87c19ebf098f0e95c18e05d2bffee66fbff6b575d561309f46"
+    },
+    {
+      "id": "backend.pagination",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 640,
+      "sourceIds": [
+        "aip",
+        "ordering",
+        "schema"
+      ],
+      "sha256": "cb45fd5051575bd4ed418308b2c3c14859f949e18f0b862ade25c5ae493b94b8"
+    },
+    {
+      "id": "backend.openapi",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 668,
+      "sourceIds": [
+        "oas",
+        "schema",
+        "aip",
+        "types"
+      ],
+      "sha256": "660247e80e55f92487b1857a9aee5daa21f20ddb9d20f7befe0e7a07ade45027"
+    },
+    {
+      "id": "backend.timeouts-and-retries",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 766,
+      "sourceIds": [
+        "retries"
+      ],
+      "sha256": "513c3441319690893732416b1c1acb6e4d20748475ab949b143d7d019200e180"
+    },
+    {
+      "id": "backend.backpressure",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 766,
+      "sourceIds": [
+        "retries",
+        "connections",
+        "pool"
+      ],
+      "sha256": "5fd48f442e7a914d40ee19bca45b2d6bff22b8d845bb49033e33fa09f4776724"
+    },
+    {
+      "id": "backend.connection-pooling",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 672,
+      "sourceIds": [
+        "pool",
+        "connections"
+      ],
+      "sha256": "7b0641b6c70a730866af7165825ba94925d1f09e375f8a85f523909006da3055"
+    },
+    {
+      "id": "backend.database-reads",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 723,
+      "sourceIds": [
+        "plans",
+        "index",
+        "isolation"
+      ],
+      "sha256": "cd7a025d9e0b41979eea1f629d51070d67ff90587523b37006e8fd159f3282bb"
+    },
+    {
+      "id": "backend.transactions",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 745,
+      "sourceIds": [
+        "isolation",
+        "locks",
+        "pool",
+        "retries"
+      ],
+      "sha256": "ce6f1717c1e6d6f2c1b8ee9bf20f429796a91ecb86ea68f77a9c6a31e61fef3f"
+    },
+    {
+      "id": "backend.schema-migrations",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 707,
+      "sourceIds": [
+        "alter",
+        "index",
+        "locks"
+      ],
+      "sha256": "240dd12ec6a1755cf8871be3dd6c3c52c096c60eeb6a14fb5bd1be05c0323562"
+    },
+    {
+      "id": "backend.caching",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 752,
+      "sourceIds": [
+        "expiry",
+        "httpcache",
+        "retries"
+      ],
+      "sha256": "fc349795fa0c0514a4b297fc47e122b740069f21362d85bd0b363b1b2235b352"
+    },
+    {
+      "id": "backend.search",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 811,
+      "sourceIds": [
+        "intro",
+        "gin",
+        "plans"
+      ],
+      "sha256": "718e8e120f386e8125a84e3f6f1a18d9b46beb8c2c8d0d1f81748d592679dbae"
+    },
+    {
+      "id": "backend.object-storage",
+      "version": "1.0.0",
+      "sections": 8,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 1894,
+      "sourceIds": [
+        "metadata",
+        "signed",
+        "conditional",
+        "multipart",
+        "limits",
+        "complete",
+        "get",
+        "upload",
+        "httpcache"
+      ],
+      "sha256": "f447641f04d203b05c6603d1a4729ea18cd6f6a400e05e7501b1955245326cc6"
+    }
+  ],
+  "protectedReferences": {
+    "docs/content/backend/idempotency-reference.mjs": "4c3f4033eb45c03a9c79baa42990c6f58bb7526c4d4a15576229bbe26a720e52",
+    "docs/content/backend/idempotency-reference.test.mjs": "70fb201e67dcea64570c747cd0872b3b7591ef3147093e8890f468b2a759ad42",
+    "docs/content/backend/local-order.sql": "1d32da6ba8fd15ab79b4dcf7aa664145dd01a1df27b775a522e9fccab1b2650c"
+  }
+}

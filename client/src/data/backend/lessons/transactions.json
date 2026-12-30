@@ -1,0 +1,175 @@
+{
+  "slug": "transactions",
+  "title": "Protect one rule across competing writes",
+  "deck": "A transaction groups local changes; the rule still needs a concurrency design.",
+  "goal": "Choose an atomic update, lock or constraint for an invariant and separate database commit from a remote outcome.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/connection-pooling",
+      "label": "One connection for a transaction"
+    },
+    {
+      "to": "/backend/lessons/database-reads",
+      "label": "Snapshots and read visibility"
+    }
+  ],
+  "sources": [
+    {
+      "id": "isolation",
+      "title": "PostgreSQL 18: Transaction isolation",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
+      "scope": "Concurrent updates, snapshots, Serializable and whole-transaction retry."
+    },
+    {
+      "id": "locks",
+      "title": "PostgreSQL 18: Explicit locking",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+      "scope": "Row locking, waits and deadlocks."
+    },
+    {
+      "id": "pool",
+      "title": "node-postgres: Pooling",
+      "kind": "official documentation",
+      "url": "https://node-postgres.com/features/pooling",
+      "scope": "Borrowed client lifetime and release."
+    },
+    {
+      "id": "retries",
+      "title": "AWS: Timeouts, retries and backoff with jitter",
+      "kind": "first-party engineering reference",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "scope": "Remote timeout uncertainty and safe retry boundaries."
+    }
+  ],
+  "sections": [
+    {
+      "id": "invariant",
+      "title": "Write down the rule before the transaction",
+      "paragraphs": [
+        "A reservation service must never sell more stock than it has. An invariant is a rule that must remain true after every accepted change. Original example, assumption: stock starts at one and two callers try to reserve one unit. If each reads one, decides it is available and later writes zero, both can claim success. Each individual write may be valid while their combined business result is wrong.",
+        "A transaction makes its local changes commit together or roll back together. It does not automatically make a read-then-write decision safe under every isolation level. At PostgreSQL Read Committed, separate statements can see different committed states, and competing writes can wait. Match the mechanism to the rule: a conditional update, a uniqueness/check constraint, a row lock around a short decision, or a stronger isolation level with a documented retry policy."
+      ],
+      "sourceIds": [
+        "isolation",
+        "locks"
+      ]
+    },
+    {
+      "id": "conditional",
+      "title": "Let the database decide the winner",
+      "paragraphs": [
+        "Use a conditional change when the rule fits one row: reduce stock only where stock is at least the requested quantity, then inspect the affected row count. If zero rows changed, the reservation was not accepted; do not create a successful order anyway. Put the accepted reservation and its order record in the same local transaction. A constraint is a final guard against an invalid stored state, including other write paths.",
+        "Original worked interleaving: A reaches the row first, reduces 1 − 1 = 0 and commits. B waits for the competing change as required, then its condition no longer matches. One changed row for A and zero for B means one accepted reservation, not two. If A instead rolls back, B may proceed against the remaining stock. Exact statement behavior must be checked on the named database rather than inferred from generic SQL wording."
+      ],
+      "code": {
+        "label": "Illustrative SQL; bind parameters and run only on disposable teaching data",
+        "value": "BEGIN;\nUPDATE inventory SET remaining = remaining - :quantity\nWHERE item_id = :item_id AND remaining >= :quantity;\n-- Continue only if exactly one row changed.\n-- Insert the corresponding reservation in this transaction.\nCOMMIT;"
+      },
+      "sourceIds": [
+        "isolation",
+        "locks"
+      ]
+    },
+    {
+      "id": "locks-retries",
+      "title": "Short locks and complete retries",
+      "paragraphs": [
+        "A row lock lets one transaction protect a decision while a competitor waits. Lock the records in a consistent order when a workflow needs several. Opposite lock orders can create a deadlock: each transaction waits for a resource held by the other. PostgreSQL detects deadlocks and aborts one participant. The application must handle that outcome; a forever wait is not a recovery plan.",
+        "Serializable means committed work behaves like some serial ordering, not that every attempt succeeds. A serialization failure requires a bounded retry of the whole transaction, including the reads and decisions that led to the writes. Retrying only the final statement can reuse an invalid decision. Keep external effects outside any automatically replayed transaction body. Release or discard the borrowed connection according to driver error rules after rollback."
+      ],
+      "diagram": {
+        "title": "Only one reservation becomes accepted",
+        "stages": [
+          {
+            "title": "Both arrive",
+            "detail": "A and B both request one unit; stored remaining stock is one.",
+            "state": "active"
+          },
+          {
+            "title": "A commits",
+            "detail": "A's conditional update changes one row from one to zero; its reservation commits with it.",
+            "state": "success"
+          },
+          {
+            "title": "B rechecks",
+            "detail": "After the competing write, B changes zero rows and must report no stock. A rollback would have produced a different outcome.",
+            "state": "warning"
+          }
+        ],
+        "kind": "timeline"
+      },
+      "prediction": {
+        "question": "Will wrapping the old separate read and write in any transaction guarantee one winner?",
+        "choices": [
+          {
+            "text": "Yes, BEGIN alone serializes the business rule",
+            "feedback": "Atomic grouping alone does not remove every read/write race at the chosen isolation level.",
+            "correct": false
+          },
+          {
+            "text": "No; the invariant needs a suitable condition, lock, constraint or isolation policy",
+            "feedback": "Correct. State the rule and prove how the chosen mechanism preserves it under competition.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "isolation",
+        "locks",
+        "pool"
+      ]
+    },
+    {
+      "id": "remote-boundary",
+      "title": "A database rollback cannot unsend a request",
+      "paragraphs": [
+        "Suppose payment succeeds remotely but the local transaction later rolls back. The database cannot undo the provider's completed charge. Holding a transaction open during the remote call also occupies locks and a connection while the network is uncertain. Commit and remote completion are separate observations. A timeout means the caller stopped waiting; it does not prove the remote effect did not happen.",
+        "Record durable action identity and an explicit pending state, make the remote operation safely repeatable where its contract supports that, and reconcile uncertain results. The idempotency lesson owns the full recovery case. If later delivery of an event is required, durable intent belongs beside the local state; the background-work lesson owns outbox delivery. Do not turn this transaction lesson into a new queue or payment system.",
+        "After an uncertain commit acknowledgement, do not blindly create a second business action. Query using the stable action identity and reconcile the existing result. Report known facts separately: request received, local change committed, remote provider accepted and business action completed. These states need different evidence."
+      ],
+      "sourceIds": [
+        "retries",
+        "isolation"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "Two sessions reserve the last item while a payment dependency sometimes loses its reply.",
+    "known": "Assume one unit remains; a successful order must have one stock deduction and one stable action identity.",
+    "unknown": "Whether each attempt committed and whether the remote effect completed after a timeout.",
+    "question": "Choose a local reservation rule and identify which recovery cannot be solved by rollback.",
+    "reasoning": "Use a checked conditional update and related order write in one transaction, or a short lock-based decision. Prove one winner and rollback recovery with two controlled sessions. Treat payment timeout as uncertain and reconcile by the same action identity; database rollback cannot reverse a completed remote charge.",
+    "checks": [
+      "Pause two sessions at the competing write and record the winner.",
+      "Force rollback and verify stock/order stay consistent.",
+      "Lose commit/payment acknowledgements and require identity-based lookup."
+    ],
+    "mistakes": [
+      {
+        "title": "Retry the charge with a new ID",
+        "text": "That can create a second effect after the first succeeded."
+      },
+      {
+        "title": "Catch every transaction error and continue",
+        "text": "The transaction may require rollback; continuing can hide an uncommitted or invalid workflow."
+      }
+    ],
+    "changed": {
+      "question": "What if the rule spans two inventory rows?",
+      "answer": "Define the joint invariant, acquire required locks in one consistent order or use a suitably checked transaction policy, and retry the whole local decision when required. Do not assume a one-row condition protects a cross-row total."
+    },
+    "followups": [
+      "Why can a constraint protect a write path the service forgot?",
+      "Which transaction work is safe to replay and which remote work is not?"
+    ]
+  },
+  "verification": [
+    "Proposed two-session-last-stock-race",
+    "Proposed rollback-reservation-atomicity",
+    "Proposed deadlock-whole-transaction-retry",
+    "Proposed uncertain-remote-outcome-reconciliation"
+  ]
+}

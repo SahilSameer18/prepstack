@@ -1,0 +1,176 @@
+{
+  "slug": "http-contracts",
+  "title": "Make the HTTP promise clear",
+  "deck": "Method, status, headers and representation describe different parts of one observable operation.",
+  "goal": "Design resource and action endpoints whose repeat, update and failure behavior clients can understand.",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/request-lifecycle",
+      "label": "Request lifecycle"
+    },
+    {
+      "to": "/backend/lessons/serialization",
+      "label": "Serialization"
+    }
+  ],
+  "sources": [
+    {
+      "id": "http",
+      "title": "RFC 9110 — HTTP semantics",
+      "kind": "Standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "scope": "Fresh cached primary reading: safe/idempotent methods, media negotiation, conditional requests and status meanings."
+    },
+    {
+      "id": "rest",
+      "title": "Fielding — REST architectural style",
+      "kind": "Primary dissertation",
+      "url": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
+      "scope": "Earlier opened batch 3: client-server, stateless, cache, uniform interface, layered system and optional code-on-demand. Fresh reopen not performed here."
+    },
+    {
+      "id": "patch",
+      "title": "RFC 5789 — PATCH",
+      "kind": "Standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc5789.html",
+      "scope": "Earlier opened batch 3: partial change versus replacement, atomic patch application and non-universal idempotency."
+    },
+    {
+      "id": "fetch",
+      "title": "Fetch Standard — CORS protocol",
+      "kind": "Standard",
+      "url": "https://fetch.spec.whatwg.org/#http-cors-protocol",
+      "scope": "Fresh cached primary reading: browser response sharing, credentials and preflight."
+    }
+  ],
+  "sections": [
+    {
+      "id": "resource-representation",
+      "title": "Separate the thing from its description",
+      "paragraphs": [
+        "A resource is the thing the API identifies, such as an order or a cancellation operation. A representation is the data describing it now, perhaps JSON or HTML. An endpoint is the operation available at a target using a method. It need not map directly to one database table. Plural paths, camelCase fields and /v1 are conventions that a team can choose, not universal HTTP requirements.",
+        "REST is an architectural style with interacting constraints. Its stateless constraint does not prohibit stored orders, sessions as application data or a shared database. Its uniform interface involves resource identification, representations, self-descriptive messages and linked transitions. A JSON CRUD interface may use some of these ideas without every naming choice becoming REST law."
+      ],
+      "sourceIds": [
+        "http",
+        "rest"
+      ]
+    },
+    {
+      "id": "order-contract",
+      "title": "Walk creation, reading and cancellation",
+      "paragraphs": [
+        "Assume POST /orders accepts an order command and returns 201 plus Location only after creation is confirmed. GET on that location retrieves its current representation. If cancellation needs a separate long-running workflow, this API could accept POST /orders/o-7/cancellations and return 202 with a status reference. If it creates a cancellation resource immediately, 201 may fit that creation instead. Define which result actually happened.",
+        "GET is safe: the client is requesting a read, even though incidental access logging can occur. PUT replaces the target's writable representation; it does not require a client to send internal database timestamps. PATCH applies a described partial change and needs an explicit patch format. DELETE removes the target association under its contract; 200 with a result, 204 without content or 202 for accepted unfinished work can fit different outcomes."
+      ],
+      "diagram": {
+        "title": "What each response establishes",
+        "stages": [
+          {
+            "title": "POST order",
+            "detail": "Validate the command and perform its protected creation.",
+            "state": "creation pending"
+          },
+          {
+            "title": "201 Created",
+            "detail": "Order o-7 exists; Location identifies its resource.",
+            "state": "created"
+          },
+          {
+            "title": "GET order",
+            "detail": "Return the current selected representation, which may have changed.",
+            "state": "read current state"
+          },
+          {
+            "title": "Request cancellation",
+            "detail": "Acknowledge only the state actually reached: completed, resource created or pending.",
+            "state": "explicit cancellation lifecycle"
+          },
+          {
+            "title": "Read status",
+            "detail": "Pending acceptance and completed cancellation remain different observations.",
+            "state": "known business outcome"
+          }
+        ],
+        "kind": "flow"
+      },
+      "sourceIds": [
+        "http",
+        "patch"
+      ]
+    },
+    {
+      "id": "repeats-and-versions",
+      "title": "Repeat the effect, not necessarily the response",
+      "paragraphs": [
+        "Idempotent means identical repetitions have the same intended effect as one request. It does not mean identical response bytes. A repeated DELETE may return a different status while leaving the resource deleted. A PATCH that sets a note can be repeatable, while appending a line twice can duplicate it. POST is not universally duplicate creation either: a particular API can implement a deduplication contract.",
+        "The common failure is two clients reading version A and then replacing the order independently. The second write silently loses the first client's change. An ETag is an opaque representation validator. The client can send If-Match with the version it edited; the server must evaluate and enforce that condition with the update. A failed condition ordinarily produces 412. A preliminary check separated from the protected write can still race."
+      ],
+      "prediction": {
+        "question": "Two identical DELETE requests return 204 and then 404. Must the operation be non-idempotent?",
+        "choices": [
+          {
+            "text": "Yes; idempotent means the same response.",
+            "feedback": "Response equality is not the definition. The intended deletion effect can remain the same.",
+            "correct": false
+          },
+          {
+            "text": "No; compare their intended effects.",
+            "feedback": "Correct. Both leave the resource absent under this contract, even though responses differ.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "http",
+        "patch"
+      ]
+    },
+    {
+      "id": "headers-and-browsers",
+      "title": "Keep protocol and browser decisions separate",
+      "paragraphs": [
+        "Content-Type says what a sent representation is. Accept states which response media types a client prefers; Accept-Encoding concerns content coding such as compression. They are not interchangeable. An unacceptable request media type can produce 415. When response selection varies by request headers, Vary tells caches which request fields influenced that selection. Compression has CPU and decoded-size costs and does not parse JSON for the application.",
+        "HTTP/1.1 persistence, HTTP/2 multiplexing and HTTP/3 transport differ, while these semantics remain useful across versions. Multiplexing is not a promise of unlimited parallel business work. Browser CORS is another boundary: preflight can prevent a later request, while a sent request may still change state even if browser code cannot read its response. Use actual authentication, object permission and appropriate CSRF defenses; an allowed origin does not authorize an order."
+      ],
+      "sourceIds": [
+        "http",
+        "fetch"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "Two editors load the same order note. Both send a full replacement; the later response hides the first update.",
+    "known": "The API exposes an ETag and the requirement is to reject stale replacements.",
+    "unknown": "Whether version checking and the write form one protected decision.",
+    "question": "Write the client/server contract needed to prevent the silent overwrite.",
+    "reasoning": "The client sends If-Match with its read version. The server enforces that precondition atomically with the write and maps a mismatch to the documented conditional failure. The client fetches current state and offers a deliberate merge rather than blindly retrying stale data.",
+    "checks": [
+      "Safe reads do not perform requested mutations.",
+      "204 responses have no content.",
+      "Content-Type and Accept failures follow the stated contract.",
+      "Two same-version updates cannot silently both replace the value."
+    ],
+    "mistakes": [
+      {
+        "title": "Style rule as protocol rule",
+        "text": "Name house conventions explicitly and preserve HTTP semantics independently."
+      }
+    ],
+    "changed": {
+      "question": "Cancellation now continues after the response. Can 200 still mean it is complete?",
+      "answer": "Only if completion really occurred. Otherwise describe accepted pending work and a status path, often using 202. Acknowledging receipt is not evidence of completed cancellation."
+    },
+    "followups": [
+      "Does repeated PATCH set or append?",
+      "What does the client know after a lost response?"
+    ]
+  },
+  "verification": [
+    "Method/status/header contract matrix",
+    "Conditional update race and recovery",
+    "Negotiation and cache-variant behavior",
+    "Browser preflight versus actual permission boundaries"
+  ],
+  "version": "1.0.0"
+}

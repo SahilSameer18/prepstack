@@ -1,0 +1,185 @@
+{
+  "slug": "openapi",
+  "title": "Keep the described API and the running API together",
+  "deck": "A machine-readable contract makes promises visible; verification must still show the server keeps them.",
+  "goal": "Describe one operation precisely, distinguish tool evidence from behavior, and evolve the contract with old clients in mind.",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/http-contracts",
+      "label": "HTTP contracts"
+    },
+    {
+      "to": "/backend/lessons/error-contracts",
+      "label": "Error contracts"
+    },
+    {
+      "to": "/backend/lessons/validation",
+      "label": "Validation"
+    }
+  ],
+  "sources": [
+    {
+      "id": "oas",
+      "title": "OpenAPI Specification 3.1.1",
+      "kind": "Standard",
+      "url": "https://spec.openapis.org/oas/v3.1.1.html",
+      "scope": "Fresh cached primary reading: Info, Operation, Parameter, Request Body, Responses, Schema and Security Requirement Objects. Pinned reference, not claimed latest version."
+    },
+    {
+      "id": "schema",
+      "title": "JSON Schema Validation 2020-12",
+      "kind": "Standard",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation.html",
+      "scope": "Fresh cached primary reading: types, required, nullable unions, format and annotations."
+    },
+    {
+      "id": "aip",
+      "title": "Google AIP-158 — backward compatibility",
+      "kind": "First-party API guidance",
+      "url": "https://google.aip.dev/158#backwards-compatibility",
+      "scope": "Fresh cached primary reading: optional schema additions can still change observable list behavior."
+    },
+    {
+      "id": "types",
+      "title": "openapi-typescript — introduction",
+      "kind": "Official tool documentation",
+      "url": "https://openapi-ts.dev/introduction",
+      "scope": "Earlier opened batch 6: generated runtime-free types. No generator execution or tool-version compatibility claimed here."
+    }
+  ],
+  "sections": [
+    {
+      "id": "describe-boundary",
+      "title": "Write down the remote call",
+      "paragraphs": [
+        "OpenAPI describes an HTTP interface in a machine-readable document, commonly JSON or YAML. The specification defines the description format. An OpenAPI description is one API's document. Swagger UI and other tools can render such a description; the tool family and the standard are not the same thing. We use version 3.1.1 as a pinned teaching reference, without claiming it is the newest publication.",
+        "Describe server URLs, paths, methods, input locations, media types, schemas, responses and security requirements. Components let operations reuse named schemas and other definitions. Keep the specification-format version separate from the document's info.version and the API's own versioning policy. An operationId is optional in the specification; when used it must be unique. A team linter may reasonably require more metadata than the standard itself."
+      ],
+      "sourceIds": [
+        "oas"
+      ]
+    },
+    {
+      "id": "worked-description",
+      "title": "Describe an order-note change exactly",
+      "paragraphs": [
+        "Assume PATCH /orders/{orderId} accepts a required JSON body for this API's explicitly documented partial-edit contract. orderId is a required path parameter. The note property may be absent or a string or null: omission leaves it unchanged, null clears it. Saying the body is required does not make every body property required. Conversely, listing a property under properties does not require it to be present.",
+        "Document a confirmed 200 response, a safe invalid-input response, missing/inaccessible behavior and the stale-version response if conditional edits are required. Describe content types and response headers as well as fields. The excerpt below shows only the note schema; it is not a complete OpenAPI document or a claim of executable validation. A real example should be checked against the complete chosen schema."
+      ],
+      "code": {
+        "label": "OpenAPI 3.1.1 note-schema excerpt",
+        "value": "type: object\nproperties:\n  note:\n    type: [string, 'null']\n    maxLength: 500\nadditionalProperties: false"
+      },
+      "sourceIds": [
+        "oas",
+        "schema"
+      ]
+    },
+    {
+      "id": "tool-chain",
+      "title": "Know what each tool proves",
+      "paragraphs": [
+        "A description validator checks specification structure. A style linter can enforce naming and documentation policy. A mock returns described examples, useful while clients and servers are built separately. A generator produces client types or server shapes. A runtime validator checks actual received values within its supported dialect and configuration. These are distinct jobs, with different gaps.",
+        "The common failure is accepting a generated client's successful compilation as proof that the deployed server returns the promised shape. Runtime-free types do not inspect network bytes. The server can send a wrong media type, omit a field, expose private data or return success before committing. Execute requests against the actual implementation, validate its responses, and add business/permission/failure checks that a schema cannot express. A mock returning an order does not establish a durable order exists."
+      ],
+      "diagram": {
+        "title": "The evidence grows at each boundary",
+        "stages": [
+          {
+            "title": "Describe",
+            "detail": "State inputs, responses, security and business meaning for one operation.",
+            "state": "reviewable promise"
+          },
+          {
+            "title": "Validate and lint",
+            "detail": "Check format and chosen style policy; neither starts the business workflow.",
+            "state": "description checks"
+          },
+          {
+            "title": "Mock and generate",
+            "detail": "Support parallel work and static shapes using selected compatible tools.",
+            "state": "integration aids"
+          },
+          {
+            "title": "Validate runtime messages",
+            "detail": "Check real request/response media types, values and supported schema constraints.",
+            "state": "boundary evidence"
+          },
+          {
+            "title": "Exercise behavior",
+            "detail": "Verify protected writes, failures, old clients and actual deployed compatibility.",
+            "state": "bounded behavioral evidence"
+          }
+        ],
+        "kind": "flow"
+      },
+      "sourceIds": [
+        "oas",
+        "schema",
+        "types"
+      ]
+    },
+    {
+      "id": "evolve-compatible",
+      "title": "Compatibility is what old clients experience",
+      "paragraphs": [
+        "Renaming note to message breaks an old client that still sends or reads note. Adding a required request field also rejects previously valid calls. Adding an optional response field can be compatible if readers allow unknown fields. A new enum value may still break an exhaustive old reader. Tightening validation and silently changing ordering, default page size or empty-list behavior can be behaviorally breaking even when generated types compile.",
+        "Keep old and new clients in the rollout plan. Add compatible forms first, observe real migration where appropriate, and retire old behavior under an explicit version/deprecation policy. Documenting an authentication scheme does not enforce it; declaring an optional empty security requirement can even describe anonymous access. Object/account permission still needs implementation. Full identity design stays in the later security lesson rather than becoming hidden OpenAPI magic."
+      ],
+      "prediction": {
+        "question": "A new optional nextPageToken field appears, but the server now returns only the first page where old clients previously received all rows. Is this necessarily compatible?",
+        "choices": [
+          {
+            "text": "Yes; only an optional field was added.",
+            "feedback": "The observable result changed. Old clients may silently lose records without knowing to continue.",
+            "correct": false
+          },
+          {
+            "text": "No; compare the old behavior, not just field types.",
+            "feedback": "Correct. Pagination can be a breaking behavior change even with additive schema fields.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "oas",
+        "schema",
+        "aip"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "A contract renames order.totalMinor to total, but the new server ships before mobile clients update.",
+    "known": "Old deployed clients still read totalMinor. Both names would mean the same currency/units if offered together.",
+    "unknown": "Which readers reject extra fields and how client adoption can be observed.",
+    "question": "Propose a compatible transition and the evidence needed before removing the old field.",
+    "reasoning": "Keep the existing field while introducing the new form under a documented compatibility policy, if both can be kept consistent. Test old clients against new responses and avoid conflicting duplicate meaning. Retire only using an explicit supported-version plan and migration evidence; updating the description alone does not migrate installed clients.",
+    "checks": [
+      "Path/body required flags and null/absent behavior agree with runtime.",
+      "Actual statuses, media types and public fields match the description.",
+      "Old/new client-server combinations preserve intended behavior.",
+      "Security declarations agree with real denial tests."
+    ],
+    "mistakes": [
+      {
+        "title": "Generated equals enforced",
+        "text": "Separate compile-time shapes, runtime validation and business/permission behavior."
+      }
+    ],
+    "changed": {
+      "question": "The schema marks a missing field with default. Does that prove the server inserts it?",
+      "answer": "No. Defaults are descriptive annotations unless chosen application/tool behavior implements them. Verify the actual server and document the result."
+    },
+    "followups": [
+      "What does the mock leave unproved?",
+      "Which enum addition can break an old reader?"
+    ]
+  },
+  "verification": [
+    "Pinned OpenAPI dialect and selected-tool support",
+    "Actual schema/request/response parity",
+    "Old/new contract compatibility matrix",
+    "Generated artifact drift and runtime security/business gaps"
+  ],
+  "version": "1.0.0"
+}

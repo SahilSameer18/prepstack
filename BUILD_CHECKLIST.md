@@ -2,7 +2,7 @@
 
 ## Current execution
 
-### Phase 14.1 — implemented locally; PostgreSQL owner-confirmed, 0–4 YOE
+### Phase 14.2 and 14.3 — implemented locally, 0–4 YOE
 
 The owner selects Backend Engineering next, before Phase 9, confirms **0–4 YOE** and accepts service-led learning. Plan it as a flagship standalone public module with optional navigation/prerequisite/Knowledge links and no new scheduler/evidence/progress backend. The owner supplied all **31 transcripts**, saved separately. Review them in six batches (1–5, 6–10, 11–15, 16–20, 21–25, 26–31). [Canonical Phase 14 plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14), [initial research and complete playlist map](docs/content/source-notes/backend-phase140.md).
 
@@ -26,9 +26,14 @@ The owner selects Backend Engineering next, before Phase 9, confirms **0–4 YOE
 - [x] Implement the approved five-view reading foundation with PrepStack tokens, 34 stable topic identities/one available lesson, illustrative trace/prediction, unsaved practice, source bindings and reproducible local reference.
 - [x] Focused verification: 21 client assertions, 11 synthetic workflow cases (including actual ZIP extraction), four browser journeys, lint and final build/SEO. [Evidence](docs/content/checks/backend-phase141-output.json).
 - [x] Owner confirms PostgreSQL verification is correct (30 December 2026). Recorded as owner-reported verification; exact commands, scenario coverage and output were not supplied, and the agent did not rerun it. The earlier declined startup remains historical.
-- [ ] Owner reviews the implemented foundation; 14.2 authoring, independent human/learner/device review and release remain distinct next steps.
+- [x] Owner authorises the next combined 14.2/14.3 work. Independent human/learner/device review and release remain distinct statuses.
+- [x] Plan 14.2 + 14.3 together: 21 families (20 new + existing idempotency), topic-aware reader preparation, eight internal delivery batches and scoped evidence/coverage criteria. [Combined delivery plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#combined-142-and-143-delivery-plan--30-december-2026). The owner subsequently authorises the combined 14.2/14.3 implementation end to end, research first, preserving the approved UI/PrepStack colours and scoped verification.
 
-**Now authorised:** Phase 14.1 implementation and focused verification. Preserve the approved layout/teaching flow and reuse PrepStack colour/font/motion tokens. No new product service, progress/scheduler API, live provider, seed or embedding is authorised. Phase 9 is deferred, not removed; all original phase numbers and completed module content/progress remain intact. Source review, execution, independent human review, learner validation and publication are tracked separately. SQL deployment/ingestion was owner-reported “done” after the last checkpoint; this planning task does not independently verify that live state.
+- [x] Implement 20 new canonical lesson records and extend existing B12; preserve all 34 IDs/slugs, original anchors/downloads, shared design and unsaved practice.
+- [x] Check client/reader integrity, actual downloaded references, isolated PostgreSQL races/migrations/search, responsive browser flows, lint/build/SEO; record scoped evidence.
+- [x] Sync current plan/status/handoff/source/register records. [Final checkpoint](docs/content/checks/backend-phase142143-output.json).
+
+**Next proposed:** Phase 14.4. The 14.2/14.3 local technical work is complete; independent human review, learner/physical-device validation and owner publication decision remain separate. Pages remain accessible noindex. Knowledge export/ingestion stays in 14.7. Phase 9 remains deferred. No product service/progress/scheduler API, live provider, Atlas seed or embedding was added.
 
 ### Phase 5.3–5.4 — technically complete locally, 29 December 2026
 

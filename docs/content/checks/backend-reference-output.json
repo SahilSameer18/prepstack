@@ -1,0 +1,8 @@
+{
+  "scope": "Actual eight-file extracted ZIP/source parity and local Node/loopback HTTP execution; no cloud/provider guarantee.",
+  "archive": "client/public/backend/downloads/service-decisions-reference.zip",
+  "files": 8,
+  "tests": 36,
+  "result": "passed",
+  "runtime": "v24.21.0"
+}

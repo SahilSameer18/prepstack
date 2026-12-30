@@ -1,0 +1,165 @@
+{
+  "slug": "caching",
+  "title": "Cache a copy without confusing it with truth",
+  "deck": "A cache needs a freshness rule, an identity-safe key and a plan for missed or lost entries.",
+  "goal": "Trace cache-aside behavior, reproduce a stale refill and bound fallback during cache failure.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/database-reads",
+      "label": "Read freshness"
+    },
+    {
+      "to": "/backend/lessons/backpressure",
+      "label": "Bounded fallback work"
+    }
+  ],
+  "sources": [
+    {
+      "id": "expiry",
+      "title": "Redis: EXPIRE",
+      "kind": "official documentation",
+      "url": "https://redis.io/docs/latest/commands/expire/",
+      "scope": "Expiry semantics, TTL updates, replacement effects and clock considerations."
+    },
+    {
+      "id": "httpcache",
+      "title": "RFC 9111: HTTP caching",
+      "kind": "Internet standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "scope": "Freshness, validation, shared-cache authorization and cache directives."
+    },
+    {
+      "id": "retries",
+      "title": "AWS: Timeouts, retries and backoff with jitter",
+      "kind": "first-party engineering reference",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "scope": "Bounded retry/fallback load and synchronized work."
+    }
+  ],
+  "sections": [
+    {
+      "id": "copy",
+      "title": "Define what the copy is allowed to answer",
+      "paragraphs": [
+        "A cache stores a reusable copy so repeated work may be avoided. The source of truth is the system whose accepted state decides correctness. If the cache is disposable, losing it must not erase the only copy of an accepted business fact. Decide which answers may be slightly old and which require current authority. A public product description and a current permission decision need different freshness rules.",
+        "Caches can sit in a browser, CDN, reverse proxy, application process or shared service such as Redis. A local map avoids a network call but different processes have different copies and lifetimes. A shared cache reduces that particular divergence; it does not make database and cache changes atomic. A second tier adds another invalidation boundary. Do not prescribe a fixed local or network-cache latency without a named measurement."
+      ],
+      "sourceIds": [
+        "httpcache",
+        "expiry"
+      ]
+    },
+    {
+      "id": "normal-flow",
+      "title": "Walk a miss before celebrating a hit",
+      "paragraphs": [
+        "In cache-aside, the application checks the cache, reads the source on a miss, and fills the cache for later readers. Cache-aside is this lesson's explicit design, not a built-in guarantee from Redis. A hit avoids that source read only if the entry is usable for this caller and freshness rule. Bound key length, value size and cache time; avoid storing an unbounded query result under a convenient key.",
+        "Time to live, or TTL, is how long an entry may remain before expiry. It limits a copy's lifetime, not the time since the underlying fact last changed. A reader can fill an already-old database snapshot near the end of a write race. Redis replacement commands can remove an existing timeout, so set the intended expiry with the write according to the selected command's contract. Verify overwrite, renewal and negative/zero-expiry cases."
+      ],
+      "sourceIds": [
+        "expiry",
+        "httpcache"
+      ]
+    },
+    {
+      "id": "stale-refill",
+      "title": "Deleting on write still has a race",
+      "paragraphs": [
+        "Original worked sequence, assumptions: source revision 1 says 'Old'; the cache is empty. Reader A reads revision 1 and pauses before filling. Writer B commits revision 2, saying 'New', and invalidates the cache. A resumes and stores revision 1 after that invalidation. The next hit is stale even though B correctly deleted the old key. A shared cache alone does not fix this ordering.",
+        "Choose a mechanism that matches the freshness requirement. A monotonic revision or generation can reject a fill captured before the current generation; immutable versioned keys can separate versions if discovering the current version is itself correct. A short TTL only bounds exposure under stated fill/replica assumptions. Where stale data is unacceptable, read current authority or use a documented stronger design. Coordinate every write path and test the exact invalidation/fill interleaving."
+      ],
+      "diagram": {
+        "title": "A late reader restores an old value",
+        "stages": [
+          {
+            "title": "Capture old source",
+            "detail": "A reads revision 1 on a miss and pauses before its cache write.",
+            "state": "active"
+          },
+          {
+            "title": "Commit new source",
+            "detail": "B commits revision 2 and deletes the old cache key; cache is now empty.",
+            "state": "warning"
+          },
+          {
+            "title": "Guard the refill",
+            "detail": "A's revision-1 fill must be rejected by a generation/version rule; an unconditional SET would make the next hit stale.",
+            "state": "success"
+          }
+        ],
+        "kind": "timeline"
+      },
+      "prediction": {
+        "question": "Does deleting the cache immediately after every database update guarantee fresh reads?",
+        "choices": [
+          {
+            "text": "Yes, all readers must then fetch new data",
+            "feedback": "An earlier miss may already hold an old value and refill after deletion.",
+            "correct": false
+          },
+          {
+            "text": "No, late fills and other write paths still matter",
+            "feedback": "Correct. Trace the ordering and enforce a freshness policy rather than relying on deletion alone.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "expiry",
+        "httpcache"
+      ]
+    },
+    {
+      "id": "failure-privacy",
+      "title": "Protect the source when entries disappear",
+      "paragraphs": [
+        "A stampede happens when many callers miss the same key and all recompute it. Coalesce concurrent fills for one key where appropriate, limit total fills and spread expiries with bounded jitter. A stale permitted value can sometimes be served during refresh, but that is a product freshness decision. A dead fill owner or expired coordination lease must not leave readers waiting forever.",
+        "Original ratio example, assumptions: 900 hits among 1,000 lookups gives 900 / 1,000 = 90%. That leaves 100 source reads in the simple one-read-per-miss model. Cache loss changes that to as many as 1,000: 1,000 / 100 = ten times the previous source traffic. A high hit ratio therefore does not prove safe fallback. Apply admission limits and observe useful completions, origin work and stale answers.",
+        "Keys must include every relevant identity and representation dimension: tenant, caller-dependent scope, resource, locale and version as needed. A cached private response under only a resource ID can leak across users. HTTP private prevents shared-cache storage; no-cache allows storage but requires validation before reuse; no-store directs caches not to store. These directives do not replace authorization. Write-through still faces cold keys, eviction and partial failure. Write-behind acknowledges before source persistence only under an explicit durable buffering/recovery contract; defer that design to the background-work lesson rather than treating it as a fast ordinary cache."
+      ],
+      "sourceIds": [
+        "httpcache",
+        "expiry",
+        "retries"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "A profile service deletes its shared cache after an update, yet an old name reappears. Cache outage also overloads its database.",
+    "known": "Assume A captured revision 1 before B committed revision 2; normal traffic has 900 hits in 1,000 lookups.",
+    "unknown": "Fill ordering, authoritative revision checks, all write paths and the database's uncached capacity.",
+    "question": "Explain the stale refill and calculate the simple outage load increase.",
+    "reasoning": "A can write revision 1 after B's invalidation. Reject older fills with a tested generation/version rule or use current authority where needed. Under the assumed model misses rise from 100 to 1,000, a tenfold increase; bound fallback rather than letting every request reach the source.",
+    "checks": [
+      "Pause a revision-1 fill until after revision-2 invalidation.",
+      "Expire many keys together and assert bounded recomputation.",
+      "Stop the cache and verify controlled rejection and recovery.",
+      "Request the same resource as two tenants and compare cache keys."
+    ],
+    "mistakes": [
+      {
+        "title": "Long TTL fixes load",
+        "text": "It can increase stale exposure and still does not protect a full cache loss."
+      },
+      {
+        "title": "Shared means consistent",
+        "text": "Shared location does not order source writes and cache fills."
+      }
+    ],
+    "changed": {
+      "question": "What if the cached value decides access?",
+      "answer": "Do not accept the old freshness budget automatically. Recheck current authoritative permission or use a documented revocation guarantee before exposing content. Key scoping alone cannot repair a stale permission fact."
+    },
+    "followups": [
+      "Why can an entry be stale immediately after it is filled?",
+      "How does a cached missing result get invalidated after creation?"
+    ]
+  },
+  "verification": [
+    "Proposed stale-refill-generation-guard",
+    "Proposed deterministic-expiry-and-stampede",
+    "Proposed cache-loss-bounded-fallback",
+    "Proposed identity-sensitive-cache-key"
+  ]
+}

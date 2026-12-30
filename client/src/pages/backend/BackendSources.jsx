@@ -1,10 +1,12 @@
 import { useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useOutletContext } from "react-router-dom";
 import { ArrowLeft, ArrowSquareOut } from "@phosphor-icons/react";
-import { IDEMPOTENCY_PATH, sources } from "../../data/backend/lesson";
+
 
 export default function BackendSources() {
   const { hash } = useLocation();
+  const { topic, content, path } = useOutletContext();
+  const sources = content.sources;
   useEffect(() => {
     const frame = requestAnimationFrame(() =>
       document
@@ -15,10 +17,10 @@ export default function BackendSources() {
   }, [hash]);
   return (
     <article className="be-sources">
-      <Link className="be-back" to={IDEMPOTENCY_PATH}>
+      <Link className="be-back" to={path}>
         <ArrowLeft /> Back to the lesson
       </Link>
-      <p className="be-breadcrumb">Idempotency / Technical sources</p>
+      <p className="be-breadcrumb">{topic.title} / Technical sources</p>
       <h1>
         Know which promise
         <br />

@@ -1,0 +1,182 @@
+{
+  "slug": "error-contracts",
+  "title": "Explain failure without exposing the service",
+  "deck": "Clients need a stable decision; operators need private evidence; neither should guess whether an effect happened.",
+  "goal": "Map failure classes into useful safe responses and retain uncertainty when the business outcome is unknown.",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/http-contracts",
+      "label": "HTTP contracts"
+    },
+    {
+      "to": "/backend/lessons/service-structure",
+      "label": "Service responsibilities"
+    }
+  ],
+  "sources": [
+    {
+      "id": "problem",
+      "title": "RFC 9457 — Problem Details for HTTP APIs",
+      "kind": "Standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457.html",
+      "scope": "Fresh cached primary reading: sections 3–5, members, extensions, type identity, status advisory nature and disclosure limits."
+    },
+    {
+      "id": "http",
+      "title": "RFC 9110 — status codes",
+      "kind": "Standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15",
+      "scope": "Fresh cached primary reading: client/server failure meanings and conditional failures."
+    },
+    {
+      "id": "middleware",
+      "title": "Express — using middleware",
+      "kind": "Official documentation",
+      "url": "https://expressjs.com/en/guide/using-middleware.html",
+      "scope": "Fresh cached primary reading: error middleware's framework-specific continuation contract."
+    },
+    {
+      "id": "errors",
+      "title": "Express — error handling",
+      "kind": "Official documentation",
+      "url": "https://expressjs.com/en/guide/error-handling/",
+      "scope": "Earlier actual primary reading in batch 2: returned promise handling, callback/detached errors and already-sent headers; fresh reopen not performed here."
+    }
+  ],
+  "sections": [
+    {
+      "id": "classify-failure",
+      "title": "Start with what is actually known",
+      "paragraphs": [
+        "An error contract tells the client what failed, what it can safely do next and how to find support evidence. Separate invalid input, forbidden work, missing resources, state conflicts and unexpected dependency or server failures. A network disconnect before an HTTP response is a different observation from receiving a valid 503. Neither observation alone proves a protected effect did not happen.",
+        "A schema mistake the caller can fix should not become an unexplained 500. An unknown storage failure should not become a made-up field error. Map known failures at a boundary that understands their meaning. Preserve the underlying private diagnostic cause for investigation, while returning only information intended for that caller."
+      ],
+      "sourceIds": [
+        "http",
+        "problem"
+      ]
+    },
+    {
+      "id": "worked-problem",
+      "title": "Give machines identity and people a useful message",
+      "paragraphs": [
+        "Assume an order request contains quantity zero. This example uses 422 for syntactically valid content that violates accepted input rules. It returns application/problem+json with the shape below. The type URI identifies a stable problem definition; the title gives its short summary. Detail explains this occurrence. Instance identifies this occurrence if supplied, with access controls if resolving it reveals private data.",
+        "The optional errors extension supplies field-specific guidance. A client should branch on the documented type or stable extension code, not parse English detail text. RFC 9457 requires clients to ignore unknown extension members, allowing compatible additions. Its status member is advisory; the actual HTTP status still matters. Keep the emitted status and body consistent rather than sending every failure as HTTP 200."
+      ],
+      "code": {
+        "label": "Assumed validation response body",
+        "value": "{\"type\":\"https://api.example.test/problems/invalid-order\",\"title\":\"Order input is invalid\",\"status\":422,\"detail\":\"Fix the quantity before trying again.\",\"instance\":\"/request-errors/r-7\",\"errors\":[{\"field\":\"quantity\",\"code\":\"positive-integer\"}]}"
+      },
+      "sourceIds": [
+        "problem",
+        "http"
+      ]
+    },
+    {
+      "id": "propagation",
+      "title": "Give every failure one owner",
+      "paragraphs": [
+        "The service reports a known application failure or raises an unexpected one. The controller or error boundary chooses the public mapping. A low-level helper should not both send a response and return a value that makes the controller continue as if nothing happened. That split ownership creates double sends and protected work after a denial.",
+        "Error propagation depends on the framework and execution boundary. Express error middleware uses its error continuation and four-argument handler. A returned promise rejection and an unrelated detached callback are not automatically the same path. Once streaming headers and content have started, a new status and complete JSON error document may no longer be possible. Define how to stop the stream and record its failure; do not pretend the client received a normal structured error."
+      ],
+      "diagram": {
+        "title": "One failure, two appropriate views",
+        "stages": [
+          {
+            "title": "Failure occurs",
+            "detail": "Quantity is invalid, a business conflict occurs or a dependency fails.",
+            "state": "classified or unexpected failure"
+          },
+          {
+            "title": "Propagate",
+            "detail": "Return through the owned error path; stop normal work.",
+            "state": "single owner"
+          },
+          {
+            "title": "Map public result",
+            "detail": "Choose truthful status, stable problem type and safe correction guidance.",
+            "state": "client decision"
+          },
+          {
+            "title": "Record private evidence",
+            "detail": "Keep redacted cause and correlation reference in the appropriate private channel.",
+            "state": "diagnostic evidence"
+          },
+          {
+            "title": "Respect response state",
+            "detail": "Before headers send a problem; after streaming begins use the defined stream failure policy.",
+            "state": "honest transport outcome"
+          }
+        ],
+        "kind": "flow"
+      },
+      "sourceIds": [
+        "errors",
+        "middleware",
+        "problem"
+      ]
+    },
+    {
+      "id": "uncertainty-and-disclosure",
+      "title": "An error is not permission to repeat an effect",
+      "paragraphs": [
+        "The specific dangerous failure is reporting payment failed after a timeout and inviting a fresh charge, even though the provider may have accepted it. Preserve the operation's uncertain state and stable identity. Recovery belongs to the idempotency/deadline lessons; a prettier error envelope cannot resolve a cross-system outcome. Likewise, do not automatically label every dependency problem 502. Gateway status meanings and the actual role of the service matter.",
+        "Exclude stack traces, SQL, credentials, internal paths and raw submitted secrets from public detail. Even object existence can be sensitive, so not-found versus forbidden behavior must follow the access policy. Useful errors identify correction or support action without turning the problem document into a debugging dump. Bound validation-error lists and message sizes so one bad request cannot generate an excessive response."
+      ],
+      "prediction": {
+        "question": "A timed-out order call returns a problem titled Temporary failure. Is a fresh create request now safe?",
+        "choices": [
+          {
+            "text": "Yes; the error title proves there was no order.",
+            "feedback": "The title describes a failure observation, not the durable effect. A timeout can hide successful creation.",
+            "correct": false
+          },
+          {
+            "text": "Only under the operation's documented recovery or deduplication contract.",
+            "feedback": "Correct. Determine the existing operation's outcome and preserve its identity.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "problem",
+        "http",
+        "errors"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "A handler catches every exception, returns 200 with success:false, and includes the database exception text.",
+    "known": "Clients use HTTP status for failure handling. Some exceptions contain internal SQL and connection details.",
+    "unknown": "Which exceptions are known input/state failures and which happened after an effect committed.",
+    "question": "Replace this with a safe truthful error boundary.",
+    "reasoning": "Classify only recognized failures, map them to documented status/problem types, and send a generic safe response for unexpected cases. Keep a redacted private cause with correlation. Preserve uncertainty when the effect is unknown. Do not convert every exception into a retry instruction.",
+    "checks": [
+      "Malformed/invalid/conflict/unexpected cases have the intended status and media type.",
+      "Public output never includes a synthetic secret or stack trace.",
+      "Unknown extensions remain compatible for an old client.",
+      "Late stream failure cannot generate a second structured response."
+    ],
+    "mistakes": [
+      {
+        "title": "English text as machine code",
+        "text": "Use a stable documented problem identifier; wording can change or be translated."
+      }
+    ],
+    "changed": {
+      "question": "Validation discovers many bad fields. Should the server echo the whole request?",
+      "answer": "No. Return bounded field paths and safe correction codes/messages. Sensitive values and private diagnostic material still stay out."
+    },
+    "followups": [
+      "What does this failure prove about the business state?",
+      "Who owns detached-task errors?"
+    ]
+  },
+  "verification": [
+    "Status/problem/media-type parity",
+    "Sent-header and detached-task error paths",
+    "Public output redaction and bounded field errors",
+    "Lost-response uncertainty and safe client recovery"
+  ],
+  "version": "1.0.0"
+}

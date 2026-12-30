@@ -1,0 +1,839 @@
+{
+  "recordedAt": "2026-12-30",
+  "scope": "Phase 14.2/14.3 local technical checkpoint; not independent human review, publication or provider certification.",
+  "catalogue": {
+    "groups": 8,
+    "stableTopics": 34,
+    "available": 21,
+    "newLessons": 20,
+    "outlines": 13,
+    "existingIdempotencyVersion": "1.1.0",
+    "identitiesAndSlugsMatchHEAD": true
+  },
+  "checks": {
+    "client": {
+      "files": 5,
+      "tests": 25,
+      "result": "passed"
+    },
+    "downloadedReference": {
+      "tests": 36,
+      "files": 8,
+      "result": "passed",
+      "detail": "backend-reference-output.json"
+    },
+    "postgres": {
+      "checks": 21,
+      "result": "passed",
+      "detail": "backend-data-output.json",
+      "scope": "Actual isolated loopback PostgreSQL 18.7; generated schema cleaned."
+    },
+    "browser": {
+      "journeys": 6,
+      "result": "passed across initial and targeted runs",
+      "detail": "Initial four foundation journeys and sixth mechanism journey passed. Fifth needed an explicit wait for lazy curriculum rows; targeted rerun passed all 21 readers. Sixth rerun passed with saved captures. No claim of a second complete suite run."
+    },
+    "lint": "passed: npm run lint -- --quiet",
+    "build": "passed: 394 prerendered / 212 indexable / SEO zero warnings; existing shared/PDF size warning remains",
+    "staticContent": "passed: backend-content-output.json",
+    "visualReview": "Agent inspected request lifecycle phone/dark and object storage desktop/light captures; automated representative 390/768/1440 overflow and keyboard checks passed. Not a physical-device or learner study."
+  },
+  "primaryResearch": {
+    "acquisition": "backend-primary-sources-output.json",
+    "freshPublicPages": 36,
+    "records": [
+      "docs/content/source-notes/backend-phase142-research.md",
+      "docs/content/source-notes/backend-phase143-research.md"
+    ],
+    "scope": "Relevant primary passages plus six existing batch reviews; retrieval is not blanket verification of every technical claim."
+  },
+  "coverageMeaning": "Chapter rows identify research homes; section/source bindings are concrete authoring references, not automatic proof that every retained subtopic is fully taught or every provider behavior executed. Existing detailed batch records retain context, deferred homes and verification limits.",
+  "topicCoverage": [
+    {
+      "id": "backend.request-lifecycle",
+      "label": "B01",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/request-lifecycle.json",
+      "sectionIds": [
+        "request-inputs",
+        "order-walkthrough",
+        "early-exits",
+        "lifetime-and-evidence"
+      ],
+      "sourceIds": [
+        "routing",
+        "middleware",
+        "http",
+        "runtime"
+      ],
+      "chapterRows": [
+        "01.02",
+        "01.03",
+        "01.04",
+        "03.01",
+        "03.02",
+        "03.03",
+        "03.04",
+        "05.01",
+        "05.02",
+        "05.03",
+        "05.16",
+        "05.18",
+        "06.01",
+        "06.02",
+        "06.03",
+        "06.04",
+        "06.05",
+        "06.07",
+        "06.08",
+        "10.01",
+        "10.02",
+        "11.04",
+        "28.10"
+      ],
+      "sha256": "d72c12fac38d513380d5220e250092fa22a76a0f12f32e5907928d891fa37c5a"
+    },
+    {
+      "id": "backend.serialization",
+      "label": "B02",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/serialization.json",
+      "sectionIds": [
+        "wire-meaning",
+        "worked-order",
+        "missing-null-precision",
+        "formats-and-evolution"
+      ],
+      "sourceIds": [
+        "json",
+        "schema",
+        "time",
+        "protobuf"
+      ],
+      "chapterRows": [
+        "01.05",
+        "05.04",
+        "05.14",
+        "05.15",
+        "05.17",
+        "07.01",
+        "07.02",
+        "07.03",
+        "07.04",
+        "07.05",
+        "09.10",
+        "12.07",
+        "24.03"
+      ],
+      "sha256": "ed6378df10d1b92a0c1a58959a625a1b773b097c6d64c31e10119cec181d00dc"
+    },
+    {
+      "id": "backend.request-context",
+      "label": "B03",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/request-context.json",
+      "sectionIds": [
+        "scoped-values",
+        "overlap-trace",
+        "deadline-cancellation",
+        "middleware-boundaries"
+      ],
+      "sourceIds": [
+        "context",
+        "async",
+        "middleware",
+        "fetch"
+      ],
+      "chapterRows": [
+        "01.08",
+        "01.09",
+        "10.02",
+        "10.07",
+        "10.08",
+        "16.10",
+        "18.10"
+      ],
+      "sha256": "6bcf4589dee5851b11f4d41b5b863c02623618ca5bcd4e47a6c491f7cbe1c6eb"
+    },
+    {
+      "id": "backend.service-structure",
+      "label": "B04",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/service-structure.json",
+      "sectionIds": [
+        "decisions-not-folders",
+        "order-use-case",
+        "atomic-workflow",
+        "errors-and-dependencies"
+      ],
+      "sourceIds": [
+        "middleware",
+        "context",
+        "http",
+        "transaction"
+      ],
+      "chapterRows": [
+        "01.10",
+        "01.14",
+        "09.01",
+        "10.01",
+        "10.03",
+        "10.05",
+        "10.06",
+        "16.02",
+        "22.08",
+        "27.07"
+      ],
+      "sha256": "623856ee6d7d8b74cbe0ebed7f2a5a344071a946ba50fe150918ad19ce1266cb"
+    },
+    {
+      "id": "backend.concurrency",
+      "label": "B05",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/concurrency.json",
+      "sectionIds": [
+        "waiting-running",
+        "state-machine",
+        "stale-check-race",
+        "bounded-work"
+      ],
+      "sourceIds": [
+        "loop",
+        "workers",
+        "context",
+        "memory"
+      ],
+      "chapterRows": [
+        "01.25",
+        "10.08",
+        "13.07",
+        "23.01",
+        "23.02",
+        "23.03",
+        "23.04",
+        "23.05",
+        "23.06",
+        "23.07",
+        "23.08",
+        "23.09",
+        "23.10",
+        "23.11",
+        "23.12",
+        "23.13",
+        "23.14",
+        "28.11",
+        "31.07"
+      ],
+      "sha256": "7ad032597dc9b2d7211f7263d05af4ff8af31a78d54244bf35a828c0bfafee48"
+    },
+    {
+      "id": "backend.graceful-shutdown",
+      "label": "B06",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/graceful-shutdown.json",
+      "sectionIds": [
+        "state-lifetimes",
+        "drain-worked",
+        "budgets-and-runtime",
+        "failure-recovery"
+      ],
+      "sourceIds": [
+        "http",
+        "process",
+        "context",
+        "db"
+      ],
+      "chapterRows": [
+        "01.22",
+        "05.16",
+        "19.01",
+        "19.02",
+        "19.03",
+        "19.04",
+        "19.05",
+        "19.06",
+        "19.07",
+        "19.08",
+        "19.09",
+        "19.10",
+        "21.15",
+        "22.02",
+        "22.09",
+        "24.04",
+        "24.06",
+        "24.07",
+        "28.09",
+        "28.10",
+        "28.12",
+        "31.10",
+        "31.12"
+      ],
+      "sha256": "7b57daa1026ee6a29b25b768a38cfa165943b3386e7130d708fd2e0b30581a79"
+    },
+    {
+      "id": "backend.http-contracts",
+      "label": "B07",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/http-contracts.json",
+      "sectionIds": [
+        "resource-representation",
+        "order-contract",
+        "repeats-and-versions",
+        "headers-and-browsers"
+      ],
+      "sourceIds": [
+        "http",
+        "rest",
+        "patch",
+        "fetch"
+      ],
+      "chapterRows": [
+        "01.11",
+        "01.12",
+        "05.04",
+        "05.05",
+        "05.06",
+        "05.07",
+        "05.08",
+        "05.11",
+        "05.12",
+        "05.14",
+        "11.01",
+        "11.02",
+        "11.03",
+        "11.04",
+        "11.05",
+        "11.06",
+        "11.07",
+        "11.08",
+        "11.09",
+        "11.11",
+        "11.12",
+        "11.13",
+        "11.14",
+        "11.15",
+        "25.12"
+      ],
+      "sha256": "5b7abaee2be3306575cf86236c042cbfa6f8e10980f20063d3318c95c6754a57"
+    },
+    {
+      "id": "backend.error-contracts",
+      "label": "B08",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/error-contracts.json",
+      "sectionIds": [
+        "classify-failure",
+        "worked-problem",
+        "propagation",
+        "uncertainty-and-disclosure"
+      ],
+      "sourceIds": [
+        "problem",
+        "http",
+        "middleware",
+        "errors"
+      ],
+      "chapterRows": [
+        "01.19",
+        "05.11",
+        "05.12",
+        "06.07",
+        "11.13",
+        "16.01",
+        "16.03",
+        "16.09",
+        "16.10"
+      ],
+      "sha256": "f954433106d4e3c2f1fe63726d5c7ef35e5e0ae117aa1087eb8b83447415532f"
+    },
+    {
+      "id": "backend.validation",
+      "label": "B09",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/validation.json",
+      "sectionIds": [
+        "boundary-rules",
+        "worked-validation",
+        "normalization-risks",
+        "invariants-and-errors"
+      ],
+      "sourceIds": [
+        "schema",
+        "http",
+        "input",
+        "constraints"
+      ],
+      "chapterRows": [
+        "01.07",
+        "06.03",
+        "07.05",
+        "09.01",
+        "09.02",
+        "09.03",
+        "09.04",
+        "09.05",
+        "09.06",
+        "09.07",
+        "09.08",
+        "09.09",
+        "09.10",
+        "09.11",
+        "10.04",
+        "11.08",
+        "16.05",
+        "24.24",
+        "27.15"
+      ],
+      "sha256": "1c6a5f4eaac0ae87c19ebf098f0e95c18e05d2bffee66fbff6b575d561309f46"
+    },
+    {
+      "id": "backend.pagination",
+      "label": "B10",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/pagination.json",
+      "sectionIds": [
+        "bounded-collection",
+        "offset-worked",
+        "cursor-mechanism",
+        "consistency-boundaries"
+      ],
+      "sourceIds": [
+        "aip",
+        "ordering",
+        "schema"
+      ],
+      "chapterRows": [
+        "06.04",
+        "11.10",
+        "11.11"
+      ],
+      "sha256": "cb45fd5051575bd4ed418308b2c3c14859f949e18f0b862ade25c5ae493b94b8"
+    },
+    {
+      "id": "backend.openapi",
+      "label": "B11",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/openapi.json",
+      "sectionIds": [
+        "describe-boundary",
+        "worked-description",
+        "tool-chain",
+        "evolve-compatible"
+      ],
+      "sourceIds": [
+        "oas",
+        "schema",
+        "aip",
+        "types"
+      ],
+      "chapterRows": [
+        "01.30",
+        "06.06",
+        "11.07",
+        "11.12",
+        "11.15",
+        "29.01",
+        "29.02",
+        "29.03",
+        "29.04",
+        "29.05",
+        "29.06",
+        "29.07",
+        "29.08",
+        "29.09",
+        "29.10",
+        "29.11",
+        "29.12"
+      ],
+      "sha256": "660247e80e55f92487b1857a9aee5daa21f20ddb9d20f7befe0e7a07ade45027"
+    },
+    {
+      "id": "backend.idempotency",
+      "label": "B12",
+      "version": "1.1.0",
+      "content": "client/src/pages/backend/BackendLesson.jsx",
+      "sectionIds": [
+        "recovery-ownership"
+      ],
+      "sourceIds": [
+        "see original lesson.js and Phase 14.1 source record"
+      ],
+      "chapterRows": [
+        "05.08",
+        "11.06"
+      ],
+      "sha256": "4b25c4378456ec1a49ea8d176ab8226e2ac68d8224e1bad3b4bee16f0ae67252"
+    },
+    {
+      "id": "backend.timeouts-and-retries",
+      "label": "B13",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/timeouts-and-retries.json",
+      "sectionIds": [
+        "boundary",
+        "budget",
+        "owner",
+        "spread"
+      ],
+      "sourceIds": [
+        "retries"
+      ],
+      "chapterRows": [
+        "01.19",
+        "16.01",
+        "16.04",
+        "16.09",
+        "19.08",
+        "27.09",
+        "30.05",
+        "30.13"
+      ],
+      "sha256": "513c3441319690893732416b1c1acb6e4d20748475ab949b143d7d019200e180"
+    },
+    {
+      "id": "backend.backpressure",
+      "label": "B14",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/backpressure.json",
+      "sectionIds": [
+        "three-bounds",
+        "worked-burst",
+        "rate-policy",
+        "recovery"
+      ],
+      "sourceIds": [
+        "retries",
+        "connections",
+        "pool"
+      ],
+      "chapterRows": [
+        "01.24",
+        "05.15",
+        "20.09",
+        "21.06",
+        "21.14",
+        "21.15",
+        "22.03",
+        "24.03",
+        "24.09",
+        "24.21",
+        "24.22",
+        "26.03",
+        "26.16",
+        "28.11"
+      ],
+      "sha256": "5fd48f442e7a914d40ee19bca45b2d6bff22b8d845bb49033e33fa09f4776724"
+    },
+    {
+      "id": "backend.connection-pooling",
+      "label": "B15",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/connection-pooling.json",
+      "sectionIds": [
+        "borrow",
+        "budget",
+        "wait",
+        "scope"
+      ],
+      "sourceIds": [
+        "pool",
+        "connections"
+      ],
+      "chapterRows": [
+        "19.09",
+        "21.11"
+      ],
+      "sha256": "7b0641b6c70a730866af7165825ba94925d1f09e375f8a85f523909006da3055"
+    },
+    {
+      "id": "backend.database-reads",
+      "label": "B16",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/database-reads.json",
+      "sectionIds": [
+        "query-count",
+        "plan",
+        "index-fit",
+        "freshness"
+      ],
+      "sourceIds": [
+        "plans",
+        "index",
+        "isolation"
+      ],
+      "chapterRows": [
+        "01.13",
+        "10.06",
+        "12.01",
+        "12.02",
+        "12.03",
+        "12.04",
+        "12.05",
+        "12.06",
+        "12.07",
+        "12.09",
+        "12.10",
+        "12.11",
+        "12.12",
+        "21.09",
+        "21.10",
+        "22.04"
+      ],
+      "sha256": "cd7a025d9e0b41979eea1f629d51070d67ff90587523b37006e8fd159f3282bb"
+    },
+    {
+      "id": "backend.transactions",
+      "label": "B17",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/transactions.json",
+      "sectionIds": [
+        "invariant",
+        "conditional",
+        "locks-retries",
+        "remote-boundary"
+      ],
+      "sourceIds": [
+        "isolation",
+        "locks",
+        "pool",
+        "retries"
+      ],
+      "chapterRows": [
+        "01.13",
+        "11.09",
+        "12.04",
+        "12.09",
+        "12.12",
+        "16.03",
+        "23.12",
+        "23.13",
+        "24.19",
+        "24.25",
+        "27.08"
+      ],
+      "sha256": "ce6f1717c1e6d6f2c1b8ee9bf20f429796a91ecb86ea68f77a9c6a31e61fef3f"
+    },
+    {
+      "id": "backend.schema-migrations",
+      "label": "B18",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/schema-migrations.json",
+      "sectionIds": [
+        "compatibility",
+        "worked-change",
+        "locks",
+        "validation-rollback"
+      ],
+      "sourceIds": [
+        "alter",
+        "index",
+        "locks"
+      ],
+      "chapterRows": [
+        "12.08",
+        "31.13"
+      ],
+      "sha256": "240dd12ec6a1755cf8871be3dd6c3c52c096c60eeb6a14fb5bd1be05c0323562"
+    },
+    {
+      "id": "backend.caching",
+      "label": "B19",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/caching.json",
+      "sectionIds": [
+        "copy",
+        "normal-flow",
+        "stale-refill",
+        "failure-privacy"
+      ],
+      "sourceIds": [
+        "expiry",
+        "httpcache",
+        "retries"
+      ],
+      "chapterRows": [
+        "01.15",
+        "05.13",
+        "13.01",
+        "13.02",
+        "13.03",
+        "13.04",
+        "13.05",
+        "13.06",
+        "13.07",
+        "13.08",
+        "13.09",
+        "21.12",
+        "21.13",
+        "22.05",
+        "25.10",
+        "25.11"
+      ],
+      "sha256": "fc349795fa0c0514a4b297fc47e122b740069f21362d85bd0b363b1b2235b352"
+    },
+    {
+      "id": "backend.search",
+      "label": "B33",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/search.json",
+      "sectionIds": [
+        "meaning",
+        "inverted",
+        "rank",
+        "derived-state"
+      ],
+      "sourceIds": [
+        "intro",
+        "gin",
+        "plans"
+      ],
+      "chapterRows": [
+        "01.18",
+        "15.01",
+        "15.02",
+        "15.03",
+        "15.04",
+        "15.05",
+        "15.06",
+        "15.07",
+        "15.08",
+        "15.09",
+        "15.10",
+        "15.11",
+        "15.12",
+        "15.13"
+      ],
+      "sha256": "718e8e120f386e8125a84e3f6f1a18d9b46beb8c2c8d0d1f81748d592679dbae"
+    },
+    {
+      "id": "backend.object-storage",
+      "label": "B34",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/object-storage.json",
+      "sectionIds": [
+        "model",
+        "bounded-upload",
+        "verify",
+        "multipart-plan",
+        "multipart-recovery",
+        "reconcile-cleanup",
+        "delivery",
+        "provider-cost"
+      ],
+      "sourceIds": [
+        "metadata",
+        "signed",
+        "conditional",
+        "multipart",
+        "limits",
+        "complete",
+        "get",
+        "upload",
+        "httpcache"
+      ],
+      "chapterRows": [
+        "01.26",
+        "05.17",
+        "22.05",
+        "24.01",
+        "24.02",
+        "24.03",
+        "24.04",
+        "24.05",
+        "24.06",
+        "24.07",
+        "24.08",
+        "24.09",
+        "24.10",
+        "24.11",
+        "24.12",
+        "24.13",
+        "24.14",
+        "24.15",
+        "24.16",
+        "24.17",
+        "24.18",
+        "24.19",
+        "24.20",
+        "24.21",
+        "24.22",
+        "24.23",
+        "24.24",
+        "24.25",
+        "24.26",
+        "24.27",
+        "25.01",
+        "25.02",
+        "25.03",
+        "25.04",
+        "25.05",
+        "25.06",
+        "25.07",
+        "25.08",
+        "25.09",
+        "25.10",
+        "25.11",
+        "25.12",
+        "25.13",
+        "25.14",
+        "25.15",
+        "25.16",
+        "25.17",
+        "25.18"
+      ],
+      "sha256": "f447641f04d203b05c6603d1a4729ea18cd6f6a400e05e7501b1955245326cc6"
+    }
+  ],
+  "protectedUnchanged": [
+    "client/public/backend/downloads/idempotency-reference.zip",
+    "docs/content/backend/idempotency-reference.mjs",
+    "docs/content/backend/idempotency-reference.test.mjs",
+    "docs/content/backend/local-order.sql",
+    "docs/content/source-notes/backend-transcripts/01-roadmap-for-backend-from-first-principles.md",
+    "docs/content/source-notes/backend-transcripts/02-walk-the-path-of-a-true-backend-engineer.md",
+    "docs/content/source-notes/backend-transcripts/03-what-is-a-backend.md",
+    "docs/content/source-notes/backend-transcripts/04-benefits-of-learning-backend-from-first-principles.md",
+    "docs/content/source-notes/backend-transcripts/05-understanding-http-for-backend-engineers.md",
+    "docs/content/source-notes/backend-transcripts/06-routing-in-backend.md",
+    "docs/content/source-notes/backend-transcripts/07-serialization-and-deserialization.md",
+    "docs/content/source-notes/backend-transcripts/08-authentication-and-authorization.md",
+    "docs/content/source-notes/backend-transcripts/09-validations-and-transformations.md",
+    "docs/content/source-notes/backend-transcripts/10-controllers-services-repositories-middlewares-request-context.md",
+    "docs/content/source-notes/backend-transcripts/11-complete-rest-api-design.md",
+    "docs/content/source-notes/backend-transcripts/12-mastering-databases-with-postgres.md",
+    "docs/content/source-notes/backend-transcripts/13-caching.md",
+    "docs/content/source-notes/backend-transcripts/14-task-queues-and-background-jobs.md",
+    "docs/content/source-notes/backend-transcripts/15-full-text-search.md",
+    "docs/content/source-notes/backend-transcripts/16-error-handling-and-fault-tolerance.md",
+    "docs/content/source-notes/backend-transcripts/17-configuration-management.md",
+    "docs/content/source-notes/backend-transcripts/18-logging-monitoring-and-observability.md",
+    "docs/content/source-notes/backend-transcripts/19-graceful-shutdown.md",
+    "docs/content/source-notes/backend-transcripts/20-backend-security.md",
+    "docs/content/source-notes/backend-transcripts/21-scaling-and-performance-part-1.md",
+    "docs/content/source-notes/backend-transcripts/22-scaling-and-performance-part-2.md",
+    "docs/content/source-notes/backend-transcripts/23-concurrency-and-parallelism.md",
+    "docs/content/source-notes/backend-transcripts/24-object-storage-part-1.md",
+    "docs/content/source-notes/backend-transcripts/25-object-storage-part-2.md",
+    "docs/content/source-notes/backend-transcripts/26-real-time-backends.md",
+    "docs/content/source-notes/backend-transcripts/27-testing-for-backend-engineers.md",
+    "docs/content/source-notes/backend-transcripts/28-twelve-factor-app.md",
+    "docs/content/source-notes/backend-transcripts/29-openapi.md",
+    "docs/content/source-notes/backend-transcripts/30-webhooks.md",
+    "docs/content/source-notes/backend-transcripts/31-devops-for-backend-engineers.md"
+  ],
+  "screenshots": [
+    "docs/content/checks/backend-phase142143/object-storage-1440.png",
+    "docs/content/checks/backend-phase142143/object-storage-390.png",
+    "docs/content/checks/backend-phase142143/request-lifecycle-1440.png",
+    "docs/content/checks/backend-phase142143/request-lifecycle-390.png"
+  ],
+  "limits": [
+    "Independent human content review pending.",
+    "Real learner and physical-device validation pending.",
+    "Live provider/payment/object-store/CDN guarantees not executed; workflow doubles are labeled.",
+    "No live application database, Atlas seed, embedding, product backend, scheduler/progress/evidence write or new dependency.",
+    "Accessible noindex review pages; owner publication decision pending.",
+    "Knowledge integration/export remains Phase 14.7; B20–B32 remain later content.",
+    "OpenAPI bindings checked locally, not a complete specification-validator certification."
+  ]
+}

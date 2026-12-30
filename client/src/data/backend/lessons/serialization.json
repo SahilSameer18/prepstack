@@ -1,0 +1,176 @@
+{
+  "slug": "serialization",
+  "title": "Keep meaning when data crosses a boundary",
+  "deck": "Bytes can arrive intact while the application understands the wrong value.",
+  "goal": "Choose explicit wire representations and separate parsing from the rules that make an order acceptable.",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/request-lifecycle",
+      "label": "Follow a request"
+    }
+  ],
+  "sources": [
+    {
+      "id": "json",
+      "title": "RFC 8259 — JSON",
+      "kind": "Standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+      "scope": "Sections 5–9 freshly reopened as text; sections 2–4/12 retained from batch 2's actual primary reading."
+    },
+    {
+      "id": "schema",
+      "title": "JSON Schema — object properties",
+      "kind": "Official documentation",
+      "url": "https://json-schema.org/understanding-json-schema/reference/object",
+      "scope": "Required, extra properties and null; actual earlier reading recorded in batch 2; fresh recheck pending."
+    },
+    {
+      "id": "time",
+      "title": "RFC 3339 — date and time",
+      "kind": "Standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+      "scope": "Timestamp representation; earlier primary reading in batch 2; fresh recheck pending."
+    },
+    {
+      "id": "protobuf",
+      "title": "Protocol Buffers — updating a message",
+      "kind": "Official documentation",
+      "url": "https://protobuf.dev/programming-guides/proto3/#updating",
+      "scope": "Field-number evolution and binary/JSON compatibility differ; earlier opened batch 2 supplement."
+    }
+  ],
+  "sections": [
+    {
+      "id": "wire-meaning",
+      "title": "A common format is an agreement",
+      "paragraphs": [
+        "Serialization turns an in-memory value into a representation another system can read. Deserialization reads that representation into local values. HTTP carries bytes. For exchanged JSON, UTF-8 tells both sides how characters become bytes; JSON tells them how values are written. Neither tells the server whether a particular person may create an order.",
+        "A client object and a server record need not have identical language types. They need matching meaning. JSON supports strings, numbers, booleans, null, objects and arrays. A top-level value need not be an object, and an array may mix types. Our order contract can deliberately require an object with uniform line items. That requirement belongs to our schema, not JSON grammar."
+      ],
+      "diagram": {
+        "title": "Where order meaning is established",
+        "stages": [
+          {
+            "title": "Client model",
+            "detail": "Identifier and delivery date have agreed meanings before encoding.",
+            "state": "local values"
+          },
+          {
+            "title": "Encode",
+            "detail": "Serializer emits JSON text encoded as UTF-8 bytes.",
+            "state": "wire representation"
+          },
+          {
+            "title": "Parse",
+            "detail": "Parser builds local values or reports malformed input.",
+            "state": "untrusted values"
+          },
+          {
+            "title": "Validate",
+            "detail": "Schema and business rules decide what may enter the workflow.",
+            "state": "accepted order input"
+          },
+          {
+            "title": "Project output",
+            "detail": "Select public fields and serialize a response independently of storage shape.",
+            "state": "safe response"
+          }
+        ],
+        "kind": "flow"
+      },
+      "sourceIds": [
+        "json",
+        "schema"
+      ]
+    },
+    {
+      "id": "worked-order",
+      "title": "Walk one order across the wire",
+      "paragraphs": [
+        "Assume a client sends the payload below. The order ID is text because it is an identifier, not a quantity. The amount is integer minor units with an explicit currency; this avoids an unstated decimal rounding policy. The delivery day is a date without a time zone because the business asks for a calendar day. A created-at instant would use a separate timestamp with an offset, such as a UTC timestamp ending in Z.",
+        "The server parses the text, then checks the field types, allowed currency and positive quantity. It does not accept a supplied owner field as verified identity. It creates its internal record and returns only the documented public order fields. Returning the complete database object would accidentally couple the API to internal columns and could expose private values."
+      ],
+      "code": {
+        "label": "Assumed request body, not an executed request",
+        "value": "{\"orderId\":\"9007199254740993\",\"amountMinor\":1250,\"currency\":\"INR\",\"quantity\":2,\"deliveryDay\":\"2027-01-04\",\"note\":null}"
+      },
+      "sourceIds": [
+        "json",
+        "schema",
+        "time"
+      ]
+    },
+    {
+      "id": "missing-null-precision",
+      "title": "Successful parsing can still lose meaning",
+      "paragraphs": [
+        "Missing, null and empty are different states. For this example's update contract, absent note means leave it unchanged, null means clear it, and an empty string means store an empty note if allowed. A default applied to all three would erase that distinction. Define defaults only for the cases the contract permits.",
+        "A common failure is decoding a large identifier as a floating-point number and then encoding it again. The resulting digits may differ even though parsing succeeded. JSON permits implementations to limit numeric precision; it does not promise every runtime preserves every numeric literal. Use an agreed text identifier and explicit money policy. Reject non-finite values; JSON has no NaN or Infinity literal. Duplicate object names also need a deliberate parser policy, since parsers do not all handle them identically."
+      ],
+      "prediction": {
+        "question": "The client omits note during an update. Should the server clear it?",
+        "choices": [
+          {
+            "text": "Yes, omission always means null.",
+            "feedback": "Omission carries no universal clearing meaning. This contract reserves clearing for explicit null.",
+            "correct": false
+          },
+          {
+            "text": "Keep it unchanged under this contract.",
+            "feedback": "Correct. Presence is part of the update meaning, so preserve it through parsing and validation.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "json",
+        "schema"
+      ]
+    },
+    {
+      "id": "formats-and-evolution",
+      "title": "Choose formats and limits deliberately",
+      "paragraphs": [
+        "Bound bytes, nesting and collection length before expensive work. Compression reduces transferred bytes but does not reduce the size of the decoded structure automatically. Decoding should construct data, never execute received code. Separate input allowlists from response-reader compatibility: accepting every writable field is dangerous, while rejecting every new response field may break an otherwise compatible client.",
+        "JSON and XML are text formats; Protocol Buffers uses a schema-driven binary representation. YAML is also useful in configuration contexts. Human readability, tooling, types, compatibility and measured workload matter more than a universal claim that binary is faster. With Protocol Buffers, field numbers are part of the binary contract and must not be casually reused. A change safe for binary readers may have different effects through a JSON mapping. Keep format-specific detail in the selected format's own documentation."
+      ],
+      "sourceIds": [
+        "json",
+        "protobuf"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "An order-edit endpoint parses valid JSON and then replaces every absent field with null.",
+    "known": "The documented contract says omitted note leaves the saved note alone; explicit null clears it. Order IDs are opaque text.",
+    "unknown": "Whether the decoder preserves field presence and whether any serializer converts identifiers into numbers.",
+    "question": "Show the values that must reach the service for an omitted note and a null note.",
+    "reasoning": "Pass an explicit presence-aware edit: no note change for omission, clear note for null. Keep the order identifier as text through every boundary. Parsing success alone cannot select either business meaning.",
+    "checks": [
+      "Round-trip a text identifier with more precision than common floating-point integers preserve.",
+      "Compare absent, null, empty and normal note values.",
+      "Reject malformed, too deep and too large inputs without a write."
+    ],
+    "mistakes": [
+      {
+        "title": "Serialize the database row",
+        "text": "Use a public projection so storage changes and private fields do not silently change the contract."
+      }
+    ],
+    "changed": {
+      "question": "A new optional response field is added. Must every old client fail?",
+      "answer": "No. A reader designed to ignore unknown response fields can remain compatible. Check actual reader behavior; that does not justify accepting arbitrary mutation fields."
+    },
+    "followups": [
+      "Which date is a calendar day and which value is an instant?",
+      "Where could decoding succeed but data still change?"
+    ]
+  },
+  "verification": [
+    "Pinned parser: duplicate names, invalid UTF-8 and depth/size behavior",
+    "Identifier and money fidelity across actual encoder/decoder",
+    "Presence-aware update and safe response projection",
+    "Old/new field compatibility matrix"
+  ],
+  "version": "1.0.0"
+}

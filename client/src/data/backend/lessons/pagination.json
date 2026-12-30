@@ -1,0 +1,169 @@
+{
+  "slug": "pagination",
+  "title": "Continue a list without losing its meaning",
+  "deck": "A page boundary needs ordering, scope and a clear promise about changing data.",
+  "goal": "Choose offset or cursor pagination with deterministic ties, bounded work and explicit consistency limits.",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/http-contracts",
+      "label": "HTTP contracts"
+    },
+    {
+      "to": "/backend/lessons/validation",
+      "label": "Input validation"
+    }
+  ],
+  "sources": [
+    {
+      "id": "aip",
+      "title": "Google AIP-158 — Pagination",
+      "kind": "First-party API guidance",
+      "url": "https://google.aip.dev/158",
+      "scope": "Fresh cached primary reading: page bounds, tokens, changed arguments, empty pages, authorization and backward compatibility. Google conventions are not universal HTTP rules."
+    },
+    {
+      "id": "ordering",
+      "title": "PostgreSQL 18 — LIMIT and OFFSET",
+      "kind": "Official documentation",
+      "url": "https://www.postgresql.org/docs/18/queries-limit.html",
+      "scope": "Earlier actual primary reading in batch 3: unique ordering and skipped-row cost. Fresh reopen not performed here; SQL syntax stays in existing SQL lessons."
+    },
+    {
+      "id": "schema",
+      "title": "OpenAPI 3.1.1 — parameters and schemas",
+      "kind": "Standard",
+      "url": "https://spec.openapis.org/oas/v3.1.1.html#parameter-object",
+      "scope": "Fresh cached primary reading: describe accepted filter/sort/page inputs and response contract."
+    }
+  ],
+  "sections": [
+    {
+      "id": "bounded-collection",
+      "title": "Define the visible collection first",
+      "paragraphs": [
+        "Pagination returns a bounded part of a collection rather than every matching record. Before choosing page or cursor, define what collection this caller may see, which filters apply and how it is sorted. The list and any total count need the same permission scope. Returning no order rows while revealing another account's order count still leaks information.",
+        "Document default and maximum size, invalid input, empty results and the continuation signal. Exact totals can require extra work and may change while the user reads. A count is not mandatory HTTP metadata. Google AIP-158 defines particular page_size and token conventions, including allowing fewer rows than requested; our API may choose another documented policy. Keep provider conventions distinct from general protocol rules."
+      ],
+      "sourceIds": [
+        "aip",
+        "schema"
+      ]
+    },
+    {
+      "id": "offset-worked",
+      "title": "See how an insert shifts an offset",
+      "paragraphs": [
+        "Assume the visible order list sorts newest first by createdAt and then ID descending. Its IDs are o-9, o-8, o-7, o-6, with o-9 and o-8 sharing a timestamp. Page size is 2, so the first page is o-9,o-8. Before the next request, o-10 is inserted ahead of both. Skipping the first 2 rows now skips o-10,o-9 and returns o-8,o-7. The repeated o-8 follows from changed positions, not a broken array slice.",
+        "Offset pagination is useful when the interface needs a numbered page and its movement/cost is acceptable. A unique tie-breaker prevents ambiguous order among equal timestamps, but it cannot prevent positions shifting after inserts or deletes. Large offsets can also require substantial skipped-row work. State this limit instead of claiming ORDER BY alone creates a frozen list."
+      ],
+      "diagram": {
+        "title": "One insertion, two different boundaries",
+        "stages": [
+          {
+            "title": "First snapshot",
+            "detail": "Sorted IDs: o-9, o-8, o-7, o-6; first page is o-9,o-8.",
+            "state": "boundary after o-8"
+          },
+          {
+            "title": "Insert at front",
+            "detail": "List becomes o-10, o-9, o-8, o-7, o-6.",
+            "state": "positions shifted"
+          },
+          {
+            "title": "Offset continuation",
+            "detail": "Skip two current rows; next page is o-8,o-7.",
+            "state": "o-8 repeats"
+          },
+          {
+            "title": "Cursor continuation",
+            "detail": "Continue strictly after saved tuple (createdAt,o-8) in descending order.",
+            "state": "o-7,o-6 for this fixture"
+          },
+          {
+            "title": "Consistency limit",
+            "detail": "Updated sort keys or visibility can still move rows; a cursor alone is not a snapshot.",
+            "state": "documented live-list behavior"
+          }
+        ],
+        "kind": "ledger"
+      },
+      "sourceIds": [
+        "ordering",
+        "aip"
+      ]
+    },
+    {
+      "id": "cursor-mechanism",
+      "title": "Continue after a position, not a count",
+      "paragraphs": [
+        "A cursor records the ordering boundary from the last returned row. With descending createdAt and ID, continue where createdAt is older, or where time is equal and ID is lower. Include every ordering field; using only a timestamp skips or repeats ties. Apply the same caller scope, filters and sort policy before selecting the next bounded page.",
+        "The public continuation token should be opaque: clients return it without depending on its internals. It is not an authorization credential. Validate its version, size, expiry policy and binding to the query. Reject invalid or incompatible tokens under the stated contract. Base64 encoding is neither confidentiality nor proof of integrity. Use a suitable existing trusted token mechanism or server-side token state rather than inventing a protection scheme."
+      ],
+      "sourceIds": [
+        "aip",
+        "ordering"
+      ]
+    },
+    {
+      "id": "consistency-boundaries",
+      "title": "A cursor does not freeze the world",
+      "paragraphs": [
+        "The common overpromise is that cursor pagination never misses or repeats data. A row's sort key can change across the boundary, a deletion can remove it, and permission changes can remove access. If a report requires a consistent set, choose a real snapshot, stable export or other explicitly supported consistency mechanism, including its lifetime and resource costs. An immutable ordering key can reduce movement without creating full snapshot semantics.",
+        "Continuation and completion must also be unambiguous. Some token APIs may return an empty page with another token, so clients stop on the documented end signal, not merely on zero items. Google permits changing page size while keeping other arguments stable; copying that rule is a choice. Adding pagination later can break existing clients that assumed they had all results, even if the new schema fields are optional."
+      ],
+      "prediction": {
+        "question": "A page has no items but includes a valid next token under a contract that permits this. Is the collection finished?",
+        "choices": [
+          {
+            "text": "Yes; empty always means the end.",
+            "feedback": "Not under this token contract. Filtering or bounded work can yield an empty intermediate page.",
+            "correct": false
+          },
+          {
+            "text": "No; follow the documented continuation signal.",
+            "feedback": "Correct. The end signal, rather than item count alone, establishes completion.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "aip",
+        "schema"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "A list sorts only by timestamp and uses the last timestamp as its cursor. Several orders share that timestamp.",
+    "known": "The next page uses strictly older timestamps. Each order also has a unique stable ID.",
+    "unknown": "Whether filters/actor scope are bound to the token and whether sort keys can change.",
+    "question": "Repair tie handling and describe what the cursor still cannot guarantee.",
+    "reasoning": "Use the full ordered tuple of timestamp and ID, with comparison directions matching the list. Bind continuation to the collection's filter/sort contract and reauthorize each request. This resolves equal-key ambiguity, but updates or permission changes can still move membership across requests.",
+    "checks": [
+      "Ties across a page boundary produce the intended full order.",
+      "Insert/delete between pages matches the declared live-list behavior.",
+      "Invalid, oversized, expired and changed-query tokens are handled.",
+      "Other-account rows and totals remain inaccessible."
+    ],
+    "mistakes": [
+      {
+        "title": "Opaque means authorized",
+        "text": "Tokens locate a continuation; they never replace permission checks."
+      }
+    ],
+    "changed": {
+      "question": "Finance now requires every order exactly once from one point in time. Is the same live cursor sufficient?",
+      "answer": "No. Specify a supported snapshot/export mechanism and its retention/resource limits. A stable tie-breaker only resolves order; it does not freeze data or access policy."
+    },
+    "followups": [
+      "What is the cost of exact totals?",
+      "May an old unpaginated client silently receive fewer rows?"
+    ]
+  },
+  "verification": [
+    "Deterministic tied-order fixture",
+    "Offset shift and cursor tuple model",
+    "Changing-data and permission contract",
+    "Token/query validation and explicit end-of-list behavior"
+  ],
+  "version": "1.0.0"
+}

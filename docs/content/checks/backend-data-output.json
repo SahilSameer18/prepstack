@@ -1,0 +1,277 @@
+{
+  "scope": "Actual PostgreSQL fixtures on isolated loopback only; no provider/production guarantee.",
+  "checks": [
+    {
+      "name": "first-atomic-reservation",
+      "actual": [
+        [
+          "0"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "second-competing-request-rejected",
+      "actual": [],
+      "status": "passed"
+    },
+    {
+      "name": "reservation-invariant",
+      "actual": [
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "failed-business-write-rolls-back-stock",
+      "actual": [
+        [
+          "0"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "concurrent-idempotency-claim-has-one-winner",
+      "actual": [],
+      "status": "passed"
+    },
+    {
+      "name": "duplicate-reads-committed-intent-and-result",
+      "actual": [
+        [
+          "cart-v3",
+          "order-a"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "idempotency-local-effect-and-record-count",
+      "actual": [
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "uncommitted-order-and-action-rollback-together",
+      "actual": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "stable-tied-first-page",
+      "actual": [
+        [
+          "3"
+        ],
+        [
+          "2"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "cursor-after-concurrent-insert",
+      "actual": [
+        [
+          "1"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "backfill-old-and-new-writers",
+      "actual": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "backfill-is-repeatable",
+      "actual": [],
+      "status": "passed"
+    },
+    {
+      "name": "mixed-version-read-parity",
+      "actual": [
+        [
+          "3"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "validated-migration-row-count",
+      "actual": [
+        [
+          "3"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "search-authorised-result",
+      "actual": [
+        [
+          "1"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "search-lexeme-variation",
+      "actual": [
+        [
+          "1"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "search-generated-column-update",
+      "actual": [],
+      "status": "passed"
+    },
+    {
+      "name": "search-deletion",
+      "actual": [
+        [
+          "0"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "index-preserves-query-result",
+      "actual": [
+        [
+          "2977",
+          "2977"
+        ],
+        [
+          "2947",
+          "2947"
+        ],
+        [
+          "2917",
+          "2917"
+        ],
+        [
+          "2887",
+          "2887"
+        ],
+        [
+          "2857",
+          "2857"
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "actual-plan-executed-on-labelled-3000-row-fixture",
+      "status": "passed",
+      "actualRows": 5
+    },
+    {
+      "name": "actual-local-order-sql-executed",
+      "status": "passed"
+    }
+  ],
+  "postgresVersion": "18.7",
+  "observedPlan": [
+    {
+      "Plan": {
+        "Node Type": "Limit",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 0.28,
+        "Total Cost": 3.96,
+        "Plan Rows": 5,
+        "Plan Width": 8,
+        "Actual Startup Time": 0.008,
+        "Actual Total Time": 0.009,
+        "Actual Rows": 5.0,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "account_page",
+            "Relation Name": "plan_rows",
+            "Alias": "plan_rows",
+            "Startup Cost": 0.28,
+            "Total Cost": 73.97,
+            "Plan Rows": 100,
+            "Plan Width": 8,
+            "Actual Startup Time": 0.007,
+            "Actual Total Time": 0.008,
+            "Actual Rows": 5.0,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Index Cond": "(account = 7)",
+            "Rows Removed by Index Recheck": 0,
+            "Heap Fetches": 5,
+            "Index Searches": 1,
+            "Shared Hit Blocks": 4,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.049,
+      "Triggers": [],
+      "Execution Time": 0.016
+    }
+  ],
+  "downloadedSqlOutput": "BEGIN\nCREATE TABLE\nCREATE TABLE\nCOMMIT\nBEGIN\nINSERT 0 1\nCOMMIT\nBEGIN\nINSERT 0 0\nCOMMIT\n expected_one_order \n--------------------\n                  1\n(1 row)\n\n      intent       |        result        \n-------------------+----------------------\n cart-42/version-3 | {\"order\": \"order-7\"}\n(1 row)\n\n",
+  "cleanup": "Removed only this invocation generated schema; no application data touched."
+}

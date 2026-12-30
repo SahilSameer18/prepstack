@@ -1,0 +1,178 @@
+{
+  "slug": "service-structure",
+  "title": "Put each decision where it belongs",
+  "deck": "Clear boundaries let the same business rule survive another transport or caller.",
+  "goal": "Separate HTTP translation, accepted input, business decisions and storage while keeping the workflow's success boundary visible.",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/request-lifecycle",
+      "label": "Request lifecycle"
+    },
+    {
+      "to": "/backend/lessons/request-context",
+      "label": "Request context"
+    }
+  ],
+  "sources": [
+    {
+      "id": "middleware",
+      "title": "Express — using middleware",
+      "kind": "Official documentation",
+      "url": "https://expressjs.com/en/guide/using-middleware.html",
+      "scope": "Fresh cached primary reading: framework handler/middleware contract; layer decomposition below is an original design recommendation, not an Express requirement."
+    },
+    {
+      "id": "context",
+      "title": "Go — context package",
+      "kind": "Official documentation",
+      "url": "https://pkg.go.dev/context",
+      "scope": "Fresh cached reading: explicit dependencies, request-scoped metadata and cancellation."
+    },
+    {
+      "id": "http",
+      "title": "RFC 9110 — HTTP semantics",
+      "kind": "Standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "scope": "Transport status and method semantics; does not prescribe controllers/services/repositories."
+    },
+    {
+      "id": "transaction",
+      "title": "Go — executing transactions",
+      "kind": "Official documentation",
+      "url": "https://go.dev/doc/database/execute-transactions",
+      "scope": "Earlier primary passage in batch 2: transaction handle, commit/rollback and avoiding operations outside the intended transaction. Fresh reopen not performed here."
+    }
+  ],
+  "sections": [
+    {
+      "id": "decisions-not-folders",
+      "title": "Start with responsibilities",
+      "paragraphs": [
+        "A controller translates HTTP into an application call and translates its result back into HTTP. A validator turns untrusted wire values into accepted input. A service implements a use case: the steps and business decisions needed to complete an action. A repository hides chosen data-access details. These are useful boundaries, not a requirement for four folders or four classes in every application.",
+        "For a small read, a handler calling a clear query may be enough. Add a boundary when it isolates a real change or makes a rule easier to test. A service that only forwards identical arguments to another object adds little. Conversely, a controller that knows transaction order, account policy and every storage column has accumulated several reasons to change."
+      ],
+      "sourceIds": [
+        "middleware",
+        "http"
+      ]
+    },
+    {
+      "id": "order-use-case",
+      "title": "Trace one complete use case",
+      "paragraphs": [
+        "Assume an order requires an active delivery address and a stock reservation. The HTTP boundary extracts accepted item IDs, quantities and the verified actor. It does not pass the entire mutable request object into the service. The service loads the needed business facts, enforces account/address policy, and asks persistence to make the protected change. It returns a public application result or a specific failure.",
+        "The controller maps confirmed creation to 201 and a known stock conflict to the documented conflict response. The same service could be called by an import job without inventing an HTTP request. That caller still needs appropriate authority and valid business inputs. Reusing a service must not become a way to bypass the checks formerly hidden only in HTTP middleware."
+      ],
+      "diagram": {
+        "title": "Who owns each decision?",
+        "stages": [
+          {
+            "title": "Boundary",
+            "detail": "Read HTTP fields and verified actor; apply the input schema.",
+            "state": "accepted input"
+          },
+          {
+            "title": "Use case",
+            "detail": "Decide allowed account, address state and requested order intent.",
+            "state": "business decision"
+          },
+          {
+            "title": "Persistence boundary",
+            "detail": "Coordinate related writes under one declared transaction or atomic operation.",
+            "state": "all required local changes"
+          },
+          {
+            "title": "Application result",
+            "detail": "Return confirmed order identity or a classified failure.",
+            "state": "transport-independent result"
+          },
+          {
+            "title": "HTTP mapping",
+            "detail": "Choose status, safe headers and public response fields.",
+            "state": "client contract"
+          }
+        ],
+        "kind": "flow"
+      },
+      "sourceIds": [
+        "middleware",
+        "context",
+        "http",
+        "transaction"
+      ]
+    },
+    {
+      "id": "atomic-workflow",
+      "title": "Make the whole action's boundary visible",
+      "paragraphs": [
+        "The important failure is an order write succeeding while the reservation write fails. Separate repository calls do not automatically make one atomic action. If the rule requires both or neither in one database, the use case coordinates an appropriate transaction and passes its transaction scope to every participating data operation. A method that silently uses a different connection can escape that scope.",
+        "Do not treat a repository's successful first write as overall success. Commit can also fail, so the result must reflect the transaction's final outcome. Keep an external email or provider call outside the promise that a local database rollback can undo everything. The database lesson owns the detailed transaction mechanisms; idempotency and background-work lessons own recovery across remote effects."
+      ],
+      "prediction": {
+        "question": "Each repository method succeeds independently in tests. Does that prove the order-and-reservation workflow is atomic?",
+        "choices": [
+          {
+            "text": "Yes; the service calls both methods.",
+            "feedback": "Call order does not create a transaction. A later failure can leave an earlier write committed.",
+            "correct": false
+          },
+          {
+            "text": "No; verify their shared atomic boundary and final commit.",
+            "feedback": "Correct. The workflow must prove its invariant when a participating step fails.",
+            "correct": true
+          }
+        ]
+      },
+      "sourceIds": [
+        "transaction"
+      ]
+    },
+    {
+      "id": "errors-and-dependencies",
+      "title": "Keep dependencies and failures understandable",
+      "paragraphs": [
+        "Return or raise meaningful application failures such as stock unavailable without making the core service build an HTTP response. Map them at the transport boundary. Unexpected failures need private diagnostic context and a safe public response. Detached tasks require their own error owner; an HTTP error handler is not a process-wide safety net.",
+        "Keep shared services free of mutable current-request state. Pass dependencies and context deliberately so two callers cannot overwrite each other's actor or transaction. A repository can expose a useful aggregate query rather than forcing the service to understand every table through dozens of tiny methods. Favor a clear cohesive operation over mandatory patterns. Middleware handles shared request behavior; it should not secretly become the only home of rules that every business caller must obey."
+      ],
+      "sourceIds": [
+        "context",
+        "middleware",
+        "transaction"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "The create-order controller validates JSON, writes an order, reserves stock and sends an email. It returns 201 after the first write.",
+    "known": "The product requires an order and its reservation to succeed together locally. Email completion is not required for order creation.",
+    "unknown": "Whether both writes use the same transaction and what happens if the email provider accepts before a crash.",
+    "question": "Move decisions into the smallest clear workflow and choose the success point.",
+    "reasoning": "Keep wire parsing/status mapping at HTTP. Put the business workflow and shared local transaction ownership in a use case. Return creation only after that boundary succeeds. Give email durable or otherwise explicit ownership according to its delivery requirement; a local rollback cannot recall an accepted email.",
+    "checks": [
+      "Second local write fails and neither required local change remains.",
+      "Commit failure does not produce a confirmed success.",
+      "Non-HTTP caller cannot bypass business policy.",
+      "Two concurrent calls use independent context/transaction scopes."
+    ],
+    "mistakes": [
+      {
+        "title": "One service per table",
+        "text": "Organize around understandable business operations when table-shaped forwarding adds no clarity."
+      }
+    ],
+    "changed": {
+      "question": "A second transport invokes the workflow. Should it reproduce the business checks?",
+      "answer": "Reuse the business use case and give the new transport its own parsing and error mapping. Preserve authority checks and atomicity rather than copying an HTTP controller."
+    },
+    "followups": [
+      "Which layer decides the action is finished?",
+      "Which error is business meaning and which is transport meaning?"
+    ]
+  },
+  "verification": [
+    "Workflow failure and commit-boundary checks on selected store",
+    "Transport-independent business policy checks",
+    "No shared mutable request state",
+    "Public error mapping excludes persistence details"
+  ],
+  "version": "1.0.0"
+}

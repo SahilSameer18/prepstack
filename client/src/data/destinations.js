@@ -1,3 +1,4 @@
+import { availableBackendTopics, backendTopicPath } from './backend/catalog.js';
 import { modules as sqlModules } from './sql/modules.js';
 import sqlPracticeCatalog from './sql/practiceCatalog.json' with { type: 'json' };
 import lldCatalog from './lld/catalog.json' with { type: 'json' };
@@ -52,7 +53,7 @@ export const DESTINATIONS = [
   ...sqlModules.map(item => ({ label: `SQL: ${item.title}`, to: `/sql/learn/${item.slug}`, aliases: item.slug.replaceAll("-", " ") })),
   { label: 'SQL practice', to: '/sql/practice', aliases: 'queries exercises PostgreSQL' },
   ...sqlPracticeCatalog.map(item => ({ label: `SQL exercise: ${item.title}`, to: `/sql/practice/${item.slug}`, aliases: item.skills.join(' ') })),
-  { label: "Backend: Idempotency and safe retries", to: "/backend/lessons/idempotency", aliases: "duplicate protection lost response recovery" },
+  ...availableBackendTopics.map(topic => ({ label: `Backend: ${topic.title}`, to: backendTopicPath(topic.slug), aliases: `${topic.slug.replaceAll('-', ' ')} ${topic.slug === 'idempotency' ? 'duplicate protection lost response recovery' : ''}` })),
   { label: "Dashboard", to: "/dashboard" },
   { label: "Profile", to: "/profile" },
   { label: "Privacy policy", to: "/privacy" },

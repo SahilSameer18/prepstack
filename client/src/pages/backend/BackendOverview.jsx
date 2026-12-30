@@ -3,6 +3,7 @@ import { ArrowRight } from "@phosphor-icons/react";
 import Reveal from "../../components/ui/Reveal";
 import { IDEMPOTENCY_PATH } from "../../data/backend/lesson";
 import RequestTrace from "./RequestTrace";
+import { availableBackendTopics, firstBackendTopicPath } from "../../data/backend/catalog";
 
 export default function BackendOverview() {
   return (
@@ -22,7 +23,7 @@ export default function BackendOverview() {
             explain.
           </p>
           <div className="be-actions">
-            <Link className="be-button" to={IDEMPOTENCY_PATH}>
+            <Link className="be-button" to={firstBackendTopicPath()}>
               Read the first lesson <ArrowRight />
             </Link>
             <Link className="be-button be-secondary" to="/backend/curriculum">
@@ -58,13 +59,12 @@ export default function BackendOverview() {
               See the full path <ArrowRight />
             </Link>
           </div>
-          <Link className="be-start-link" to={IDEMPOTENCY_PATH}>
+          <Link className="be-start-link" to={firstBackendTopicPath()}>
             <span>Start here</span>
             <div>
-              <h3>Keep work safe when requests repeat</h3>
+              <h3>Follow one request through the service</h3>
               <p>
-                Read the complete idempotency lesson and compare the retry
-                designs.
+                Start with the request lifecycle, then follow the prerequisites into contracts, data and recovery.
               </p>
             </div>
             <ArrowRight />
@@ -84,8 +84,7 @@ export default function BackendOverview() {
             <ArrowRight />
           </Link>
           <p className="be-caption">
-            One complete lesson is available now. The curriculum shows the
-            remaining topic outline.
+            {availableBackendTopics.length} lessons are available. The curriculum shows the remaining topic outline.
           </p>
         </div>
         <aside className="be-quiet-panel">

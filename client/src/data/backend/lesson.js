@@ -1,5 +1,5 @@
 export const IDEMPOTENCY_PATH = '/backend/lessons/idempotency';
-export const lessonVersion = '1.0.0';
+export const lessonVersion = '1.1.0';
 
 export const lessonSections = [
   ['problem', 'Follow the request'],
@@ -8,6 +8,7 @@ export const lessonSections = [
   ['atomic', 'Coordinate local work'],
   ['remote', 'Cross a system boundary'],
   ['recovery', 'Recover safely'],
+  ['recovery-ownership', 'Coordinate recovery workers'],
   ['contract', 'Write the contract'],
 ];
 

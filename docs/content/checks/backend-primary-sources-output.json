@@ -1,0 +1,238 @@
+{
+  "recordedAt": "2026-12-30",
+  "scope": "Public-page retrieval provenance. Relevant primary passages read during authoring; not every sentence or claim verified by retrieval alone. Cached full texts remain private working artifacts.",
+  "sources": [
+    {
+      "id": "pool",
+      "url": "https://node-postgres.com/features/pooling",
+      "status": "opened",
+      "textSha256": "87f3a176560fc504f4fc32cf71785bfdbed3b4c6832eea3b20014f1a55d82ec0"
+    },
+    {
+      "id": "pgconnections",
+      "url": "https://www.postgresql.org/docs/18/runtime-config-connection.html",
+      "status": "opened",
+      "textSha256": "57263ae0b07f27ad387cff54e1e6945e10be1c9aae1bf9f477448bd6c6968317"
+    },
+    {
+      "id": "pgplans",
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "status": "opened",
+      "textSha256": "168d1a9ba3f305a0633f5aa95e3052e283837210581986ffd977ff0d5e75882e"
+    },
+    {
+      "id": "pgisolation",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
+      "status": "opened",
+      "textSha256": "ef22316843015e1fc762045a4c25cf88e30e82a366bf83a23eb84564f46af9ce"
+    },
+    {
+      "id": "pglocks",
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+      "status": "opened",
+      "textSha256": "b8aeaf7ce2369190c2797a65bd6f056012d0aa93a7021745fc562daa67d3536e"
+    },
+    {
+      "id": "pgmigrate",
+      "url": "https://www.postgresql.org/docs/18/sql-altertable.html",
+      "status": "opened",
+      "textSha256": "2a2b199db02f51d5063773adae17de3671d16006bf48b24875e42249ec0e2220"
+    },
+    {
+      "id": "pgindex",
+      "url": "https://www.postgresql.org/docs/18/sql-createindex.html",
+      "status": "opened",
+      "textSha256": "14542408536f11313fe7240bb1e2584716e573dec36b3a90923a417e80006075"
+    },
+    {
+      "id": "retries",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "status": "opened",
+      "textSha256": "f2e49aefef2913f2ce1cce92eeabf87adaaeb3384573327a794d127e8e9ce54f"
+    },
+    {
+      "id": "pgsearch",
+      "url": "https://www.postgresql.org/docs/18/textsearch-intro.html",
+      "status": "opened",
+      "textSha256": "5349bd3eb0542bb78e40f76eb031b26bb1fca662083be7a34514778053652b1e"
+    },
+    {
+      "id": "pgsearchindex",
+      "url": "https://www.postgresql.org/docs/18/textsearch-indexes.html",
+      "status": "opened",
+      "textSha256": "a0e5e78c4177992bbc0ca689cd6b0253fa27f94d152b4468b20dae58c1e085f4"
+    },
+    {
+      "id": "redisexpiry",
+      "url": "https://redis.io/docs/latest/commands/expire/",
+      "status": "opened",
+      "textSha256": "c0ca73b857fcc028fd0717d0ceba25435c6ac37a04404dd53635df4b9b0d8c13"
+    },
+    {
+      "id": "httpcache",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "status": "opened",
+      "textSha256": "bb9c1b7bf259823de4ca4dd2ee96d5d48e56d9019ffcfb27408129ec59d15d26"
+    },
+    {
+      "id": "s3object",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html",
+      "status": "opened",
+      "textSha256": "4c5f53c71dfd1b16342f547d92c779c6029cb346fcff992a1926d5d87372423f"
+    },
+    {
+      "id": "s3signed",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+      "status": "opened",
+      "textSha256": "f179f18ca3e153ec62e8e9cea44eb406c233f274dd215d7f23a4b73ecf06a54d"
+    },
+    {
+      "id": "s3conditional",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html",
+      "status": "opened",
+      "textSha256": "0a4681ba31f284e1bd81e5d4e02605e65a322c091c3c7125cc0d74eaa699bbf5"
+    },
+    {
+      "id": "s3multipart",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+      "status": "opened",
+      "textSha256": "b746b72dfb24385de264d2a01aff282cf8fe37efe435ed81ce4d5198c3a31360"
+    },
+    {
+      "id": "s3limits",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html",
+      "status": "opened",
+      "textSha256": "a9425b79bf46d7eb84a1e52946911be1be1faa2d4b81c35813443e544613b660"
+    },
+    {
+      "id": "s3complete",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html",
+      "status": "opened",
+      "textSha256": "45bfecf7bea3a589383c800dae816395061e8e8312123c0777aa79d124828511"
+    },
+    {
+      "id": "s3range",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html",
+      "status": "opened",
+      "textSha256": "e0fc06e729ebe72f39f1345077eeb1f6fba97aa657ee4375fa1d9d742a1bc88e"
+    },
+    {
+      "id": "uploadsecurity",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+      "status": "opened",
+      "textSha256": "3c7704507c29f92ccaa731a023fbb29517b5c86821341a245591fb3f401e6049"
+    },
+    {
+      "id": "rfc9110",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "status": "opened",
+      "textSha256": "64cb84dab6ac910019d3e0911ba441e4f868d08d3a3c2ff2e82fc68fbec153b8",
+      "characters": 450784
+    },
+    {
+      "id": "rfc9457",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457.html",
+      "status": "opened",
+      "textSha256": "c0f6de128231c04a323dd5b33bf5647dd82f9876d1402297819b2a223c281038",
+      "characters": 31196
+    },
+    {
+      "id": "rfc8259",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+      "status": "opened",
+      "textSha256": "d594b98353c98189f67ded825f67c7e5be7ac390f0488b031e2aac148f78da64",
+      "characters": 23808
+    },
+    {
+      "id": "openapi",
+      "url": "https://spec.openapis.org/oas/v3.1.1.html",
+      "status": "opened",
+      "textSha256": "7df5666e83c35482170043a8c4d42446613a8ecba8424911b2f6e4ff7371edbc",
+      "characters": 187249
+    },
+    {
+      "id": "jsonschema",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation.html",
+      "status": "opened",
+      "textSha256": "b9bc8d3288a86c99cc21609ed92aebb5d30a980f4e69b1aef72f31c82a12d035",
+      "characters": 52075
+    },
+    {
+      "id": "nodehttp",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/http.html",
+      "status": "opened",
+      "textSha256": "a86258169b7470c1b36a10100deb8ceb6b730c1bc41ae0d5e6cc59b93004c52c",
+      "characters": 137748
+    },
+    {
+      "id": "nodecontext",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/async_context.html",
+      "status": "opened",
+      "textSha256": "514ad0d2f0e878de1b1c4835ed9767623d7d2bee486c3e7813d73d25ebc524f2",
+      "characters": 32478
+    },
+    {
+      "id": "nodeworkers",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/worker_threads.html",
+      "status": "opened",
+      "textSha256": "2f7ee169f3f854a07d40ee7638723d5bfcf099697154dd409250526ae29b77cc",
+      "characters": 63724
+    },
+    {
+      "id": "nodeprocess",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/process.html",
+      "status": "opened",
+      "textSha256": "74993b4b198ed8e9494d7230d5049323b09d5337a9389613a381613facc58221",
+      "characters": 129698
+    },
+    {
+      "id": "nodeeventloop",
+      "url": "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop",
+      "status": "opened",
+      "textSha256": "c7eb984f5f65bcf6bd8743f2d1e9f83ed428fe40b00f98ee6f070604e66448b0",
+      "characters": 34222
+    },
+    {
+      "id": "expressrouting",
+      "url": "https://expressjs.com/en/guide/routing.html",
+      "status": "opened",
+      "textSha256": "992d38e51c0a24f59e05202230b5436eed88ad17f010c947154348e2810771ae",
+      "characters": 27613
+    },
+    {
+      "id": "expressmiddleware",
+      "url": "https://expressjs.com/en/guide/using-middleware.html",
+      "status": "opened",
+      "textSha256": "a3f6266eab39326c9350c76d0f8fcd3bb0e82567826127d33aee15fab42864c8",
+      "characters": 26107
+    },
+    {
+      "id": "aip158",
+      "url": "https://google.aip.dev/158",
+      "status": "opened",
+      "textSha256": "cd945db8560020460ded3af3c4b19d56bd60df046919926e7dbd3efebfc31053",
+      "characters": 11059
+    },
+    {
+      "id": "gocontext",
+      "url": "https://pkg.go.dev/context",
+      "status": "opened",
+      "textSha256": "ccf5e753811a21ffe8e536c084db1fd5c42459228d9540e8ce6bf7d91c81c8dd",
+      "characters": 24253
+    },
+    {
+      "id": "fetch",
+      "url": "https://fetch.spec.whatwg.org/",
+      "status": "opened",
+      "textSha256": "9b0f15ccbd7a8317679bccc65f2e7550dde6650f39dd4a7aa8ff2645a2562765",
+      "characters": 293942
+    },
+    {
+      "id": "cors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "status": "opened",
+      "textSha256": "7e10c68a784895e8810886908c33d7b39716e5d92a043e6a814be406453b48c1",
+      "characters": 37423
+    }
+  ]
+}

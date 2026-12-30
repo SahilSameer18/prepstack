@@ -1,49 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { ArrowRight, ArrowSquareOut } from "@phosphor-icons/react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowRight } from "@phosphor-icons/react";
 import { IDEMPOTENCY_PATH, lessonSections } from "../../data/backend/lesson";
 import RequestTrace from "./RequestTrace";
 import { useActiveHeading } from "../../hooks/useActiveHeading";
 
 const sectionIds = lessonSections.map(([id]) => id);
-
-export function BackendLessonLayout() {
-  return (
-    <div className="be-reader-layout">
-      <aside className="be-reader-side">
-        <Link to="/backend/curriculum">
-          All learning groups <ArrowRight />
-        </Link>
-        <p>Safe changes & reliability</p>
-        <strong>Idempotency and safe retries</strong>
-        <span>Timeouts, deadlines and retries</span>
-        <span>Rate limits and backpressure</span>
-        <p>Helpful foundations</p>
-        <Link to="/notes/cn">
-          HTTP and networking <ArrowSquareOut />
-        </Link>
-        <Link to="/sql/learn/transactions">
-          Transactions <ArrowSquareOut />
-        </Link>
-        <Link to="/sql/learn/safe-data-changes">
-          Constraints and safe writes <ArrowSquareOut />
-        </Link>
-      </aside>
-      <div className="be-reader-content">
-        <nav className="be-reader-tools" aria-label="Idempotency lesson views">
-          <NavLink to={IDEMPOTENCY_PATH} end>
-            Read
-          </NavLink>
-          <NavLink to={`${IDEMPOTENCY_PATH}/practice`}>
-            Practice this idea
-          </NavLink>
-          <NavLink to={`${IDEMPOTENCY_PATH}/sources`}>Sources</NavLink>
-        </nav>
-        <Outlet />
-      </div>
-    </div>
-  );
-}
 
 export default function BackendLesson() {
   const [answer, setAnswer] = useState("");
@@ -284,7 +246,14 @@ export default function BackendLesson() {
             </p>
           </details>
         </section>
-        <section id="contract">
+        <section id="recovery-ownership">
+        <h2>Two recovery workers still share one action.</h2>
+        <p>An expired lease can let a second worker take over while the first worker is still running. A lease limits local ownership; it cannot erase an earlier remote request. Both workers must retain the original provider operation identity.</p>
+        <p>Choose a guarded local transition, such as updating the attempt only when its expected version and ownership still match. If that update affects no row, the worker has lost the right to finalise the local record and must re-read the current state. This is one explicit coordination policy, not a universal provider guarantee.</p>
+        <p>It protects the local record from a stale worker overwriting a newer decision. Duplicate safety for a remote effect still depends on the provider’s contract and retained operation identity. Do not generate another provider key to escape a local ownership conflict. <SourceRef source="aws" /></p>
+        <div className="be-quiet-panel"><h3>Connect the decisions</h3><p><Link to="/backend/lessons/transactions">Transactions and external calls</Link> explains the local boundary. <Link to="/backend/lessons/timeouts-and-retries">Timeouts, deadlines and retries</Link> adds a bounded retry policy. <Link to="/backend/lessons/backpressure">Rate limits and backpressure</Link> explains what to do when recovery traffic exceeds capacity.</p></div>
+      </section>
+      <section id="contract">
           <h2>Write the contract before implementation.</h2>
           <div
             className="be-table-scroll"

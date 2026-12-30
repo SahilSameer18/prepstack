@@ -1,9 +1,15 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import { ArrowLeft } from "@phosphor-icons/react";
 import { IDEMPOTENCY_PATH } from "../../data/backend/lesson";
 
 export default function BackendPractice() {
+  const { topic, content, path } = useOutletContext();
+  if (topic.slug === 'idempotency') return <IdempotencyPractice />;
+  return <TopicPractice key={topic.slug} topic={topic} task={content.practice} path={path} />;
+}
+
+function IdempotencyPractice() {
   const [draft, setDraft] = useState("");
   const [message, setMessage] = useState("");
   async function copy() {
@@ -179,4 +185,23 @@ export default function BackendPractice() {
       </div>
     </article>
   );
+}
+
+
+function TopicPractice({ topic, task, path }) {
+  const [draft, setDraft] = useState('');
+  const [message, setMessage] = useState('');
+  async function copy() {
+    try { await navigator.clipboard.writeText(draft); setMessage('Explanation copied.'); }
+    catch { setMessage('Copy is blocked. Select your text and copy it manually.'); }
+  }
+  return <article className="be-practice"><Link className="be-back" to={path}><ArrowLeft /> Back to the lesson</Link>
+    <p className="be-breadcrumb">{topic.title} / Apply the idea</p><h1>Make the next decision.</h1><p className="be-lead">Read the evidence, explain your choice, then change one condition.</p>
+    <div className="be-practice-layout"><div><section className="be-quiet-panel"><h2>The situation</h2><p>{task.scenario}</p><dl className="be-known"><div><dt>What we know</dt><dd>{task.known}</dd></div><div><dt>What remains uncertain</dt><dd>{task.unknown}</dd></div></dl></section><h2>What would you do?</h2><p>{task.question}</p>
+      <label className="be-field-label" htmlFor="backend-reasoning">Your explanation</label><textarea id="backend-reasoning" maxLength={10000} value={draft} onChange={event => { setDraft(event.target.value); setMessage(''); }} placeholder="The evidence shows…&#10;The decision I would make is…&#10;I would verify it by…" />
+      <p className="be-caption">Optional writing. Nothing is saved or sent. Leaving this practice page or refreshing clears it. Copy anything you want to keep.</p><div className="be-actions"><button className="be-button be-secondary" type="button" disabled={!draft.trim()} onClick={copy}>Copy explanation</button><button className="be-text-button" type="button" disabled={!draft} onClick={() => { setDraft(''); setMessage('Explanation cleared.'); }}>Clear</button><span role="status">{message}</span></div>
+      <details className="be-disclosure be-reasoning-guide"><summary>Compare with the reasoning guide</summary><h3>One sound explanation</h3><p>{task.reasoning}</p><ul>{task.checks.map(item => <li key={item}>{item}</li>)}</ul><p className="be-caption">Self-review only. This is not automatic grading or saved evidence of mastery.</p></details>
+      <details className="be-disclosure"><summary>Why tempting alternatives fail</summary>{task.mistakes.map(item => <p key={item.title}><strong>{item.title}</strong> {item.text}</p>)}</details>
+    </div><aside className="be-practice-aside"><h2>Change one condition</h2><p>{task.changed.question}</p><details className="be-disclosure"><summary>Compare this changed case</summary><p>{task.changed.answer}</p></details><div className="be-quiet-panel"><h3>Defend the decision</h3><ul>{task.followups.map(item => <li key={item}>{item}</li>)}</ul></div><Link className="be-back" to={`${path}/sources`}>Check the technical sources</Link></aside></div>
+  </article>;
 }
