@@ -1,0 +1,1377 @@
+{
+  "recordedAt": "2026-12-30",
+  "scope": "Phase14.4/14.5 local implementation and scoped technical verification, not full Phase14 release.",
+  "catalogue": {
+    "groups": 8,
+    "stableFamilies": 34,
+    "available": 34,
+    "outlines": 0,
+    "newFamilies": 13,
+    "priorFamiliesPreserved": 21,
+    "identitiesAndSlugsMatchHEAD": true
+  },
+  "research": {
+    "newOfficialPages": 34,
+    "selectedPassagesOnly": true,
+    "record": "docs/content/source-notes/backend-phase144145-research.md",
+    "evidence": "docs/content/checks/backend-operations-sources-output.json",
+    "historicalContexts": [
+      "backend-phase140-batch2.md",
+      "backend-phase140-batch4.md",
+      "backend-phase140-batch6.md"
+    ]
+  },
+  "checks": {
+    "contentIntegrity": {
+      "result": "passed",
+      "records": 33,
+      "families": 34,
+      "report": "backend-content-output.json"
+    },
+    "client": {
+      "result": "passed",
+      "files": 5,
+      "tests": 25
+    },
+    "downloadedReferences": {
+      "result": "passed",
+      "files": 5,
+      "tests": 15,
+      "selectedCaughtMutations": 4,
+      "report": "backend-operations-reference-output.json"
+    },
+    "existingLibraries": {
+      "result": "passed",
+      "checks": 8,
+      "report": "backend-library-output.json"
+    },
+    "actualPostgres": {
+      "result": "passed",
+      "checks": 13,
+      "version": "18.7",
+      "report": "backend-operations-db-output.json"
+    },
+    "browser": {
+      "result": "passed",
+      "journeys": 3,
+      "fullCatalogueAndReaders": 34,
+      "representativeNewMechanisms": 6,
+      "viewportWidths": [
+        390,
+        768,
+        1440
+      ],
+      "scope": "New mechanisms keyboard/prediction/text alternative, contextual practice/sources and unsaved drafts; actual ZIP response. Existing full unrelated browser suite not rerun."
+    },
+    "visualSelfReview": "Inspected authorization phone/dark and observability desktop/light; shared colours, layout and reading controls preserved.",
+    "lint": "passed npm run lint -- --quiet",
+    "build": "passed 433 prerendered / 212 indexable / SEO zero warnings; existing shared/PDF large-chunk warning remains",
+    "governance": "passed: five CS batches, 66 sections, 467 topics, 2198 claims, zero open corrections; tracking scope only"
+  },
+  "lessonBindings": [
+    {
+      "id": "backend.authorization",
+      "label": "B20",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/authorization.json",
+      "sha256": "d18a2b277e266a0c7d32aaa2959a4d8b443395d5607d215278f534640e7e7101",
+      "sectionIds": [
+        "identity-and-authority",
+        "one-policy",
+        "time-and-revocation",
+        "verify-the-matrix"
+      ],
+      "sectionSources": {
+        "identity-and-authority": [
+          "authorization"
+        ],
+        "one-policy": [
+          "authorization"
+        ],
+        "time-and-revocation": [
+          "authorization",
+          "database"
+        ],
+        "verify-the-matrix": [
+          "authorization"
+        ]
+      },
+      "sources": [
+        {
+          "id": "authorization",
+          "title": "OWASP — Authorization",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "scope": "Deny by default, least privilege, relationship/attribute checks and permission validation on each request.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "database",
+          "title": "PostgreSQL 18 — Explicit locking",
+          "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+          "scope": "Transaction/row lock ownership; local guarantees do not include an external broker or email provider.",
+          "kind": "Primary technical reference"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.06",
+        "03.05",
+        "05.09",
+        "08.01",
+        "08.14",
+        "08.15",
+        "09.08",
+        "20.10"
+      ],
+      "verificationIntents": [
+        "order-authorization-matrix",
+        "revoked-membership",
+        "tenant-isolation",
+        "export-permission-timeline"
+      ]
+    },
+    {
+      "id": "backend.sessions-and-tokens",
+      "label": "B21",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/sessions-and-tokens.json",
+      "sha256": "4b685f279489cabe1a820453b25bd02647d6376f29bb85705b101cca6d3b0c8c",
+      "sectionIds": [
+        "credential-lifecycle",
+        "login-and-recovery",
+        "cookie-session",
+        "token-contract",
+        "delegation-versus-identity",
+        "check-the-boundaries"
+      ],
+      "sectionSources": {
+        "credential-lifecycle": [
+          "sessions",
+          "oauth"
+        ],
+        "login-and-recovery": [
+          "passwords",
+          "sessions",
+          "oidc",
+          "webauthn"
+        ],
+        "cookie-session": [
+          "sessions"
+        ],
+        "token-contract": [
+          "oauth",
+          "oidc",
+          "sessions"
+        ],
+        "delegation-versus-identity": [
+          "oauth",
+          "oidc",
+          "device-flow"
+        ],
+        "check-the-boundaries": [
+          "sessions",
+          "oauth",
+          "oidc",
+          "authorization",
+          "zero-trust"
+        ]
+      },
+      "sources": [
+        {
+          "id": "sessions",
+          "title": "OWASP — Session management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+          "scope": "Session identifiers, cookie controls, regeneration, expiry, revocation and lifecycle logging.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "oauth",
+          "title": "RFC 9700 — OAuth security best current practice",
+          "url": "https://www.rfc-editor.org/rfc/rfc9700.html",
+          "scope": "Authorization code/PKCE, redirect and token protections, refresh rotation or sender constraint; not an implementation recipe.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "oidc",
+          "title": "OpenID Connect Core — ID-token validation",
+          "url": "https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation",
+          "scope": "Identity-layer purpose, issuer/audience/expiry/nonce validation with maintained libraries.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "passwords",
+          "title": "OWASP — Password storage",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+          "scope": "Use maintained password-hashing libraries and current configuration guidance; no reversible password storage or custom cryptography.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "authorization",
+          "title": "OWASP — Authorization",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "scope": "Deny by default, least privilege, relationship/attribute checks and permission validation on each request.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "webauthn",
+          "title": "W3C — WebAuthn Level 3",
+          "url": "https://www.w3.org/TR/webauthn-3/#sctn-authenticator-local-biometrics",
+          "scope": "Relying-party scope and authenticator-local biometrics; selected primary passages read in existing batch 2 research, not newly implemented here.",
+          "kind": "Primary reference retained from batch 2"
+        },
+        {
+          "id": "device-flow",
+          "title": "RFC 8628 — Device authorization",
+          "url": "https://www.rfc-editor.org/rfc/rfc8628.html#section-3",
+          "scope": "Separate-device approval and pending/slow-down/expiry polling; retained primary-source context from batch 2.",
+          "kind": "Primary reference retained from batch 2"
+        },
+        {
+          "id": "zero-trust",
+          "title": "NIST SP 800-207 — Zero trust architecture",
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+          "scope": "Publication abstract read in batch 2: network location does not grant implicit trust; full PDF not reviewed.",
+          "kind": "Primary reference retained from batch 2"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.06",
+        "05.18",
+        "08.02",
+        "08.03",
+        "08.04",
+        "08.05",
+        "08.06",
+        "08.07",
+        "08.08",
+        "08.09",
+        "08.10",
+        "08.11",
+        "08.12",
+        "08.13",
+        "08.14",
+        "08.16",
+        "20.06",
+        "20.07",
+        "20.08",
+        "20.12",
+        "24.23",
+        "30.07",
+        "30.08",
+        "30.09",
+        "30.10"
+      ],
+      "verificationIntents": [
+        "existing-jwt-library-policy",
+        "session-expiry-revocation-model",
+        "provider-browser-and-refresh-checks-not-executed"
+      ]
+    },
+    {
+      "id": "backend.trust-boundaries",
+      "label": "B22",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/trust-boundaries.json",
+      "sha256": "6ba0b09c65f15ec3d768c7b72b57572dfbf5766746890e066f9811443bf224cc",
+      "sectionIds": [
+        "draw-the-boundary",
+        "interpreters",
+        "browser-and-network",
+        "failure-and-review"
+      ],
+      "sectionSources": {
+        "draw-the-boundary": [
+          "binding",
+          "authorization"
+        ],
+        "interpreters": [
+          "sql",
+          "xss"
+        ],
+        "browser-and-network": [
+          "csrf",
+          "ssrf"
+        ],
+        "failure-and-review": [
+          "authorization",
+          "binding",
+          "ssrf",
+          "xss"
+        ]
+      },
+      "sources": [
+        {
+          "id": "authorization",
+          "title": "OWASP — Authorization",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "scope": "Deny by default, least privilege, relationship/attribute checks and permission validation on each request.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "csrf",
+          "title": "OWASP — CSRF prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+          "scope": "Chosen request-token/origin and browser-cookie protections; SameSite as defense in depth.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "ssrf",
+          "title": "OWASP — Server-side request forgery prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+          "scope": "Allowed destinations, network egress, redirects and resolution boundaries for server-originated fetches.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "sql",
+          "title": "OWASP — SQL injection prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+          "scope": "Prepared/parameterized values; allowlisted dynamic identifiers and least privilege.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "binding",
+          "title": "OWASP — Mass assignment",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html",
+          "scope": "Bind allowed user-editable fields rather than whole request objects.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "xss",
+          "title": "OWASP — DOM-based XSS prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html",
+          "scope": "Safe plain-text sinks, context-specific interpretation boundaries and maintained sanitization; exact primary passages read in this batch.",
+          "kind": "Primary technical reference"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.23",
+        "03.05",
+        "05.09",
+        "05.10",
+        "08.09",
+        "08.16",
+        "09.11",
+        "16.11",
+        "17.08",
+        "20.01",
+        "20.02",
+        "20.03",
+        "20.04",
+        "20.05",
+        "20.11",
+        "20.12",
+        "20.13",
+        "20.14",
+        "24.27",
+        "30.11",
+        "31.05",
+        "31.09",
+        "31.17"
+      ],
+      "verificationIntents": [
+        "allowed-profile-fields",
+        "no-authority-from-input",
+        "deployment-specific-egress-and-browser-checks-not-executed"
+      ]
+    },
+    {
+      "id": "backend.durable-background-work",
+      "label": "B23",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/durable-background-work.json",
+      "sha256": "1a2234029d6a1b1bb4b50975c23d9dc4c653f53fac7af845bf6c3d25452f3805",
+      "sectionIds": [
+        "choose-the-boundary",
+        "commit-intent",
+        "relay-and-recover",
+        "local-and-remote-effects",
+        "prove-the-boundary"
+      ],
+      "sectionSources": {
+        "choose-the-boundary": [
+          "outbox"
+        ],
+        "commit-intent": [
+          "outbox",
+          "database"
+        ],
+        "relay-and-recover": [
+          "outbox",
+          "acknowledgements"
+        ],
+        "local-and-remote-effects": [
+          "outbox",
+          "acknowledgements",
+          "database"
+        ],
+        "prove-the-boundary": [
+          "outbox",
+          "database",
+          "acknowledgements"
+        ]
+      },
+      "sources": [
+        {
+          "id": "outbox",
+          "title": "AWS — Transactional outbox",
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+          "scope": "Commit business change/event intent together, relay after commit, duplicates and idempotent consumers.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "acknowledgements",
+          "title": "RabbitMQ — Consumer acknowledgements and publisher confirms",
+          "url": "https://www.rabbitmq.com/docs/confirms",
+          "scope": "Confirms and consumer acknowledgements cover different boundaries; manual acknowledgements, prefetch and retransmission ambiguity.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "database",
+          "title": "PostgreSQL 18 — Explicit locking",
+          "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+          "scope": "Transaction/row lock ownership; local guarantees do not include an external broker or email provider.",
+          "kind": "Primary technical reference"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.16",
+        "14.01",
+        "14.02",
+        "14.03",
+        "14.04",
+        "14.05",
+        "14.06",
+        "22.07",
+        "30.14"
+      ],
+      "verificationIntents": [
+        "real-outbox-rollback",
+        "real-inbox-atomic-dedup",
+        "relay-publish-uncertainty-model"
+      ]
+    },
+    {
+      "id": "backend.task-scheduling",
+      "label": "B24",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/task-scheduling.json",
+      "sha256": "a8ea5003bbfc681557f0435f1df11c2f61ccb3f886e1d2ab7cbc3cd1932af7c8",
+      "sectionIds": [
+        "two-responsibilities",
+        "calendar-policy",
+        "overlap-and-leases",
+        "scheduler-contract"
+      ],
+      "sectionSources": {
+        "two-responsibilities": [
+          "cron",
+          "outbox"
+        ],
+        "calendar-policy": [
+          "cron"
+        ],
+        "overlap-and-leases": [
+          "cron",
+          "database"
+        ],
+        "scheduler-contract": [
+          "cron",
+          "database"
+        ]
+      },
+      "sources": [
+        {
+          "id": "cron",
+          "title": "Kubernetes — CronJobs",
+          "url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+          "scope": "Version-sensitive scheduling, concurrency policy, timezone/deadline and approximate scheduled execution; idempotent jobs.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "outbox",
+          "title": "AWS — Transactional outbox",
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+          "scope": "Commit business change/event intent together, relay after commit, duplicates and idempotent consumers.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "database",
+          "title": "PostgreSQL 18 — Explicit locking",
+          "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+          "scope": "Transaction/row lock ownership; local guarantees do not include an external broker or email provider.",
+          "kind": "Primary technical reference"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.17",
+        "14.04",
+        "28.15"
+      ],
+      "verificationIntents": [
+        "bounded-catchup-model",
+        "lease-generation-model",
+        "real-competing-job-claims"
+      ]
+    },
+    {
+      "id": "backend.message-delivery",
+      "label": "B25",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/message-delivery.json",
+      "sha256": "43908923800c7259b1575802e1141bbc637f5b4d67ad4ea4223428bda7f31f23",
+      "sectionIds": [
+        "different-promises",
+        "commit-then-ack",
+        "order-and-version",
+        "poison-and-replay"
+      ],
+      "sectionSources": {
+        "different-promises": [
+          "acknowledgements",
+          "outbox"
+        ],
+        "commit-then-ack": [
+          "acknowledgements",
+          "outbox"
+        ],
+        "order-and-version": [
+          "acknowledgements",
+          "outbox"
+        ],
+        "poison-and-replay": [
+          "deadletters",
+          "acknowledgements"
+        ]
+      },
+      "sources": [
+        {
+          "id": "acknowledgements",
+          "title": "RabbitMQ — Consumer acknowledgements and publisher confirms",
+          "url": "https://www.rabbitmq.com/docs/confirms",
+          "scope": "Confirms and consumer acknowledgements cover different boundaries; manual acknowledgements, prefetch and retransmission ambiguity.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "outbox",
+          "title": "AWS — Transactional outbox",
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+          "scope": "Commit business change/event intent together, relay after commit, duplicates and idempotent consumers.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "deadletters",
+          "title": "RabbitMQ — Dead letter exchanges",
+          "url": "https://www.rabbitmq.com/docs/dlx",
+          "scope": "Broker-specific dead-letter routes, policies, cycles and delivery-safety limits.",
+          "kind": "Primary technical reference"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.17",
+        "14.02",
+        "14.03",
+        "14.05",
+        "14.06",
+        "26.14",
+        "30.12"
+      ],
+      "verificationIntents": [
+        "real-inbox-race-and-rollback",
+        "ack-crash-replay-model",
+        "broker-configuration-not-executed"
+      ]
+    },
+    {
+      "id": "backend.webhooks",
+      "label": "B26",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/webhooks.json",
+      "sha256": "02060243148d7f6eab246b5004829887fd2faea2d0ee72305f1ea6153a17056f",
+      "sectionIds": [
+        "server-calls-server",
+        "exact-representation",
+        "accept-then-process",
+        "order-and-recovery",
+        "when-you-are-the-sender"
+      ],
+      "sectionSources": {
+        "server-calls-server": [
+          "webhooks",
+          "sdk",
+          "authorization"
+        ],
+        "exact-representation": [
+          "sdk",
+          "webhooks"
+        ],
+        "accept-then-process": [
+          "webhooks",
+          "outbox"
+        ],
+        "order-and-recovery": [
+          "webhooks",
+          "outbox"
+        ],
+        "when-you-are-the-sender": [
+          "webhooks",
+          "outbox",
+          "ssrf"
+        ]
+      },
+      "sources": [
+        {
+          "id": "webhooks",
+          "title": "Stripe — Webhooks",
+          "url": "https://docs.stripe.com/webhooks",
+          "scope": "Provider-specific deliveries, duplicate and out-of-order events, endpoint lifecycle and signature rotation.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "sdk",
+          "title": "Stripe — Resolve webhook signature errors",
+          "url": "https://docs.stripe.com/webhooks/signature",
+          "scope": "Use the provider SDK and exact raw request bytes, correct endpoint secret and signature header; no custom signature routine.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "outbox",
+          "title": "AWS — Transactional outbox",
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+          "scope": "Commit business change/event intent together, relay after commit, duplicates and idempotent consumers.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "ssrf",
+          "title": "OWASP — Server-side request forgery prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+          "scope": "Allowed destinations, network egress, redirects and resolution boundaries for server-originated fetches.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "authorization",
+          "title": "OWASP — Authorization",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "scope": "Deny by default, least privilege, relationship/attribute checks and permission validation on each request.",
+          "kind": "Primary technical reference"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.31",
+        "30.01",
+        "30.02",
+        "30.03",
+        "30.04",
+        "30.05",
+        "30.06",
+        "30.07",
+        "30.08",
+        "30.09",
+        "30.10",
+        "30.11",
+        "30.12",
+        "30.13",
+        "30.14",
+        "30.15",
+        "30.16",
+        "30.17"
+      ],
+      "verificationIntents": [
+        "raw-byte-sdk-adapter",
+        "no-success-before-persist",
+        "real-dedup-boundary",
+        "live-provider-signature-rotation-not-executed"
+      ]
+    },
+    {
+      "id": "backend.real-time-transports",
+      "label": "B27",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/real-time-transports.json",
+      "sha256": "abafa307fbc7d60928e421cb6df394bf368713acb0bf7cee7b0bc3b543f3db17",
+      "sectionIds": [
+        "start-with-the-need",
+        "polling",
+        "server-sent-events",
+        "websocket",
+        "compare-honestly"
+      ],
+      "sectionSources": {
+        "start-with-the-need": [
+          "sse",
+          "websocket",
+          "authorization"
+        ],
+        "polling": [
+          "sse",
+          "websocket"
+        ],
+        "server-sent-events": [
+          "sse"
+        ],
+        "websocket": [
+          "websocket",
+          "node"
+        ],
+        "compare-honestly": [
+          "sse",
+          "websocket",
+          "node"
+        ]
+      },
+      "sources": [
+        {
+          "id": "sse",
+          "title": "WHATWG HTML — Server-sent events",
+          "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+          "scope": "EventSource processing, UTF-8 event framing, ID/reconnection and authoring notes; no automatic durable replay.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "websocket",
+          "title": "MDN — WebSocket",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+          "scope": "Browser API, send/bufferedAmount and missing automatic backpressure; not a server capacity guarantee.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "node",
+          "title": "Node 24 — WebSocket client",
+          "url": "https://nodejs.org/docs/latest-v24.x/api/globals.html#class-websocket",
+          "scope": "Browser-compatible built-in client API; does not imply a built-in server listener.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "authorization",
+          "title": "OWASP — Authorization",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "scope": "Deny by default, least privilege, relationship/attribute checks and permission validation on each request.",
+          "kind": "Primary technical reference"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.27",
+        "26.01",
+        "26.02",
+        "26.03",
+        "26.04",
+        "26.05",
+        "26.06",
+        "26.07",
+        "26.08",
+        "30.02"
+      ],
+      "verificationIntents": [
+        "actual-loopback-sse",
+        "existing-websocket-library-roundtrip",
+        "deployment-browser-and-proxy-not-executed"
+      ]
+    },
+    {
+      "id": "backend.connection-recovery",
+      "label": "B28",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/connection-recovery.json",
+      "sha256": "aa4e389eef6ef93a0f7adcc705fdb95af91e14891de74408d0b15d8834f50312",
+      "sectionIds": [
+        "finite-resources",
+        "detect-and-reconnect",
+        "snapshot-and-cursor",
+        "multiple-replicas",
+        "test-recovery"
+      ],
+      "sectionSources": {
+        "finite-resources": [
+          "websocket"
+        ],
+        "detect-and-reconnect": [
+          "websocket",
+          "sse"
+        ],
+        "snapshot-and-cursor": [
+          "sse",
+          "authorization"
+        ],
+        "multiple-replicas": [
+          "acknowledgements",
+          "sse"
+        ],
+        "test-recovery": [
+          "websocket",
+          "sse",
+          "authorization"
+        ]
+      },
+      "sources": [
+        {
+          "id": "sse",
+          "title": "WHATWG HTML — Server-sent events",
+          "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+          "scope": "EventSource processing, UTF-8 event framing, ID/reconnection and authoring notes; no automatic durable replay.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "websocket",
+          "title": "MDN — WebSocket",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+          "scope": "Browser API, send/bufferedAmount and missing automatic backpressure; not a server capacity guarantee.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "acknowledgements",
+          "title": "RabbitMQ — Consumer acknowledgements and publisher confirms",
+          "url": "https://www.rabbitmq.com/docs/confirms",
+          "scope": "Confirms and consumer acknowledgements cover different boundaries; manual acknowledgements, prefetch and retransmission ambiguity.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "authorization",
+          "title": "OWASP — Authorization",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "scope": "Deny by default, least privilege, relationship/attribute checks and permission validation on each request.",
+          "kind": "Primary technical reference"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.27",
+        "26.09",
+        "26.10",
+        "26.11",
+        "26.12",
+        "26.13",
+        "26.14",
+        "26.15",
+        "26.16",
+        "26.17",
+        "30.17"
+      ],
+      "verificationIntents": [
+        "cursor-retention-and-bounds-model",
+        "encoded-byte-buffer-limit",
+        "replica-and-physical-phone-validation-not-executed"
+      ]
+    },
+    {
+      "id": "backend.configuration",
+      "label": "B29",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/configuration.json",
+      "sha256": "0574bc6e150e6ded13659dad18cf5a37e9049e3a2cbe8ef16feadbc2a9f88032",
+      "sectionIds": [
+        "effective-settings",
+        "secret-boundary",
+        "startup-and-reload",
+        "environment-parity",
+        "verify-a-setting"
+      ],
+      "sectionSources": {
+        "effective-settings": [
+          "config"
+        ],
+        "secret-boundary": [
+          "config",
+          "secrets"
+        ],
+        "startup-and-reload": [
+          "config",
+          "release"
+        ],
+        "environment-parity": [
+          "config",
+          "release"
+        ],
+        "verify-a-setting": [
+          "config",
+          "secrets",
+          "release"
+        ]
+      },
+      "sources": [
+        {
+          "id": "config",
+          "title": "The Twelve-Factor App — Config",
+          "url": "https://12factor.net/config",
+          "scope": "Classic per-deploy configuration principle; not a complete secrets or runtime-validation system.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "release",
+          "title": "The Twelve-Factor App — Build, release, run",
+          "url": "https://12factor.net/build-release-run",
+          "scope": "Separate artifact production, versioned release/config and execution; retain rollback history.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "sessions",
+          "title": "OWASP — Session management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+          "scope": "Session identifiers, cookie controls, regeneration, expiry, revocation and lifecycle logging.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "secrets",
+          "title": "OWASP — Secrets management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+          "scope": "Least privilege, access, rotation, exposure prevention and lifecycle; referenced in the existing batch 4 source review.",
+          "kind": "Primary technical reference"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.20",
+        "01.29",
+        "16.06",
+        "17.01",
+        "17.02",
+        "17.03",
+        "17.05",
+        "17.06",
+        "17.07",
+        "17.08",
+        "20.13",
+        "28.01",
+        "28.02",
+        "28.03",
+        "28.05",
+        "28.06",
+        "28.07",
+        "28.13",
+        "31.05",
+        "31.15"
+      ],
+      "verificationIntents": [
+        "config-parse-cross-field-model",
+        "invalid-reload-preserves-snapshot",
+        "live-secret-manager-rotation-not-executed"
+      ]
+    },
+    {
+      "id": "backend.testing",
+      "label": "B30",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/testing.json",
+      "sha256": "2e5f3770f184bcbe334ea55bdb922090db898bf1272d3b2df2009ba9e58ea219",
+      "sectionIds": [
+        "risk-and-oracle",
+        "scope-and-size",
+        "control-time-and-failure",
+        "coverage-and-change",
+        "trust-the-run"
+      ],
+      "sectionSources": {
+        "risk-and-oracle": [
+          "testing",
+          "outbox"
+        ],
+        "scope-and-size": [
+          "testing",
+          "database"
+        ],
+        "control-time-and-failure": [
+          "testing",
+          "database"
+        ],
+        "coverage-and-change": [
+          "testing"
+        ],
+        "trust-the-run": [
+          "testing"
+        ]
+      },
+      "sources": [
+        {
+          "id": "testing",
+          "title": "Software Engineering at Google — Testing overview",
+          "url": "https://abseil.io/resources/swe-book/html/ch11.html",
+          "scope": "Test scope versus size, deterministic isolation, coverage and maintenance; no universal pyramid ratios.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "outbox",
+          "title": "AWS — Transactional outbox",
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+          "scope": "Commit business change/event intent together, relay after commit, duplicates and idempotent consumers.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "database",
+          "title": "PostgreSQL 18 — Explicit locking",
+          "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+          "scope": "Transaction/row lock ownership; local guarantees do not include an external broker or email provider.",
+          "kind": "Primary technical reference"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.28",
+        "12.10",
+        "16.02",
+        "16.07",
+        "27.01",
+        "27.02",
+        "27.03",
+        "27.04",
+        "27.05",
+        "27.06",
+        "27.07",
+        "27.08",
+        "27.09",
+        "27.10",
+        "27.11",
+        "27.12",
+        "27.13",
+        "27.14",
+        "27.15",
+        "28.13",
+        "29.10"
+      ],
+      "verificationIntents": [
+        "real-inbox-regression",
+        "independent-before-after-oracle",
+        "selected-mutation-sensitivity"
+      ]
+    },
+    {
+      "id": "backend.observability",
+      "label": "B31",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/observability.json",
+      "sha256": "dfae0f7d3c5e10def2d8280324a9c189aba75e64a6c08aeb2d536bd64c9724ea",
+      "sectionIds": [
+        "useful-outcome",
+        "logs-metrics-traces",
+        "interpretation",
+        "distributions",
+        "objective-and-budget",
+        "diagnose-and-recover"
+      ],
+      "sectionSources": {
+        "useful-outcome": [
+          "signals",
+          "objectives"
+        ],
+        "logs-metrics-traces": [
+          "traces",
+          "labels",
+          "signals"
+        ],
+        "interpretation": [
+          "http-spans",
+          "traces",
+          "signals"
+        ],
+        "distributions": [
+          "histograms",
+          "objectives"
+        ],
+        "objective-and-budget": [
+          "objectives",
+          "signals"
+        ],
+        "diagnose-and-recover": [
+          "signals",
+          "traces",
+          "objectives"
+        ]
+      },
+      "sources": [
+        {
+          "id": "signals",
+          "title": "Google SRE — Monitoring distributed systems",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+          "scope": "Latency, traffic, errors and saturation; distinguish symptoms, causes and useful alerts.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "objectives",
+          "title": "Google SRE — Service level objectives",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "scope": "SLI population/window/measurement point, objectives and error-budget decisions.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "traces",
+          "title": "OpenTelemetry — Traces",
+          "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+          "scope": "Spans, causal context and instrumentation scope; not proof of every hidden operation.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "http-spans",
+          "title": "OpenTelemetry — HTTP spans",
+          "url": "https://opentelemetry.io/docs/specs/semconv/http/http-spans/",
+          "scope": "Current HTTP client/server span status and attributes; instrumentation meaning differs from business success.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "histograms",
+          "title": "Prometheus — Histograms and summaries",
+          "url": "https://prometheus.io/docs/practices/histograms/",
+          "scope": "Aggregate compatible buckets before quantiles, error/resolution boundaries and weighted aggregates.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "labels",
+          "title": "Prometheus — Instrumentation",
+          "url": "https://prometheus.io/docs/practices/instrumentation/",
+          "scope": "Each label combination creates a series; bounded dimensions and explicit collection costs.",
+          "kind": "Primary technical reference"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.21",
+        "01.24",
+        "15.13",
+        "16.08",
+        "18.01",
+        "18.02",
+        "18.03",
+        "18.04",
+        "18.05",
+        "18.06",
+        "18.07",
+        "18.08",
+        "18.09",
+        "18.10",
+        "18.11",
+        "21.01",
+        "21.02",
+        "21.03",
+        "21.04",
+        "21.05",
+        "21.06",
+        "21.07",
+        "21.08",
+        "21.13",
+        "26.17",
+        "28.14",
+        "31.02",
+        "31.16"
+      ],
+      "verificationIntents": [
+        "histogram-threshold-arithmetic",
+        "no-data-state",
+        "synthetic-fault-diagnosis-not-live-incident"
+      ]
+    },
+    {
+      "id": "backend.safe-shipping",
+      "label": "B32",
+      "version": "1.0.0",
+      "content": "client/src/data/backend/lessons/safe-shipping.json",
+      "sha256": "8afea8fa7cc66e052189033421606a9e9ae412c996bd2b58cf9f4facb2ff5669",
+      "sectionIds": [
+        "artifact-and-release",
+        "container-boundary",
+        "choose-hosting",
+        "ready-versus-alive",
+        "mixed-versions",
+        "restore-and-learn"
+      ],
+      "sectionSources": {
+        "artifact-and-release": [
+          "release",
+          "containers"
+        ],
+        "container-boundary": [
+          "containers",
+          "provenance",
+          "kernel",
+          "namespaces"
+        ],
+        "choose-hosting": [
+          "release",
+          "rollout"
+        ],
+        "ready-versus-alive": [
+          "probes",
+          "rollout"
+        ],
+        "mixed-versions": [
+          "rollout",
+          "release"
+        ],
+        "restore-and-learn": [
+          "release",
+          "rollout",
+          "dora"
+        ]
+      },
+      "sources": [
+        {
+          "id": "release",
+          "title": "The Twelve-Factor App — Build, release, run",
+          "url": "https://12factor.net/build-release-run",
+          "scope": "Separate artifact production, versioned release/config and execution; retain rollback history.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "containers",
+          "title": "Docker — Building best practices",
+          "url": "https://docs.docker.com/build/building/best-practices/",
+          "scope": "Build context, dependencies, image construction, pinning and rebuilding; platform/kernel isolation limits remain explicit.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "provenance",
+          "title": "Docker — Build attestations",
+          "url": "https://docs.docker.com/build/metadata/attestations/",
+          "scope": "Provenance and SBOM attestations describe builds/content; they do not certify absence of vulnerabilities.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "probes",
+          "title": "Kubernetes — Liveness, readiness and startup probes",
+          "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+          "scope": "Different probe responsibilities, gating and restart consequences; no universal dependency ping policy.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "rollout",
+          "title": "Kubernetes — Deployments",
+          "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+          "scope": "Rolling/mixed versions, availability/surge, progress conditions and explicit rollback; not automatic data restore.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "dora",
+          "title": "DORA — Software delivery metrics",
+          "url": "https://dora.dev/guides/dora-metrics/",
+          "scope": "Current five-metric definitions, application/team context and improvement over time; not individual ranking.",
+          "kind": "Primary technical reference"
+        },
+        {
+          "id": "kernel",
+          "title": "Linux kernel — cgroup v2",
+          "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+          "scope": "Hierarchical resource control, enabled controllers and quota behavior; primary passages read in batch 6.",
+          "kind": "Primary reference retained from batch 6"
+        },
+        {
+          "id": "namespaces",
+          "title": "Linux manual — namespaces",
+          "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html",
+          "scope": "Separated resource views; primary documentation read in batch 6. No host isolation experiment reproduced.",
+          "kind": "Primary reference retained from batch 6"
+        }
+      ],
+      "researchChapterHomes": [
+        "01.24",
+        "01.29",
+        "01.32",
+        "13.03",
+        "18.07",
+        "21.14",
+        "21.15",
+        "22.01",
+        "22.02",
+        "22.03",
+        "22.04",
+        "22.06",
+        "22.08",
+        "22.09",
+        "22.10",
+        "28.01",
+        "28.02",
+        "28.03",
+        "28.04",
+        "28.05",
+        "28.08",
+        "28.15",
+        "31.01",
+        "31.02",
+        "31.03",
+        "31.04",
+        "31.05",
+        "31.06",
+        "31.07",
+        "31.08",
+        "31.09",
+        "31.10",
+        "31.11",
+        "31.12",
+        "31.13",
+        "31.14",
+        "31.15",
+        "31.16",
+        "31.17",
+        "31.18"
+      ],
+      "verificationIntents": [
+        "rollout-decision-model",
+        "mixed-version-database-compatibility",
+        "cloud-rollout-and-restore-not-executed"
+      ]
+    }
+  ],
+  "protectedUnchanged": {
+    "client/public/backend/downloads/idempotency-reference.zip": "7a2e4fa69a212644c448f58c4c96ce84454cb245f30785a2b49da27a2c27fac7",
+    "client/public/backend/downloads/service-decisions-reference.zip": "b4c49985e806dbeb0798360265985058034bb5a2f89c2d5d95a9d81d524c10d5",
+    "client/src/data/backend/catalog.js": "d02bc93e656a10f516f81a9771dbe2aed16b97b9ae58450d0aeea01f85c00ea9",
+    "client/src/data/backend/content.js": "5933f9cda97328c12ab2a6d41ca3f0afbdd89fe59fd3fefe941cc94c5d13f6cd",
+    "client/src/data/backend/lesson.js": "8f556546c175f48fa2fbcc60797d9c9f1892fa0eff3dbac30c38c776dcb74446",
+    "client/src/data/backend/lessons/backpressure.json": "5fd48f442e7a914d40ee19bca45b2d6bff22b8d845bb49033e33fa09f4776724",
+    "client/src/data/backend/lessons/caching.json": "fc349795fa0c0514a4b297fc47e122b740069f21362d85bd0b363b1b2235b352",
+    "client/src/data/backend/lessons/concurrency.json": "7ad032597dc9b2d7211f7263d05af4ff8af31a78d54244bf35a828c0bfafee48",
+    "client/src/data/backend/lessons/connection-pooling.json": "7b0641b6c70a730866af7165825ba94925d1f09e375f8a85f523909006da3055",
+    "client/src/data/backend/lessons/database-reads.json": "cd7a025d9e0b41979eea1f629d51070d67ff90587523b37006e8fd159f3282bb",
+    "client/src/data/backend/lessons/error-contracts.json": "f954433106d4e3c2f1fe63726d5c7ef35e5e0ae117aa1087eb8b83447415532f",
+    "client/src/data/backend/lessons/graceful-shutdown.json": "7b57daa1026ee6a29b25b768a38cfa165943b3386e7130d708fd2e0b30581a79",
+    "client/src/data/backend/lessons/http-contracts.json": "5b7abaee2be3306575cf86236c042cbfa6f8e10980f20063d3318c95c6754a57",
+    "client/src/data/backend/lessons/object-storage.json": "f447641f04d203b05c6603d1a4729ea18cd6f6a400e05e7501b1955245326cc6",
+    "client/src/data/backend/lessons/openapi.json": "660247e80e55f92487b1857a9aee5daa21f20ddb9d20f7befe0e7a07ade45027",
+    "client/src/data/backend/lessons/pagination.json": "cb45fd5051575bd4ed418308b2c3c14859f949e18f0b862ade25c5ae493b94b8",
+    "client/src/data/backend/lessons/request-context.json": "6bcf4589dee5851b11f4d41b5b863c02623618ca5bcd4e47a6c491f7cbe1c6eb",
+    "client/src/data/backend/lessons/request-lifecycle.json": "d72c12fac38d513380d5220e250092fa22a76a0f12f32e5907928d891fa37c5a",
+    "client/src/data/backend/lessons/schema-migrations.json": "240dd12ec6a1755cf8871be3dd6c3c52c096c60eeb6a14fb5bd1be05c0323562",
+    "client/src/data/backend/lessons/search.json": "718e8e120f386e8125a84e3f6f1a18d9b46beb8c2c8d0d1f81748d592679dbae",
+    "client/src/data/backend/lessons/serialization.json": "ed6378df10d1b92a0c1a58959a625a1b773b097c6d64c31e10119cec181d00dc",
+    "client/src/data/backend/lessons/service-structure.json": "623856ee6d7d8b74cbe0ebed7f2a5a344071a946ba50fe150918ad19ce1266cb",
+    "client/src/data/backend/lessons/timeouts-and-retries.json": "513c3441319690893732416b1c1acb6e4d20748475ab949b143d7d019200e180",
+    "client/src/data/backend/lessons/transactions.json": "ce6f1717c1e6d6f2c1b8ee9bf20f429796a91ecb86ea68f77a9c6a31e61fef3f",
+    "client/src/data/backend/lessons/validation.json": "1c6a5f4eaac0ae87c19ebf098f0e95c18e05d2bffee66fbff6b575d561309f46",
+    "client/src/pages/backend/backend.css": "e5853173e53e105d362bb5bbe885d4d2ff112dbe1899aa5b8cd35b8cdae5212a",
+    "docs/content/source-notes/backend-transcripts/01-roadmap-for-backend-from-first-principles.md": "67337d554239b1b2e8dc32ca60313764fdea1df25c9b7fcc179fc421b5a10e5b",
+    "docs/content/source-notes/backend-transcripts/02-walk-the-path-of-a-true-backend-engineer.md": "ba67841f4788e4304584af5bb6f017e21213876f635eb6f8cd7399f419ee8111",
+    "docs/content/source-notes/backend-transcripts/03-what-is-a-backend.md": "c3270e06d4fa7d13a8303610b5e8515baa33e0501f970a178225d26054a4bdc0",
+    "docs/content/source-notes/backend-transcripts/04-benefits-of-learning-backend-from-first-principles.md": "25dc77a9430538ba1e81d2b643eb59c50d74b0780e09bef0eb08475b6ed6a31d",
+    "docs/content/source-notes/backend-transcripts/05-understanding-http-for-backend-engineers.md": "5d76e99ace3d13b0aef1d5337984799474210afe2e50b8367d92f9e30f0b7ae6",
+    "docs/content/source-notes/backend-transcripts/06-routing-in-backend.md": "039464f2cf3ab80202ab3bc15e4070dc265ba50e79e264cc01e67cd11e1ab757",
+    "docs/content/source-notes/backend-transcripts/07-serialization-and-deserialization.md": "6cecbbb048d109e9b38a3f2948ef2681e9d939a5f87f6ef00870095847d2338d",
+    "docs/content/source-notes/backend-transcripts/08-authentication-and-authorization.md": "24f38f95e68fb04991b8d791608b303290ec726ac065558d3ae2829c2b44833b",
+    "docs/content/source-notes/backend-transcripts/09-validations-and-transformations.md": "f16eea39e8cab517ac3e301675163acb8dbc9f0e764636aeafc7a68279dae71f",
+    "docs/content/source-notes/backend-transcripts/10-controllers-services-repositories-middlewares-request-context.md": "ff6e890fe6ea849a4bc57c2bc1ef2cc21e352b487c812d0fd3b68f5e6066d170",
+    "docs/content/source-notes/backend-transcripts/11-complete-rest-api-design.md": "35f9da73590e79dbddf1e4ce468557a764c28b1d6a0e2c61f5d03393377730de",
+    "docs/content/source-notes/backend-transcripts/12-mastering-databases-with-postgres.md": "8948f5db9a1aec03e6871a814232db2817ccc53eb52fb111f9d0be22d16097bf",
+    "docs/content/source-notes/backend-transcripts/13-caching.md": "49ae6a3769d273dcf85e0598fc967381643360c57fdf7146bec8ab7d59a1cc12",
+    "docs/content/source-notes/backend-transcripts/14-task-queues-and-background-jobs.md": "3bc36cfbdf622f2cb752c387e175f5a91ae5c778669d80591c9048d698bbefa9",
+    "docs/content/source-notes/backend-transcripts/15-full-text-search.md": "bb595750315b69cc98f9ebfab8785f1fdc9eaabab3463febaade75e4044bbc54",
+    "docs/content/source-notes/backend-transcripts/16-error-handling-and-fault-tolerance.md": "f7d31946ecef79c4e24088c356a539d8cb378b691e9dcc53ddc7f27bc5ac0086",
+    "docs/content/source-notes/backend-transcripts/17-configuration-management.md": "8d4bec0f394487c73067d3661cdfde8d5b17889c0c4f4f50b372f2ab569f9905",
+    "docs/content/source-notes/backend-transcripts/18-logging-monitoring-and-observability.md": "1d18cf59fc575bde8f3c39b09789f09500bf0068218f40aad62fbd050dab8336",
+    "docs/content/source-notes/backend-transcripts/19-graceful-shutdown.md": "8492e4c2fe2f6f678b30694c84e6d08e06f7768eebd2a91dc6fcf4330a8d3828",
+    "docs/content/source-notes/backend-transcripts/20-backend-security.md": "3e948a092eaa6e370fcd1f02b2ec91fbb20876506b74ddeb04198515b66baf3b",
+    "docs/content/source-notes/backend-transcripts/21-scaling-and-performance-part-1.md": "5278ec88d8b7e8e735916f1f6dcdebb7d4424f1134eb032df94e2e728b9a2d61",
+    "docs/content/source-notes/backend-transcripts/22-scaling-and-performance-part-2.md": "d11995d66948ee76750fd9ae0c01f307b22e39d6d54a03b78b4ff2d4c9f81e58",
+    "docs/content/source-notes/backend-transcripts/23-concurrency-and-parallelism.md": "2a2da951daef3423b4991e525e4a9dd26a2e4ac1d63f852fd83e0d74c7a6f90a",
+    "docs/content/source-notes/backend-transcripts/24-object-storage-part-1.md": "92c420d5982297111d94513aa95aa94885d8c4185e41d0791b19172515d07d32",
+    "docs/content/source-notes/backend-transcripts/25-object-storage-part-2.md": "c36e195fd35bbefeaf72e117e19c8df8bc1522e71a98d322824f1063c6c7ed9a",
+    "docs/content/source-notes/backend-transcripts/26-real-time-backends.md": "61913eb698379d590b74f3fe19cc481503a29a64056aa6fb65668c44eea0504e",
+    "docs/content/source-notes/backend-transcripts/27-testing-for-backend-engineers.md": "4e293a0d156506c069a6bf61e7ad88a90aa9a8615ac1030bf26af94504e96451",
+    "docs/content/source-notes/backend-transcripts/28-twelve-factor-app.md": "c89cf40c47ff76d9528eed1fd75b0623756912d9aa43438bc6a047475122fcc8",
+    "docs/content/source-notes/backend-transcripts/29-openapi.md": "deeda1198a704369290f2e36fcbdb9ba2b66f95929484fdac2939b6853658587",
+    "docs/content/source-notes/backend-transcripts/30-webhooks.md": "072ad3f1cf2c7444331b2dd35f0a0d909312c485d6ee308be277ac53455c4d1a",
+    "docs/content/source-notes/backend-transcripts/31-devops-for-backend-engineers.md": "22bf11e5613455af87c6c34fe01a57d62642cbb41695e13f078b5382821b11f5"
+  },
+  "screenshots": [
+    "docs/content/checks/backend-phase144145/authorization-1440-light.png",
+    "docs/content/checks/backend-phase144145/authorization-390-dark.png",
+    "docs/content/checks/backend-phase144145/observability-1440-light.png",
+    "docs/content/checks/backend-phase144145/observability-390-dark.png"
+  ],
+  "limits": [
+    "Independent human content review and learner/physical-device validation pending.",
+    "No live OAuth/OIDC provider, browser credential deployment, Stripe signature SDK/rotation, broker, cloud rollout/restore or production telemetry stack executed. SDK seam/secret-rotation teaching is explicitly not a claim of live-provider verification.",
+    "Scheduling model uses resolved instants; named-zone/DST controller behavior is documented context, not an executed timezone implementation.",
+    "SSE framing/cancellation and WebSocket round trip are loopback checks, not proxy/TLS/mobile-network capacity evidence.",
+    "Full 401-chapter/subtopic reconciliation and connected transfer practice remain 14.6. Source-home rows are not an automatic semantic completeness proof.",
+    "No product auth/backend/progress/scheduler changes, new dependencies, paid APIs, Atlas/seed/embedding or Knowledge export. Knowledge remains 14.7.",
+    "Owner publication decision pending; accessible reading remains noindex. No commit/push/deployment performed."
+  ]
+}

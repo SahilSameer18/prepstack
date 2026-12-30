@@ -1,5 +1,9 @@
 # Sources
 
+## Backend Phase 14.4 and 14.5 — 30 December 2026
+
+Thirteen original canonical records add B20–B32, retaining all earlier lessons. [Official-source research](source-notes/backend-phase144145-research.md) records selected passages from 34 newly retrieved primary pages: OWASP, RFC9700/OIDC, AWS outbox, RabbitMQ, Stripe, WHATWG/MDN/Node24, Kubernetes, Google SRE, OpenTelemetry, Prometheus, Twelve-Factor, Docker and DORA. [Retrieval provenance](checks/backend-operations-sources-output.json) is separate from semantic correctness. Earlier batch2/4/6 context sources remain explicitly labeled. [Section/source/evidence bindings](checks/backend-phase144145-output.json) separate synthetic models, actual loopback HTTP/library checks and real isolated PostgreSQL from unexecuted provider/broker/cloud behavior. Human/learner review and publication remain separate; no live Knowledge export/ingestion.
+
 ## Backend Phase 14.2 and 14.3 — 30 December 2026
 
 Twenty original lesson records under `client/src/data/backend/lessons/` bind each section to named primary sources. The existing idempotency lesson is extended, not duplicated. [Request/contract research](source-notes/backend-phase142-research.md), [data/reliability research](source-notes/backend-phase143-research.md), [36-page retrieval provenance](checks/backend-primary-sources-output.json) and [scoped execution/coverage](checks/backend-phase142143-output.json) complement the six historical transcript reviews below. References include pinned HTTP/JSON/error RFCs, OpenAPI 3.1.1, Node 24, PostgreSQL 18, first-party pooling/AWS/Redis/S3 and OWASP material. Relevant passages were read; retrieval alone does not verify every claim. Local Node/HTTP/SQL checks are distinguished from synthetic provider workflows. Human review, learner validation, publication and live Knowledge ingestion are not inferred.

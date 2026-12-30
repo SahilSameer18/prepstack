@@ -294,6 +294,208 @@
         "httpcache"
       ],
       "sha256": "f447641f04d203b05c6603d1a4729ea18cd6f6a400e05e7501b1955245326cc6"
+    },
+    {
+      "id": "backend.authorization",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 586,
+      "sourceIds": [
+        "authorization",
+        "database"
+      ],
+      "sha256": "d18a2b277e266a0c7d32aaa2959a4d8b443395d5607d215278f534640e7e7101"
+    },
+    {
+      "id": "backend.sessions-and-tokens",
+      "version": "1.0.0",
+      "sections": 6,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 888,
+      "sourceIds": [
+        "sessions",
+        "oauth",
+        "oidc",
+        "passwords",
+        "authorization",
+        "webauthn",
+        "device-flow",
+        "zero-trust"
+      ],
+      "sha256": "4b685f279489cabe1a820453b25bd02647d6376f29bb85705b101cca6d3b0c8c"
+    },
+    {
+      "id": "backend.trust-boundaries",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 616,
+      "sourceIds": [
+        "authorization",
+        "csrf",
+        "ssrf",
+        "sql",
+        "binding",
+        "xss"
+      ],
+      "sha256": "6ba0b09c65f15ec3d768c7b72b57572dfbf5766746890e066f9811443bf224cc"
+    },
+    {
+      "id": "backend.durable-background-work",
+      "version": "1.0.0",
+      "sections": 5,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 703,
+      "sourceIds": [
+        "outbox",
+        "acknowledgements",
+        "database"
+      ],
+      "sha256": "1a2234029d6a1b1bb4b50975c23d9dc4c653f53fac7af845bf6c3d25452f3805"
+    },
+    {
+      "id": "backend.task-scheduling",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 581,
+      "sourceIds": [
+        "cron",
+        "outbox",
+        "database"
+      ],
+      "sha256": "a8ea5003bbfc681557f0435f1df11c2f61ccb3f886e1d2ab7cbc3cd1932af7c8"
+    },
+    {
+      "id": "backend.message-delivery",
+      "version": "1.0.0",
+      "sections": 4,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 554,
+      "sourceIds": [
+        "acknowledgements",
+        "outbox",
+        "deadletters"
+      ],
+      "sha256": "43908923800c7259b1575802e1141bbc637f5b4d67ad4ea4223428bda7f31f23"
+    },
+    {
+      "id": "backend.webhooks",
+      "version": "1.0.0",
+      "sections": 5,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 685,
+      "sourceIds": [
+        "webhooks",
+        "sdk",
+        "outbox",
+        "ssrf",
+        "authorization"
+      ],
+      "sha256": "02060243148d7f6eab246b5004829887fd2faea2d0ee72305f1ea6153a17056f"
+    },
+    {
+      "id": "backend.real-time-transports",
+      "version": "1.0.0",
+      "sections": 5,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 674,
+      "sourceIds": [
+        "sse",
+        "websocket",
+        "node",
+        "authorization"
+      ],
+      "sha256": "abafa307fbc7d60928e421cb6df394bf368713acb0bf7cee7b0bc3b543f3db17"
+    },
+    {
+      "id": "backend.connection-recovery",
+      "version": "1.0.0",
+      "sections": 5,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 713,
+      "sourceIds": [
+        "sse",
+        "websocket",
+        "acknowledgements",
+        "authorization"
+      ],
+      "sha256": "aa4e389eef6ef93a0f7adcc705fdb95af91e14891de74408d0b15d8834f50312"
+    },
+    {
+      "id": "backend.configuration",
+      "version": "1.0.0",
+      "sections": 5,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 654,
+      "sourceIds": [
+        "config",
+        "release",
+        "sessions",
+        "secrets"
+      ],
+      "sha256": "0574bc6e150e6ded13659dad18cf5a37e9049e3a2cbe8ef16feadbc2a9f88032"
+    },
+    {
+      "id": "backend.testing",
+      "version": "1.0.0",
+      "sections": 5,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 674,
+      "sourceIds": [
+        "testing",
+        "outbox",
+        "database"
+      ],
+      "sha256": "2e5f3770f184bcbe334ea55bdb922090db898bf1272d3b2df2009ba9e58ea219"
+    },
+    {
+      "id": "backend.observability",
+      "version": "1.0.0",
+      "sections": 6,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 837,
+      "sourceIds": [
+        "signals",
+        "objectives",
+        "traces",
+        "http-spans",
+        "histograms",
+        "labels"
+      ],
+      "sha256": "dfae0f7d3c5e10def2d8280324a9c189aba75e64a6c08aeb2d536bd64c9724ea"
+    },
+    {
+      "id": "backend.safe-shipping",
+      "version": "1.0.0",
+      "sections": 6,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 872,
+      "sourceIds": [
+        "release",
+        "containers",
+        "provenance",
+        "probes",
+        "rollout",
+        "dora",
+        "kernel",
+        "namespaces"
+      ],
+      "sha256": "8afea8fa7cc66e052189033421606a9e9ae412c996bd2b58cf9f4facb2ff5669"
     }
   ],
   "protectedReferences": {

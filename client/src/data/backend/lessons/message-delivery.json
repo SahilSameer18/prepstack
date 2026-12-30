@@ -1,0 +1,163 @@
+{
+  "slug": "message-delivery",
+  "title": "Delivery is not the same as a completed effect",
+  "deck": "Follow the message through acceptance, execution and acknowledgement.",
+  "goal": "Choose duplicate, ordering, retry and operator-recovery rules for one documented broker contract.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/durable-background-work",
+      "label": "Atomic accepted intent"
+    },
+    {
+      "to": "/backend/lessons/task-scheduling",
+      "label": "Claims and stale workers"
+    }
+  ],
+  "sources": [
+    {
+      "id": "acknowledgements",
+      "title": "RabbitMQ — Consumer acknowledgements and publisher confirms",
+      "url": "https://www.rabbitmq.com/docs/confirms",
+      "scope": "Confirms and consumer acknowledgements cover different boundaries; manual acknowledgements, prefetch and retransmission ambiguity.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "outbox",
+      "title": "AWS — Transactional outbox",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "scope": "Commit business change/event intent together, relay after commit, duplicates and idempotent consumers.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "deadletters",
+      "title": "RabbitMQ — Dead letter exchanges",
+      "url": "https://www.rabbitmq.com/docs/dlx",
+      "scope": "Broker-specific dead-letter routes, policies, cycles and delivery-safety limits.",
+      "kind": "Primary technical reference"
+    }
+  ],
+  "sections": [
+    {
+      "id": "different-promises",
+      "title": "Name who acknowledged what",
+      "paragraphs": [
+        "A producer sends an event, a broker stores/routes it, and a consumer changes business state. RabbitMQ publisher confirms report a publisher-to-broker boundary. Consumer acknowledgements report a delivery-to-consumer boundary. Neither acknowledgement automatically proves the whole workflow completed. Delivery guarantees depend on queue type, persistence, replication, routing and the selected protocol/configuration.",
+        "At-most-once delivery can lose an event when failure occurs without retry. At-least-once delivery can repeat it when acknowledgement is uncertain. A broker’s scoped exactly-once feature does not automatically include an unrelated database or remote API. Describe the actual boundaries instead of attaching one phrase to the entire system."
+      ],
+      "sourceIds": [
+        "acknowledgements",
+        "outbox"
+      ]
+    },
+    {
+      "id": "commit-then-ack",
+      "title": "Acknowledge after the chosen durable effect",
+      "paragraphs": [
+        "With manual acknowledgements, a consumer can acknowledge after committing its local effect. If it crashes after commit but before acknowledgement, the delivery can return. Put a unique processed-event record and the effect in one transaction so a repeated event can be recognized without repeating the change. Scope identity correctly: event source, tenant and event ID may all matter.",
+        "Acknowledging before durable processing risks losing the work after a crash. Keeping unlimited unacknowledged messages risks exhausting worker memory and making shutdown slow. Choose bounded prefetch/concurrency and processing deadlines. Confirm the broker’s connection/channel scope for acknowledgements; do not acknowledge a delivery tag through an unrelated channel."
+      ],
+      "sourceIds": [
+        "acknowledgements",
+        "outbox"
+      ],
+      "diagram": {
+        "title": "A duplicate can be correct delivery behavior",
+        "kind": "timeline",
+        "stages": [
+          {
+            "title": "Receive",
+            "detail": "Consumer receives event e41 under the selected manual-ack policy.",
+            "state": "active"
+          },
+          {
+            "title": "Commit",
+            "detail": "Its processed identity and local balance change commit together.",
+            "state": "active"
+          },
+          {
+            "title": "Lose acknowledgement",
+            "detail": "The connection closes before the broker knows processing finished.",
+            "state": "warning"
+          },
+          {
+            "title": "Redeliver",
+            "detail": "A new consumer recognizes e41 and confirms the existing result without adding it again.",
+            "state": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "order-and-version",
+      "title": "Ordering needs a business interpretation",
+      "paragraphs": [
+        "Two consumers, retries and redelivery can change the order in which effects finish even when a broker preserves some publication order. Decide the ordering key, such as one order ID, and whether events carry an aggregate version. A later version can make an older state update obsolete; an accounting event may instead require every operation. Do not drop an event merely because it arrived late without understanding its meaning.",
+        "A queue distributes work among competing consumers; a broadcast subscription distributes events to multiple required recipients according to the chosen system. Consumer groups and pub/sub products do not share one universal fan-out contract. Design schema evolution and retained-event compatibility so a new consumer can read older supported versions. Reprocessing old data is a production change."
+      ],
+      "sourceIds": [
+        "acknowledgements",
+        "outbox"
+      ]
+    },
+    {
+      "id": "poison-and-replay",
+      "title": "A failed-message queue needs an owner",
+      "paragraphs": [
+        "A poison event repeatedly fails because the payload, permission or business condition cannot be processed. Immediate requeue can create a hot loop. Use bounded attempts and delay for retryable failures; route permanent or exhausted failures to a documented recovery path. Dead-letter behavior and safety depend on the broker/queue configuration, so a dead-letter destination is not a universal no-loss guarantee.",
+        "Retain the original identity, schema version, safe failure reason and attempt history. Give operators a way to inspect, repair or quarantine a bounded set and replay it with rate limits and audit. A replay must still enforce deduplication, current authorization where relevant and the supported retention horizon. Track oldest pending age, useful completions and stuck work, rather than only counting healthy consumer processes."
+      ],
+      "sourceIds": [
+        "deadletters",
+        "acknowledgements"
+      ],
+      "prediction": {
+        "question": "The balance change committed, but acknowledgement was lost. What should a redelivery do?",
+        "choices": [
+          {
+            "text": "Apply the balance change again because the broker retried it.",
+            "feedback": "Redelivery is evidence of an uncertain acknowledgement, not evidence that no effect occurred.",
+            "correct": false
+          },
+          {
+            "text": "Use the durable event identity to recognize the completed local effect.",
+            "feedback": "Correct. Deduplication and the local effect must share an atomic decision.",
+            "correct": true
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "scenario": "Two workers receive copies of the same account-credit event. One crashes after commit.",
+    "known": "Both deliveries carry the same scoped event ID.",
+    "unknown": "Whether deduplication and credit share one transaction, and when the broker was acknowledged.",
+    "question": "Explain the local transaction and redelivery behavior.",
+    "reasoning": "A unique inbox record and credit update commit together. A concurrent duplicate waits/conflicts and becomes a no-op after observing the committed identity. Acknowledge the confirmed local result; do not use process memory as the durable inbox.",
+    "checks": [
+      "Race two duplicate inserts against one constraint.",
+      "Roll back inbox and effect together.",
+      "Model out-of-order versioned state separately from additive credits."
+    ],
+    "mistakes": [
+      {
+        "title": "Broker confirmation means business completion",
+        "text": "Producer acceptance and consumer effect are different boundaries."
+      }
+    ],
+    "changed": {
+      "question": "What if the effect is an external notification?",
+      "answer": "Local deduplication alone cannot atomically cover the remote send. Use the provider’s supported identity/reconciliation contract or explicitly retain the remaining uncertain/duplicate window."
+    },
+    "followups": [
+      "What stops dead-letter replay becoming a second incident?",
+      "Which ordering guarantee actually applies with several consumers?"
+    ]
+  },
+  "verification": [
+    "real-inbox-race-and-rollback",
+    "ack-crash-replay-model",
+    "broker-configuration-not-executed"
+  ],
+  "referenceDownload": "/backend/downloads/operations-reference.zip"
+}

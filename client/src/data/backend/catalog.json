@@ -271,8 +271,8 @@
         "question": "Who may do this to this object?",
         "scope": "Authentication versus object/function/tenant authorisation, roles/attributes, least privilege and ownership on every operation.",
         "verification": "Identity → policy → owned resource. Check another user's ID, tenant mismatch, revoked permission and list/detail consistency.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.sessions-and-tokens",
@@ -282,8 +282,8 @@
         "question": "How does identity stay trustworthy over time?",
         "scope": "Sessions, cookies, JWT trade-offs, expiry/revocation/rotation, MFA/API keys, OAuth versus OIDC, verified claims and safe account linking. Use established libraries and current defensive guidance.",
         "verification": "Login/session lifecycle and trust boundaries. Check expired/revoked/wrong-audience credentials, CSRF boundary and rotation failure; no custom cryptography.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.trust-boundaries",
@@ -293,8 +293,8 @@
         "question": "Where can untrusted data cross a dangerous boundary?",
         "scope": "Parameterised queries, command/injection boundaries, mass assignment, XSS/CSRF, SSRF/egress controls, secure configuration, redacted audit events and upload policy links.",
         "verification": "Input → interpreter/external target/data access. Check allowlists, ownership and safe error/log output using bounded defensive fixtures. No attack optimisation or cryptanalysis.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       }
     ]
   },
@@ -311,8 +311,8 @@
         "question": "What does accepted background work mean?",
         "scope": "Sync/async decision, durable acceptance, producer/worker contract, outbox/inbox, transactional email/notifications and recovery from partial publication.",
         "verification": "Commit intent → publish → consume with crash points. Check failure between commit and publish; return semantics must match durability.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.task-scheduling",
@@ -322,8 +322,8 @@
         "question": "When should work run?",
         "scope": "Scheduler versus queue, recurring/one-off tasks, time zones/DST, missed runs, overlap, ownership/leases and expiry.",
         "verification": "Clock → due task → claimed execution. Use fake time to check missed, repeated, overlapping and late work.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.message-delivery",
@@ -333,8 +333,8 @@
         "question": "What if a message is lost, repeated or out of order?",
         "scope": "Broker-specific acknowledgements/delivery/order, worker lease, idempotent consumers, poison events, dead letters, replay/backlog budgets and operator recovery.",
         "verification": "Delivery → side effect → acknowledgement. Check redelivery after crash, duplicate effect, stale event and safe replay; an in-memory broker is not a durability proof.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.webhooks",
@@ -344,8 +344,8 @@
         "question": "How do servers notify each other safely?",
         "scope": "Sender/receiver contracts, bounded raw-body signature verification via established SDKs, timestamp/replay policy, endpoint verification, SSRF controls, durable receipt, retries/order and outbox dispatcher. Event-log/cursor sync is a separate need.",
         "verification": "Sender → uncertain network → durable receiver → worker. Check duplicate/reordered delivery, body mutation, secret rotation and acceptance before processing.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       }
     ]
   },
@@ -362,8 +362,8 @@
         "question": "Which live-update transport fits?",
         "scope": "Polling, long polling, SSE and WebSockets; direction, browser/proxy constraints, handshake/frame/control behavior and operating cost. None is automatically the best or most advanced.",
         "verification": "Same event through four transport timelines. Check disconnect/timeout and stale data, with version-specific protocol/API assumptions.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.connection-recovery",
@@ -373,8 +373,8 @@
         "question": "What happens after disconnect or another server joins?",
         "scope": "File descriptors/ports/memory, heartbeats, slow-consumer buffers, multi-instance pub/sub versus consumer groups, cursors/retention/snapshot catch-up, reconnect storms and presence context. CRDTs remain explicitly scoped context unless separately justified.",
         "verification": "Connection states and missed-event recovery. Check bounded buffers, expired cursor, replica handoff, duplicate event and jittered reconnect.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       }
     ]
   },
@@ -391,8 +391,8 @@
         "question": "What changes between environments?",
         "scope": "Config sources/precedence, parse and cross-field validation, secrets/rotation, startup failure, safe reload/rollback, Twelve-Factor config/backing-service/dependency/parity principles and versioned guidance. Environment variables are not a complete secret boundary.",
         "verification": "Versioned config lifecycle. Check missing/invalid/conflicting config, failed reload and safe redaction.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.testing",
@@ -402,8 +402,8 @@
         "question": "What evidence would make this change trustworthy?",
         "scope": "Risk-based oracles; unit/integration/end-to-end versus test size; doubles/DI, real DB boundaries, network/time control, TDD, flaky-test ownership, coverage/mutation limits, complexity and static checks. No arbitrary universal score threshold.",
         "verification": "Change → relevant oracle → caught failure. Run meaningful normal/failure/concurrency checks and distinguish test failure from fixture fault; label what mocks cannot prove.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.observability",
@@ -413,8 +413,8 @@
         "question": "How do we find and recover from the real problem?",
         "scope": "Structured/redacted logs, metrics/traces/correlation, user outcomes/golden signals, percentiles/histograms, throughput/utilisation, profiling/bottlenecks, sampling/cardinality/buffer cost, SLI/SLO/error budget and incident/postmortem/restore practice.",
         "verification": "Evidence-led diagnosis and a recovery timeline. Check synthetic faults, histogram arithmetic, missing signals and recovery evidence; no invented production results.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       },
       {
         "id": "backend.safe-shipping",
@@ -424,8 +424,8 @@
         "question": "How do we ship and operate a safe change?",
         "scope": "Git/CI, build–release–run, pinned artefacts/dependencies, containers/OCI/registries/kernel boundaries, single-machine hosting/TLS, Kubernetes/control-loop context, serverless/edge context, rolling/blue-green/canary, feature flags/GitOps, IaC/state/drift, rollback-compatible data, supply chain and DORA with dated definitions. Scale up/out, load balancing, replicas/shards and monolith/microservices remain service decisions with HLD links, not a required platform course.",
         "verification": "Commit → artefact → mixed-version rollout → observe/rollback. Check config/contract/health mistakes and interrupted rollout/restore with local fixtures where valid; cloud topology needs provider evidence.",
-        "version": "outline-1",
-        "status": "outline"
+        "version": "1.0.0",
+        "status": "available"
       }
     ]
   }

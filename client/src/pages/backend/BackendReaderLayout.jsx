@@ -10,7 +10,7 @@ export default function BackendReaderLayout() {
   const content = slug === 'idempotency' ? { sources: idempotencySources } : backendLessons[slug];
   if (topic?.status !== 'available' || !content) return <section className="be-page-heading">
     <p className="be-breadcrumb">Backend Engineering</p><h1>This lesson isn’t available.</h1>
-    <p className="be-lead">Choose an available lesson from the curriculum. Unfinished topics are shown as outlines.</p>
+    <p className="be-lead">This address does not match an available lesson. Choose a topic from the curriculum.</p>
     <Link className="be-button be-secondary" to="/backend/curriculum">Back to the curriculum <ArrowRight /></Link>
   </section>;
   const index = availableBackendTopics.findIndex(item => item.slug === slug);

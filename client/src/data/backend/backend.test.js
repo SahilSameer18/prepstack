@@ -10,9 +10,9 @@ describe('Backend reading foundation', () => {
     expect(topics).toHaveLength(34);
     expect(new Set(topics.map(topic => topic.id)).size).toBe(34);
     const available = topics.filter(topic => topic.status === 'available');
-    expect(available).toHaveLength(21);
+    expect(available).toHaveLength(34);
     expect(available.some(topic => topic.id === 'backend.idempotency')).toBe(true);
-    expect(topics.filter(topic => topic.status === 'outline')).toHaveLength(13);
+    expect(topics.filter(topic => topic.status === 'outline')).toHaveLength(0);
     expect(topics.find(topic => topic.id === 'backend.search').label).toBe('B33');
     expect(topics.find(topic => topic.id === 'backend.object-storage').label).toBe('B34');
   });

@@ -1,0 +1,176 @@
+{
+  "slug": "durable-background-work",
+  "title": "Accepted work needs somewhere durable to live",
+  "deck": "An HTTP success should not promise work that exists only in a process’s memory.",
+  "goal": "Separate committing business intent, publishing an event and completing its effect.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/transactions",
+      "label": "Local transaction and remote effect"
+    },
+    {
+      "to": "/backend/lessons/idempotency",
+      "label": "Recover one action identity"
+    }
+  ],
+  "sources": [
+    {
+      "id": "outbox",
+      "title": "AWS — Transactional outbox",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "scope": "Commit business change/event intent together, relay after commit, duplicates and idempotent consumers.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "acknowledgements",
+      "title": "RabbitMQ — Consumer acknowledgements and publisher confirms",
+      "url": "https://www.rabbitmq.com/docs/confirms",
+      "scope": "Confirms and consumer acknowledgements cover different boundaries; manual acknowledgements, prefetch and retransmission ambiguity.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "database",
+      "title": "PostgreSQL 18 — Explicit locking",
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+      "scope": "Transaction/row lock ownership; local guarantees do not include an external broker or email provider.",
+      "kind": "Primary technical reference"
+    }
+  ],
+  "sections": [
+    {
+      "id": "choose-the-boundary",
+      "title": "Decide what the response promises",
+      "paragraphs": [
+        "An order is saved, then the service sends a receipt email. Waiting for email makes the user request depend on another system. Moving it to a worker can improve the request boundary, but only if accepted work survives the request process. Starting an untracked asynchronous function after responding is not durable acceptance.",
+        "Define the contract: the order is committed and notification intent is saved, while notification completion is pending. Return a stable order/job reference if the user needs status. A 202 response alone does not create a durable queue. Do not move work outside the request when the user requires its immediate result or when the new recovery complexity has no useful payoff."
+      ],
+      "sourceIds": [
+        "outbox"
+      ]
+    },
+    {
+      "id": "commit-intent",
+      "title": "Put business state and event intent in one local transaction",
+      "paragraphs": [
+        "A direct database write followed by a broker publish has a failure gap: the write can succeed and the publish can fail. Reversing the calls leaves a different gap. A transactional outbox stores the business change and an event record in the same database transaction. A separate relay publishes committed event records. This removes that local dual-write gap; it does not combine database and broker into one global transaction.",
+        "The event needs a stable ID, owning tenant/aggregate, event type, schema version and the minimum useful payload. Decide whether it represents a past fact or a command to do work. Avoid copying secrets into a widely retained event. If the business transaction rolls back, its outbox event must disappear too. If commit is uncertain to the caller, reconcile by the original action identity."
+      ],
+      "sourceIds": [
+        "outbox",
+        "database"
+      ],
+      "diagram": {
+        "title": "The failure gap moves into a recoverable relay",
+        "kind": "timeline",
+        "stages": [
+          {
+            "title": "Commit",
+            "detail": "Order and event intent become durable in one local transaction.",
+            "state": "active"
+          },
+          {
+            "title": "Publish",
+            "detail": "A relay sends the saved event and waits for the selected broker acceptance contract.",
+            "state": "active"
+          },
+          {
+            "title": "Crash window",
+            "detail": "Publish may succeed before the relay marks the row sent. Recovery can publish the same event again.",
+            "state": "warning"
+          },
+          {
+            "title": "Consume",
+            "detail": "The receiver uses stable event identity and an atomic local effect/deduplication rule.",
+            "state": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "relay-and-recover",
+      "title": "A relay may publish twice",
+      "paragraphs": [
+        "Claim bounded batches and release database transactions promptly. Waiting on a remote broker while holding many business-row locks can consume database capacity and block unrelated work. A lease or claim generation helps coordinate relays, but an expired lease does not magically stop an old process. Choose an explicit stale-owner rule and record recovery state.",
+        "After a lost publish confirmation, the relay cannot assume the message was absent. Repeating with the same event identity can create duplicate delivery, so the consumer must be prepared. Monitor oldest pending-event age, attempt count, publication failure and business completion separately. A relay that is running but permanently stuck behind one bad event is not healthy."
+      ],
+      "sourceIds": [
+        "outbox",
+        "acknowledgements"
+      ]
+    },
+    {
+      "id": "local-and-remote-effects",
+      "title": "Choose how the consumer records its result",
+      "paragraphs": [
+        "For a local database effect, insert the processed-event identity and apply the business change in the same transaction. A unique constraint on a scoped event identity can settle concurrent duplicates. A row saying processed before the effect commits can lose work; effect first without atomic deduplication can repeat it. Keep the deduplication lifetime at least as long as the supported replay horizon.",
+        "A remote email/payment call is outside that database transaction. Use the provider’s supported operation identity and reconciliation contract where available. Otherwise describe the remaining duplicate/uncertain-outcome risk rather than promising exactly-once email. Notification preferences, revoked access, template version and expiry of usefulness also matter when the worker finally runs. Link to idempotency instead of copying its recovery protocol."
+      ],
+      "sourceIds": [
+        "outbox",
+        "acknowledgements",
+        "database"
+      ],
+      "prediction": {
+        "question": "The broker accepted an event, then the relay crashed before marking it sent. What is safe to assume?",
+        "choices": [
+          {
+            "text": "The consumer must already have completed it.",
+            "feedback": "Publisher acceptance is not evidence of consumer completion.",
+            "correct": false
+          },
+          {
+            "text": "It may be delivered again; preserve identity and deduplicate the effect.",
+            "feedback": "Correct. The relay must recover the uncertainty without inventing a fresh event identity.",
+            "correct": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "prove-the-boundary",
+      "title": "Exercise the crash points",
+      "paragraphs": [
+        "Use a real disposable database to check rollback, unique event claims and concurrent consumers. Use a controlled relay/provider double for loss between publish and marking sent. These checks answer different questions: the database can establish local atomicity, while a double only establishes our chosen recovery transitions. A real broker requires its own durability and acknowledgement configuration.",
+        "Write down the end-to-end outcome: order committed, notification pending, delivered, definitively failed or uncertain. Give failed work an operator path and retention policy. Do not keep retrying a notification after its business meaning has expired, and do not silently discard a pending obligation because a deployment restarted."
+      ],
+      "sourceIds": [
+        "outbox",
+        "database",
+        "acknowledgements"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "The order exists, but a process crash happened before the receipt was published.",
+    "known": "The business transaction can also store a small event record.",
+    "unknown": "Whether the existing implementation persisted intent and whether a later publish already succeeded.",
+    "question": "Design the acceptance and relay boundary.",
+    "reasoning": "Commit order and event intent together, then publish from a recoverable relay. Keep event identity through ambiguous publication and use consumer duplicate protection. Report notification pending separately from order success.",
+    "checks": [
+      "Rollback order and outbox together.",
+      "Replay after publish-before-mark-sent.",
+      "Race duplicate consumers against one unique identity."
+    ],
+    "mistakes": [
+      {
+        "title": "In-memory background task means queued",
+        "text": "Process loss can erase work that was never persisted."
+      }
+    ],
+    "changed": {
+      "question": "What if the email provider has no idempotency support?",
+      "answer": "A local outbox cannot make its remote effect exactly once. Choose reconciliation or tolerate and clearly bound duplicate risk; investigate supported provider identifiers and delivery evidence."
+    },
+    "followups": [
+      "How long should processed-event identities live?",
+      "What distinguishes backlog from publication failure?"
+    ]
+  },
+  "verification": [
+    "real-outbox-rollback",
+    "real-inbox-atomic-dedup",
+    "relay-publish-uncertainty-model"
+  ],
+  "referenceDownload": "/backend/downloads/operations-reference.zip"
+}

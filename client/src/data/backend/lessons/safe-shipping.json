@@ -1,0 +1,233 @@
+{
+  "slug": "safe-shipping",
+  "title": "Ship a recoverable change, not just a new process",
+  "deck": "An old image is not a recovery plan if it cannot read the new data.",
+  "goal": "Connect artifact identity, configuration, readiness, rollout evidence and compatible recovery.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/schema-migrations",
+      "label": "Compatible old/new data"
+    },
+    {
+      "to": "/backend/lessons/configuration",
+      "label": "Effective release settings"
+    },
+    {
+      "to": "/backend/lessons/observability",
+      "label": "Useful stop and recovery signals"
+    },
+    {
+      "to": "/backend/lessons/graceful-shutdown",
+      "label": "Drain accepted work"
+    }
+  ],
+  "sources": [
+    {
+      "id": "release",
+      "title": "The Twelve-Factor App — Build, release, run",
+      "url": "https://12factor.net/build-release-run",
+      "scope": "Separate artifact production, versioned release/config and execution; retain rollback history.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "containers",
+      "title": "Docker — Building best practices",
+      "url": "https://docs.docker.com/build/building/best-practices/",
+      "scope": "Build context, dependencies, image construction, pinning and rebuilding; platform/kernel isolation limits remain explicit.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "provenance",
+      "title": "Docker — Build attestations",
+      "url": "https://docs.docker.com/build/metadata/attestations/",
+      "scope": "Provenance and SBOM attestations describe builds/content; they do not certify absence of vulnerabilities.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "probes",
+      "title": "Kubernetes — Liveness, readiness and startup probes",
+      "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+      "scope": "Different probe responsibilities, gating and restart consequences; no universal dependency ping policy.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "rollout",
+      "title": "Kubernetes — Deployments",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "scope": "Rolling/mixed versions, availability/surge, progress conditions and explicit rollback; not automatic data restore.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "dora",
+      "title": "DORA — Software delivery metrics",
+      "url": "https://dora.dev/guides/dora-metrics/",
+      "scope": "Current five-metric definitions, application/team context and improvement over time; not individual ranking.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "kernel",
+      "title": "Linux kernel — cgroup v2",
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "scope": "Hierarchical resource control, enabled controllers and quota behavior; primary passages read in batch 6.",
+      "kind": "Primary reference retained from batch 6"
+    },
+    {
+      "id": "namespaces",
+      "title": "Linux manual — namespaces",
+      "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html",
+      "scope": "Separated resource views; primary documentation read in batch 6. No host isolation experiment reproduced.",
+      "kind": "Primary reference retained from batch 6"
+    }
+  ],
+  "sections": [
+    {
+      "id": "artifact-and-release",
+      "title": "Know exactly what you are running",
+      "paragraphs": [
+        "A change moves from version-controlled source through dependency resolution, checks and a build artifact into a release with configuration. Record the commit, artifact identity and relevant configuration version. Build/release/run are distinct stages. Promoting a known artifact is easier to reason about than manually editing a running machine or rebuilding different bytes for each environment without provenance.",
+        "Keep a simple branch/review strategy that fits the team; trunk-based and longer release branches have different coordination costs. CI should run the checks that protect the change and handle credentials through the platform’s supported short-lived/workload identity where available. Pin and review dependencies, protect build permissions and keep secret material out of artifacts and build logs."
+      ],
+      "sourceIds": [
+        "release",
+        "containers"
+      ]
+    },
+    {
+      "id": "container-boundary",
+      "title": "Packaging does not remove operating-system responsibility",
+      "paragraphs": [
+        "An image packages filesystem layers and metadata for a runtime. A container is an isolated process environment; ordinary containers share the host kernel rather than each bringing a complete independent kernel. Namespaces separate views of operating-system resources; cgroups organize and control resource use. Runtime configuration and permissions still matter. Use a small appropriate build context, supported base images, repeatable dependency resolution and a runtime identity with limited privilege.",
+        "An image digest identifies particular content; it does not prove that content is safe or maintained. Provenance describes how a build was produced and an SBOM lists components under its tooling contract. Verify the signer/source and policy appropriate to your build; an attestation is not a no-vulnerability certificate. Keep updates, vulnerability response and rollback records. The xz incident belongs here as defensive supply-chain context, not an exploit exercise."
+      ],
+      "sourceIds": [
+        "containers",
+        "provenance",
+        "kernel",
+        "namespaces"
+      ]
+    },
+    {
+      "id": "choose-hosting",
+      "title": "Choose the smallest platform that meets the service needs",
+      "paragraphs": [
+        "A supervised process on one machine with protected transport, logs, restart policy, backups and a deploy procedure can be a valid starting point. Containers and a simple deployment tool are another packaging/operation choice. Kubernetes adds a reconciliation/control-loop platform for desired state; it is not a prerequisite for thinking like a backend engineer. Serverless/edge services move some duties to a provider while adding invocation, runtime and state-placement contracts.",
+        "Scale up versus out, load-balancer behavior, read replicas, shards and monolith/microservice boundaries remain decisions driven by measured constraints. More replicas multiply pools and can complicate sessions, files and live fan-out. Link to HLD for architecture depth. Infrastructure as code (IaC) describes infrastructure through versioned configuration; drift is a difference between intended and actual state. GitOps uses a controller to reconcile a declared state from version control. Keep state ownership, access and recovery explicit; automation does not make an unsafe desired state correct."
+      ],
+      "sourceIds": [
+        "release",
+        "rollout"
+      ]
+    },
+    {
+      "id": "ready-versus-alive",
+      "title": "A probe must ask one useful question",
+      "paragraphs": [
+        "Readiness asks whether the instance should receive useful traffic. Liveness asks whether restart is an appropriate recovery action. A startup probe can protect initialization before the other probe behavior begins. Making liveness depend on a slow shared database can restart every instance during overload and make recovery harder. Choose shallow/deep checks, budgets and failure responses deliberately.",
+        "Match graceful shutdown to routing and work ownership: stop admitting new work, drain bounded accepted work, close dependencies in a useful order and preserve durable unfinished obligations. A green process check does not prove database compatibility, worker progress or correct order completion. The existing shutdown lesson owns the detailed lifecycle; this lesson uses it as a release requirement."
+      ],
+      "sourceIds": [
+        "probes",
+        "rollout"
+      ]
+    },
+    {
+      "id": "mixed-versions",
+      "title": "A rollout temporarily runs more than one version",
+      "paragraphs": [
+        "Rolling, blue-green and canary releases expose different amounts of mixed-version traffic and require different infrastructure. A canary needs a representative sample, user-outcome signals and stop criteria; low traffic or a convenient metric can hide a defect. Feature flags can separate deployment from exposure, but their defaults, ownership, cleanup and compatibility also need review.",
+        "Expand data/contracts before requiring the new form; keep old and new readers/writers compatible during transition. Decide whether the old release can safely read data already written by the new one. Kubernetes Deployment progress failure is a reported condition, not a complete automatic rollback of application/data state. A rollback of code cannot undo external notifications or every destructive data migration."
+      ],
+      "sourceIds": [
+        "rollout",
+        "release"
+      ],
+      "diagram": {
+        "title": "Release and recovery share one compatibility contract",
+        "kind": "timeline",
+        "stages": [
+          {
+            "title": "Prepare",
+            "detail": "A known artifact/config passes chosen checks; schema remains readable by old and new versions.",
+            "state": "active"
+          },
+          {
+            "title": "Expose",
+            "detail": "A bounded canary or rolling cohort starts with readiness and useful outcome signals.",
+            "state": "active"
+          },
+          {
+            "title": "Stop",
+            "detail": "A confirmed regression pauses promotion; decide rollback versus forward repair from data compatibility.",
+            "state": "warning"
+          },
+          {
+            "title": "Recover",
+            "detail": "Verify user outcomes, pending work and data correctness; retain the incident/change timeline.",
+            "state": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "restore-and-learn",
+      "title": "Recovery requires evidence too",
+      "paragraphs": [
+        "Define restore objectives and practice restoring an owned backup into an isolated environment. Backup creation is not evidence that a restore works. Keep credential/config dependencies and retained artifact availability in the recovery plan. An infrastructure rollback, application rollback, business compensation and database restore are different operations with different data-loss/side-effect consequences.",
+        "Current DORA guidance uses five metrics: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate. Older four-metric teaching remains historical context. Use compatible definitions to improve an application/team over time, not to rank individual developers or imply more deployments alone cause reliability. The local reference checks a small readiness/sample/regression decision model; it does not deploy a cluster, test cloud rollback or establish production recovery time."
+      ],
+      "sourceIds": [
+        "release",
+        "rollout",
+        "dora"
+      ],
+      "prediction": {
+        "question": "The new release wrote data the old release cannot read. Is selecting the old image a sufficient rollback?",
+        "choices": [
+          {
+            "text": "Yes, the previous image used to work.",
+            "feedback": "Old code can fail against newly incompatible data; external effects also remain.",
+            "correct": false
+          },
+          {
+            "text": "No, choose a data-compatible recovery or forward repair.",
+            "feedback": "Correct. Recovery must account for artifact, config, data and already-performed effects.",
+            "correct": true
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "scenario": "A canary is healthy by process probes but order failures rise. New rows use a format the old release cannot read.",
+    "known": "The rollout can be paused and the new reader can be repaired.",
+    "unknown": "The exact affected population and safe data-conversion/recovery options.",
+    "question": "Choose a stop and recovery decision.",
+    "reasoning": "Pause exposure, verify the user-outcome regression and assess compatibility before rollback. A forward reader repair may be safer than old code against incompatible data. Preserve unfinished work and verify useful recovery, not just process health.",
+    "checks": [
+      "Hold promotion without readiness or enough sample.",
+      "Pause rather than claim safe rollback when data is incompatible.",
+      "Link recovery to real migration compatibility evidence."
+    ],
+    "mistakes": [
+      {
+        "title": "Deployment failure automatically restores everything",
+        "text": "Platform status, app rollback, business compensation and data restore are distinct."
+      }
+    ],
+    "changed": {
+      "question": "What if the data change was backward compatible?",
+      "answer": "A tested artifact/config rollback may be suitable, while monitoring outstanding jobs and external side effects. Confirm the previous release still has valid credentials and can process the retained data/events."
+    },
+    "followups": [
+      "What does an image digest prove?",
+      "Why can a database-dependent liveness check worsen an incident?"
+    ]
+  },
+  "verification": [
+    "rollout-decision-model",
+    "mixed-version-database-compatibility",
+    "cloud-rollout-and-restore-not-executed"
+  ],
+  "referenceDownload": "/backend/downloads/operations-reference.zip"
+}

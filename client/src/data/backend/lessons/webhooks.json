@@ -1,0 +1,193 @@
+{
+  "slug": "webhooks",
+  "title": "Treat a webhook as a delivery, not an instruction to trust",
+  "deck": "Verify the sender, save accepted work and expect duplicates or a different order.",
+  "goal": "Build a bounded sender/receiver contract using the provider’s maintained SDK and durable recovery.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/message-delivery",
+      "label": "Duplicate and ordering boundaries"
+    },
+    {
+      "to": "/backend/lessons/trust-boundaries",
+      "label": "Outbound destination policy"
+    }
+  ],
+  "sources": [
+    {
+      "id": "webhooks",
+      "title": "Stripe — Webhooks",
+      "url": "https://docs.stripe.com/webhooks",
+      "scope": "Provider-specific deliveries, duplicate and out-of-order events, endpoint lifecycle and signature rotation.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "sdk",
+      "title": "Stripe — Resolve webhook signature errors",
+      "url": "https://docs.stripe.com/webhooks/signature",
+      "scope": "Use the provider SDK and exact raw request bytes, correct endpoint secret and signature header; no custom signature routine.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "outbox",
+      "title": "AWS — Transactional outbox",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "scope": "Commit business change/event intent together, relay after commit, duplicates and idempotent consumers.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "ssrf",
+      "title": "OWASP — Server-side request forgery prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "scope": "Allowed destinations, network egress, redirects and resolution boundaries for server-originated fetches.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "authorization",
+      "title": "OWASP — Authorization",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "scope": "Deny by default, least privilege, relationship/attribute checks and permission validation on each request.",
+      "kind": "Primary technical reference"
+    }
+  ],
+  "sections": [
+    {
+      "id": "server-calls-server",
+      "title": "One server starts a request to another",
+      "paragraphs": [
+        "A webhook is an HTTP notification sent to a configured receiver when an event occurs. It differs from a browser’s live connection: the sender acts as an HTTP client. The receiver may be unavailable, and the sender may not know whether a timeout happened before or after receipt. Design retries, expiry and duplicate identity explicitly.",
+        "Choose which event types and accounts the endpoint accepts. A public endpoint is not permission to trust any JSON arriving there. Authenticate the delivery through the provider’s maintained verification integration, then validate the event envelope and map it to your tenant/workflow. A verified provider event still does not grant arbitrary local object permission."
+      ],
+      "sourceIds": [
+        "webhooks",
+        "sdk",
+        "authorization"
+      ]
+    },
+    {
+      "id": "exact-representation",
+      "title": "Preserve the bytes the SDK verifies",
+      "paragraphs": [
+        "Stripe’s SDK verification expects the raw request body, the signature header and the correct endpoint secret. A generic JSON parser that reads and reserializes the body can change the bytes and break verification. Put the bounded raw-body route before incompatible parsing, use the documented SDK and enforce its timestamp/replay policy. Do not disable recency checks to make old fixtures pass.",
+        "Use the secret for the correct endpoint and environment; a CLI-forwarded endpoint and a deployed endpoint can have different secrets. Rotate using the provider’s supported overlap procedure and retire the previous secret afterward. Never log the secret or full authorization header. The local adapter deliberately injects the SDK boundary; it tests unchanged bytes and failure propagation, not an actual Stripe signature or a home-built signing scheme."
+      ],
+      "sourceIds": [
+        "sdk",
+        "webhooks"
+      ]
+    },
+    {
+      "id": "accept-then-process",
+      "title": "Save the obligation before returning success",
+      "paragraphs": [
+        "After verification and bounded envelope validation, persist a scoped event identity and accepted payload or durable reference, then respond according to the sender’s documented success contract. A worker performs expensive business processing later. If durable receipt fails, do not return a success response that makes the sender believe the event was accepted. Keep verification and receipt fast enough for the provider’s request budget.",
+        "A retry can carry the same event ID. Stripe also documents that separate event objects can sometimes describe the same underlying object/type; business-effect identity may therefore need more than transport-event identity. Do not blindly deduplicate every object/type pair forever: repeated legitimate updates can share those values. Use the event contract and version/business action to define what must happen once."
+      ],
+      "sourceIds": [
+        "webhooks",
+        "outbox"
+      ],
+      "diagram": {
+        "title": "From delivery to a useful result",
+        "kind": "timeline",
+        "stages": [
+          {
+            "title": "Verify",
+            "detail": "Bound the request and pass its exact bytes/header to the maintained provider SDK.",
+            "state": "active"
+          },
+          {
+            "title": "Receive durably",
+            "detail": "Save scoped event identity and pending work before returning acceptance.",
+            "state": "active"
+          },
+          {
+            "title": "Repeat or reorder",
+            "detail": "A retried event or an older update may arrive later; inspect stable identity and state.",
+            "state": "warning"
+          },
+          {
+            "title": "Apply",
+            "detail": "The worker applies a permitted idempotent/reconcilable effect and records its result.",
+            "state": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "order-and-recovery",
+      "title": "The next delivery may describe an earlier state",
+      "paragraphs": [
+        "Stripe does not guarantee delivery order. An order-ready event may arrive before an earlier order-created event. Where the provider supports it, retrieve authoritative object state rather than treating arrival order as business time. Still protect local transitions against stale updates and duplicate effects. A verified request’s timestamp policy and the event’s business creation time are separate concepts.",
+        "Define what happens after automatic retries stop: operator redelivery, event listing/reconciliation or another documented recovery path. Manual redelivery can coexist with automatic retries. Keep event age, attempts, accepted-versus-processed state and processing failures visible. An event that was accepted but never completed is not fixed by sending 2xx faster."
+      ],
+      "sourceIds": [
+        "webhooks",
+        "outbox"
+      ],
+      "prediction": {
+        "question": "Signature verification succeeded, but saving the receipt failed. Should the receiver acknowledge acceptance?",
+        "choices": [
+          {
+            "text": "Yes, verification means the work is safe.",
+            "feedback": "The event can be lost after the response if no durable obligation exists.",
+            "correct": false
+          },
+          {
+            "text": "No, successful verification is not durable receipt.",
+            "feedback": "Correct. Follow the documented failure response/retry contract and preserve a recovery route.",
+            "correct": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "when-you-are-the-sender",
+      "title": "Own the sender’s contract too",
+      "paragraphs": [
+        "Store outbound delivery intent durably, sign through a maintained supported integration, use bounded timeouts and retries, and publish an event-ID/schema/ordering/retention contract. Keep per-destination backlogs isolated enough that one broken receiver does not stall every customer. Explain whether the payload is a complete snapshot or a pointer to current state.",
+        "A user-configured destination is an outbound trust boundary: verify endpoint ownership where appropriate and apply SSRF/egress controls, including redirect behavior. Rotate credentials deliberately and expose safe delivery evidence for troubleshooting. Our local references establish the receiver adapter and database patterns; they do not connect to a real provider, send real notifications or certify a production webhook service."
+      ],
+      "sourceIds": [
+        "webhooks",
+        "outbox",
+        "ssrf"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "A payment event is valid, arrives twice, and is followed by an older update. The database is briefly unavailable.",
+    "known": "The provider SDK and authoritative object lookup are available integration choices.",
+    "unknown": "Which delivery was durably accepted and the provider object’s current state.",
+    "question": "Design the receive/acknowledge/process sequence.",
+    "reasoning": "Verify exact bounded bytes with the SDK, persist receipt before success, then process by scoped event/business identity. Reconcile ordering from authoritative state and retain operator recovery. A database failure before acceptance must not masquerade as successful receipt.",
+    "checks": [
+      "Check exact raw bytes reach the verifier.",
+      "Reject before persistence when verification fails.",
+      "Do not acknowledge when durable receipt fails.",
+      "Exercise duplicates through the real inbox fixture."
+    ],
+    "mistakes": [
+      {
+        "title": "2xx proves the business update completed",
+        "text": "It can mean durable acceptance only; expose processing status separately."
+      }
+    ],
+    "changed": {
+      "question": "What if the SDK accepts the signature but the event targets another tenant?",
+      "answer": "Verification establishes the delivery’s provider origin under that contract. Validate account mapping and current local authorization separately; reject or quarantine unexpected scope."
+    },
+    "followups": [
+      "How will secret rotation avoid dropping valid deliveries?",
+      "Why does manual redelivery still need deduplication?"
+    ]
+  },
+  "verification": [
+    "raw-byte-sdk-adapter",
+    "no-success-before-persist",
+    "real-dedup-boundary",
+    "live-provider-signature-rotation-not-executed"
+  ],
+  "referenceDownload": "/backend/downloads/operations-reference.zip"
+}

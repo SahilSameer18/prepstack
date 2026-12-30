@@ -1,0 +1,190 @@
+{
+  "slug": "trust-boundaries",
+  "title": "Do not let input choose its own authority",
+  "deck": "A valid value can still be dangerous in the wrong interpreter or destination.",
+  "goal": "Locate boundaries between data, executable instructions, trusted identity and external network access.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/validation",
+      "label": "Input shape and domain rules"
+    },
+    {
+      "to": "/backend/lessons/authorization",
+      "label": "Object and tenant policy"
+    },
+    {
+      "to": "/backend/lessons/object-storage",
+      "label": "Accepted bytes and publication"
+    }
+  ],
+  "sources": [
+    {
+      "id": "authorization",
+      "title": "OWASP — Authorization",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "scope": "Deny by default, least privilege, relationship/attribute checks and permission validation on each request.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "csrf",
+      "title": "OWASP — CSRF prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "scope": "Chosen request-token/origin and browser-cookie protections; SameSite as defense in depth.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "ssrf",
+      "title": "OWASP — Server-side request forgery prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "scope": "Allowed destinations, network egress, redirects and resolution boundaries for server-originated fetches.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "sql",
+      "title": "OWASP — SQL injection prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "scope": "Prepared/parameterized values; allowlisted dynamic identifiers and least privilege.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "binding",
+      "title": "OWASP — Mass assignment",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html",
+      "scope": "Bind allowed user-editable fields rather than whole request objects.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "xss",
+      "title": "OWASP — DOM-based XSS prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html",
+      "scope": "Safe plain-text sinks, context-specific interpretation boundaries and maintained sanitization; exact primary passages read in this batch.",
+      "kind": "Primary technical reference"
+    }
+  ],
+  "sections": [
+    {
+      "id": "draw-the-boundary",
+      "title": "Ask where data changes meaning",
+      "paragraphs": [
+        "A profile endpoint accepts a display name. The request also contains a role field. If the service copies the whole request into its account record, an allowed profile edit can become a permission change. This is mass assignment: binding fields the caller was never allowed to control. Build a separate accepted-input shape and copy only authorized fields; keep the verified actor and privileged state separate.",
+        "Draw the path from input to database, template, shell, external URL, log and file handler. Each destination interprets data differently. A value passing a JSON schema does not automatically become safe SQL, safe HTML or an allowed network destination. Validation narrows accepted data; parameter binding, output handling, authorization and network policy protect different boundaries."
+      ],
+      "sourceIds": [
+        "binding",
+        "authorization"
+      ]
+    },
+    {
+      "id": "interpreters",
+      "title": "Keep data separate from executable instructions",
+      "paragraphs": [
+        "Use parameterized database queries for values. A placeholder is not normally a way to bind an arbitrary column or table name; choose dynamic identifiers through a strict application-controlled mapping. Give the database identity only the privileges the workload needs. Avoid invoking a shell for ordinary application work. If an external program is necessary, use a supported argument API and constrain executable, arguments, working directory and resource limits.",
+        "Cross-site scripting occurs when untrusted material becomes executable page content. Use safe framework text rendering and context-appropriate encoding. HTML, attribute, URL and script contexts need different handling; a single escape function cannot be assumed suitable everywhere. If formatted HTML is a feature, use a maintained sanitizer and an explicit accepted policy rather than bypassing safe rendering for convenience."
+      ],
+      "sourceIds": [
+        "sql",
+        "xss"
+      ]
+    },
+    {
+      "id": "browser-and-network",
+      "title": "A browser rule is not server-side permission",
+      "paragraphs": [
+        "CSRF concerns a browser sending a request with credentials the user did not intend to use for that action. Apply the chosen request-token and/or origin-based protections appropriate to the architecture, together with suitable cookie settings. An XSS flaw can undermine browser defenses, so fix both boundaries. CORS controls which cross-origin responses browser script may read; it is not authentication or authorization for the endpoint.",
+        "SSRF happens when a backend is induced to contact a destination it should not reach. A webhook-subscription URL, import feature or image fetch needs more than a syntactically valid URL. Prefer a small supported destination set where possible. Otherwise use maintained parsing, enforce allowed schemes/ports and destination/network policy, account for redirects and name resolution, and constrain outbound access. Checking an initial hostname once is not a complete egress policy."
+      ],
+      "sourceIds": [
+        "csrf",
+        "ssrf"
+      ],
+      "diagram": {
+        "title": "One value, several trust decisions",
+        "kind": "timeline",
+        "stages": [
+          {
+            "title": "Receive",
+            "detail": "Treat all request fields as untrusted, including a convincing actor or role field.",
+            "state": "warning"
+          },
+          {
+            "title": "Choose",
+            "detail": "Accept only user-editable fields and bind the authenticated actor separately.",
+            "state": "active"
+          },
+          {
+            "title": "Interpret",
+            "detail": "Use the destination-specific safe API: bound SQL, safe page rendering or allowed network target.",
+            "state": "active"
+          },
+          {
+            "title": "Observe",
+            "detail": "Record a redacted decision and reject safely; do not echo secrets or private payloads.",
+            "state": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "failure-and-review",
+      "title": "Reduce the impact of a mistake",
+      "paragraphs": [
+        "Apply limits to body size, nested data, file processing, outbound response size and time spent waiting. Link to the storage and backpressure lessons rather than treating file type or rate limiting as one universal security switch. Keep production debug pages off, separate credentials by environment and review sensitive configuration changes. A worker must enforce the same ownership rules as an HTTP handler.",
+        "Use harmless defensive fixtures: unexpected profile fields are rejected; SQL values stay values; a disallowed outbound destination is not contacted; denied responses and logs contain no credential. Our reference verifies only its narrow input and authorization models. A complete browser/egress/sanitizer deployment needs integration-specific checks. Keep a small inventory of risky sinks, owners and maintained libraries instead of claiming one checklist proves the service secure."
+      ],
+      "sourceIds": [
+        "authorization",
+        "binding",
+        "ssrf",
+        "xss"
+      ],
+      "prediction": {
+        "question": "The request schema accepts a URL. May the backend fetch it without another decision?",
+        "choices": [
+          {
+            "text": "Yes, it is a valid URL.",
+            "feedback": "Syntax does not authorize a server to reach internal or unexpected services.",
+            "correct": false
+          },
+          {
+            "text": "No, decide whether that destination and network path are allowed.",
+            "feedback": "Correct. Parsing, destination policy, redirects, resolution and egress controls are separate checks.",
+            "correct": true
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "scenario": "An import feature accepts a file URL and an ownerId field.",
+    "known": "The caller is authenticated and both strings match the declared schema.",
+    "unknown": "The intended owner, permitted destinations, redirect behavior and download bounds.",
+    "question": "Identify the trust decisions before starting the import.",
+    "reasoning": "Derive ownership from verified context and resource policy. Decide destination/redirect/egress rules, then bound download bytes, time and processing. Store the import as pending until its content is accepted.",
+    "checks": [
+      "Reject privileged unexpected fields.",
+      "Check disallowed destinations with an injected fetch that records zero calls.",
+      "Check errors never include credentials."
+    ],
+    "mistakes": [
+      {
+        "title": "Validated means trusted",
+        "text": "Accepted shape does not grant authority or make every downstream interpretation safe."
+      }
+    ],
+    "changed": {
+      "question": "What if arbitrary public URLs are a business requirement?",
+      "answer": "Use a carefully restricted fetch component/network boundary and a maintained URL/IP policy, with every redirect checked and explicit limits. A permissive initial parser alone is insufficient."
+    },
+    "followups": [
+      "Why can’t one escaping function protect every output context?",
+      "Where should a worker enforce authorization?"
+    ]
+  },
+  "verification": [
+    "allowed-profile-fields",
+    "no-authority-from-input",
+    "deployment-specific-egress-and-browser-checks-not-executed"
+  ],
+  "referenceDownload": "/backend/downloads/operations-reference.zip"
+}

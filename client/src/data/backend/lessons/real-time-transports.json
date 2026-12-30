@@ -1,0 +1,183 @@
+{
+  "slug": "real-time-transports",
+  "title": "Choose the smallest useful live-update contract",
+  "deck": "Faster delivery is useful only when the client can interpret and recover the data.",
+  "goal": "Compare polling, long polling, SSE and WebSockets using the same update, permission and recovery requirements.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/http-contracts",
+      "label": "HTTP request/response meaning"
+    },
+    {
+      "to": "/backend/lessons/message-delivery",
+      "label": "Events versus useful effects"
+    }
+  ],
+  "sources": [
+    {
+      "id": "sse",
+      "title": "WHATWG HTML — Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "scope": "EventSource processing, UTF-8 event framing, ID/reconnection and authoring notes; no automatic durable replay.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "websocket",
+      "title": "MDN — WebSocket",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+      "scope": "Browser API, send/bufferedAmount and missing automatic backpressure; not a server capacity guarantee.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "node",
+      "title": "Node 24 — WebSocket client",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/globals.html#class-websocket",
+      "scope": "Browser-compatible built-in client API; does not imply a built-in server listener.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "authorization",
+      "title": "OWASP — Authorization",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "scope": "Deny by default, least privilege, relationship/attribute checks and permission validation on each request.",
+      "kind": "Primary technical reference"
+    }
+  ],
+  "sections": [
+    {
+      "id": "start-with-the-need",
+      "title": "What does “live” mean for this feature?",
+      "paragraphs": [
+        "An order-status page needs to learn that an order is ready. First choose the acceptable delay, update frequency, client actions and offline behavior. An internal page with rare changes can use ordinary polling successfully. A collaborative feature may need different trade-offs. The most complex transport is not automatically the best engineering choice.",
+        "Keep the data contract independent of transport: a full snapshot, a versioned state change or an invalidation telling the client to refetch. Define authorization, ordering and catch-up once, then compare delivery options. A permanent connection cannot fix an event whose meaning or owning account is unclear."
+      ],
+      "sourceIds": [
+        "sse",
+        "websocket",
+        "authorization"
+      ]
+    },
+    {
+      "id": "polling",
+      "title": "Polling and long polling remain valid choices",
+      "paragraphs": [
+        "Ordinary polling makes repeated requests. Use conditional/versioned reads where appropriate, bound request frequency and stop unnecessary work when the feature is not active. Original assumptions: 600 active clients polling every 10 seconds produce about 600 / 10 = 60 requests per second at a steady rate. This is request arithmetic, not measured database queries, latency or billing.",
+        "Long polling keeps a request open until an event or timeout, then starts another. Intermediary timeouts and the gap before the next request need consideration. A server-side history/cursor can cover that gap; long polling does not inherently lose every event during reconnection. Return a bounded result and define cancellation so disconnected waiters do not remain registered forever."
+      ],
+      "sourceIds": [
+        "sse",
+        "websocket"
+      ]
+    },
+    {
+      "id": "server-sent-events",
+      "title": "SSE fits a one-way stream of application updates",
+      "paragraphs": [
+        "Server-sent events use an HTTP response with text/event-stream and a defined UTF-8 field format. EventSource receives named events/data and can reconnect. Event IDs and Last-Event-ID provide a resume signal, but the server must retain and authorize history for that signal to be useful. A new page or a cursor outside retention needs an explicit snapshot/resume policy.",
+        "Client commands can still use normal HTTP requests; a separate application request does not necessarily imply a separate physical connection under every HTTP version. Check credential/CORS constraints, proxy buffering, heartbeat policy and cancellation with the actual deployment. A 204 response tells EventSource to stop reconnecting under the standard. A stream opening with 200 is not proof that later events reached the user."
+      ],
+      "sourceIds": [
+        "sse"
+      ],
+      "diagram": {
+        "title": "Use one event contract with any transport",
+        "kind": "timeline",
+        "stages": [
+          {
+            "title": "Change",
+            "detail": "An authorized order change gets stable identity/version at its durable home.",
+            "state": "active"
+          },
+          {
+            "title": "Deliver",
+            "detail": "Poll response, long-poll response, SSE event or WebSocket message carries the chosen representation.",
+            "state": "active"
+          },
+          {
+            "title": "Disconnect",
+            "detail": "The client keeps only the cursor/version it has actually applied.",
+            "state": "warning"
+          },
+          {
+            "title": "Recover",
+            "detail": "Request authorized retained changes or obtain a fresh snapshot when history is unavailable.",
+            "state": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "websocket",
+      "title": "WebSockets add a message channel, not an application protocol",
+      "paragraphs": [
+        "WebSockets support bidirectional text/binary messages over an established connection. Use maintained client/server implementations for handshake, framing and control behavior rather than writing a protocol parser. Define your own message types, maximum sizes, authentication/authorization, errors and version changes. A successful handshake is not permission to subscribe to every account’s events.",
+        "Protocol frames can carry fragments, close and ping/pong control messages; a protocol implementation handles those details. Browser JavaScript does not expose direct control-frame ping APIs. Client masking is not encryption; use the appropriate protected transport and deployment controls. Node 24 supplies a browser-compatible WebSocket client, not an automatic server listener. The local interoperability check uses the already installed ws server library and Node’s native client."
+      ],
+      "sourceIds": [
+        "websocket",
+        "node"
+      ]
+    },
+    {
+      "id": "compare-honestly",
+      "title": "Measure the complete path before upgrading the transport",
+      "paragraphs": [
+        "Compare expected staleness, request/connection cost, intermediary support, direction of messages, useful payload size and recovery work. A stream can waste fewer unchanged responses but hold long-lived resources; a socket can reduce per-message framing overhead while adding lifecycle and slow-reader handling. No universal cost winner follows from the transport name.",
+        "The shipped loopback SSE check verifies actual headers/framing, a supplied resume header and cancellation cleanup. A separate installed-library check establishes a WebSocket round trip and clean close. Neither reproduces a browser EventSource across a proxy, production TLS, device backgrounding, capacity or outage recovery. Those need the actual target environment and its documented limits."
+      ],
+      "sourceIds": [
+        "sse",
+        "websocket",
+        "node"
+      ],
+      "prediction": {
+        "question": "The page needs one-way status updates and ordinary POST actions. Must it use WebSockets?",
+        "choices": [
+          {
+            "text": "Yes, every live feature needs a bidirectional socket.",
+            "feedback": "Separate HTTP commands and a one-way stream can satisfy the requirement without a socket protocol.",
+            "correct": false
+          },
+          {
+            "text": "No, choose from the delay, direction and recovery requirements.",
+            "feedback": "Correct. SSE or polling may fit; assess the actual deployment and user needs.",
+            "correct": true
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "scenario": "A dashboard shows infrequent order-status changes; users also submit forms.",
+    "known": "A few seconds of delay is acceptable, and users may leave the tab for hours.",
+    "unknown": "Actual update rate, intermediary support and history retention.",
+    "question": "Choose an initial delivery contract and explain how reconnect works.",
+    "reasoning": "Start with a simple versioned poll or a justified SSE stream. Keep form commands ordinary HTTP. Resume from an applied cursor only if authorized history exists; otherwise fetch a fresh snapshot. Do not choose a socket solely because it sounds advanced.",
+    "checks": [
+      "Check actual event framing locally.",
+      "Close a stream and verify listener cleanup.",
+      "Explain the snapshot path after cursor expiry."
+    ],
+    "mistakes": [
+      {
+        "title": "Open connection means synchronized state",
+        "text": "The client can miss events, be unauthorized or fail to apply a message."
+      }
+    ],
+    "changed": {
+      "question": "What if users now send many low-latency collaboration messages?",
+      "answer": "Reassess bidirectional WebSockets and an explicit application message contract. Preserve authorization, versioning and recovery; the transport change does not settle concurrent editing semantics."
+    },
+    "followups": [
+      "Why is an event ID not an event store?",
+      "What does bufferedAmount establish?"
+    ]
+  },
+  "verification": [
+    "actual-loopback-sse",
+    "existing-websocket-library-roundtrip",
+    "deployment-browser-and-proxy-not-executed"
+  ],
+  "referenceDownload": "/backend/downloads/operations-reference.zip"
+}

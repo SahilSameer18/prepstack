@@ -61,7 +61,7 @@ test('request model, prediction and source deep links work with keyboard', async
 test('curriculum is honest, searchable and has no fake lesson links', async ({ page }) => {
   await page.goto('/backend/curriculum');
   await expect(page.locator('.be-topic-row')).toHaveCount(34);
-  await expect(page.locator('.be-topic-available')).toHaveCount(21);
+  await expect(page.locator('.be-topic-available')).toHaveCount(34);
   await page.getByRole('searchbox', { name: 'Find a backend topic' }).fill('zzzznotatopic');
   await expect(page.getByRole('heading', { name: 'No matching topic' })).toBeVisible();
   await page.getByRole('button', { name: 'Show all topics' }).click();
@@ -95,9 +95,9 @@ test('all available topics render their own reader and working source references
   test.setTimeout(120000);
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('/backend/curriculum', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.be-topic-available')).toHaveCount(21);
+  await expect(page.locator('.be-topic-available')).toHaveCount(34);
   const links = await page.locator('.be-topic-available').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
-  expect(links).toHaveLength(21);
+  expect(links).toHaveLength(34);
   for (const href of links) {
     await page.goto(href, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.be-article h1')).toBeVisible();
@@ -133,6 +133,47 @@ test('new mechanism pages fit phone/tablet and preserve contextual navigation', 
   await expect(page.getByRole('textbox', { name: 'Your explanation' })).toHaveValue('');
   await page.goto('/backend/lessons/not-a-topic', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: 'This lesson isn’t available.' })).toBeVisible();
-  await page.goto('/backend/lessons/sessions-and-tokens', { waitUntil: 'domcontentloaded' });
+  await page.goto('/backend/lessons/not-a-lesson', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: 'This lesson isn’t available.' })).toBeVisible();
+});
+
+test('identity, delivery and operations lessons retain mobile controls and topic downloads', async ({ page }) => {
+  test.setTimeout(120000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  for (const slug of ['authorization', 'sessions-and-tokens', 'webhooks', 'connection-recovery', 'observability', 'safe-shipping']) {
+    const path = '/backend/lessons/' + slug;
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.be-article h1')).toBeVisible();
+    for (const [width, theme] of [[390, 'dark'], [768, 'light'], [1440, 'light']]) {
+      await page.setViewportSize({ width, height: 940 });
+      await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      if (['authorization', 'observability'].includes(slug) && width !== 768) {
+        await page.screenshot({ path: test.info().outputPath(`${slug}-${width}-${theme}.png`), fullPage: true });
+      }
+    }
+    const trace = page.locator('.be-mechanism').first();
+    const next = trace.getByRole('button', { name: 'Next trace event' });
+    await next.focus();
+    await page.keyboard.press('Enter');
+    await expect(trace).toContainText('Event 2 of');
+    await trace.getByText('Read all events as text', { exact: true }).click();
+    await expect(trace.locator('details[open]')).toBeVisible();
+    await expect(page.locator('.be-article a[download]')).toHaveAttribute('href', '/backend/downloads/operations-reference.zip');
+    const prediction = page.locator('.be-prediction');
+    await prediction.getByRole('button').last().click();
+    await expect(prediction.getByRole('status')).toContainText('Correct.');
+    await page.getByRole('navigation', { name: /lesson views/ }).getByRole('link', { name: 'Practice this idea', exact: true }).click();
+    await expect(page).toHaveURL(path + '/practice');
+    await page.getByRole('textbox', { name: 'Your explanation' }).fill('Temporary decision for ' + slug);
+    await page.getByRole('navigation', { name: /lesson views/ }).getByRole('link', { name: 'Sources', exact: true }).click();
+    await expect(page).toHaveURL(path + '/sources');
+    await page.goBack();
+    await expect(page.getByRole('textbox', { name: 'Your explanation' })).toHaveValue('');
+  }
+  const response = await page.request.get('/backend/downloads/operations-reference.zip');
+  expect(response.ok()).toBe(true);
+  expect((await response.body()).subarray(0, 2).toString()).toBe('PK');
+  expect(errors).toEqual([]);
 });

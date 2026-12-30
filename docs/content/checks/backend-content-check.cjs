@@ -7,10 +7,10 @@ const root = path.resolve(__dirname, '../../..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const catalog = JSON.parse(read('client/src/data/backend/catalog.json'));
 const topics = catalog.flatMap(group => group.topics);
-const target = new Set([...Array.from({ length: 19 }, (_, i) => `B${String(i + 1).padStart(2, '0')}`), 'B33', 'B34']);
+const target = new Set(Array.from({ length: 34 }, (_, i) => `B${String(i + 1).padStart(2, '0')}`));
 const available = topics.filter(topic => topic.status === 'available');
 assert.equal(topics.length, 34);
-assert.equal(available.length, 21);
+assert.equal(available.length, 34);
 assert.deepEqual(new Set(available.map(topic => topic.label)), target);
 assert.equal(new Set(topics.map(topic => topic.id)).size, 34);
 const report = { scope: 'Static schema/source binding/identity integrity, not proof of teaching quality or every claim.', topics: [], protectedReferences: {} };
@@ -50,10 +50,10 @@ for (const topic of available) {
   const words = JSON.stringify(lesson.sections).split(/\s+/).length;
   report.topics.push({ id: topic.id, version: lesson.version, sections: lesson.sections.length, diagramCount: diagrams, predictionCount: predictions, approximateSectionWords: words, sourceIds: [...sources.keys()], sha256: crypto.createHash('sha256').update(bytes).digest('hex') });
 }
-assert.equal(report.topics.length, 20);
+assert.equal(report.topics.length, 33);
 for (const name of ['docs/content/backend/idempotency-reference.mjs','docs/content/backend/idempotency-reference.test.mjs','docs/content/backend/local-order.sql']) {
   report.protectedReferences[name] = crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex');
 }
 const dest = path.join(root,'docs/content/checks/backend-content-output.json');
 fs.writeFileSync(dest, JSON.stringify(report,null,2)+'\n');
-console.log(`PASS ${report.topics.length} new lesson records; 21/34 available identities, sections, sources, predictions, diagrams and tasks consistent.`);
+console.log(`PASS ${report.topics.length} new lesson records; 34/34 available identities, sections, sources, predictions, diagrams and tasks consistent.`);

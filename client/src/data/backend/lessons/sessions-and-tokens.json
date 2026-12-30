@@ -1,0 +1,224 @@
+{
+  "slug": "sessions-and-tokens",
+  "title": "Keep identity trustworthy as time passes",
+  "deck": "A credential needs a purpose, a recipient and an end to its useful life.",
+  "goal": "Choose session and token lifecycles, separate authentication from delegation, and explain expiry and revocation honestly.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/authorization",
+      "label": "Identity is separate from permission"
+    }
+  ],
+  "sources": [
+    {
+      "id": "sessions",
+      "title": "OWASP — Session management",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "scope": "Session identifiers, cookie controls, regeneration, expiry, revocation and lifecycle logging.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "oauth",
+      "title": "RFC 9700 — OAuth security best current practice",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700.html",
+      "scope": "Authorization code/PKCE, redirect and token protections, refresh rotation or sender constraint; not an implementation recipe.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "oidc",
+      "title": "OpenID Connect Core — ID-token validation",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation",
+      "scope": "Identity-layer purpose, issuer/audience/expiry/nonce validation with maintained libraries.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "passwords",
+      "title": "OWASP — Password storage",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "scope": "Use maintained password-hashing libraries and current configuration guidance; no reversible password storage or custom cryptography.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "authorization",
+      "title": "OWASP — Authorization",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "scope": "Deny by default, least privilege, relationship/attribute checks and permission validation on each request.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "webauthn",
+      "title": "W3C — WebAuthn Level 3",
+      "url": "https://www.w3.org/TR/webauthn-3/#sctn-authenticator-local-biometrics",
+      "scope": "Relying-party scope and authenticator-local biometrics; selected primary passages read in existing batch 2 research, not newly implemented here.",
+      "kind": "Primary reference retained from batch 2"
+    },
+    {
+      "id": "device-flow",
+      "title": "RFC 8628 — Device authorization",
+      "url": "https://www.rfc-editor.org/rfc/rfc8628.html#section-3",
+      "scope": "Separate-device approval and pending/slow-down/expiry polling; retained primary-source context from batch 2.",
+      "kind": "Primary reference retained from batch 2"
+    },
+    {
+      "id": "zero-trust",
+      "title": "NIST SP 800-207 — Zero trust architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "scope": "Publication abstract read in batch 2: network location does not grant implicit trust; full PDF not reviewed.",
+      "kind": "Primary reference retained from batch 2"
+    }
+  ],
+  "sections": [
+    {
+      "id": "credential-lifecycle",
+      "title": "Start with the lifecycle, not “JWT or cookies?”",
+      "paragraphs": [
+        "A session connects later requests to an earlier authentication event. A common design stores an unpredictable session identifier in a protected cookie and keeps session state on the server. A token is a credential carried to a recipient; it may be opaque or structured. Cookies are a browser transport/storage mechanism, while JWT is a token format. They are not opposing architectures.",
+        "Decide who issues the credential, who receives it, what action it permits, how long it lives and how it is ended. Minimize the scope. A copied bearer credential can be used by whoever possesses it until the system refuses it. Keep credentials out of URLs, analytics, error messages and routine logs. Use protected transport and maintained libraries rather than inventing identity proofs."
+      ],
+      "sourceIds": [
+        "sessions",
+        "oauth"
+      ]
+    },
+    {
+      "id": "login-and-recovery",
+      "title": "Enrollment and recovery are part of authentication",
+      "paragraphs": [
+        "Use a maintained password-hashing library with current OWASP configuration guidance. Do not store passwords in reversible form or write a custom hashing routine. Password reset, recovery-code use and factor replacement are sensitive identity operations, not shortcuts around login. Protect attempts, return suitably generic outward information and record safe security events.",
+        "Multiple factors should provide distinct evidence; two password-like questions are not automatically two independent factors. Passkeys/WebAuthn use relying-party-scoped credentials and an authenticator; biometric verification can stay local to that authenticator. These mechanisms still need enrollment, device-loss and account-recovery policy. The existing research retains WebAuthn/device-flow/Kerberos context; this lesson does not implement those protocols or make predictions about future identity technologies."
+      ],
+      "sourceIds": [
+        "passwords",
+        "sessions",
+        "oidc",
+        "webauthn"
+      ]
+    },
+    {
+      "id": "cookie-session",
+      "title": "Protect the session through renewal and logout",
+      "paragraphs": [
+        "Use Secure, HttpOnly and an appropriate SameSite policy with deliberately narrow cookie domain/path settings. HttpOnly prevents ordinary script access to the cookie; it does not stop a script already running in the page from making authenticated actions. SameSite controls some cross-site sending; it is not a complete replacement for the chosen CSRF defenses. Regenerate session identity at authentication or privilege transitions so an earlier identifier does not become the new privileged session.",
+        "Define idle and absolute expiry, logout, account disablement and concurrent-session handling. A server-side session can be revoked by changing trusted state, but replicas and caches still need a propagation contract. Closing a tab is not proof of server logout. Deleting one browser cookie does not invalidate a copy held elsewhere. Session events should be traceable without storing raw identifiers in routine diagnostics."
+      ],
+      "sourceIds": [
+        "sessions"
+      ]
+    },
+    {
+      "id": "token-contract",
+      "title": "Validate the recipient and purpose before using claims",
+      "paragraphs": [
+        "A JWT payload can be decoded without establishing that it is trustworthy. Use an established verifier with an explicit accepted algorithm policy and trusted issuer, audience, expiry and other required claims. Resolve keys only through the trusted issuer configuration and maintained integration. A valid credential for another API or another token purpose must not be accepted merely because it can be parsed.",
+        "A self-contained access token can remain acceptable until its expiry unless a revocation or current-account check says otherwise. Short lifetime reduces the exposure window but does not make it zero. Refresh-token denial stops future refresh; it does not automatically erase every existing access token. For public OAuth clients, RFC 9700 calls for sender-constrained refresh tokens or rotation; the selected provider determines the exact integration and reuse response."
+      ],
+      "sourceIds": [
+        "oauth",
+        "oidc",
+        "sessions"
+      ],
+      "diagram": {
+        "title": "Login is a lifecycle",
+        "kind": "timeline",
+        "stages": [
+          {
+            "title": "Authenticate",
+            "detail": "A maintained identity component checks the chosen evidence and creates a bounded session.",
+            "state": "active"
+          },
+          {
+            "title": "Use",
+            "detail": "The recipient verifies the credential and checks current resource permission.",
+            "state": "active"
+          },
+          {
+            "title": "Renew",
+            "detail": "Renewal follows the chosen rotation/expiry contract, not an old cookie alone.",
+            "state": "warning"
+          },
+          {
+            "title": "End",
+            "detail": "Logout, expiry or revocation ends the relevant trust; account for other replicas and issued tokens.",
+            "state": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delegation-versus-identity",
+      "title": "OAuth and OpenID Connect answer different questions",
+      "paragraphs": [
+        "OAuth delegates access to a protected resource. OpenID Connect adds an identity layer and an ID token for its client. An ID token is not automatically an access credential for your orders API. Use the provider SDK to bind the login transaction, validate issuer/audience/expiry and nonce where required, and register exact permitted redirect destinations. Authorization-code flow with PKCE is the current starting point for relevant clients; do not teach the resource-owner password grant as a modern fallback.",
+        "A client-credentials flow identifies a workload acting on its own behalf, not a human user. A device authorization flow moves approval to another device and has its own polling/expiry rules; it is not permission to collect the user’s password. Link accounts using the trusted issuer and subject plus an explicit authenticated linking flow. Matching an email string alone can join the wrong accounts. API keys also need scoped permissions, rotation and a named owning workload."
+      ],
+      "sourceIds": [
+        "oauth",
+        "oidc",
+        "device-flow"
+      ],
+      "prediction": {
+        "question": "A token decodes successfully and has a future expiry. Is that enough to accept it?",
+        "choices": [
+          {
+            "text": "Yes, the payload is readable and not expired.",
+            "feedback": "Decoding establishes syntax only; a token can be valid for a different recipient or untrusted issuer.",
+            "correct": false
+          },
+          {
+            "text": "No, verify the trusted issuer, recipient, purpose and policy.",
+            "feedback": "Correct. Use the maintained integration and still apply resource authorization.",
+            "correct": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-the-boundaries",
+      "title": "Verify what the chosen integration actually guarantees",
+      "paragraphs": [
+        "The repository check reuses the already installed JWT library with public invented fixture data. It checks accepted issuer/audience/time policy and rejection of expired, not-yet-valid, wrong-issuer and wrong-audience credentials. These are functional compatibility checks, not a new identity provider, a cryptographic analysis or evidence that the product’s authentication was changed.",
+        "Before deploying a real integration, check browser cookie behavior, CSRF policy, redirect registration, refresh concurrency, compromised-account response, key/secret rotation and factor recovery against that provider. Zero trust means that network location alone does not establish permission; it is not a new token format. Older ticket systems and decentralized identity are context in the source ledger, not compulsory implementations or a claim of superior security."
+      ],
+      "sourceIds": [
+        "sessions",
+        "oauth",
+        "oidc",
+        "authorization",
+        "zero-trust"
+      ]
+    }
+  ],
+  "practice": {
+    "scenario": "Two tabs try to renew a session while an administrator disables the account.",
+    "known": "The old access token is not yet expired.",
+    "unknown": "The provider’s refresh rotation semantics and account-disable propagation delay.",
+    "question": "Explain how renewal and sensitive API access should behave.",
+    "reasoning": "Follow the provider’s supported rotation contract, avoid accidental parallel refresh races, deny disabled-account renewal and define current-account checks for sensitive operations. State the lifetime of any already-issued token instead of promising instant universal revocation.",
+    "checks": [
+      "Use the established verifier for expired/wrong-recipient fixtures.",
+      "Model disablement before API access.",
+      "Check that refresh rejection does not expose tokens in logs."
+    ],
+    "mistakes": [
+      {
+        "title": "JWT means no server state",
+        "text": "Revocation, account status, refresh lifecycle and permissions can still require trusted state."
+      }
+    ],
+    "changed": {
+      "question": "What changes for a server-to-server client?",
+      "answer": "It needs workload identity and scoped authorization rather than a pretend human session. Choose the provider’s supported workload flow and rotation policy."
+    },
+    "followups": [
+      "Why is an ID token not an automatic API credential?",
+      "What does logout revoke across devices?"
+    ]
+  },
+  "verification": [
+    "existing-jwt-library-policy",
+    "session-expiry-revocation-model",
+    "provider-browser-and-refresh-checks-not-executed"
+  ],
+  "referenceDownload": "/backend/downloads/operations-reference.zip"
+}

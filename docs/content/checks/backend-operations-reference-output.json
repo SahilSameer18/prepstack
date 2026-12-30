@@ -1,0 +1,20 @@
+{
+  "scope": "Actual five-file extracted ZIP/source parity and Node/model/loopback execution. Selected mutation sensitivity is not a universal mutation score.",
+  "archive": "client/public/backend/downloads/operations-reference.zip",
+  "sha256": "c1526f8d4f9ab303029d34a105d9292cdc56d6310634c2157ab423891a45d39d",
+  "fileHashes": {
+    "README.md": "fb4321461d970b77dea660e52924f01c0233fa437e175cc015a52167618fba12",
+    "operations-reference.mjs": "a4cd36e88b516e522b410dce8a9517a999618430df01a654335ff1d3b7896cbc",
+    "operations-reference.test.mjs": "483fcd70bcf545c36890c6696d92a9286e3cb8e0615c8df848a1a4ce4dd67724",
+    "operations-http.test.mjs": "139091cfeb39f71d64357661500fb192e149a0321a40d42368f8ef119982c1cf",
+    "operations.sql": "5c23328b41d4b67db38c074536d509fd9011b99a7a2160e0959bb9f3dcb56cc7"
+  },
+  "result": "passed",
+  "testOutput": "\u2714 actual loopback SSE uses event framing, resume header and cancellation cleanup (39.4601ms)\n\u2714 authorization binds actor, membership, tenant and object; absent evidence denies (2.0071ms)\n\u2714 expired, revoked and older account-version sessions are refused (0.1812ms)\n\u2714 an accepted profile schema never binds permission fields (1.7048ms)\n\u2714 missed occurrences have unique instants and bounded catchup (0.2023ms)\n\u2714 lease expiry does not allow the older worker to finalize newer ownership (0.1587ms)\n\u2714 reused worker name does not revive an older generation or expired claim (0.1019ms)\n\u2714 webhook verification seam preserves exact bytes and waits for receipt (0.209ms)\n\u2714 verification or receipt failure never becomes a success acknowledgment (0.3209ms)\n\u2714 resume refuses expired/future cursors or a catchup beyond chosen buffer bound (0.1818ms)\n\u2714 slow-consumer queue is bounded by encoded bytes, not character count (0.1842ms)\n\u2714 configuration parses booleans explicitly and checks cross-field constraints (0.3116ms)\n\u2714 invalid hot reload preserves the entire last good configuration (0.1393ms)\n\u2714 threshold SLI combines cumulative counts rather than averaging percentiles (0.2727ms)\n\u2714 rollout needs readiness, a sample and a data-compatible recovery path (0.1621ms)\n\u2139 tests 15\n\u2139 suites 0\n\u2139 pass 15\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 156.3661\n",
+  "selectedCaughtMutations": [
+    "tenant-boundary",
+    "stale-generation",
+    "lease-expiry",
+    "explicit-false"
+  ]
+}

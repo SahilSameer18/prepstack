@@ -14,7 +14,7 @@ function render(path) {
 
 describe('Backend topic-aware reader', () => {
   it('renders every authored record with its own article and section anchors', () => {
-    expect(Object.keys(backendLessons)).toHaveLength(20);
+    expect(Object.keys(backendLessons)).toHaveLength(33);
     for (const lesson of Object.values(backendLessons)) {
       const html = render(`/backend/lessons/${lesson.slug}`);
       expect(html).toContain(lesson.sections[0].id);
@@ -23,7 +23,7 @@ describe('Backend topic-aware reader', () => {
     }
   });
   it('keeps practice and source destinations attached to the chosen topic', () => {
-    for (const slug of ['serialization', 'transactions', 'object-storage']) {
+    for (const slug of ['serialization', 'transactions', 'object-storage', 'authorization', 'sessions-and-tokens', 'webhooks', 'connection-recovery', 'configuration', 'observability', 'safe-shipping']) {
       const practice = render(`/backend/lessons/${slug}/practice`);
       expect(practice).toContain('Nothing is saved or sent.');
       expect(practice).toContain(`href="/backend/lessons/${slug}"`);
@@ -31,8 +31,8 @@ describe('Backend topic-aware reader', () => {
       expect(sources).toContain(backendLessons[slug].sources[0].url.replaceAll('&', '&amp;'));
     }
   });
-  it('rejects both unknown and unfinished slugs before reading missing data', () => {
-    for (const slug of ['does-not-exist', 'sessions-and-tokens']) {
+  it('rejects unknown slugs before reading missing data', () => {
+    for (const slug of ['does-not-exist', 'not-a-lesson']) {
       const html = render(`/backend/lessons/${slug}`);
       expect(html).toContain('This lesson isn’t available.');
       expect(html).toContain('href="/backend/curriculum"');
@@ -45,6 +45,6 @@ describe('Backend topic-aware reader', () => {
       for (const section of lesson.sections) for (const id of section.sourceIds) expect(ids.has(id)).toBe(true);
       expect(new Set(lesson.sections.map(section => section.id)).size).toBe(lesson.sections.length);
     }
-    expect(new Set(availableBackendTopics.map(topic => topic.slug)).size).toBe(21);
+    expect(new Set(availableBackendTopics.map(topic => topic.slug)).size).toBe(34);
   });
 });

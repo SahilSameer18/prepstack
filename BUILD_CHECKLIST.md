@@ -2,7 +2,7 @@
 
 ## Current execution
 
-### Phase 14.2 and 14.3 — implemented locally, 0–4 YOE
+### Phase 14.4 and 14.5 — implemented locally, 0–4 YOE
 
 The owner selects Backend Engineering next, before Phase 9, confirms **0–4 YOE** and accepts service-led learning. Plan it as a flagship standalone public module with optional navigation/prerequisite/Knowledge links and no new scheduler/evidence/progress backend. The owner supplied all **31 transcripts**, saved separately. Review them in six batches (1–5, 6–10, 11–15, 16–20, 21–25, 26–31). [Canonical Phase 14 plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14), [initial research and complete playlist map](docs/content/source-notes/backend-phase140.md).
 
@@ -33,7 +33,14 @@ The owner selects Backend Engineering next, before Phase 9, confirms **0–4 YOE
 - [x] Check client/reader integrity, actual downloaded references, isolated PostgreSQL races/migrations/search, responsive browser flows, lint/build/SEO; record scoped evidence.
 - [x] Sync current plan/status/handoff/source/register records. [Final checkpoint](docs/content/checks/backend-phase142143-output.json).
 
-**Next proposed:** Phase 14.4. The 14.2/14.3 local technical work is complete; independent human review, learner/physical-device validation and owner publication decision remain separate. Pages remain accessible noindex. Knowledge export/ingestion stays in 14.7. Phase 9 remains deferred. No product service/progress/scheduler API, live provider, Atlas seed or embedding was added.
+**Owner-authorised work completed locally:** 14.4 (B20–B26) and 14.5 (B27–B32), official research first, with the approved UI and scoped checks. [Evidence](docs/content/checks/backend-phase144145-output.json).
+
+**Next proposed:** 14.6 connected practice/full coverage review. All 34 lesson families are available; this does not declare Phase14 fully complete or released. Independent human/learner/device review and publication remain separate; Knowledge remains 14.7.
+
+- [x] Record official-document research and bind retained source topics to the 13 new canonical lessons.
+- [x] Author security/background and live-operation lessons with causal diagrams, predictions, changed-condition practice and honest execution limits.
+- [x] Verify relevant local references, library/HTTP/database boundaries, client rendering, mobile/keyboard, lint/build and preservation.
+- [x] Update current status, plan, sources, register and final evidence.
 
 ### Phase 5.3–5.4 — technically complete locally, 29 December 2026
 

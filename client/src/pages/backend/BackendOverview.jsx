@@ -84,7 +84,7 @@ export default function BackendOverview() {
             <ArrowRight />
           </Link>
           <p className="be-caption">
-            {availableBackendTopics.length} lessons are available. The curriculum shows the remaining topic outline.
+            {availableBackendTopics.length} lesson families are available. Explore their explanations, practice and sources.
           </p>
         </div>
         <aside className="be-quiet-panel">

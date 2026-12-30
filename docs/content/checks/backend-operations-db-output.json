@@ -1,0 +1,109 @@
+{
+  "scope": "Real local PostgreSQL atomicity and competing claims; not broker or remote-effect durability.",
+  "checks": [
+    {
+      "name": "business-and-intent-rollback-together",
+      "result": "passed",
+      "actual": [
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "business-and-intent-commit-together",
+      "result": "passed",
+      "actual": [
+        [
+          "e1",
+          "o1",
+          "f"
+        ]
+      ]
+    },
+    {
+      "name": "publish-before-mark-recovery-retains-same-event",
+      "result": "passed",
+      "actual": [
+        [
+          "e1"
+        ]
+      ]
+    },
+    {
+      "name": "concurrent-duplicate-observed-waiting",
+      "result": "passed",
+      "actual": true
+    },
+    {
+      "name": "duplicate-claim-has-no-new-effect",
+      "result": "passed",
+      "actual": []
+    },
+    {
+      "name": "one-receipt-one-balance-effect",
+      "result": "passed",
+      "actual": [
+        [
+          "1",
+          "10"
+        ]
+      ]
+    },
+    {
+      "name": "effect-and-receipt-rollback-together",
+      "result": "passed",
+      "actual": [
+        [
+          "0",
+          "10"
+        ]
+      ]
+    },
+    {
+      "name": "worker-a-claims-first-due-job",
+      "result": "passed",
+      "actual": [
+        [
+          "1"
+        ]
+      ]
+    },
+    {
+      "name": "worker-b-skips-locked-job",
+      "result": "passed",
+      "actual": [
+        [
+          "2"
+        ]
+      ]
+    },
+    {
+      "name": "stale-claim-cannot-finalize",
+      "result": "passed",
+      "actual": []
+    },
+    {
+      "name": "current-claim-can-finalize",
+      "result": "passed",
+      "actual": [
+        [
+          "1"
+        ]
+      ]
+    },
+    {
+      "name": "completed-job-not-finalized-twice",
+      "result": "passed",
+      "actual": []
+    },
+    {
+      "name": "actual-distributed-sql-executed",
+      "result": "passed"
+    }
+  ],
+  "postgresVersion": "18.7",
+  "downloadedSqlOutput": "CREATE TABLE\nCREATE TABLE\nCREATE TABLE\nCREATE TABLE\nINSERT 0 1\nBEGIN\nINSERT 0 1\nINSERT 0 1\nCOMMIT\nBEGIN\nUPDATE 1\nCOMMIT\nBEGIN\nUPDATE 0\nCOMMIT\n expected_ten_after_duplicate \n------------------------------\n                           10\n(1 row)\n\n expected_one_outbox_event \n---------------------------\n                         1\n(1 row)\n\n",
+  "cleanup": "Only generated schema removed in verified disposable database; no product data/environment read."
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "Established-library functional checks and isolated loopback interoperability, not cryptanalysis or a complete authentication/WebSocket service.",
+  "runtime": "v24.21.0",
+  "versions": {
+    "jsonwebtoken": "9.0.3",
+    "ws": "8.21.0"
+  },
+  "checks": [
+    {
+      "name": "established-library-accepts-selected-issuer-audience-time-policy",
+      "result": "passed"
+    },
+    {
+      "name": "expired",
+      "result": "passed"
+    },
+    {
+      "name": "not-yet-valid",
+      "result": "passed"
+    },
+    {
+      "name": "wrong-audience",
+      "result": "passed"
+    },
+    {
+      "name": "wrong-issuer",
+      "result": "passed"
+    },
+    {
+      "name": "unsigned-decoding-is-not-verification",
+      "result": "passed"
+    },
+    {
+      "name": "actual-websocket-library-interoperability",
+      "result": "passed"
+    },
+    {
+      "name": "actual-websocket-clean-close",
+      "result": "passed"
+    }
+  ],
+  "limits": [
+    "No live issuer, OAuth provider, TLS proxy, credential, signature SDK or production configuration used.",
+    "JWT functional verification does not establish application authorization or revocation.",
+    "ws is an existing installed transitive library used for this check, not a new product or download dependency."
+  ]
+}

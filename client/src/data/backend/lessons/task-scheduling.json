@@ -1,0 +1,162 @@
+{
+  "slug": "task-scheduling",
+  "title": "A clock says when; a queue says what is waiting",
+  "deck": "Neither a timer nor a lease proves that the business action ran once.",
+  "goal": "Define missed-run, overlap, timezone and stale-worker behavior explicitly.",
+  "version": "1.0.0",
+  "prerequisites": [
+    {
+      "to": "/backend/lessons/durable-background-work",
+      "label": "Persist accepted intent"
+    },
+    {
+      "to": "/backend/lessons/concurrency",
+      "label": "Overlapping actors and invariants"
+    }
+  ],
+  "sources": [
+    {
+      "id": "cron",
+      "title": "Kubernetes — CronJobs",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+      "scope": "Version-sensitive scheduling, concurrency policy, timezone/deadline and approximate scheduled execution; idempotent jobs.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "outbox",
+      "title": "AWS — Transactional outbox",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "scope": "Commit business change/event intent together, relay after commit, duplicates and idempotent consumers.",
+      "kind": "Primary technical reference"
+    },
+    {
+      "id": "database",
+      "title": "PostgreSQL 18 — Explicit locking",
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+      "scope": "Transaction/row lock ownership; local guarantees do not include an external broker or email provider.",
+      "kind": "Primary technical reference"
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-responsibilities",
+      "title": "Separate becoming due from being executed",
+      "paragraphs": [
+        "A billing report should start every business morning. The scheduler decides which occurrence is due. The queue or job table holds accepted work until a worker can claim it. A worker executes it. One product can supply all three features, but the responsibilities and failure evidence remain different.",
+        "Give each intended occurrence a durable identity, such as schedule ID plus intended execution instant or business period. A retry of Monday’s report is still Monday’s occurrence, even if it runs on Tuesday. Unique occurrence storage can prevent two schedulers creating separate jobs for the same intended run. It does not by itself prevent an external side effect being repeated."
+      ],
+      "sourceIds": [
+        "cron",
+        "outbox"
+      ]
+    },
+    {
+      "id": "calendar-policy",
+      "title": "Time zones and missed runs are product rules",
+      "paragraphs": [
+        "An interval of elapsed time differs from a local calendar rule. “Every 24 hours” is not always “09:00 in this named time zone” across daylight-saving changes. Choose a maintained scheduler/timezone library, store intended instants and decide what to do with local times that repeat or do not exist. Avoid silently treating the server’s local clock as the user’s business calendar.",
+        "After downtime, should all missed reports run, only the latest, or none beyond a deadline? Choose a bounded catch-up policy. Keep scheduled time, enqueue time, start time and finish time separate so lateness can be diagnosed. A wall-clock correction can affect due-time decisions; use appropriate elapsed-time clocks for local duration budgets. Do not allow a recovery burst to overwhelm the database."
+      ],
+      "sourceIds": [
+        "cron"
+      ],
+      "diagram": {
+        "title": "A missed report after restart",
+        "kind": "timeline",
+        "stages": [
+          {
+            "title": "Due",
+            "detail": "An intended Monday occurrence exists independently of whether a worker is running.",
+            "state": "active"
+          },
+          {
+            "title": "Recover",
+            "detail": "The scheduler applies the documented catch-up/deadline policy after downtime.",
+            "state": "warning"
+          },
+          {
+            "title": "Claim",
+            "detail": "A worker obtains a bounded claim with an owner and generation.",
+            "state": "active"
+          },
+          {
+            "title": "Finish",
+            "detail": "Persist the effect and outcome only under the accepted ownership rule.",
+            "state": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "overlap-and-leases",
+      "title": "An expired lease does not kill the old worker",
+      "paragraphs": [
+        "A lease temporarily gives a worker permission to act. If it expires, another worker may take over while the first is merely paused rather than dead. Include a claim generation or other fencing value and require the protected destination to reject stale ownership where the design needs it. Checking the generation only after an irreversible remote call is too late to fence that call.",
+        "For local finalization, condition the update on the current owner/generation and valid lease within the same database operation. A heartbeat extends a lease only if the current owner still holds it. Keep the work itself idempotent or reconcilable. Decide whether overlapping distinct occurrences are allowed; that is separate from duplicate execution of one occurrence."
+      ],
+      "sourceIds": [
+        "cron",
+        "database"
+      ]
+    },
+    {
+      "id": "scheduler-contract",
+      "title": "Read the selected scheduler’s exact contract",
+      "paragraphs": [
+        "Kubernetes CronJobs illustrate a platform-specific contract, not a universal scheduler. Their concurrency policy applies to Jobs created by that CronJob. Creation is approximate, so jobs should be idempotent. Timezone, starting deadline, controller availability and suspension affect scheduling. Some details, including handling of large numbers of missed schedules, have changed across documentation versions; inspect the target version rather than copying a remembered cutoff.",
+        "The local reference deliberately accepts already resolved epoch instants. It checks duplicate instants, bounded catch-up and stale claim finalization; it does not implement a timezone database or reproduce a Kubernetes controller. The database fixture checks actual competing job claims separately. A no-overlap setting or green scheduler dashboard does not establish that the report reached the intended recipient."
+      ],
+      "sourceIds": [
+        "cron",
+        "database"
+      ],
+      "prediction": {
+        "question": "Worker A’s lease expires and B claims the job. Can A safely finish using its old claim?",
+        "choices": [
+          {
+            "text": "Yes, it started first.",
+            "feedback": "Starting earlier is not proof of current ownership; A may have been paused while B took over.",
+            "correct": false
+          },
+          {
+            "text": "No, finalization must respect the current ownership generation.",
+            "feedback": "Correct. Fence the protected state and separately handle any remote effect already attempted.",
+            "correct": true
+          }
+        ]
+      }
+    }
+  ],
+  "practice": {
+    "scenario": "A daily report scheduler restarts after two days offline; yesterday’s worker may still be running.",
+    "known": "The business wants only the latest useful report, with no overlapping report for that account.",
+    "unknown": "Old worker status, named-zone calendar resolution and existing occurrence records.",
+    "question": "Choose a catch-up and ownership policy.",
+    "reasoning": "Resolve calendar occurrences with maintained timezone tooling, persist unique intended identity, select the latest useful occurrence and claim with a fencing generation. Reconcile or fence old work before finalizing; do not infer death from a missed heartbeat.",
+    "checks": [
+      "Bound the selected catch-up list.",
+      "Reject stale-generation finalization.",
+      "Claim one row concurrently with two sessions."
+    ],
+    "mistakes": [
+      {
+        "title": "Lease expiry stops the process",
+        "text": "A paused process can resume; the destination must reject stale authority."
+      }
+    ],
+    "changed": {
+      "question": "What if every missed occurrence is legally required?",
+      "answer": "Retain every obligation durably and process a rate-limited backlog with explicit business-period IDs and reconciliation. Latest-only would violate that requirement."
+    },
+    "followups": [
+      "What changes at a repeated daylight-saving local time?",
+      "Why is a scheduler heartbeat different from job completion?"
+    ]
+  },
+  "verification": [
+    "bounded-catchup-model",
+    "lease-generation-model",
+    "real-competing-job-claims"
+  ],
+  "referenceDownload": "/backend/downloads/operations-reference.zip"
+}

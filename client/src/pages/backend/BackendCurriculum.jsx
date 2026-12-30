@@ -45,12 +45,12 @@ export default function BackendCurriculum() {
             foundations? Choose a situation you cannot yet explain.
           </p>
           <Link className="be-button" to={firstBackendTopicPath()}>
-            Open the available lesson <ArrowRight />
+            Read the first lesson <ArrowRight />
           </Link>
           <p className="be-caption">
-            8 groups · 34 topics in the outline.
+            8 groups · 34 topic families.
             <br />
-            {availableBackendTopics.length} lessons are available. Other topics remain outlines.
+            {availableBackendTopics.length} lesson families are available with practice and sources.
           </p>
         </aside>
         <div>
