@@ -11,6 +11,7 @@ const { findTopicIdentity } = require("../learning/topicIdentity");
 const dsaPreview = require("../../shared/content/dsaThinkingPreview.json");
 const lldTeaching = require("../../shared/content/lldTeaching.json");
 const sqlTeaching = require("../../shared/content/sqlTeaching.json");
+const backendTeaching = require("../../shared/content/backendTeaching.json");
 
 const CHUNKER_VERSION = "v2";
 // Static literal requires so server/test/architecture.test.js can verify module boundaries.
@@ -210,6 +211,7 @@ function buildChunks({
   includeDsaThinking = true,
   includeLld = true,
   includeSql = true,
+  includeBackend = true,
 } = {}) {
   const opts = { embeddingModel, embeddingDims };
   const chunks = [];
@@ -296,6 +298,15 @@ function buildChunks({
     }
   }
 
+  if (includeBackend) {
+    for (const unit of backendTeaching.units) {
+      chunks.push(makeChunk({
+        chunkId: `backend:${unit.id}`,
+        sourceType: 'backend', subject: 'backend', sectionId: unit.id,
+        title: unit.title, url: unit.url, text: unit.text, ...opts,
+      }));
+    }
+  }
   return chunks;
 }
 

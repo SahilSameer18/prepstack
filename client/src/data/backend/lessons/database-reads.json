@@ -3,11 +3,19 @@
   "title": "Make reads useful, bounded and fresh enough",
   "deck": "Count the work, inspect the plan and state which version a read may return.",
   "goal": "Diagnose N+1 queries, choose evidence for an index and explain stale reads without a universal speed claim.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "prerequisites": [
     {
       "to": "/backend/lessons/connection-pooling",
       "label": "Connection budgets"
+    },
+    {
+      "to": "/notes/dbms/dbms-indexing-file-organization",
+      "label": "Database index foundations"
+    },
+    {
+      "to": "/sql",
+      "label": "SQL worked queries and practice"
     }
   ],
   "sources": [
@@ -31,6 +39,102 @@
       "kind": "official documentation",
       "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
       "scope": "Read Committed statement snapshots and concurrent visibility."
+    },
+    {
+      "id": "constraints-projection",
+      "title": "PostgreSQL nullable relationships and declared constraints.",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/17/ddl-constraints.html",
+      "scope": "PostgreSQL nullable relationships and declared constraints.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "binding-projection",
+      "title": "PostgreSQL parameterized execution.",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/18/libpq-exec.html",
+      "scope": "PostgreSQL parameterized execution.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "joins-projection",
+      "title": "PostgreSQL joins, null extension and filter placement.",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/17/queries-table-expressions.html",
+      "scope": "PostgreSQL joins, null extension and filter placement.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "public-properties",
+      "title": "OWASP explicit permitted response properties and sensitive field exposure.",
+      "kind": "official documentation",
+      "url": "https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/",
+      "scope": "OWASP explicit permitted response properties and sensitive field exposure.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; no fresh network fetch."
+    },
+    {
+      "id": "schema-rules",
+      "title": "PostgreSQL key/null/check/delete and index constraints.",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/17/ddl-constraints.html",
+      "scope": "PostgreSQL key/null/check/delete and index constraints.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "schema-number",
+      "title": "PostgreSQL numeric precision, scale and sequences.",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/18/datatype-numeric.html",
+      "scope": "PostgreSQL numeric precision, scale and sequences.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "schema-text",
+      "title": "PostgreSQL character length and padding.",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/17/datatype-character.html",
+      "scope": "PostgreSQL character length and padding.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "schema-time",
+      "title": "PostgreSQL instant and time-zone representation.",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/18/datatype-datetime.html",
+      "scope": "PostgreSQL instant and time-zone representation.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "schema-clock",
+      "title": "PostgreSQL transaction-start timestamp semantics.",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/17/functions-datetime.html",
+      "scope": "PostgreSQL transaction-start timestamp semantics.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "schema-errors",
+      "title": "PostgreSQL stable SQLSTATE conditions.",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/18/errcodes-appendix.html",
+      "scope": "PostgreSQL stable SQLSTATE conditions.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch4.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "schema-order",
+      "title": "PostgreSQL backward B-tree scans and mixed multicolumn ordering.",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/18/indexes-ordering.html",
+      "scope": "PostgreSQL backward B-tree scans and mixed multicolumn ordering.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; no fresh network fetch."
+    },
+    {
+      "id": "seed-atomic",
+      "title": "PostgreSQL local transaction grouping and rollback.",
+      "kind": "official documentation",
+      "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+      "scope": "PostgreSQL local transaction grouping and rollback.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
     }
   ],
   "sections": [
@@ -38,8 +142,12 @@
       "id": "query-count",
       "title": "One page can hide many database calls",
       "paragraphs": [
-        "An endpoint returns an order page and each order's owner name. Original example, assumption: twenty orders are returned, and the application queries the owner separately for each order. One page query plus twenty owner queries gives 1 + 20 = 21 queries. This pattern is called N+1: a first query finds N records, then processing those records triggers more queries. A small response does not prove little database work.",
-        "A join can fetch related fields in one query. A bounded bulk lookup can collect distinct owner IDs and fetch them in another query. Neither is always better: joins can repeat parent data for one-to-many relations, and bulk loading has parameter, payload and memory limits. Keep pagination before unbounded expansion. Inspect the SQL generated by an ORM, meaning a library that maps application objects to database records; its convenient method names do not reveal all queries."
+        "An endpoint returns an order page and each order's owner name. Original example, assumption: twenty orders are returned, and the application queries the owner separately for each order.",
+        "One page query plus twenty owner queries gives 1 + 20 = 21 queries.",
+        "This pattern is called N+1: a first query finds N records, then processing those records triggers more queries. A small response does not prove little database work.",
+        "A join can fetch related fields in one query. A bounded bulk lookup can collect distinct owner IDs and fetch them in another query.",
+        "Neither is always better: joins can repeat parent data for one-to-many relations, and bulk loading has parameter, payload and memory limits. Keep pagination before unbounded expansion.",
+        "Inspect the SQL generated by an ORM, meaning a library that maps application objects to database records; its convenient method names do not reveal all queries."
       ],
       "sourceIds": [
         "plans"
@@ -49,8 +157,12 @@
       "id": "plan",
       "title": "Read the plan as a tree of work",
       "paragraphs": [
-        "EXPLAIN shows the database's chosen plan: scans feed joins, filters, sorts and other operations. Estimated cost is a planner unit, not a promised number of milliseconds. Estimated rows describe expected output at a node. EXPLAIN ANALYZE runs the statement and adds actual observations. Use disposable fixtures for modifying statements because observation can cause the write; wrapping in rollback does not make every possible external side effect harmless.",
-        "Look for large estimate errors, repeated inner loops, many discarded rows, sorts and unnecessary transferred columns. Actual rows and timings may be averages per loop, so interpret them together with loop counts. A sequential scan is not automatically wrong: reading much of a small table can be cheaper than visiting an index and then table pages. Compare equivalent results and the same named fixture, statistics, database version and warm/cold conditions."
+        "EXPLAIN shows the database's chosen plan: scans feed joins, filters, sorts and other operations. Estimated cost is a planner unit, not a promised number of milliseconds. Estimated rows describe expected output at a node.",
+        "EXPLAIN ANALYZE runs the statement and adds actual observations.",
+        "Use disposable fixtures for modifying statements because observation can cause the write; wrapping in rollback does not make every possible external side effect harmless.",
+        "Look for large estimate errors, repeated inner loops, many discarded rows, sorts and unnecessary transferred columns. Actual rows and timings may be averages per loop, so interpret them together with loop counts.",
+        "A sequential scan is not automatically wrong: reading much of a small table can be cheaper than visiting an index and then table pages.",
+        "Compare equivalent results and the same named fixture, statistics, database version and warm/cold conditions."
       ],
       "sourceIds": [
         "plans"
@@ -60,8 +172,12 @@
       "id": "index-fit",
       "title": "Build an index for a question, not a slogan",
       "paragraphs": [
-        "An index is another stored structure maintained when data changes. For a query restricted by account and ordered by creation time plus a unique ID, consider the filter and ordering together. An expression such as lower(name), a partial condition or included output columns can require a matching index design. Verify the actual plan rather than assuming any index on the table will help.",
-        "Original comparison, assumptions: one fixture has 200 orders, another has 20,000, and both request the newest twenty for one account. Keep the same query semantics and inspect each plan. There is no invented speedup here. Selectivity, meaning the fraction of rows matching, and statistics may change the choice. Extra indexes consume space and write effort; an index-only plan may still need table visibility checks. Build and rollback constraints belong in the migration lesson."
+        "An index is another stored structure maintained when data changes. For a query restricted by account and ordered by creation time plus a unique ID, consider the filter and ordering together.",
+        "An expression such as lower(name), a partial condition or included output columns can require a matching index design. Verify the actual plan rather than assuming any index on the table will help.",
+        "Original comparison, assumptions: one fixture has 200 orders, another has 20,000, and both request the newest twenty for one account. Keep the same query semantics and inspect each plan.",
+        "There is no invented speedup here.",
+        "Selectivity, meaning the fraction of rows matching, and statistics may change the choice. Extra indexes consume space and write effort; an index-only plan may still need table visibility checks.",
+        "Build and rollback constraints belong in the migration lesson."
       ],
       "diagram": {
         "title": "Remove repeated work without changing the page",
@@ -108,13 +224,80 @@
       "id": "freshness",
       "title": "Say what fresh enough means",
       "paragraphs": [
-        "A successful write and the next read are separate events. In PostgreSQL Read Committed, each statement sees a snapshot taken when that statement begins; a second statement can therefore see a newer committed state. A read that began earlier is not proof that a later write failed. Name the observation point before comparing values.",
-        "If a service routes reads to a replica, a cache or a separate search index, it adds another freshness boundary. Require the chosen system's own replication contract before promising read-your-writes, meaning that a caller immediately sees their completed update. A practical service may route a confirmation read to the authoritative writer or use a documented version barrier. 'Wait a little' is not a correctness guarantee. A stale account balance or permission decision needs a stricter rule than an old public product description.",
-        "Do not diagnose every slow endpoint as a database problem. Pool wait, response serialization, network transfer and synchronous remote calls can dominate. Capture the complete request path and improve the part that actually delays useful completion. Keep errors and timeouts beside successful latency so a change cannot look faster merely by failing requests."
+        "A successful write and the next read are separate events. In PostgreSQL Read Committed, each statement sees a snapshot taken when that statement begins; a second statement can therefore see a newer committed state.",
+        "A read that began earlier is not proof that a later write failed. Name the observation point before comparing values.",
+        "If a service routes reads to a replica, a cache or a separate search index, it adds another freshness boundary.",
+        "Require the chosen system's own replication contract before promising read-your-writes, meaning that a caller immediately sees their completed update.",
+        "A practical service may route a confirmation read to the authoritative writer or use a documented version barrier. 'Wait a little' is not a correctness guarantee.",
+        "A stale account balance or permission decision needs a stricter rule than an old public product description.",
+        "Do not diagnose every slow endpoint as a database problem. Pool wait, response serialization, network transfer and synchronous remote calls can dominate.",
+        "Capture the complete request path and improve the part that actually delays useful completion.",
+        "Keep errors and timeouts beside successful latency so a change cannot look faster merely by failing requests."
       ],
       "sourceIds": [
         "isolation",
         "plans"
+      ]
+    },
+    {
+      "id": "public-projection",
+      "title": "Choose public columns before building the response",
+      "paragraphs": [
+        "A database row is an internal record, not the public response. Select only the fields the operation may expose and build output from that allowlist.",
+        "SELECT * and RETURNING * can include password hashes or fields added later.",
+        "A hash remains private account data. Apply the same review to list, get, create, update and nested records.",
+        "A LEFT JOIN keeps a user when no profile matches; an INNER JOIN does not. Choose a missing-profile representation deliberately, such as null. A later filter on a right-hand field can discard missing-profile rows.",
+        "Limit the parent set before expanding child collections and keep caller scope on related data. The existing SQL joins guide covers matching and filter placement in detail.",
+        "Keep values in driver parameters and choose sort fields/directions through application-owned mappings. A GUI value prompt does not prove actual application binding.",
+        "Leave omitted PATCH fields unchanged; accept explicit null only when the contract and stored rules allow it. Interpret zero affected rows using the domain rather than a universal 404 rule."
+      ],
+      "sourceIds": [
+        "constraints-projection",
+        "binding-projection",
+        "joins-projection",
+        "public-properties"
+      ]
+    },
+    {
+      "id": "schema-values",
+      "title": "A schema protects the rules actually declared",
+      "paragraphs": [
+        "A primary key identifies a row with non-null uniqueness. A foreign key checks a relationship, not caller permission. A junction table can use both related IDs as its key to prevent duplicate membership.",
+        "A unique foreign key can limit a profile to one per user without requiring every user to have one. A CHECK that becomes unknown because of null does not replace NOT NULL.",
+        "Restricting a deletion, cascading children and setting a reference to null express different business rules. SET DEFAULT still requires a valid referenced value.",
+        "Application validation helps callers; database constraints settle their declared rules across writers. Use stable SQLSTATE conditions rather than message parsing, then translate using domain context.",
+        "PostgreSQL numeric/decimal may round to declared scale before checking overflow; money units and rounding need an explicit policy.",
+        "Floating point is approximate. varchar limits characters; fixed char padding is not a speed optimization. timestamptz records an instant, not the original named zone; store that zone separately when needed.",
+        "Sequence-backed IDs may have gaps and do not themselves define business ordering.",
+        "Inspect existing indexes: primary/unique constraints create supporting indexes, while a foreign key does not automatically index the referencing columns.",
+        "A B-tree can scan backward, so descending order does not always need another index.",
+        "Check multicolumn direction and plans. An updated_at insertion default does not update itself.",
+        "A trigger or application assignment needs an explicit clock meaning; current_timestamp is transaction-start time, not a unique revision or wall-clock ordering proof."
+      ],
+      "sourceIds": [
+        "schema-rules",
+        "schema-number",
+        "schema-text",
+        "schema-time",
+        "schema-clock",
+        "schema-errors",
+        "schema-order"
+      ]
+    },
+    {
+      "id": "seed-boundary",
+      "title": "Sample rows are a separate data operation",
+      "paragraphs": [
+        "A schema migration changes shared structures. A development seed supplies sample rows in an owned test environment.",
+        "Keep those paths separate: schema deployment must not silently install sample accounts, placeholder password hashes or demo credentials in production.",
+        "Use original synthetic records and isolated resources. Choose rerun behavior: stable fixture identities, replacement of only a named disposable fixture, or a fresh isolated database.",
+        "Obtain related IDs from the intended inserted rows rather than guessing sequence values. Use a transaction when local fixture changes must succeed together and investigate partial failure before rerunning.",
+        "Dropping a table removes its stored rows. Rebuilding an index changes an access structure and can impose locks or cost; it does not itself erase the table rows.",
+        "Rebuilding an old shape with a down migration cannot restore removed rows.",
+        "Reset requires an explicit isolated target and authorization. Equal row counts do not establish realistic distribution, privacy safety, correct relationships or fair performance comparison."
+      ],
+      "sourceIds": [
+        "seed-atomic"
       ]
     }
   ],

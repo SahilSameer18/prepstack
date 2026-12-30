@@ -48,8 +48,11 @@
       "id": "boundary-rules",
       "title": "Separate syntax, shape and business meaning",
       "paragraphs": [
-        "Parsing asks whether the bytes form a supported representation. Structural validation asks whether fields have the accepted presence, types and bounds. Semantic validation asks whether values make sense together. Authorization asks whether this caller may perform the action. A single schema cannot prove all four. Client-side validation helps someone correct a form quickly; the server must enforce its own boundary for every client.",
-        "Assume a stock request accepts productId as nonempty text and quantity as a positive whole number. A JSON body with quantity as an object parses successfully but fails its schema. A well-formed request can still fail because the product is inactive or the caller cannot use the account. Do not label every storage exception as invalid client input; an outage remains a server/dependency failure."
+        "Parsing asks whether the bytes form a supported representation. Structural validation asks whether fields have the accepted presence, types and bounds. Semantic validation asks whether values make sense together.",
+        "Authorization asks whether this caller may perform the action. A single schema cannot prove all four.",
+        "Client-side validation helps someone correct a form quickly; the server must enforce its own boundary for every client.",
+        "Assume a stock request accepts productId as nonempty text and quantity as a positive whole number. A JSON body with quantity as an object parses successfully but fails its schema.",
+        "A well-formed request can still fail because the product is inactive or the caller cannot use the account. Do not label every storage exception as invalid client input; an outage remains a server/dependency failure."
       ],
       "sourceIds": [
         "schema",
@@ -61,8 +64,11 @@
       "id": "worked-validation",
       "title": "Walk an input through exact rules",
       "paragraphs": [
-        "Assume this API documents a page size from 1 through 50 and defaults to 20 only when the parameter is absent. These are example choices, not production recommendations. A request with no limit becomes 20. A request with limit=12 becomes integer 12 after the complete raw text matches the allowed integer grammar. limit=12junk is rejected rather than partly parsed as 12. Repeated limit keys are rejected under this chosen contract.",
-        "Now accept an order-edit body with an optional note and quantity. Missing note leaves it unchanged; null clears it. Quantity must be a positive integer, and unknown writable fields are rejected. Return field paths such as items[1].quantity with safe explanations, without echoing secrets or the entire submitted body. Limit collection length and total payload work before evaluating every nested field."
+        "Assume this API documents a page size from 1 through 50 and defaults to 20 only when the parameter is absent. These are example choices, not production recommendations. A request with no limit becomes 20.",
+        "A request with limit=12 becomes integer 12 after the complete raw text matches the allowed integer grammar. limit=12junk is rejected rather than partly parsed as 12.",
+        "Repeated limit keys are rejected under this chosen contract.",
+        "Now accept an order-edit body with an optional note and quantity. Missing note leaves it unchanged; null clears it. Quantity must be a positive integer, and unknown writable fields are rejected.",
+        "Return field paths such as items[1].quantity with safe explanations, without echoing secrets or the entire submitted body. Limit collection length and total payload work before evaluating every nested field."
       ],
       "table": {
         "headers": [
@@ -138,8 +144,12 @@
       "id": "normalization-risks",
       "title": "A transformation can change the request",
       "paragraphs": [
-        "Normalization means converting equivalent representations into an agreed form. It must preserve the meaning your domain expects. Trimming an identifier or lowercasing an entire email address is not automatically safe. Phone numbers need country/context rules; adding a plus sign cannot establish validity. Calendar-day validation also differs from converting an instant between time zones.",
-        "A common failure is accepting a date-like string because the schema contains format, while the chosen validator only records that keyword as an annotation. JSON Schema 2020-12 distinguishes format annotation from the optional assertion vocabulary. Configure and test the actual validator, or apply an explicit application check. A declared default likewise should not be assumed to mutate missing input. Learn the library's behavior instead of inferring runtime transformations from documentation keywords."
+        "Normalization means converting equivalent representations into an agreed form. It must preserve the meaning your domain expects. Trimming an identifier or lowercasing an entire email address is not automatically safe.",
+        "Phone numbers need country/context rules; adding a plus sign cannot establish validity. Calendar-day validation also differs from converting an instant between time zones.",
+        "A common failure is accepting a date-like string because the schema contains format, while the chosen validator only records that keyword as an annotation.",
+        "JSON Schema 2020-12 distinguishes format annotation from the optional assertion vocabulary.",
+        "Configure and test the actual validator, or apply an explicit application check. A declared default likewise should not be assumed to mutate missing input.",
+        "Learn the library's behavior instead of inferring runtime transformations from documentation keywords."
       ],
       "prediction": {
         "question": "The schema says format: date-time. Is invalid timestamp rejection proven?",
@@ -165,8 +175,11 @@
       "id": "invariants-and-errors",
       "title": "Keep rules true after the boundary",
       "paragraphs": [
-        "Cross-field checks catch requests whose individually valid fields conflict, such as an end time before a start time or a required partner field absent when a condition holds. They still cannot guarantee mutable shared facts stay true. Checking that stock exists and writing later can race with another request. The business workflow and persistence boundary must protect the invariant, a rule that must always hold.",
-        "Document which errors map to malformed input, unsupported media, oversized content, invalid semantic content and current-state conflict. A consistent 400-versus-422 policy is an API choice within their meanings. Validation is also not a replacement for parameterized data access, safe output handling or object permission checks. Keep those defenses at their own boundaries and link their deeper lessons."
+        "Cross-field checks catch requests whose individually valid fields conflict, such as an end time before a start time or a required partner field absent when a condition holds.",
+        "They still cannot guarantee mutable shared facts stay true.",
+        "Checking that stock exists and writing later can race with another request. The business workflow and persistence boundary must protect the invariant, a rule that must always hold.",
+        "Document which errors map to malformed input, unsupported media, oversized content, invalid semantic content and current-state conflict. A consistent 400-versus-422 policy is an API choice within their meanings.",
+        "Validation is also not a replacement for parameterized data access, safe output handling or object permission checks. Keep those defenses at their own boundaries and link their deeper lessons."
       ],
       "sourceIds": [
         "schema",
@@ -209,5 +222,5 @@
     "Safe bounded error paths",
     "Business invariant through non-HTTP and concurrent callers"
   ],
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

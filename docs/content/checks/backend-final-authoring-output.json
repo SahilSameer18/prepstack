@@ -1,0 +1,738 @@
+{
+  "scope": "Final sourced supplements and sentence-boundary readability pass; no removal of technical depth.",
+  "supplements": [
+    {
+      "slug": "caching",
+      "section": "http-revalidation",
+      "sourceIds": [
+        "audit-http",
+        "audit-cache"
+      ]
+    },
+    {
+      "slug": "request-lifecycle",
+      "section": "route-decoding",
+      "sourceIds": [
+        "audit-uri",
+        "routing",
+        "http"
+      ]
+    },
+    {
+      "slug": "openapi",
+      "section": "deprecate-without-redefinition",
+      "sourceIds": [
+        "audit-deprecation",
+        "oas"
+      ]
+    },
+    {
+      "slug": "serialization",
+      "section": "runtime-json-mapping",
+      "sourceIds": [
+        "audit-ecmascript",
+        "audit-json-runtime"
+      ]
+    },
+    {
+      "slug": "http-contracts",
+      "section": "http-version-boundaries",
+      "sourceIds": [
+        "audit-http",
+        "audit-http1",
+        "audit-http2",
+        "audit-http3"
+      ]
+    },
+    {
+      "slug": "http-contracts",
+      "section": "header-and-status-reference",
+      "sourceIds": [
+        "http"
+      ]
+    },
+    {
+      "slug": "http-contracts",
+      "section": "negotiation-decisions",
+      "sourceIds": [
+        "http"
+      ]
+    },
+    {
+      "slug": "http-contracts",
+      "section": "cors-decision-trace",
+      "sourceIds": [
+        "fetch"
+      ]
+    },
+    {
+      "slug": "caching",
+      "section": "eviction-policy",
+      "sourceIds": [
+        "eviction"
+      ]
+    },
+    {
+      "slug": "database-reads",
+      "section": "public-projection",
+      "sourceIds": [
+        "constraints-projection",
+        "binding-projection",
+        "joins-projection",
+        "public-properties"
+      ]
+    },
+    {
+      "slug": "database-reads",
+      "section": "schema-values",
+      "sourceIds": [
+        "schema-rules",
+        "schema-number",
+        "schema-text",
+        "schema-time",
+        "schema-clock",
+        "schema-errors",
+        "schema-order"
+      ]
+    },
+    {
+      "slug": "database-reads",
+      "section": "seed-boundary",
+      "sourceIds": [
+        "seed-atomic"
+      ]
+    },
+    {
+      "slug": "search",
+      "section": "provider-search-contracts",
+      "sourceIds": [
+        "elastic-text",
+        "elastic-keyword",
+        "elastic-score",
+        "elastic-boost",
+        "elastic-fuzzy",
+        "elastic-query"
+      ]
+    },
+    {
+      "slug": "search",
+      "section": "bounded-import",
+      "sourceIds": [
+        "elastic-bulk",
+        "elastic-refresh"
+      ]
+    },
+    {
+      "slug": "trust-boundaries",
+      "section": "browser-defense-policy",
+      "sourceIds": [
+        "xss-policy",
+        "csp-policy",
+        "framing-policy"
+      ]
+    },
+    {
+      "slug": "caching",
+      "section": "write-paths",
+      "sourceIds": [
+        "cachepaths"
+      ]
+    },
+    {
+      "slug": "observability",
+      "section": "profile-shape",
+      "sourceIds": [
+        "flame",
+        "traces"
+      ]
+    },
+    {
+      "slug": "safe-shipping",
+      "section": "route-and-scale",
+      "sourceIds": [
+        "nginx",
+        "partition",
+        "replica"
+      ]
+    },
+    {
+      "slug": "concurrency",
+      "section": "runtime-scheduling",
+      "sourceIds": [
+        "goruntime",
+        "goprocs",
+        "virtual"
+      ]
+    },
+    {
+      "slug": "object-storage",
+      "section": "post-policy",
+      "sourceIds": [
+        "postpolicy",
+        "postobject"
+      ]
+    },
+    {
+      "slug": "testing",
+      "section": "doubles-and-signals",
+      "sourceIds": [
+        "googletesting",
+        "sonarcomplexity",
+        "final-test-doubles"
+      ]
+    },
+    {
+      "slug": "safe-shipping",
+      "section": "platform-contract",
+      "sourceIds": [
+        "factors",
+        "portbinding",
+        "admin",
+        "gomodule",
+        "processscale"
+      ]
+    },
+    {
+      "slug": "safe-shipping",
+      "section": "image-identities",
+      "sourceIds": [
+        "cg",
+        "ns",
+        "ocimanifest",
+        "ociconfig",
+        "dockerstorage",
+        "dockerbuild"
+      ]
+    },
+    {
+      "slug": "safe-shipping",
+      "section": "control-loop-and-state",
+      "sourceIds": [
+        "kcomponents",
+        "kresources",
+        "ksecrets",
+        "argopolicy",
+        "tfstate",
+        "tfsensitive"
+      ]
+    },
+    {
+      "slug": "safe-shipping",
+      "section": "delivery-identity",
+      "sourceIds": [
+        "ghworkflow",
+        "oidc",
+        "systemd",
+        "certlife",
+        "postmortem"
+      ]
+    },
+    {
+      "slug": "safe-shipping",
+      "section": "execution-placement",
+      "sourceIds": [
+        "edge-tcp",
+        "edge-fs",
+        "lambda-lifecycle"
+      ]
+    }
+  ],
+  "readability": [
+    {
+      "slug": "authorization",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 8,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 257
+    },
+    {
+      "slug": "backpressure",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 12,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 260
+    },
+    {
+      "slug": "caching",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 20,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 313
+    },
+    {
+      "slug": "concurrency",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 15,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 237
+    },
+    {
+      "slug": "configuration",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 10,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 259
+    },
+    {
+      "slug": "connection-pooling",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 10,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 254
+    },
+    {
+      "slug": "connection-recovery",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 11,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 255
+    },
+    {
+      "slug": "database-reads",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 23,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 260
+    },
+    {
+      "slug": "durable-background-work",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 12,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 237
+    },
+    {
+      "slug": "error-contracts",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 8,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 253
+    },
+    {
+      "slug": "graceful-shutdown",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 10,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 250
+    },
+    {
+      "slug": "http-contracts",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 25,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 492
+    },
+    {
+      "slug": "message-delivery",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 9,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 253
+    },
+    {
+      "slug": "object-storage",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 43,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 258
+    },
+    {
+      "slug": "observability",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 17,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 257
+    },
+    {
+      "slug": "openapi",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 13,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 259
+    },
+    {
+      "slug": "pagination",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 8,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 260
+    },
+    {
+      "slug": "real-time-transports",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 12,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 231
+    },
+    {
+      "slug": "request-context",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 10,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 259
+    },
+    {
+      "slug": "request-lifecycle",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 13,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 259
+    },
+    {
+      "slug": "safe-shipping",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 44,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 257
+    },
+    {
+      "slug": "schema-migrations",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 11,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 256
+    },
+    {
+      "slug": "search",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 25,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 257
+    },
+    {
+      "slug": "serialization",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 14,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 259
+    },
+    {
+      "slug": "service-structure",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 9,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 252
+    },
+    {
+      "slug": "sessions-and-tokens",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 15,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 254
+    },
+    {
+      "slug": "task-scheduling",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 9,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 247
+    },
+    {
+      "slug": "testing",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 14,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 256
+    },
+    {
+      "slug": "timeouts-and-retries",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 12,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 259
+    },
+    {
+      "slug": "transactions",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 10,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 254
+    },
+    {
+      "slug": "trust-boundaries",
+      "previousVersion": "1.0.0",
+      "version": "1.1.0",
+      "paragraphsAddedBySentenceSplit": 15,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 257
+    },
+    {
+      "slug": "validation",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 8,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 258
+    },
+    {
+      "slug": "webhooks",
+      "previousVersion": "1.0.0",
+      "version": "1.0.1",
+      "paragraphsAddedBySentenceSplit": 10,
+      "normalizedWordsUnchanged": true,
+      "maxParagraphCharacters": 252
+    }
+  ],
+  "corrections": [
+    "Corrected audit-B wording: dropping a table removes rows; rebuilding an index does not itself erase table rows.",
+    "Added an actually read original taxonomy source for test doubles rather than attributing all definitions to Google chapter11."
+  ],
+  "officialFinalReads": [
+    {
+      "id": "google-doubles",
+      "url": "https://abseil.io/resources/swe-book/html/ch13.html",
+      "sha256": "d24626b372453297cc9c7c6054c0be02b67835b15c41070f460576b30fc727e4",
+      "textSha256": "08039fa4f9a849acf2666be71f506cab41035ff071e80cc6dc452d482f8d0e4c"
+    },
+    {
+      "id": "embedding-pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "sha256": "ce227d3ff48118b4551f6526281e83f375ead014ed799f8de43b1255f5e0d993",
+      "textSha256": "3c0302c58acec4e19005cd3dc193ae3ae567e3f18f47e13c38325e1329f081d9"
+    },
+    {
+      "id": "embedding-limits",
+      "url": "https://ai.google.dev/gemini-api/docs/embeddings",
+      "sha256": "0fef95d12bb457beceb1f1de0b8b3dafcada5f3fa5ccdfb97c056baf38200bef",
+      "textSha256": "240af14e1edca3856efb8fe9726faa7f2536453f275a7f79115f95f1812b1ab7"
+    },
+    {
+      "id": "test-doubles",
+      "url": "https://martinfowler.com/articles/mocksArentStubs.html",
+      "sha256": "31bc575b3b166146d899fb0e8a7d6932f704e6688e4541db7201140097fef524",
+      "textSha256": "acf20500044f9073bb45ff057946149afec6275688f5182c94efd33043d28205"
+    }
+  ],
+  "additionalNotificationContract": "durable-background-work#notification-contract",
+  "mobileReadability": [
+    {
+      "slug": "authorization",
+      "paragraphsAdded": 4,
+      "maxParagraphCharacters": 220,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "backpressure",
+      "paragraphsAdded": 6,
+      "maxParagraphCharacters": 219,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "caching",
+      "paragraphsAdded": 14,
+      "maxParagraphCharacters": 220,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "concurrency",
+      "paragraphsAdded": 5,
+      "maxParagraphCharacters": 219,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "configuration",
+      "paragraphsAdded": 7,
+      "maxParagraphCharacters": 218,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "connection-pooling",
+      "paragraphsAdded": 6,
+      "maxParagraphCharacters": 218,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "connection-recovery",
+      "paragraphsAdded": 10,
+      "maxParagraphCharacters": 207,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "database-reads",
+      "paragraphsAdded": 10,
+      "maxParagraphCharacters": 220,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "durable-background-work",
+      "paragraphsAdded": 7,
+      "maxParagraphCharacters": 202,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "error-contracts",
+      "paragraphsAdded": 6,
+      "maxParagraphCharacters": 216,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "graceful-shutdown",
+      "paragraphsAdded": 7,
+      "maxParagraphCharacters": 229,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "http-contracts",
+      "paragraphsAdded": 19,
+      "maxParagraphCharacters": 219,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "message-delivery",
+      "paragraphsAdded": 6,
+      "maxParagraphCharacters": 213,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "object-storage",
+      "paragraphsAdded": 20,
+      "maxParagraphCharacters": 220,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "observability",
+      "paragraphsAdded": 6,
+      "maxParagraphCharacters": 217,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "openapi",
+      "paragraphsAdded": 6,
+      "maxParagraphCharacters": 217,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "pagination",
+      "paragraphsAdded": 7,
+      "maxParagraphCharacters": 208,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "real-time-transports",
+      "paragraphsAdded": 4,
+      "maxParagraphCharacters": 214,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "request-context",
+      "paragraphsAdded": 6,
+      "maxParagraphCharacters": 218,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "request-lifecycle",
+      "paragraphsAdded": 6,
+      "maxParagraphCharacters": 219,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "safe-shipping",
+      "paragraphsAdded": 13,
+      "maxParagraphCharacters": 219,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "schema-migrations",
+      "paragraphsAdded": 8,
+      "maxParagraphCharacters": 216,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "search",
+      "paragraphsAdded": 7,
+      "maxParagraphCharacters": 220,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "serialization",
+      "paragraphsAdded": 9,
+      "maxParagraphCharacters": 216,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "service-structure",
+      "paragraphsAdded": 6,
+      "maxParagraphCharacters": 196,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "sessions-and-tokens",
+      "paragraphsAdded": 7,
+      "maxParagraphCharacters": 218,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "task-scheduling",
+      "paragraphsAdded": 5,
+      "maxParagraphCharacters": 208,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "testing",
+      "paragraphsAdded": 9,
+      "maxParagraphCharacters": 217,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "timeouts-and-retries",
+      "paragraphsAdded": 5,
+      "maxParagraphCharacters": 214,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "transactions",
+      "paragraphsAdded": 8,
+      "maxParagraphCharacters": 210,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "trust-boundaries",
+      "paragraphsAdded": 7,
+      "maxParagraphCharacters": 206,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "validation",
+      "paragraphsAdded": 5,
+      "maxParagraphCharacters": 217,
+      "normalizedWordsUnchanged": true
+    },
+    {
+      "slug": "webhooks",
+      "paragraphsAdded": 6,
+      "maxParagraphCharacters": 220,
+      "normalizedWordsUnchanged": true
+    }
+  ],
+  "audience": "0–4 YOE with prior basic HTTP API and database read/write experience; not a first-backend tutorial."
+}

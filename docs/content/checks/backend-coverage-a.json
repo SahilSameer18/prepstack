@@ -1,0 +1,2163 @@
+{
+  "schemaVersion": 1,
+  "audit": "backend-final-audit-a",
+  "scope": "Entries 01–10, 114 source chapters; original implementation snapshot, before supplemental merge",
+  "evidenceLimits": [
+    "Substantive retained source-review rows read; source videos and narrated demos not rerun.",
+    "Actual JSON lesson paragraphs and original idempotency section IDs inspected; this documentation audit does not run product tests.",
+    "Primary technical fresh reads are narrowly scoped in supplemental sources; prior source reviews remain attributed.",
+    "Roadmap announcements/product names remain linked context, not an assertion every announced implementation is taught."
+  ],
+  "counts": {
+    "linked-context": 35,
+    "needs-fix": 24,
+    "promotional": 4,
+    "corrected-context": 22,
+    "taught": 29
+  },
+  "rows": [
+    {
+      "chapter": "01.01",
+      "title": "Roadmap intro",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "00:00",
+        "subtopics": "Roadmap intro: beyond CRUD; reliability, scale, fault tolerance, maintenance, efficiency; prioritization; books/open-source experience; framework blind spots and stack migration. M/E",
+        "review": "Keep a short orientation and coverage index. Ask which business property “reliable” means; do not adopt anecdotal resource counts or completeness claims."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.02",
+      "title": "A high-level understanding",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "02:24",
+        "subtopics": "Browser request through network/firewall to remote AWS server; response and communicating roles. A",
+        "review": "Request-flow home; distinguish name resolution, connection, routing and processing. See D1."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.03",
+      "title": "HTTP protocol",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/http-contracts#headers-and-browsers"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "02:53",
+        "subtopics": "HTTP raw messages, header roles, methods/semantics, CORS/simple/preflight, status, cache/ETag/max-age, versions, negotiation, persistence, compression, TLS/HTTPS. A",
+        "review": "Preserve every branch in HTTP map below, including version history. Do not count naming them as teaching them."
+      },
+      "resolutionSectionIds": [
+        "http-version-boundaries",
+        "header-and-status-reference"
+      ]
+    },
+    {
+      "chapter": "01.04",
+      "title": "Routing",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/request-lifecycle#early-exits"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "04:32",
+        "subtopics": "Routes: path/query parameters; static, dynamic, nested, hierarchical, wildcard/regex; versioning, deprecation, grouping, permission/shared middleware, route security and matching performance. A",
+        "review": "Batch 2 owns detailed audit. Ask how route precedence, decoding and version changes affect existing clients."
+      },
+      "resolutionSectionIds": [
+        "route-decoding"
+      ]
+    },
+    {
+      "chapter": "01.05",
+      "title": "Serialisation and deserialisation",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/serialization#wire-meaning"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "05:04",
+        "subtopics": "Serialization directions/interoperability; JSON/XML/Protobuf; text/binary trade-off; language mappings; JSON primitives, collections/nesting; missing/extra/null fields; dates/timezones; custom serialization; conversion/schema/error/security/size/compression. A/E",
+        "review": "Retain data-fidelity and compatibility questions. Prior review corrects parser-versus-schema order and universal binary-speed claims."
+      },
+      "resolutionSectionIds": [
+        "runtime-json-mapping"
+      ]
+    },
+    {
+      "chapter": "01.06",
+      "title": "Authentication and authorisation",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/authorization#identity-and-authority",
+        "/backend/lessons/sessions-and-tokens#credential-lifecycle"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "07:16",
+        "subtopics": "Authentication/authorization: stateful/stateless; Basic/bearer; sessions/JWT/cookies; OAuth/OIDC; API keys/MFA; password storage terms; authorization models; cookie/CSRF/XSS/transport defenses; audits/login failures/privilege events; safe errors/rate limit/lockout; timing side-channel mention. A",
+        "review": "Batch 2/security own specifics. Preserve defensive implementation using established standards/libraries; no attack or cryptanalytic research. Ask identity versus resource permission versus field permission."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.07",
+      "title": "Validation and transformation",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/validation#boundary-rules"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "08:48",
+        "subtopics": "Syntactic, semantic/type validation; client/server distinction; early exits and consistent UX; casts, dates/timestamps; normalization/email/phone; sanitization; relationships, conditional and chained validation; aggregated/safe errors; failed transformations and performance. A/E",
+        "review": "Batch 2. Prior review preserves meaningful input and corrects SQL injection defense. Ask what happens to unknown fields, duplicates, huge input and cross-field invariants."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.08",
+      "title": "Middlewares",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/request-context#middleware-boundaries"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "12:08",
+        "subtopics": "Middleware lifecycle/chaining/order/early exits; security/CORS/CSRF/rate-limit/auth; request/structured logs; errors/compression; JSON/form/file parsers; lightweight processing and order effects. A",
+        "review": "Keep all roles without requiring a universal chain. Ask which work happens before limits, auth and error boundary, including preflight."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.09",
+      "title": "Request context",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/request-context#scoped-values"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "14:05",
+        "subtopics": "Request-scoped context/lifecycle; method/URL/headers/query/body; identity/session; request/trace IDs; cached permission data; auth/rate-limit/logging/tracing; timeout/deadline/cancellation; cleanup, overhead and hidden coupling. A/E",
+        "review": "Add concurrent-request isolation and trusted origin of identity; cancellation does not by itself prove rollback. D2/D6."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.10",
+      "title": "Handlers, controllers and services",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/service-structure#decisions-not-folders"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "15:32",
+        "subtopics": "Handlers/controllers/services; MVC responsibilities; middleware reuse; centralized errors and consistent success/failure responses. A",
+        "review": "Preserve framework-specific semantics for later verification; map one existing path and its error owner."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.11",
+      "title": "CRUD deepdive",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/http-contracts#order-contract",
+        "/backend/lessons/pagination#bounded-collection"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "15:47",
+        "subtopics": "CRUD/method/status mapping; list/single reads; update/delete; pagination/search/sort/filter; limits, redaction, validation, errors, auth. A",
+        "review": "Ask what a stable page means while data changes; response projection must not expose private fields."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.12",
+      "title": "RESTful architecture and best practices",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/http-contracts#resource-representation",
+        "/backend/lessons/openapi#describe-boundary",
+        "/backend/lessons/idempotency#meaning"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "16:36",
+        "subtopics": "REST resources/HTTP semantics; filtering/pagination; URI/header/query/media-type versions; OpenAPI; content negotiation, exception handling, ETags and large payloads. A",
+        "review": "Separate REST architectural ideas from a CRUD naming checklist. Ask compatibility and conditional writes."
+      },
+      "resolutionSectionIds": [
+        "negotiation-decisions"
+      ]
+    },
+    {
+      "chapter": "01.13",
+      "title": "Databases",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/database-reads#index-fit",
+        "/backend/lessons/transactions#invariant"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "17:08",
+        "subtopics": "Relational/nonrelational selection; ACID/CAP; queries/joins; schema/indexes/plans/cache/pools; constraints/validation/transactions/concurrency; ORM trade-offs and migrations. A",
+        "review": "Database batch; do not repeat CAP or engine guarantees without that review. Preserve atomic-invariant and old/new compatibility questions."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.14",
+      "title": "Business logic layer (BLL)",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/service-structure#decisions-not-folders",
+        "/backend/lessons/service-structure#atomic-workflow"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "17:48",
+        "subtopics": "Presentation/business/data-access roles; core rules; separation/single responsibility/open–closed/dependency inversion; services/domain models/entities; business validation; error propagation. A/E",
+        "review": "Preserve business correctness before layer names; ask where one transaction and authorization decision begin/end."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.15",
+      "title": "Caching",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/caching#normal-flow",
+        "/backend/lessons/caching#failure-privacy"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "18:58",
+        "subtopics": "Cache versus persistence; memory/browser/database; client/server; cache-aside/read/write-through/write-behind; LRU/LFU/TTL/FIFO; manual/time/event invalidation; local/distributed/hierarchical; static/API/query-result caching; hit/miss. A",
+        "review": "Cache batch owns engine detail. Distinguish HTTP, query-data and service caches; ask stale data, invalidation races and safe fallback."
+      },
+      "resolutionSectionIds": [
+        "http-revalidation"
+      ]
+    },
+    {
+      "chapter": "01.16",
+      "title": "Transactional emails",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/durable-background-work#local-and-remote-effects"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "20:04",
+        "subtopics": "Transactional email use cases; subject, preheader, header/body, main content, CTA, footer; personalization/dynamic values. A",
+        "review": "Retain as notification workflow, not a vanished heading. Ask safe template data, recipient permission, delivery versus acceptance and duplicate sends."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.17",
+      "title": "Task queuing and scheduling",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/task-scheduling#two-responsibilities",
+        "/backend/lessons/durable-background-work#local-and-remote-effects",
+        "/backend/lessons/idempotency#remote",
+        "/backend/lessons/idempotency#recovery"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "20:21",
+        "subtopics": "Jobs: email/images/third parties/payments/webhooks/heavy work; delete-data example; scheduling backups/reminders/sync/cleanup; producer/broker/consumer/backend; dependency chains/parent-child/groups/concurrency; retries, priority and limits. A/E",
+        "review": "Preserve scheduling as distinct from queuing. Ask durable acceptance, status, replay, partial deletion, duplicate effects and failure ownership."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.18",
+      "title": "Elasticsearch",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/search#rank",
+        "/backend/lessons/search#derived-state"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "21:39",
+        "subtopics": "Elasticsearch: inverted index, term statistics, segments/shards; typeahead/log/profile/post search; index lifecycle, relevance, text/keyword/analyzers/boosting/pagination; filters/aggregations/fuzzy search; Kibana; mapping/shard/batch/wildcard advice. A",
+        "review": "Search candidate/batch. These engine details are announced, not verified in this upgrade. Ask freshness, access filtering and simpler database search."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.19",
+      "title": "Error handling",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/error-contracts#classify-failure",
+        "/backend/lessons/timeouts-and-retries#owner"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "22:35",
+        "subtopics": "Syntax/runtime/logical errors; fail-fast/fail-safe/degrade/prevent; catching, propagation, custom types, stack traces, global handler; useful user messages; logs/monitoring, Sentry/ELK and alerts. A",
+        "review": "Preserve taxonomy but avoid “catch early” as universal advice. Ask recoverability, safe public errors and causal evidence."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.20",
+      "title": "Config management",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/configuration#effective-settings",
+        "/backend/lessons/configuration#secret-boundary"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "23:20",
+        "subtopics": "Environment-dependent config; secrets/certificates; feature changes; static/dynamic/sensitive categories; env/JSON/YAML versus command flags/static files. A",
+        "review": "Later config/security batch. Ask startup validation, precedence, secret redaction and safe feature rollback."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.21",
+      "title": "Logging, monitoring and observability",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/observability#logs-metrics-traces",
+        "/backend/lessons/observability#diagnose-and-recover"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "24:09",
+        "subtopics": "Logs/traces/monitoring/observability; system/application/access/security logs and levels; structured logs; centralization/rotation/retention/context/privacy; infrastructure/APM/uptime; Prometheus/Grafana; thresholds/actionable alerts/fatigue; logs/metrics/traces, security/compliance mention. A",
+        "review": "Do not mistake product names or three signals for complete observability. Ask what evidence separates competing causes and limits sensitive/high-volume data."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.22",
+      "title": "Graceful shutdown",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#drain-worked"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "25:14",
+        "subtopics": "Shutdown on restart/scaling/jobs; signals; stop acceptance, drain work, close DB/files, terminate. A",
+        "review": "Caption signal names uncertain. Ask bounded drain, readiness, interrupted jobs and forced termination; check actual stack later."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.23",
+      "title": "Security",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/trust-boundaries#interpreters",
+        "/backend/lessons/trust-boundaries#browser-and-network"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "25:56",
+        "subtopics": "Injection/NoSQL/XSS/CSRF/broken auth/unsafe deserialization; least privilege, defense in depth, secure defaults, duty separation, design; validation/limits/CSP/CORS/SameSite and security events. A",
+        "review": "Security batch. Preserve distinctions among browser policy, permissions and trusted input. No exploit/cryptanalysis lab."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.24",
+      "title": "Scaling and performance",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/backpressure#three-bounds",
+        "/backend/lessons/observability#diagnose-and-recover",
+        "/backend/lessons/safe-shipping#mixed-versions"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "26:28",
+        "subtopics": "Latency/resources/bottlenecks; N+1/joins/lazy loading/indexes; batch processing; resource cleanup/leaks; payload/compression; tests/profiling; clarity before optimization; modular change, graceful degradation and offloading. A",
+        "review": "Preserve measurement-first task; prior review rejects indexes/lazy loading as automatic cures. Ask tail latency, resource ceiling and queue growth."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.25",
+      "title": "Concurrency and parallelism",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/concurrency#waiting-running"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "27:39",
+        "subtopics": "Concurrency versus parallelism; I/O versus CPU examples. A",
+        "review": "Ask interleaving and shared-state invariants before adding threads/workers. No runtime behavior verified here."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.26",
+      "title": "Object storage and large files",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/object-storage#bounded-upload"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "27:47",
+        "subtopics": "Object storage/S3, large files, chunking/streaming and multipart uploads. A",
+        "review": "Storage candidate/batch. Distinguish form-data parts from storage multipart upload and resumability contracts."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.27",
+      "title": "Real-time backend systems",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/real-time-transports#compare-honestly"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "28:03",
+        "subtopics": "Real time: WebSockets, server-sent events and publish/subscribe. A",
+        "review": "Preserve reconnect/replay/slow-client questions; protocol and broker guarantees require later review."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.28",
+      "title": "Testing and code quality",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/testing#scope-and-size"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "28:12",
+        "subtopics": "Unit/integration/end-to-end/functional/regression/performance/load/stress/UAT/security tests; TDD/CI; lint/format; coverage/cyclomatic complexity/maintainability metrics. A",
+        "review": "Tests must expose the relevant failure; metrics are signals. Include negative, race, compatibility and resource cases rather than only happy-path assertions."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.29",
+      "title": "12 factor app",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/configuration#effective-settings",
+        "/backend/lessons/safe-shipping#choose-hosting"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "28:53",
+        "subtopics": "Twelve-Factor principles named; no factors explained in this chapter. A",
+        "review": "Preserve explicit later review item; do not invent coverage or count the announcement as a completed lesson."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.30",
+      "title": "OpenAPI standards",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/openapi#describe-boundary"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "29:02",
+        "subtopics": "OpenAPI purpose/standards/docs/automation; Swagger-to-OpenAPI history; versions 3.0/3.1; metadata/paths/parameters/request/response/schema/components/security; Swagger UI, captioned tool names/Postman; reuse and API-first design. A",
+        "review": "Retain history and tooling in optional context; verify tool names and current spec version later. Contract is not proof runtime matches it."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.31",
+      "title": "Webhooks",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/webhooks#server-calls-server"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "30:04",
+        "subtopics": "Webhooks versus polling; callback URL/event/payload/method/response; HTTPS/signature verification/quick response/retries/logs/testing tunnel; payment/GitHub/Slack/Discord/Twilio examples, some caption uncertainty. A",
+        "review": "Preserve authenticity, replay/deduplication and durable receipt questions using established provider libraries. No vendor integration verified here."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "01.32",
+      "title": "DevOps for backend engineers",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/safe-shipping#choose-hosting",
+        "/backend/lessons/safe-shipping#mixed-versions"
+      ],
+      "rationale": "This roadmap chapter announces a broad subject. The linked homes carry its technical core; its full enumerated product/pattern survey is retained in the subtopic record as orientation, not falsely counted as detailed teaching.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "30:46",
+        "subtopics": "CI/delivery/deployment; IaC/config/version control; Docker/Kubernetes/pipelines; horizontal/vertical scale; rolling and captioned “red green” deployment. A",
+        "review": "Keep delivery history/tool awareness without making orchestration mandatory. Ask smoke test, compatible rollback and data recovery; do not silently repair caption."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "02.01",
+      "title": "Course overview and philosophy",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs",
+        "/backend/lessons/testing#scope-and-size"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "00:00",
+        "subtopics": "Course story/philosophy, component/machine collaboration, concepts hidden by languages/runtimes/frameworks/libraries, language-independent patterns before implementation. M/E",
+        "review": "Retain a concise learning contract: trace, explain, predict, check and transfer; concept diagrams do not replace executable evidence."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "02.02",
+      "title": "Implementation deep dive",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/service-structure#decisions-not-folders"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "01:41",
+        "subtopics": "Planned separate Node.js/Go implementation playlists; database drivers/migrations; postgres.js and pgx named. A",
+        "review": "Preserve tool/context names as announced intentions; not inspected implementation or an approved reference stack. Ask how library/runtime semantics change the same contract."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "02.03",
+      "title": "Production projects and goals",
+      "disposition": "promotional",
+      "targets": [
+        "/backend/lessons/safe-shipping#choose-hosting",
+        "/backend/lessons/testing#scope-and-size"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "02:53",
+        "subtopics": "Future end-to-end projects, following along, scale from zero to a million and long-term maintenance aspirations. A/M",
+        "review": "Keep integration and maintenance goals, remove any guarantee from completion to engineering title or capacity. Require stated workload and measured verification later."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "03.01",
+      "title": "What is a backend?",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs",
+        "/backend/lessons/real-time-transports#compare-honestly"
+      ],
+      "rationale": "The concrete cloud/frontend demonstration is contextual, not re-executed. Canonical teaching separates server authority, browser execution, DNS/connection and independent asset requests. Named EC2/NGINX/PM2/Next tools, captioned ports and hydration details remain source context; they do not establish a deployment procedure.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "00:00",
+        "subtopics": "Listener/port; HTTP, WebSocket, gRPC; server role; static files/HTML/JS/images and JSON; sending and receiving data. E",
+        "review": "Broaden public-machine simplification to server-side software, private services and workers; do not infer the captioned “0” port."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "03.02",
+      "title": "How backends work?",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs",
+        "/backend/lessons/safe-shipping#choose-hosting"
+      ],
+      "rationale": "The concrete cloud/frontend demonstration is contextual, not re-executed. Canonical teaching separates server authority, browser execution, DNS/connection and independent asset requests. Named EC2/NGINX/PM2/Next tools, captioned ports and hydration details remain source context; they do not establish a deployment procedure.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "00:57",
+        "subtopics": "AWS users-response demo; DevTools/cache disable; domain/subdomain; DNS A/CNAME; EC2 public IP; security groups/SSH/80/443; NGINX/Certbot TLS redirect versus local proxy; PM2 processes; Node/local curl; inconsistent captioned ports and local/deployed perspective. D/E",
+        "review": "Retain concrete tool observations and D1; correct DNS and redirect/proxy confusion using existing review. Ask which boundary failed before changing configuration."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "03.03",
+      "title": "Why do we need backends?",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/request-lifecycle#order-walkthrough",
+        "/backend/lessons/authorization#identity-and-authority",
+        "/backend/lessons/durable-background-work#local-and-remote-effects"
+      ],
+      "rationale": "The concrete cloud/frontend demonstration is contextual, not re-executed. Canonical teaching separates server authority, browser execution, DNS/connection and independent asset requests. Named EC2/NGINX/PM2/Next tools, captioned ports and hydration details remain source context; they do not establish a deployment procedure.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "07:31",
+        "subtopics": "Like → saved shared state → recipient notification; personal feeds; fetching/receiving/persisting data; why not do it all in client. E",
+        "review": "One logical authority need not be one physical computer. Ask duplicate likes, recipient ownership and notification delay/failure."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "03.04",
+      "title": "How frontends work?",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs"
+      ],
+      "rationale": "The concrete cloud/frontend demonstration is contextual, not re-executed. Canonical teaching separates server authority, browser execution, DNS/connection and independent asset requests. Named EC2/NGINX/PM2/Next tools, captioned ports and hydration details remain source context; they do not establish a deployment procedure.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "10:22",
+        "subtopics": "Next.js frontend on same EC2; network tab HTML/assets; DNS/IP/security groups/NGINX/localhost 3000; HTML/JS/CSS/images/fonts; rendering, event listeners and hydration. D/E",
+        "review": "Keep frontend server versus browser runtime distinction and assets as separate requests; prior review corrects the strict sequential-loading story."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "03.05",
+      "title": "Why can't we write backend logic in frontends?",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/authorization#identity-and-authority",
+        "/backend/lessons/trust-boundaries#interpreters"
+      ],
+      "rationale": "The concrete cloud/frontend demonstration is contextual, not re-executed. Canonical teaching separates server authority, browser execution, DNS/connection and independent asset requests. Named EC2/NGINX/PM2/Next tools, captioned ports and hydration details remain source context; they do not establish a deployment procedure.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "12:42",
+        "subtopics": "Downloaded client code runs on user device; server sends results; sandbox/DOM/storage/cookies/APIs/CORS and file access; native DB drivers/pools; binary/persistent-connection limitations asserted; variable device resources versus adjustable server capacity. E",
+        "review": "Keep trust as main reason for authoritative service decisions; correct browser capability and CORS absolutes. Include managed client SDK rules exception already sourced. Ask pooled resource limits, instance count and private credentials."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "04.01",
+      "title": "Common backend challenges",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/service-structure#decisions-not-folders",
+        "/backend/lessons/testing#scope-and-size"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "00:00",
+        "subtopics": "Unfamiliar-service bug fix/new API; navigate without regressions; TypeScript/Go to Rust/Python; FastAPI/Pydantic/Axum/SQLAlchemy/Diesel references with caption uncertainty. M/E",
+        "review": "Retain unfamiliar-codebase task; verify actual API names/docs when chosen. Do not infer library behavior from this list."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "04.02",
+      "title": "Understanding first principles",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/service-structure#decisions-not-folders",
+        "/backend/lessons/observability#diagnose-and-recover"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "01:14",
+        "subtopics": "Decompose system into logic/routing/database; identify unnecessary complexity; senior pattern recognition; deliberate practice and fixed improvement timeline claim. M/E",
+        "review": "Keep map-and-hypothesis method; complexity judgment needs context and evidence; no timeline promise."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "04.03",
+      "title": "Onboarding and new projects",
+      "disposition": "promotional",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs",
+        "/backend/lessons/testing#scope-and-size"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "02:28",
+        "subtopics": "Onboarding via HTTP/database/middleware patterns; syntax secondary; routes/connections/cache/errors/logs; “10x” project speed/production quality claims. M",
+        "review": "Retain transferable questions; official language/library docs remain necessary. No speed or readiness evidence."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "04.04",
+      "title": "Overcoming language fatigue",
+      "disposition": "promotional",
+      "targets": [
+        "/backend/lessons/service-structure#decisions-not-folders"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "03:50",
+        "subtopics": "Language fatigue, knowing syntax without system application; Node-to-Rust transition; long tutorial/resource scarcity example. M/E",
+        "review": "Preserve learner problem and staged practice; do not treat perceived resource scarcity as a dated market fact."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "04.05",
+      "title": "Applying concepts in practice",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/service-structure#decisions-not-folders",
+        "/backend/lessons/testing#scope-and-size"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "05:19",
+        "subtopics": "Port layer by layer: routing/middleware/data/logs/errors/async; community layout; validation, repositories/handlers/auth/REST; search for language-specific patterns; “2–3 days” claim. M/E",
+        "review": "Retain implementation transfer task with semantics and verification gates; remove unsupported elapsed-time guarantee."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "04.06",
+      "title": "Choosing the right tools",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/safe-shipping#choose-hosting",
+        "/backend/lessons/backpressure#three-bounds"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "06:55",
+        "subtopics": "Tool choice beyond identity labels; concurrency/latency/persistence/request/security/scale requirements; Redis/Postgres/MongoDB/Kafka examples. M/E",
+        "review": "Require workload, guarantees, operational cost and simpler alternatives. Product labels do not determine the answer."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "04.07",
+      "title": "Career impact and next steps",
+      "disposition": "promotional",
+      "targets": [
+        "/backend/lessons/testing#scope-and-size"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "07:57",
+        "subtopics": "Employability/adaptability/critical thinking; deliberate practice; routing/database/auth compass; stack-independent growth claims. M",
+        "review": "Keep as motivation and useful habits, not labor-market research or guaranteed outcomes."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "04.08",
+      "title": "Introduction to principles",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "09:46",
+        "subtopics": "“Principles” means foundational components/mental map rather than commandments; transition into series. E/M",
+        "review": "Preserve orientation in compact form; return to the map as evidence grows instead of adding another mandatory intro lesson."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "05.01",
+      "title": "Intro",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs"
+      ],
+      "rationale": "Retain the learning/transfer motivation and named tools as attributed context. Speed, market, capacity, completeness and career promises are unsupported and are not learner facts. Linked sections provide a concrete engineering question rather than endorsing the promise.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "00:00",
+        "subtopics": "Scope/majority-of-codebases claim and prioritization. M",
+        "review": "Retain HTTP focus; “90%” lacks evidence."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "05.02",
+      "title": "HTTP intro",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs",
+        "/backend/lessons/sessions-and-tokens#credential-lifecycle"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "00:15",
+        "subtopics": "HTTP alongside other protocols; stateless/self-contained requests and auth tokens/sessions/carts; client/server initiator/respondent; HTTPS relationship; reliable transport/TCP/UDP; OSI/application-layer boundary, handshake and TLS pointers. E",
+        "review": "Preserve application state, deployment state and protocol-state distinctions; HTTP/3 correction remains. D3."
+      },
+      "resolutionSectionIds": [
+        "http-version-boundaries"
+      ]
+    },
+    {
+      "chapter": "05.03",
+      "title": "Evolution of HTTP",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/http-contracts#headers-and-browsers"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "05:52",
+        "subtopics": "Evolution: HTTP/1.0 connections; 1.1 persistence/chunked/cache; 2 multiplexing/binary frames/header compression/server push; 3 QUIC/UDP/latency/loss/head-of-line discussion. E",
+        "review": "History is retained, not discarded during consolidation. Avoid universal faster/no-blocking claims; negotiated/deployed behavior requires measurement. D3."
+      },
+      "resolutionSectionIds": [
+        "http-version-boundaries"
+      ]
+    },
+    {
+      "chapter": "05.04",
+      "title": "HTTP messages",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs",
+        "/backend/lessons/serialization#wire-meaning",
+        "/backend/lessons/http-contracts#order-contract"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "07:29",
+        "subtopics": "Request versus response; method/target/version/Host, headers/blank line/body; response status/reason/headers/body; 1.1 popularity claim. E",
+        "review": "Label shown layout HTTP/1.1, not a universal wire format. Correct Host and unsupported usage claim. Distinguish semantic view from actual bytes."
+      },
+      "resolutionSectionIds": [
+        "http-version-boundaries"
+      ]
+    },
+    {
+      "chapter": "05.05",
+      "title": "Why do we need HTTP headers",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/http-contracts#headers-and-browsers"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "09:16",
+        "subtopics": "Header purpose and envelope/parcel metadata analogy; why separate URL/body; intermediaries and extensibility. E",
+        "review": "Keep analogy with limits: headers are untrusted input, not unquestionable commands. Ask field limits and proxy ownership."
+      },
+      "resolutionSectionIds": [
+        "header-and-status-reference"
+      ]
+    },
+    {
+      "chapter": "05.06",
+      "title": "Types of HTTP headers",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/http-contracts#headers-and-browsers",
+        "/backend/lessons/sessions-and-tokens#cookie-session"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "11:28",
+        "subtopics": "Request/general/representation/security teaching groups; User-Agent/auth/Accept/Date/Cache-Control/Connection; Content-Type/Length/Encoding/ETag; HSTS/CSP/frame/nosniff/cookies; extensions/custom fields; media/language/encoding preferences and response controls. E",
+        "review": "Preserve all roles while explaining groups can overlap. Prior review separates Secure/HttpOnly; add repeat-field and hop/version rules in later authoring."
+      },
+      "resolutionSectionIds": [
+        "header-and-status-reference"
+      ]
+    },
+    {
+      "chapter": "05.07",
+      "title": "HTTP methods",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/http-contracts#order-contract"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "16:25",
+        "subtopics": "Method intent: GET/POST/PATCH/PUT/DELETE; bodies and partial/full replacement; recommendation to prefer PATCH. E",
+        "review": "Keep semantics; POST broader than create and PATCH choice depends on contract. Add HEAD, documented OPTIONS and conditional updates as authored extensions."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "05.08",
+      "title": "Idempotent vs non-idempotent",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/http-contracts#repeats-and-versions",
+        "/backend/lessons/idempotency#meaning"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "18:07",
+        "subtopics": "Idempotent effects with GET/PUT/DELETE and duplicate-note POST. E",
+        "review": "Correct same response/result simplification; distinguish safe, idempotent and retryable. Ask lost response after durable effect. D6."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "05.09",
+      "title": "OPTIONS method and CORS workflow",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/http-contracts#headers-and-browsers",
+        "/backend/lessons/trust-boundaries#browser-and-network"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "20:08",
+        "subtopics": "OPTIONS/CORS/same-origin; simple and preflight flows; Origin/Host; safelisted methods/headers/media types; requested method/headers; allow-origin/methods/headers/max-age; actual request. E",
+        "review": "Preserve negative path and credentials; prior review corrects Accept vs Content-Type, wildcard and blanket preflight-cache claim. D4."
+      },
+      "resolutionSectionIds": [
+        "cors-decision-trace"
+      ]
+    },
+    {
+      "chapter": "05.10",
+      "title": "CORS demo with burp suite",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/trust-boundaries#browser-and-network"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "29:49",
+        "subtopics": "No-code-demo rationale; Burp Suite as HTTP inspection proxy; frontend/API on different localhost ports; simple response present/missing allow-origin; preflight then PUT/auth/JSON; max-age zero for repeat observation. D/E",
+        "review": "Retain tool/inspection literacy; no tool installation required. Browser and interception views answer different questions; narrator’s hidden server changes remain unverified."
+      },
+      "resolutionSectionIds": [
+        "cors-decision-trace"
+      ]
+    },
+    {
+      "chapter": "05.11",
+      "title": "Response status codes",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/http-contracts#order-contract",
+        "/backend/lessons/error-contracts#classify-failure"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "38:53",
+        "subtopics": "Why status families/standard handling; 100/101; 200/201/204; 301/302/304; 400/401/403/404/405/409/429; 500/501/502/503/504; folder uniqueness/rate limit/proxy examples. E",
+        "review": "Preserve every code/family and historical motivation without unsupported historical assertion. Add 202/206/307/308/412/413/415/422 only when needed; distinguish failures before HTTP from response errors."
+      },
+      "resolutionSectionIds": [
+        "header-and-status-reference"
+      ]
+    },
+    {
+      "chapter": "05.12",
+      "title": "Response status codes demo",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/error-contracts#classify-failure"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "52:21",
+        "subtopics": "Mock status demo; preflight entries then actual responses; created, bad input, unauthorized, forbidden, missing, conflict, internal and unavailable; safe internal error. D",
+        "review": "Preserve demo separately from theory. Caption “401 bad request” uncertain; teach 400. Ask public response plus internal evidence and retriable action."
+      },
+      "resolutionSectionIds": [
+        "header-and-status-reference"
+      ]
+    },
+    {
+      "chapter": "05.13",
+      "title": "HTTP caching",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/caching#failure-privacy"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "55:22",
+        "subtopics": "Cache benefit; initial response with max-age/ETag/Last-Modified; conditional fetch/304; mutate resource/new validator/200 then304; manual validator risk; React Query opinion. D/E",
+        "review": "Preserve cache layers and all four transcript phases; correct freshness/deletion, opaque tags and validator precedence. Add private/shared/variant/conditional-write depth. D5/D7."
+      },
+      "resolutionSectionIds": [
+        "http-revalidation"
+      ]
+    },
+    {
+      "chapter": "05.14",
+      "title": "HTTP content negotiation",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/http-contracts#headers-and-browsers"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "1:02:32",
+        "subtopics": "Media/language/encoding negotiation; Accept/Accept-Language/Accept-Encoding; JSON/XML and English/Spanish demo, response Content-Type and fallback discussion. D/E",
+        "review": "Preserve representation versus resource distinction; ask unsupported preferences, quality weights, Vary and cache correctness. No universal automatic fallback promise."
+      },
+      "resolutionSectionIds": [
+        "negotiation-decisions"
+      ]
+    },
+    {
+      "chapter": "05.15",
+      "title": "HTTP compression",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/http-contracts#headers-and-browsers",
+        "/backend/lessons/backpressure#three-bounds"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "1:06:54",
+        "subtopics": "Compression rationale; gzip/deflate/other encodings; large JSON response, disabling compression, narrated 3.8 MB versus26 MB for11,000 entries; browser decoding. D/E",
+        "review": "These are unexecuted narrated observations, not our benchmark. Ask CPU, size thresholds, compressed versus decoded size and resource limits; measure same payload later."
+      },
+      "resolutionSectionIds": [
+        "http-version-boundaries"
+      ]
+    },
+    {
+      "chapter": "05.16",
+      "title": "Persistend connections and keep-alive",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/request-lifecycle#lifetime-and-evidence"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "1:08:55",
+        "subtopics": "HTTP/1.0 costs; 1.1 default persistent reuse; Keep-Alive parameters/timeouts/max; Connection:close. E",
+        "review": "Correct enable-by-header claim; retain connection lifetime versus session state distinction and bounded pool/idle closure diagnosis."
+      },
+      "resolutionSectionIds": [
+        "http-version-boundaries"
+      ]
+    },
+    {
+      "chapter": "05.17",
+      "title": "Multipart data and chunked transfer",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/object-storage#bounded-upload",
+        "/backend/lessons/real-time-transports#compare-honestly"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "1:11:05",
+        "subtopics": "Large upload/download; picture upload/form-data boundary/Content-Length; purported file splitting; streamed text demo, GET/event-stream/keep-alive, event appending and completion. D/E",
+        "review": "Correct form parts versus resumable chunks, events versus framing, one response versus repeated requests; preserve both directions and slow/aborted transfer concerns. D8."
+      },
+      "resolutionSectionIds": [
+        "http-version-boundaries"
+      ]
+    },
+    {
+      "chapter": "05.18",
+      "title": "SSL, TLS and HTTPS",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#credential-lifecycle"
+      ],
+      "rationale": "Retain SSL as historical terminology and HTTPS as protected transport with server identity under its certificate/trust configuration. Current credential lessons require protected transport; they do not teach TLS implementation or validate an uncertain captioned TLS version. Networking remains prerequisite context; no full TLS operation or demo is claimed taught.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch1-depth.md",
+      "substantiveCoverage": {
+        "range": "1:15:21",
+        "subtopics": "SSL history/replacement by TLS; encryption/integrity/server certificates and HTTPS; incomplete TLS version caption; recap/debugging/completeness claims. E/M",
+        "review": "Retain history, identity and transport boundary; do not invent missing version or claim this covers every operational HTTPS concern. Configuration validation remains future defensive work."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "06.01",
+      "title": "Introduction to Routing",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "0:00–1:55",
+        "subtopics": "Method as requested action; path/resource; method plus path to handler; server-side work and response.",
+        "review": "Keep model; distinguish URL, path, route pattern and endpoint."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "06.02",
+      "title": "Demonstrating Static Routes",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs",
+        "/backend/lessons/http-contracts#order-contract"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "2:02–4:25",
+        "subtopics": "Request/response inspection; GET and POST `/api/books`; same path, different methods; handler selection; placeholder data.",
+        "review": "Keep demonstration; matching implementation/order is not a universal concatenated-key algorithm."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "06.03",
+      "title": "Understanding Dynamic Routes",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/request-lifecycle#early-exits"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "4:35–8:11",
+        "subtopics": "Static patterns; dynamic user ID; pattern placeholder and extraction; path values represented as text; `/api/users/123`; language comparisons.",
+        "review": "Correct universal `:id` syntax and fixed-path/fixed-response confusion."
+      },
+      "resolutionSectionIds": [
+        "route-decoding"
+      ]
+    },
+    {
+      "chapter": "06.04",
+      "title": "Query Parameters",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs",
+        "/backend/lessons/pagination#bounded-collection"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "8:19–12:39",
+        "subtopics": "Path versus query parameters; `?query=...`; key/value inputs; GET input; choosing identifiers versus search filters; readability and API semantics.",
+        "review": "Qualify GET-body claim, query parsing and REST claims; query parameters are not GET-only."
+      },
+      "resolutionSectionIds": [
+        "route-decoding"
+      ]
+    },
+    {
+      "chapter": "06.05",
+      "title": "Nested Routing",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/pagination#offset-worked"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "12:46–15:05 (labelled Nested Routing)",
+        "subtopics": "Pagination example: books, default limit, page, total, total pages; subsequent page requests; filter and sort parameters.",
+        "review": "Retain all pagination material; discuss bounds, stable ordering, cost and cursor alternatives later."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "06.06",
+      "title": "Versioning and Deprecation",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/request-lifecycle#early-exits",
+        "/backend/lessons/authorization#identity-and-authority"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "15:12–18:50 (labelled Versioning)",
+        "subtopics": "Nested users/posts/post-ID; meaning of each level; different handlers at each declared path; relationship expression.",
+        "review": "Nested appearance is not proof of ownership/permission or existence of all parent endpoints."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "06.07",
+      "title": "Catch-All Route",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/openapi#evolve-compatible"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "18:59–22:16 (labelled Catch-All)",
+        "subtopics": "`/v1/products` and `/v2/products`; `name` versus `title`; breaking response changes; new clients; migration notice/window; retirement.",
+        "review": "Correct reusing/renaming version numbers; distinguish compatibility, deprecation and shutdown."
+      },
+      "resolutionSectionIds": [
+        "deprecate-without-redefinition"
+      ]
+    },
+    {
+      "chapter": "06.08",
+      "title": "Conclusion",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/request-lifecycle#early-exits"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "22:26–24:01 (labelled Conclusion)",
+        "subtopics": "Unknown v3 path; final fallback handler; readable not-found response; summary of static/dynamic/query/nested/versioned routes.",
+        "review": "Correct default-null and universal-wildcard claims; distinguish 404/405 and framework behavior."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "07.01",
+      "title": "Client server communication",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/serialization#wire-meaning",
+        "/backend/lessons/serialization#worked-order"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "0:00–4:10",
+        "subtopics": "Browser/client and local/cloud server; HTTP, gRPC and WebSocket choices; JavaScript object to Rust struct; request body/response; incompatible native representations.",
+        "review": "Keep cross-language problem; correct compiled/interpreted simplification."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "07.02",
+      "title": "Data transmission basics",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/serialization#wire-meaning"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "4:17–8:30",
+        "subtopics": "OSI overview as prerequisite; application versus physical view; agree a common wire format; both directions of conversion.",
+        "review": "Link Networking details; retain bytes/encoding/boundaries as an application concern."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "07.03",
+      "title": "Serialization standards",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/serialization#formats-and-evolution"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "8:36–12:53",
+        "subtopics": "Conversion for transmission/storage; language independence; scope choices; relational/non-relational databases and PostgreSQL as creator's selection; JSON, YAML, XML and binary formats including Protocol Buffers.",
+        "review": "Keep every named comparison with context; no unsupported popularity percentages or forced tool choice. Ambiguous ASR binary-format name stays unconfirmed."
+      },
+      "resolutionSectionIds": [
+        "runtime-json-mapping"
+      ]
+    },
+    {
+      "chapter": "07.04",
+      "title": "Introduction to JSON",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/serialization#wire-meaning",
+        "/backend/lessons/serialization#missing-null-precision"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "13:00–16:42",
+        "subtopics": "JSON name and uses (wire/config/logs); human readability; quoted property names; primitive values, nested objects and arrays; address/country/phone example.",
+        "review": "Complete JSON model, phone representation, precision and schema semantics."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "07.05",
+      "title": "JSON in API demo",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/serialization#worked-order",
+        "/backend/lessons/validation#boundary-rules"
+      ],
+      "rationale": "Existing targets teach only part of this retained chapter. Merge the listed original supplemental sections to close the specific gap; audit status records the pre-merge state. No narrated benchmark/demo is validated by this correction.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "16:50–21:43",
+        "subtopics": "POST books trace; request ID/title/author; network-layer mental model; server parsing/insertion/response; client parse/render; round-trip summary.",
+        "review": "Add exact conversion behavior, response projection and failure contracts; do not claim the round trip preserves every native value."
+      },
+      "resolutionSectionIds": [
+        "runtime-json-mapping"
+      ]
+    },
+    {
+      "chapter": "08.01",
+      "title": "Introduction",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/authorization#identity-and-authority"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Introduction, 0:00–1:51",
+        "subtopics": "Authentication establishes identity in a context; authorization determines capabilities. Familiar login/signup screens, platforms, operating systems, and phones. Promises a high-level and technical tour.",
+        "review": "Retain distinction; qualify authentication as verifying a claimed identity rather than merely assigning any identity. Anchor future material to a concrete subject, action, resource, and context."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.02",
+      "title": "Historical context",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#check-the-boundaries"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Historical context, 2:00–8:37",
+        "subtopics": "Community recognition and elders vouching; scaling past known circles; wax seals as possession evidence; forgery; watermarks and codes; industrial-era telegraph passphrases; possession versus knowledge.",
+        "review": "Historical firsts and chronology uncertain. The claim that knowledge is inherently better than possession is incorrect as a general security ranking. Keep only a clearly marked analogy about evidence and trust. Do not teach wax seals as a literal cryptographic algorithm."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.03",
+      "title": "Digital era origins",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#check-the-boundaries",
+        "/backend/lessons/sessions-and-tokens#login-and-recovery"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Digital era origins, 8:45–13:00",
+        "subtopics": "Mainframes, multiuser isolation, CTSS/MIT story, plaintext password file allegedly printed; fixed-length deterministic hashes; confidentiality/integrity/availability; public/private keys, key exchange, PKI; Kerberos and trusted third-party tickets.",
+        "review": "Historical causation and dates not verified. Correct blanket claims that all modern authentication is asymmetric or equivalent to PKI. Explain password verification with maintained libraries; hashing is not encryption. Kerberos is an optional historical pointer, not a newly verified implementation lesson."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.04",
+      "title": "Multifactor authentication",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#login-and-recovery"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Multifactor authentication, 13:08–14:59",
+        "subtopics": "Internet growth; password threats; knowledge, possession, inherence; passwords/PINs, smart cards, OTP generators, fingerprints/retina scans; biometric false acceptance/rejection and template concerns.",
+        "review": "Retain factors and biometric limits. Correct any implication that three factors are required: at least two distinct factors. Add recovery and factor replacement as part of the same trust lifecycle."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.05",
+      "title": "Modern authentication",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#login-and-recovery",
+        "/backend/lessons/sessions-and-tokens#check-the-boundaries"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Modern authentication, 15:07–18:24",
+        "subtopics": "Cloud/mobile/API drivers; OAuth, JWT, zero trust, WebAuthn/passwordless; future candidates including decentralized identity/blockchain, behavioral biometrics, and post-quantum cryptography.",
+        "review": "Names are a survey, not interchangeable mechanisms. OAuth and OIDC need separation. Blockchain as the future is speculation. Retain the future-technology mention as a bounded defensive-standards pointer; do not adopt unsupported universal claims or investigate cryptanalytic feasibility. Zero trust and WebAuthn need bounded optional treatment before learner-facing use."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.06",
+      "title": "Session based auth",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#credential-lifecycle",
+        "/backend/lessons/sessions-and-tokens#cookie-session"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Session based auth, 18:32–25:38",
+        "subtopics": "Introduces sessions/JWT/cookies; HTTP request independence; static to dynamic sites; shopping cart and remembered login; session creation, ID, stored user data, cookie return and later lookup; expiry; files→database→distributed Redis/Memcached narrative.",
+        "review": "Retain request sequence. Correct automatically recreating an authenticated session from an expired ID. Qualify Redis persistence and generalized storage-speed claims as deployment choices. Session state need not contain the whole cart or copied profile."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.07",
+      "title": "Understanding JWT",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#token-contract"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Understanding JWT, 25:46–34:40",
+        "subtopics": "Distributed session cost, replication/latency/consistency; self-contained claims; JWT debugger example; header/payload/signature; `sub`, `iat`, name/role; symmetric key verification; scaling across services; local storage/cookies/URL transport; theft and revocation problems.",
+        "review": "Useful token anatomy with major qualifications. Three segments describe compact JWS, not every JWT representation. Decode does not verify. Encoding does not hide claims. Expiry and recipient checks are missing. Correct absolute inability to revoke, zero total storage cost, and implied permission to reuse one token across unrelated audiences. Do not paste live credentials into public debuggers."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.08",
+      "title": "Hybrid auth approach",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#token-contract",
+        "/backend/lessons/authorization#time-and-revocation"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Hybrid auth approach, 34:49–38:20",
+        "subtopics": "JWT per request in header/cookie; verified token plus denylist lookup; temporary blocks; statefulness tradeoff; asks why not use sessions; recommends hosted providers, learning by implementation, and production delegation.",
+        "review": "Retain tradeoff question and denylist concept. “Stateful is more secure” is too broad. A provider does not own application resource policy, cookie integration, or account-linking decisions. Distinguish this hybrid state design from the formally named OIDC Hybrid Flow."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.09",
+      "title": "Role of cookies",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#cookie-session",
+        "/backend/lessons/trust-boundaries#browser-and-network"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Role of cookies, 38:29–41:06",
+        "subtopics": "Browser storage set by server; later request attachment; username/password then cookie containing session ID or JWT; browser automation; claimed server exclusivity.",
+        "review": "Retain transport/storage role. Correct cookies as readable only by the issuing server in all cases: domain/path and script access matter. Add Secure, HttpOnly, SameSite, scope, CSRF, and XSS limits. Cookies are not a competing token format."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.10",
+      "title": "Auth strategies compared",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#credential-lifecycle",
+        "/backend/lessons/sessions-and-tokens#token-contract"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Auth strategies compared, 41:15–49:37",
+        "subtopics": "Stateful/stateless/API-key/OAuth menu; detailed browser→server→Redis session flow with HttpOnly; JWT header flow; secret storage; authorization failure; session visibility/revocation versus distributed complexity; mobile and scalability claims.",
+        "review": "Retain side-by-side request paths. Treat menu as overlapping dimensions. The caption at 47:49 says “modern traffic” and may intend “moderate”; leave uncertain. Avoid universal scalability rankings and claims that native clients cannot use sessions. 401/403 need separate meanings in future HTTP material."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.11",
+      "title": "API key auth",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#credential-lifecycle",
+        "/backend/lessons/sessions-and-tokens#delegation-versus-identity"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "API key auth, 49:44–50:21",
+        "subtopics": "Actually finishes hybrid client strategy: stateful browser app and stateless mobile/third-party clients. Ends by introducing API keys.",
+        "review": "Retain as one possible architecture, not a rule implied by device class. Actual API-key explanation starts in chapter 12."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.12",
+      "title": "OAuth2 explained",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#delegation-versus-identity"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "OAuth2 explained, 50:31–57:54",
+        "subtopics": "Actually API keys: UI generates random credential, header presentation, permissions/expiry/quotas; ChatGPT/OpenAI conceptual example; alternate UI/programmatic use; server summarization pipeline; machine-to-machine secrets in environment/secure storage; contrast with manual username/password flows.",
+        "review": "Retain programmatic credential intuition. Correct that APIs necessarily expose every native UI operation, that web product and API must be the same service, and that token/session flows require human intervention. Keep AI example hypothetical unless product-specific details are separately verified."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.13",
+      "title": "OpenID Connect",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#delegation-versus-identity"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "OpenID Connect, 58:01–1:10:43",
+        "subtopics": "Actually OAuth: password reuse/fatigue; travel app reading flight mail, social app importing contacts; password sharing versus scoped delegation; resource owner/client/resource server/authorization server; token flow; OAuth1 history; OAuth2 bearer tokens and code/implicit/client-credentials/device flows; explicit admission that OAuth is authorization.",
+        "review": "Retain delegation and four roles. Correct OAuth and OIDC as synonyms; roles may share deployment but remain distinct. OAuth2 base RFC is October 2012, not the approximate 2010 statement. OAuth1 sketch is not sufficient protocol instruction. Preserve implicit discouragement; update code-flow baseline and client distinctions."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.14",
+      "title": "Choosing auth methods",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#delegation-versus-identity"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Choosing auth methods, 1:10:51–1:19:10",
+        "subtopics": "Actually OIDC first: identity layer, JWT ID token, profile claims, social sign-in, note-taking app redirect; code redemption; resource access illustrated by notes; then selection rules for session/JWT/OAuth/API key.",
+        "review": "Correct ID-token issuance time versus authentication time; code token-endpoint exchange versus resource server; code/hybrid response distinction; ID token versus access token. Provider-specific “all social sign-in is OIDC” and example Google Keep access are not established. Selection should begin with trust and lifecycle requirements."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.15",
+      "title": "Introduction to Arback",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/authorization#one-policy",
+        "/backend/lessons/authorization#time-and-revocation"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Introduction to Arback, 1:19:19–1:27:41",
+        "subtopics": "Authorization motivation; notes delete/trash, 30-day transition to a “dead zone,” separate admin UI; risk of shared all-powerful string; delegating admin duties; multi-tenant organizations, read/write; roles user/admin/moderator; role assignment; middleware attaches identity/role; 403 denial.",
+        "review": "Normalize Arback to RBAC in interpretation only. Retain role→permission mapping and backend enforcement. Correct claim that this is all authorization requires. Add ownership, tenant membership, object state, stale roles, delegated admin scope, and policy timing. “Dead zone” is a source example, not an approved retention policy or app feature."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "08.16",
+      "title": "Security best practices",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#login-and-recovery"
+      ],
+      "rationale": "The source ledger identifies actual content despite shifted chapter headings. The targets correct identity versus permission, credential lifecycle and provider boundaries. History/chronology, biometric comparisons, Kerberos, decentralized/behavioral/future identity and unverified product examples remain explicitly attributed optional context, not implemented protocols or validated predictions.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "Security best practices, 1:27:48–1:35:55",
+        "subtopics": "Generic login failures for missing user/wrong password/locked account; account-existence disclosure; password hash verification; account lockout; observable response differences; constant-time comparisons and suggested fixed delays; closing next-topic transition.",
+        "review": "Retain generic errors and safe library verification. Correct hash/encryption and “same key” confusion. A fixed delay is not proof of consistent end-to-end behavior. Keep review defensive: uniform outward failures, maintained verifier, throttling, sensitive-event logs, recovery usability. No attack measurement or cryptanalysis was performed."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "09.01",
+      "title": "API architecture overview",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/service-structure#decisions-not-folders",
+        "/backend/lessons/durable-background-work#local-and-remote-effects"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "0:00–3:43",
+        "subtopics": "Repository/data operations, service workflows, HTTP/controller boundary; optional repository calls; emails, notifications and webhook side effects.",
+        "review": "Keep responsibility model; not every service must have identical layers."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "09.02",
+      "title": "Validation and transformation",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#boundary-rules"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "3:50–7:17",
+        "subtopics": "Request-entry pipeline; body/query/path/headers as inputs; schema/required string/length example; validate before significant work.",
+        "review": "Distinguish parser limits, edge validation, domain invariants and authorization."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "09.03",
+      "title": "Implementing validations",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#boundary-rules",
+        "/backend/lessons/error-contracts#classify-failure"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "7:24–13:31",
+        "subtopics": "Schema traversal, missing/wrong-type/length errors; early rejection; invalid book-name value travelling to text NOT NULL column; HTTP errors.",
+        "review": "Correct guaranteed DB failure/500 claim and demonstrate safe, explicit mapping later."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "09.04",
+      "title": "Syntactic validation demo",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#boundary-rules"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "13:39–15:38",
+        "subtopics": "Insomnia API exercise: empty payload; email, phone and date fields; required/type/format errors; corrected request.",
+        "review": "Preserve demo intent; missing @ in captions cannot prove actual input or validator correctness."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "09.05",
+      "title": "Types of validations",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#boundary-rules",
+        "/backend/lessons/validation#invariants-and-errors"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "15:46–20:39",
+        "subtopics": "Syntax (email/phone/date), semantic meaning (DOB/age), type (string/number/boolean/array/object), schema strictness.",
+        "review": "These categories overlap; format is not identity/ownership proof or complete domain correctness."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "09.06",
+      "title": "Data transformation techniques",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#worked-validation"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "20:46–26:16",
+        "subtopics": "Page/limit raw text; parsing/casting; ranges/default constraints; transformation before/after validation; shared pipeline.",
+        "review": "Bound work and define lexical rules, integers, repeated values and failure behavior. Example maxima are not recommended production defaults."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "09.07",
+      "title": "Semantic validation demo",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#invariants-and-errors",
+        "/backend/lessons/validation#normalization-risks"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "26:24–30:15",
+        "subtopics": "Useful field errors, age and date-of-birth checks; future DOB; unrealistic age; returning accepted data.",
+        "review": "Add cross-field consistency and clock/date policy; examples do not validate every domain relationship."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "09.08",
+      "title": "Complex validation scenarios",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#invariants-and-errors"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "30:23–33:05",
+        "subtopics": "Password/confirmation equality and length; conditional partner requirement from married flag; optional versus required fields.",
+        "review": "Keep conditional and cross-field rules; sample password rule and personal fields are not universal product requirements."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "09.09",
+      "title": "Transformation demo",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#normalization-risks"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "33:13–35:18",
+        "subtopics": "Mixed-case email normalization, phone plus prefix, date conversion to service format.",
+        "review": "Correct semantic-changing normalization and phone assumptions."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "09.10",
+      "title": "Type validation demo",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#boundary-rules",
+        "/backend/lessons/serialization#missing-null-precision"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "35:26–37:15",
+        "subtopics": "String/number/array/boolean checks; wrong types; per-array-item constraints; error paths to individual elements.",
+        "review": "Add null, limits, precision and unknown fields; server owns all these checks."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "09.11",
+      "title": "Frontend vs backend validation",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#boundary-rules",
+        "/backend/lessons/authorization#identity-and-authority"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "37:24–42:41",
+        "subtopics": "Client validation for immediate feedback; server validation for trusted enforcement; multiple clients/Postman/Insomnia; form plus network demo.",
+        "review": "Server enforcement is essential; not every backend has a frontend. Strong validation still does not establish authorization or eliminate races."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "10.01",
+      "title": "Introduction to backends",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/service-structure#decisions-not-folders",
+        "/backend/lessons/request-context#middleware-boundaries",
+        "/backend/lessons/request-context#scoped-values"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "0:00–1:26",
+        "subtopics": "The three connected subjects: handlers/services/repositories, middleware, and request context. Why these are taught together. Earlier mentions do not replace this full treatment. Introduce the client/server picture.",
+        "review": "Read alongside Chapter 7 detail inventory and verified corrections in the same source note."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "10.02",
+      "title": "Request lifecycle overview",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/request-lifecycle#request-inputs",
+        "/backend/lessons/service-structure#decisions-not-folders"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "1:27–4:20",
+        "subtopics": "HTTP between client and server; internal versus external lifecycle; listening port and server entry point; routing and dynamic `/users/123` example; matching to a handler; optional separation of responsibilities; maintainability, debugging, and adding features as design motivations.",
+        "review": "Read alongside Chapter 7 detail inventory and verified corrections in the same source note."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "10.03",
+      "title": "Handler responsibilities",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/service-structure#decisions-not-folders",
+        "/backend/lessons/http-contracts#order-contract"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "4:21–9:22",
+        "subtopics": "Handler/controller naming; request and response APIs; extracting input and changing headers/output; Go/Node/Python comparison; supplied handler arguments; endpoint purpose from routing; possible database/external API/email/notification work; DELETE/204 claim; input from query/body for GET/POST/DELETE/PUT/PATCH; connection to prior serialization, routing, validation topics; JSON as one common wire format.",
+        "review": "Read alongside Chapter 7 detail inventory and verified corrections in the same source note."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "10.04",
+      "title": "Validation and transformation",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#boundary-rules",
+        "/backend/lessons/validation#worked-validation"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "9:23–18:29",
+        "subtopics": "Deserializing/binding to native values; upstream JSON parsing middleware; Go struct, Python dictionary/class, Rust struct examples; parse failure and early response; 400 example; validating external path/query/body input; required fields and formats; optional normalization/defaults; `GET /books`, `sort=name` or `sort=date`, missing sort defaults; blanket optional-query advice; fewer downstream branches; handing valid input to service.",
+        "review": "Read alongside Chapter 7 detail inventory and verified corrections in the same source note."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "10.05",
+      "title": "Service layer role",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/service-structure#order-use-case"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "18:30–21:06",
+        "subtopics": "Passing validated input and authenticated user/permission information; keeping HTTP details at the transport boundary; service as ordinary function; returning data rather than deciding HTTP codes; email-only service that needs no repository; persistence/fetching through repository when needed.",
+        "review": "Read alongside Chapter 7 detail inventory and verified corrections in the same source note."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "10.06",
+      "title": "Repository pattern",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/service-structure#errors-and-dependencies",
+        "/backend/lessons/service-structure#atomic-workflow"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "21:07–26:51",
+        "subtopics": "Query building from input; insert/filter/sort/fetch/delete; stable method responsibility and result shape; list books versus get one book by ID; service orchestration across several repository calls, combining/selecting fields; external calls and notifications; HTTP input/output versus business work versus persistence; return trip to controller; response status/error message selection; 200/201/204 and 4xx/5xx examples; array-of-books 200 response; complete single-call recap.",
+        "review": "Read alongside Chapter 7 detail inventory and verified corrections in the same source note."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "10.07",
+      "title": "Middleware implementation",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/request-context#middleware-boundaries",
+        "/backend/lessons/http-contracts#headers-and-browsers",
+        "/backend/lessons/backpressure#three-bounds",
+        "/backend/lessons/observability#logs-metrics-traces",
+        "/backend/lessons/error-contracts#propagation"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "26:52–50:59",
+        "subtopics": "Middleware positions around routing/handler/response; function boundaries; request/response/`next` interface; optional middleware; continuing or stopping early; read/modify request/response; reusable common logic and avoiding repeated calls in handlers; ordering; CORS, security headers/CSP, authentication, rate limits, logging/monitoring, error handling, compression, body parsing/binding, validation/transformation; final illustrative order and its dependence on requirements. Detailed ranges follow.",
+        "review": "Read alongside Chapter 7 detail inventory and verified corrections in the same source note."
+      },
+      "resolutionSectionIds": []
+    },
+    {
+      "chapter": "10.08",
+      "title": "Request context usage",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/request-context#scoped-values",
+        "/backend/lessons/request-context#overlap-trace",
+        "/backend/lessons/request-context#deadline-cancellation"
+      ],
+      "rationale": "The listed canonical sections teach the substantive mechanism and its failure boundary. Archived tool examples remain context; no source runtime demo is claimed reproduced.",
+      "sourceReview": "docs/content/source-notes/backend-phase140-batch2.md",
+      "substantiveCoverage": {
+        "range": "51:00–59:54",
+        "subtopics": "Per-request state versus other concurrent requests; sharing metadata across function boundaries; framework variation; key/value illustration; authenticated user ID, role, permissions; login/signup wording; creating a book owned by authenticated actor rather than trusting client owner ID; permission checks; request IDs/UUIDs in logs and downstream `X-Request-ID`; correlation across services; cancellation/abort/deadline propagation.",
+        "review": "Read alongside Chapter 7 detail inventory and verified corrections in the same source note."
+      },
+      "resolutionSectionIds": []
+    }
+  ],
+  "supplementalSections": [
+    {
+      "slug": "caching",
+      "id": "http-revalidation",
+      "title": "Follow a cached response through validation",
+      "paragraphs": [
+        "HTTP caching has two separate questions: may this stored response be reused now, and does it still describe the selected representation? A fresh response can satisfy an eligible request without contacting the origin. Expiry makes it stale; it does not mean that the cache must immediately delete the bytes. A validator such as an ETag lets the cache ask whether its saved representation can still be used. An ETag is an opaque label, not necessarily a file hash or a timestamp.",
+        "Original sequence, assumptions: a permitted GET stores representation A with ETag \"a\". When validation is required, the client sends If-None-Match: \"a\". If the selected representation still matches, a conditional GET can return 304 without content; the cache updates the applicable stored response metadata and reuses its saved content. If it changed to B with tag \"b\", the server sends the current full response, commonly 200, and the cache replaces its eligible entry. A later conditional request with \"b\" can again receive 304. A 304 is not an empty replacement document.",
+        "If a request contains both If-None-Match and If-Modified-Since, the recipient must ignore If-Modified-Since. Do not join these checks with a rule that lets an old date override a changed tag. Keep representations separate using the request dimensions named by Vary, and enforce private/shared storage rules. no-cache permits storage but requires successful validation before reuse in its unqualified form. no-store forbids storage under its contract; neither directive makes an unauthorized endpoint safe.",
+        "Check a fresh hit, stale unchanged response, changed response, a second unchanged response, and conflicting date/tag validators. Inspect both network status and the content used by the client. These are teaching checks to run in an actual browser/cache integration, not a claim that the archived video demonstration was reproduced."
+      ],
+      "sourceIds": [
+        "audit-http",
+        "audit-cache"
+      ],
+      "sources": [
+        {
+          "id": "audit-http",
+          "title": "RFC 9110 — HTTP semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "kind": "Standard",
+          "scope": "Fresh primary read during final audit: conditional requests §13.1.3, 304 §15.4.5; existing HTTP source also covers methods, fields and status semantics."
+        },
+        {
+          "id": "audit-cache",
+          "title": "RFC 9111 — HTTP caching",
+          "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+          "kind": "Standard",
+          "scope": "Fresh primary read during final audit: §§4.3.1, 4.3.3–4.3.4, 5.2.2.4–5.2.2.5 read directly; validation response and cache directives."
+        }
+      ]
+    },
+    {
+      "slug": "request-lifecycle",
+      "id": "route-decoding",
+      "title": "Agree on route parsing at every hop",
+      "paragraphs": [
+        "A URL has separate components. The scheme and authority identify how and where to connect; the path and optional query identify the request target inputs. A route pattern is application/framework configuration, not the complete URL. A parameter marker such as :id belongs to a particular router. A fixed /orders path can return different data on every call.",
+        "Percent encoding represents bytes inside a URI. Separate components before applying their appropriate decoding rules. Do not repeatedly decode the same value: text containing an encoded percent sign can acquire a second meaning after another decode. A proxy and application disagreeing on encoded separators, trailing slashes or normalization can choose different targets. Define one supported interpretation and reject invalid encodings through the selected libraries.",
+        "Query fields can repeat. Decide whether each field permits a list or exactly one value; do not let one layer authorize the first value while another layer uses the last. Verify literal/parameter precedence, encoded input, repeated keys, nested-resource ownership, unknown routes and known routes with unsupported methods on the pinned router. These checks establish a chosen contract, not a universal matching algorithm."
+      ],
+      "sourceIds": [
+        "audit-uri",
+        "routing",
+        "http"
+      ],
+      "sources": [
+        {
+          "id": "audit-uri",
+          "title": "RFC 3986 — URI syntax",
+          "url": "https://www.rfc-editor.org/rfc/rfc3986.html#section-2.4",
+          "kind": "Standard",
+          "scope": "Fresh primary read during final audit: §2.4 component decoding and explicit prohibition on encoding/decoding a string twice; component structure from earlier source review."
+        }
+      ]
+    },
+    {
+      "slug": "openapi",
+      "id": "deprecate-without-redefinition",
+      "title": "Deprecation keeps the old promise visible",
+      "paragraphs": [
+        "Assume version 1 returns name and version 2 returns title. Announcing version 1 as deprecated does not let the server silently return version 2 at the old address. Existing callers still depend on the old shape. Deprecation says a resource should no longer be preferred; shutdown says when it will stop being available. They are separate announcements.",
+        "Publish the replacement, migration instructions and any retirement policy. The standardized Deprecation header can signal deprecation and a deprecation link can point to documentation; Sunset can communicate planned unavailability under its own standard. Observe old-client use and run old/new contract checks before removal. Never rename v2 back to v1 merely to make the displayed number look current."
+      ],
+      "sourceIds": [
+        "audit-deprecation",
+        "oas"
+      ],
+      "sources": [
+        {
+          "id": "audit-deprecation",
+          "title": "RFC 9745 — Deprecation",
+          "url": "https://www.rfc-editor.org/rfc/rfc9745.html#section-5",
+          "kind": "Standard",
+          "scope": "Fresh primary read during final audit: §5 read directly: deprecation does not change resource behavior; §4 mentions Sunset separately."
+        }
+      ]
+    },
+    {
+      "slug": "serialization",
+      "id": "runtime-json-mapping",
+      "title": "A runtime value is not automatically a JSON value",
+      "paragraphs": [
+        "JavaScript JSON.stringify is one concrete runtime contract. Without a custom conversion, an object property whose value is undefined is omitted, while an undefined array entry becomes null. Non-finite numbers such as NaN also become null. A server that needs to reject these states must validate before encoding; otherwise a successful stringify can hide the distinction.",
+        "A BigInt value normally throws unless an explicit supported conversion handles it. Cyclic objects also fail. Ordinary Map and Set entries do not become JSON object properties automatically; choose an explicit array/object representation. Date uses its toJSON conversion, so its resulting timestamp must still match the API contract. A native class instance does not carry its full type identity through JSON.",
+        "Build a small accepted transfer object instead of serializing an arbitrary database or runtime object. Choose mappings for identifiers, money, collections and dates; then check exact output, round-trip meaning and failures using the actual runtime and configured serializer. A custom toJSON or replacer can change behavior, so pin that configuration. Parsing the returned JSON cannot restore information that was never transmitted."
+      ],
+      "sourceIds": [
+        "audit-ecmascript",
+        "audit-json-runtime"
+      ],
+      "sources": [
+        {
+          "id": "audit-ecmascript",
+          "title": "ECMAScript — JSON serialization algorithms",
+          "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-serializejsonproperty",
+          "kind": "Standard",
+          "scope": "Fresh primary read during final audit: SerializeJSONProperty, SerializeJSONObject and SerializeJSONArray algorithms read directly; undefined omission/null, finite numbers, BigInt and cyclic structures."
+        },
+        {
+          "id": "audit-json-runtime",
+          "title": "MDN — JSON.stringify",
+          "kind": "Runtime reference",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+          "scope": "Fresh read: Description and exceptions, Date toJSON, enumerable own properties, Map/Set, replacer behavior; normative algorithms also read."
+        }
+      ]
+    },
+    {
+      "slug": "http-contracts",
+      "id": "http-version-boundaries",
+      "title": "Separate message meaning from its framing",
+      "paragraphs": [
+        "An HTTP/1.1 text view shows a request line, fields, a blank line and any content; a response has a status line instead. HTTP/2 uses frames and streams, and HTTP/3 maps HTTP onto QUIC. A developer tool can show a familiar semantic message even when those are not the bytes on the connection. Method, status and representation meaning remain useful across these versions.",
+        "HTTP/1.1 connections are persistent by default unless the protocol and connection options say otherwise. A Keep-Alive field is not a switch that creates application login state. Servers, clients and proxies still impose idle/lifetime limits, and a pooled connection can close before reuse. HTTP/2 interleaves multiple streams on one connection; HTTP/3 uses QUIC streams. Neither removes dependency limits or guarantees every workload becomes faster.",
+        "Content-Encoding such as gzip describes representation coding. HTTP/1.1 chunked transfer coding frames a message whose length need not be known in advance. Multipart form data groups named parts inside content. Storage multipart upload uses a provider upload protocol, and SSE frames application events. These are different boundaries: an application event need not match a network chunk, and a form part is not automatically a resumable upload.",
+        "Compress only with a negotiated supported coding and measure CPU, transferred size and decoded work. Bound both compressed input and decoded structures. Inspect connection and framing behavior through maintained runtime/proxy tools rather than writing a parser. The source video’s compression sizes, port settings and streaming demo remain narrated observations, not reproduced measurements."
+      ],
+      "sourceIds": [
+        "audit-http",
+        "audit-http1",
+        "audit-http2",
+        "audit-http3"
+      ],
+      "sources": [
+        {
+          "id": "audit-http",
+          "title": "RFC 9110 — HTTP semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "kind": "Standard",
+          "scope": "Fresh primary read during final audit: conditional requests §13.1.3, 304 §15.4.5; existing HTTP source also covers methods, fields and status semantics."
+        },
+        {
+          "id": "audit-http1",
+          "title": "RFC 9112 — HTTP/1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc9112.html",
+          "kind": "Standard",
+          "scope": "Fresh primary read during final audit: §9.3 persistence and transfer-coding text read directly."
+        },
+        {
+          "id": "audit-http2",
+          "title": "RFC 9113 — HTTP/2",
+          "url": "https://www.rfc-editor.org/rfc/rfc9113.html#section-5",
+          "kind": "Standard",
+          "scope": "Fresh primary read during final audit: §5 streams and multiplexing read directly; multiple streams interleave frames."
+        },
+        {
+          "id": "audit-http3",
+          "title": "RFC 9114 — HTTP/3",
+          "url": "https://www.rfc-editor.org/rfc/rfc9114.html",
+          "kind": "Standard",
+          "scope": "Fresh primary read during final audit: Overview/terminology and HTTP semantic mapping onto QUIC read directly."
+        }
+      ]
+    },
+    {
+      "slug": "http-contracts",
+      "id": "header-and-status-reference",
+      "title": "Read fields and statuses as separate evidence",
+      "paragraphs": [
+        "Request metadata can identify the target host, credentials or preferred response. Representation metadata includes Content-Type, Content-Encoding and validators. Cache-Control can control permitted reuse. Connection concerns a particular hop; do not blindly forward connection-specific controls across different HTTP versions. Header categories are teaching groups and can overlap. All received values still need appropriate bounds and interpretation.",
+        "Informational 1xx responses precede a final response; 100 supports a continue decision and 101 belongs to a protocol switch where supported. 200 reports a successful operation under its contract, 201 confirmed creation, and 204 success without content. 301 and 302 redirect, with historical method-changing behavior relevant to some clients; 307 and 308 preserve the request method. 304 tells a conditional reader to reuse a stored representation, rather than providing a fresh document body.",
+        "400 concerns an invalid request; 401 requires the relevant authentication challenge, while 403 refuses the request. 404 can mean missing or deliberately undisclosed; 405 means the method is not allowed for that target and supplies Allow. 409 concerns a current-state conflict and 429 too many requests under a declared policy. A field/type failure, permission denial and conflict need different recovery actions.",
+        "500 reports an unexpected server condition; 501 concerns unsupported functionality. A gateway can use 502 for an invalid upstream response, 503 for temporary inability to handle a request, and 504 for an upstream response timeout. Status alone does not establish which internal component caused the failure, whether a write committed or whether repeating is safe. Use safe problem details and correlated private evidence. Do not turn every 5xx into an automatic retry."
+      ],
+      "sourceIds": [
+        "http"
+      ],
+      "sources": []
+    },
+    {
+      "slug": "http-contracts",
+      "id": "negotiation-decisions",
+      "title": "Choose the representation before caching it",
+      "paragraphs": [
+        "Accept expresses preferred response media types, Accept-Language preferred languages and Accept-Encoding supported content codings. Content-Type describes what was actually sent; Content-Encoding describes any applied representation coding. Quality weights express relative preference, with zero marking an unacceptable option under the field’s rules. Preferences are not proof that the server supports a representation.",
+        "Define supported representations and the documented behavior when none matches. HTTP can permit the server to disregard a preference rather than requiring one automatic fallback for every API; an API can instead use the applicable negotiation failure response. Return metadata describing the actual selected form. If selection depends on a request field, use Vary as appropriate so a cache does not serve one caller’s language or coding as every caller’s result. Keep authorization and private data dimensions separate from mere language selection."
+      ],
+      "sourceIds": [
+        "http"
+      ],
+      "sources": []
+    },
+    {
+      "slug": "http-contracts",
+      "id": "cors-decision-trace",
+      "title": "Trace preflight, sending and reading separately",
+      "paragraphs": [
+        "A browser origin includes scheme, host and port. For some cross-origin requests the browser sends an OPTIONS preflight with Origin and requested method/header information. The server’s CORS response determines whether that browser may proceed under the sharing protocol. A request that qualifies without preflight can already reach the server before browser code is refused access to its response.",
+        "Compare three observations: did preflight pass, was the actual request sent, and may script read its response? Credentialed sharing needs the applicable explicit origin and credential permission; wildcard allow-origin is not a substitute in that case. Allow-methods/allow-headers answer the preflight checks, and max-age controls permitted preflight-result reuse within browser rules. None of these establishes the caller’s object permission or replaces CSRF controls. A direct server client is not governed by browser CORS enforcement.",
+        "Use browser network tools or a permitted inspection proxy to compare a simple request and a preflighted write in an owned fixture. Check actual protected state as well as the browser error. The archived Burp example is retained as an inspection approach; no interception tool, hidden server change or video demonstration is claimed reproduced."
+      ],
+      "sourceIds": [
+        "fetch"
+      ],
+      "sources": []
+    }
+  ]
+}

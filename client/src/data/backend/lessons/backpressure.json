@@ -3,7 +3,7 @@
   "title": "Say no before the service fills up",
   "deck": "Rate limits bound arrivals. Backpressure connects admission to the capacity that is actually left.",
   "goal": "Distinguish rate, concurrency and queue limits and explain recovery after a burst.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "prerequisites": [
     {
       "to": "/backend/lessons/concurrency",
@@ -46,8 +46,12 @@
       "id": "three-bounds",
       "title": "Three different questions need three bounds",
       "paragraphs": [
-        "A service may accept requests faster than it can finish them. A rate limit controls arrivals over time, such as requests per account in a declared window. A concurrency limit controls work active at once. A queue limit controls work admitted but waiting. They protect different things. Ten long requests can occupy every database slot even when their arrival rate looks low.",
-        "Backpressure means a slower consumer causes the producer to slow down or stop adding work. For an HTTP service that may mean delaying admission briefly or rejecting excess work with the contract's overload response. For a byte stream it means pausing upstream reads when the next stage cannot accept more. Adding an unbounded buffer hides the signal until memory runs out. A background queue changes waiting and recovery, not the need for limits."
+        "A service may accept requests faster than it can finish them. A rate limit controls arrivals over time, such as requests per account in a declared window. A concurrency limit controls work active at once.",
+        "A queue limit controls work admitted but waiting.",
+        "They protect different things. Ten long requests can occupy every database slot even when their arrival rate looks low.",
+        "Backpressure means a slower consumer causes the producer to slow down or stop adding work. For an HTTP service that may mean delaying admission briefly or rejecting excess work with the contract's overload response.",
+        "For a byte stream it means pausing upstream reads when the next stage cannot accept more. Adding an unbounded buffer hides the signal until memory runs out.",
+        "A background queue changes waiting and recovery, not the need for limits."
       ],
       "sourceIds": [
         "retries",
@@ -58,8 +62,11 @@
       "id": "worked-burst",
       "title": "Walk a burst through explicit capacity",
       "paragraphs": [
-        "Original model, assumptions: one process admits four active tasks and two waiting tasks. Ten tasks arrive together. Four start, two wait and four are rejected before they allocate expensive dependency work. When one active task completes, one unexpired waiter can start. The active count stays at four and the waiting count drops to one. Rejected tasks did not disappear; callers need a clear failure and bounded retry policy.",
-        "The arithmetic is 10 − 4 − 2 = 4 rejected. These are synthetic capacities, not throughput measurements. A queue of two bounds count, but each task also needs a size bound and expiry. Otherwise two giant payloads or two requests already past their deadline can still cause harm. Admission should happen before expensive parsing, large allocation or database checkout where the chosen framework allows the required validation safely."
+        "Original model, assumptions: one process admits four active tasks and two waiting tasks. Ten tasks arrive together. Four start, two wait and four are rejected before they allocate expensive dependency work.",
+        "When one active task completes, one unexpired waiter can start. The active count stays at four and the waiting count drops to one. Rejected tasks did not disappear; callers need a clear failure and bounded retry policy.",
+        "The arithmetic is 10 − 4 − 2 = 4 rejected. These are synthetic capacities, not throughput measurements. A queue of two bounds count, but each task also needs a size bound and expiry.",
+        "Otherwise two giant payloads or two requests already past their deadline can still cause harm.",
+        "Admission should happen before expensive parsing, large allocation or database checkout where the chosen framework allows the required validation safely."
       ],
       "diagram": {
         "title": "Burst admission and release",
@@ -92,9 +99,15 @@
       "id": "rate-policy",
       "title": "State the limiter's key, clock and burst rule",
       "paragraphs": [
-        "A rate policy needs an identity, a time model and an atomic decision. Keying only by network address can punish unrelated users behind one shared address. Keying only by a caller-supplied user ID can be bypassed unless the authenticated identity owns that value. Tenant, account, route and global protection can have separate budgets. Full identity design belongs in the security lessons, but the current admission rule must still use trusted scope.",
-        "A fixed-window counter is simple, but adjacent windows can admit a boundary burst. A sliding-window design smooths that boundary at additional state/precision cost. A token bucket stores a capped allowance that refills over time, permitting a defined burst and ongoing rate. These are algorithm choices for the reference, not interchangeable promises from every provider. Multiple application replicas must share a coherent decision or divide the budget explicitly; four independent '100 per second' counters can permit 400 in aggregate.",
-        "Decide what a limiter-store outage means for each action. Failing open may protect availability while exposing a costly dependency; failing closed can deny useful traffic. A small local emergency bound is a possible fallback, with explicit reduced guarantees. Do not turn either policy into a universal security rule."
+        "A rate policy needs an identity, a time model and an atomic decision. Keying only by network address can punish unrelated users behind one shared address.",
+        "Keying only by a caller-supplied user ID can be bypassed unless the authenticated identity owns that value. Tenant, account, route and global protection can have separate budgets.",
+        "Full identity design belongs in the security lessons, but the current admission rule must still use trusted scope.",
+        "A fixed-window counter is simple, but adjacent windows can admit a boundary burst. A sliding-window design smooths that boundary at additional state/precision cost.",
+        "A token bucket stores a capped allowance that refills over time, permitting a defined burst and ongoing rate. These are algorithm choices for the reference, not interchangeable promises from every provider.",
+        "Multiple application replicas must share a coherent decision or divide the budget explicitly; four independent '100 per second' counters can permit 400 in aggregate.",
+        "Decide what a limiter-store outage means for each action. Failing open may protect availability while exposing a costly dependency; failing closed can deny useful traffic.",
+        "A small local emergency bound is a possible fallback, with explicit reduced guarantees.",
+        "Do not turn either policy into a universal security rule."
       ],
       "prediction": {
         "question": "The service already allows only 100 requests each second. Can its active work still grow too large?",
@@ -120,9 +133,14 @@
       "id": "recovery",
       "title": "Protect recovery as carefully as rejection",
       "paragraphs": [
-        "Overload can create a feedback loop: slower dependencies hold resources longer, queues grow, callers time out, and retries add arrivals. Finite active work and queues break that growth. Return a documented retry hint only when the service can honor the policy; jitter and bounded attempts keep clients from returning together. A circuit breaker can stop dependency calls temporarily, but its test/recovery state also needs a bounded probe policy.",
-        "Measure active work, queue depth, oldest waiting age, rejected count, completion rate and dependency saturation together. A queue that shrinks because every caller times out is not healthy recovery. Remove cancelled waiters and release slots on errors as well as successes. During shutdown stop admission, drain useful work until a deadline and cancel or hand off only according to the task's durability contract.",
-        "Fairness matters: one hot account should not consume every shared slot. Reserve or partition capacity only where the requirement warrants the added complexity. Increasing workers or application instances can make database overload worse if all of them compete for the same finite pool. Start with the smallest bound that makes overload observable and recoverable, then tune from a declared workload."
+        "Overload can create a feedback loop: slower dependencies hold resources longer, queues grow, callers time out, and retries add arrivals. Finite active work and queues break that growth.",
+        "Return a documented retry hint only when the service can honor the policy; jitter and bounded attempts keep clients from returning together.",
+        "A circuit breaker can stop dependency calls temporarily, but its test/recovery state also needs a bounded probe policy.",
+        "Measure active work, queue depth, oldest waiting age, rejected count, completion rate and dependency saturation together. A queue that shrinks because every caller times out is not healthy recovery.",
+        "Remove cancelled waiters and release slots on errors as well as successes. During shutdown stop admission, drain useful work until a deadline and cancel or hand off only according to the task's durability contract.",
+        "Fairness matters: one hot account should not consume every shared slot. Reserve or partition capacity only where the requirement warrants the added complexity.",
+        "Increasing workers or application instances can make database overload worse if all of them compete for the same finite pool.",
+        "Start with the smallest bound that makes overload observable and recoverable, then tune from a declared workload."
       ],
       "sourceIds": [
         "retries",

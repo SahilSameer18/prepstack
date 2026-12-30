@@ -11,6 +11,10 @@
     {
       "to": "/backend/lessons/request-context",
       "label": "Request context"
+    },
+    {
+      "to": "/lld/guides/requirements",
+      "label": "Requirements and object design"
     }
   ],
   "sources": [
@@ -48,8 +52,12 @@
       "id": "decisions-not-folders",
       "title": "Start with responsibilities",
       "paragraphs": [
-        "A controller translates HTTP into an application call and translates its result back into HTTP. A validator turns untrusted wire values into accepted input. A service implements a use case: the steps and business decisions needed to complete an action. A repository hides chosen data-access details. These are useful boundaries, not a requirement for four folders or four classes in every application.",
-        "For a small read, a handler calling a clear query may be enough. Add a boundary when it isolates a real change or makes a rule easier to test. A service that only forwards identical arguments to another object adds little. Conversely, a controller that knows transaction order, account policy and every storage column has accumulated several reasons to change."
+        "A controller translates HTTP into an application call and translates its result back into HTTP. A validator turns untrusted wire values into accepted input.",
+        "A service implements a use case: the steps and business decisions needed to complete an action.",
+        "A repository hides chosen data-access details. These are useful boundaries, not a requirement for four folders or four classes in every application.",
+        "For a small read, a handler calling a clear query may be enough. Add a boundary when it isolates a real change or makes a rule easier to test.",
+        "A service that only forwards identical arguments to another object adds little.",
+        "Conversely, a controller that knows transaction order, account policy and every storage column has accumulated several reasons to change."
       ],
       "sourceIds": [
         "middleware",
@@ -60,8 +68,11 @@
       "id": "order-use-case",
       "title": "Trace one complete use case",
       "paragraphs": [
-        "Assume an order requires an active delivery address and a stock reservation. The HTTP boundary extracts accepted item IDs, quantities and the verified actor. It does not pass the entire mutable request object into the service. The service loads the needed business facts, enforces account/address policy, and asks persistence to make the protected change. It returns a public application result or a specific failure.",
-        "The controller maps confirmed creation to 201 and a known stock conflict to the documented conflict response. The same service could be called by an import job without inventing an HTTP request. That caller still needs appropriate authority and valid business inputs. Reusing a service must not become a way to bypass the checks formerly hidden only in HTTP middleware."
+        "Assume an order requires an active delivery address and a stock reservation. The HTTP boundary extracts accepted item IDs, quantities and the verified actor.",
+        "It does not pass the entire mutable request object into the service.",
+        "The service loads the needed business facts, enforces account/address policy, and asks persistence to make the protected change. It returns a public application result or a specific failure.",
+        "The controller maps confirmed creation to 201 and a known stock conflict to the documented conflict response. The same service could be called by an import job without inventing an HTTP request.",
+        "That caller still needs appropriate authority and valid business inputs. Reusing a service must not become a way to bypass the checks formerly hidden only in HTTP middleware."
       ],
       "diagram": {
         "title": "Who owns each decision?",
@@ -105,8 +116,12 @@
       "id": "atomic-workflow",
       "title": "Make the whole action's boundary visible",
       "paragraphs": [
-        "The important failure is an order write succeeding while the reservation write fails. Separate repository calls do not automatically make one atomic action. If the rule requires both or neither in one database, the use case coordinates an appropriate transaction and passes its transaction scope to every participating data operation. A method that silently uses a different connection can escape that scope.",
-        "Do not treat a repository's successful first write as overall success. Commit can also fail, so the result must reflect the transaction's final outcome. Keep an external email or provider call outside the promise that a local database rollback can undo everything. The database lesson owns the detailed transaction mechanisms; idempotency and background-work lessons own recovery across remote effects."
+        "The important failure is an order write succeeding while the reservation write fails. Separate repository calls do not automatically make one atomic action.",
+        "If the rule requires both or neither in one database, the use case coordinates an appropriate transaction and passes its transaction scope to every participating data operation.",
+        "A method that silently uses a different connection can escape that scope.",
+        "Do not treat a repository's successful first write as overall success. Commit can also fail, so the result must reflect the transaction's final outcome.",
+        "Keep an external email or provider call outside the promise that a local database rollback can undo everything.",
+        "The database lesson owns the detailed transaction mechanisms; idempotency and background-work lessons own recovery across remote effects."
       ],
       "prediction": {
         "question": "Each repository method succeeds independently in tests. Does that prove the order-and-reservation workflow is atomic?",
@@ -131,8 +146,12 @@
       "id": "errors-and-dependencies",
       "title": "Keep dependencies and failures understandable",
       "paragraphs": [
-        "Return or raise meaningful application failures such as stock unavailable without making the core service build an HTTP response. Map them at the transport boundary. Unexpected failures need private diagnostic context and a safe public response. Detached tasks require their own error owner; an HTTP error handler is not a process-wide safety net.",
-        "Keep shared services free of mutable current-request state. Pass dependencies and context deliberately so two callers cannot overwrite each other's actor or transaction. A repository can expose a useful aggregate query rather than forcing the service to understand every table through dozens of tiny methods. Favor a clear cohesive operation over mandatory patterns. Middleware handles shared request behavior; it should not secretly become the only home of rules that every business caller must obey."
+        "Return or raise meaningful application failures such as stock unavailable without making the core service build an HTTP response. Map them at the transport boundary.",
+        "Unexpected failures need private diagnostic context and a safe public response.",
+        "Detached tasks require their own error owner; an HTTP error handler is not a process-wide safety net.",
+        "Keep shared services free of mutable current-request state. Pass dependencies and context deliberately so two callers cannot overwrite each other's actor or transaction.",
+        "A repository can expose a useful aggregate query rather than forcing the service to understand every table through dozens of tiny methods. Favor a clear cohesive operation over mandatory patterns.",
+        "Middleware handles shared request behavior; it should not secretly become the only home of rules that every business caller must obey."
       ],
       "sourceIds": [
         "context",
@@ -174,5 +193,5 @@
     "No shared mutable request state",
     "Public error mapping excludes persistence details"
   ],
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

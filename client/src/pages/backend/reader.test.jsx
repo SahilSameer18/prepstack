@@ -7,12 +7,17 @@ import BackendPractice from './BackendPractice';
 import BackendSources from './BackendSources';
 import { backendLessons } from '../../data/backend/content';
 import { availableBackendTopics } from '../../data/backend/catalog';
+import publicIdempotency from '../../data/backend/idempotencyPublic.json';
 
 function render(path) {
   return renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><Routes><Route path="/backend/lessons/:slug" element={<BackendReaderLayout />}><Route index element={<BackendTopic />} /><Route path="practice" element={<BackendPractice />} /><Route path="sources" element={<BackendSources />} /></Route></Routes></MemoryRouter>);
 }
 
 describe('Backend topic-aware reader', () => {
+  it('keeps the original idempotency Knowledge projection grounded in rendered public prose', () => {
+    const text=render('/backend/lessons/idempotency').replace(/<[^>]*>/g,' ').replaceAll('&amp;','&').replace(/\s+/g,' ');
+    for(const section of publicIdempotency.sections) for(const paragraph of section.paragraphs) expect(text).toContain(paragraph);
+  });
   it('renders every authored record with its own article and section anchors', () => {
     expect(Object.keys(backendLessons)).toHaveLength(33);
     for (const lesson of Object.values(backendLessons)) {

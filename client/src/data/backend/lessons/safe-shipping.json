@@ -3,7 +3,7 @@
   "title": "Ship a recoverable change, not just a new process",
   "deck": "An old image is not a recovery plan if it cannot read the new data.",
   "goal": "Connect artifact identity, configuration, readiness, rollout evidence and compatible recovery.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "prerequisites": [
     {
       "to": "/backend/lessons/schema-migrations",
@@ -20,6 +20,14 @@
     {
       "to": "/backend/lessons/graceful-shutdown",
       "label": "Drain accepted work"
+    },
+    {
+      "to": "/notes/hld/hld-scaling-basics",
+      "label": "System Design scaling foundations"
+    },
+    {
+      "to": "/roadmaps/backend",
+      "label": "Backend development learning path"
     }
   ],
   "sources": [
@@ -78,6 +86,202 @@
       "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html",
       "scope": "Separated resource views; primary documentation read in batch 6. No host isolation experiment reproduced.",
       "kind": "Primary reference retained from batch 6"
+    },
+    {
+      "id": "nginx",
+      "title": "NGINX load balancing",
+      "url": "https://nginx.org/en/docs/http/load_balancing.html",
+      "scope": "Batch 5 proxy algorithms, persistence and passive failure handling.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "partition",
+      "title": "PostgreSQL 18 table partitioning",
+      "url": "https://www.postgresql.org/docs/18/ddl-partitioning.html",
+      "scope": "Batch 5 partition routing/pruning; distinction from independently operated shards.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "replica",
+      "title": "PostgreSQL 18 warm standby",
+      "url": "https://www.postgresql.org/docs/18/warm-standby.html",
+      "scope": "Batch 5 asynchronous lag and synchronous trade-offs.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "factors",
+      "title": "The Twelve-Factor App",
+      "url": "https://12factor.net/",
+      "scope": "Batch 6 classic scope and methodology.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "portbinding",
+      "title": "Twelve-Factor port binding",
+      "url": "https://12factor.net/port-binding",
+      "scope": "Batch 6 self-contained exposure, private/public distinction.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "admin",
+      "title": "Twelve-Factor admin processes",
+      "url": "https://12factor.net/admin-processes",
+      "scope": "Batch 6 same-release finite administration.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "gomodule",
+      "title": "Go module reference",
+      "url": "https://go.dev/ref/mod#go-sum-files",
+      "scope": "Batch 6 checksum file versus build-list selection.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "processscale",
+      "title": "Twelve-Factor concurrency",
+      "url": "https://12factor.net/concurrency",
+      "scope": "Batch 6 independently scaled foreground process types.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "cg",
+      "title": "Linux cgroup v2",
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "scope": "Batch 6 resource hierarchy, quota and memory enforcement.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "ns",
+      "title": "Linux namespaces",
+      "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html",
+      "scope": "Batch 6 resource-view isolation.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "ocimanifest",
+      "title": "OCI image manifest",
+      "url": "https://raw.githubusercontent.com/opencontainers/image-spec/main/manifest.md",
+      "scope": "Batch 6 raw official manifest/config/layer structure.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "ociconfig",
+      "title": "OCI image configuration",
+      "url": "https://raw.githubusercontent.com/opencontainers/image-spec/main/config.md",
+      "scope": "Batch 6 raw official config and uncompressed layers.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "dockerstorage",
+      "title": "Docker storage drivers",
+      "url": "https://docs.docker.com/engine/storage/drivers/",
+      "scope": "Batch 6 writable-layer lifetime.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "dockerbuild",
+      "title": "Docker build best practices",
+      "url": "https://docs.docker.com/build/building/best-practices/",
+      "scope": "Batch 6 multistage/cache/secret and digest context.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "kcomponents",
+      "title": "Kubernetes components",
+      "url": "https://kubernetes.io/docs/concepts/overview/components/",
+      "scope": "Batch 6 scheduler/controller/node roles.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "kresources",
+      "title": "Kubernetes resource management",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+      "scope": "Batch 6 requests versus limits.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "ksecrets",
+      "title": "Kubernetes Secrets",
+      "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+      "scope": "Batch 6 encoding and access/at-rest caveats.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "argopolicy",
+      "title": "Argo CD automated sync",
+      "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/",
+      "scope": "Batch 6 explicit self-heal/prune policy.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "tfstate",
+      "title": "Terraform state",
+      "url": "https://developer.hashicorp.com/terraform/language/state",
+      "scope": "Batch 6 binding, planning, drift and state recovery.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "tfsensitive",
+      "title": "Terraform sensitive data",
+      "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data",
+      "scope": "Batch 6 redaction versus retained secrets, supported ephemeral exceptions.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "ghworkflow",
+      "title": "GitHub workflow syntax",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "scope": "Batch 6 job/runner/dependency contracts.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "oidc",
+      "title": "GitHub OIDC",
+      "url": "https://docs.github.com/en/actions/concepts/security/openid-connect",
+      "scope": "Batch 6 workload identity and temporary credentials.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "systemd",
+      "title": "systemd service",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+      "scope": "Batch 6 configured supervision/restart.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "certlife",
+      "title": "Let’s Encrypt lifetime announcement",
+      "url": "https://letsencrypt.org/2025/12/02/from-90-to-45",
+      "scope": "Batch 6 dated profile-dependent lifetime changes.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "postmortem",
+      "title": "Google SRE postmortem culture",
+      "url": "https://sre.google/sre-book/postmortem-culture/",
+      "scope": "Batch 6 blameless learning and follow-up ownership.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "edge-tcp",
+      "title": "Cloudflare Workers TCP sockets",
+      "url": "https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/",
+      "scope": "Batch 5 inspected outbound TCP capability and restrictions.",
+      "kind": "Primary reference retained from Phase 14.0"
+    },
+    {
+      "id": "edge-fs",
+      "title": "Cloudflare Workers node:fs",
+      "url": "https://developers.cloudflare.com/workers/runtime-apis/nodejs/fs/",
+      "scope": "Batch 5 inspected virtual filesystem and compatibility limits.",
+      "kind": "Primary reference retained from Phase 14.0"
+    },
+    {
+      "id": "lambda-lifecycle",
+      "title": "AWS Lambda execution environment lifecycle",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html",
+      "scope": "Batch 5 inspected initialization/reuse and lifecycle, without current quota claims.",
+      "kind": "Primary reference retained from Phase 14.0"
     }
   ],
   "sections": [
@@ -85,8 +289,12 @@
       "id": "artifact-and-release",
       "title": "Know exactly what you are running",
       "paragraphs": [
-        "A change moves from version-controlled source through dependency resolution, checks and a build artifact into a release with configuration. Record the commit, artifact identity and relevant configuration version. Build/release/run are distinct stages. Promoting a known artifact is easier to reason about than manually editing a running machine or rebuilding different bytes for each environment without provenance.",
-        "Keep a simple branch/review strategy that fits the team; trunk-based and longer release branches have different coordination costs. CI should run the checks that protect the change and handle credentials through the platform’s supported short-lived/workload identity where available. Pin and review dependencies, protect build permissions and keep secret material out of artifacts and build logs."
+        "A change moves from version-controlled source through dependency resolution, checks and a build artifact into a release with configuration. Record the commit, artifact identity and relevant configuration version.",
+        "Build/release/run are distinct stages.",
+        "Promoting a known artifact is easier to reason about than manually editing a running machine or rebuilding different bytes for each environment without provenance.",
+        "Keep a simple branch/review strategy that fits the team; trunk-based and longer release branches have different coordination costs.",
+        "CI should run the checks that protect the change and handle credentials through the platform’s supported short-lived/workload identity where available.",
+        "Pin and review dependencies, protect build permissions and keep secret material out of artifacts and build logs."
       ],
       "sourceIds": [
         "release",
@@ -97,8 +305,12 @@
       "id": "container-boundary",
       "title": "Packaging does not remove operating-system responsibility",
       "paragraphs": [
-        "An image packages filesystem layers and metadata for a runtime. A container is an isolated process environment; ordinary containers share the host kernel rather than each bringing a complete independent kernel. Namespaces separate views of operating-system resources; cgroups organize and control resource use. Runtime configuration and permissions still matter. Use a small appropriate build context, supported base images, repeatable dependency resolution and a runtime identity with limited privilege.",
-        "An image digest identifies particular content; it does not prove that content is safe or maintained. Provenance describes how a build was produced and an SBOM lists components under its tooling contract. Verify the signer/source and policy appropriate to your build; an attestation is not a no-vulnerability certificate. Keep updates, vulnerability response and rollback records. The xz incident belongs here as defensive supply-chain context, not an exploit exercise."
+        "An image packages filesystem layers and metadata for a runtime. A container is an isolated process environment; ordinary containers share the host kernel rather than each bringing a complete independent kernel.",
+        "Namespaces separate views of operating-system resources; cgroups organize and control resource use. Runtime configuration and permissions still matter.",
+        "Use a small appropriate build context, supported base images, repeatable dependency resolution and a runtime identity with limited privilege.",
+        "An image digest identifies particular content; it does not prove that content is safe or maintained. Provenance describes how a build was produced and an SBOM lists components under its tooling contract.",
+        "Verify the signer/source and policy appropriate to your build; an attestation is not a no-vulnerability certificate. Keep updates, vulnerability response and rollback records.",
+        "The xz incident belongs here as defensive supply-chain context, not an exploit exercise."
       ],
       "sourceIds": [
         "containers",
@@ -111,8 +323,15 @@
       "id": "choose-hosting",
       "title": "Choose the smallest platform that meets the service needs",
       "paragraphs": [
-        "A supervised process on one machine with protected transport, logs, restart policy, backups and a deploy procedure can be a valid starting point. Containers and a simple deployment tool are another packaging/operation choice. Kubernetes adds a reconciliation/control-loop platform for desired state; it is not a prerequisite for thinking like a backend engineer. Serverless/edge services move some duties to a provider while adding invocation, runtime and state-placement contracts.",
-        "Scale up versus out, load-balancer behavior, read replicas, shards and monolith/microservice boundaries remain decisions driven by measured constraints. More replicas multiply pools and can complicate sessions, files and live fan-out. Link to HLD for architecture depth. Infrastructure as code (IaC) describes infrastructure through versioned configuration; drift is a difference between intended and actual state. GitOps uses a controller to reconcile a declared state from version control. Keep state ownership, access and recovery explicit; automation does not make an unsafe desired state correct."
+        "A supervised process on one machine with protected transport, logs, restart policy, backups and a deploy procedure can be a valid starting point.",
+        "Containers and a simple deployment tool are another packaging/operation choice.",
+        "Kubernetes adds a reconciliation/control-loop platform for desired state; it is not a prerequisite for thinking like a backend engineer.",
+        "Serverless/edge services move some duties to a provider while adding invocation, runtime and state-placement contracts.",
+        "Scale up versus out, load-balancer behavior, read replicas, shards and monolith/microservice boundaries remain decisions driven by measured constraints.",
+        "More replicas multiply pools and can complicate sessions, files and live fan-out.",
+        "Link to HLD for architecture depth. Infrastructure as code (IaC) describes infrastructure through versioned configuration; drift is a difference between intended and actual state.",
+        "GitOps uses a controller to reconcile a declared state from version control.",
+        "Keep state ownership, access and recovery explicit; automation does not make an unsafe desired state correct."
       ],
       "sourceIds": [
         "release",
@@ -123,8 +342,10 @@
       "id": "ready-versus-alive",
       "title": "A probe must ask one useful question",
       "paragraphs": [
-        "Readiness asks whether the instance should receive useful traffic. Liveness asks whether restart is an appropriate recovery action. A startup probe can protect initialization before the other probe behavior begins. Making liveness depend on a slow shared database can restart every instance during overload and make recovery harder. Choose shallow/deep checks, budgets and failure responses deliberately.",
-        "Match graceful shutdown to routing and work ownership: stop admitting new work, drain bounded accepted work, close dependencies in a useful order and preserve durable unfinished obligations. A green process check does not prove database compatibility, worker progress or correct order completion. The existing shutdown lesson owns the detailed lifecycle; this lesson uses it as a release requirement."
+        "Readiness asks whether the instance should receive useful traffic. Liveness asks whether restart is an appropriate recovery action. A startup probe can protect initialization before the other probe behavior begins.",
+        "Making liveness depend on a slow shared database can restart every instance during overload and make recovery harder. Choose shallow/deep checks, budgets and failure responses deliberately.",
+        "Match graceful shutdown to routing and work ownership: stop admitting new work, drain bounded accepted work, close dependencies in a useful order and preserve durable unfinished obligations.",
+        "A green process check does not prove database compatibility, worker progress or correct order completion. The existing shutdown lesson owns the detailed lifecycle; this lesson uses it as a release requirement."
       ],
       "sourceIds": [
         "probes",
@@ -135,8 +356,11 @@
       "id": "mixed-versions",
       "title": "A rollout temporarily runs more than one version",
       "paragraphs": [
-        "Rolling, blue-green and canary releases expose different amounts of mixed-version traffic and require different infrastructure. A canary needs a representative sample, user-outcome signals and stop criteria; low traffic or a convenient metric can hide a defect. Feature flags can separate deployment from exposure, but their defaults, ownership, cleanup and compatibility also need review.",
-        "Expand data/contracts before requiring the new form; keep old and new readers/writers compatible during transition. Decide whether the old release can safely read data already written by the new one. Kubernetes Deployment progress failure is a reported condition, not a complete automatic rollback of application/data state. A rollback of code cannot undo external notifications or every destructive data migration."
+        "Rolling, blue-green and canary releases expose different amounts of mixed-version traffic and require different infrastructure.",
+        "A canary needs a representative sample, user-outcome signals and stop criteria; low traffic or a convenient metric can hide a defect.",
+        "Feature flags can separate deployment from exposure, but their defaults, ownership, cleanup and compatibility also need review.",
+        "Expand data/contracts before requiring the new form; keep old and new readers/writers compatible during transition. Decide whether the old release can safely read data already written by the new one.",
+        "Kubernetes Deployment progress failure is a reported condition, not a complete automatic rollback of application/data state. A rollback of code cannot undo external notifications or every destructive data migration."
       ],
       "sourceIds": [
         "rollout",
@@ -173,8 +397,12 @@
       "id": "restore-and-learn",
       "title": "Recovery requires evidence too",
       "paragraphs": [
-        "Define restore objectives and practice restoring an owned backup into an isolated environment. Backup creation is not evidence that a restore works. Keep credential/config dependencies and retained artifact availability in the recovery plan. An infrastructure rollback, application rollback, business compensation and database restore are different operations with different data-loss/side-effect consequences.",
-        "Current DORA guidance uses five metrics: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate. Older four-metric teaching remains historical context. Use compatible definitions to improve an application/team over time, not to rank individual developers or imply more deployments alone cause reliability. The local reference checks a small readiness/sample/regression decision model; it does not deploy a cluster, test cloud rollback or establish production recovery time."
+        "Define restore objectives and practice restoring an owned backup into an isolated environment. Backup creation is not evidence that a restore works.",
+        "Keep credential/config dependencies and retained artifact availability in the recovery plan.",
+        "An infrastructure rollback, application rollback, business compensation and database restore are different operations with different data-loss/side-effect consequences.",
+        "Current DORA guidance uses five metrics: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate. Older four-metric teaching remains historical context.",
+        "Use compatible definitions to improve an application/team over time, not to rank individual developers or imply more deployments alone cause reliability.",
+        "The local reference checks a small readiness/sample/regression decision model; it does not deploy a cluster, test cloud rollback or establish production recovery time."
       ],
       "sourceIds": [
         "release",
@@ -196,6 +424,127 @@
           }
         ]
       }
+    },
+    {
+      "id": "route-and-scale",
+      "title": "Route work before adding machines",
+      "paragraphs": [
+        "Round robin rotates selections; a weighted policy biases choices toward configured capacity. Least-connections policies consider active connections under their implementation, not necessarily active requests.",
+        "Keep-alive and multiplexing mean those counts can differ. A slow dependency can make a normally suitable routing policy appear unbalanced.",
+        "Health checks need explicit deadlines, success conditions, removal and recovery thresholds; routing changes and draining take time.",
+        "Read replicas add a freshness boundary, not extra write authority. Sharding places different data on separately operated database nodes; table partitioning alone need not do that. Choose a routing key from real queries.",
+        "A user query without a date may visit every date shard, while the newest shard can receive nearly every new write. State range boundaries without overlap, and plan hot keys, movement, cross-shard work and recovery.",
+        "More application replicas also multiply database pools; distribution is not a promise of linear capacity."
+      ],
+      "sourceIds": [
+        "nginx",
+        "partition",
+        "replica"
+      ]
+    },
+    {
+      "id": "platform-contract",
+      "title": "The platform owns processes; the release still owns behavior",
+      "paragraphs": [
+        "Twelve-Factor is a methodology for networked services, not a complete quality or security certificate.",
+        "Keep a clear source/build boundary for each deployable app, declare and isolate dependencies, and distinguish dependency selection from integrity records.",
+        "Go go.sum records checksums and is not the lockfile that selects the build list. A container does not freeze the host kernel.",
+        "A self-contained service can bind a private port behind a proxy; it need not expose that port publicly. Separate web, worker and scheduler process types when independent scaling helps.",
+        "Delegate foreground-process lifetime to one clear supervisor rather than competing restart owners.",
+        "A separately invoked admin task should use the intended release/config and reviewed dependencies; one-off does not mean exactly once.",
+        "Migration locking, safe retries and compatibility remain necessary. Historical platform names and draft revisions are reading context, not required installations."
+      ],
+      "sourceIds": [
+        "factors",
+        "portbinding",
+        "admin",
+        "gomodule",
+        "processscale"
+      ]
+    },
+    {
+      "id": "image-identities",
+      "title": "Understand the artifact and its resource boundary",
+      "paragraphs": [
+        "Namespaces separate resource views; cgroups organize resource controls. CPU quota normally throttles execution, while memory pressure can lead to reclaim or an out-of-memory kill under the configured policy.",
+        "Neither is an application correctness check.",
+        "Ordinary containers share a host kernel; non-root, limited capabilities and other runtime restrictions remain separate controls.",
+        "An OCI image manifest points to configuration and ordered layer descriptors. An index can select platform-specific manifests. Keep config, layer, manifest and index digests distinct; tags may move.",
+        "Stopping the same container does not by itself delete its writable layer, but replacement must not be relied on for durable application data. Removing a secret in a later image layer does not remove earlier bytes.",
+        "Build only necessary inputs, separate build tools from runtime outputs and keep required libraries and trust roots.",
+        "OCI image/runtime/distribution contracts and Kubernetes CRI are different boundaries; one Docker/containerd/runc chain is an example, not the only implementation.",
+        "Scanning finds covered known issues and needs update/fix ownership; it cannot certify every artifact safe."
+      ],
+      "sourceIds": [
+        "cg",
+        "ns",
+        "ocimanifest",
+        "ociconfig",
+        "dockerstorage",
+        "dockerbuild"
+      ]
+    },
+    {
+      "id": "control-loop-and-state",
+      "title": "Automation reconciles state; people still own recovery",
+      "paragraphs": [
+        "In Kubernetes, the API records desired objects, controllers work toward desired state, the scheduler places Pods and each node’s kubelet manages its assigned workload.",
+        "A Pod can contain cooperating containers sharing its network context; a Service and an ingress or gateway implementation solve different routing needs.",
+        "This is orientation for reading platform behavior, not a cluster-building exercise.",
+        "Requests affect scheduling; limits constrain runtime use. A Secret is not protected merely by base64 encoding. Use restricted access and appropriate at-rest protection.",
+        "GitOps adds a controller that compares declared and live state. Argo CD self-healing and pruning are explicit policy choices; reconciliation is not instant and can fail.",
+        "Protect the Git, registry and cluster boundaries, avoid competing resource owners, and clean up previews with isolated data and secrets. Terraform state binds resource addresses to remote objects.",
+        "Planning considers configuration, bindings and refreshed observations. Lost state does not delete the real resources: restore trusted bindings or import carefully rather than blindly recreate.",
+        "Protect state and plan files, use supported locking and review destructive replacements. Marking a field sensitive often only hides display; it is not automatically absent from state.",
+        "Provisioning is not data restoration."
+      ],
+      "sourceIds": [
+        "kcomponents",
+        "kresources",
+        "ksecrets",
+        "argopolicy",
+        "tfstate",
+        "tfsensitive"
+      ]
+    },
+    {
+      "id": "delivery-identity",
+      "title": "Keep workflow identity and recovery evidence separate",
+      "paragraphs": [
+        "Continuous integration is frequent integration supported by checks; a workflow contains events, jobs, runners and steps. A runner can persist, so a clean environment is a property to arrange rather than assume.",
+        "Short branches can reduce integration delay, while maintained release lines can justify another strategy. Keep source revision, artifact digest and release/config identity distinct.",
+        "Semantic version labels alone do not identify the exact deployed bytes.",
+        "Supported OIDC integration exchanges workload identity for temporary provider access. Restrict trusted issuer, audience and workload scope as supported, grant minimal permissions and protect the workflow itself.",
+        "Job completion does not universally revoke an already issued bearer credential. Supervision, TLS renewal, private backend binding, firewall policy and backups still need owners on one machine.",
+        "Automate certificate renewal and alert on failure; do not encode a permanent certificate lifetime.",
+        "During an incident record customer effect, known and unknown facts, action owner and next update; mitigate and verify useful recovery, then track blameless corrective work.",
+        "A safe chaos exercise needs a hypothesis, isolated scope, abort rule and recovery plan; no exercise is claimed here."
+      ],
+      "sourceIds": [
+        "ghworkflow",
+        "oidc",
+        "systemd",
+        "certlife",
+        "postmortem"
+      ]
+    },
+    {
+      "id": "execution-placement",
+      "title": "Move execution without moving away from its data contract",
+      "paragraphs": [
+        "A CDN can reuse bytes near a caller; edge compute runs selected logic there. It can reject an invalid request or customize a response before the origin, but a distant authoritative lookup can still dominate latency.",
+        "Runtime, networking, filesystem and identity capabilities are provider/version contracts.",
+        "Cloudflare Workers has restricted outbound TCP and a documented virtual filesystem under stated compatibility rules; that is not arbitrary durable host storage.",
+        "Do not generalize one product’s restrictions to every edge runtime.",
+        "Functions and serverless services delegate some provisioning and lifecycle work to a provider. An execution environment may be initialized and reused, so one invocation does not imply booting a new machine.",
+        "Initialization delay, warm reuse, concurrency scaling, runtime limits and duration limits need the selected mode’s current contract. External durable state and finite database connections still need a plan.",
+        "Autoscaling responds with delay and cannot make a saturated backing database infinite. Provider names and machine/isolate implementations are context, not prerequisites for implementing this course’s service."
+      ],
+      "sourceIds": [
+        "edge-tcp",
+        "edge-fs",
+        "lambda-lifecycle"
+      ]
     }
   ],
   "practice": {

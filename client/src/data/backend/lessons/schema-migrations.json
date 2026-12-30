@@ -3,7 +3,7 @@
   "title": "Change the schema while old code still runs",
   "deck": "Separate adding a new shape, moving data and removing the old contract.",
   "goal": "Plan a compatible rollout, resume a backfill and state the limits of rollback.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "prerequisites": [
     {
       "to": "/backend/lessons/transactions",
@@ -42,8 +42,13 @@
       "id": "compatibility",
       "title": "The schema is shared by more than one version",
       "paragraphs": [
-        "A schema migration changes the database's structure or stored representation. During a rolling deployment old and new application versions may run together. A rename that looks harmless in one code checkout can immediately break the older version's SQL. Include workers, scripts, reports and rollback versions when deciding who still depends on a column.",
-        "Use expand, backfill, validate and contract as separate decisions. Expand adds a compatible representation. New code learns to work during the transition. Backfill converts existing records in bounded steps. Validation proves the required condition. Contract removes the old representation only after no supported reader or writer needs it. This sequence is a design strategy; PostgreSQL executes the individual statements with their documented locks and rewrite behavior."
+        "A schema migration changes the database's structure or stored representation. During a rolling deployment old and new application versions may run together.",
+        "A rename that looks harmless in one code checkout can immediately break the older version's SQL.",
+        "Include workers, scripts, reports and rollback versions when deciding who still depends on a column.",
+        "Use expand, backfill, validate and contract as separate decisions. Expand adds a compatible representation. New code learns to work during the transition. Backfill converts existing records in bounded steps.",
+        "Validation proves the required condition.",
+        "Contract removes the old representation only after no supported reader or writer needs it.",
+        "This sequence is a design strategy; PostgreSQL executes the individual statements with their documented locks and rewrite behavior."
       ],
       "sourceIds": [
         "alter",
@@ -54,8 +59,13 @@
       "id": "worked-change",
       "title": "Add a new value without erasing a newer write",
       "paragraphs": [
-        "Original example, assumptions: an order has a legacy delivery_note and the new application introduces instructions. Add a nullable instructions column first. During coexistence define which field is authoritative and keep both writers compatible; merely telling new code to write both does not update old writers. A temporary compatible write path or a deliberate no-old-writers gate is required before the new field can be trusted.",
-        "Backfill by stable primary-key ranges and a condition such as instructions IS NULL, using an explicit conversion. Assumption: 2,500 rows and batches of 500 require ceil(2,500 / 500) = 5 batches. Save a checkpoint only after its batch commits. If the process crashes after commit but before saving the checkpoint, repeating the batch must not overwrite newer converted data. Also make a final repair scan: a high-water mark alone can miss rows changed or created behind it."
+        "Original example, assumptions: an order has a legacy delivery_note and the new application introduces instructions. Add a nullable instructions column first.",
+        "During coexistence define which field is authoritative and keep both writers compatible; merely telling new code to write both does not update old writers.",
+        "A temporary compatible write path or a deliberate no-old-writers gate is required before the new field can be trusted.",
+        "Backfill by stable primary-key ranges and a condition such as instructions IS NULL, using an explicit conversion. Assumption: 2,500 rows and batches of 500 require ceil(2,500 / 500) = 5 batches.",
+        "Save a checkpoint only after its batch commits.",
+        "If the process crashes after commit but before saving the checkpoint, repeating the batch must not overwrite newer converted data.",
+        "Also make a final repair scan: a high-water mark alone can miss rows changed or created behind it."
       ],
       "diagram": {
         "title": "Compatible migration states",
@@ -86,8 +96,11 @@
       "id": "locks",
       "title": "Small SQL text can cause large blocking work",
       "paragraphs": [
-        "A migration's text length does not describe its cost. Many ALTER TABLE forms acquire ACCESS EXCLUSIVE unless the documentation says otherwise. A migration can wait behind an old transaction and then block later work. Set a deliberate lock-wait budget and observe blockers. A metadata-only change can still need a lock; 'no table rewrite' does not mean 'no operational risk'.",
-        "In PostgreSQL 18, adding a column with an appropriate non-volatile default can store the default in metadata without rewriting existing rows. A volatile default and several other forms can require a rewrite. Type changes can also rewrite a table and rebuild indexes, subject to documented exceptions. Check the exact version and statement before promising an instant change. Use realistic disposable data and a controlled concurrent session to inspect behavior, not a universal timing claim."
+        "A migration's text length does not describe its cost. Many ALTER TABLE forms acquire ACCESS EXCLUSIVE unless the documentation says otherwise. A migration can wait behind an old transaction and then block later work.",
+        "Set a deliberate lock-wait budget and observe blockers. A metadata-only change can still need a lock; 'no table rewrite' does not mean 'no operational risk'.",
+        "In PostgreSQL 18, adding a column with an appropriate non-volatile default can store the default in metadata without rewriting existing rows. A volatile default and several other forms can require a rewrite.",
+        "Type changes can also rewrite a table and rebuild indexes, subject to documented exceptions. Check the exact version and statement before promising an instant change.",
+        "Use realistic disposable data and a controlled concurrent session to inspect behavior, not a universal timing claim."
       ],
       "sourceIds": [
         "alter",
@@ -98,9 +111,15 @@
       "id": "validation-rollback",
       "title": "Prove the new rule before removing the old escape hatch",
       "paragraphs": [
-        "For supported foreign-key and check-constraint changes, NOT VALID can avoid the initial scan while enforcing the constraint for new changes; later VALIDATE CONSTRAINT checks existing rows with its documented lock. Verify which constraint forms support the option. It is not permission to leave old invalid data hidden forever. Record failed validation and a bounded repair procedure.",
-        "CREATE INDEX CONCURRENTLY reduces interference with writes but takes additional work, waits on relevant transactions and cannot run inside an ordinary transaction block. A failed concurrent build can leave an invalid index that needs inspection and repair. A migration framework that wraps everything in one transaction must account for this exception explicitly.",
-        "Rollback has two meanings: returning application code to an earlier version and undoing data changes. They are not equivalent. Once a column is dropped, values may be gone; once new code writes a richer representation, old code may not understand it. Keep the expansion compatible long enough to allow code rollback, preserve data where needed and prefer a forward repair when a reverse conversion loses information. Backup restore is a separate operation with its own verified recovery limits."
+        "For supported foreign-key and check-constraint changes, NOT VALID can avoid the initial scan while enforcing the constraint for new changes; later VALIDATE CONSTRAINT checks existing rows with its documented lock.",
+        "Verify which constraint forms support the option. It is not permission to leave old invalid data hidden forever. Record failed validation and a bounded repair procedure.",
+        "CREATE INDEX CONCURRENTLY reduces interference with writes but takes additional work, waits on relevant transactions and cannot run inside an ordinary transaction block.",
+        "A failed concurrent build can leave an invalid index that needs inspection and repair.",
+        "A migration framework that wraps everything in one transaction must account for this exception explicitly.",
+        "Rollback has two meanings: returning application code to an earlier version and undoing data changes. They are not equivalent.",
+        "Once a column is dropped, values may be gone; once new code writes a richer representation, old code may not understand it.",
+        "Keep the expansion compatible long enough to allow code rollback, preserve data where needed and prefer a forward repair when a reverse conversion loses information.",
+        "Backup restore is a separate operation with its own verified recovery limits."
       ],
       "prediction": {
         "question": "The new release works on a fresh database. Can the old column be dropped immediately?",

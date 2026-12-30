@@ -3,7 +3,7 @@
   "title": "Treat a webhook as a delivery, not an instruction to trust",
   "deck": "Verify the sender, save accepted work and expect duplicates or a different order.",
   "goal": "Build a bounded sender/receiver contract using the provider’s maintained SDK and durable recovery.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "prerequisites": [
     {
       "to": "/backend/lessons/message-delivery",
@@ -56,8 +56,11 @@
       "id": "server-calls-server",
       "title": "One server starts a request to another",
       "paragraphs": [
-        "A webhook is an HTTP notification sent to a configured receiver when an event occurs. It differs from a browser’s live connection: the sender acts as an HTTP client. The receiver may be unavailable, and the sender may not know whether a timeout happened before or after receipt. Design retries, expiry and duplicate identity explicitly.",
-        "Choose which event types and accounts the endpoint accepts. A public endpoint is not permission to trust any JSON arriving there. Authenticate the delivery through the provider’s maintained verification integration, then validate the event envelope and map it to your tenant/workflow. A verified provider event still does not grant arbitrary local object permission."
+        "A webhook is an HTTP notification sent to a configured receiver when an event occurs. It differs from a browser’s live connection: the sender acts as an HTTP client.",
+        "The receiver may be unavailable, and the sender may not know whether a timeout happened before or after receipt. Design retries, expiry and duplicate identity explicitly.",
+        "Choose which event types and accounts the endpoint accepts. A public endpoint is not permission to trust any JSON arriving there.",
+        "Authenticate the delivery through the provider’s maintained verification integration, then validate the event envelope and map it to your tenant/workflow.",
+        "A verified provider event still does not grant arbitrary local object permission."
       ],
       "sourceIds": [
         "webhooks",
@@ -69,8 +72,11 @@
       "id": "exact-representation",
       "title": "Preserve the bytes the SDK verifies",
       "paragraphs": [
-        "Stripe’s SDK verification expects the raw request body, the signature header and the correct endpoint secret. A generic JSON parser that reads and reserializes the body can change the bytes and break verification. Put the bounded raw-body route before incompatible parsing, use the documented SDK and enforce its timestamp/replay policy. Do not disable recency checks to make old fixtures pass.",
-        "Use the secret for the correct endpoint and environment; a CLI-forwarded endpoint and a deployed endpoint can have different secrets. Rotate using the provider’s supported overlap procedure and retire the previous secret afterward. Never log the secret or full authorization header. The local adapter deliberately injects the SDK boundary; it tests unchanged bytes and failure propagation, not an actual Stripe signature or a home-built signing scheme."
+        "Stripe’s SDK verification expects the raw request body, the signature header and the correct endpoint secret. A generic JSON parser that reads and reserializes the body can change the bytes and break verification.",
+        "Put the bounded raw-body route before incompatible parsing, use the documented SDK and enforce its timestamp/replay policy. Do not disable recency checks to make old fixtures pass.",
+        "Use the secret for the correct endpoint and environment; a CLI-forwarded endpoint and a deployed endpoint can have different secrets.",
+        "Rotate using the provider’s supported overlap procedure and retire the previous secret afterward.",
+        "Never log the secret or full authorization header. The local adapter deliberately injects the SDK boundary; it tests unchanged bytes and failure propagation, not an actual Stripe signature or a home-built signing scheme."
       ],
       "sourceIds": [
         "sdk",
@@ -81,8 +87,12 @@
       "id": "accept-then-process",
       "title": "Save the obligation before returning success",
       "paragraphs": [
-        "After verification and bounded envelope validation, persist a scoped event identity and accepted payload or durable reference, then respond according to the sender’s documented success contract. A worker performs expensive business processing later. If durable receipt fails, do not return a success response that makes the sender believe the event was accepted. Keep verification and receipt fast enough for the provider’s request budget.",
-        "A retry can carry the same event ID. Stripe also documents that separate event objects can sometimes describe the same underlying object/type; business-effect identity may therefore need more than transport-event identity. Do not blindly deduplicate every object/type pair forever: repeated legitimate updates can share those values. Use the event contract and version/business action to define what must happen once."
+        "After verification and bounded envelope validation, persist a scoped event identity and accepted payload or durable reference, then respond according to the sender’s documented success contract.",
+        "A worker performs expensive business processing later.",
+        "If durable receipt fails, do not return a success response that makes the sender believe the event was accepted. Keep verification and receipt fast enough for the provider’s request budget.",
+        "A retry can carry the same event ID.",
+        "Stripe also documents that separate event objects can sometimes describe the same underlying object/type; business-effect identity may therefore need more than transport-event identity.",
+        "Do not blindly deduplicate every object/type pair forever: repeated legitimate updates can share those values. Use the event contract and version/business action to define what must happen once."
       ],
       "sourceIds": [
         "webhooks",
@@ -119,8 +129,11 @@
       "id": "order-and-recovery",
       "title": "The next delivery may describe an earlier state",
       "paragraphs": [
-        "Stripe does not guarantee delivery order. An order-ready event may arrive before an earlier order-created event. Where the provider supports it, retrieve authoritative object state rather than treating arrival order as business time. Still protect local transitions against stale updates and duplicate effects. A verified request’s timestamp policy and the event’s business creation time are separate concepts.",
-        "Define what happens after automatic retries stop: operator redelivery, event listing/reconciliation or another documented recovery path. Manual redelivery can coexist with automatic retries. Keep event age, attempts, accepted-versus-processed state and processing failures visible. An event that was accepted but never completed is not fixed by sending 2xx faster."
+        "Stripe does not guarantee delivery order. An order-ready event may arrive before an earlier order-created event.",
+        "Where the provider supports it, retrieve authoritative object state rather than treating arrival order as business time.",
+        "Still protect local transitions against stale updates and duplicate effects. A verified request’s timestamp policy and the event’s business creation time are separate concepts.",
+        "Define what happens after automatic retries stop: operator redelivery, event listing/reconciliation or another documented recovery path. Manual redelivery can coexist with automatic retries.",
+        "Keep event age, attempts, accepted-versus-processed state and processing failures visible. An event that was accepted but never completed is not fixed by sending 2xx faster."
       ],
       "sourceIds": [
         "webhooks",
@@ -146,8 +159,11 @@
       "id": "when-you-are-the-sender",
       "title": "Own the sender’s contract too",
       "paragraphs": [
-        "Store outbound delivery intent durably, sign through a maintained supported integration, use bounded timeouts and retries, and publish an event-ID/schema/ordering/retention contract. Keep per-destination backlogs isolated enough that one broken receiver does not stall every customer. Explain whether the payload is a complete snapshot or a pointer to current state.",
-        "A user-configured destination is an outbound trust boundary: verify endpoint ownership where appropriate and apply SSRF/egress controls, including redirect behavior. Rotate credentials deliberately and expose safe delivery evidence for troubleshooting. Our local references establish the receiver adapter and database patterns; they do not connect to a real provider, send real notifications or certify a production webhook service."
+        "Store outbound delivery intent durably, sign through a maintained supported integration, use bounded timeouts and retries, and publish an event-ID/schema/ordering/retention contract.",
+        "Keep per-destination backlogs isolated enough that one broken receiver does not stall every customer. Explain whether the payload is a complete snapshot or a pointer to current state.",
+        "A user-configured destination is an outbound trust boundary: verify endpoint ownership where appropriate and apply SSRF/egress controls, including redirect behavior.",
+        "Rotate credentials deliberately and expose safe delivery evidence for troubleshooting.",
+        "Our local references establish the receiver adapter and database patterns; they do not connect to a real provider, send real notifications or certify a production webhook service."
       ],
       "sourceIds": [
         "webhooks",

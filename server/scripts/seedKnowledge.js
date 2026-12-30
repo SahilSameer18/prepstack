@@ -51,6 +51,7 @@ async function seedKnowledge({
   dryRun = flag('dry-run'),
   max = Number(arg('max', 0)) || 0,
   paceMs = Number(arg('pace', 700)),
+  allowOrphanDeletion = !flag('preserve-orphans'),
 } = {}) {
   const model = getModel();
   const dims = getDims();
@@ -65,6 +66,10 @@ async function seedKnowledge({
   if (dryRun) {
     console.log(`[dry-run] Total chunks: ${chunks.length}, unchanged: ${chunks.length - toEmbed.length}, to embed: ${toEmbed.length}, orphans to delete: ${orphanIds.length}`);
     return { total: chunks.length, toEmbed: toEmbed.length, embedded: 0, deleted: 0 };
+  }
+
+  if (orphanIds.length && !allowOrphanDeletion) {
+    throw new Error(`Seed stopped before writes: ${orphanIds.length} unrecognized existing chunks require review.`);
   }
 
   const batch = max > 0 ? toEmbed.slice(0, max) : toEmbed;

@@ -52,6 +52,7 @@ export default function BackendCurriculum() {
             <br />
             {availableBackendTopics.length} lesson families are available with practice and sources.
           </p>
+          <Link className="be-back" to="/backend/practice">Try connected service work <ArrowRight /></Link>
         </aside>
         <div>
           <label className="be-search">

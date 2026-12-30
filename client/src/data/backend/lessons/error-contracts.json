@@ -48,8 +48,11 @@
       "id": "classify-failure",
       "title": "Start with what is actually known",
       "paragraphs": [
-        "An error contract tells the client what failed, what it can safely do next and how to find support evidence. Separate invalid input, forbidden work, missing resources, state conflicts and unexpected dependency or server failures. A network disconnect before an HTTP response is a different observation from receiving a valid 503. Neither observation alone proves a protected effect did not happen.",
-        "A schema mistake the caller can fix should not become an unexplained 500. An unknown storage failure should not become a made-up field error. Map known failures at a boundary that understands their meaning. Preserve the underlying private diagnostic cause for investigation, while returning only information intended for that caller."
+        "An error contract tells the client what failed, what it can safely do next and how to find support evidence.",
+        "Separate invalid input, forbidden work, missing resources, state conflicts and unexpected dependency or server failures.",
+        "A network disconnect before an HTTP response is a different observation from receiving a valid 503. Neither observation alone proves a protected effect did not happen.",
+        "A schema mistake the caller can fix should not become an unexplained 500. An unknown storage failure should not become a made-up field error. Map known failures at a boundary that understands their meaning.",
+        "Preserve the underlying private diagnostic cause for investigation, while returning only information intended for that caller."
       ],
       "sourceIds": [
         "http",
@@ -60,8 +63,12 @@
       "id": "worked-problem",
       "title": "Give machines identity and people a useful message",
       "paragraphs": [
-        "Assume an order request contains quantity zero. This example uses 422 for syntactically valid content that violates accepted input rules. It returns application/problem+json with the shape below. The type URI identifies a stable problem definition; the title gives its short summary. Detail explains this occurrence. Instance identifies this occurrence if supplied, with access controls if resolving it reveals private data.",
-        "The optional errors extension supplies field-specific guidance. A client should branch on the documented type or stable extension code, not parse English detail text. RFC 9457 requires clients to ignore unknown extension members, allowing compatible additions. Its status member is advisory; the actual HTTP status still matters. Keep the emitted status and body consistent rather than sending every failure as HTTP 200."
+        "Assume an order request contains quantity zero. This example uses 422 for syntactically valid content that violates accepted input rules. It returns application/problem+json with the shape below.",
+        "The type URI identifies a stable problem definition; the title gives its short summary. Detail explains this occurrence.",
+        "Instance identifies this occurrence if supplied, with access controls if resolving it reveals private data.",
+        "The optional errors extension supplies field-specific guidance. A client should branch on the documented type or stable extension code, not parse English detail text.",
+        "RFC 9457 requires clients to ignore unknown extension members, allowing compatible additions. Its status member is advisory; the actual HTTP status still matters.",
+        "Keep the emitted status and body consistent rather than sending every failure as HTTP 200."
       ],
       "code": {
         "label": "Assumed validation response body",
@@ -76,8 +83,12 @@
       "id": "propagation",
       "title": "Give every failure one owner",
       "paragraphs": [
-        "The service reports a known application failure or raises an unexpected one. The controller or error boundary chooses the public mapping. A low-level helper should not both send a response and return a value that makes the controller continue as if nothing happened. That split ownership creates double sends and protected work after a denial.",
-        "Error propagation depends on the framework and execution boundary. Express error middleware uses its error continuation and four-argument handler. A returned promise rejection and an unrelated detached callback are not automatically the same path. Once streaming headers and content have started, a new status and complete JSON error document may no longer be possible. Define how to stop the stream and record its failure; do not pretend the client received a normal structured error."
+        "The service reports a known application failure or raises an unexpected one. The controller or error boundary chooses the public mapping.",
+        "A low-level helper should not both send a response and return a value that makes the controller continue as if nothing happened. That split ownership creates double sends and protected work after a denial.",
+        "Error propagation depends on the framework and execution boundary. Express error middleware uses its error continuation and four-argument handler.",
+        "A returned promise rejection and an unrelated detached callback are not automatically the same path.",
+        "Once streaming headers and content have started, a new status and complete JSON error document may no longer be possible.",
+        "Define how to stop the stream and record its failure; do not pretend the client received a normal structured error."
       ],
       "diagram": {
         "title": "One failure, two appropriate views",
@@ -120,8 +131,11 @@
       "id": "uncertainty-and-disclosure",
       "title": "An error is not permission to repeat an effect",
       "paragraphs": [
-        "The specific dangerous failure is reporting payment failed after a timeout and inviting a fresh charge, even though the provider may have accepted it. Preserve the operation's uncertain state and stable identity. Recovery belongs to the idempotency/deadline lessons; a prettier error envelope cannot resolve a cross-system outcome. Likewise, do not automatically label every dependency problem 502. Gateway status meanings and the actual role of the service matter.",
-        "Exclude stack traces, SQL, credentials, internal paths and raw submitted secrets from public detail. Even object existence can be sensitive, so not-found versus forbidden behavior must follow the access policy. Useful errors identify correction or support action without turning the problem document into a debugging dump. Bound validation-error lists and message sizes so one bad request cannot generate an excessive response."
+        "The specific dangerous failure is reporting payment failed after a timeout and inviting a fresh charge, even though the provider may have accepted it. Preserve the operation's uncertain state and stable identity.",
+        "Recovery belongs to the idempotency/deadline lessons; a prettier error envelope cannot resolve a cross-system outcome. Likewise, do not automatically label every dependency problem 502.",
+        "Gateway status meanings and the actual role of the service matter.",
+        "Exclude stack traces, SQL, credentials, internal paths and raw submitted secrets from public detail. Even object existence can be sensitive, so not-found versus forbidden behavior must follow the access policy.",
+        "Useful errors identify correction or support action without turning the problem document into a debugging dump. Bound validation-error lists and message sizes so one bad request cannot generate an excessive response."
       ],
       "prediction": {
         "question": "A timed-out order call returns a problem titled Temporary failure. Is a fresh create request now safe?",
@@ -178,5 +192,5 @@
     "Public output redaction and bounded field errors",
     "Lost-response uncertainty and safe client recovery"
   ],
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

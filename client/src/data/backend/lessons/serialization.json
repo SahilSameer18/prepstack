@@ -37,6 +37,20 @@
       "kind": "Official documentation",
       "url": "https://protobuf.dev/programming-guides/proto3/#updating",
       "scope": "Field-number evolution and binary/JSON compatibility differ; earlier opened batch 2 supplement."
+    },
+    {
+      "id": "audit-ecmascript",
+      "title": "ECMAScript — JSON serialization algorithms",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-serializejsonproperty",
+      "kind": "Standard",
+      "scope": "Fresh primary read during final audit: SerializeJSONProperty, SerializeJSONObject and SerializeJSONArray algorithms read directly; undefined omission/null, finite numbers, BigInt and cyclic structures."
+    },
+    {
+      "id": "audit-json-runtime",
+      "title": "MDN — JSON.stringify",
+      "kind": "Runtime reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+      "scope": "Fresh read: Description and exceptions, Date toJSON, enumerable own properties, Map/Set, replacer behavior; normative algorithms also read."
     }
   ],
   "sections": [
@@ -44,8 +58,11 @@
       "id": "wire-meaning",
       "title": "A common format is an agreement",
       "paragraphs": [
-        "Serialization turns an in-memory value into a representation another system can read. Deserialization reads that representation into local values. HTTP carries bytes. For exchanged JSON, UTF-8 tells both sides how characters become bytes; JSON tells them how values are written. Neither tells the server whether a particular person may create an order.",
-        "A client object and a server record need not have identical language types. They need matching meaning. JSON supports strings, numbers, booleans, null, objects and arrays. A top-level value need not be an object, and an array may mix types. Our order contract can deliberately require an object with uniform line items. That requirement belongs to our schema, not JSON grammar."
+        "Serialization turns an in-memory value into a representation another system can read. Deserialization reads that representation into local values. HTTP carries bytes.",
+        "For exchanged JSON, UTF-8 tells both sides how characters become bytes; JSON tells them how values are written. Neither tells the server whether a particular person may create an order.",
+        "A client object and a server record need not have identical language types. They need matching meaning. JSON supports strings, numbers, booleans, null, objects and arrays.",
+        "A top-level value need not be an object, and an array may mix types.",
+        "Our order contract can deliberately require an object with uniform line items. That requirement belongs to our schema, not JSON grammar."
       ],
       "diagram": {
         "title": "Where order meaning is established",
@@ -87,8 +104,11 @@
       "id": "worked-order",
       "title": "Walk one order across the wire",
       "paragraphs": [
-        "Assume a client sends the payload below. The order ID is text because it is an identifier, not a quantity. The amount is integer minor units with an explicit currency; this avoids an unstated decimal rounding policy. The delivery day is a date without a time zone because the business asks for a calendar day. A created-at instant would use a separate timestamp with an offset, such as a UTC timestamp ending in Z.",
-        "The server parses the text, then checks the field types, allowed currency and positive quantity. It does not accept a supplied owner field as verified identity. It creates its internal record and returns only the documented public order fields. Returning the complete database object would accidentally couple the API to internal columns and could expose private values."
+        "Assume a client sends the payload below. The order ID is text because it is an identifier, not a quantity. The amount is integer minor units with an explicit currency; this avoids an unstated decimal rounding policy.",
+        "The delivery day is a date without a time zone because the business asks for a calendar day. A created-at instant would use a separate timestamp with an offset, such as a UTC timestamp ending in Z.",
+        "The server parses the text, then checks the field types, allowed currency and positive quantity. It does not accept a supplied owner field as verified identity.",
+        "It creates its internal record and returns only the documented public order fields.",
+        "Returning the complete database object would accidentally couple the API to internal columns and could expose private values."
       ],
       "code": {
         "label": "Assumed request body, not an executed request",
@@ -104,8 +124,13 @@
       "id": "missing-null-precision",
       "title": "Successful parsing can still lose meaning",
       "paragraphs": [
-        "Missing, null and empty are different states. For this example's update contract, absent note means leave it unchanged, null means clear it, and an empty string means store an empty note if allowed. A default applied to all three would erase that distinction. Define defaults only for the cases the contract permits.",
-        "A common failure is decoding a large identifier as a floating-point number and then encoding it again. The resulting digits may differ even though parsing succeeded. JSON permits implementations to limit numeric precision; it does not promise every runtime preserves every numeric literal. Use an agreed text identifier and explicit money policy. Reject non-finite values; JSON has no NaN or Infinity literal. Duplicate object names also need a deliberate parser policy, since parsers do not all handle them identically."
+        "Missing, null and empty are different states. For this example's update contract, absent note means leave it unchanged, null means clear it, and an empty string means store an empty note if allowed.",
+        "A default applied to all three would erase that distinction.",
+        "Define defaults only for the cases the contract permits.",
+        "A common failure is decoding a large identifier as a floating-point number and then encoding it again. The resulting digits may differ even though parsing succeeded.",
+        "JSON permits implementations to limit numeric precision; it does not promise every runtime preserves every numeric literal. Use an agreed text identifier and explicit money policy.",
+        "Reject non-finite values; JSON has no NaN or Infinity literal.",
+        "Duplicate object names also need a deliberate parser policy, since parsers do not all handle them identically."
       ],
       "prediction": {
         "question": "The client omits note during an update. Should the server clear it?",
@@ -131,12 +156,37 @@
       "id": "formats-and-evolution",
       "title": "Choose formats and limits deliberately",
       "paragraphs": [
-        "Bound bytes, nesting and collection length before expensive work. Compression reduces transferred bytes but does not reduce the size of the decoded structure automatically. Decoding should construct data, never execute received code. Separate input allowlists from response-reader compatibility: accepting every writable field is dangerous, while rejecting every new response field may break an otherwise compatible client.",
-        "JSON and XML are text formats; Protocol Buffers uses a schema-driven binary representation. YAML is also useful in configuration contexts. Human readability, tooling, types, compatibility and measured workload matter more than a universal claim that binary is faster. With Protocol Buffers, field numbers are part of the binary contract and must not be casually reused. A change safe for binary readers may have different effects through a JSON mapping. Keep format-specific detail in the selected format's own documentation."
+        "Bound bytes, nesting and collection length before expensive work. Compression reduces transferred bytes but does not reduce the size of the decoded structure automatically.",
+        "Decoding should construct data, never execute received code.",
+        "Separate input allowlists from response-reader compatibility: accepting every writable field is dangerous, while rejecting every new response field may break an otherwise compatible client.",
+        "JSON and XML are text formats; Protocol Buffers uses a schema-driven binary representation. YAML is also useful in configuration contexts.",
+        "Human readability, tooling, types, compatibility and measured workload matter more than a universal claim that binary is faster.",
+        "With Protocol Buffers, field numbers are part of the binary contract and must not be casually reused.",
+        "A change safe for binary readers may have different effects through a JSON mapping. Keep format-specific detail in the selected format's own documentation."
       ],
       "sourceIds": [
         "json",
         "protobuf"
+      ]
+    },
+    {
+      "id": "runtime-json-mapping",
+      "title": "A runtime value is not automatically a JSON value",
+      "paragraphs": [
+        "JavaScript JSON.stringify is one concrete runtime contract. Without a custom conversion, an object property whose value is undefined is omitted, while an undefined array entry becomes null.",
+        "Non-finite numbers such as NaN also become null.",
+        "A server that needs to reject these states must validate before encoding; otherwise a successful stringify can hide the distinction.",
+        "A BigInt value normally throws unless an explicit supported conversion handles it. Cyclic objects also fail.",
+        "Ordinary Map and Set entries do not become JSON object properties automatically; choose an explicit array/object representation.",
+        "Date uses its toJSON conversion, so its resulting timestamp must still match the API contract. A native class instance does not carry its full type identity through JSON.",
+        "Build a small accepted transfer object instead of serializing an arbitrary database or runtime object.",
+        "Choose mappings for identifiers, money, collections and dates; then check exact output, round-trip meaning and failures using the actual runtime and configured serializer.",
+        "A custom toJSON or replacer can change behavior, so pin that configuration.",
+        "Parsing the returned JSON cannot restore information that was never transmitted."
+      ],
+      "sourceIds": [
+        "audit-ecmascript",
+        "audit-json-runtime"
       ]
     }
   ],
@@ -172,5 +222,5 @@
     "Presence-aware update and safe response projection",
     "Old/new field compatibility matrix"
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

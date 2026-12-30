@@ -131,7 +131,7 @@ export default function RoadmapDetail() {
               {step.time && <p className="mb-3">Earlier study-time guide: {step.time}. This is not a calibrated completion promise.</p>}
               <ul className="list-disc space-y-2 pb-3 pl-5">{step.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
             </details>
-            <RoadmapStepResources key={stepId} step={step} isDsa={roadmap.slug === 'dsa'} />
+            <RoadmapStepResources key={stepId} step={step} isDsa={roadmap.slug === 'dsa'} roadmapSlug={roadmap.slug} />
             {nextStep && <Link to={{ hash: previewFragment(nextStep.id) }} onClick={followStep} className="mt-6 flex min-h-12 items-center justify-between gap-4 rounded-lg border border-ink/20 px-4 py-3 text-sm font-semibold text-fg transition-colors hover:border-brand/50"><span><span className="mb-1 block text-xs font-normal text-muted">Next core step</span>{nextStep.title}</span><ArrowRight aria-hidden="true" className="shrink-0 text-brand" /></Link>}
           </article>
         </div>}

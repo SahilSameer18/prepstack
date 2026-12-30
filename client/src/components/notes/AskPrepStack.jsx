@@ -26,7 +26,8 @@ export default function AskPrepStack({ subject = null, heading = "Ask PrepStack"
   const sourceName = subject === 'behavioral' ? 'public Behavioral and project-defense guides'
     : subject === 'dsa' ? 'DSA Thinking guides'
       : subject === 'lld' ? 'public LLD explanations'
-        : subject === 'sql' ? 'public SQL lessons' : 'CS notes';
+        : subject === 'sql' ? 'public SQL lessons'
+          : subject === 'backend' ? 'public Backend Engineering lessons' : 'CS notes';
   const { user } = useAuth();
   const [question, setQuestion] = useState("");
   const [interviewMode, setInterviewMode] = useState(false);

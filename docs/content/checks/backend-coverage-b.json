@@ -1,0 +1,1824 @@
+{
+  "audit": "backend-final-coverage-b",
+  "reviewed": "2026-12-30",
+  "scope": {
+    "entries": [
+      11,
+      20
+    ],
+    "chapters": 109,
+    "batch3": 55,
+    "batch4": 54
+  },
+  "counts": {
+    "corrected-context": 31,
+    "taught": 46,
+    "linked-context": 15,
+    "needs-fix": 15,
+    "promotional": 2
+  },
+  "chapters": [
+    {
+      "chapter": "11.01",
+      "entry": 11,
+      "title": "Introduction to API design",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/http-contracts#resource-representation"
+      ],
+      "rationale": "REST naming is convention; RPC/GraphQL/MPA/SPA remain framing.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.02",
+      "entry": 11,
+      "title": "History and core constraints",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/http-contracts#resource-representation"
+      ],
+      "rationale": "Six constraints retained; historical crisis/date claims not needed.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.03",
+      "entry": 11,
+      "title": "Understanding REST principles",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/http-contracts#resource-representation"
+      ],
+      "rationale": "Stateless interaction permits durable resources; any-instance handling needs compatible deployment.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.04",
+      "entry": 11,
+      "title": "URL structure and design",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/http-contracts#resource-representation"
+      ],
+      "rationale": "Resource/state/representation distinction; client kind does not mandate HTML or JSON.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.05",
+      "entry": 11,
+      "title": "API route conventions",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/http-contracts#resource-representation"
+      ],
+      "rationale": "Route plurals/version conventions; URI anatomy and relationships coordinated with audit A.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.06",
+      "entry": 11,
+      "title": "HTTP methods and idempotency",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/http-contracts#repeats-and-versions"
+      ],
+      "rationale": "PUT/DELETE intended effect; PATCH append versus set; POST deduplication; idempotency reader owns atomic/remote recovery.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.07",
+      "entry": 11,
+      "title": "API design workflow",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/openapi#describe-boundary"
+      ],
+      "rationale": "Requirements and contract before implementation; no integration percentages/tool-weight claims.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.08",
+      "entry": 11,
+      "title": "Resource and schema design",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/http-contracts#resource-representation"
+      ],
+      "rationale": "Resource does not have to map to one table; model user actions before storage.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.09",
+      "entry": 11,
+      "title": "Implementing CRUD operations",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/http-contracts#order-contract"
+      ],
+      "rationale": "Create/list/read statuses exist; public projections need database-reads#public-projection.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/database-reads#public-projection"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/database-reads#public-projection"
+      ]
+    },
+    {
+      "chapter": "11.10",
+      "entry": 11,
+      "title": "Pagination and sorting",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/pagination#bounded-collection"
+      ],
+      "rationale": "Defaults/caps/count cost/empty policy plus offset-worked insertion movement.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.11",
+      "entry": 11,
+      "title": "Filtering and custom actions",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/pagination#cursor-mechanism"
+      ],
+      "rationale": "Actual chapter sorting/defaults: scope, tie keys and controlled sort identifiers, not raw input.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.12",
+      "entry": 11,
+      "title": "Advanced API implementation",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/http-contracts#order-contract"
+      ],
+      "rationale": "PATCH/GET/DELETE and empty collection versus absent item; MPA/SPA does not choose semantics.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.13",
+      "entry": 11,
+      "title": "Consistent API design patterns",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/error-contracts#worked-problem"
+      ],
+      "rationale": "Consistent shapes and machine identity; statuses depend on actual outcome.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.14",
+      "entry": 11,
+      "title": "Project resource endpoints",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/authorization#identity-and-authority"
+      ],
+      "rationale": "Nested project/org routes do not authorize; relationship navigation coordinated with audit A.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "11.15",
+      "entry": 11,
+      "title": "API best practices summary",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/openapi#evolve-compatible"
+      ],
+      "rationale": "Document errors/filters/actions/compatibility; UI requests are narrated source observations.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "12.01",
+      "entry": 12,
+      "title": "Introduction to databases",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#state-lifetimes"
+      ],
+      "rationale": "Persistence and durable/process/request lifetime; browser/contact analogies context.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "12.02",
+      "entry": 12,
+      "title": "Disk-based systems",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#state-lifetimes"
+      ],
+      "rationale": "Disk/RAM is not database/cache; configured persistence decides durability.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "12.03",
+      "entry": 12,
+      "title": "Database management systems",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/transactions#invariant"
+      ],
+      "rationale": "Declared constraints and concurrency protect named rules; DBMS is not arbitrary correctness/scaling.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "12.04",
+      "entry": 12,
+      "title": "Limitations of text files",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/transactions#conditional"
+      ],
+      "rationale": "File lost-update maps to atomic mutation; using database alone does not resolve race.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "12.05",
+      "entry": 12,
+      "title": "SQL vs NoSQL",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/database-reads#query-count"
+      ],
+      "rationale": "SQL/document choice context: document validation and relational JSON defeat absolute split.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "12.06",
+      "entry": 12,
+      "title": "Choosing Postgres",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/database-reads#plan"
+      ],
+      "rationale": "PostgreSQL teaching choice; preferences, licensing and cross-vendor portability not universal guarantees.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "12.07",
+      "entry": 12,
+      "title": "Postgres data types",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/serialization#missing-null-precision"
+      ],
+      "rationale": "Wire null/precision exists; stored type/time corrections need database-reads#schema-values.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/database-reads#schema-values"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/database-reads#schema-values"
+      ]
+    },
+    {
+      "chapter": "12.08",
+      "entry": 12,
+      "title": "Database migrations",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/schema-migrations#compatibility"
+      ],
+      "rationale": "Versioned evolution, mixed versions and rollback/data-loss limits.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "12.09",
+      "entry": 12,
+      "title": "Designing a schema",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/transactions#invariant"
+      ],
+      "rationale": "Atomicity exists; PK/FK/junction/null/delete rules need database-reads#schema-values.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/database-reads#schema-values"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/database-reads#schema-values"
+      ]
+    },
+    {
+      "chapter": "12.10",
+      "entry": 12,
+      "title": "Data seeding",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/testing#trust-the-run"
+      ],
+      "rationale": "Repeatable fixtures exist; isolated rerunnable sample rows need database-reads#seed-boundary.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/database-reads#seed-boundary"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/database-reads#seed-boundary"
+      ]
+    },
+    {
+      "chapter": "12.11",
+      "entry": 12,
+      "title": "Querying data",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/database-reads#query-count"
+      ],
+      "rationale": "Joins/bounds/binding exist; optional profile and private output need database-reads#public-projection.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/database-reads#public-projection"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/database-reads#public-projection"
+      ]
+    },
+    {
+      "chapter": "12.12",
+      "entry": 12,
+      "title": "Advanced database features",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/database-reads#index-fit"
+      ],
+      "rationale": "Plan/index tradeoffs exist; duplicate indexes/backward scan/trigger clock need database-reads#schema-values.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/database-reads#schema-values"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/database-reads#schema-values"
+      ]
+    },
+    {
+      "chapter": "13.01",
+      "entry": 13,
+      "title": "Understanding caching basics",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/caching#copy"
+      ],
+      "rationale": "Reusable suitable copy/source truth; subset not mandatory.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "13.02",
+      "entry": 13,
+      "title": "Google search caching example",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/caching#normal-flow"
+      ],
+      "rationale": "Cache-aside example retained; Google private cache architecture unverified.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "13.03",
+      "entry": 13,
+      "title": "Netflix and CDN technology",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/object-storage#delivery"
+      ],
+      "rationale": "Edge/local media delivery retained; Netflix placement/ML/internal quantities not inferred.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "13.04",
+      "entry": 13,
+      "title": "Social media trending topics",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/caching#copy"
+      ],
+      "rationale": "Precomputed trends are illustration; X GPU/Redis/refresh algorithm unverified.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "13.05",
+      "entry": 13,
+      "title": "Network level caching in depth",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/caching#normal-flow"
+      ],
+      "rationale": "CDN hit/miss/origin/TTL; DNS routing separate from resource caching.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "13.06",
+      "entry": 13,
+      "title": "DNS caching layers",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/http-contracts#headers-and-browsers"
+      ],
+      "rationale": "Resolver/OS/browser DNS caching prerequisite; no fixed order/root-machine-count promise.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "13.07",
+      "entry": 13,
+      "title": "Hardware and in-memory caches",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/caching#copy"
+      ],
+      "rationale": "CPU hierarchy/prefetch OS context; process/shared state and configured Redis persistence differ.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "13.08",
+      "entry": 13,
+      "title": "Caching strategies and eviction",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/caching#normal-flow"
+      ],
+      "rationale": "Cache-aside/races taught; approximate LRU/LFU/noeviction need caching#eviction-policy. Audit C owns write-through/behind.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/caching#eviction-policy"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/caching#eviction-policy"
+      ]
+    },
+    {
+      "chapter": "13.09",
+      "entry": 13,
+      "title": "Practical use cases for caching",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/caching#failure-privacy"
+      ],
+      "rationale": "Product/weather/profile freshness; sessions/counters are not disposable; backpressure#rate-policy owns trusted key/counters.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "14.01",
+      "entry": 14,
+      "title": "Introduction to background jobs",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/durable-background-work#choose-the-boundary"
+      ],
+      "rationale": "Email accepted/pending/delivered/verified differ; durable intent and resend path.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "14.02",
+      "entry": 14,
+      "title": "How background tasks work",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/durable-background-work#commit-intent"
+      ],
+      "rationale": "Serialization/identity/worker/queue are chosen contracts, not language/process universal rules.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "14.03",
+      "entry": 14,
+      "title": "Technical architecture",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/message-delivery#different-promises"
+      ],
+      "rationale": "Publisher/consumer/business completion differ; pubsub is not universally durable queue.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "14.04",
+      "entry": 14,
+      "title": "Types of background tasks",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/task-scheduling#two-responsibilities"
+      ],
+      "rationale": "Oneoff/recurring/dependent work; deletion state and expiry enforcement differ from cleanup.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "14.05",
+      "entry": 14,
+      "title": "Design considerations",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/durable-background-work#relay-and-recover"
+      ],
+      "rationale": "Bounded fanout/batches/claim recovery; batch is not transaction or dependency graph.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "14.06",
+      "entry": 14,
+      "title": "Best practices and summary",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/message-delivery#poison-and-replay"
+      ],
+      "rationale": "Idempotency/transactions/remote effects differ; bounded retries, age, ordering and operator recovery.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "15.01",
+      "entry": 15,
+      "title": "The SQL search problem",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/search#meaning"
+      ],
+      "rationale": "Exact/substring/fulltext are separate questions; catalogue story hypothetical.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "15.02",
+      "entry": 15,
+      "title": "Requirements for better search",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/search#rank"
+      ],
+      "rationale": "Quality/latency/typo/user intent requirements before engine choice.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "15.03",
+      "entry": 15,
+      "title": "Databases as librarians",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/search#inverted"
+      ],
+      "rationale": "Term index replaces universal scan analogy; databases also rank and index.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "15.04",
+      "entry": 15,
+      "title": "The information explosion",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/database-reads#plan"
+      ],
+      "rationale": "ILIKE work depends on actual index/query; growth story establishes no universal scan.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "15.05",
+      "entry": 15,
+      "title": "Inverted index technology",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/search#inverted"
+      ],
+      "rationale": "Posting-list intersection, tokenization and positions, not book-page numbers.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "15.06",
+      "entry": 15,
+      "title": "Apache Lucene and Elasticsearch",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/search#rank"
+      ],
+      "rationale": "Lucene/Elastic and PostgreSQL alternatives; not every engine or Google asserted Lucene.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "15.07",
+      "entry": 15,
+      "title": "Relevance scoring algorithms",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/search#rank"
+      ],
+      "rationale": "Boosts named; BM25 ingredients need search#provider-search-contracts.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/search#provider-search-contracts"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/search#provider-search-contracts"
+      ]
+    },
+    {
+      "chapter": "15.08",
+      "entry": 15,
+      "title": "Advanced search features",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/search#rank"
+      ],
+      "rationale": "Frequency/rarity/length/text-keyword/boost distinction needs search#provider-search-contracts.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/search#provider-search-contracts"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/search#provider-search-contracts"
+      ]
+    },
+    {
+      "chapter": "15.09",
+      "entry": 15,
+      "title": "Elasticsearch use cases",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/search#rank"
+      ],
+      "rationale": "Completion/fuzzy/suggestion distinctions and shared log workload need search#provider-search-contracts.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/search#provider-search-contracts"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/search#provider-search-contracts"
+      ]
+    },
+    {
+      "chapter": "15.10",
+      "entry": 15,
+      "title": "Demo project setup",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/search#derived-state"
+      ],
+      "rationale": "Next/Neon/Elastic/CSV setup narrated, not repeated experiment or redistributable dataset.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "15.11",
+      "entry": 15,
+      "title": "Populating the databases",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/search#derived-state"
+      ],
+      "rationale": "Stable ID/item failure mentioned; bounded partial imports need search#bounded-import.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/search#bounded-import"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/search#bounded-import"
+      ]
+    },
+    {
+      "chapter": "15.12",
+      "entry": 15,
+      "title": "API implementation",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/search#meaning"
+      ],
+      "rationale": "Plain input versus strict syntax needs search#provider-search-contracts; bounds/permission remain.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [
+        "/backend/lessons/search#provider-search-contracts"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/search#provider-search-contracts"
+      ]
+    },
+    {
+      "chapter": "15.13",
+      "entry": 15,
+      "title": "Performance benchmark results",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/database-reads#plan"
+      ],
+      "rationale": "Equal count/region cannot prove equal work; semantics/payload/state/capacity/latency distribution required.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch3.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "16.01",
+      "entry": 16,
+      "title": "The reality of backend errors",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/error-contracts#classify-failure"
+      ],
+      "rationale": "Failure/business refusal/unknown outcome differ; useful result matters.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "16.02",
+      "entry": 16,
+      "title": "Understanding logic errors",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/testing#risk-and-oracle"
+      ],
+      "rationale": "Double discount can run without crash; explicit business rules and expected result, not retries.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "16.03",
+      "entry": 16,
+      "title": "Database error management",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/transactions#locks-retries"
+      ],
+      "rationale": "Constraint/pool/deadlock differ; whole-transaction retry and domain-aware mapping.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "16.04",
+      "entry": 16,
+      "title": "External service failures",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/timeouts-and-retries#boundary"
+      ],
+      "rationale": "Finite budget/backoff/idempotency; no until-success retries or cache as payment authority.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "16.05",
+      "entry": 16,
+      "title": "Input validation best practices",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/validation#boundary-rules"
+      ],
+      "rationale": "Syntax/shape/business meaning and stored invariants; validation not universal security.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "16.06",
+      "entry": 16,
+      "title": "Configuration error prevention",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/configuration#startup-and-reload"
+      ],
+      "rationale": "Essential settings before readiness; optional disable; old deployment availability not universal.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "16.07",
+      "entry": 16,
+      "title": "Proactive error detection",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/safe-shipping#ready-versus-alive"
+      ],
+      "rationale": "Probe purpose and business result differ; historical synthetic proves no future success; none run here.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "16.08",
+      "entry": 16,
+      "title": "Monitoring and observability",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/observability#useful-outcome"
+      ],
+      "rationale": "Business completions/denominators/bounded labels/latency/throughput/contextual logs.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "16.09",
+      "entry": 16,
+      "title": "Handling errors gracefully",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/safe-shipping#restore-and-learn"
+      ],
+      "rationale": "Bounded mitigation; restore/WAL and recovery evidence separate from restart/caching slogans.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "16.10",
+      "entry": 16,
+      "title": "Global error handling",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/error-contracts#propagation"
+      ],
+      "rationale": "Layer/driver/context determine meaning; empty list/FK not automatic 404; detached work has owner.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "16.11",
+      "entry": 16,
+      "title": "Security implications",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/error-contracts#uncertainty-and-disclosure"
+      ],
+      "rationale": "Safe public errors/protected logs reduce disclosure; binding/enumeration controls still required.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "17.01",
+      "entry": 17,
+      "title": "Introduction to config",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/configuration#effective-settings"
+      ],
+      "rationale": "Flags/timeouts/metrics/settings beyond secrets; source/type/unit/apply time.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "17.02",
+      "entry": 17,
+      "title": "E-commerce example",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/configuration#secret-boundary"
+      ],
+      "rationale": "Keys/flags/pool settings have different read/change authority; example numbers not defaults.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "17.03",
+      "entry": 17,
+      "title": "Challenges in modern systems",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/configuration#effective-settings"
+      ],
+      "rationale": "Clear inventory works for monolith; remote config server not required.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "17.04",
+      "entry": 17,
+      "title": "Sponsor: Sevalla",
+      "disposition": "promotional",
+      "targets": [
+        "/backend/lessons/safe-shipping#choose-hosting"
+      ],
+      "rationale": "Historical Sevalla ad/prices/trials/infrastructure/compliance claims excluded as requirements.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "17.05",
+      "entry": 17,
+      "title": "Types of configuration",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/configuration#effective-settings"
+      ],
+      "rationale": "Categories overlap; timeout not automatically 504; flag grants no permission.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "17.06",
+      "entry": 17,
+      "title": "Config storage and sources",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/configuration#effective-settings"
+      ],
+      "rationale": "Deterministic precedence, explicit parsing/missing/empty rules; format popularity/repository guesses omitted.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "17.07",
+      "entry": 17,
+      "title": "Environment specific config",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/configuration#environment-parity"
+      ],
+      "rationale": "Isolated credentials/environment differences/pool multiplication/versioned release/reload.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "17.08",
+      "entry": 17,
+      "title": "Security and validation",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/configuration#secret-boundary"
+      ],
+      "rationale": "Least privilege/rotation/validation; provider is not universal protection or generic private-key decrypt flow.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "18.01",
+      "entry": 18,
+      "title": "Introduction to observability",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/observability#useful-outcome"
+      ],
+      "rationale": "Partial visibility, useful outcomes and explicit conventions.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "18.02",
+      "entry": 18,
+      "title": "Why distributed systems need it",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/observability#logs-metrics-traces"
+      ],
+      "rationale": "Cross-component correlation useful with one or many instances.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "18.03",
+      "entry": 18,
+      "title": "The fundamentals of logging",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/observability#logs-metrics-traces"
+      ],
+      "rationale": "Bounded timestamped lifecycle/security events and safe context.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "18.04",
+      "entry": 18,
+      "title": "Monitoring system health",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/observability#useful-outcome"
+      ],
+      "rationale": "Traffic/CPU/memory/pool saturation; no universal polling interval.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "18.05",
+      "entry": 18,
+      "title": "The three pillars of observability",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/observability#logs-metrics-traces"
+      ],
+      "rationale": "Events/populations/causal paths differ; three products not automatic diagnosis.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "18.06",
+      "entry": 18,
+      "title": "Debugging workflow",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/observability#diagnose-and-recover"
+      ],
+      "rationale": "Evidence/hypothesis workflow; statuses above 200 not all failures; correlation not proof.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "18.07",
+      "entry": 18,
+      "title": "Platform as a service options",
+      "disposition": "promotional",
+      "targets": [
+        "/backend/lessons/safe-shipping#choose-hosting"
+      ],
+      "rationale": "Sevalla claims historical advertising; no hosted stack/signup required.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "18.08",
+      "entry": 18,
+      "title": "Log levels and formatting",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/observability#logs-metrics-traces"
+      ],
+      "rationale": "Levels/formats are team/library policy; debug/JSON rules not universal.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "18.09",
+      "entry": 18,
+      "title": "Implementing monitoring in Go",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/observability#logs-metrics-traces"
+      ],
+      "rationale": "Go/NewRelic init optional context; legacy Promtail not required fresh default.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "18.10",
+      "entry": 18,
+      "title": "Instrumenting code for traces",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/request-context#scoped-values"
+      ],
+      "rationale": "Context propagation and root/child lifetime; private todo/email/SQL not default telemetry.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "18.11",
+      "entry": 18,
+      "title": "Reviewing data in New Relic",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/observability#interpretation"
+      ],
+      "rationale": "Narrated 401/latency/memory dashboard not benchmark; span status differs by side.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "19.01",
+      "entry": 19,
+      "title": "The problem of shutdowns",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#failure-recovery"
+      ],
+      "rationale": "Planned drain reduces interruption; unknown payments require durable identity, not zero-downtime guarantee.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "19.02",
+      "entry": 19,
+      "title": "Process lifecycle",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#state-lifetimes"
+      ],
+      "rationale": "Start/run/stop and state lifetimes; crashes skip cleanup.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "19.03",
+      "entry": 19,
+      "title": "Interprocess communication",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#state-lifetimes"
+      ],
+      "rationale": "Signal IPC is OS context; no polling requirement/universal Windows claim.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "19.04",
+      "entry": 19,
+      "title": "Polite termination signals",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#budgets-and-runtime"
+      ],
+      "rationale": "Manager/runtime signal and deadline policies differ.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "19.05",
+      "entry": 19,
+      "title": "Handling SIGINT interrupts",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#state-lifetimes"
+      ],
+      "rationale": "Ctrl+C one development path; SIGINT not physical-keyboard-only.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "19.06",
+      "entry": 19,
+      "title": "The kill signal",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#failure-recovery"
+      ],
+      "rationale": "Forced stop skips cleanup; OS reclaims resources; unlike machine power loss.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "19.07",
+      "entry": 19,
+      "title": "Connection draining",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#drain-worked"
+      ],
+      "rationale": "Stop admission including existing connection work; settle before clients close.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "19.08",
+      "entry": 19,
+      "title": "Setting timeouts",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#budgets-and-runtime"
+      ],
+      "rationale": "Nested budgets/readiness propagation/stream policy, no fixed universal seconds.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "19.09",
+      "entry": 19,
+      "title": "Resource cleanup",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#failure-recovery"
+      ],
+      "rationale": "Dependency lifetime order; open PG rollback differs from committed/remote unknown effect.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "19.10",
+      "entry": 19,
+      "title": "Implementation example",
+      "disposition": "linked-context",
+      "targets": [
+        "/backend/lessons/graceful-shutdown#budgets-and-runtime"
+      ],
+      "rationale": "Quiet Go/Asynq Ctrl+C narrated; Node reference has separate evidence, no source demo repeated.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.01",
+      "entry": 20,
+      "title": "Introduction to Security",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/trust-boundaries#draw-the-boundary"
+      ],
+      "rationale": "Distinct input/interpreter controls, not global security guarantee.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.02",
+      "entry": 20,
+      "title": "Injection Attacks Overview",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/trust-boundaries#interpreters"
+      ],
+      "rationale": "SQL/document query shape/shell destinations need own binding/limits.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.03",
+      "entry": 20,
+      "title": "SQL Injection Deep Dive",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/trust-boundaries#interpreters"
+      ],
+      "rationale": "Fixed query structure and values; no attack or security-strength research.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.04",
+      "entry": 20,
+      "title": "Parameterized Queries (Prevention)",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/trust-boundaries#interpreters"
+      ],
+      "rationale": "Bind values; identifiers use mapping; validation/grants/authorization differ.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.05",
+      "entry": 20,
+      "title": "Command Injection",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/trust-boundaries#interpreters"
+      ],
+      "rationale": "Avoid shell; supported executable/argv and resource/path controls; no demo reconstructed.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.06",
+      "entry": 20,
+      "title": "Authentication Security & Password Storage",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#login-and-recovery"
+      ],
+      "rationale": "Maintained password library/factor/recovery guidance; no cracking/custom crypto.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.07",
+      "entry": 20,
+      "title": "Session Management & Cookie Security",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#cookie-session"
+      ],
+      "rationale": "Cookie scope/Secure/HttpOnly/SameSite/rotation/expiry/revocation limits.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.08",
+      "entry": 20,
+      "title": "JWT & Stateless Authentication",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/sessions-and-tokens#token-contract"
+      ],
+      "rationale": "JWT not transport; established verifier/issuer/audience/purpose/time/algorithm policy.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.09",
+      "entry": 20,
+      "title": "Rate Limiting Strategies",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/backpressure#rate-policy"
+      ],
+      "rationale": "Actual heading continues JWT: iat not exp; layered rate limits avoid universal lockout values.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.10",
+      "entry": 20,
+      "title": "Authorization Vulnerabilities (BOLA/BFLA)",
+      "disposition": "corrected-context",
+      "targets": [
+        "/backend/lessons/authorization#one-policy"
+      ],
+      "rationale": "JWT revocation continuation then BOLA/BFLA: tenant/object/action/function policy everywhere; UUID/hidden menu not permission.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.11",
+      "entry": 20,
+      "title": "Cross-Site Scripting (XSS)",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/trust-boundaries#interpreters"
+      ],
+      "rationale": "Safe render exists; XSS category overlap and CSP/framing need trust-boundaries#browser-defense-policy.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [
+        "/backend/lessons/trust-boundaries#browser-defense-policy"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/trust-boundaries#browser-defense-policy"
+      ]
+    },
+    {
+      "chapter": "20.12",
+      "entry": 20,
+      "title": "CSRF Overview",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/trust-boundaries#browser-and-network"
+      ],
+      "rationale": "CSRF/CORS/SameSite differ; policy enforcement versus reporting needs trust-boundaries#browser-defense-policy.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [
+        "/backend/lessons/trust-boundaries#browser-defense-policy"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/trust-boundaries#browser-defense-policy"
+      ]
+    },
+    {
+      "chapter": "20.13",
+      "entry": 20,
+      "title": "Security Misconfiguration",
+      "disposition": "taught",
+      "targets": [
+        "/backend/lessons/configuration#secret-boundary"
+      ],
+      "rationale": "Rotate leaked credentials; safe logs all levels/debug policy; CORS is not general request denial.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [],
+      "resolutionTargets": []
+    },
+    {
+      "chapter": "20.14",
+      "entry": 20,
+      "title": "Security Mindset & Resources",
+      "disposition": "needs-fix",
+      "targets": [
+        "/backend/lessons/trust-boundaries#failure-and-review"
+      ],
+      "rationale": "Layered review exists; clickjacking/framing and middleware limits need trust-boundaries#browser-defense-policy.",
+      "sourceDetail": "docs/content/source-notes/backend-phase140-batch4.md",
+      "supplementTargets": [
+        "/backend/lessons/trust-boundaries#browser-defense-policy"
+      ],
+      "resolutionTargets": [
+        "/backend/lessons/trust-boundaries#browser-defense-policy"
+      ]
+    }
+  ],
+  "supplementalSections": [
+    {
+      "slug": "caching",
+      "id": "eviction-policy",
+      "title": "Expiry and memory pressure are different",
+      "paragraphs": [
+        "Expiry ends an entry's permitted lifetime. Invalidation rejects a copy after a known change. Eviction removes entries to keep memory within the configured capacity. An entry can be evicted while its TTL still has time left. Setting a TTL does not select an eviction policy.",
+        "Least recently used, or LRU, prefers entries not used recently. Least frequently used, or LFU, prefers less-used entries. Redis selection is approximate, so a classroom ordering is not a promise of the exact next victim. Policies differ in whether every key or only expiring keys can be selected. volatile-ttl prefers expiring keys with less time remaining under pressure; that is not ordinary expiry.",
+        "With noeviction, operations requiring more memory can fail rather than discarding keys under that policy. Handle those errors. A disposable product copy can use a bounded source fallback; a sole session or rate-limit counter needs its own loss/failure policy. Watch evictions, rejected writes and source load together."
+      ],
+      "sourceIds": [
+        "eviction"
+      ],
+      "sources": [
+        {
+          "id": "eviction",
+          "title": "Redis approximate LRU/LFU, volatile policies and noeviction.",
+          "kind": "official documentation",
+          "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+          "scope": "Redis approximate LRU/LFU, volatile policies and noeviction.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        }
+      ]
+    },
+    {
+      "slug": "database-reads",
+      "id": "public-projection",
+      "title": "Choose public columns before building the response",
+      "paragraphs": [
+        "A database row is an internal record, not the public response. Select only the fields the operation may expose and build output from that allowlist. SELECT * and RETURNING * can include password hashes or fields added later. A hash remains private account data. Apply the same review to list, get, create, update and nested records.",
+        "A LEFT JOIN keeps a user when no profile matches; an INNER JOIN does not. Choose a missing-profile representation deliberately, such as null. A later filter on a right-hand field can discard missing-profile rows. Limit the parent set before expanding child collections and keep caller scope on related data. The existing SQL joins guide covers matching and filter placement in detail.",
+        "Keep values in driver parameters and choose sort fields/directions through application-owned mappings. A GUI value prompt does not prove actual application binding. Leave omitted PATCH fields unchanged; accept explicit null only when the contract and stored rules allow it. Interpret zero affected rows using the domain rather than a universal 404 rule."
+      ],
+      "sourceIds": [
+        "constraints-projection",
+        "binding-projection",
+        "joins-projection",
+        "public-properties"
+      ],
+      "sources": [
+        {
+          "id": "constraints-projection",
+          "title": "PostgreSQL nullable relationships and declared constraints.",
+          "kind": "official documentation",
+          "url": "https://www.postgresql.org/docs/17/ddl-constraints.html",
+          "scope": "PostgreSQL nullable relationships and declared constraints.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "binding-projection",
+          "title": "PostgreSQL parameterized execution.",
+          "kind": "official documentation",
+          "url": "https://www.postgresql.org/docs/18/libpq-exec.html",
+          "scope": "PostgreSQL parameterized execution.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "joins-projection",
+          "title": "PostgreSQL joins, null extension and filter placement.",
+          "kind": "official documentation",
+          "url": "https://www.postgresql.org/docs/17/queries-table-expressions.html",
+          "scope": "PostgreSQL joins, null extension and filter placement.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "public-properties",
+          "title": "OWASP explicit permitted response properties and sensitive field exposure.",
+          "kind": "official documentation",
+          "url": "https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/",
+          "scope": "OWASP explicit permitted response properties and sensitive field exposure.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; no fresh network fetch."
+        }
+      ]
+    },
+    {
+      "slug": "database-reads",
+      "id": "schema-values",
+      "title": "A schema protects the rules actually declared",
+      "paragraphs": [
+        "A primary key identifies a row with non-null uniqueness. A foreign key checks a relationship, not caller permission. A junction table can use both related IDs as its key to prevent duplicate membership. A unique foreign key can limit a profile to one per user without requiring every user to have one. A CHECK that becomes unknown because of null does not replace NOT NULL.",
+        "Restricting a deletion, cascading children and setting a reference to null express different business rules. SET DEFAULT still requires a valid referenced value. Application validation helps callers; database constraints settle their declared rules across writers. Use stable SQLSTATE conditions rather than message parsing, then translate using domain context.",
+        "PostgreSQL numeric/decimal may round to declared scale before checking overflow; money units and rounding need an explicit policy. Floating point is approximate. varchar limits characters; fixed char padding is not a speed optimization. timestamptz records an instant, not the original named zone; store that zone separately when needed. Sequence-backed IDs may have gaps and do not themselves define business ordering.",
+        "Inspect existing indexes: primary/unique constraints create supporting indexes, while a foreign key does not automatically index the referencing columns. A B-tree can scan backward, so descending order does not always need another index. Check multicolumn direction and plans. An updated_at insertion default does not update itself. A trigger or application assignment needs an explicit clock meaning; current_timestamp is transaction-start time, not a unique revision or wall-clock ordering proof."
+      ],
+      "sourceIds": [
+        "schema-rules",
+        "schema-number",
+        "schema-text",
+        "schema-time",
+        "schema-clock",
+        "schema-errors",
+        "schema-order"
+      ],
+      "sources": [
+        {
+          "id": "schema-rules",
+          "title": "PostgreSQL key/null/check/delete and index constraints.",
+          "kind": "official documentation",
+          "url": "https://www.postgresql.org/docs/17/ddl-constraints.html",
+          "scope": "PostgreSQL key/null/check/delete and index constraints.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "schema-number",
+          "title": "PostgreSQL numeric precision, scale and sequences.",
+          "kind": "official documentation",
+          "url": "https://www.postgresql.org/docs/18/datatype-numeric.html",
+          "scope": "PostgreSQL numeric precision, scale and sequences.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "schema-text",
+          "title": "PostgreSQL character length and padding.",
+          "kind": "official documentation",
+          "url": "https://www.postgresql.org/docs/17/datatype-character.html",
+          "scope": "PostgreSQL character length and padding.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "schema-time",
+          "title": "PostgreSQL instant and time-zone representation.",
+          "kind": "official documentation",
+          "url": "https://www.postgresql.org/docs/18/datatype-datetime.html",
+          "scope": "PostgreSQL instant and time-zone representation.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "schema-clock",
+          "title": "PostgreSQL transaction-start timestamp semantics.",
+          "kind": "official documentation",
+          "url": "https://www.postgresql.org/docs/17/functions-datetime.html",
+          "scope": "PostgreSQL transaction-start timestamp semantics.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "schema-errors",
+          "title": "PostgreSQL stable SQLSTATE conditions.",
+          "kind": "official documentation",
+          "url": "https://www.postgresql.org/docs/18/errcodes-appendix.html",
+          "scope": "PostgreSQL stable SQLSTATE conditions.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch4.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "schema-order",
+          "title": "PostgreSQL backward B-tree scans and mixed multicolumn ordering.",
+          "kind": "official documentation",
+          "url": "https://www.postgresql.org/docs/18/indexes-ordering.html",
+          "scope": "PostgreSQL backward B-tree scans and mixed multicolumn ordering.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; no fresh network fetch."
+        }
+      ]
+    },
+    {
+      "slug": "database-reads",
+      "id": "seed-boundary",
+      "title": "Sample rows are a separate data operation",
+      "paragraphs": [
+        "A schema migration changes shared structures. A development seed supplies sample rows in an owned test environment. Keep those paths separate: schema deployment must not silently install sample accounts, placeholder password hashes or demo credentials in production.",
+        "Use original synthetic records and isolated resources. Choose rerun behavior: stable fixture identities, replacement of only a named disposable fixture, or a fresh isolated database. Obtain related IDs from the intended inserted rows rather than guessing sequence values. Use a transaction when local fixture changes must succeed together and investigate partial failure before rerunning.",
+        "Dropping and recreating a table or index erases data. Rebuilding an old shape with a down migration cannot restore removed rows. Reset requires an explicit isolated target and authorization. Equal row counts do not establish realistic distribution, privacy safety, correct relationships or fair performance comparison."
+      ],
+      "sourceIds": [
+        "seed-atomic"
+      ],
+      "sources": [
+        {
+          "id": "seed-atomic",
+          "title": "PostgreSQL local transaction grouping and rollback.",
+          "kind": "official documentation",
+          "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+          "scope": "PostgreSQL local transaction grouping and rollback.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        }
+      ]
+    },
+    {
+      "slug": "search",
+      "id": "provider-search-contracts",
+      "title": "Match features and scores have separate contracts",
+      "paragraphs": [
+        "Elasticsearch text fields are analyzed into searchable terms; keyword fields serve exact structured matching under their mapping and normalizer. A product code and a description ask different questions. Select fields and analyzer settings explicitly instead of wrapping every input in wildcards.",
+        "BM25 scoring considers term-frequency saturation, how rare a term is across documents and document-length normalization. More occurrences do not increase importance without limit. A title field has no automatic business priority. Choose explicit boosts and evaluate expected useful results. A score is neither permission nor a portable number across engines.",
+        "Typeahead completion, fuzzy matching of nearby spellings, suggested corrections and business relevance are different features. Bound expansion and evaluate unwanted matches. query_string is a strict parser with operators and parse errors, not an automatic plain search-box choice. Leading wildcards can be expensive. Use the query matching the promised input.",
+        "Sharing an engine with logs is an operating choice, not free capacity. Budget ingestion, user queries, storage and recovery and observe contention. PostgreSQL full-text or another supported approach may meet the requirements; choose using semantics, result quality and operating cost rather than narrated speed."
+      ],
+      "sourceIds": [
+        "elastic-text",
+        "elastic-keyword",
+        "elastic-score",
+        "elastic-boost",
+        "elastic-fuzzy",
+        "elastic-query"
+      ],
+      "sources": [
+        {
+          "id": "elastic-text",
+          "title": "Elasticsearch analyzed text fields.",
+          "kind": "official documentation",
+          "url": "https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/text",
+          "scope": "Elasticsearch analyzed text fields.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "elastic-keyword",
+          "title": "Elasticsearch exact structured keyword fields.",
+          "kind": "official documentation",
+          "url": "https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/keyword",
+          "scope": "Elasticsearch exact structured keyword fields.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "elastic-score",
+          "title": "Elasticsearch BM25 similarity ingredients.",
+          "kind": "official documentation",
+          "url": "https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity",
+          "scope": "Elasticsearch BM25 similarity ingredients.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "elastic-boost",
+          "title": "Elasticsearch explicit fields and boosts.",
+          "kind": "official documentation",
+          "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-multi-match-query",
+          "scope": "Elasticsearch explicit fields and boosts.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "elastic-fuzzy",
+          "title": "Elasticsearch fuzzy expansion and limits.",
+          "kind": "official documentation",
+          "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-fuzzy-query",
+          "scope": "Elasticsearch fuzzy expansion and limits.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "elastic-query",
+          "title": "Elasticsearch strict parser and wildcard cost.",
+          "kind": "official documentation",
+          "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-query-string-query",
+          "scope": "Elasticsearch strict parser and wildcard cost.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        }
+      ]
+    },
+    {
+      "slug": "search",
+      "id": "bounded-import",
+      "title": "An accepted batch is not a searchable catalogue",
+      "paragraphs": [
+        "Read imports in bounded portions rather than assuming the whole CSV fits memory. Validate each record and preserve stable source/document IDs and revisions. A successful Elasticsearch bulk HTTP response can contain failed items. Inspect each item and retry only suitable failures under the same identity and finite budget.",
+        "Index acceptance and query visibility differ: refresh determines when new changes become searchable in a refresh-based engine. Do not announce the whole catalogue searchable because a bulk call returned. Reconcile versions and content, including deletions, rather than only total counts.",
+        "After an uncertain response preserve original identities. A stale revision must not overwrite newer content or resurrect a deletion; the selected revision/checkpoint mechanism must enforce that rule. An unknown source CSV gives neither redistribution rights nor reproducible benchmark evidence. Use original synthetic data and explicitly isolated reset targets."
+      ],
+      "sourceIds": [
+        "elastic-bulk",
+        "elastic-refresh"
+      ],
+      "sources": [
+        {
+          "id": "elastic-bulk",
+          "title": "Elasticsearch bulk per-item outcomes and partial failure.",
+          "kind": "official documentation",
+          "url": "https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk",
+          "scope": "Elasticsearch bulk per-item outcomes and partial failure.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "elastic-refresh",
+          "title": "Elasticsearch acceptance, refresh and visibility.",
+          "kind": "official documentation",
+          "url": "https://www.elastic.co/docs/manage-data/data-store/near-real-time-search",
+          "scope": "Elasticsearch acceptance, refresh and visibility.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+        }
+      ]
+    },
+    {
+      "slug": "trust-boundaries",
+      "id": "browser-defense-policy",
+      "title": "Browser controls protect different boundaries",
+      "paragraphs": [
+        "Stored and reflected XSS describe how content arrives or persists. DOM-based XSS concerns unsafe browser-side handling, so these descriptions can overlap. Render plain text through safe framework paths. Use a maintained allowlist sanitizer when rich HTML is necessary. Removing script tags alone is insufficient; raw-HTML rendering is not automatic sanitization.",
+        "Content Security Policy, or CSP, can restrict scripts and other resources under its exact directives. Report-only reports violations without enforcement. Test a deliberate policy beside safe rendering; permitted code and configuration mistakes still matter. CSP is an added defense rather than a promise every injected action is blocked.",
+        "Clickjacking puts a page in a misleading interface to induce an unwanted click. Cross-origin framing alone does not let the parent read the framed page's credentials. Use a framing policy such as CSP frame-ancestors, with X-Frame-Options where needed. It controls who may frame the response, not CSRF acceptance or object permission.",
+        "Browser-attached credentials still require the chosen CSRF defenses. SameSite has site-based boundaries and is not a complete policy for every flow. CORS response visibility is another control. Review actual middleware and deployment responses; one configuration line or passing test suite cannot prove every boundary protected."
+      ],
+      "sourceIds": [
+        "xss-policy",
+        "csp-policy",
+        "framing-policy"
+      ],
+      "sources": [
+        {
+          "id": "xss-policy",
+          "title": "OWASP safe context-specific output and sanitization.",
+          "kind": "official documentation",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+          "scope": "OWASP safe context-specific output and sanitization.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch4.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "csp-policy",
+          "title": "OWASP CSP limits and report-only versus enforcement.",
+          "kind": "official documentation",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+          "scope": "OWASP CSP limits and report-only versus enforcement.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch4.md; final audit checked local research, no new network fetch."
+        },
+        {
+          "id": "framing-policy",
+          "title": "OWASP frame-ancestors and framing defense.",
+          "kind": "official documentation",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html",
+          "scope": "OWASP frame-ancestors and framing defense.",
+          "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch4.md; final audit checked local research, no new network fetch."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No source video/demo/benchmark/provider executed.",
+    "Reused recorded primary-source reads, not fresh network fetches.",
+    "needs-fix remains pending until supplements integrated and source completeness checked.",
+    "No code/app/test/env/seed/deployment changes by audit."
+  ]
+}

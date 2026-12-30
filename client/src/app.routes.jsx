@@ -114,6 +114,8 @@ const BackendLessonLayout = lazy(() => import("./pages/backend/BackendReaderLayo
 const BackendLesson = lazy(() => import("./pages/backend/BackendTopic"));
 const BackendPractice = lazy(() => import("./pages/backend/BackendPractice"));
 const BackendSources = lazy(() => import("./pages/backend/BackendSources"));
+const BackendCases = lazy(() => import('./pages/backend/BackendCases'));
+const BackendServiceCase = lazy(() => import('./pages/backend/BackendCases').then(module => ({ default: module.BackendServiceCase })));
 const backendRoutes = [
   {
     path: "/backend",
@@ -121,6 +123,8 @@ const backendRoutes = [
     children: [
       { index: true, element: <BackendOverview /> },
       { path: "curriculum", element: <BackendCurriculum /> },
+      { path: 'practice', element: <BackendCases /> },
+      { path: 'practice/:slug', element: <BackendServiceCase /> },
       {
         path: "lessons/:slug",
         element: <BackendLessonLayout />,

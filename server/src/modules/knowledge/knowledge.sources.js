@@ -5,10 +5,12 @@ function visibleSources({ ask = false, subject } = {}) {
   if (ask && subject === "behavioral") return "behavioral";
   if (ask && subject === "lld") return "lld";
   if (ask && subject === "sql") return "sql";
+  if (ask && subject === "backend") return "backend";
   const types = ask ? ["notes"] : ["notes", "roadmap", "behavioral"];
   types.push("dsa-guide");
   if (!ask) types.push("lld");
   if (!ask) types.push("sql");
+  if (!ask) types.push("backend");
   return types.length === 1 ? types[0] : { $in: types };
 }
 module.exports = { visibleSources };

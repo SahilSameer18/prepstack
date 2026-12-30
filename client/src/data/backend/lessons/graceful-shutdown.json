@@ -48,8 +48,12 @@
       "id": "state-lifetimes",
       "title": "Know which state can disappear",
       "paragraphs": [
-        "Request-local values belong to one operation. Process-local counters, caches and active-task registries vanish with that process. Durable shared order records are intended to survive it under the storage system's contract. HTTP statelessness does not erase any of these storage choices. Before designing shutdown, identify which facts must survive restart and which are safe to reconstruct.",
-        "Graceful shutdown deliberately stops new work, gives owned in-flight work bounded time, then releases resources. A crash, forced termination or machine failure may skip those steps. A stop signal is a notification supported by the operating system/runtime and manager policy, not a universal promise of a polite handshake. Unix signal semantics and Windows emulation differ; verify the actual deployment path."
+        "Request-local values belong to one operation. Process-local counters, caches and active-task registries vanish with that process.",
+        "Durable shared order records are intended to survive it under the storage system's contract.",
+        "HTTP statelessness does not erase any of these storage choices. Before designing shutdown, identify which facts must survive restart and which are safe to reconstruct.",
+        "Graceful shutdown deliberately stops new work, gives owned in-flight work bounded time, then releases resources. A crash, forced termination or machine failure may skip those steps.",
+        "A stop signal is a notification supported by the operating system/runtime and manager policy, not a universal promise of a polite handshake.",
+        "Unix signal semantics and Windows emulation differ; verify the actual deployment path."
       ],
       "sourceIds": [
         "http",
@@ -61,8 +65,12 @@
       "id": "drain-worked",
       "title": "Walk an order through a planned stop",
       "paragraphs": [
-        "Assume request A has started an order transaction when the process receives its planned-stop notification. Switch admission from serving to draining once. Stop the listener and prevent new business work where the request/connection model requires it. Let A continue using its database connection under the drain budget. Only after its owned work has settled should shared clients it needs be closed.",
-        "Meanwhile request B arrives through an already-open connection or delayed router update. Stopping new connections alone is not the complete admission policy. Handle B according to the documented drain behavior. Readiness changes help routing stop selecting this instance, but propagation is not instantaneous. A health indicator that controls routing and a liveness indicator that triggers restarts have different purposes; full deployment operation belongs to the later operations lessons."
+        "Assume request A has started an order transaction when the process receives its planned-stop notification. Switch admission from serving to draining once.",
+        "Stop the listener and prevent new business work where the request/connection model requires it.",
+        "Let A continue using its database connection under the drain budget. Only after its owned work has settled should shared clients it needs be closed.",
+        "Meanwhile request B arrives through an already-open connection or delayed router update. Stopping new connections alone is not the complete admission policy. Handle B according to the documented drain behavior.",
+        "Readiness changes help routing stop selecting this instance, but propagation is not instantaneous.",
+        "A health indicator that controls routing and a liveness indicator that triggers restarts have different purposes; full deployment operation belongs to the later operations lessons."
       ],
       "diagram": {
         "title": "The dependency-safe stop",
@@ -110,8 +118,12 @@
       "id": "budgets-and-runtime",
       "title": "Leave room inside the outer deadline",
       "paragraphs": [
-        "Choose a drain budget inside the process manager's overall termination allowance, leaving room for routing changes and cleanup. No universal fixed timeout guarantees completion. A hung request must not keep shutdown waiting forever. Do not use the already-cancelled serving context as the only drain context: it can make cleanup fail immediately. Give cleanup an appropriate bounded lifetime while retaining a firm final policy.",
-        "In Node 24, server.close stops new connections and closes idle HTTP connections; active work can remain. closeAllConnections is forceful and can interrupt active HTTP work; it does not close upgraded protocols such as WebSockets. Runtime/version details matter, so do not copy old keep-alive workarounds uncritically. Long-lived streams and upgraded connections need their own finish/notify/cancel policy, with detailed realtime behavior taught later."
+        "Choose a drain budget inside the process manager's overall termination allowance, leaving room for routing changes and cleanup. No universal fixed timeout guarantees completion.",
+        "A hung request must not keep shutdown waiting forever.",
+        "Do not use the already-cancelled serving context as the only drain context: it can make cleanup fail immediately. Give cleanup an appropriate bounded lifetime while retaining a firm final policy.",
+        "In Node 24, server.close stops new connections and closes idle HTTP connections; active work can remain. closeAllConnections is forceful and can interrupt active HTTP work; it does not close upgraded protocols such as WebSockets.",
+        "Runtime/version details matter, so do not copy old keep-alive workarounds uncritically.",
+        "Long-lived streams and upgraded connections need their own finish/notify/cancel policy, with detailed realtime behavior taught later."
       ],
       "sourceIds": [
         "http",
@@ -123,8 +135,13 @@
       "id": "failure-recovery",
       "title": "A clean shutdown cannot prove every effect",
       "paragraphs": [
-        "The common failure is closing the database pool immediately after the stop signal, while handlers or workers still need it. Close according to the dependency graph: stop admission and claims, let users finish or settle, then close what they use. Reverse startup order is only a heuristic. Repeated notifications must not start competing cleanup sequences or release the same resource twice.",
-        "An open PostgreSQL transaction is rolled back when its connection terminates; that is different from an autocommit or explicit commit completed before the reply was lost. A provider may also have accepted a remote effect before the process stops. Graceful shutdown does not resolve that uncertainty or guarantee zero downtime. Keep durable operation identity and reconciliation. Avoid immediate process exit before asynchronous cleanup or output has finished; Node documents that forced exit can truncate pending I/O. Test a forced-stop recovery separately from a quiet Ctrl+C."
+        "The common failure is closing the database pool immediately after the stop signal, while handlers or workers still need it.",
+        "Close according to the dependency graph: stop admission and claims, let users finish or settle, then close what they use.",
+        "Reverse startup order is only a heuristic. Repeated notifications must not start competing cleanup sequences or release the same resource twice.",
+        "An open PostgreSQL transaction is rolled back when its connection terminates; that is different from an autocommit or explicit commit completed before the reply was lost.",
+        "A provider may also have accepted a remote effect before the process stops.",
+        "Graceful shutdown does not resolve that uncertainty or guarantee zero downtime. Keep durable operation identity and reconciliation.",
+        "Avoid immediate process exit before asynchronous cleanup or output has finished; Node documents that forced exit can truncate pending I/O. Test a forced-stop recovery separately from a quiet Ctrl+C."
       ],
       "prediction": {
         "question": "An HTTP request is still using the pool when shutdown begins. Should cleanup close the pool first to make exit faster?",
@@ -184,5 +201,5 @@
     "Actual platform signal/termination path where available",
     "Forced interruption and durable recovery model"
   ],
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

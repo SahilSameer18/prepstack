@@ -1,0 +1,50 @@
+[
+  {
+    "id": "backend.case.request-boundary",
+    "slug": "request-boundary",
+    "title": "A request crosses the wrong account boundary",
+    "summary": "An order-create handler copies client fields into a command. Review whether the authenticated customer can choose another account."
+  },
+  {
+    "id": "backend.case.contract-change",
+    "slug": "contract-change",
+    "title": "A small rename breaks the installed client",
+    "summary": "The new server returns state, while an installed client still reads status. Repair compatibility without pretending the old client upgraded."
+  },
+  {
+    "id": "backend.case.lost-reply",
+    "slug": "lost-reply",
+    "title": "Support sees an uncertain payment",
+    "summary": "A provider accepted work, then the service lost the result. Recover the saved operation without adding another charge."
+  },
+  {
+    "id": "backend.case.stale-read",
+    "slug": "stale-read",
+    "title": "The cache brings an old value back",
+    "summary": "A read starts before an update, completes after invalidation and tries to repopulate the cache with the older value."
+  },
+  {
+    "id": "backend.case.worker-replay",
+    "slug": "worker-replay",
+    "title": "A retried event credits the balance twice",
+    "summary": "A worker crashed after changing a balance but before the broker received acknowledgement. Another worker receives the event."
+  },
+  {
+    "id": "backend.case.upload-recovery",
+    "slug": "upload-recovery",
+    "title": "The progress bar is full, but the file is not ready",
+    "summary": "Multipart completion returned an initial HTTP 200. The application is about to publish the file and remove old upload records."
+  },
+  {
+    "id": "backend.case.connection-gap",
+    "slug": "connection-gap",
+    "title": "A reconnecting phone has missed history",
+    "summary": "A phone reconnects to another instance with an old event cursor. The stream’s retained history cannot cover the gap."
+  },
+  {
+    "id": "backend.case.release-incident",
+    "slug": "release-incident",
+    "title": "The canary is alive, but customers are failing",
+    "summary": "A canary passes process health checks, while useful order outcomes regress and the new data is incompatible with the old release."
+  }
+]

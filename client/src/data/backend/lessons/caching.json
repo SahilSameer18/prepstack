@@ -3,7 +3,7 @@
   "title": "Cache a copy without confusing it with truth",
   "deck": "A cache needs a freshness rule, an identity-safe key and a plan for missed or lost entries.",
   "goal": "Trace cache-aside behavior, reproduce a stale refill and bound fallback during cache failure.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "prerequisites": [
     {
       "to": "/backend/lessons/database-reads",
@@ -35,6 +35,35 @@
       "kind": "first-party engineering reference",
       "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
       "scope": "Bounded retry/fallback load and synchronized work."
+    },
+    {
+      "id": "audit-http",
+      "title": "RFC 9110 — HTTP semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "kind": "Standard",
+      "scope": "Fresh primary read during final audit: conditional requests §13.1.3, 304 §15.4.5; existing HTTP source also covers methods, fields and status semantics."
+    },
+    {
+      "id": "audit-cache",
+      "title": "RFC 9111 — HTTP caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "kind": "Standard",
+      "scope": "Fresh primary read during final audit: §§4.3.1, 4.3.3–4.3.4, 5.2.2.4–5.2.2.5 read directly; validation response and cache directives."
+    },
+    {
+      "id": "eviction",
+      "title": "Redis approximate LRU/LFU, volatile policies and noeviction.",
+      "kind": "official documentation",
+      "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "scope": "Redis approximate LRU/LFU, volatile policies and noeviction.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "cachepaths",
+      "title": "Microsoft cache-aside pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "scope": "Retained batch 5 readable pattern sections: inconsistency, lifetime, eviction, alternatives and write-path trade-offs; no service exercised.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
     }
   ],
   "sections": [
@@ -42,8 +71,12 @@
       "id": "copy",
       "title": "Define what the copy is allowed to answer",
       "paragraphs": [
-        "A cache stores a reusable copy so repeated work may be avoided. The source of truth is the system whose accepted state decides correctness. If the cache is disposable, losing it must not erase the only copy of an accepted business fact. Decide which answers may be slightly old and which require current authority. A public product description and a current permission decision need different freshness rules.",
-        "Caches can sit in a browser, CDN, reverse proxy, application process or shared service such as Redis. A local map avoids a network call but different processes have different copies and lifetimes. A shared cache reduces that particular divergence; it does not make database and cache changes atomic. A second tier adds another invalidation boundary. Do not prescribe a fixed local or network-cache latency without a named measurement."
+        "A cache stores a reusable copy so repeated work may be avoided. The source of truth is the system whose accepted state decides correctness.",
+        "If the cache is disposable, losing it must not erase the only copy of an accepted business fact.",
+        "Decide which answers may be slightly old and which require current authority. A public product description and a current permission decision need different freshness rules.",
+        "Caches can sit in a browser, CDN, reverse proxy, application process or shared service such as Redis. A local map avoids a network call but different processes have different copies and lifetimes.",
+        "A shared cache reduces that particular divergence; it does not make database and cache changes atomic. A second tier adds another invalidation boundary.",
+        "Do not prescribe a fixed local or network-cache latency without a named measurement."
       ],
       "sourceIds": [
         "httpcache",
@@ -54,8 +87,11 @@
       "id": "normal-flow",
       "title": "Walk a miss before celebrating a hit",
       "paragraphs": [
-        "In cache-aside, the application checks the cache, reads the source on a miss, and fills the cache for later readers. Cache-aside is this lesson's explicit design, not a built-in guarantee from Redis. A hit avoids that source read only if the entry is usable for this caller and freshness rule. Bound key length, value size and cache time; avoid storing an unbounded query result under a convenient key.",
-        "Time to live, or TTL, is how long an entry may remain before expiry. It limits a copy's lifetime, not the time since the underlying fact last changed. A reader can fill an already-old database snapshot near the end of a write race. Redis replacement commands can remove an existing timeout, so set the intended expiry with the write according to the selected command's contract. Verify overwrite, renewal and negative/zero-expiry cases."
+        "In cache-aside, the application checks the cache, reads the source on a miss, and fills the cache for later readers. Cache-aside is this lesson's explicit design, not a built-in guarantee from Redis.",
+        "A hit avoids that source read only if the entry is usable for this caller and freshness rule. Bound key length, value size and cache time; avoid storing an unbounded query result under a convenient key.",
+        "Time to live, or TTL, is how long an entry may remain before expiry. It limits a copy's lifetime, not the time since the underlying fact last changed.",
+        "A reader can fill an already-old database snapshot near the end of a write race.",
+        "Redis replacement commands can remove an existing timeout, so set the intended expiry with the write according to the selected command's contract. Verify overwrite, renewal and negative/zero-expiry cases."
       ],
       "sourceIds": [
         "expiry",
@@ -66,8 +102,12 @@
       "id": "stale-refill",
       "title": "Deleting on write still has a race",
       "paragraphs": [
-        "Original worked sequence, assumptions: source revision 1 says 'Old'; the cache is empty. Reader A reads revision 1 and pauses before filling. Writer B commits revision 2, saying 'New', and invalidates the cache. A resumes and stores revision 1 after that invalidation. The next hit is stale even though B correctly deleted the old key. A shared cache alone does not fix this ordering.",
-        "Choose a mechanism that matches the freshness requirement. A monotonic revision or generation can reject a fill captured before the current generation; immutable versioned keys can separate versions if discovering the current version is itself correct. A short TTL only bounds exposure under stated fill/replica assumptions. Where stale data is unacceptable, read current authority or use a documented stronger design. Coordinate every write path and test the exact invalidation/fill interleaving."
+        "Original worked sequence, assumptions: source revision 1 says 'Old'; the cache is empty. Reader A reads revision 1 and pauses before filling. Writer B commits revision 2, saying 'New', and invalidates the cache.",
+        "A resumes and stores revision 1 after that invalidation. The next hit is stale even though B correctly deleted the old key. A shared cache alone does not fix this ordering.",
+        "Choose a mechanism that matches the freshness requirement.",
+        "A monotonic revision or generation can reject a fill captured before the current generation; immutable versioned keys can separate versions if discovering the current version is itself correct.",
+        "A short TTL only bounds exposure under stated fill/replica assumptions. Where stale data is unacceptable, read current authority or use a documented stronger design.",
+        "Coordinate every write path and test the exact invalidation/fill interleaving."
       ],
       "diagram": {
         "title": "A late reader restores an old value",
@@ -114,14 +154,74 @@
       "id": "failure-privacy",
       "title": "Protect the source when entries disappear",
       "paragraphs": [
-        "A stampede happens when many callers miss the same key and all recompute it. Coalesce concurrent fills for one key where appropriate, limit total fills and spread expiries with bounded jitter. A stale permitted value can sometimes be served during refresh, but that is a product freshness decision. A dead fill owner or expired coordination lease must not leave readers waiting forever.",
-        "Original ratio example, assumptions: 900 hits among 1,000 lookups gives 900 / 1,000 = 90%. That leaves 100 source reads in the simple one-read-per-miss model. Cache loss changes that to as many as 1,000: 1,000 / 100 = ten times the previous source traffic. A high hit ratio therefore does not prove safe fallback. Apply admission limits and observe useful completions, origin work and stale answers.",
-        "Keys must include every relevant identity and representation dimension: tenant, caller-dependent scope, resource, locale and version as needed. A cached private response under only a resource ID can leak across users. HTTP private prevents shared-cache storage; no-cache allows storage but requires validation before reuse; no-store directs caches not to store. These directives do not replace authorization. Write-through still faces cold keys, eviction and partial failure. Write-behind acknowledges before source persistence only under an explicit durable buffering/recovery contract; defer that design to the background-work lesson rather than treating it as a fast ordinary cache."
+        "A stampede happens when many callers miss the same key and all recompute it. Coalesce concurrent fills for one key where appropriate, limit total fills and spread expiries with bounded jitter.",
+        "A stale permitted value can sometimes be served during refresh, but that is a product freshness decision. A dead fill owner or expired coordination lease must not leave readers waiting forever.",
+        "Original ratio example, assumptions: 900 hits among 1,000 lookups gives 900 / 1,000 = 90%. That leaves 100 source reads in the simple one-read-per-miss model.",
+        "Cache loss changes that to as many as 1,000: 1,000 / 100 = ten times the previous source traffic.",
+        "A high hit ratio therefore does not prove safe fallback. Apply admission limits and observe useful completions, origin work and stale answers.",
+        "Keys must include every relevant identity and representation dimension: tenant, caller-dependent scope, resource, locale and version as needed. A cached private response under only a resource ID can leak across users.",
+        "HTTP private prevents shared-cache storage; no-cache allows storage but requires validation before reuse; no-store directs caches not to store. These directives do not replace authorization.",
+        "Write-through still faces cold keys, eviction and partial failure.",
+        "Write-behind acknowledges before source persistence only under an explicit durable buffering/recovery contract; defer that design to the background-work lesson rather than treating it as a fast ordinary cache."
       ],
       "sourceIds": [
         "httpcache",
         "expiry",
         "retries"
+      ]
+    },
+    {
+      "id": "http-revalidation",
+      "title": "Follow a cached response through validation",
+      "paragraphs": [
+        "HTTP caching has two separate questions: may this stored response be reused now, and does it still describe the selected representation? A fresh response can satisfy an eligible request without contacting the origin.",
+        "Expiry makes it stale; it does not mean that the cache must immediately delete the bytes. A validator such as an ETag lets the cache ask whether its saved representation can still be used.",
+        "An ETag is an opaque label, not necessarily a file hash or a timestamp.",
+        "Original sequence, assumptions: a permitted GET stores representation A with ETag \"a\". When validation is required, the client sends If-None-Match: \"a\".",
+        "If the selected representation still matches, a conditional GET can return 304 without content; the cache updates the applicable stored response metadata and reuses its saved content.",
+        "If it changed to B with tag \"b\", the server sends the current full response, commonly 200, and the cache replaces its eligible entry. A later conditional request with \"b\" can again receive 304.",
+        "A 304 is not an empty replacement document.",
+        "If a request contains both If-None-Match and If-Modified-Since, the recipient must ignore If-Modified-Since. Do not join these checks with a rule that lets an old date override a changed tag.",
+        "Keep representations separate using the request dimensions named by Vary, and enforce private/shared storage rules. no-cache permits storage but requires successful validation before reuse in its unqualified form.",
+        "no-store forbids storage under its contract; neither directive makes an unauthorized endpoint safe.",
+        "Check a fresh hit, stale unchanged response, changed response, a second unchanged response, and conflicting date/tag validators. Inspect both network status and the content used by the client.",
+        "These are teaching checks to run in an actual browser/cache integration, not a claim that the archived video demonstration was reproduced."
+      ],
+      "sourceIds": [
+        "audit-http",
+        "audit-cache"
+      ]
+    },
+    {
+      "id": "eviction-policy",
+      "title": "Expiry and memory pressure are different",
+      "paragraphs": [
+        "Expiry ends an entry's permitted lifetime. Invalidation rejects a copy after a known change. Eviction removes entries to keep memory within the configured capacity.",
+        "An entry can be evicted while its TTL still has time left.",
+        "Setting a TTL does not select an eviction policy.",
+        "Least recently used, or LRU, prefers entries not used recently. Least frequently used, or LFU, prefers less-used entries. Redis selection is approximate, so a classroom ordering is not a promise of the exact next victim.",
+        "Policies differ in whether every key or only expiring keys can be selected. volatile-ttl prefers expiring keys with less time remaining under pressure; that is not ordinary expiry.",
+        "With noeviction, operations requiring more memory can fail rather than discarding keys under that policy. Handle those errors.",
+        "A disposable product copy can use a bounded source fallback; a sole session or rate-limit counter needs its own loss/failure policy.",
+        "Watch evictions, rejected writes and source load together."
+      ],
+      "sourceIds": [
+        "eviction"
+      ]
+    },
+    {
+      "id": "write-paths",
+      "title": "Decide when a cached write is durable",
+      "paragraphs": [
+        "Cache-aside reads the source on a miss and fills a disposable copy. In a write-through design, the write path also updates the backing store before reporting the promised success.",
+        "Name which component coordinates that path.",
+        "If storage commits but the cache update fails, the result and recovery must account for a committed source with a missing or old copy; writing two systems does not create a shared transaction.",
+        "Write-behind accepts a change into a buffer and writes the backing store later.",
+        "If acceptance means durable business success, that buffer needs durable retention, bounded capacity, retry and ordering rules, plus recovery after a worker crash.",
+        "An ordinary evictable cache cannot be the only accepted record. Define what a reader sees before persistence and how repeated or reordered writes are handled. Neither strategy guarantees every read is a hit or current."
+      ],
+      "sourceIds": [
+        "cachepaths"
       ]
     }
   ],

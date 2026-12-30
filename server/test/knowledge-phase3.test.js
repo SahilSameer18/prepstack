@@ -224,6 +224,26 @@ describe('Knowledge Phase 3A: Ask PrepStack backend & safety rules', () => {
     assert.ok(!out.answer.includes('unsupported generated answer'));
   });
 
+  it('answers from Backend excerpts only when Backend is explicitly selected', async () => {
+    const unit = require('../src/shared/content/backendTeaching.json').units.find(item => item.id.includes('authorization'));
+    await KnowledgeChunk.updateOne({ chunkId: 'behavioral-1' }, { $set: {
+      chunkId: `backend:${unit.id}`, sourceType: 'backend', subject: 'backend', sectionId: unit.id,
+      title: unit.title, text: unit.text, url: unit.url, embedding: unitVec(0),
+    } });
+    const quote = unit.text.split('\n\n')[1].match(/^.*?[.!?](?:\s|$)/u)[0].trim();
+    const out = await askPrepStack({
+      userId: user._id, subject: 'backend', question: 'Who may read this order?', embedFn: async () => unitVec(0),
+      generateFn: async ({chunks}) => {
+        assert.ok(chunks.length > 0 && chunks.every(chunk => chunk.sourceType === 'backend'));
+        return {answer: 'Do not serve unsupported generated prose.',citations:[{sectionId:unit.id,quote}],insufficientContext:false};
+      },
+    });
+    assert.equal(out.answer,quote);assert.equal(out.citations[0].url,unit.url);
+    await askPrepStack({userId:user._id,question:'A separate CS question',embedFn:async()=>unitVec(0),generateFn:async({chunks})=>{
+      assert.ok(chunks.every(chunk=>chunk.sourceType!=='backend'));return null;
+    }});
+  });
+
   it('never leaks behavioral chunks, falls back to extractive on bad quote, and does not cache extractive', async () => {
     let seenSourceTypes = [];
     let llmCalls = 0;

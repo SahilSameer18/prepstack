@@ -3,7 +3,7 @@
   "title": "Choose the smallest useful live-update contract",
   "deck": "Faster delivery is useful only when the client can interpret and recover the data.",
   "goal": "Compare polling, long polling, SSE and WebSockets using the same update, permission and recovery requirements.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "prerequisites": [
     {
       "to": "/backend/lessons/http-contracts",
@@ -49,8 +49,12 @@
       "id": "start-with-the-need",
       "title": "What does “live” mean for this feature?",
       "paragraphs": [
-        "An order-status page needs to learn that an order is ready. First choose the acceptable delay, update frequency, client actions and offline behavior. An internal page with rare changes can use ordinary polling successfully. A collaborative feature may need different trade-offs. The most complex transport is not automatically the best engineering choice.",
-        "Keep the data contract independent of transport: a full snapshot, a versioned state change or an invalidation telling the client to refetch. Define authorization, ordering and catch-up once, then compare delivery options. A permanent connection cannot fix an event whose meaning or owning account is unclear."
+        "An order-status page needs to learn that an order is ready. First choose the acceptable delay, update frequency, client actions and offline behavior.",
+        "An internal page with rare changes can use ordinary polling successfully.",
+        "A collaborative feature may need different trade-offs. The most complex transport is not automatically the best engineering choice.",
+        "Keep the data contract independent of transport: a full snapshot, a versioned state change or an invalidation telling the client to refetch.",
+        "Define authorization, ordering and catch-up once, then compare delivery options.",
+        "A permanent connection cannot fix an event whose meaning or owning account is unclear."
       ],
       "sourceIds": [
         "sse",
@@ -62,8 +66,11 @@
       "id": "polling",
       "title": "Polling and long polling remain valid choices",
       "paragraphs": [
-        "Ordinary polling makes repeated requests. Use conditional/versioned reads where appropriate, bound request frequency and stop unnecessary work when the feature is not active. Original assumptions: 600 active clients polling every 10 seconds produce about 600 / 10 = 60 requests per second at a steady rate. This is request arithmetic, not measured database queries, latency or billing.",
-        "Long polling keeps a request open until an event or timeout, then starts another. Intermediary timeouts and the gap before the next request need consideration. A server-side history/cursor can cover that gap; long polling does not inherently lose every event during reconnection. Return a bounded result and define cancellation so disconnected waiters do not remain registered forever."
+        "Ordinary polling makes repeated requests. Use conditional/versioned reads where appropriate, bound request frequency and stop unnecessary work when the feature is not active.",
+        "Original assumptions: 600 active clients polling every 10 seconds produce about 600 / 10 = 60 requests per second at a steady rate. This is request arithmetic, not measured database queries, latency or billing.",
+        "Long polling keeps a request open until an event or timeout, then starts another. Intermediary timeouts and the gap before the next request need consideration.",
+        "A server-side history/cursor can cover that gap; long polling does not inherently lose every event during reconnection.",
+        "Return a bounded result and define cancellation so disconnected waiters do not remain registered forever."
       ],
       "sourceIds": [
         "sse",
@@ -74,8 +81,11 @@
       "id": "server-sent-events",
       "title": "SSE fits a one-way stream of application updates",
       "paragraphs": [
-        "Server-sent events use an HTTP response with text/event-stream and a defined UTF-8 field format. EventSource receives named events/data and can reconnect. Event IDs and Last-Event-ID provide a resume signal, but the server must retain and authorize history for that signal to be useful. A new page or a cursor outside retention needs an explicit snapshot/resume policy.",
-        "Client commands can still use normal HTTP requests; a separate application request does not necessarily imply a separate physical connection under every HTTP version. Check credential/CORS constraints, proxy buffering, heartbeat policy and cancellation with the actual deployment. A 204 response tells EventSource to stop reconnecting under the standard. A stream opening with 200 is not proof that later events reached the user."
+        "Server-sent events use an HTTP response with text/event-stream and a defined UTF-8 field format. EventSource receives named events/data and can reconnect.",
+        "Event IDs and Last-Event-ID provide a resume signal, but the server must retain and authorize history for that signal to be useful. A new page or a cursor outside retention needs an explicit snapshot/resume policy.",
+        "Client commands can still use normal HTTP requests; a separate application request does not necessarily imply a separate physical connection under every HTTP version.",
+        "Check credential/CORS constraints, proxy buffering, heartbeat policy and cancellation with the actual deployment. A 204 response tells EventSource to stop reconnecting under the standard.",
+        "A stream opening with 200 is not proof that later events reached the user."
       ],
       "sourceIds": [
         "sse"
@@ -111,8 +121,11 @@
       "id": "websocket",
       "title": "WebSockets add a message channel, not an application protocol",
       "paragraphs": [
-        "WebSockets support bidirectional text/binary messages over an established connection. Use maintained client/server implementations for handshake, framing and control behavior rather than writing a protocol parser. Define your own message types, maximum sizes, authentication/authorization, errors and version changes. A successful handshake is not permission to subscribe to every account’s events.",
-        "Protocol frames can carry fragments, close and ping/pong control messages; a protocol implementation handles those details. Browser JavaScript does not expose direct control-frame ping APIs. Client masking is not encryption; use the appropriate protected transport and deployment controls. Node 24 supplies a browser-compatible WebSocket client, not an automatic server listener. The local interoperability check uses the already installed ws server library and Node’s native client."
+        "WebSockets support bidirectional text/binary messages over an established connection. Use maintained client/server implementations for handshake, framing and control behavior rather than writing a protocol parser.",
+        "Define your own message types, maximum sizes, authentication/authorization, errors and version changes. A successful handshake is not permission to subscribe to every account’s events.",
+        "Protocol frames can carry fragments, close and ping/pong control messages; a protocol implementation handles those details. Browser JavaScript does not expose direct control-frame ping APIs.",
+        "Client masking is not encryption; use the appropriate protected transport and deployment controls. Node 24 supplies a browser-compatible WebSocket client, not an automatic server listener.",
+        "The local interoperability check uses the already installed ws server library and Node’s native client."
       ],
       "sourceIds": [
         "websocket",
@@ -123,8 +136,11 @@
       "id": "compare-honestly",
       "title": "Measure the complete path before upgrading the transport",
       "paragraphs": [
-        "Compare expected staleness, request/connection cost, intermediary support, direction of messages, useful payload size and recovery work. A stream can waste fewer unchanged responses but hold long-lived resources; a socket can reduce per-message framing overhead while adding lifecycle and slow-reader handling. No universal cost winner follows from the transport name.",
-        "The shipped loopback SSE check verifies actual headers/framing, a supplied resume header and cancellation cleanup. A separate installed-library check establishes a WebSocket round trip and clean close. Neither reproduces a browser EventSource across a proxy, production TLS, device backgrounding, capacity or outage recovery. Those need the actual target environment and its documented limits."
+        "Compare expected staleness, request/connection cost, intermediary support, direction of messages, useful payload size and recovery work.",
+        "A stream can waste fewer unchanged responses but hold long-lived resources; a socket can reduce per-message framing overhead while adding lifecycle and slow-reader handling.",
+        "No universal cost winner follows from the transport name.",
+        "The shipped loopback SSE check verifies actual headers/framing, a supplied resume header and cancellation cleanup. A separate installed-library check establishes a WebSocket round trip and clean close.",
+        "Neither reproduces a browser EventSource across a proxy, production TLS, device backgrounding, capacity or outage recovery. Those need the actual target environment and its documented limits."
       ],
       "sourceIds": [
         "sse",

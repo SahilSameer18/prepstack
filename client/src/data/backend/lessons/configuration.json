@@ -3,7 +3,7 @@
   "title": "Know which settings this release is actually using",
   "deck": "A value existing somewhere does not mean a running process accepted it.",
   "goal": "Validate an effective configuration, protect secrets and make reload/rollback behavior explicit.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "prerequisites": [
     {
       "to": "/backend/lessons/timeouts-and-retries",
@@ -49,8 +49,11 @@
       "id": "effective-settings",
       "title": "Define the effective configuration",
       "paragraphs": [
-        "A developer adds a required timeout locally but the deployed process has no value. The feature fails only when a user reaches it. Declare required, optional and defaulted settings in one visible contract. Decide source precedence deliberately: defaults, file, environment and remote configuration are not automatically merged the same way by every runtime.",
-        "Validate the resolved result before the component becomes ready. Parse types explicitly; the text false is still a nonempty string in many languages. Check ranges, units and relationships, such as a dependency timeout leaving time inside the request budget. Do not print secret values while reporting invalid settings. A configuration version and safe field names are often enough for diagnosis."
+        "A developer adds a required timeout locally but the deployed process has no value. The feature fails only when a user reaches it. Declare required, optional and defaulted settings in one visible contract.",
+        "Decide source precedence deliberately: defaults, file, environment and remote configuration are not automatically merged the same way by every runtime.",
+        "Validate the resolved result before the component becomes ready. Parse types explicitly; the text false is still a nonempty string in many languages.",
+        "Check ranges, units and relationships, such as a dependency timeout leaving time inside the request budget.",
+        "Do not print secret values while reporting invalid settings. A configuration version and safe field names are often enough for diagnosis."
       ],
       "sourceIds": [
         "config"
@@ -60,8 +63,11 @@
       "id": "secret-boundary",
       "title": "Configuration is not all equally public",
       "paragraphs": [
-        "Classic Twelve-Factor recommends independent environment variables for per-deploy configuration. That is a delivery interface, not a complete security boundary. Child-process inheritance, diagnostic dumps and broad inspection permissions can expose secrets. A secret manager also needs workload identity, access policy, availability, rotation and safe application usage; selecting a product does not remove those duties.",
-        "Separate public client settings from server credentials and infrastructure administration. Use placeholders in examples, isolated credentials in test environments and the minimum required privilege. Never expose a secret in a health endpoint, log, exported support bundle or browser build. Rotate through a supported overlap/reload/restart procedure and prove old access is retired when intended."
+        "Classic Twelve-Factor recommends independent environment variables for per-deploy configuration. That is a delivery interface, not a complete security boundary.",
+        "Child-process inheritance, diagnostic dumps and broad inspection permissions can expose secrets.",
+        "A secret manager also needs workload identity, access policy, availability, rotation and safe application usage; selecting a product does not remove those duties.",
+        "Separate public client settings from server credentials and infrastructure administration. Use placeholders in examples, isolated credentials in test environments and the minimum required privilege.",
+        "Never expose a secret in a health endpoint, log, exported support bundle or browser build. Rotate through a supported overlap/reload/restart procedure and prove old access is retired when intended."
       ],
       "sourceIds": [
         "config",
@@ -72,8 +78,10 @@
       "id": "startup-and-reload",
       "title": "Activate a complete candidate, not half a change",
       "paragraphs": [
-        "For startup, a missing essential setting should prevent readiness with a safe diagnostic. An optional integration can instead disable its feature if that is the chosen contract. Static checks do not prove a remote credential will remain valid, so runtime dependency failures still need handling. Avoid making every optional feature’s failure stop unrelated useful work.",
-        "For hot reload, read and validate a complete candidate configuration before atomically swapping the reference used for new work. If validation fails, retain the last known good snapshot and report the rejected version. Decide how already-running requests finish and how connection pools or clients are replaced. Updating a config store or an environment source does not guarantee an existing process reloads it."
+        "For startup, a missing essential setting should prevent readiness with a safe diagnostic. An optional integration can instead disable its feature if that is the chosen contract.",
+        "Static checks do not prove a remote credential will remain valid, so runtime dependency failures still need handling. Avoid making every optional feature’s failure stop unrelated useful work.",
+        "For hot reload, read and validate a complete candidate configuration before atomically swapping the reference used for new work. If validation fails, retain the last known good snapshot and report the rejected version.",
+        "Decide how already-running requests finish and how connection pools or clients are replaced. Updating a config store or an environment source does not guarantee an existing process reloads it."
       ],
       "sourceIds": [
         "config",
@@ -110,8 +118,13 @@
       "id": "environment-parity",
       "title": "Environment differences are evidence limits",
       "paragraphs": [
-        "A staging database with a tiny pool, different extensions or synthetic latency cannot establish production performance. Keep behaviorally important versions and service contracts close enough for the checks you claim. Document intentional differences. More replicas also multiply connection and retry budgets; a per-instance setting needs a fleet-level calculation.",
-        "Treat backing services as explicit attached dependencies, not identical products hidden behind a connection string. Replacing a local store with a hosted service can change authentication, limits, durability or failure behavior. Build once where appropriate, then create a versioned release combining the artifact with its configuration. Rolling back code against deleted secret versions or incompatible data may fail even when the old image still exists."
+        "A staging database with a tiny pool, different extensions or synthetic latency cannot establish production performance. Keep behaviorally important versions and service contracts close enough for the checks you claim.",
+        "Document intentional differences.",
+        "More replicas also multiply connection and retry budgets; a per-instance setting needs a fleet-level calculation.",
+        "Treat backing services as explicit attached dependencies, not identical products hidden behind a connection string.",
+        "Replacing a local store with a hosted service can change authentication, limits, durability or failure behavior.",
+        "Build once where appropriate, then create a versioned release combining the artifact with its configuration.",
+        "Rolling back code against deleted secret versions or incompatible data may fail even when the old image still exists."
       ],
       "sourceIds": [
         "config",
@@ -122,8 +135,12 @@
       "id": "verify-a-setting",
       "title": "Check rejection and safe recovery",
       "paragraphs": [
-        "Our reference parses invented REQUEST_MS, DEPENDENCY_MS and FEATURE_ON settings, rejects malformed/cross-field values and preserves the old snapshot after a bad reload. The values are fixture inputs, not tuning recommendations. It does not load application environment files, install a secret manager or claim a remote rotation was performed.",
-        "For your chosen platform, verify effective source precedence, restart/reload behavior, missing-secret startup, old/new credential overlap and safe diagnostics. Keep a record of which release/config version served an incident without storing the secret itself. Configuration drift is a change in operational state and needs ownership just like a code change."
+        "Our reference parses invented REQUEST_MS, DEPENDENCY_MS and FEATURE_ON settings, rejects malformed/cross-field values and preserves the old snapshot after a bad reload.",
+        "The values are fixture inputs, not tuning recommendations.",
+        "It does not load application environment files, install a secret manager or claim a remote rotation was performed.",
+        "For your chosen platform, verify effective source precedence, restart/reload behavior, missing-secret startup, old/new credential overlap and safe diagnostics.",
+        "Keep a record of which release/config version served an incident without storing the secret itself.",
+        "Configuration drift is a change in operational state and needs ownership just like a code change."
       ],
       "sourceIds": [
         "config",

@@ -3,7 +3,7 @@
   "title": "A valid identity is only the first question",
   "deck": "Permission belongs to a specific actor, action, resource and moment.",
   "goal": "Make the same permission rule hold for individual reads, lists, exports and changes.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "prerequisites": [
     {
       "to": "/backend/lessons/request-context",
@@ -35,8 +35,10 @@
       "id": "identity-and-authority",
       "title": "Who are you, and what may you do?",
       "paragraphs": [
-        "A signed-in customer changes the order ID in a request. The server still recognizes the customer, but that does not make the other order theirs. Authentication establishes identity. Authorization decides whether that identity may perform this action on this resource. Check both; a valid session is not a universal permission slip.",
-        "Write the decision before choosing a role name: actor, tenant, requested action, target object and relevant resource state. A tenant is the organization or account boundary in a shared system. An opaque or difficult-to-guess object ID is useful for identification, but it cannot replace this decision. Default to denial when the required evidence is missing."
+        "A signed-in customer changes the order ID in a request. The server still recognizes the customer, but that does not make the other order theirs. Authentication establishes identity.",
+        "Authorization decides whether that identity may perform this action on this resource. Check both; a valid session is not a universal permission slip.",
+        "Write the decision before choosing a role name: actor, tenant, requested action, target object and relevant resource state. A tenant is the organization or account boundary in a shared system.",
+        "An opaque or difficult-to-guess object ID is useful for identification, but it cannot replace this decision. Default to denial when the required evidence is missing."
       ],
       "sourceIds": [
         "authorization"
@@ -46,8 +48,11 @@
       "id": "one-policy",
       "title": "Make the policy follow every path",
       "paragraphs": [
-        "Role-based access assigns groups of permissions to named roles. Attribute-based access considers facts such as department or resource state. Relationship-based access asks whether the caller owns or belongs to the target. These approaches can work together. Use the smallest policy that expresses the actual requirement; a single admin flag often hides tenant and object rules.",
-        "Put enforcement at a reusable application boundary, not only in a page or one HTTP route. A worker, export or internal command can call the same use case. Filter collections by authorized scope before counting or paging. Detail, update, attachment and export paths must enforce the same underlying boundary; otherwise a secure detail endpoint can coexist with a leaking search result."
+        "Role-based access assigns groups of permissions to named roles. Attribute-based access considers facts such as department or resource state.",
+        "Relationship-based access asks whether the caller owns or belongs to the target. These approaches can work together.",
+        "Use the smallest policy that expresses the actual requirement; a single admin flag often hides tenant and object rules.",
+        "Put enforcement at a reusable application boundary, not only in a page or one HTTP route. A worker, export or internal command can call the same use case. Filter collections by authorized scope before counting or paging.",
+        "Detail, update, attachment and export paths must enforce the same underlying boundary; otherwise a secure detail endpoint can coexist with a leaking search result."
       ],
       "sourceIds": [
         "authorization"
@@ -83,8 +88,12 @@
       "id": "time-and-revocation",
       "title": "A permission can change during the operation",
       "paragraphs": [
-        "A user starts an export, then loses team membership. Decide when access must be checked: enqueue time, execution time and download time can be different moments. A sensitive export commonly needs a fresh worker check and a fresh download check. Do not claim instant revocation if policy caches or already-issued URLs permit a delay; name and bound that delay.",
-        "Checking first and writing much later can leave a race. For a local sensitive mutation, bind the permission/resource decision and effect to a transaction or another explicit concurrency rule. That does not automatically settle a remote side effect. If the policy service is unavailable, a sensitive action should follow a documented fail-closed decision, rather than silently treating an error as permission."
+        "A user starts an export, then loses team membership. Decide when access must be checked: enqueue time, execution time and download time can be different moments.",
+        "A sensitive export commonly needs a fresh worker check and a fresh download check.",
+        "Do not claim instant revocation if policy caches or already-issued URLs permit a delay; name and bound that delay.",
+        "Checking first and writing much later can leave a race. For a local sensitive mutation, bind the permission/resource decision and effect to a transaction or another explicit concurrency rule.",
+        "That does not automatically settle a remote side effect.",
+        "If the policy service is unavailable, a sensitive action should follow a documented fail-closed decision, rather than silently treating an error as permission."
       ],
       "sourceIds": [
         "authorization",
@@ -110,8 +119,11 @@
       "id": "verify-the-matrix",
       "title": "Test the permission matrix, not one happy route",
       "paragraphs": [
-        "Create a small table of callers and targets: anonymous, owner, another member, scoped administrator and someone in another tenant. Exercise list, detail, modify, delete, batch, export and file access. Verify denied responses contain no private fields. A consistent 404 or 403 policy is a product/security choice; neither response should disclose the protected representation.",
-        "The local reference checks one invented order policy, including missing membership, changed tenant and revoked membership. It does not provide a production authorization engine or prove atomicity of a real service. Retain a short audit event with actor reference, action, resource reference, decision and policy version when useful; protect that audit trail and avoid tokens or full private payloads."
+        "Create a small table of callers and targets: anonymous, owner, another member, scoped administrator and someone in another tenant. Exercise list, detail, modify, delete, batch, export and file access.",
+        "Verify denied responses contain no private fields.",
+        "A consistent 404 or 403 policy is a product/security choice; neither response should disclose the protected representation.",
+        "The local reference checks one invented order policy, including missing membership, changed tenant and revoked membership. It does not provide a production authorization engine or prove atomicity of a real service.",
+        "Retain a short audit event with actor reference, action, resource reference, decision and policy version when useful; protect that audit trail and avoid tokens or full private payloads."
       ],
       "sourceIds": [
         "authorization"

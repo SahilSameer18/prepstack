@@ -1,0 +1,47 @@
+{
+  "recordedAt": "2026-12-30T16:58:31.162Z",
+  "status": "passed",
+  "checks": [
+    {
+      "lesson": "request-lifecycle",
+      "path": "atlas",
+      "sourceFound": true,
+      "citationURL": "/backend/lessons/request-lifecycle#early-exits"
+    },
+    {
+      "lesson": "idempotency",
+      "path": "atlas",
+      "sourceFound": true,
+      "citationURL": "/backend/lessons/idempotency#atomic"
+    },
+    {
+      "lesson": "object-storage",
+      "path": "atlas",
+      "sourceFound": true,
+      "citationURL": "/backend/lessons/object-storage#bounded-upload"
+    },
+    {
+      "lesson": "authorization",
+      "path": "atlas",
+      "sourceFound": true,
+      "citationURL": "/backend/lessons/authorization#identity-and-authority"
+    },
+    {
+      "lesson": "safe-shipping",
+      "path": "atlas",
+      "sourceFound": true,
+      "citationURL": "/backend/lessons/safe-shipping#artifact-and-release"
+    }
+  ],
+  "keyword": {
+    "path": "text",
+    "results": 5,
+    "scope": "backend"
+  },
+  "queryEmbeddingCalls": 0,
+  "generationCalls": 0,
+  "limits": [
+    "Stored-vector self-retrieval establishes live retrieval/index/filter/citation plumbing, not independent semantic recall or answer-quality accuracy.",
+    "Frontend/Render deployment revision is not inferred from collection content."
+  ]
+}

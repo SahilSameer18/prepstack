@@ -32,11 +32,11 @@ describe('Backend reading foundation', () => {
     expect(new Set(lessonSections.map(([id]) => id)).size).toBe(lessonSections.length);
     expect(sources.map(source => new URL(source.url).hostname)).toEqual(['www.rfc-editor.org', 'aws.amazon.com', 'www.postgresql.org', 'docs.stripe.com']);
   });
-  it('provides real metadata for each reading view while publication remains separate', () => {
+  it('publishes owner-reviewed explanations and keeps auxiliary views out of indexing', () => {
     for (const path of ['/backend', '/backend/curriculum', IDEMPOTENCY_PATH, IDEMPOTENCY_PATH + '/practice', IDEMPOTENCY_PATH + '/sources']) {
       expect(pageFor(path).path).toBe(path);
       expect(pageFor(path).title).not.toContain('not found');
-      expect(pageFor(path).noindex).toBe(true);
+      expect(pageFor(path).noindex).toBe(/\/(practice|sources)$/.test(path));
       expect(pageFor(path).description.length).toBeLessThanOrEqual(160);
     }
   });

@@ -45,6 +45,13 @@
       "kind": "Official tool documentation",
       "url": "https://openapi-ts.dev/introduction",
       "scope": "Earlier opened batch 6: generated runtime-free types. No generator execution or tool-version compatibility claimed here."
+    },
+    {
+      "id": "audit-deprecation",
+      "title": "RFC 9745 — Deprecation",
+      "url": "https://www.rfc-editor.org/rfc/rfc9745.html#section-5",
+      "kind": "Standard",
+      "scope": "Fresh primary read during final audit: §5 read directly: deprecation does not change resource behavior; §4 mentions Sunset separately."
     }
   ],
   "sections": [
@@ -52,8 +59,11 @@
       "id": "describe-boundary",
       "title": "Write down the remote call",
       "paragraphs": [
-        "OpenAPI describes an HTTP interface in a machine-readable document, commonly JSON or YAML. The specification defines the description format. An OpenAPI description is one API's document. Swagger UI and other tools can render such a description; the tool family and the standard are not the same thing. We use version 3.1.1 as a pinned teaching reference, without claiming it is the newest publication.",
-        "Describe server URLs, paths, methods, input locations, media types, schemas, responses and security requirements. Components let operations reuse named schemas and other definitions. Keep the specification-format version separate from the document's info.version and the API's own versioning policy. An operationId is optional in the specification; when used it must be unique. A team linter may reasonably require more metadata than the standard itself."
+        "OpenAPI describes an HTTP interface in a machine-readable document, commonly JSON or YAML. The specification defines the description format. An OpenAPI description is one API's document.",
+        "Swagger UI and other tools can render such a description; the tool family and the standard are not the same thing. We use version 3.1.1 as a pinned teaching reference, without claiming it is the newest publication.",
+        "Describe server URLs, paths, methods, input locations, media types, schemas, responses and security requirements. Components let operations reuse named schemas and other definitions.",
+        "Keep the specification-format version separate from the document's info.version and the API's own versioning policy. An operationId is optional in the specification; when used it must be unique.",
+        "A team linter may reasonably require more metadata than the standard itself."
       ],
       "sourceIds": [
         "oas"
@@ -63,8 +73,12 @@
       "id": "worked-description",
       "title": "Describe an order-note change exactly",
       "paragraphs": [
-        "Assume PATCH /orders/{orderId} accepts a required JSON body for this API's explicitly documented partial-edit contract. orderId is a required path parameter. The note property may be absent or a string or null: omission leaves it unchanged, null clears it. Saying the body is required does not make every body property required. Conversely, listing a property under properties does not require it to be present.",
-        "Document a confirmed 200 response, a safe invalid-input response, missing/inaccessible behavior and the stale-version response if conditional edits are required. Describe content types and response headers as well as fields. The excerpt below shows only the note schema; it is not a complete OpenAPI document or a claim of executable validation. A real example should be checked against the complete chosen schema."
+        "Assume PATCH /orders/{orderId} accepts a required JSON body for this API's explicitly documented partial-edit contract. orderId is a required path parameter.",
+        "The note property may be absent or a string or null: omission leaves it unchanged, null clears it.",
+        "Saying the body is required does not make every body property required. Conversely, listing a property under properties does not require it to be present.",
+        "Document a confirmed 200 response, a safe invalid-input response, missing/inaccessible behavior and the stale-version response if conditional edits are required.",
+        "Describe content types and response headers as well as fields.",
+        "The excerpt below shows only the note schema; it is not a complete OpenAPI document or a claim of executable validation. A real example should be checked against the complete chosen schema."
       ],
       "code": {
         "label": "OpenAPI 3.1.1 note-schema excerpt",
@@ -79,8 +93,13 @@
       "id": "tool-chain",
       "title": "Know what each tool proves",
       "paragraphs": [
-        "A description validator checks specification structure. A style linter can enforce naming and documentation policy. A mock returns described examples, useful while clients and servers are built separately. A generator produces client types or server shapes. A runtime validator checks actual received values within its supported dialect and configuration. These are distinct jobs, with different gaps.",
-        "The common failure is accepting a generated client's successful compilation as proof that the deployed server returns the promised shape. Runtime-free types do not inspect network bytes. The server can send a wrong media type, omit a field, expose private data or return success before committing. Execute requests against the actual implementation, validate its responses, and add business/permission/failure checks that a schema cannot express. A mock returning an order does not establish a durable order exists."
+        "A description validator checks specification structure. A style linter can enforce naming and documentation policy. A mock returns described examples, useful while clients and servers are built separately.",
+        "A generator produces client types or server shapes.",
+        "A runtime validator checks actual received values within its supported dialect and configuration. These are distinct jobs, with different gaps.",
+        "The common failure is accepting a generated client's successful compilation as proof that the deployed server returns the promised shape. Runtime-free types do not inspect network bytes.",
+        "The server can send a wrong media type, omit a field, expose private data or return success before committing.",
+        "Execute requests against the actual implementation, validate its responses, and add business/permission/failure checks that a schema cannot express.",
+        "A mock returning an order does not establish a durable order exists."
       ],
       "diagram": {
         "title": "The evidence grows at each boundary",
@@ -123,8 +142,12 @@
       "id": "evolve-compatible",
       "title": "Compatibility is what old clients experience",
       "paragraphs": [
-        "Renaming note to message breaks an old client that still sends or reads note. Adding a required request field also rejects previously valid calls. Adding an optional response field can be compatible if readers allow unknown fields. A new enum value may still break an exhaustive old reader. Tightening validation and silently changing ordering, default page size or empty-list behavior can be behaviorally breaking even when generated types compile.",
-        "Keep old and new clients in the rollout plan. Add compatible forms first, observe real migration where appropriate, and retire old behavior under an explicit version/deprecation policy. Documenting an authentication scheme does not enforce it; declaring an optional empty security requirement can even describe anonymous access. Object/account permission still needs implementation. Full identity design stays in the later security lesson rather than becoming hidden OpenAPI magic."
+        "Renaming note to message breaks an old client that still sends or reads note. Adding a required request field also rejects previously valid calls.",
+        "Adding an optional response field can be compatible if readers allow unknown fields.",
+        "A new enum value may still break an exhaustive old reader. Tightening validation and silently changing ordering, default page size or empty-list behavior can be behaviorally breaking even when generated types compile.",
+        "Keep old and new clients in the rollout plan. Add compatible forms first, observe real migration where appropriate, and retire old behavior under an explicit version/deprecation policy.",
+        "Documenting an authentication scheme does not enforce it; declaring an optional empty security requirement can even describe anonymous access. Object/account permission still needs implementation.",
+        "Full identity design stays in the later security lesson rather than becoming hidden OpenAPI magic."
       ],
       "prediction": {
         "question": "A new optional nextPageToken field appears, but the server now returns only the first page where old clients previously received all rows. Is this necessarily compatible?",
@@ -145,6 +168,21 @@
         "oas",
         "schema",
         "aip"
+      ]
+    },
+    {
+      "id": "deprecate-without-redefinition",
+      "title": "Deprecation keeps the old promise visible",
+      "paragraphs": [
+        "Assume version 1 returns name and version 2 returns title. Announcing version 1 as deprecated does not let the server silently return version 2 at the old address. Existing callers still depend on the old shape.",
+        "Deprecation says a resource should no longer be preferred; shutdown says when it will stop being available. They are separate announcements.",
+        "Publish the replacement, migration instructions and any retirement policy.",
+        "The standardized Deprecation header can signal deprecation and a deprecation link can point to documentation; Sunset can communicate planned unavailability under its own standard.",
+        "Observe old-client use and run old/new contract checks before removal. Never rename v2 back to v1 merely to make the displayed number look current."
+      ],
+      "sourceIds": [
+        "audit-deprecation",
+        "oas"
       ]
     }
   ],
@@ -181,5 +219,5 @@
     "Old/new contract compatibility matrix",
     "Generated artifact drift and runtime security/business gaps"
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

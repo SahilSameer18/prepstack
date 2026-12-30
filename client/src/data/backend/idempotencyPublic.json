@@ -1,0 +1,14 @@
+{
+  "slug": "idempotency",
+  "title": "Idempotency and safe retries",
+  "sections": [
+    { "id": "problem", "title": "The work and reply are separate", "paragraphs": ["An order commits. The response is lost before it reaches the customer. The order exists, but the customer has no confirmation."] },
+    { "id": "meaning", "title": "The intended effect", "paragraphs": ["Idempotency means repeating the same logical request has the same intended effect as doing it once. Responses can differ."] },
+    { "id": "identity", "title": "Keep the action identity", "paragraphs": ["Scope the key to the authenticated account and operation. Compare the meaningful validated inputs, not arbitrary JSON bytes. Changed whitespace or field order need not mean changed intent."] },
+    { "id": "atomic", "title": "Commit local state together", "paragraphs": ["For a database-only action, keep the claim, order and replay result in one transaction. These local changes commit together or do not take effect."] },
+    { "id": "remote", "title": "Remote outcome", "paragraphs": ["Your service also calls a payment provider. It accepts a charge, then your service crashes before saving the result."] },
+    { "id": "recovery", "title": "Retain recovery evidence", "paragraphs": ["Retention matters on both sides. After a key is removed, late duplicate detection may be unavailable. Keep unresolved business intent and recovery references; never delete an uncertain payment merely to clear an old key."] },
+    { "id": "recovery-ownership", "title": "Recovery ownership", "paragraphs": ["An expired lease can let a second worker take over while the first worker is still running. A lease limits local ownership; it cannot erase an earlier remote request. Both workers must retain the original provider operation identity."] },
+    { "id": "contract", "title": "Match the recovery contract", "paragraphs": ["An idempotency key identifies one intended action across retries. Match intent and coordinate the record with the business effect. Use atomic local changes for a database mutation; use the remote system’s supported identity and recovery contract for an external effect."] }
+  ]
+}

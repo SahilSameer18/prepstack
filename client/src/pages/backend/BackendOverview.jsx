@@ -3,7 +3,11 @@ import { ArrowRight } from "@phosphor-icons/react";
 import Reveal from "../../components/ui/Reveal";
 import { IDEMPOTENCY_PATH } from "../../data/backend/lesson";
 import RequestTrace from "./RequestTrace";
-import { availableBackendTopics, firstBackendTopicPath } from "../../data/backend/catalog";
+import BackendHelp from "./BackendHelp";
+import {
+  availableBackendTopics,
+  firstBackendTopicPath,
+} from "../../data/backend/catalog";
 
 export default function BackendOverview() {
   return (
@@ -21,6 +25,13 @@ export default function BackendOverview() {
           <p className="be-lead">
             Follow a request. See what can fail. Learn to make decisions you can
             explain.
+          </p>
+          <p className="be-caption">
+            <strong>Before you start:</strong> Assumes you have built a basic
+            HTTP API and read/written to a database before. New to that?{" "}
+            <Link className="be-source-ref" to="/roadmaps/backend">
+              Start with the Backend Roadmap first.
+            </Link>
           </p>
           <div className="be-actions">
             <Link className="be-button" to={firstBackendTopicPath()}>
@@ -64,7 +75,8 @@ export default function BackendOverview() {
             <div>
               <h3>Follow one request through the service</h3>
               <p>
-                Start with the request lifecycle, then follow the prerequisites into contracts, data and recovery.
+                Start with the request lifecycle, then follow the prerequisites
+                into contracts, data and recovery.
               </p>
             </div>
             <ArrowRight />
@@ -84,7 +96,8 @@ export default function BackendOverview() {
             <ArrowRight />
           </Link>
           <p className="be-caption">
-            {availableBackendTopics.length} lesson families are available. Explore their explanations, practice and sources.
+            {availableBackendTopics.length} lesson families are available.
+            Explore their explanations, practice and sources.
           </p>
         </div>
         <aside className="be-quiet-panel">
@@ -102,6 +115,23 @@ export default function BackendOverview() {
           </p>
         </aside>
       </section>
+      <section className="be-learning-band">
+        <h2>
+          Put the service
+          <br />
+          under pressure.
+        </h2>
+        <div>
+          <p>
+            Investigate a wrong-account request, recover an uncertain payment,
+            repair a stale cache and decide what to do during a bad release.
+          </p>
+          <Link className="be-button be-secondary" to="/backend/practice">
+            Explore eight service-work cases <ArrowRight />
+          </Link>
+        </div>
+      </section>
+      <BackendHelp />
     </>
   );
 }

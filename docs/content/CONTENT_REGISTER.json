@@ -110944,11 +110944,12 @@
     "sha256": "c4b8556a59c7afc4ee02819f7dfdd19c4f6b2bb83cb6c9de2971d3d57cc076a7",
     "guides": 35,
     "units": 125,
-    "publishedChunks": 1079,
-    "previewChunks": 1079,
+    "publishedChunks": 1262,
+    "previewChunks": 1262,
     "progressMigration": false,
     "independentReview": "pending",
-    "release": "owner-approved-for-production"
+    "release": "owner-approved-for-production",
+    "manifestScope": "Current complete corpus total after additive Backend integration; original DSA unit/content hash remains unchanged."
   },
   "roadmapCurriculum": {
     "phase": "8.1",

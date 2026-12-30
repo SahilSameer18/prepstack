@@ -41,6 +41,34 @@
       "kind": "Standard",
       "url": "https://fetch.spec.whatwg.org/#http-cors-protocol",
       "scope": "Fresh cached primary reading: browser response sharing, credentials and preflight."
+    },
+    {
+      "id": "audit-http",
+      "title": "RFC 9110 — HTTP semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "kind": "Standard",
+      "scope": "Fresh primary read during final audit: conditional requests §13.1.3, 304 §15.4.5; existing HTTP source also covers methods, fields and status semantics."
+    },
+    {
+      "id": "audit-http1",
+      "title": "RFC 9112 — HTTP/1.1",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112.html",
+      "kind": "Standard",
+      "scope": "Fresh primary read during final audit: §9.3 persistence and transfer-coding text read directly."
+    },
+    {
+      "id": "audit-http2",
+      "title": "RFC 9113 — HTTP/2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9113.html#section-5",
+      "kind": "Standard",
+      "scope": "Fresh primary read during final audit: §5 streams and multiplexing read directly; multiple streams interleave frames."
+    },
+    {
+      "id": "audit-http3",
+      "title": "RFC 9114 — HTTP/3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9114.html",
+      "kind": "Standard",
+      "scope": "Fresh primary read during final audit: Overview/terminology and HTTP semantic mapping onto QUIC read directly."
     }
   ],
   "sections": [
@@ -48,8 +76,11 @@
       "id": "resource-representation",
       "title": "Separate the thing from its description",
       "paragraphs": [
-        "A resource is the thing the API identifies, such as an order or a cancellation operation. A representation is the data describing it now, perhaps JSON or HTML. An endpoint is the operation available at a target using a method. It need not map directly to one database table. Plural paths, camelCase fields and /v1 are conventions that a team can choose, not universal HTTP requirements.",
-        "REST is an architectural style with interacting constraints. Its stateless constraint does not prohibit stored orders, sessions as application data or a shared database. Its uniform interface involves resource identification, representations, self-descriptive messages and linked transitions. A JSON CRUD interface may use some of these ideas without every naming choice becoming REST law."
+        "A resource is the thing the API identifies, such as an order or a cancellation operation. A representation is the data describing it now, perhaps JSON or HTML.",
+        "An endpoint is the operation available at a target using a method.",
+        "It need not map directly to one database table. Plural paths, camelCase fields and /v1 are conventions that a team can choose, not universal HTTP requirements.",
+        "REST is an architectural style with interacting constraints. Its stateless constraint does not prohibit stored orders, sessions as application data or a shared database.",
+        "Its uniform interface involves resource identification, representations, self-descriptive messages and linked transitions. A JSON CRUD interface may use some of these ideas without every naming choice becoming REST law."
       ],
       "sourceIds": [
         "http",
@@ -60,8 +91,13 @@
       "id": "order-contract",
       "title": "Walk creation, reading and cancellation",
       "paragraphs": [
-        "Assume POST /orders accepts an order command and returns 201 plus Location only after creation is confirmed. GET on that location retrieves its current representation. If cancellation needs a separate long-running workflow, this API could accept POST /orders/o-7/cancellations and return 202 with a status reference. If it creates a cancellation resource immediately, 201 may fit that creation instead. Define which result actually happened.",
-        "GET is safe: the client is requesting a read, even though incidental access logging can occur. PUT replaces the target's writable representation; it does not require a client to send internal database timestamps. PATCH applies a described partial change and needs an explicit patch format. DELETE removes the target association under its contract; 200 with a result, 204 without content or 202 for accepted unfinished work can fit different outcomes."
+        "Assume POST /orders accepts an order command and returns 201 plus Location only after creation is confirmed. GET on that location retrieves its current representation.",
+        "If cancellation needs a separate long-running workflow, this API could accept POST /orders/o-7/cancellations and return 202 with a status reference.",
+        "If it creates a cancellation resource immediately, 201 may fit that creation instead.",
+        "Define which result actually happened.",
+        "GET is safe: the client is requesting a read, even though incidental access logging can occur. PUT replaces the target's writable representation; it does not require a client to send internal database timestamps.",
+        "PATCH applies a described partial change and needs an explicit patch format.",
+        "DELETE removes the target association under its contract; 200 with a result, 204 without content or 202 for accepted unfinished work can fit different outcomes."
       ],
       "diagram": {
         "title": "What each response establishes",
@@ -103,8 +139,11 @@
       "id": "repeats-and-versions",
       "title": "Repeat the effect, not necessarily the response",
       "paragraphs": [
-        "Idempotent means identical repetitions have the same intended effect as one request. It does not mean identical response bytes. A repeated DELETE may return a different status while leaving the resource deleted. A PATCH that sets a note can be repeatable, while appending a line twice can duplicate it. POST is not universally duplicate creation either: a particular API can implement a deduplication contract.",
-        "The common failure is two clients reading version A and then replacing the order independently. The second write silently loses the first client's change. An ETag is an opaque representation validator. The client can send If-Match with the version it edited; the server must evaluate and enforce that condition with the update. A failed condition ordinarily produces 412. A preliminary check separated from the protected write can still race."
+        "Idempotent means identical repetitions have the same intended effect as one request. It does not mean identical response bytes. A repeated DELETE may return a different status while leaving the resource deleted.",
+        "A PATCH that sets a note can be repeatable, while appending a line twice can duplicate it. POST is not universally duplicate creation either: a particular API can implement a deduplication contract.",
+        "The common failure is two clients reading version A and then replacing the order independently. The second write silently loses the first client's change. An ETag is an opaque representation validator.",
+        "The client can send If-Match with the version it edited; the server must evaluate and enforce that condition with the update. A failed condition ordinarily produces 412.",
+        "A preliminary check separated from the protected write can still race."
       ],
       "prediction": {
         "question": "Two identical DELETE requests return 204 and then 404. Must the operation be non-idempotent?",
@@ -130,11 +169,96 @@
       "id": "headers-and-browsers",
       "title": "Keep protocol and browser decisions separate",
       "paragraphs": [
-        "Content-Type says what a sent representation is. Accept states which response media types a client prefers; Accept-Encoding concerns content coding such as compression. They are not interchangeable. An unacceptable request media type can produce 415. When response selection varies by request headers, Vary tells caches which request fields influenced that selection. Compression has CPU and decoded-size costs and does not parse JSON for the application.",
-        "HTTP/1.1 persistence, HTTP/2 multiplexing and HTTP/3 transport differ, while these semantics remain useful across versions. Multiplexing is not a promise of unlimited parallel business work. Browser CORS is another boundary: preflight can prevent a later request, while a sent request may still change state even if browser code cannot read its response. Use actual authentication, object permission and appropriate CSRF defenses; an allowed origin does not authorize an order."
+        "Content-Type says what a sent representation is. Accept states which response media types a client prefers; Accept-Encoding concerns content coding such as compression. They are not interchangeable.",
+        "An unacceptable request media type can produce 415.",
+        "When response selection varies by request headers, Vary tells caches which request fields influenced that selection. Compression has CPU and decoded-size costs and does not parse JSON for the application.",
+        "HTTP/1.1 persistence, HTTP/2 multiplexing and HTTP/3 transport differ, while these semantics remain useful across versions. Multiplexing is not a promise of unlimited parallel business work.",
+        "Browser CORS is another boundary: preflight can prevent a later request, while a sent request may still change state even if browser code cannot read its response.",
+        "Use actual authentication, object permission and appropriate CSRF defenses; an allowed origin does not authorize an order."
       ],
       "sourceIds": [
         "http",
+        "fetch"
+      ]
+    },
+    {
+      "id": "http-version-boundaries",
+      "title": "Separate message meaning from its framing",
+      "paragraphs": [
+        "An HTTP/1.1 text view shows a request line, fields, a blank line and any content; a response has a status line instead. HTTP/2 uses frames and streams, and HTTP/3 maps HTTP onto QUIC.",
+        "A developer tool can show a familiar semantic message even when those are not the bytes on the connection. Method, status and representation meaning remain useful across these versions.",
+        "HTTP/1.1 connections are persistent by default unless the protocol and connection options say otherwise. A Keep-Alive field is not a switch that creates application login state.",
+        "Servers, clients and proxies still impose idle/lifetime limits, and a pooled connection can close before reuse. HTTP/2 interleaves multiple streams on one connection; HTTP/3 uses QUIC streams.",
+        "Neither removes dependency limits or guarantees every workload becomes faster.",
+        "Content-Encoding such as gzip describes representation coding. HTTP/1.1 chunked transfer coding frames a message whose length need not be known in advance. Multipart form data groups named parts inside content.",
+        "Storage multipart upload uses a provider upload protocol, and SSE frames application events.",
+        "These are different boundaries: an application event need not match a network chunk, and a form part is not automatically a resumable upload.",
+        "Compress only with a negotiated supported coding and measure CPU, transferred size and decoded work. Bound both compressed input and decoded structures.",
+        "Inspect connection and framing behavior through maintained runtime/proxy tools rather than writing a parser.",
+        "The source video’s compression sizes, port settings and streaming demo remain narrated observations, not reproduced measurements."
+      ],
+      "sourceIds": [
+        "audit-http",
+        "audit-http1",
+        "audit-http2",
+        "audit-http3"
+      ]
+    },
+    {
+      "id": "header-and-status-reference",
+      "title": "Read fields and statuses as separate evidence",
+      "paragraphs": [
+        "Request metadata can identify the target host, credentials or preferred response. Representation metadata includes Content-Type, Content-Encoding and validators. Cache-Control can control permitted reuse.",
+        "Connection concerns a particular hop; do not blindly forward connection-specific controls across different HTTP versions. Header categories are teaching groups and can overlap.",
+        "All received values still need appropriate bounds and interpretation.",
+        "Informational 1xx responses precede a final response; 100 supports a continue decision and 101 belongs to a protocol switch where supported.",
+        "200 reports a successful operation under its contract, 201 confirmed creation, and 204 success without content.",
+        "301 and 302 redirect, with historical method-changing behavior relevant to some clients; 307 and 308 preserve the request method.",
+        "304 tells a conditional reader to reuse a stored representation, rather than providing a fresh document body.",
+        "400 concerns an invalid request; 401 requires the relevant authentication challenge, while 403 refuses the request.",
+        "404 can mean missing or deliberately undisclosed; 405 means the method is not allowed for that target and supplies Allow. 409 concerns a current-state conflict and 429 too many requests under a declared policy.",
+        "A field/type failure, permission denial and conflict need different recovery actions.",
+        "500 reports an unexpected server condition; 501 concerns unsupported functionality.",
+        "A gateway can use 502 for an invalid upstream response, 503 for temporary inability to handle a request, and 504 for an upstream response timeout.",
+        "Status alone does not establish which internal component caused the failure, whether a write committed or whether repeating is safe. Use safe problem details and correlated private evidence.",
+        "Do not turn every 5xx into an automatic retry."
+      ],
+      "sourceIds": [
+        "http"
+      ]
+    },
+    {
+      "id": "negotiation-decisions",
+      "title": "Choose the representation before caching it",
+      "paragraphs": [
+        "Accept expresses preferred response media types, Accept-Language preferred languages and Accept-Encoding supported content codings.",
+        "Content-Type describes what was actually sent; Content-Encoding describes any applied representation coding.",
+        "Quality weights express relative preference, with zero marking an unacceptable option under the field’s rules. Preferences are not proof that the server supports a representation.",
+        "Define supported representations and the documented behavior when none matches.",
+        "HTTP can permit the server to disregard a preference rather than requiring one automatic fallback for every API; an API can instead use the applicable negotiation failure response.",
+        "Return metadata describing the actual selected form.",
+        "If selection depends on a request field, use Vary as appropriate so a cache does not serve one caller’s language or coding as every caller’s result.",
+        "Keep authorization and private data dimensions separate from mere language selection."
+      ],
+      "sourceIds": [
+        "http"
+      ]
+    },
+    {
+      "id": "cors-decision-trace",
+      "title": "Trace preflight, sending and reading separately",
+      "paragraphs": [
+        "A browser origin includes scheme, host and port. For some cross-origin requests the browser sends an OPTIONS preflight with Origin and requested method/header information.",
+        "The server’s CORS response determines whether that browser may proceed under the sharing protocol.",
+        "A request that qualifies without preflight can already reach the server before browser code is refused access to its response.",
+        "Compare three observations: did preflight pass, was the actual request sent, and may script read its response?",
+        "Credentialed sharing needs the applicable explicit origin and credential permission; wildcard allow-origin is not a substitute in that case.",
+        "Allow-methods/allow-headers answer the preflight checks, and max-age controls permitted preflight-result reuse within browser rules. None of these establishes the caller’s object permission or replaces CSRF controls.",
+        "A direct server client is not governed by browser CORS enforcement.",
+        "Use browser network tools or a permitted inspection proxy to compare a simple request and a preflighted write in an owned fixture. Check actual protected state as well as the browser error.",
+        "The archived Burp example is retained as an inspection approach; no interception tool, hidden server change or video demonstration is claimed reproduced."
+      ],
+      "sourceIds": [
         "fetch"
       ]
     }
@@ -172,5 +296,5 @@
     "Negotiation and cache-variant behavior",
     "Browser preflight versus actual permission boundaries"
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

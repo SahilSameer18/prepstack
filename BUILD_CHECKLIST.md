@@ -2,7 +2,7 @@
 
 ## Current execution
 
-### Phase 14.4 and 14.5 — implemented locally, 0–4 YOE
+### Phase 14.6 and 14.7 — implementation in progress, 0–4 YOE
 
 The owner selects Backend Engineering next, before Phase 9, confirms **0–4 YOE** and accepts service-led learning. Plan it as a flagship standalone public module with optional navigation/prerequisite/Knowledge links and no new scheduler/evidence/progress backend. The owner supplied all **31 transcripts**, saved separately. Review them in six batches (1–5, 6–10, 11–15, 16–20, 21–25, 26–31). [Canonical Phase 14 plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14), [initial research and complete playlist map](docs/content/source-notes/backend-phase140.md).
 
@@ -35,7 +35,12 @@ The owner selects Backend Engineering next, before Phase 9, confirms **0–4 YOE
 
 **Owner-authorised work completed locally:** 14.4 (B20–B26) and 14.5 (B27–B32), official research first, with the approved UI and scoped checks. [Evidence](docs/content/checks/backend-phase144145-output.json).
 
-**Next proposed:** 14.6 connected practice/full coverage review. All 34 lesson families are available; this does not declare Phase14 fully complete or released. Independent human/learner/device review and publication remain separate; Knowledge remains 14.7.
+**Now authorised:** finish remaining Phase14 scope through14.7: complete retained-source coverage review/fixes, eight connected cases, public explanation Knowledge export, optional navigation/prerequisite/Roadmap links and scoped release checks. Preserve UI/colours and content/progress; no new product backend/dependency/paid service. Deployment/live ingestion and independent review remain evidence-separated.
+
+- [ ] Reconcile all401 chapters and retained subtopics; apply sourced lesson fixes and explicit context dispositions.
+- [ ] Add eight connected cases, explanations, changed conditions and reproducible local references.
+- [ ] Export public Backend explanations with stable IDs, integrate scoped Ask/search and preserve all existing chunks.
+- [ ] Verify mobile/keyboard, references, affected server/client contracts, build/lint, links/preservation; update docs and release handoff.
 
 - [x] Record official-document research and bind retained source topics to the 13 new canonical lessons.
 - [x] Author security/background and live-operation lessons with causal diagrams, predictions, changed-condition practice and honest execution limits.

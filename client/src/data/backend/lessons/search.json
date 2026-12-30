@@ -3,7 +3,7 @@
   "title": "Search for the right meaning and current permission",
   "deck": "Matching, ranking and authorization are separate decisions. An index is another copy that can lag.",
   "goal": "Choose exact, substring or full-text semantics and recover a derived search index without exposing forbidden data.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "prerequisites": [
     {
       "to": "/backend/lessons/database-reads",
@@ -35,6 +35,70 @@
       "kind": "official documentation",
       "url": "https://www.postgresql.org/docs/18/using-explain.html",
       "scope": "Checking actual work rather than inheriting source-demo performance claims."
+    },
+    {
+      "id": "elastic-text",
+      "title": "Elasticsearch analyzed text fields.",
+      "kind": "official documentation",
+      "url": "https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/text",
+      "scope": "Elasticsearch analyzed text fields.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "elastic-keyword",
+      "title": "Elasticsearch exact structured keyword fields.",
+      "kind": "official documentation",
+      "url": "https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/keyword",
+      "scope": "Elasticsearch exact structured keyword fields.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "elastic-score",
+      "title": "Elasticsearch BM25 similarity ingredients.",
+      "kind": "official documentation",
+      "url": "https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity",
+      "scope": "Elasticsearch BM25 similarity ingredients.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "elastic-boost",
+      "title": "Elasticsearch explicit fields and boosts.",
+      "kind": "official documentation",
+      "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-multi-match-query",
+      "scope": "Elasticsearch explicit fields and boosts.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "elastic-fuzzy",
+      "title": "Elasticsearch fuzzy expansion and limits.",
+      "kind": "official documentation",
+      "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-fuzzy-query",
+      "scope": "Elasticsearch fuzzy expansion and limits.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "elastic-query",
+      "title": "Elasticsearch strict parser and wildcard cost.",
+      "kind": "official documentation",
+      "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-query-string-query",
+      "scope": "Elasticsearch strict parser and wildcard cost.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "elastic-bulk",
+      "title": "Elasticsearch bulk per-item outcomes and partial failure.",
+      "kind": "official documentation",
+      "url": "https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk",
+      "scope": "Elasticsearch bulk per-item outcomes and partial failure.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "elastic-refresh",
+      "title": "Elasticsearch acceptance, refresh and visibility.",
+      "kind": "official documentation",
+      "url": "https://www.elastic.co/docs/manage-data/data-store/near-real-time-search",
+      "scope": "Elasticsearch acceptance, refresh and visibility.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch3.md; final audit checked local research, no new network fetch."
     }
   ],
   "sections": [
@@ -42,8 +106,12 @@
       "id": "meaning",
       "title": "Ask which question the search box means",
       "paragraphs": [
-        "Searching for order code AB-42 is an exact-value question. Searching for the letters 'ship' anywhere is a substring question. Searching documents about shipping delays is a natural-language question. These requests can return different correct results. First choose semantics, then choose a query and index. A wildcard around an input string does not turn substring matching into meaningful relevance ranking.",
-        "A full-text parser splits a document into tokens. Dictionaries turn useful tokens into lexemes, which are normalized searchable forms. Depending on the language configuration, forms such as 'ship' and 'shipping' may be related and common stop words may be discarded. Configure the document and query consistently. Punctuation, accents, Unicode, short text and stop-word-only queries deserve deliberate results; silently searching everything after an empty normalized query is a dangerous default."
+        "Searching for order code AB-42 is an exact-value question. Searching for the letters 'ship' anywhere is a substring question. Searching documents about shipping delays is a natural-language question.",
+        "These requests can return different correct results.",
+        "First choose semantics, then choose a query and index. A wildcard around an input string does not turn substring matching into meaningful relevance ranking.",
+        "A full-text parser splits a document into tokens. Dictionaries turn useful tokens into lexemes, which are normalized searchable forms.",
+        "Depending on the language configuration, forms such as 'ship' and 'shipping' may be related and common stop words may be discarded. Configure the document and query consistently.",
+        "Punctuation, accents, Unicode, short text and stop-word-only queries deserve deliberate results; silently searching everything after an empty normalized query is a dangerous default."
       ],
       "sourceIds": [
         "intro"
@@ -53,8 +121,11 @@
       "id": "inverted",
       "title": "An inverted index starts from a term",
       "paragraphs": [
-        "An inverted index maps a lexeme to matching documents or stored locations. Original example, assumptions after a chosen normalization: document A contains {parcel, delay}; B contains {parcel, refund}; C contains {delay}. The posting list for parcel is {A,B}; for delay it is {A,C}. A query requiring both intersects them: {A,B} ∩ {A,C} = {A}. This is a mechanism illustration, not a measured plan or a claim about every analyzer.",
-        "PostgreSQL GIN stores lexeme entries with matching locations and is its preferred text-search index type. GiST uses signatures that can produce false candidates, so the database rechecks rows. A GIN query involving weight labels also needs a row recheck because those labels are not stored in the index. Index use is not proof that every candidate is a final visible result. Existing PostgreSQL capability may meet the requirement without a required dedicated search service."
+        "An inverted index maps a lexeme to matching documents or stored locations. Original example, assumptions after a chosen normalization: document A contains {parcel, delay}; B contains {parcel, refund}; C contains {delay}.",
+        "The posting list for parcel is {A,B}; for delay it is {A,C}. A query requiring both intersects them: {A,B} ∩ {A,C} = {A}. This is a mechanism illustration, not a measured plan or a claim about every analyzer.",
+        "PostgreSQL GIN stores lexeme entries with matching locations and is its preferred text-search index type. GiST uses signatures that can produce false candidates, so the database rechecks rows.",
+        "A GIN query involving weight labels also needs a row recheck because those labels are not stored in the index. Index use is not proof that every candidate is a final visible result.",
+        "Existing PostgreSQL capability may meet the requirement without a required dedicated search service."
       ],
       "diagram": {
         "title": "Terms narrow candidates; permission decides exposure",
@@ -86,9 +157,17 @@
       "id": "rank",
       "title": "Relevance is a product choice, not permission",
       "paragraphs": [
-        "Matching asks whether a document satisfies the query. Ranking asks how matches should be ordered. Permission asks which matches this caller may see. Keep these decisions distinct. A title field is not automatically more important simply because it is called title; choose weights deliberately and compare a small labelled set of expected useful results. Phrase and proximity rules also depend on token positions; those positions are not automatically page numbers in an uploaded book.",
-        "Use exact fields for identifiers and filters, analyzed text for natural-language matching, and explicit phrase/prefix behavior where needed. A dedicated engine's text/keyword mappings, BM25 scoring, typo tolerance, field boosts and query-string syntax are separate provider contracts; verify them before adopting them. PostgreSQL's ranking is not automatically equivalent to another engine's score. Elasticsearch/Lucene is one optional context, not a claim about every search product or a requirement for this lesson.",
-        "Bound input length, result count, fuzzy expansion and wildcards. Treat a plain search box differently from an expert query language with operators and parse errors. Stable tie-breaking, such as score then immutable ID, avoids arbitrary ties within one result state. Concurrent index changes can still move page boundaries; a dedicated engine's snapshot/search-after contract needs its own documented implementation. No speed or fairness comparison can follow from equal match counts alone."
+        "Matching asks whether a document satisfies the query. Ranking asks how matches should be ordered. Permission asks which matches this caller may see. Keep these decisions distinct.",
+        "A title field is not automatically more important simply because it is called title; choose weights deliberately and compare a small labelled set of expected useful results.",
+        "Phrase and proximity rules also depend on token positions; those positions are not automatically page numbers in an uploaded book.",
+        "Use exact fields for identifiers and filters, analyzed text for natural-language matching, and explicit phrase/prefix behavior where needed.",
+        "A dedicated engine's text/keyword mappings, BM25 scoring, typo tolerance, field boosts and query-string syntax are separate provider contracts; verify them before adopting them.",
+        "PostgreSQL's ranking is not automatically equivalent to another engine's score.",
+        "Elasticsearch/Lucene is one optional context, not a claim about every search product or a requirement for this lesson.",
+        "Bound input length, result count, fuzzy expansion and wildcards. Treat a plain search box differently from an expert query language with operators and parse errors.",
+        "Stable tie-breaking, such as score then immutable ID, avoids arbitrary ties within one result state.",
+        "Concurrent index changes can still move page boundaries; a dedicated engine's snapshot/search-after contract needs its own documented implementation.",
+        "No speed or fairness comparison can follow from equal match counts alone."
       ],
       "sourceIds": [
         "intro",
@@ -100,9 +179,16 @@
       "id": "derived-state",
       "title": "Index acceptance and safe visibility differ",
       "paragraphs": [
-        "A separately maintained index is a derived view of source data. Trace source commit, durable update intent, index acceptance and query visibility as separate events. A refresh-based engine may accept indexing before queries can see it; the exact delay is engine-specific. A PostgreSQL search vector maintained in the same source transaction can have a different boundary. Name the implementation instead of promising one universal eventual-consistency interval.",
-        "Use stable document identities and monotonically checked source revisions where the design supports them. A delayed revision-1 update must not replace revision 2 or resurrect a newer deletion. Preserve a deletion marker long enough to reject older replayed updates. Bulk transport success can hide item failures in some engines, so verify the provider's item-result contract and reconcile source/index content, not just total counts.",
-        "Permission changes are especially sensitive. Tenant or ACL fields copied into the index may themselves be stale. Recheck current authoritative access before returning sensitive documents or snippets; ensure counts and facets do not leak forbidden content either. A result can be relevant and still be unsafe to expose. During reindex, build a versioned target from a declared source boundary, catch up changes, validate content and access behavior, then switch readers deliberately. Keep a rollback/repair plan and do not mix incompatible analyzer versions in one unexplained result set."
+        "A separately maintained index is a derived view of source data. Trace source commit, durable update intent, index acceptance and query visibility as separate events.",
+        "A refresh-based engine may accept indexing before queries can see it; the exact delay is engine-specific. A PostgreSQL search vector maintained in the same source transaction can have a different boundary.",
+        "Name the implementation instead of promising one universal eventual-consistency interval.",
+        "Use stable document identities and monotonically checked source revisions where the design supports them. A delayed revision-1 update must not replace revision 2 or resurrect a newer deletion.",
+        "Preserve a deletion marker long enough to reject older replayed updates.",
+        "Bulk transport success can hide item failures in some engines, so verify the provider's item-result contract and reconcile source/index content, not just total counts.",
+        "Permission changes are especially sensitive. Tenant or ACL fields copied into the index may themselves be stale.",
+        "Recheck current authoritative access before returning sensitive documents or snippets; ensure counts and facets do not leak forbidden content either. A result can be relevant and still be unsafe to expose.",
+        "During reindex, build a versioned target from a declared source boundary, catch up changes, validate content and access behavior, then switch readers deliberately.",
+        "Keep a rollback/repair plan and do not mix incompatible analyzer versions in one unexplained result set."
       ],
       "prediction": {
         "question": "A result has the right tenant in the search index. Is it safe after the source permission was revoked?",
@@ -122,6 +208,47 @@
       "sourceIds": [
         "intro",
         "gin"
+      ]
+    },
+    {
+      "id": "provider-search-contracts",
+      "title": "Match features and scores have separate contracts",
+      "paragraphs": [
+        "Elasticsearch text fields are analyzed into searchable terms; keyword fields serve exact structured matching under their mapping and normalizer. A product code and a description ask different questions.",
+        "Select fields and analyzer settings explicitly instead of wrapping every input in wildcards.",
+        "BM25 scoring considers term-frequency saturation, how rare a term is across documents and document-length normalization. More occurrences do not increase importance without limit.",
+        "A title field has no automatic business priority.",
+        "Choose explicit boosts and evaluate expected useful results. A score is neither permission nor a portable number across engines.",
+        "Typeahead completion, fuzzy matching of nearby spellings, suggested corrections and business relevance are different features.",
+        "Bound expansion and evaluate unwanted matches. query_string is a strict parser with operators and parse errors, not an automatic plain search-box choice. Leading wildcards can be expensive.",
+        "Use the query matching the promised input.",
+        "Sharing an engine with logs is an operating choice, not free capacity. Budget ingestion, user queries, storage and recovery and observe contention.",
+        "PostgreSQL full-text or another supported approach may meet the requirements; choose using semantics, result quality and operating cost rather than narrated speed."
+      ],
+      "sourceIds": [
+        "elastic-text",
+        "elastic-keyword",
+        "elastic-score",
+        "elastic-boost",
+        "elastic-fuzzy",
+        "elastic-query"
+      ]
+    },
+    {
+      "id": "bounded-import",
+      "title": "An accepted batch is not a searchable catalogue",
+      "paragraphs": [
+        "Read imports in bounded portions rather than assuming the whole CSV fits memory. Validate each record and preserve stable source/document IDs and revisions.",
+        "A successful Elasticsearch bulk HTTP response can contain failed items.",
+        "Inspect each item and retry only suitable failures under the same identity and finite budget.",
+        "Index acceptance and query visibility differ: refresh determines when new changes become searchable in a refresh-based engine. Do not announce the whole catalogue searchable because a bulk call returned.",
+        "Reconcile versions and content, including deletions, rather than only total counts.",
+        "After an uncertain response preserve original identities. A stale revision must not overwrite newer content or resurrect a deletion; the selected revision/checkpoint mechanism must enforce that rule.",
+        "An unknown source CSV gives neither redistribution rights nor reproducible benchmark evidence. Use original synthetic data and explicitly isolated reset targets."
+      ],
+      "sourceIds": [
+        "elastic-bulk",
+        "elastic-refresh"
       ]
     }
   ],

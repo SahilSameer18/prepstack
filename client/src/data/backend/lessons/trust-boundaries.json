@@ -3,7 +3,7 @@
   "title": "Do not let input choose its own authority",
   "deck": "A valid value can still be dangerous in the wrong interpreter or destination.",
   "goal": "Locate boundaries between data, executable instructions, trusted identity and external network access.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "prerequisites": [
     {
       "to": "/backend/lessons/validation",
@@ -60,6 +60,30 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html",
       "scope": "Safe plain-text sinks, context-specific interpretation boundaries and maintained sanitization; exact primary passages read in this batch.",
       "kind": "Primary technical reference"
+    },
+    {
+      "id": "xss-policy",
+      "title": "OWASP safe context-specific output and sanitization.",
+      "kind": "official documentation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "scope": "OWASP safe context-specific output and sanitization.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch4.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "csp-policy",
+      "title": "OWASP CSP limits and report-only versus enforcement.",
+      "kind": "official documentation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+      "scope": "OWASP CSP limits and report-only versus enforcement.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch4.md; final audit checked local research, no new network fetch."
+    },
+    {
+      "id": "framing-policy",
+      "title": "OWASP frame-ancestors and framing defense.",
+      "kind": "official documentation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html",
+      "scope": "OWASP frame-ancestors and framing defense.",
+      "readProvenance": "Reused primary-source read recorded 2026-12-30 in backend-phase140-batch4.md; final audit checked local research, no new network fetch."
     }
   ],
   "sections": [
@@ -67,8 +91,11 @@
       "id": "draw-the-boundary",
       "title": "Ask where data changes meaning",
       "paragraphs": [
-        "A profile endpoint accepts a display name. The request also contains a role field. If the service copies the whole request into its account record, an allowed profile edit can become a permission change. This is mass assignment: binding fields the caller was never allowed to control. Build a separate accepted-input shape and copy only authorized fields; keep the verified actor and privileged state separate.",
-        "Draw the path from input to database, template, shell, external URL, log and file handler. Each destination interprets data differently. A value passing a JSON schema does not automatically become safe SQL, safe HTML or an allowed network destination. Validation narrows accepted data; parameter binding, output handling, authorization and network policy protect different boundaries."
+        "A profile endpoint accepts a display name. The request also contains a role field. If the service copies the whole request into its account record, an allowed profile edit can become a permission change.",
+        "This is mass assignment: binding fields the caller was never allowed to control. Build a separate accepted-input shape and copy only authorized fields; keep the verified actor and privileged state separate.",
+        "Draw the path from input to database, template, shell, external URL, log and file handler. Each destination interprets data differently.",
+        "A value passing a JSON schema does not automatically become safe SQL, safe HTML or an allowed network destination.",
+        "Validation narrows accepted data; parameter binding, output handling, authorization and network policy protect different boundaries."
       ],
       "sourceIds": [
         "binding",
@@ -79,8 +106,12 @@
       "id": "interpreters",
       "title": "Keep data separate from executable instructions",
       "paragraphs": [
-        "Use parameterized database queries for values. A placeholder is not normally a way to bind an arbitrary column or table name; choose dynamic identifiers through a strict application-controlled mapping. Give the database identity only the privileges the workload needs. Avoid invoking a shell for ordinary application work. If an external program is necessary, use a supported argument API and constrain executable, arguments, working directory and resource limits.",
-        "Cross-site scripting occurs when untrusted material becomes executable page content. Use safe framework text rendering and context-appropriate encoding. HTML, attribute, URL and script contexts need different handling; a single escape function cannot be assumed suitable everywhere. If formatted HTML is a feature, use a maintained sanitizer and an explicit accepted policy rather than bypassing safe rendering for convenience."
+        "Use parameterized database queries for values. A placeholder is not normally a way to bind an arbitrary column or table name; choose dynamic identifiers through a strict application-controlled mapping.",
+        "Give the database identity only the privileges the workload needs. Avoid invoking a shell for ordinary application work.",
+        "If an external program is necessary, use a supported argument API and constrain executable, arguments, working directory and resource limits.",
+        "Cross-site scripting occurs when untrusted material becomes executable page content. Use safe framework text rendering and context-appropriate encoding.",
+        "HTML, attribute, URL and script contexts need different handling; a single escape function cannot be assumed suitable everywhere.",
+        "If formatted HTML is a feature, use a maintained sanitizer and an explicit accepted policy rather than bypassing safe rendering for convenience."
       ],
       "sourceIds": [
         "sql",
@@ -91,8 +122,13 @@
       "id": "browser-and-network",
       "title": "A browser rule is not server-side permission",
       "paragraphs": [
-        "CSRF concerns a browser sending a request with credentials the user did not intend to use for that action. Apply the chosen request-token and/or origin-based protections appropriate to the architecture, together with suitable cookie settings. An XSS flaw can undermine browser defenses, so fix both boundaries. CORS controls which cross-origin responses browser script may read; it is not authentication or authorization for the endpoint.",
-        "SSRF happens when a backend is induced to contact a destination it should not reach. A webhook-subscription URL, import feature or image fetch needs more than a syntactically valid URL. Prefer a small supported destination set where possible. Otherwise use maintained parsing, enforce allowed schemes/ports and destination/network policy, account for redirects and name resolution, and constrain outbound access. Checking an initial hostname once is not a complete egress policy."
+        "CSRF concerns a browser sending a request with credentials the user did not intend to use for that action.",
+        "Apply the chosen request-token and/or origin-based protections appropriate to the architecture, together with suitable cookie settings.",
+        "An XSS flaw can undermine browser defenses, so fix both boundaries. CORS controls which cross-origin responses browser script may read; it is not authentication or authorization for the endpoint.",
+        "SSRF happens when a backend is induced to contact a destination it should not reach. A webhook-subscription URL, import feature or image fetch needs more than a syntactically valid URL.",
+        "Prefer a small supported destination set where possible.",
+        "Otherwise use maintained parsing, enforce allowed schemes/ports and destination/network policy, account for redirects and name resolution, and constrain outbound access.",
+        "Checking an initial hostname once is not a complete egress policy."
       ],
       "sourceIds": [
         "csrf",
@@ -129,8 +165,12 @@
       "id": "failure-and-review",
       "title": "Reduce the impact of a mistake",
       "paragraphs": [
-        "Apply limits to body size, nested data, file processing, outbound response size and time spent waiting. Link to the storage and backpressure lessons rather than treating file type or rate limiting as one universal security switch. Keep production debug pages off, separate credentials by environment and review sensitive configuration changes. A worker must enforce the same ownership rules as an HTTP handler.",
-        "Use harmless defensive fixtures: unexpected profile fields are rejected; SQL values stay values; a disallowed outbound destination is not contacted; denied responses and logs contain no credential. Our reference verifies only its narrow input and authorization models. A complete browser/egress/sanitizer deployment needs integration-specific checks. Keep a small inventory of risky sinks, owners and maintained libraries instead of claiming one checklist proves the service secure."
+        "Apply limits to body size, nested data, file processing, outbound response size and time spent waiting.",
+        "Link to the storage and backpressure lessons rather than treating file type or rate limiting as one universal security switch.",
+        "Keep production debug pages off, separate credentials by environment and review sensitive configuration changes. A worker must enforce the same ownership rules as an HTTP handler.",
+        "Use harmless defensive fixtures: unexpected profile fields are rejected; SQL values stay values; a disallowed outbound destination is not contacted; denied responses and logs contain no credential.",
+        "Our reference verifies only its narrow input and authorization models. A complete browser/egress/sanitizer deployment needs integration-specific checks.",
+        "Keep a small inventory of risky sinks, owners and maintained libraries instead of claiming one checklist proves the service secure."
       ],
       "sourceIds": [
         "authorization",
@@ -153,6 +193,27 @@
           }
         ]
       }
+    },
+    {
+      "id": "browser-defense-policy",
+      "title": "Browser controls protect different boundaries",
+      "paragraphs": [
+        "Stored and reflected XSS describe how content arrives or persists. DOM-based XSS concerns unsafe browser-side handling, so these descriptions can overlap. Render plain text through safe framework paths.",
+        "Use a maintained allowlist sanitizer when rich HTML is necessary. Removing script tags alone is insufficient; raw-HTML rendering is not automatic sanitization.",
+        "Content Security Policy, or CSP, can restrict scripts and other resources under its exact directives. Report-only reports violations without enforcement.",
+        "Test a deliberate policy beside safe rendering; permitted code and configuration mistakes still matter.",
+        "CSP is an added defense rather than a promise every injected action is blocked.",
+        "Clickjacking puts a page in a misleading interface to induce an unwanted click. Cross-origin framing alone does not let the parent read the framed page's credentials.",
+        "Use a framing policy such as CSP frame-ancestors, with X-Frame-Options where needed.",
+        "It controls who may frame the response, not CSRF acceptance or object permission.",
+        "Browser-attached credentials still require the chosen CSRF defenses. SameSite has site-based boundaries and is not a complete policy for every flow. CORS response visibility is another control.",
+        "Review actual middleware and deployment responses; one configuration line or passing test suite cannot prove every boundary protected."
+      ],
+      "sourceIds": [
+        "xss-policy",
+        "csp-policy",
+        "framing-policy"
+      ]
     }
   ],
   "practice": {

@@ -2,11 +2,14 @@ import { ArrowRight, ArrowSquareOut } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import ThinkingLinks from '../../components/dsa/ThinkingLinks';
 import { practiceLink, projectLink } from './roadmapLinks';
+import { backendLessonForStep } from './backendLinks';
 
 // These are existing step-wide destinations, not newly authored topic exercises.
-export default function RoadmapStepResources({ step, isDsa }) {
+export default function RoadmapStepResources({ step, isDsa, roadmapSlug }) {
+  const backend = backendLessonForStep(roadmapSlug, step.id);
   return (
     <section aria-label="Resources and practice" className="mt-8 space-y-7 border-t border-ink/15 pt-6">
+      {backend && <div><h3 className="text-base font-semibold text-fg">Think through the backend decision</h3><p className="mt-2 text-sm text-fg-3">An optional language-independent explanation for this step.</p><Link className="inline-flex min-h-11 items-center gap-2 text-sm text-brand" to={backend.path}>{backend.label}<ArrowRight aria-hidden="true" /></Link></div>}
       {step.resources?.length > 0 && (
         <div>
           <h3 className="text-lg font-semibold text-fg">Resources for this step</h3>

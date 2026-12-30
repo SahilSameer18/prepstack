@@ -1,4 +1,5 @@
 import { availableBackendTopics, backendTopicPath } from './backend/catalog.js';
+import backendCases from './backend/serviceCaseCatalog.json' with { type:'json' };
 import { modules as sqlModules } from './sql/modules.js';
 import sqlPracticeCatalog from './sql/practiceCatalog.json' with { type: 'json' };
 import lldCatalog from './lld/catalog.json' with { type: 'json' };
@@ -54,6 +55,8 @@ export const DESTINATIONS = [
   { label: 'SQL practice', to: '/sql/practice', aliases: 'queries exercises PostgreSQL' },
   ...sqlPracticeCatalog.map(item => ({ label: `SQL exercise: ${item.title}`, to: `/sql/practice/${item.slug}`, aliases: item.skills.join(' ') })),
   ...availableBackendTopics.map(topic => ({ label: `Backend: ${topic.title}`, to: backendTopicPath(topic.slug), aliases: `${topic.slug.replaceAll('-', ' ')} ${topic.slug === 'idempotency' ? 'duplicate protection lost response recovery' : ''}` })),
+  { label:'Backend service work', to:'/backend/practice', aliases:'backend engineering connected practice incidents investigations' },
+  ...backendCases.map(item => ({ label:`Backend case: ${item.title}`, to:`/backend/practice/${item.slug}`, aliases:item.slug.replaceAll('-', ' ') })),
   { label: "Dashboard", to: "/dashboard" },
   { label: "Profile", to: "/profile" },
   { label: "Privacy policy", to: "/privacy" },

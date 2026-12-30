@@ -67,7 +67,7 @@ async function getCorpusVersion() {
 function cacheKeyFor({ question, subject, interviewMode, corpusVersion }) {
   const hash = crypto
     .createHash('sha256')
-    .update(JSON.stringify({ policy: 'source-excerpts-scoped-career-v3', q: normalizeQuestion(question), subject: subject || '', interviewMode: Boolean(interviewMode), corpusVersion }))
+    .update(JSON.stringify({ policy: 'source-excerpts-scoped-backend-v4', q: normalizeQuestion(question), subject: subject || '', interviewMode: Boolean(interviewMode), corpusVersion }))
     .digest('hex');
   return { hash, redis: redisKey('knowledge', 'ask', hash) };
 }
@@ -222,6 +222,7 @@ async function generateWithReserve({ question, chunks, interviewMode, reservePct
 }
 
 function missingContextAnswer(subject) {
+  if (subject === 'backend') return "I couldn't find this in PrepStack's public Backend Engineering lessons.";
   if (subject === 'sql') return "I couldn't find this in PrepStack's public SQL lessons.";
   if (subject === 'lld') return "I couldn't find this in PrepStack's public LLD explanations.";
   if (subject === 'behavioral') return "I couldn't find this in PrepStack's behavioral guides.";

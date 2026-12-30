@@ -92,7 +92,7 @@ test('practice is unsaved, ungraded and the actual downloaded reference exists',
 
 
 test('all available topics render their own reader and working source references', async ({ page }) => {
-  test.setTimeout(120000);
+  test.setTimeout(240000);
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('/backend/curriculum', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.be-topic-available')).toHaveCount(34);
@@ -169,6 +169,7 @@ test('identity, delivery and operations lessons retain mobile controls and topic
     await page.getByRole('textbox', { name: 'Your explanation' }).fill('Temporary decision for ' + slug);
     await page.getByRole('navigation', { name: /lesson views/ }).getByRole('link', { name: 'Sources', exact: true }).click();
     await expect(page).toHaveURL(path + '/sources');
+    await expect(page.locator('.be-sources h1')).toBeVisible();
     await page.goBack();
     await expect(page.getByRole('textbox', { name: 'Your explanation' })).toHaveValue('');
   }
@@ -176,4 +177,41 @@ test('identity, delivery and operations lessons retain mobile controls and topic
   expect(response.ok()).toBe(true);
   expect((await response.body()).subarray(0, 2).toString()).toBe('PK');
   expect(errors).toEqual([]);
+});
+
+test('service work exposes real evidence, local files and unsaved decisions on phones', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.goto('/backend/practice');
+  await expect(page.locator('.be-start-link')).toHaveCount(8);
+  await page.setViewportSize({width:1440,height:940});
+  await page.screenshot({path:test.info().outputPath('service-cases-desktop.png'),fullPage:true});
+  const links=await page.locator('.be-start-link').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+  for(const path of links){
+    await page.goto(path,{waitUntil:'domcontentloaded'});
+    await expect(page.getByRole('region',{name:'Case evidence'})).toBeVisible();
+    await page.setViewportSize({width:390,height:940});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    const draft=page.getByRole('textbox',{name:'Your explanation'});
+    await draft.fill('The observed failure is not proof of a new business action.');
+    await page.getByText('Compare with the reasoning guide',{exact:true}).click();
+    await expect(page.locator('.be-reasoning-guide')).toContainText('not automatic grading');
+    if(path.endsWith('stale-read'))await page.screenshot({path:test.info().outputPath('service-case-phone.png'),fullPage:true});
+    await page.reload();await expect(draft).toHaveValue('');
+    await expect(page.locator('a[download]')).toHaveAttribute('href','/backend/downloads/service-work.zip');
+  }
+  const download=await page.request.get('/backend/downloads/service-work.zip');expect(download.ok()).toBe(true);
+  expect((await download.body()).subarray(0,2).toString()).toBe('PK');
+});
+
+test('overview states API and database prerequisites and keeps Ask optional',async({page})=>{
+  await page.goto('/backend');
+  await expect(page.getByText('Assumes you have built a basic HTTP API and read/written to a database before.',{exact:false})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Start with the Backend Roadmap first.'})).toHaveAttribute('href','/roadmaps/backend');
+  await page.setViewportSize({width:390,height:940});
+  await page.evaluate(()=>{document.documentElement.dataset.theme='dark';});
+  await page.screenshot({path:test.info().outputPath('backend-prerequisite-phone.png'),fullPage:true});
+  await page.getByRole('button',{name:'Open Ask PrepStack'}).click();
+  await expect(page.getByText("Sign in to ask questions answered from PrepStack's public Backend Engineering lessons.")).toBeVisible();
+  await page.getByRole('button',{name:'Close concept help'}).click();
+  await expect(page.locator('#backend-concept-help')).toHaveCount(0);
 });

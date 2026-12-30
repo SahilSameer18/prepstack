@@ -3,7 +3,7 @@
   "title": "A connection is temporary; the user’s state must recover",
   "deck": "Design for a slow reader, a missed event and a replacement server.",
   "goal": "Bound per-connection resources and build an authorized snapshot/cursor recovery path.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "prerequisites": [
     {
       "to": "/backend/lessons/real-time-transports",
@@ -49,8 +49,13 @@
       "id": "finite-resources",
       "title": "Count the resources a connection keeps",
       "paragraphs": [
-        "A connection can retain a socket/file descriptor, runtime bookkeeping, authentication state, subscriptions and send/receive buffers. Memory per idle connection is not the same as memory under active fan-out. Clients and servers also use addresses/ports according to transport tuples; “one server can have only 65,000 connections” is not a general capacity rule. Measure the actual runtime, OS, traffic and intermediary configuration.",
-        "Bound connection count, subscription count, message size and per-client buffered bytes. Browser WebSocket has no automatic backpressure contract for your application. bufferedAmount reports locally queued outgoing bytes, not that the peer applied them. Choose what happens at a slow-reader limit: coalesce replaceable state, pause supported upstream work, or disconnect with a resync path. Never silently drop an irreplaceable accounting event and pretend the client is current."
+        "A connection can retain a socket/file descriptor, runtime bookkeeping, authentication state, subscriptions and send/receive buffers. Memory per idle connection is not the same as memory under active fan-out.",
+        "Clients and servers also use addresses/ports according to transport tuples; “one server can have only 65,000 connections” is not a general capacity rule.",
+        "Measure the actual runtime, OS, traffic and intermediary configuration.",
+        "Bound connection count, subscription count, message size and per-client buffered bytes.",
+        "Browser WebSocket has no automatic backpressure contract for your application. bufferedAmount reports locally queued outgoing bytes, not that the peer applied them.",
+        "Choose what happens at a slow-reader limit: coalesce replaceable state, pause supported upstream work, or disconnect with a resync path.",
+        "Never silently drop an irreplaceable accounting event and pretend the client is current."
       ],
       "sourceIds": [
         "websocket"
@@ -60,8 +65,12 @@
       "id": "detect-and-reconnect",
       "title": "Idle is not the same as alive",
       "paragraphs": [
-        "A quiet connection may be healthy, or the network path may have disappeared. Choose heartbeat and timeout policy based on the actual proxy, network and resource budget. Protocol control pings and application-level heartbeats have different APIs. Clean up subscriptions, timers and pending work when a connection ends; cancellation must reach the component that owns them.",
-        "Reconnect attempts need bounded backoff and jitter. A deployment can disconnect many clients together, and each reconnect can trigger authentication, subscriptions and an expensive snapshot. Spread and rate-limit that recovery work. A heartbeat detects some failures; it does not prove the user interface rendered the latest state. Define acknowledgement at the application level only if the product actually needs it."
+        "A quiet connection may be healthy, or the network path may have disappeared. Choose heartbeat and timeout policy based on the actual proxy, network and resource budget.",
+        "Protocol control pings and application-level heartbeats have different APIs.",
+        "Clean up subscriptions, timers and pending work when a connection ends; cancellation must reach the component that owns them.",
+        "Reconnect attempts need bounded backoff and jitter. A deployment can disconnect many clients together, and each reconnect can trigger authentication, subscriptions and an expensive snapshot.",
+        "Spread and rate-limit that recovery work.",
+        "A heartbeat detects some failures; it does not prove the user interface rendered the latest state. Define acknowledgement at the application level only if the product actually needs it."
       ],
       "sourceIds": [
         "websocket",
@@ -72,8 +81,12 @@
       "id": "snapshot-and-cursor",
       "title": "Join snapshot and event history without a gap",
       "paragraphs": [
-        "Assume events have an ordering/version contract within one authorized stream. Return a snapshot with a corresponding cursor, then replay changes after that cursor. The server needs a way to avoid a gap between observing the snapshot and subscribing. A durable log position or another documented snapshot-plus-subscription protocol can establish that boundary; two unrelated calls cannot simply assume it.",
-        "Store the last cursor the client applied, deduplicate repeated events as required, and handle a cursor that is too old, ahead of the server or invalid for this account. When retained history cannot cover the gap, require a fresh snapshot instead of silently skipping missing changes. Reauthorize recovery and bound catch-up bytes/time. A cursor is not permission and should not reveal another tenant’s data."
+        "Assume events have an ordering/version contract within one authorized stream. Return a snapshot with a corresponding cursor, then replay changes after that cursor.",
+        "The server needs a way to avoid a gap between observing the snapshot and subscribing.",
+        "A durable log position or another documented snapshot-plus-subscription protocol can establish that boundary; two unrelated calls cannot simply assume it.",
+        "Store the last cursor the client applied, deduplicate repeated events as required, and handle a cursor that is too old, ahead of the server or invalid for this account.",
+        "When retained history cannot cover the gap, require a fresh snapshot instead of silently skipping missing changes. Reauthorize recovery and bound catch-up bytes/time.",
+        "A cursor is not permission and should not reveal another tenant’s data."
       ],
       "sourceIds": [
         "sse",
@@ -110,8 +123,13 @@
       "id": "multiple-replicas",
       "title": "A second server changes who owns delivery",
       "paragraphs": [
-        "Each instance usually knows its local connections. Sticky routing can keep one client on one instance, but it does not synchronize events between instances. A shared publication mechanism must deliver each relevant event to every instance that owns interested clients, or route work to explicit recipient owners. A competing-consumer group that gives an event to just one instance is not automatically broadcast.",
-        "A transient pub/sub channel can notify active instances yet lose updates during disconnect. Durable retained history still needs a separate contract. Keep authoritative state outside replaceable connection processes, while acknowledging that sockets themselves are process-local state. Presence is usually a lease/timeout interpretation, not proof that a human is actively reading. Concurrent editing and CRDTs remain explicit specialist context, not an implied guarantee of this connection module."
+        "Each instance usually knows its local connections. Sticky routing can keep one client on one instance, but it does not synchronize events between instances.",
+        "A shared publication mechanism must deliver each relevant event to every instance that owns interested clients, or route work to explicit recipient owners.",
+        "A competing-consumer group that gives an event to just one instance is not automatically broadcast.",
+        "A transient pub/sub channel can notify active instances yet lose updates during disconnect. Durable retained history still needs a separate contract.",
+        "Keep authoritative state outside replaceable connection processes, while acknowledging that sockets themselves are process-local state.",
+        "Presence is usually a lease/timeout interpretation, not proof that a human is actively reading.",
+        "Concurrent editing and CRDTs remain explicit specialist context, not an implied guarantee of this connection module."
       ],
       "sourceIds": [
         "acknowledgements",
@@ -122,8 +140,11 @@
       "id": "test-recovery",
       "title": "Use bounds and failure evidence",
       "paragraphs": [
-        "Our model checks cursor expiry/future values, bounded catch-up and encoded-byte queue limits. Original assumption: a 3-byte buffer can hold one UTF-8 é (2 bytes), but not two (4 bytes). Character count is therefore not a safe byte-budget counter. This tiny fixture illustrates units; it is not a recommended production queue size.",
-        "For a real rollout, test permission removal, replica replacement, buffered output, proxy idle expiry and a reconnect burst with realistic limits. Check both resource recovery and correct final client state. A local round trip proves protocol interoperability only; it does not establish that reconnect, retention or fan-out will satisfy your production workload."
+        "Our model checks cursor expiry/future values, bounded catch-up and encoded-byte queue limits. Original assumption: a 3-byte buffer can hold one UTF-8 é (2 bytes), but not two (4 bytes).",
+        "Character count is therefore not a safe byte-budget counter.",
+        "This tiny fixture illustrates units; it is not a recommended production queue size.",
+        "For a real rollout, test permission removal, replica replacement, buffered output, proxy idle expiry and a reconnect burst with realistic limits. Check both resource recovery and correct final client state.",
+        "A local round trip proves protocol interoperability only; it does not establish that reconnect, retention or fan-out will satisfy your production workload."
       ],
       "sourceIds": [
         "websocket",

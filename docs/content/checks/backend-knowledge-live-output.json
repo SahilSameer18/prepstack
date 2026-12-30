@@ -1,0 +1,52 @@
+{
+  "recordedAt": "2026-12-30T16:49:07.862Z",
+  "status": "ingested-and-corpus-verified",
+  "model": "gemini-embedding-001",
+  "dimensions": 768,
+  "desired": 1262,
+  "unchanged": 1079,
+  "toEmbed": 183,
+  "orphans": 0,
+  "unexpectedNonBackendChanges": 0,
+  "embeddingCalls": 183,
+  "pricing": {
+    "freeTier": "Owner reports a free-tier project; published gemini-embedding-001 free-tier input price is free of charge. Account billing/quota cannot be established from documentation.",
+    "expectedUSD": 0,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding",
+    "paidFallbackAllowed": false
+  },
+  "limits": [
+    "No deployment revision inferred from ingestion.",
+    "Independent human review and physical learner/device study remain separate."
+  ],
+  "remainingToEmbed": 0,
+  "corpusVersion": "39613430c68cf9bf",
+  "metadataMatched": true,
+  "storedSamples": [
+    {
+      "chunkId": "backend:backend.request-lifecycle:early-exits",
+      "url": "/backend/lessons/request-lifecycle#early-exits",
+      "dimensions": 768
+    },
+    {
+      "chunkId": "backend:backend.idempotency:atomic",
+      "url": "/backend/lessons/idempotency#atomic",
+      "dimensions": 768
+    },
+    {
+      "chunkId": "backend:backend.object-storage:bounded-upload",
+      "url": "/backend/lessons/object-storage#bounded-upload",
+      "dimensions": 768
+    },
+    {
+      "chunkId": "backend:backend.authorization:identity-and-authority",
+      "url": "/backend/lessons/authorization#identity-and-authority",
+      "dimensions": 768
+    },
+    {
+      "chunkId": "backend:backend.safe-shipping:artifact-and-release",
+      "url": "/backend/lessons/safe-shipping#artifact-and-release",
+      "dimensions": 768
+    }
+  ]
+}

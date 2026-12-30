@@ -3,7 +3,7 @@
   "title": "Start with user harm, then follow the evidence",
   "deck": "A log line or green graph is a clue, not an explanation by itself.",
   "goal": "Choose useful signals, diagnose a request path and verify recovery without leaking data.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "prerequisites": [
     {
       "to": "/backend/lessons/connection-pooling",
@@ -56,6 +56,13 @@
       "url": "https://prometheus.io/docs/practices/instrumentation/",
       "scope": "Each label combination creates a series; bounded dimensions and explicit collection costs.",
       "kind": "Primary technical reference"
+    },
+    {
+      "id": "flame",
+      "title": "Brendan Gregg flame graphs",
+      "url": "https://www.brendangregg.com/flamegraphs.html",
+      "scope": "Batch 5 creator explanation: aggregated stacks versus time axis.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
     }
   ],
   "sections": [
@@ -63,8 +70,11 @@
       "id": "useful-outcome",
       "title": "Measure the promise the user cares about",
       "paragraphs": [
-        "The homepage loads, but checkout never completes. A server-up graph can stay green while the useful operation fails. Define the user journey, eligible attempts and successful outcome. Google SRE’s four golden signals—latency, traffic, errors and saturation—give a useful starting set, but each needs an actual population and measurement point.",
-        "Keep failed and successful request latency distinct; fast failures can make the overall average look better during an outage. Saturation asks whether a constrained resource is close to its useful limit: pool wait, queued work, CPU or memory can each matter. Observe business state such as oldest pending notification alongside transport status. A rejected invalid request may be correct service behavior, while a 200 carrying wrong data is not success."
+        "The homepage loads, but checkout never completes. A server-up graph can stay green while the useful operation fails. Define the user journey, eligible attempts and successful outcome.",
+        "Google SRE’s four golden signals—latency, traffic, errors and saturation—give a useful starting set, but each needs an actual population and measurement point.",
+        "Keep failed and successful request latency distinct; fast failures can make the overall average look better during an outage.",
+        "Saturation asks whether a constrained resource is close to its useful limit: pool wait, queued work, CPU or memory can each matter.",
+        "Observe business state such as oldest pending notification alongside transport status. A rejected invalid request may be correct service behavior, while a 200 carrying wrong data is not success."
       ],
       "sourceIds": [
         "signals",
@@ -75,8 +85,12 @@
       "id": "logs-metrics-traces",
       "title": "Give each signal a job",
       "paragraphs": [
-        "Structured logs record bounded events with consistent fields. Metrics summarize populations over time. Traces connect operations/spans along a causal path. Use request/trace identifiers to correlate safe evidence across components, but never treat a caller-supplied correlation ID as authentication. Pass context through supported runtime and messaging integrations rather than losing it at every worker boundary.",
-        "Avoid passwords, tokens, secrets and unnecessary private payloads in telemetry. Request, user and event IDs can create unbounded metric label combinations; put appropriate identifiers in controlled logs/traces and keep metric labels bounded, such as route templates and outcome classes. Sampling, export buffers, retention and label count cost resources. A telemetry outage should have an explicit bounded failure policy, not exhaust the service it observes."
+        "Structured logs record bounded events with consistent fields. Metrics summarize populations over time. Traces connect operations/spans along a causal path.",
+        "Use request/trace identifiers to correlate safe evidence across components, but never treat a caller-supplied correlation ID as authentication.",
+        "Pass context through supported runtime and messaging integrations rather than losing it at every worker boundary.",
+        "Avoid passwords, tokens, secrets and unnecessary private payloads in telemetry.",
+        "Request, user and event IDs can create unbounded metric label combinations; put appropriate identifiers in controlled logs/traces and keep metric labels bounded, such as route templates and outcome classes.",
+        "Sampling, export buffers, retention and label count cost resources. A telemetry outage should have an explicit bounded failure policy, not exhaust the service it observes."
       ],
       "sourceIds": [
         "traces",
@@ -88,8 +102,12 @@
       "id": "interpretation",
       "title": "A trace status is not the business verdict",
       "paragraphs": [
-        "Trace instrumentation has documented conventions. Current OpenTelemetry HTTP guidance leaves ordinary server-side 4xx span status unset by default, while client-side 4xx SHOULD be Error; 5xx SHOULD be Error, with relevant exceptions such as intentional cancellation. Pin the instrumentation/convention version before copying examples. Do not redefine user success merely to match a trace color.",
-        "A slow span suggests where measured time was spent; it does not automatically identify the underlying resource cause. Missing spans can result from sampling, broken propagation or absent instrumentation, not proof that work did not run. Compare request arrival, pool wait, query duration, dependency attempts and useful completions with the same window before choosing a mitigation."
+        "Trace instrumentation has documented conventions.",
+        "Current OpenTelemetry HTTP guidance leaves ordinary server-side 4xx span status unset by default, while client-side 4xx SHOULD be Error; 5xx SHOULD be Error, with relevant exceptions such as intentional cancellation.",
+        "Pin the instrumentation/convention version before copying examples. Do not redefine user success merely to match a trace color.",
+        "A slow span suggests where measured time was spent; it does not automatically identify the underlying resource cause.",
+        "Missing spans can result from sampling, broken propagation or absent instrumentation, not proof that work did not run.",
+        "Compare request arrival, pool wait, query duration, dependency attempts and useful completions with the same window before choosing a mitigation."
       ],
       "sourceIds": [
         "http-spans",
@@ -127,8 +145,11 @@
       "id": "distributions",
       "title": "Combine populations, not percentile labels",
       "paragraphs": [
-        "A percentile describes a position in one distribution. Averaging the p99 from several replicas does not produce the fleet p99. Merge compatible histogram buckets/counts before estimating the combined quantile. Bucket width and measurement design limit precision. A mean combines matching sums and counts; an unweighted average of instance means can also mislead when traffic differs.",
-        "Original invented threshold example: replica A has 95 of 100 eligible requests at or below the target; B has 19 of 20. Combined good requests are 95 + 19 = 114 out of 100 + 20 = 120, so 114 / 120 = 95%. This is a threshold proportion, not a calculated p99. The reference checks cumulative-bucket merging and rejects a decreasing bucket count. Empty traffic is recorded as no data, not automatic perfect reliability."
+        "A percentile describes a position in one distribution. Averaging the p99 from several replicas does not produce the fleet p99. Merge compatible histogram buckets/counts before estimating the combined quantile.",
+        "Bucket width and measurement design limit precision. A mean combines matching sums and counts; an unweighted average of instance means can also mislead when traffic differs.",
+        "Original invented threshold example: replica A has 95 of 100 eligible requests at or below the target; B has 19 of 20. Combined good requests are 95 + 19 = 114 out of 100 + 20 = 120, so 114 / 120 = 95%.",
+        "This is a threshold proportion, not a calculated p99.",
+        "The reference checks cumulative-bucket merging and rejects a decreasing bucket count. Empty traffic is recorded as no data, not automatic perfect reliability."
       ],
       "sourceIds": [
         "histograms",
@@ -139,8 +160,11 @@
       "id": "objective-and-budget",
       "title": "An objective needs a window and a consequence",
       "paragraphs": [
-        "An SLI is the measured service indicator. An SLO is its chosen target for a defined population/window. An error budget expresses how much bad outcome that target allows. In the invented 120-request example with a 95% target, allowed bad requests are 120 × (1 − 0.95) = 6. A request-based allowance is not automatically minutes of downtime, and a short teaching fixture is not a production SLO recommendation.",
-        "A burn rate compares the observed bad fraction with the allowed bad fraction for compatible definitions. Choose alert windows and actions to catch sustained or rapid harm without paging for every noisy sample. Define who responds, what mitigation is safe and what evidence establishes recovery. A postmortem should explain conditions and improve the system rather than equate the last person who changed it with the root cause."
+        "An SLI is the measured service indicator. An SLO is its chosen target for a defined population/window. An error budget expresses how much bad outcome that target allows.",
+        "In the invented 120-request example with a 95% target, allowed bad requests are 120 × (1 − 0.95) = 6.",
+        "A request-based allowance is not automatically minutes of downtime, and a short teaching fixture is not a production SLO recommendation.",
+        "A burn rate compares the observed bad fraction with the allowed bad fraction for compatible definitions. Choose alert windows and actions to catch sustained or rapid harm without paging for every noisy sample.",
+        "Define who responds, what mitigation is safe and what evidence establishes recovery. A postmortem should explain conditions and improve the system rather than equate the last person who changed it with the root cause."
       ],
       "sourceIds": [
         "objectives",
@@ -151,8 +175,11 @@
       "id": "diagnose-and-recover",
       "title": "Recover first, then test the explanation",
       "paragraphs": [
-        "Start from symptoms, form a hypothesis, seek evidence that could disprove it, and choose a bounded reversible action. A deployment, traffic change or dependency incident can be correlated without being the cause. Preserve a timeline of observations, changes and outcomes. Use profiling for measured CPU/memory bottlenecks rather than optimizing the most visible code by intuition.",
-        "The local references verify shown histogram/budget arithmetic and synthetic rollout decisions. They do not install a telemetry stack or report invented production incidents. A real exercise should inject a safe fault in an owned environment, find it through the chosen signals, mitigate it, and verify user recovery and data correctness. A database ping, trace screenshot or cleared alert alone cannot establish that the full journey is healthy."
+        "Start from symptoms, form a hypothesis, seek evidence that could disprove it, and choose a bounded reversible action. A deployment, traffic change or dependency incident can be correlated without being the cause.",
+        "Preserve a timeline of observations, changes and outcomes. Use profiling for measured CPU/memory bottlenecks rather than optimizing the most visible code by intuition.",
+        "The local references verify shown histogram/budget arithmetic and synthetic rollout decisions. They do not install a telemetry stack or report invented production incidents.",
+        "A real exercise should inject a safe fault in an owned environment, find it through the chosen signals, mitigate it, and verify user recovery and data correctness.",
+        "A database ping, trace screenshot or cleared alert alone cannot establish that the full journey is healthy."
       ],
       "sourceIds": [
         "signals",
@@ -174,6 +201,21 @@
           }
         ]
       }
+    },
+    {
+      "id": "profile-shape",
+      "title": "Read a profile without inventing a timeline",
+      "paragraphs": [
+        "A flame graph groups sampled call stacks. Wider boxes represent more sampled population under that profile; horizontal position normally does not show chronological order. A flame chart keeps time order.",
+        "Read the tool and profile type before interpreting width as CPU use or elapsed waiting.",
+        "A CPU profile helps explain computation such as parsing and serialization. Waiting can need wall-clock or off-CPU evidence.",
+        "Traces connect instrumented operations along a request path; absent instrumentation or sampling can hide work.",
+        "Overlapping child spans must not simply be added as elapsed request time. Compare profile evidence with pool wait, dependency time and useful completions."
+      ],
+      "sourceIds": [
+        "flame",
+        "traces"
+      ]
     }
   ],
   "practice": {

@@ -3,7 +3,7 @@
   "title": "Upload bytes, verify them, then publish the file",
   "deck": "Object storage keeps bytes. Your service still owns access, quotas, accepted state and recovery.",
   "goal": "Design a bounded upload and version-safe download, including multipart recovery and cleanup that never deletes an accepted file.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "prerequisites": [
     {
       "to": "/backend/lessons/transactions",
@@ -85,6 +85,20 @@
       "kind": "Internet standard",
       "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
       "scope": "Private/shared caches, request variants, freshness and sensitive data."
+    },
+    {
+      "id": "postpolicy",
+      "title": "S3 POST policy",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-HTTPPOSTConstructPolicy.html",
+      "scope": "Batch 5 policy conditions and content-length-range.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "postobject",
+      "title": "S3 POST Object",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOST.html",
+      "scope": "Batch 5 form field ordering and operation contract.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
     }
   ],
   "sections": [
@@ -92,10 +106,18 @@
       "id": "model",
       "title": "A key names bytes; it does not grant ownership",
       "paragraphs": [
-        "A profile image stored only on one application machine can disappear with that machine or be missing when another replica serves the next request. Shared durable storage separates file lifetime from one application instance. Local storage is still useful for temporary bounded processing; the decision depends on persistence and sharing requirements.",
-        "Block storage exposes addressable blocks; a filesystem adds named files, directories and operations over them; object storage exposes a key, bytes and metadata through an object API. Do not assume filesystem rename, append, locking or small in-place writes are available on an ordinary object endpoint. Bucket type and provider exceptions need their exact contract. A slash in a key can group a prefix without creating an ordinary filesystem directory.",
-        "Choose server-generated keys and store the application owner, status and exact object/version reference in the database catalog. A user-chosen filename is display data. A tenant prefix helps organization and policy but is not proof of entitlement. Content-Type and custom metadata describe an object; they do not prove that its bytes are safe or that the caller owns it. HEAD retrieves metadata without the whole body, subject to access rules.",
-        "As a conceptual model, management/control operations choose policy and lifecycle, a metadata lookup resolves names, and a data path moves bytes. This does not establish a provider's private topology. Replication and erasure coding are ways storage systems can protect data, but durability, availability, permission safety and recovery from application deletion are separate concerns. Do not inherit an exact shard layout or an annual durability number without the chosen class's primary contract."
+        "A profile image stored only on one application machine can disappear with that machine or be missing when another replica serves the next request.",
+        "Shared durable storage separates file lifetime from one application instance.",
+        "Local storage is still useful for temporary bounded processing; the decision depends on persistence and sharing requirements.",
+        "Block storage exposes addressable blocks; a filesystem adds named files, directories and operations over them; object storage exposes a key, bytes and metadata through an object API.",
+        "Do not assume filesystem rename, append, locking or small in-place writes are available on an ordinary object endpoint. Bucket type and provider exceptions need their exact contract.",
+        "A slash in a key can group a prefix without creating an ordinary filesystem directory.",
+        "Choose server-generated keys and store the application owner, status and exact object/version reference in the database catalog. A user-chosen filename is display data.",
+        "A tenant prefix helps organization and policy but is not proof of entitlement.",
+        "Content-Type and custom metadata describe an object; they do not prove that its bytes are safe or that the caller owns it. HEAD retrieves metadata without the whole body, subject to access rules.",
+        "As a conceptual model, management/control operations choose policy and lifecycle, a metadata lookup resolves names, and a data path moves bytes. This does not establish a provider's private topology.",
+        "Replication and erasure coding are ways storage systems can protect data, but durability, availability, permission safety and recovery from application deletion are separate concerns.",
+        "Do not inherit an exact shard layout or an annual durability number without the chosen class's primary contract."
       ],
       "sourceIds": [
         "metadata",
@@ -107,9 +129,18 @@
       "id": "bounded-upload",
       "title": "Authorize an intent before moving bytes",
       "paragraphs": [
-        "Start with an authenticated upload intent: intended owner, generated key, allowed size/type, expiry and reserved quota. The server derives ownership from trusted context. Validate the plan before allocating storage work; bound per-file bytes, aggregate pending bytes, concurrent uploads and expanded/processed output where relevant. Stream through bounded buffers rather than loading an entire large file in memory. If the storage writer slows down, pause upstream reads and stop promptly on cancellation.",
-        "A server-proxied upload centralizes checks but carries byte traffic and resource cost. A direct upload sends bytes from the client to storage after the API grants narrow temporary access. A presigned URL is a bearer capability: anyone possessing it can use its allowed operation until its effective expiry. It can be reused, and an upload to an existing key can replace that object unless a supported conditional rule prevents it. Do not log or expose capabilities unnecessarily.",
-        "A browser form POST policy and an S3 multipart upload are different mechanisms. A policy can constrain supported form fields; it does not inspect decoded content. Exact policy conditions, size bounds and provider support require their own current API check. CORS controls which browser origins may make/read a cross-origin response; it does not authorize the user or stop a non-browser holder of a leaked URL. Permit only necessary origins, methods and headers, and expose ETag/checksum headers only as needed by the selected workflow."
+        "Start with an authenticated upload intent: intended owner, generated key, allowed size/type, expiry and reserved quota. The server derives ownership from trusted context.",
+        "Validate the plan before allocating storage work; bound per-file bytes, aggregate pending bytes, concurrent uploads and expanded/processed output where relevant.",
+        "Stream through bounded buffers rather than loading an entire large file in memory.",
+        "If the storage writer slows down, pause upstream reads and stop promptly on cancellation.",
+        "A server-proxied upload centralizes checks but carries byte traffic and resource cost. A direct upload sends bytes from the client to storage after the API grants narrow temporary access.",
+        "A presigned URL is a bearer capability: anyone possessing it can use its allowed operation until its effective expiry.",
+        "It can be reused, and an upload to an existing key can replace that object unless a supported conditional rule prevents it.",
+        "Do not log or expose capabilities unnecessarily.",
+        "A browser form POST policy and an S3 multipart upload are different mechanisms. A policy can constrain supported form fields; it does not inspect decoded content.",
+        "Exact policy conditions, size bounds and provider support require their own current API check.",
+        "CORS controls which browser origins may make/read a cross-origin response; it does not authorize the user or stop a non-browser holder of a leaked URL.",
+        "Permit only necessary origins, methods and headers, and expose ETag/checksum headers only as needed by the selected workflow."
       ],
       "sourceIds": [
         "signed",
@@ -121,8 +152,14 @@
       "id": "verify",
       "title": "Transferred is not ready",
       "paragraphs": [
-        "Keep new bytes private or quarantined until verification finishes. The client saying 'upload complete' is not evidence of accepted size, ownership or safe content. Inspect authoritative object metadata and, where required, validate content using bounded trusted tooling. A claimed MIME type or recognizable file signature alone is insufficient. File processing libraries need limits and maintenance too.",
-        "Use an explicit invariant: ready means the intended owner, accepted byte count, exact immutable key/version, required checks and one settled quota reservation all agree. Finalize idempotently and reject another account's key or upload ID. Quota reservation and settlement must not double-count on repeated finalization. Use conditional creation or version-aware publication where supported: checking HEAD and later trusting a mutable key leaves an overwrite window. The S3 contract supports If-None-Match to avoid an existing key and If-Match to require a current validator on supported operations; handle conflicts rather than silently overwriting."
+        "Keep new bytes private or quarantined until verification finishes. The client saying 'upload complete' is not evidence of accepted size, ownership or safe content.",
+        "Inspect authoritative object metadata and, where required, validate content using bounded trusted tooling. A claimed MIME type or recognizable file signature alone is insufficient.",
+        "File processing libraries need limits and maintenance too.",
+        "Use an explicit invariant: ready means the intended owner, accepted byte count, exact immutable key/version, required checks and one settled quota reservation all agree.",
+        "Finalize idempotently and reject another account's key or upload ID.",
+        "Quota reservation and settlement must not double-count on repeated finalization.",
+        "Use conditional creation or version-aware publication where supported: checking HEAD and later trusting a mutable key leaves an overwrite window.",
+        "The S3 contract supports If-None-Match to avoid an existing key and If-Match to require a current validator on supported operations; handle conflicts rather than silently overwriting."
       ],
       "diagram": {
         "title": "Upload state is more than a progress bar",
@@ -176,9 +213,16 @@
       "id": "multipart-plan",
       "title": "Choose part size with units and bounds",
       "paragraphs": [
-        "Multipart uploads create an upload ID, transfer numbered parts and then complete an ordered manifest. A failed part can be retried without resending all successful parts. More parallel parts may improve throughput, or merely create contention and buffering. Bound workers and outstanding capabilities. HTTP connections are not necessarily one per part; the transport may multiplex requests.",
-        "Original worked example, assumptions: an exact 2 GiB file and 16 MiB parts. Since 2 GiB = 2,048 MiB, the plan is 2,048 / 16 = 128 parts. Four workers can have up to 4 × 16 = 64 MiB of whole-part payload outstanding if this implementation buffers each full part; a streaming implementation has a different memory bound. This is arithmetic, not measured upload performance.",
-        "For known size F bytes, choose P at least max(application floor, 5 MiB, ceil(F/10,000)), then verify P ≤ 5 GiB and ceil(F/P) ≤ 10,000 plus the retrieved object-size cap. Align units deliberately. The cached S3 limits page says 48.8 TiB maximum object, not the historical universal 5 TB claim. Regular parts are 5 MiB–5 GiB and the final part may be smaller. Unknown-length streams need a declared maximum and a strategy that cannot exceed the part count. Recheck limits for the actual provider, bucket type and date."
+        "Multipart uploads create an upload ID, transfer numbered parts and then complete an ordered manifest. A failed part can be retried without resending all successful parts.",
+        "More parallel parts may improve throughput, or merely create contention and buffering.",
+        "Bound workers and outstanding capabilities. HTTP connections are not necessarily one per part; the transport may multiplex requests.",
+        "Original worked example, assumptions: an exact 2 GiB file and 16 MiB parts. Since 2 GiB = 2,048 MiB, the plan is 2,048 / 16 = 128 parts.",
+        "Four workers can have up to 4 × 16 = 64 MiB of whole-part payload outstanding if this implementation buffers each full part; a streaming implementation has a different memory bound.",
+        "This is arithmetic, not measured upload performance.",
+        "For known size F bytes, choose P at least max(application floor, 5 MiB, ceil(F/10,000)), then verify P ≤ 5 GiB and ceil(F/P) ≤ 10,000 plus the retrieved object-size cap. Align units deliberately.",
+        "The cached S3 limits page says 48.8 TiB maximum object, not the historical universal 5 TB claim. Regular parts are 5 MiB–5 GiB and the final part may be smaller.",
+        "Unknown-length streams need a declared maximum and a strategy that cannot exceed the part count.",
+        "Recheck limits for the actual provider, bucket type and date."
       ],
       "sourceIds": [
         "multipart",
@@ -189,10 +233,19 @@
       "id": "multipart-recovery",
       "title": "Persist enough identity to resume and reconcile",
       "paragraphs": [
-        "Persist application/tenant identity, key, provider upload ID, expected size, part plan, expiry and verification state. Record returned part numbers and ETags exactly. Repeating a part number replaces that staged part, so retry bookkeeping must not count its bytes twice. Validate duplicate/out-of-range numbers and final manifest order. Paginate part listings: the retrieved S3 limit is 1,000 entries per response, even though an upload may contain 10,000 parts.",
-        "An ETag is an opaque validator for application logic, not a universal whole-file MD5. Multipart completion uses each returned ETag; explicit supported checksums establish integrity under the provider/SDK contract. Full-object and composite checksum forms are not interchangeable. Client-provided checksum metadata is only a claim until verified against bytes. Use established SDK checksum support and pin versions, rather than inventing verification from ETag shape.",
-        "CompleteMultipartUpload can take minutes and can send initial HTTP 200 followed by an embedded error. Parse the full response or use an SDK that handles it. A lost final reply creates an uncertain outcome: reconcile the exact upload/object before retrying or aborting. Ordinary object retrieval and staged-part reads are distinct APIs; the current cached overview mentions GetPart, so do not teach that staged bytes are universally unreadable under every API. Access and bucket restrictions need their current operation reference.",
-        "Resume must reauthorize the owner and renew expired capabilities. A refreshed browser may need the user to reselect the file; same name and size are not enough to guarantee identical content. Abort unfinished work deliberately. In-flight part requests may finish around an abort, so verify cleanup under the documented race. Incomplete parts can incur storage charges until completed or aborted; they are not ordinary completed-object list entries."
+        "Persist application/tenant identity, key, provider upload ID, expected size, part plan, expiry and verification state. Record returned part numbers and ETags exactly.",
+        "Repeating a part number replaces that staged part, so retry bookkeeping must not count its bytes twice. Validate duplicate/out-of-range numbers and final manifest order.",
+        "Paginate part listings: the retrieved S3 limit is 1,000 entries per response, even though an upload may contain 10,000 parts.",
+        "An ETag is an opaque validator for application logic, not a universal whole-file MD5. Multipart completion uses each returned ETag; explicit supported checksums establish integrity under the provider/SDK contract.",
+        "Full-object and composite checksum forms are not interchangeable. Client-provided checksum metadata is only a claim until verified against bytes.",
+        "Use established SDK checksum support and pin versions, rather than inventing verification from ETag shape.",
+        "CompleteMultipartUpload can take minutes and can send initial HTTP 200 followed by an embedded error. Parse the full response or use an SDK that handles it.",
+        "A lost final reply creates an uncertain outcome: reconcile the exact upload/object before retrying or aborting.",
+        "Ordinary object retrieval and staged-part reads are distinct APIs; the current cached overview mentions GetPart, so do not teach that staged bytes are universally unreadable under every API.",
+        "Access and bucket restrictions need their current operation reference.",
+        "Resume must reauthorize the owner and renew expired capabilities. A refreshed browser may need the user to reselect the file; same name and size are not enough to guarantee identical content.",
+        "Abort unfinished work deliberately.",
+        "In-flight part requests may finish around an abort, so verify cleanup under the documented race. Incomplete parts can incur storage charges until completed or aborted; they are not ordinary completed-object list entries."
       ],
       "sourceIds": [
         "multipart",
@@ -205,9 +258,16 @@
       "id": "reconcile-cleanup",
       "title": "Clean up interrupted work without deleting success",
       "paragraphs": [
-        "The database and object service do not share an ordinary local transaction. Provider initiation can succeed before the database records its ID; a pending database intent can survive failed provider initiation; object completion can succeed before ready-state publication. Record enough durable intent to reconcile each gap. A callback from an unreliable client cannot be the only recovery route.",
-        "A sweeper must distinguish incomplete parts, unverified completed objects and ready referenced versions. Age or a temporary-looking prefix alone is not a safe deletion rule. Re-read current state before deleting the exact candidate; protect completion racing cleanup through a state/version-aware claim or equivalent tested protocol. A candidate selected as pending earlier may now be ready. A lifecycle rule for incomplete multipart uploads will not remove a completed orphan, and a blanket temporary-prefix expiry can destroy successful files if they remain there.",
-        "Track cleanup retries and quota release idempotently. If an object is shared by several records, deletion also needs verified reference/ownership rules; checksum equality alone does not grant another user access or establish safe deduplication. Keep legal retention and backup obligations outside this unresearched example rather than promising universal deletion timing."
+        "The database and object service do not share an ordinary local transaction.",
+        "Provider initiation can succeed before the database records its ID; a pending database intent can survive failed provider initiation; object completion can succeed before ready-state publication.",
+        "Record enough durable intent to reconcile each gap.",
+        "A callback from an unreliable client cannot be the only recovery route.",
+        "A sweeper must distinguish incomplete parts, unverified completed objects and ready referenced versions. Age or a temporary-looking prefix alone is not a safe deletion rule.",
+        "Re-read current state before deleting the exact candidate; protect completion racing cleanup through a state/version-aware claim or equivalent tested protocol. A candidate selected as pending earlier may now be ready.",
+        "A lifecycle rule for incomplete multipart uploads will not remove a completed orphan, and a blanket temporary-prefix expiry can destroy successful files if they remain there.",
+        "Track cleanup retries and quota release idempotently.",
+        "If an object is shared by several records, deletion also needs verified reference/ownership rules; checksum equality alone does not grant another user access or establish safe deduplication.",
+        "Keep legal retention and backup obligations outside this unresearched example rather than promising universal deletion timing."
       ],
       "sourceIds": [
         "multipart",
@@ -220,9 +280,17 @@
       "id": "delivery",
       "title": "Resume the same version, then design private caching",
       "paragraphs": [
-        "A range selects bytes of one representation. bytes=0-99 requests 100 bytes because positions are zero-based and inclusive. Check Content-Range and returned length on a partial response; do not append an entire 200 response as though it were a requested tail. An unsatisfiable range may return 416. S3 GetObject supports one range per request, not a multi-range response. Keep one immutable version or validator across all resumed pieces and verify final length so bytes from different versions cannot be joined.",
-        "Grant download access only after current authorization. A private CDN needs access checks on cache hits too, plus a protected origin. Ignoring signed query fields in a shared cache without an equivalent edge authorization design can expose bytes. Including every changing signature in the cache key can fragment reuse; it does not prove the hit rate is always zero. Use the actual CDN's signed URL/cookie and origin-access contract before implementation. Browser cache lifetime, permission lifetime and origin-capability expiry are different controls.",
-        "Video seeking also needs media structure and decodable boundaries. HLS/DASH are context for manifests and encoded renditions/segments, not something a Range header alone creates. Publish a manifest only after its referenced outputs are ready, keep renditions tied to one source version, and keep private access effective for segments. Encoding, captions and adaptive playback deserve their own primary specifications before implementation; this family teaches the storage/publication consequence."
+        "A range selects bytes of one representation. bytes=0-99 requests 100 bytes because positions are zero-based and inclusive.",
+        "Check Content-Range and returned length on a partial response; do not append an entire 200 response as though it were a requested tail.",
+        "An unsatisfiable range may return 416. S3 GetObject supports one range per request, not a multi-range response.",
+        "Keep one immutable version or validator across all resumed pieces and verify final length so bytes from different versions cannot be joined.",
+        "Grant download access only after current authorization. A private CDN needs access checks on cache hits too, plus a protected origin.",
+        "Ignoring signed query fields in a shared cache without an equivalent edge authorization design can expose bytes.",
+        "Including every changing signature in the cache key can fragment reuse; it does not prove the hit rate is always zero. Use the actual CDN's signed URL/cookie and origin-access contract before implementation.",
+        "Browser cache lifetime, permission lifetime and origin-capability expiry are different controls.",
+        "Video seeking also needs media structure and decodable boundaries. HLS/DASH are context for manifests and encoded renditions/segments, not something a Range header alone creates.",
+        "Publish a manifest only after its referenced outputs are ready, keep renditions tied to one source version, and keep private access effective for segments.",
+        "Encoding, captions and adaptive playback deserve their own primary specifications before implementation; this family teaches the storage/publication consequence."
       ],
       "sourceIds": [
         "get",
@@ -235,15 +303,36 @@
       "id": "provider-cost",
       "title": "Compare actual paths and provider contracts",
       "paragraphs": [
-        "S3-compatible means a compatibility surface, not identical limits, POST policies, conditional writes, checksums, domains or pricing. R2, B2 and local MinIO are useful comparison contexts from the source record; exact feature assertions require their current operation tables and a named version. A local double verifies our state machine, not those services. Directory-bucket rename/append, staged-part reads and very-large-object download constraints also need operation/bucket-specific checks rather than filesystem or historical assumptions.",
-        "Estimate retained byte-time, parts, requests, retries, abandoned uploads, versions, retrieval/transitions, encryption requests, network path, CDN and processing. Original arithmetic: the 128-part example has at least 1 initiation + 128 successful part requests + 1 completion = 130 upload requests, before retries, verification HEAD, listings or cleanup. Do not quote a permanent price or claim every mutation costs a fixed multiple of a read. Private delivery may remove application bandwidth while still costing storage/CDN operations and transfer elsewhere.",
-        "Durability is not a backup strategy for accidental authorized deletion. Version retention, separate recovery copies and lifecycle cleanup need explicit retention and restore decisions. Verify the chosen storage class's availability, failure domains, durability claim and retrieval behavior separately. Keep vendor topology and numerical marketing claims as context until a primary class-specific source is actually read."
+        "S3-compatible means a compatibility surface, not identical limits, POST policies, conditional writes, checksums, domains or pricing.",
+        "R2, B2 and local MinIO are useful comparison contexts from the source record; exact feature assertions require their current operation tables and a named version.",
+        "A local double verifies our state machine, not those services.",
+        "Directory-bucket rename/append, staged-part reads and very-large-object download constraints also need operation/bucket-specific checks rather than filesystem or historical assumptions.",
+        "Estimate retained byte-time, parts, requests, retries, abandoned uploads, versions, retrieval/transitions, encryption requests, network path, CDN and processing.",
+        "Original arithmetic: the 128-part example has at least 1 initiation + 128 successful part requests + 1 completion = 130 upload requests, before retries, verification HEAD, listings or cleanup.",
+        "Do not quote a permanent price or claim every mutation costs a fixed multiple of a read. Private delivery may remove application bandwidth while still costing storage/CDN operations and transfer elsewhere.",
+        "Durability is not a backup strategy for accidental authorized deletion. Version retention, separate recovery copies and lifecycle cleanup need explicit retention and restore decisions.",
+        "Verify the chosen storage class's availability, failure domains, durability claim and retrieval behavior separately.",
+        "Keep vendor topology and numerical marketing claims as context until a primary class-specific source is actually read."
       ],
       "sourceIds": [
         "multipart",
         "limits",
         "metadata",
         "get"
+      ]
+    },
+    {
+      "id": "post-policy",
+      "title": "A form policy constrains a request, not the file meaning",
+      "paragraphs": [
+        "For S3 browser form POST, the signed policy can constrain supported fields, an exact key or allowed prefix, and content-length-range. Prefer the narrowest ownership-compatible key rule.",
+        "A Content-Type condition constrains supplied metadata; it does not prove the uploaded bytes decode safely. Form POST and the numbered-part multipart upload API are separate workflows.",
+        "Place the file field last and let the browser create the multipart boundary. Check the exact chosen provider operation and error contract; a wrong size and a failed signature need not produce the same status.",
+        "Bare PUT has provider limits too, while application quota and bounded verification still matter. Continue to quarantine and publish only the exact verified version."
+      ],
+      "sourceIds": [
+        "postpolicy",
+        "postobject"
       ]
     }
   ],

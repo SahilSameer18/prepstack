@@ -1,0 +1,491 @@
+[
+  {
+    "id": "backend.case.request-boundary",
+    "slug": "request-boundary",
+    "title": "A request crosses the wrong account boundary",
+    "summary": "An order-create handler copies client fields into a command. Review whether the authenticated customer can choose another account.",
+    "topics": [
+      "request-lifecycle",
+      "validation",
+      "authorization",
+      "trust-boundaries"
+    ],
+    "evidence": [
+      {
+        "label": "Ticket",
+        "text": "Order support found a command attributed to tenant b while the authenticated membership belongs to tenant a. Scope: create-order command construction."
+      },
+      {
+        "label": "Verified request context",
+        "text": "actor = { id: \"u1\", tenantId: \"a\" }\nmembership = { userId: \"u1\", tenantId: \"a\", active: true, permissions: [\"orders:create\"] }"
+      },
+      {
+        "label": "Request and faulty implementation",
+        "text": "POST /orders\n{ \"itemId\": \"book\", \"quantity\": 2, \"tenantId\": \"b\" }\n\ncommand = { ...verifiedContext, ...request.body }"
+      },
+      {
+        "label": "Acceptance contract",
+        "text": "Only itemId and integer quantity 1–5 are user-editable in this fixture. Actor and tenant come from verified context. Denied or invalid input must produce no accepted command."
+      }
+    ],
+    "task": {
+      "scenario": "An order-create handler copies client fields into a command. Review whether the authenticated customer can choose another account.",
+      "known": "All accounts, times, logs, traffic and identifiers here are invented fixture inputs. Work only with the included local files.",
+      "unknown": "The evidence describes only the shown boundary. State any extra assumptions before choosing a fix.",
+      "question": "Implement acceptOrder. Explain the trust boundary, show which fields are accepted, and describe what must happen if membership is revoked before the command runs.",
+      "reasoning": "Authorize creation within the verified tenant, validate the accepted order shape, and construct a small command. Reject the unexpected tenant field instead of allowing client data to overwrite authority. A later worker must apply the relevant current permission policy too.",
+      "checks": [
+        "A legitimate order produces only the accepted command fields.",
+        "Unexpected authority fields and inactive membership are rejected.",
+        "Explain how the same rule reaches workers and batch endpoints."
+      ],
+      "changed": {
+        "question": "The body no longer contains tenantId, but requests can use a tenant ID in the URL. Is the issue fixed?",
+        "answer": "The URL is untrusted input too. Match the requested tenant/resource against trusted membership and construct the same permitted command; moving the field does not authorize it."
+      },
+      "followups": [
+        "What result should support receive without exposing another tenant’s order?",
+        "Where should collection queries apply authorization?"
+      ],
+      "mistakes": [
+        {
+          "title": "Hiding the field fixes it",
+          "text": "Clients can still send fields or change path IDs. Enforce the boundary in the service."
+        }
+      ]
+    },
+    "verification": {
+      "file": "service-work.test.mjs",
+      "name": "request-boundary",
+      "command": "node --test --test-name-pattern=request-boundary service-work.test.mjs"
+    }
+  },
+  {
+    "id": "backend.case.contract-change",
+    "slug": "contract-change",
+    "title": "A small rename breaks the installed client",
+    "summary": "The new server returns state, while an installed client still reads status. Repair compatibility without pretending the old client upgraded.",
+    "topics": [
+      "http-contracts",
+      "openapi",
+      "schema-migrations",
+      "safe-shipping"
+    ],
+    "evidence": [
+      {
+        "label": "Change request",
+        "text": "Rename the internal status property to state. Support the existing v1 API during the published migration window."
+      },
+      {
+        "label": "Stored order and expected responses",
+        "text": "database row: { id: \"o41\", state: \"ready\" }\nv1 client expects: { id: \"o41\", status: \"ready\" }\nv2 client expects: { id: \"o41\", state: \"ready\" }"
+      },
+      {
+        "label": "Client symptom",
+        "text": "v1 installed client: order.status === undefined\nHTTP status: 200\nDeployment health check: passed"
+      },
+      {
+        "label": "Acceptance contract",
+        "text": "Implement version-specific public projections. Unknown contract versions are refused explicitly. Do not rename the old response in place."
+      }
+    ],
+    "task": {
+      "scenario": "The new server returns state, while an installed client still reads status. Repair compatibility without pretending the old client upgraded.",
+      "known": "All accounts, times, logs, traffic and identifiers here are invented fixture inputs. Work only with the included local files.",
+      "unknown": "The evidence describes only the shown boundary. State any extra assumptions before choosing a fix.",
+      "question": "Implement statusForClient, propose the rollout sequence, and specify which old-client evidence you need before retiring v1.",
+      "reasoning": "Keep the internal model separate from each public representation. Serve status to v1 and state to v2, test both during mixed-version operation, and publish migration/deprecation policy. A 200 and healthy process do not prove the installed client can read the response.",
+      "checks": [
+        "Compare the exact v1 and v2 representations.",
+        "Reject an unsupported version.",
+        "Explain how old/new readers and writers remain compatible."
+      ],
+      "changed": {
+        "question": "The old version is marked deprecated. Can its response now silently become v2?",
+        "answer": "No. Deprecation signals migration; it does not redefine the old contract. Retire it through the documented policy and observed client migration."
+      },
+      "followups": [
+        "What if a queued event still uses the old schema?",
+        "Which rollback remains possible after new data is written?"
+      ],
+      "mistakes": [
+        {
+          "title": "The frontend should just update",
+          "text": "Installed or external clients can remain on the old contract."
+        }
+      ]
+    },
+    "verification": {
+      "file": "service-work.test.mjs",
+      "name": "contract-change",
+      "command": "node --test --test-name-pattern=contract-change service-work.test.mjs"
+    }
+  },
+  {
+    "id": "backend.case.lost-reply",
+    "slug": "lost-reply",
+    "title": "Support sees an uncertain payment",
+    "summary": "A provider accepted work, then the service lost the result. Recover the saved operation without adding another charge.",
+    "topics": [
+      "idempotency",
+      "transactions",
+      "timeouts-and-retries",
+      "observability"
+    ],
+    "evidence": [
+      {
+        "label": "Incident report",
+        "text": "The customer saw a timeout and pressed retry. Support must establish the existing payment outcome before considering any new payment."
+      },
+      {
+        "label": "Durable attempt",
+        "text": "account: a\naction key: original-action\nstate: uncertain\nprovider key: saved-provider-key"
+      },
+      {
+        "label": "Correlated evidence",
+        "text": "service: provider call sent under saved-provider-key\nprovider fixture lookup: { status: 200, payment: \"p1\" }\nlocal result write: not recorded"
+      },
+      {
+        "label": "Recovery contract",
+        "text": "The synthetic provider supports lookup of the saved identity. Lookup may be unavailable. Do not call charge in the recovery function; return a pending outcome when evidence is unavailable."
+      }
+    ],
+    "task": {
+      "scenario": "A provider accepted work, then the service lost the result. Recover the saved operation without adding another charge.",
+      "known": "All accounts, times, logs, traffic and identifiers here are invented fixture inputs. Work only with the included local files.",
+      "unknown": "The evidence describes only the shown boundary. State any extra assumptions before choosing a fix.",
+      "question": "Implement recoverCheckout through the supplied adapters. Explain confirmed, unknown and denied outcomes, and write a short support update for each.",
+      "reasoning": "Locate the saved action and original provider key, check current authorization and use the supported lookup contract. Persist confirmed evidence. If lookup cannot establish the result, preserve uncertainty with the existing identity; a new key is not a repair for a missing reply.",
+      "checks": [
+        "A confirmed lookup is persisted and returned without any charge call.",
+        "Unavailable lookup remains pending.",
+        "Revoked permission refuses private recovery/replay."
+      ],
+      "changed": {
+        "question": "The provider’s duplicate-protection window expired. Should the worker make a fresh attempt?",
+        "answer": "Expiry does not prove the old effect was absent. Reconcile using retained provider/business references and escalate unresolved outcomes under the business policy."
+      },
+      "followups": [
+        "What if the result save fails again?",
+        "How will two recovery workers avoid overwriting each other?"
+      ],
+      "mistakes": [
+        {
+          "title": "Timeout means nothing happened",
+          "text": "A missing response is not evidence that the provider did no work."
+        }
+      ]
+    },
+    "verification": {
+      "file": "service-work.test.mjs",
+      "name": "lost-reply",
+      "command": "node --test --test-name-pattern=lost-reply service-work.test.mjs"
+    }
+  },
+  {
+    "id": "backend.case.stale-read",
+    "slug": "stale-read",
+    "title": "The cache brings an old value back",
+    "summary": "A read starts before an update, completes after invalidation and tries to repopulate the cache with the older value.",
+    "topics": [
+      "caching",
+      "database-reads",
+      "concurrency",
+      "timeouts-and-retries"
+    ],
+    "evidence": [
+      {
+        "label": "Bug report",
+        "text": "The order page briefly returns an older status after an update even though invalidation ran successfully."
+      },
+      {
+        "label": "Coordinated timeline",
+        "text": "A: cache miss at revision 0; database read begins\nB: updates source and invalidates cache; revision becomes 1\nA: old database read returns and attempts fill for revision 0"
+      },
+      {
+        "label": "Faulty implementation",
+        "text": "value = await database.read()\ncache.set(value)\nreturn value"
+      },
+      {
+        "label": "Acceptance contract",
+        "text": "Capture the cache revision before the read. A rejected stale fill must not be returned as current. The caller owns a finite retry budget. Fixture cache hit expires at its exact expiry boundary."
+      }
+    ],
+    "task": {
+      "scenario": "A read starts before an update, completes after invalidation and tries to repopulate the cache with the older value.",
+      "known": "All accounts, times, logs, traffic and identifiers here are invented fixture inputs. Work only with the included local files.",
+      "unknown": "The evidence describes only the shown boundary. State any extra assumptions before choosing a fix.",
+      "question": "Implement readCached. Explain the update/read race, how you would reproduce it without sleeps, and what the caller should do if another update keeps winning.",
+      "reasoning": "Capture a revision, perform the read and condition the fill on the same revision. If invalidation wins, refuse the stale result and retry only within the caller’s bounded policy. This is one local model, not a claim that every distributed cache provides this mechanism.",
+      "checks": [
+        "A current fill is reused before expiry and absent at expiry.",
+        "Coordinate invalidation during the read and reject its stale result.",
+        "Explain the distributed version/transaction contract a real deployment would need."
+      ],
+      "changed": {
+        "question": "What if the endpoint permits a clearly labeled stale response?",
+        "answer": "That can be an explicit product contract with freshness limits and authorization checks. Do not present a rejected stale value as current or reuse private data across accounts."
+      },
+      "followups": [
+        "What happens when the cache is unavailable?",
+        "How do you stop many concurrent misses overwhelming the source?"
+      ],
+      "mistakes": [
+        {
+          "title": "Deleting the key makes every race disappear",
+          "text": "An older in-flight reader can refill the deleted entry."
+        }
+      ]
+    },
+    "verification": {
+      "file": "service-work.test.mjs",
+      "name": "stale-read",
+      "command": "node --test --test-name-pattern=stale-read service-work.test.mjs"
+    }
+  },
+  {
+    "id": "backend.case.worker-replay",
+    "slug": "worker-replay",
+    "title": "A retried event credits the balance twice",
+    "summary": "A worker crashed after changing a balance but before the broker received acknowledgement. Another worker receives the event.",
+    "topics": [
+      "durable-background-work",
+      "message-delivery",
+      "task-scheduling",
+      "transactions"
+    ],
+    "evidence": [
+      {
+        "label": "Business rule",
+        "text": "For one source/account/event identity, apply this 10-unit invented credit at most once to the local balance."
+      },
+      {
+        "label": "Delivery timeline",
+        "text": "event e1 delivered → balance change commits → acknowledgement lost\nevent e1 delivered again → faulty worker adds another 10"
+      },
+      {
+        "label": "Available database contract",
+        "text": "transaction(run) supplies insertReceipt(source, account, eventId) and addCredit(account, amount). Receipt insertion returns false for an already processed identity. Real durable storage must enforce this atomically."
+      },
+      {
+        "label": "Acceptance contract",
+        "text": "Receipt and local credit commit or roll back together. A failed credit cannot leave a processed receipt. External effects require a separate identity/recovery contract."
+      }
+    ],
+    "task": {
+      "scenario": "A worker crashed after changing a balance but before the broker received acknowledgement. Another worker receives the event.",
+      "known": "All accounts, times, logs, traffic and identifiers here are invented fixture inputs. Work only with the included local files.",
+      "unknown": "The evidence describes only the shown boundary. State any extra assumptions before choosing a fix.",
+      "question": "Implement consumeCredit. Explain the transaction and acknowledgement order, then identify which checks require a real database rather than the provided double.",
+      "reasoning": "Put the unique processed identity and balance effect in one local transaction. A duplicate becomes a no-op after observing committed evidence. Acknowledge the confirmed local outcome; a crash before acknowledgement can redeliver safely. The included rollback double is not proof of multi-process durability.",
+      "checks": [
+        "Apply once and return duplicate on repeat.",
+        "Fail during the effect and verify both state changes roll back.",
+        "Run the separate PostgreSQL duplicate-claim/rollback checks for the actual constraint boundary."
+      ],
+      "changed": {
+        "question": "The effect is now sending a third-party email. Is the same transaction sufficient?",
+        "answer": "It cannot atomically include an unrelated email provider. Use supported remote identity/reconciliation or state the remaining uncertain/duplicate window."
+      },
+      "followups": [
+        "How long should deduplication evidence survive replay?",
+        "What happens when an older worker resumes after lease expiry?"
+      ],
+      "mistakes": [
+        {
+          "title": "Acknowledge immediately to reduce retries",
+          "text": "A crash after early acknowledgement can lose accepted work."
+        }
+      ]
+    },
+    "verification": {
+      "file": "service-work.test.mjs",
+      "name": "worker-replay",
+      "command": "node --test --test-name-pattern=worker-replay service-work.test.mjs"
+    }
+  },
+  {
+    "id": "backend.case.upload-recovery",
+    "slug": "upload-recovery",
+    "title": "The progress bar is full, but the file is not ready",
+    "summary": "Multipart completion returned an initial HTTP 200. The application is about to publish the file and remove old upload records.",
+    "topics": [
+      "object-storage",
+      "transactions",
+      "authorization",
+      "message-delivery"
+    ],
+    "evidence": [
+      {
+        "label": "Support ticket",
+        "text": "A completed-looking upload opens as unavailable. The cleanup job may also be deleting a successfully finalized file."
+      },
+      {
+        "label": "Observed completion",
+        "text": "HTTP status: 200\ndecoded SDK result: embedded-error\nlocal upload: pending, owner a, key f1, version v1, bytes 100"
+      },
+      {
+        "label": "Ready invariant",
+        "text": "Publish only after decoded completion succeeds and observed owner/key/version/size/integrity match the authorized pending record."
+      },
+      {
+        "label": "Cleanup requirement",
+        "text": "A candidate selected while pending may become ready before deletion. Re-read and protect the final cleanup decision; age alone is not permission to delete."
+      }
+    ],
+    "task": {
+      "scenario": "Multipart completion returned an initial HTTP 200. The application is about to publish the file and remove old upload records.",
+      "known": "All accounts, times, logs, traffic and identifiers here are invented fixture inputs. Work only with the included local files.",
+      "unknown": "The evidence describes only the shown boundary. State any extra assumptions before choosing a fix.",
+      "question": "Implement completeFile. Explain what the SDK must establish, what the application must verify, and how cleanup avoids deleting accepted state.",
+      "reasoning": "An initial status is not enough; inspect the complete supported SDK result. Match the authorized exact object/version and accepted byte/integrity evidence before publication. Cleanup must respect current ready-state ownership through an appropriate guarded protocol.",
+      "checks": [
+        "An embedded error does not publish.",
+        "Wrong-owner observation does not publish.",
+        "A successfully ready record is not a valid pending-cleanup candidate."
+      ],
+      "changed": {
+        "question": "Cleanup and finalization run at the same time on separate processes. Does the local object check prove safety?",
+        "answer": "No. Implement a database/state claim and provider-version-aware protocol that coordinates the race. The local fixture only checks the decision against the state it receives."
+      },
+      "followups": [
+        "What if bytes exist but the database reference was never committed?",
+        "Which evidence is needed to resume the same upload safely?"
+      ],
+      "mistakes": [
+        {
+          "title": "100% uploaded means ready",
+          "text": "Transfer progress does not establish completion, acceptance or publication."
+        }
+      ]
+    },
+    "verification": {
+      "file": "service-work.test.mjs",
+      "name": "upload-recovery",
+      "command": "node --test --test-name-pattern=upload-recovery service-work.test.mjs"
+    }
+  },
+  {
+    "id": "backend.case.connection-gap",
+    "slug": "connection-gap",
+    "title": "A reconnecting phone has missed history",
+    "summary": "A phone reconnects to another instance with an old event cursor. The stream’s retained history cannot cover the gap.",
+    "topics": [
+      "real-time-transports",
+      "connection-recovery",
+      "authorization",
+      "backpressure"
+    ],
+    "evidence": [
+      {
+        "label": "Incident report",
+        "text": "After returning from offline, the page shows a plausible but incorrect order state. Reconnecting the transport did not recover coherent data."
+      },
+      {
+        "label": "Stream state",
+        "text": "authorized stream a; retained sequences 8–9\nphone cursor: 6\ncurrent stream sequence: 9\nfixture replay limit: 5 events"
+      },
+      {
+        "label": "Faulty behavior",
+        "text": "Start replay at sequence 8 and report “caught up”, without explaining missing sequence 7."
+      },
+      {
+        "label": "Acceptance contract",
+        "text": "Reauthorize before reading history. Out-of-retention/future/over-limit cursors require the defined fresh-snapshot path. The supplied retained array is complete for its declared range."
+      }
+    ],
+    "task": {
+      "scenario": "A phone reconnects to another instance with an old event cursor. The stream’s retained history cannot cover the gap.",
+      "known": "All accounts, times, logs, traffic and identifiers here are invented fixture inputs. Work only with the included local files.",
+      "unknown": "The evidence describes only the shown boundary. State any extra assumptions before choosing a fix.",
+      "question": "Implement recoverConnection. Describe a gap-free snapshot/subscription handoff and how you would bound a reconnect burst after deployment.",
+      "reasoning": "A socket reconnect is not state recovery. Reauthorize, validate the cursor against the stream/history contract and request a coherent snapshot when replay is incomplete. Design the snapshot/cursor handoff at the data/log boundary; use bounded backoff, buffers and admission for recovery traffic.",
+      "checks": [
+        "Replay an eligible cursor with the expected events.",
+        "Require snapshot for an expired cursor.",
+        "Return denied without replaying when authorization is removed."
+      ],
+      "changed": {
+        "question": "The transport changes from SSE to WebSocket. Is the history gap solved?",
+        "answer": "No. Transport choice does not create retained history, authorization or an atomic snapshot handoff. Keep the same recovery contract."
+      },
+      "followups": [
+        "What does a client-applied cursor mean?",
+        "Why do sticky sessions not synchronize replicas?"
+      ],
+      "mistakes": [
+        {
+          "title": "A live socket means current state",
+          "text": "The application can remain stale or miss a required event."
+        }
+      ]
+    },
+    "verification": {
+      "file": "service-work.test.mjs",
+      "name": "connection-gap",
+      "command": "node --test --test-name-pattern=connection-gap service-work.test.mjs"
+    }
+  },
+  {
+    "id": "backend.case.release-incident",
+    "slug": "release-incident",
+    "title": "The canary is alive, but customers are failing",
+    "summary": "A canary passes process health checks, while useful order outcomes regress and the new data is incompatible with the old release.",
+    "topics": [
+      "configuration",
+      "testing",
+      "observability",
+      "safe-shipping",
+      "schema-migrations"
+    ],
+    "evidence": [
+      {
+        "label": "Release ticket",
+        "text": "Promote only when readiness and the chosen user-outcome sample pass. Do not mutate live configuration while validating a candidate."
+      },
+      {
+        "label": "Invented canary evidence",
+        "text": "ready: true\nobserved: 100 requests; minimum sample: 100\nerror fraction: 0.10; chosen threshold: 0.02\nold-reader compatibility with new data: false"
+      },
+      {
+        "label": "Candidate configuration",
+        "text": "REQUEST_MS=1000\nDEPENDENCY_MS=700\nFEATURE_ON=false\nChanged-condition fixture: DEPENDENCY_MS=2000"
+      },
+      {
+        "label": "Acceptance contract",
+        "text": "Pause exposure on confirmed regression. Choose rollback only if artifact/config/data are compatible; otherwise preserve a forward-repair path. Invalid config leaves the old snapshot unchanged."
+      }
+    ],
+    "task": {
+      "scenario": "A canary passes process health checks, while useful order outcomes regress and the new data is incompatible with the old release.",
+      "known": "All accounts, times, logs, traffic and identifiers here are invented fixture inputs. Work only with the included local files.",
+      "unknown": "The evidence describes only the shown boundary. State any extra assumptions before choosing a fix.",
+      "question": "Implement planRelease. Write a short incident update identifying known harm, immediate action, recovery evidence and what remains uncertain.",
+      "reasoning": "Pause promotion and investigate the user-outcome regression. With incompatible data, an old image alone is not a safe rollback; consider a compatible forward repair. Validate the entire candidate before swapping config. Recovery means useful outcomes and data/work obligations are sound, not merely that processes are alive.",
+      "checks": [
+        "Incompatible regression yields pause-and-repair.",
+        "Compatible regression can choose the tested rollback path.",
+        "Invalid timeout budgets hold the release and retain current config."
+      ],
+      "changed": {
+        "question": "Request volume is below the required sample, and no errors have appeared. Should the canary automatically promote?",
+        "answer": "No. The fixture policy requires sufficient representative evidence. Wait, use an appropriate safe synthetic or choose a documented alternative; lack of observations is not proof of safety."
+      },
+      "followups": [
+        "What distinguishes readiness from liveness?",
+        "Which work and external effects survive rollback?"
+      ],
+      "mistakes": [
+        {
+          "title": "Use the previous image and everything is restored",
+          "text": "Configuration, incompatible data and external effects can remain."
+        }
+      ]
+    },
+    "verification": {
+      "file": "service-work.test.mjs",
+      "name": "release-incident",
+      "command": "node --test --test-name-pattern=release-incident service-work.test.mjs"
+    }
+  }
+]

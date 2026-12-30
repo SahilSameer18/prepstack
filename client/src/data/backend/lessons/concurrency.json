@@ -11,6 +11,10 @@
     {
       "to": "/backend/lessons/service-structure",
       "label": "Business invariants"
+    },
+    {
+      "to": "/notes/os/os-threads",
+      "label": "Processes and threads"
     }
   ],
   "sources": [
@@ -41,6 +45,27 @@
       "kind": "Language memory model",
       "url": "https://go.dev/ref/mem",
       "scope": "Earlier actual primary reading in batch 5: synchronization and ownership. Fresh reopen not performed here; lock examples remain conceptual."
+    },
+    {
+      "id": "goruntime",
+      "title": "Go runtime developer guide",
+      "url": "https://go.dev/src/runtime/HACKING",
+      "scope": "Batch 5 G/M/P scheduling and runtime-managed execution; mutable implementation source.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "goprocs",
+      "title": "Go GOMAXPROCS",
+      "url": "https://pkg.go.dev/runtime#GOMAXPROCS",
+      "scope": "Batch 5 simultaneous Go CPU execution limit.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "virtual",
+      "title": "Oracle Java 21 virtual threads",
+      "url": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+      "scope": "Batch 5 versioned carrier-thread and waiting-workload explanation.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
     }
   ],
   "sections": [
@@ -48,8 +73,12 @@
       "id": "waiting-running",
       "title": "Many tasks in progress need not run together",
       "paragraphs": [
-        "Concurrency means dealing with overlapping operations in progress. Parallelism means work executes at the same time on available execution resources. An operation waiting for a network reply is still in progress and may retain memory, a socket or a database connection. Ready means eligible to run; it does not mean currently executing. These distinctions help locate a bottleneck rather than blaming the programming language.",
-        "A workload is I/O-bound when waiting for input/output mainly limits progress under the measured conditions; CPU-bound means computation mainly limits it. One database request includes local parsing, a wait and remote database work. Large JSON parsing is CPU work too. Neither category is a permanent property of an endpoint, and illustrative wait percentages are not measurements of every server's wasted capacity."
+        "Concurrency means dealing with overlapping operations in progress. Parallelism means work executes at the same time on available execution resources.",
+        "An operation waiting for a network reply is still in progress and may retain memory, a socket or a database connection. Ready means eligible to run; it does not mean currently executing.",
+        "These distinctions help locate a bottleneck rather than blaming the programming language.",
+        "A workload is I/O-bound when waiting for input/output mainly limits progress under the measured conditions; CPU-bound means computation mainly limits it.",
+        "One database request includes local parsing, a wait and remote database work.",
+        "Large JSON parsing is CPU work too. Neither category is a permanent property of an endpoint, and illustrative wait percentages are not measurements of every server's wasted capacity."
       ],
       "sourceIds": [
         "loop",
@@ -60,8 +89,12 @@
       "id": "state-machine",
       "title": "Walk two requests through one execution lane",
       "paragraphs": [
-        "Assume request A computes its accepted query, sends an asynchronous storage read and waits. The execution lane can handle B while A waits. When A's result arrives, A becomes ready; it resumes when scheduled and builds its response. Suspension preserves the state needed to continue, such as local variables and the next step. It does not finish the request or release every held resource.",
-        "A state-machine drawing is a useful model for async/await, not a claim that every compiler emits identical code. An async function containing a long synchronous loop can still block its execution lane. In Node, the event loop executes JavaScript callbacks and a worker pool supports selected operations. Worker threads are another API useful for CPU-intensive JavaScript; ordinary asynchronous I/O does not automatically benefit from putting each request in a new worker."
+        "Assume request A computes its accepted query, sends an asynchronous storage read and waits. The execution lane can handle B while A waits.",
+        "When A's result arrives, A becomes ready; it resumes when scheduled and builds its response.",
+        "Suspension preserves the state needed to continue, such as local variables and the next step. It does not finish the request or release every held resource.",
+        "A state-machine drawing is a useful model for async/await, not a claim that every compiler emits identical code. An async function containing a long synchronous loop can still block its execution lane.",
+        "In Node, the event loop executes JavaScript callbacks and a worker pool supports selected operations.",
+        "Worker threads are another API useful for CPU-intensive JavaScript; ordinary asynchronous I/O does not automatically benefit from putting each request in a new worker."
       ],
       "diagram": {
         "title": "Waiting is an opportunity, not completion",
@@ -104,8 +137,13 @@
       "id": "stale-check-race",
       "title": "One execution lane can still have a race",
       "paragraphs": [
-        "Assume one local reservation slot is free. A reads free and waits before saving. B reads the same free state and also waits. A resumes and confirms the slot; B resumes and confirms it too. Two requests received confirmation for one slot. The issue is a stale check across suspension, even without simultaneous instructions. Call this a logical race; do not confuse every such failure with a language-level data race.",
-        "Protect the entire check-and-change invariant at its authoritative boundary. An in-process mutex, a lock permitting one owner at a time, can work for genuinely process-local state only when every access follows it. A single state-owning task receiving messages can also work if no alternate shared mutation escapes. Multiple app processes require coordination at shared authoritative state, such as an appropriate atomic database operation. A lock around only the final assignment does not repair an earlier stale check."
+        "Assume one local reservation slot is free. A reads free and waits before saving. B reads the same free state and also waits. A resumes and confirms the slot; B resumes and confirms it too.",
+        "Two requests received confirmation for one slot.",
+        "The issue is a stale check across suspension, even without simultaneous instructions. Call this a logical race; do not confuse every such failure with a language-level data race.",
+        "Protect the entire check-and-change invariant at its authoritative boundary. An in-process mutex, a lock permitting one owner at a time, can work for genuinely process-local state only when every access follows it.",
+        "A single state-owning task receiving messages can also work if no alternate shared mutation escapes.",
+        "Multiple app processes require coordination at shared authoritative state, such as an appropriate atomic database operation.",
+        "A lock around only the final assignment does not repair an earlier stale check."
       ],
       "prediction": {
         "question": "Two handlers never execute JavaScript simultaneously. Can both still reserve the same last slot?",
@@ -131,14 +169,34 @@
       "id": "bounded-work",
       "title": "Bound tasks, queues and cleanup",
       "paragraphs": [
-        "Starting every independent call at once can exhaust memory, sockets, provider limits or the database pool. Use an explicit active-work limit and bounded waiting policy. Cheap suspended tasks still retain state. When one branch of a fan-out fails, decide which siblings should stop, how to await their cleanup and whether any completed effects remain. Cancellation is cooperative and requires observed signals.",
-        "More threads or workers can add coordination and memory costs instead of useful speed. Partition long work into bounded turns when appropriate, or offload suitable CPU work to a bounded pool; measure the chosen runtime. Avoid locks held across slow external calls without a justified design. Consistent lock ordering helps avoid deadlock, where each owner waits on another; repeated retries can also fail to make progress. Check throughput, latency distribution, errors and resource use rather than naming one approach universally fastest."
+        "Starting every independent call at once can exhaust memory, sockets, provider limits or the database pool. Use an explicit active-work limit and bounded waiting policy. Cheap suspended tasks still retain state.",
+        "When one branch of a fan-out fails, decide which siblings should stop, how to await their cleanup and whether any completed effects remain. Cancellation is cooperative and requires observed signals.",
+        "More threads or workers can add coordination and memory costs instead of useful speed. Partition long work into bounded turns when appropriate, or offload suitable CPU work to a bounded pool; measure the chosen runtime.",
+        "Avoid locks held across slow external calls without a justified design. Consistent lock ordering helps avoid deadlock, where each owner waits on another; repeated retries can also fail to make progress.",
+        "Check throughput, latency distribution, errors and resource use rather than naming one approach universally fastest."
       ],
       "sourceIds": [
         "loop",
         "workers",
         "context",
         "memory"
+      ]
+    },
+    {
+      "id": "runtime-scheduling",
+      "title": "Cheap waiting still needs a scheduling model",
+      "paragraphs": [
+        "A native operating-system thread has its own execution state and stack while sharing its process memory. A blocked thread must become runnable and be scheduled before it resumes.",
+        "Switching and creating threads have costs, and reserved stack address space is not the same as physical memory actually used. More threads do not guarantee faster computation.",
+        "Go goroutines and Java virtual threads are runtime-managed units, with different implementation contracts. Go distinguishes a goroutine, an operating-system thread and resources needed to execute Go code.",
+        "GOMAXPROCS limits simultaneous Go execution rather than every operating-system thread the process can create.",
+        "Java 21 virtual threads run on carrier threads and are useful for many waiting tasks; they do not make CPU work free.",
+        "Keep the version named, bound concurrent downstream work and avoid treating language-specific scheduling details as universal async/await behavior."
+      ],
+      "sourceIds": [
+        "goruntime",
+        "goprocs",
+        "virtual"
       ]
     }
   ],
@@ -176,5 +234,5 @@
     "Cleanup after sibling failure and cancellation",
     "Cross-process invariant enforcement"
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

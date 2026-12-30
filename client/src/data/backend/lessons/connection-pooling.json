@@ -3,7 +3,7 @@
   "title": "Borrow database connections safely",
   "deck": "A connection pool reuses a scarce resource. Its queue also needs a budget.",
   "goal": "Explain connection reuse, calculate a fleet budget and release a borrowed connection on every exit path.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "prerequisites": [
     {
       "to": "/backend/lessons/concurrency",
@@ -31,8 +31,10 @@
       "id": "borrow",
       "title": "Reuse a connection, then give it back",
       "paragraphs": [
-        "An order request needs to ask the database a question. Opening a connection involves a transport connection, authentication and session setup. A pool keeps a bounded set of connections so later requests can reuse them. Borrowing means one caller temporarily owns a connection. Returning it makes it available to another caller; it does not normally disconnect it.",
-        "A pool is not extra database capacity. Ten connections can wait on the same locked row. One connection can also be occupied by an application that is doing no database work. Keep the borrowed interval short: prepare validated input first, borrow, execute the required statements, clean up the transaction and release. Do not hold the connection while waiting for an unrelated HTTP call."
+        "An order request needs to ask the database a question. Opening a connection involves a transport connection, authentication and session setup. A pool keeps a bounded set of connections so later requests can reuse them.",
+        "Borrowing means one caller temporarily owns a connection. Returning it makes it available to another caller; it does not normally disconnect it.",
+        "A pool is not extra database capacity. Ten connections can wait on the same locked row. One connection can also be occupied by an application that is doing no database work.",
+        "Keep the borrowed interval short: prepare validated input first, borrow, execute the required statements, clean up the transaction and release. Do not hold the connection while waiting for an unrelated HTTP call."
       ],
       "sourceIds": [
         "pool",
@@ -43,8 +45,12 @@
       "id": "budget",
       "title": "Count every process, including a rollout",
       "paragraphs": [
-        "Original worked example, assumptions: the application may use 80 database connections after operational reserves. Four instances each allow 15 borrowed connections, giving 4 × 15 = 60. During a rollout there may be eight instances, giving 8 × 15 = 120. The normal deployment fits; the overlapping deployment does not. Workers, scheduled jobs and other services also belong in the same budget.",
-        "PostgreSQL's connection cap is a server setting, with separate reserved-slot rules. Increasing it also increases some allocated resources. Exhaustion can reject new connections; it is not a guarantee that the server crashes. Reduce per-instance ceilings, limit rollout overlap or explicitly allocate a shared budget before adding replicas. A convenient default is not evidence of a safe production size."
+        "Original worked example, assumptions: the application may use 80 database connections after operational reserves. Four instances each allow 15 borrowed connections, giving 4 × 15 = 60.",
+        "During a rollout there may be eight instances, giving 8 × 15 = 120.",
+        "The normal deployment fits; the overlapping deployment does not. Workers, scheduled jobs and other services also belong in the same budget.",
+        "PostgreSQL's connection cap is a server setting, with separate reserved-slot rules. Increasing it also increases some allocated resources.",
+        "Exhaustion can reject new connections; it is not a guarantee that the server crashes.",
+        "Reduce per-instance ceilings, limit rollout overlap or explicitly allocate a shared budget before adding replicas. A convenient default is not evidence of a safe production size."
       ],
       "table": {
         "headers": [
@@ -79,8 +85,11 @@
       "id": "wait",
       "title": "Separate pool wait from query work",
       "paragraphs": [
-        "When every connection is borrowed, another request waits for one. Waiting consumes time even though no SQL has started. Record acquisition wait separately from query duration and total request time. A fast query can still produce a slow endpoint when the pool is saturated. An unbounded wait queue can turn a short burst into many expired requests and growing memory use.",
-        "Give acquisition a finite deadline inside the request's remaining budget. Remove cancelled waiters. If a caller times out just as a connection becomes available, ownership must still be resolved and the connection returned. Repeating checkout immediately can increase contention. Refuse excess work with a clear retry policy rather than silently creating unlimited extra connections."
+        "When every connection is borrowed, another request waits for one. Waiting consumes time even though no SQL has started. Record acquisition wait separately from query duration and total request time.",
+        "A fast query can still produce a slow endpoint when the pool is saturated. An unbounded wait queue can turn a short burst into many expired requests and growing memory use.",
+        "Give acquisition a finite deadline inside the request's remaining budget. Remove cancelled waiters.",
+        "If a caller times out just as a connection becomes available, ownership must still be resolved and the connection returned.",
+        "Repeating checkout immediately can increase contention. Refuse excess work with a clear retry policy rather than silently creating unlimited extra connections."
       ],
       "diagram": {
         "title": "One slot changes ownership",
@@ -127,9 +136,16 @@
       "id": "scope",
       "title": "Keep transaction and session ownership clear",
       "paragraphs": [
-        "A transaction belongs to a database session. Its begin, statements and commit or rollback must use the same checked-out connection. A helper that chooses any free connection for each independent query cannot safely express that transaction. Prefer the driver's single-query helper when only one independent query is needed; use explicit ownership when a transaction requires it.",
-        "An application-local pool and an external pooler solve related problems at different boundaries. A pooler may share server connections across many application connections, but its session, transaction or statement reuse mode changes which session features are safe. Verify the chosen pooler's own compatibility table before depending on session state. It still needs finite queues, a server-connection budget and an availability plan; it does not remove database limits.",
-        "During shutdown stop admitting new work, allow a bounded drain, and close the pool after borrowers return. Record leaked borrowers and forced cancellations. In node-postgres, ending the pool waits for checked-out clients and rejects later checkout. Those exact details are driver behavior, so name the driver instead of treating every pool as identical."
+        "A transaction belongs to a database session. Its begin, statements and commit or rollback must use the same checked-out connection.",
+        "A helper that chooses any free connection for each independent query cannot safely express that transaction.",
+        "Prefer the driver's single-query helper when only one independent query is needed; use explicit ownership when a transaction requires it.",
+        "An application-local pool and an external pooler solve related problems at different boundaries.",
+        "A pooler may share server connections across many application connections, but its session, transaction or statement reuse mode changes which session features are safe.",
+        "Verify the chosen pooler's own compatibility table before depending on session state.",
+        "It still needs finite queues, a server-connection budget and an availability plan; it does not remove database limits.",
+        "During shutdown stop admitting new work, allow a bounded drain, and close the pool after borrowers return. Record leaked borrowers and forced cancellations.",
+        "In node-postgres, ending the pool waits for checked-out clients and rejects later checkout.",
+        "Those exact details are driver behavior, so name the driver instead of treating every pool as identical."
       ],
       "sourceIds": [
         "pool",

@@ -36,10 +36,12 @@ if (register.sqlCompletion) {
   assert.deepEqual(JSON.parse(read('server/src/shared/content/sqlTeaching.json')), sql.buildSqlKnowledge());
   const { buildChunks, sha256 } = require('../../../server/src/modules/knowledge/chunker');
   const baselineSql = JSON.parse(read('docs/research/data/sql-phase5354-knowledge-baseline.json'));
-  const legacy = buildChunks({ includeSql: false });
+  const legacy = buildChunks({ includeSql: false, includeBackend: false });
   assert.equal(legacy.length, baselineSql.chunks);
   assert.equal(sha256(JSON.stringify(legacy.map(chunk => [chunk.chunkId, chunk.contentHash]))), baselineSql.contentDigest);
-  assert.equal(buildChunks().length, batch.knowledge.localTotal);
+  // This is SQL's historical checkpoint. Later additive teaching is checked
+  // separately instead of rewriting the earlier preservation baseline.
+  assert.equal(buildChunks({ includeBackend: false }).length, batch.knowledge.localTotal);
   assert.equal(batch.progressMigration, false);
 }
 if (register.lldDesignImplementation) {

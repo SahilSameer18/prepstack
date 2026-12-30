@@ -3,7 +3,12 @@
   "title": "Follow one request to its outcome",
   "deck": "A route match is the start of the application decision, not proof that the request succeeded.",
   "goal": "Locate parsing, policy, business work and response boundaries in a complete HTTP request.",
-  "prerequisites": [],
+  "prerequisites": [
+    {
+      "to": "/notes/cn/cn-http-https-tls",
+      "label": "HTTP and transport foundations"
+    }
+  ],
   "sources": [
     {
       "id": "routing",
@@ -32,6 +37,13 @@
       "kind": "Official documentation",
       "url": "https://nodejs.org/docs/latest-v24.x/api/http.html",
       "scope": "Fresh cached reading: request receipt timeout, response completion and connection lifecycle; runtime-specific."
+    },
+    {
+      "id": "audit-uri",
+      "title": "RFC 3986 — URI syntax",
+      "url": "https://www.rfc-editor.org/rfc/rfc3986.html#section-2.4",
+      "kind": "Standard",
+      "scope": "Fresh primary read during final audit: §2.4 component decoding and explicit prohibition on encoding/decoding a string twice; component structure from earlier source review."
     }
   ],
   "sections": [
@@ -39,8 +51,12 @@
       "id": "request-inputs",
       "title": "Name the boundaries first",
       "paragraphs": [
-        "Assume a signed-in caller wants to create an order. The client sends POST /orders?preview=false with Content-Type application/json and a JSON body. The method states the requested operation. The path identifies the target; the query supplies additional input. Headers carry metadata. None of these fields becomes trusted merely because the request reached the server.",
-        "DNS lookup, connection establishment and HTTPS transport can fail before an application receives any HTTP request. A browser may also make separate requests for HTML, scripts and images. Once this request reaches the application, a router selects handlers using its own matching rules. Express combines method and route path, excluding the query string from path matching. A fixed route pattern can still return changing data."
+        "Assume a signed-in caller wants to create an order. The client sends POST /orders?preview=false with Content-Type application/json and a JSON body. The method states the requested operation.",
+        "The path identifies the target; the query supplies additional input.",
+        "Headers carry metadata. None of these fields becomes trusted merely because the request reached the server.",
+        "DNS lookup, connection establishment and HTTPS transport can fail before an application receives any HTTP request. A browser may also make separate requests for HTML, scripts and images.",
+        "Once this request reaches the application, a router selects handlers using its own matching rules. Express combines method and route path, excluding the query string from path matching.",
+        "A fixed route pattern can still return changing data."
       ],
       "sourceIds": [
         "routing",
@@ -51,8 +67,11 @@
       "id": "order-walkthrough",
       "title": "Trace the successful order",
       "paragraphs": [
-        "Our chosen pipeline establishes safe correlation metadata, checks supported content type and size, parses JSON, validates accepted fields, establishes the verified actor, and calls the order use case. The exact order can vary where the selected authentication mechanism needs particular input. The invariant is that unbounded parsing and protected business work cannot happen before their required safeguards.",
-        "The use case verifies that the caller may order for the requested account and applies business rules. Data access performs the intended storage operation. After confirmed creation, the HTTP boundary returns 201 with the public order representation and its location. The response serializer chooses fields explicitly. A socket write finishing is transport evidence; it does not prove the client read or displayed the order."
+        "Our chosen pipeline establishes safe correlation metadata, checks supported content type and size, parses JSON, validates accepted fields, establishes the verified actor, and calls the order use case.",
+        "The exact order can vary where the selected authentication mechanism needs particular input. The invariant is that unbounded parsing and protected business work cannot happen before their required safeguards.",
+        "The use case verifies that the caller may order for the requested account and applies business rules. Data access performs the intended storage operation.",
+        "After confirmed creation, the HTTP boundary returns 201 with the public order representation and its location. The response serializer chooses fields explicitly.",
+        "A socket write finishing is transport evidence; it does not prove the client read or displayed the order."
       ],
       "diagram": {
         "title": "An order from bytes to result",
@@ -101,8 +120,11 @@
       "id": "early-exits",
       "title": "Failures leave through different doors",
       "paragraphs": [
-        "Malformed JSON never becomes a business command. Oversized input and unsupported media types should fail before the service does useful work. A missing resource path differs from a known target with an unsupported method: HTTP defines 404 and 405 separately, and 405 includes Allow. A framework may require explicit application handling to provide the intended distinction; do not infer it from a fallback route.",
-        "The specific failure to avoid is registering a broad parameter route before a literal route so /orders/recent is treated as an order ID. Declare precedence deliberately and verify it on the chosen framework. Nested paths also do not prove relationships: /accounts/A/orders/B must check that the order belongs to the permitted account. A valid route and opaque ID provide no authorization."
+        "Malformed JSON never becomes a business command. Oversized input and unsupported media types should fail before the service does useful work.",
+        "A missing resource path differs from a known target with an unsupported method: HTTP defines 404 and 405 separately, and 405 includes Allow.",
+        "A framework may require explicit application handling to provide the intended distinction; do not infer it from a fallback route.",
+        "The specific failure to avoid is registering a broad parameter route before a literal route so /orders/recent is treated as an order ID. Declare precedence deliberately and verify it on the chosen framework.",
+        "Nested paths also do not prove relationships: /accounts/A/orders/B must check that the order belongs to the permitted account. A valid route and opaque ID provide no authorization."
       ],
       "sourceIds": [
         "routing",
@@ -113,8 +135,11 @@
       "id": "lifetime-and-evidence",
       "title": "End each path once",
       "paragraphs": [
-        "In Express, middleware must either finish the response or pass control onward. Doing neither leaves a request waiting; doing both can run work after a response or attempt another send. Error paths also have ownership. Once response headers or a stream have started, sending a replacement JSON error may be impossible. Handle failures before and after that boundary differently.",
-        "Request-receipt timeouts, business deadlines and idle connection timeouts cover different periods. Name the period being limited. Cancellation must be passed to operations that observe it; losing the client does not undo a committed order. Preserve a way to identify the operation when a response is lost, then follow the idempotency lesson rather than blindly creating another order."
+        "In Express, middleware must either finish the response or pass control onward. Doing neither leaves a request waiting; doing both can run work after a response or attempt another send. Error paths also have ownership.",
+        "Once response headers or a stream have started, sending a replacement JSON error may be impossible. Handle failures before and after that boundary differently.",
+        "Request-receipt timeouts, business deadlines and idle connection timeouts cover different periods. Name the period being limited.",
+        "Cancellation must be passed to operations that observe it; losing the client does not undo a committed order.",
+        "Preserve a way to identify the operation when a response is lost, then follow the idempotency lesson rather than blindly creating another order."
       ],
       "prediction": {
         "question": "The database confirms the order, then the connection drops. Is the order known to have failed?",
@@ -134,6 +159,26 @@
       "sourceIds": [
         "middleware",
         "runtime",
+        "http"
+      ]
+    },
+    {
+      "id": "route-decoding",
+      "title": "Agree on route parsing at every hop",
+      "paragraphs": [
+        "A URL has separate components. The scheme and authority identify how and where to connect; the path and optional query identify the request target inputs.",
+        "A route pattern is application/framework configuration, not the complete URL.",
+        "A parameter marker such as :id belongs to a particular router. A fixed /orders path can return different data on every call.",
+        "Percent encoding represents bytes inside a URI. Separate components before applying their appropriate decoding rules.",
+        "Do not repeatedly decode the same value: text containing an encoded percent sign can acquire a second meaning after another decode.",
+        "A proxy and application disagreeing on encoded separators, trailing slashes or normalization can choose different targets. Define one supported interpretation and reject invalid encodings through the selected libraries.",
+        "Query fields can repeat. Decide whether each field permits a list or exactly one value; do not let one layer authorize the first value while another layer uses the last.",
+        "Verify literal/parameter precedence, encoded input, repeated keys, nested-resource ownership, unknown routes and known routes with unsupported methods on the pinned router.",
+        "These checks establish a chosen contract, not a universal matching algorithm."
+      ],
+      "sourceIds": [
+        "audit-uri",
+        "routing",
         "http"
       ]
     }
@@ -171,5 +216,5 @@
     "Single terminal response and no downstream work after denial",
     "Cancelled request versus already-committed state"
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

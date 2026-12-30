@@ -1,0 +1,20 @@
+{
+  "scope": "Actual nine-file archive, intentionally failing starter and passing reference. Controlled adapters/transaction double; not cloud or database evidence.",
+  "archive": "client/public/backend/downloads/service-work.zip",
+  "sha256": "1307cfd36805b34591c1673f6c632b6cff0e3c3dabaca01233e7e9fd56bd110c",
+  "files": 9,
+  "starterExpectedFailures": 8,
+  "referencePassed": 8,
+  "referenceOutput": "\u2714 request-boundary: accept only permitted fields and bind trusted tenant (6.1923ms)\n\u2714 contract-change: support an old reader during the new release (0.9772ms)\n\u2714 lost-reply: recover a known provider identity without creating another charge (1.5491ms)\n\u2714 stale-read: invalidation racing an old database read cannot refill current cache (1.8197ms)\n\u2714 worker-replay: receipt and credit share a rollback boundary (1.5805ms)\n\u2714 upload-recovery: HTTP success alone cannot publish bytes or authorize cleanup (1.03ms)\n\u2714 connection-gap: reauthorize before replay and require snapshot outside retention (0.9452ms)\n\u2714 release-incident: reject partial configuration and avoid incompatible rollback (1.3395ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 344.3285\n",
+  "fileHashes": {
+    "README.md": "c6c0678d4132d28dfbdaff9e97a52da5161bf9f5b140f85a982b19d15091bdd4",
+    "service-work.mjs": "b47947e780a09a07bfd513a8a827ac08830609d38846777644ca2bfb92700d5d",
+    "reference/service-work.mjs": "91cd5c40f29ae69a4d2e4f4b7b61ad7548f3a975b3fe76ad370a56e6b68c06fd",
+    "service-work.test.mjs": "bc87d95ab2b3bf4b160b96f588402487e7e9b86824c858aaa8b2664ab24a7289",
+    "service-decisions.mjs": "d739ecb982e8a4a0fc8fbf3f567e238e9a47000deab45b473087737ec67b911f",
+    "operations-reference.mjs": "a4cd36e88b516e522b410dce8a9517a999618430df01a654335ff1d3b7896cbc",
+    "idempotency-reference.mjs": "4c3f4033eb45c03a9c79baa42990c6f58bb7526c4d4a15576229bbe26a720e52",
+    "operations.sql": "5c23328b41d4b67db38c074536d509fd9011b99a7a2160e0959bb9f3dcb56cc7",
+    "case-files.json": "8cca9145e2a96376e42825e1f03a367ad8773d7fbba7f7b499efcc92e0467829"
+  }
+}

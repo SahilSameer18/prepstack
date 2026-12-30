@@ -44,8 +44,12 @@
       "id": "scoped-values",
       "title": "A context belongs to one operation",
       "paragraphs": [
-        "A request context carries small facts needed while one request is being handled: a correlation ID, verified actor reference, selected tenant, deadline and cancellation signal. Correlation means linking related evidence; it is not proof of identity. A client-supplied request ID needs length and character limits, or replacement with a server-generated value. Do not accept a user ID header as the verified actor.",
-        "Keep business inputs such as order items explicit. Hiding every optional setting in a context makes dependencies hard to discover and tests easy to misconfigure. Also distinguish per-request facts from process configuration, shared caches and durable records. A request-scoped permission result can become stale; it does not remove the protected operation's actual policy checks."
+        "A request context carries small facts needed while one request is being handled: a correlation ID, verified actor reference, selected tenant, deadline and cancellation signal.",
+        "Correlation means linking related evidence; it is not proof of identity.",
+        "A client-supplied request ID needs length and character limits, or replacement with a server-generated value. Do not accept a user ID header as the verified actor.",
+        "Keep business inputs such as order items explicit. Hiding every optional setting in a context makes dependencies hard to discover and tests easy to misconfigure.",
+        "Also distinguish per-request facts from process configuration, shared caches and durable records.",
+        "A request-scoped permission result can become stale; it does not remove the protected operation's actual policy checks."
       ],
       "sourceIds": [
         "context",
@@ -56,8 +60,12 @@
       "id": "overlap-trace",
       "title": "Watch two requests overlap",
       "paragraphs": [
-        "Assume request A belongs to actor Ada and request B belongs to actor Bo. A begins reading an order and waits for storage. B then enters and changes a process-global currentActor to Bo. When A resumes, its logger or policy code reads Bo. No simultaneous CPU execution was required; waiting created the overlap. The failure is shared mutable identity state.",
-        "Give A and B separate context stores. Pass context explicitly to functions that need it, as Go encourages, or use a runtime-supported asynchronous scope such as Node's AsyncLocalStorage.run. These are different implementation contracts. In Node, asynchronous operations created inside run can see its store; that does not mean the value automatically crosses a worker, process or network boundary."
+        "Assume request A belongs to actor Ada and request B belongs to actor Bo. A begins reading an order and waits for storage. B then enters and changes a process-global currentActor to Bo.",
+        "When A resumes, its logger or policy code reads Bo.",
+        "No simultaneous CPU execution was required; waiting created the overlap. The failure is shared mutable identity state.",
+        "Give A and B separate context stores. Pass context explicitly to functions that need it, as Go encourages, or use a runtime-supported asynchronous scope such as Node's AsyncLocalStorage.run.",
+        "These are different implementation contracts.",
+        "In Node, asynchronous operations created inside run can see its store; that does not mean the value automatically crosses a worker, process or network boundary."
       ],
       "diagram": {
         "title": "Isolation across a wait",
@@ -99,8 +107,12 @@
       "id": "deadline-cancellation",
       "title": "Cancellation is a request to stop",
       "paragraphs": [
-        "A deadline is the latest useful completion time. A timeout is a duration used to derive one. A child call must fit within the remaining parent budget and its own limit; assigning a longer child timeout cannot create extra parent time. Pass cancellation to context-aware downstream operations, and release timers or cancellation resources when finished.",
-        "Metadata propagation and stopping are separate mechanisms. Async-local storage does not interrupt CPU loops or cancel queries. Even a cancellation-aware operation can race with completion. If an order committed just before cancellation arrived, the order exists. Stop unnecessary work where safe, release connections in cleanup, and report the known state honestly. Work that must survive the request needs separate ownership and durable intent, covered later with jobs."
+        "A deadline is the latest useful completion time. A timeout is a duration used to derive one.",
+        "A child call must fit within the remaining parent budget and its own limit; assigning a longer child timeout cannot create extra parent time.",
+        "Pass cancellation to context-aware downstream operations, and release timers or cancellation resources when finished.",
+        "Metadata propagation and stopping are separate mechanisms. Async-local storage does not interrupt CPU loops or cancel queries. Even a cancellation-aware operation can race with completion.",
+        "If an order committed just before cancellation arrived, the order exists. Stop unnecessary work where safe, release connections in cleanup, and report the known state honestly.",
+        "Work that must survive the request needs separate ownership and durable intent, covered later with jobs."
       ],
       "prediction": {
         "question": "A request is cancelled after its order write committed. Does clearing its context remove that order?",
@@ -126,8 +138,12 @@
       "id": "middleware-boundaries",
       "title": "Order shared behavior deliberately",
       "paragraphs": [
-        "Middleware is code around or between handlers. It can establish context, parse bounded input, enforce a gate, compress output or map errors. In Express, a branch ends the response or calls the appropriate continuation. Other frameworks use wrappers that run both before and after an inner handler. There is no universal rule that every error boundary is last or every pipeline moves only forward.",
-        "Place safe request observation early enough to see early failures, while excluding secrets and bodies from casual logging. Run a parser before code that needs its parsed value. Ensure denials still receive intended browser response-sharing headers when policy permits. CORS decides whether browser code may share a response, and preflight can prevent a later request; it is not permission to act on an order. Finally, test context loss around callback libraries and manually created asynchronous boundaries rather than assuming every integration preserves scope."
+        "Middleware is code around or between handlers. It can establish context, parse bounded input, enforce a gate, compress output or map errors. In Express, a branch ends the response or calls the appropriate continuation.",
+        "Other frameworks use wrappers that run both before and after an inner handler. There is no universal rule that every error boundary is last or every pipeline moves only forward.",
+        "Place safe request observation early enough to see early failures, while excluding secrets and bodies from casual logging. Run a parser before code that needs its parsed value.",
+        "Ensure denials still receive intended browser response-sharing headers when policy permits.",
+        "CORS decides whether browser code may share a response, and preflight can prevent a later request; it is not permission to act on an order.",
+        "Finally, test context loss around callback libraries and manually created asynchronous boundaries rather than assuming every integration preserves scope."
       ],
       "sourceIds": [
         "middleware",
@@ -169,5 +185,5 @@
     "Fake-clock parent/child deadline bounds",
     "Cancellation and cleanup with selected downstream adapters"
   ],
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

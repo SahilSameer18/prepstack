@@ -3,285 +3,320 @@
   "topics": [
     {
       "id": "backend.request-lifecycle",
-      "version": "1.0.0",
-      "sections": 4,
+      "version": "1.1.0",
+      "sections": 5,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 608,
+      "approximateSectionWords": 775,
       "sourceIds": [
         "routing",
         "middleware",
         "http",
-        "runtime"
+        "runtime",
+        "audit-uri"
       ],
-      "sha256": "d72c12fac38d513380d5220e250092fa22a76a0f12f32e5907928d891fa37c5a"
+      "sha256": "be336941ba37f44536bbeacfa3c61ff286974b6c3fcc59649079609a7659a209"
     },
     {
       "id": "backend.serialization",
-      "version": "1.0.0",
-      "sections": 4,
+      "version": "1.1.0",
+      "sections": 5,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 626,
+      "approximateSectionWords": 785,
       "sourceIds": [
         "json",
         "schema",
         "time",
-        "protobuf"
+        "protobuf",
+        "audit-ecmascript",
+        "audit-json-runtime"
       ],
-      "sha256": "ed6378df10d1b92a0c1a58959a625a1b773b097c6d64c31e10119cec181d00dc"
+      "sha256": "569e759244a154f801d52511432101972c64e3de8c686bb2dab01dd89b4cc445"
     },
     {
       "id": "backend.request-context",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 624,
+      "approximateSectionWords": 608,
       "sourceIds": [
         "context",
         "async",
         "middleware",
         "fetch"
       ],
-      "sha256": "6bcf4589dee5851b11f4d41b5b863c02623618ca5bcd4e47a6c491f7cbe1c6eb"
+      "sha256": "11c3253bc8438d1efeda3cf0cb709012b28882b47a6e05a3cad4ae7dd2ce1e46"
     },
     {
       "id": "backend.service-structure",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 609,
+      "approximateSectionWords": 594,
       "sourceIds": [
         "middleware",
         "context",
         "http",
         "transaction"
       ],
-      "sha256": "623856ee6d7d8b74cbe0ebed7f2a5a344071a946ba50fe150918ad19ce1266cb"
+      "sha256": "80eabb8613df26bea264e312bc749275bfe27c015207a1d2c266a077b795ea0d"
     },
     {
       "id": "backend.concurrency",
-      "version": "1.0.0",
-      "sections": 4,
+      "version": "1.1.0",
+      "sections": 5,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 680,
+      "approximateSectionWords": 800,
       "sourceIds": [
         "loop",
         "workers",
         "context",
-        "memory"
+        "memory",
+        "goruntime",
+        "goprocs",
+        "virtual"
       ],
-      "sha256": "7ad032597dc9b2d7211f7263d05af4ff8af31a78d54244bf35a828c0bfafee48"
+      "sha256": "95a72c91825f774d548d42abe3c2e854a53f6e470611f3dbdfec4c5df253eea0"
     },
     {
       "id": "backend.graceful-shutdown",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 674,
+      "approximateSectionWords": 657,
       "sourceIds": [
         "http",
         "process",
         "context",
         "db"
       ],
-      "sha256": "7b57daa1026ee6a29b25b768a38cfa165943b3386e7130d708fd2e0b30581a79"
+      "sha256": "5d27c479d3025bc578bec46b8c940cdf86052a9aed8337f2f408b2ed8eb493f7"
     },
     {
       "id": "backend.http-contracts",
-      "version": "1.0.0",
-      "sections": 4,
+      "version": "1.1.0",
+      "sections": 8,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 632,
+      "approximateSectionWords": 1418,
       "sourceIds": [
         "http",
         "rest",
         "patch",
-        "fetch"
+        "fetch",
+        "audit-http",
+        "audit-http1",
+        "audit-http2",
+        "audit-http3"
       ],
-      "sha256": "5b7abaee2be3306575cf86236c042cbfa6f8e10980f20063d3318c95c6754a57"
+      "sha256": "fd97fa2d1b154d429ac7263cbf47bb4fe769faee1f36ef1c81679ee6eb2b248b"
     },
     {
       "id": "backend.error-contracts",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 643,
+      "approximateSectionWords": 629,
       "sourceIds": [
         "problem",
         "http",
         "middleware",
         "errors"
       ],
-      "sha256": "f954433106d4e3c2f1fe63726d5c7ef35e5e0ae117aa1087eb8b83447415532f"
+      "sha256": "3839a57751b40d6ad638a31764761fc7fa9900c81c12a36ef92c5d70393f5022"
     },
     {
       "id": "backend.validation",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 633,
+      "approximateSectionWords": 620,
       "sourceIds": [
         "schema",
         "http",
         "input",
         "constraints"
       ],
-      "sha256": "1c6a5f4eaac0ae87c19ebf098f0e95c18e05d2bffee66fbff6b575d561309f46"
+      "sha256": "a85afa4051904b9e909f992680bc727067ae7f96aa9cc1ff1b5a9141debe75f6"
     },
     {
       "id": "backend.pagination",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 640,
+      "approximateSectionWords": 625,
       "sourceIds": [
         "aip",
         "ordering",
         "schema"
       ],
-      "sha256": "cb45fd5051575bd4ed418308b2c3c14859f949e18f0b862ade25c5ae493b94b8"
+      "sha256": "b89652e1c630a40b5a61027b91d841dc0a84ee80b08ae63be3894d5a7d626adb"
     },
     {
       "id": "backend.openapi",
-      "version": "1.0.0",
-      "sections": 4,
+      "version": "1.1.0",
+      "sections": 5,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 668,
+      "approximateSectionWords": 766,
       "sourceIds": [
         "oas",
         "schema",
         "aip",
-        "types"
+        "types",
+        "audit-deprecation"
       ],
-      "sha256": "660247e80e55f92487b1857a9aee5daa21f20ddb9d20f7befe0e7a07ade45027"
+      "sha256": "c05157a9fe82693998ae719d128415a3fdbf1ddfb016c76c6b89069f085436f3"
     },
     {
       "id": "backend.timeouts-and-retries",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 766,
+      "approximateSectionWords": 749,
       "sourceIds": [
         "retries"
       ],
-      "sha256": "513c3441319690893732416b1c1acb6e4d20748475ab949b143d7d019200e180"
+      "sha256": "702d32c4d90c148dfaecb4e1be016cba24957617dd0a9c0c76172d3c19366e77"
     },
     {
       "id": "backend.backpressure",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 766,
+      "approximateSectionWords": 748,
       "sourceIds": [
         "retries",
         "connections",
         "pool"
       ],
-      "sha256": "5fd48f442e7a914d40ee19bca45b2d6bff22b8d845bb49033e33fa09f4776724"
+      "sha256": "c8fc0f17da2bc74427220e16ca1588f18c57946b927685ace08d13fa9fc9dece"
     },
     {
       "id": "backend.connection-pooling",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 672,
+      "approximateSectionWords": 656,
       "sourceIds": [
         "pool",
         "connections"
       ],
-      "sha256": "7b0641b6c70a730866af7165825ba94925d1f09e375f8a85f523909006da3055"
+      "sha256": "f6a932b71c273e1c134328bd1a5fd7dc1c72229b02f9e364f3380be198d74d15"
     },
     {
       "id": "backend.database-reads",
-      "version": "1.0.0",
-      "sections": 4,
+      "version": "1.1.0",
+      "sections": 7,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 723,
+      "approximateSectionWords": 1263,
       "sourceIds": [
         "plans",
         "index",
-        "isolation"
+        "isolation",
+        "constraints-projection",
+        "binding-projection",
+        "joins-projection",
+        "public-properties",
+        "schema-rules",
+        "schema-number",
+        "schema-text",
+        "schema-time",
+        "schema-clock",
+        "schema-errors",
+        "schema-order",
+        "seed-atomic"
       ],
-      "sha256": "cd7a025d9e0b41979eea1f629d51070d67ff90587523b37006e8fd159f3282bb"
+      "sha256": "8ffbbdb068d32a022a2c099a6edc2d037e92098675d058e0173716e9041b8480"
     },
     {
       "id": "backend.transactions",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 745,
+      "approximateSectionWords": 727,
       "sourceIds": [
         "isolation",
         "locks",
         "pool",
         "retries"
       ],
-      "sha256": "ce6f1717c1e6d6f2c1b8ee9bf20f429796a91ecb86ea68f77a9c6a31e61fef3f"
+      "sha256": "4ec1fc2eb7a4c0c3565a73c97b778e186de3b03f85ccfa928407612b6793cb70"
     },
     {
       "id": "backend.schema-migrations",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 707,
+      "approximateSectionWords": 688,
       "sourceIds": [
         "alter",
         "index",
         "locks"
       ],
-      "sha256": "240dd12ec6a1755cf8871be3dd6c3c52c096c60eeb6a14fb5bd1be05c0323562"
+      "sha256": "e20ef8c996c8c3dd2b9ce89f545c5633767151bb4a74d40915581d761bf11fdb"
     },
     {
       "id": "backend.caching",
-      "version": "1.0.0",
-      "sections": 4,
+      "version": "1.1.0",
+      "sections": 7,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 752,
+      "approximateSectionWords": 1310,
       "sourceIds": [
         "expiry",
         "httpcache",
-        "retries"
+        "retries",
+        "audit-http",
+        "audit-cache",
+        "eviction",
+        "cachepaths"
       ],
-      "sha256": "fc349795fa0c0514a4b297fc47e122b740069f21362d85bd0b363b1b2235b352"
+      "sha256": "5669820b639cc272ba725b32feef480216ac76362dc249e31730d6a0b65ffac4"
     },
     {
       "id": "backend.search",
-      "version": "1.0.0",
-      "sections": 4,
+      "version": "1.1.0",
+      "sections": 6,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 811,
+      "approximateSectionWords": 1105,
       "sourceIds": [
         "intro",
         "gin",
-        "plans"
+        "plans",
+        "elastic-text",
+        "elastic-keyword",
+        "elastic-score",
+        "elastic-boost",
+        "elastic-fuzzy",
+        "elastic-query",
+        "elastic-bulk",
+        "elastic-refresh"
       ],
-      "sha256": "718e8e120f386e8125a84e3f6f1a18d9b46beb8c2c8d0d1f81748d592679dbae"
+      "sha256": "bc8888d4b7d68af061e6eba3909492689ea295783dc2f0fd9055c8fa411db268"
     },
     {
       "id": "backend.object-storage",
-      "version": "1.0.0",
-      "sections": 8,
+      "version": "1.1.0",
+      "sections": 9,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 1894,
+      "approximateSectionWords": 1949,
       "sourceIds": [
         "metadata",
         "signed",
@@ -291,30 +326,32 @@
         "complete",
         "get",
         "upload",
-        "httpcache"
+        "httpcache",
+        "postpolicy",
+        "postobject"
       ],
-      "sha256": "f447641f04d203b05c6603d1a4729ea18cd6f6a400e05e7501b1955245326cc6"
+      "sha256": "bb0381690d43c1c287034ba6212790c27dff03dfe7577a26b7ca291e0e091f76"
     },
     {
       "id": "backend.authorization",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 586,
+      "approximateSectionWords": 574,
       "sourceIds": [
         "authorization",
         "database"
       ],
-      "sha256": "d18a2b277e266a0c7d32aaa2959a4d8b443395d5607d215278f534640e7e7101"
+      "sha256": "aa9cd3c6ed8efc8102c558c244159a1c6fd557dbf5116d05af2a6282e8d9014c"
     },
     {
       "id": "backend.sessions-and-tokens",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 6,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 888,
+      "approximateSectionWords": 866,
       "sourceIds": [
         "sessions",
         "oauth",
@@ -325,74 +362,77 @@
         "device-flow",
         "zero-trust"
       ],
-      "sha256": "4b685f279489cabe1a820453b25bd02647d6376f29bb85705b101cca6d3b0c8c"
+      "sha256": "db2b25603a1ad2c7014bdc6cd23e227c38c07033fa727dff039a35da0134be2d"
     },
     {
       "id": "backend.trust-boundaries",
-      "version": "1.0.0",
-      "sections": 4,
+      "version": "1.1.0",
+      "sections": 5,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 616,
+      "approximateSectionWords": 788,
       "sourceIds": [
         "authorization",
         "csrf",
         "ssrf",
         "sql",
         "binding",
-        "xss"
+        "xss",
+        "xss-policy",
+        "csp-policy",
+        "framing-policy"
       ],
-      "sha256": "6ba0b09c65f15ec3d768c7b72b57572dfbf5766746890e066f9811443bf224cc"
+      "sha256": "8286a868ae7b2539934574cbe10a1e84dd953f7cd96c8028b6eb89a27047ec45"
     },
     {
       "id": "backend.durable-background-work",
-      "version": "1.0.0",
-      "sections": 5,
+      "version": "1.0.1",
+      "sections": 6,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 703,
+      "approximateSectionWords": 806,
       "sourceIds": [
         "outbox",
         "acknowledgements",
         "database"
       ],
-      "sha256": "1a2234029d6a1b1bb4b50975c23d9dc4c653f53fac7af845bf6c3d25452f3805"
+      "sha256": "da32403023fd4c930a1ed3fab8c1525c088c407475e94e74c55ea8bbe52ae1cc"
     },
     {
       "id": "backend.task-scheduling",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 581,
+      "approximateSectionWords": 567,
       "sourceIds": [
         "cron",
         "outbox",
         "database"
       ],
-      "sha256": "a8ea5003bbfc681557f0435f1df11c2f61ccb3f886e1d2ab7cbc3cd1932af7c8"
+      "sha256": "395e928112bce177abd1e5e763da6387976f1df3674ff1019bc35c15f4bfe757"
     },
     {
       "id": "backend.message-delivery",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 4,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 554,
+      "approximateSectionWords": 539,
       "sourceIds": [
         "acknowledgements",
         "outbox",
         "deadletters"
       ],
-      "sha256": "43908923800c7259b1575802e1141bbc637f5b4d67ad4ea4223428bda7f31f23"
+      "sha256": "2d788bf9c90a4a52c32297c684b5b644a9b923e3a3f75a9f0b13f62c4eef165d"
     },
     {
       "id": "backend.webhooks",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 5,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 685,
+      "approximateSectionWords": 669,
       "sourceIds": [
         "webhooks",
         "sdk",
@@ -400,91 +440,95 @@
         "ssrf",
         "authorization"
       ],
-      "sha256": "02060243148d7f6eab246b5004829887fd2faea2d0ee72305f1ea6153a17056f"
+      "sha256": "dc63a035674b4c5f605899775392d42f1c93cc967b42828dd35c10752375a08c"
     },
     {
       "id": "backend.real-time-transports",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 5,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 674,
+      "approximateSectionWords": 658,
       "sourceIds": [
         "sse",
         "websocket",
         "node",
         "authorization"
       ],
-      "sha256": "abafa307fbc7d60928e421cb6df394bf368713acb0bf7cee7b0bc3b543f3db17"
+      "sha256": "c86b046d1462a64c85ee18fc84e8b4925e00bd6301a53d647e4d6d915af3f900"
     },
     {
       "id": "backend.connection-recovery",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 5,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 713,
+      "approximateSectionWords": 692,
       "sourceIds": [
         "sse",
         "websocket",
         "acknowledgements",
         "authorization"
       ],
-      "sha256": "aa4e389eef6ef93a0f7adcc705fdb95af91e14891de74408d0b15d8834f50312"
+      "sha256": "7afffcb1c9089098c72ef9020e156d53dce2e249775b3b6bd68ba60f1ada6ede"
     },
     {
       "id": "backend.configuration",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sections": 5,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 654,
+      "approximateSectionWords": 637,
       "sourceIds": [
         "config",
         "release",
         "sessions",
         "secrets"
       ],
-      "sha256": "0574bc6e150e6ded13659dad18cf5a37e9049e3a2cbe8ef16feadbc2a9f88032"
+      "sha256": "d6a0f926ca86096bbea2545c8ec624d286d3576b608899aebb4270e0d1879e69"
     },
     {
       "id": "backend.testing",
-      "version": "1.0.0",
-      "sections": 5,
-      "diagramCount": 1,
-      "predictionCount": 1,
-      "approximateSectionWords": 674,
-      "sourceIds": [
-        "testing",
-        "outbox",
-        "database"
-      ],
-      "sha256": "2e5f3770f184bcbe334ea55bdb922090db898bf1272d3b2df2009ba9e58ea219"
-    },
-    {
-      "id": "backend.observability",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sections": 6,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 837,
+      "approximateSectionWords": 821,
+      "sourceIds": [
+        "testing",
+        "outbox",
+        "database",
+        "googletesting",
+        "sonarcomplexity",
+        "final-test-doubles"
+      ],
+      "sha256": "fe97b6db6a2c5c6760f9645d494c212007589448450804f639e0b5847c71917f"
+    },
+    {
+      "id": "backend.observability",
+      "version": "1.1.0",
+      "sections": 7,
+      "diagramCount": 1,
+      "predictionCount": 1,
+      "approximateSectionWords": 919,
       "sourceIds": [
         "signals",
         "objectives",
         "traces",
         "http-spans",
         "histograms",
-        "labels"
+        "labels",
+        "flame"
       ],
-      "sha256": "dfae0f7d3c5e10def2d8280324a9c189aba75e64a6c08aeb2d536bd64c9724ea"
+      "sha256": "c87d7b3f6615a0523de5a7aded97f8b0c2e1770f4ac2f3970994f4723df82a70"
     },
     {
       "id": "backend.safe-shipping",
-      "version": "1.0.0",
-      "sections": 6,
+      "version": "1.1.0",
+      "sections": 12,
       "diagramCount": 1,
       "predictionCount": 1,
-      "approximateSectionWords": 872,
+      "approximateSectionWords": 1817,
       "sourceIds": [
         "release",
         "containers",
@@ -493,9 +537,37 @@
         "rollout",
         "dora",
         "kernel",
-        "namespaces"
+        "namespaces",
+        "nginx",
+        "partition",
+        "replica",
+        "factors",
+        "portbinding",
+        "admin",
+        "gomodule",
+        "processscale",
+        "cg",
+        "ns",
+        "ocimanifest",
+        "ociconfig",
+        "dockerstorage",
+        "dockerbuild",
+        "kcomponents",
+        "kresources",
+        "ksecrets",
+        "argopolicy",
+        "tfstate",
+        "tfsensitive",
+        "ghworkflow",
+        "oidc",
+        "systemd",
+        "certlife",
+        "postmortem",
+        "edge-tcp",
+        "edge-fs",
+        "lambda-lifecycle"
       ],
-      "sha256": "8afea8fa7cc66e052189033421606a9e9ae412c996bd2b58cf9f4facb2ff5669"
+      "sha256": "34615e47e77a7b53bcace1fc41dd15ad54a0fc65f8c787c0738203f1d3cc5a5a"
     }
   ],
   "protectedReferences": {

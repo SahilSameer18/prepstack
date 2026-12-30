@@ -3,7 +3,7 @@
   "title": "Choose a check that would catch the costly mistake",
   "deck": "A green suite is useful only when its assertions match the risk.",
   "goal": "Choose independent expected outcomes and exercise the real boundaries that matter.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "prerequisites": [
     {
       "to": "/backend/lessons/transactions",
@@ -35,6 +35,27 @@
       "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
       "scope": "Transaction/row lock ownership; local guarantees do not include an external broker or email provider.",
       "kind": "Primary technical reference"
+    },
+    {
+      "id": "googletesting",
+      "title": "Software Engineering at Google: testing",
+      "url": "https://abseil.io/resources/swe-book/html/ch11.html",
+      "scope": "Existing primary provenance: scope/size, test isolation and maintainability.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "sonarcomplexity",
+      "title": "Sonar cognitive complexity explanation",
+      "url": "https://www.sonarsource.com/blog/cognitive-complexity-because-testability-understandability/",
+      "scope": "Batch 6 defined metric rules, nesting and switch interpretation.",
+      "kind": "Primary technical reference retained from Phase 14.0 source review"
+    },
+    {
+      "id": "final-test-doubles",
+      "title": "Martin Fowler — Mocks Aren’t Stubs",
+      "url": "https://martinfowler.com/articles/mocksArentStubs.html",
+      "kind": "Original technical explanation",
+      "scope": "Fresh final-audit read of dummy/fake/stub/spy/mock taxonomy and state-versus-interaction verification; Google ch13 also read for real/double boundaries."
     }
   ],
   "sections": [
@@ -42,8 +63,12 @@
       "id": "risk-and-oracle",
       "title": "Name the failure before writing the test",
       "paragraphs": [
-        "An order flow returns success but never records notification intent. A test that only asserts HTTP 200 misses the important failure. Start with the invariant or promise: order and outbox commit together; another tenant cannot read the order; retries cannot add the same credit twice. The test oracle is the independent rule that decides whether the result is correct.",
-        "Use agreed examples, constraints and before/after state, not a copy of the implementation’s own arithmetic. Check the refusal path and the unchanged state after refusal. A boundary test should fail if the relevant protection is deliberately removed. Avoid writing many tests that only repeat private function calls while leaving the business promise unobserved."
+        "An order flow returns success but never records notification intent. A test that only asserts HTTP 200 misses the important failure.",
+        "Start with the invariant or promise: order and outbox commit together; another tenant cannot read the order; retries cannot add the same credit twice.",
+        "The test oracle is the independent rule that decides whether the result is correct.",
+        "Use agreed examples, constraints and before/after state, not a copy of the implementation’s own arithmetic. Check the refusal path and the unchanged state after refusal.",
+        "A boundary test should fail if the relevant protection is deliberately removed.",
+        "Avoid writing many tests that only repeat private function calls while leaving the business promise unobserved."
       ],
       "sourceIds": [
         "testing",
@@ -54,8 +79,11 @@
       "id": "scope-and-size",
       "title": "Test scope and test size answer different questions",
       "paragraphs": [
-        "Unit, integration and end-to-end describe which components/boundaries a test exercises. Small, medium and large can describe resource and environment requirements under a team’s policy. They are not automatically the same axis. A narrow database integration test can provide stronger evidence for a constraint than a broad UI test with a mocked database.",
-        "Use small deterministic checks for decision logic and real selected components for boundaries such as SQL rollback, unique constraints, HTTP framing or a maintained token verifier. A browser journey checks navigation and user interaction that static rendering cannot. Choose a small set that collectively covers the change’s actual risks; no universal percentage of each kind guarantees quality."
+        "Unit, integration and end-to-end describe which components/boundaries a test exercises. Small, medium and large can describe resource and environment requirements under a team’s policy.",
+        "They are not automatically the same axis.",
+        "A narrow database integration test can provide stronger evidence for a constraint than a broad UI test with a mocked database.",
+        "Use small deterministic checks for decision logic and real selected components for boundaries such as SQL rollback, unique constraints, HTTP framing or a maintained token verifier.",
+        "A browser journey checks navigation and user interaction that static rendering cannot. Choose a small set that collectively covers the change’s actual risks; no universal percentage of each kind guarantees quality."
       ],
       "sourceIds": [
         "testing",
@@ -66,8 +94,10 @@
       "id": "control-time-and-failure",
       "title": "Control inputs without faking the claim",
       "paragraphs": [
-        "Inject clocks, random sources and external adapters so retries, expiry and failure order can be reproduced. Coordinate concurrent steps with barriers or observed locks rather than hoping a sleep makes the race happen. Isolate resources and clean up only the test’s own schema/server. Record runtime/component versions when results depend on them.",
-        "A mock can establish that our receiver passes exact bytes to an SDK and does not acknowledge a failed receipt. It cannot establish the provider SDK’s signature rules or a real broker’s durability. A real library check settles selected functional compatibility, not every deployment property. State these limits next to the result, rather than calling every local check an end-to-end production test."
+        "Inject clocks, random sources and external adapters so retries, expiry and failure order can be reproduced. Coordinate concurrent steps with barriers or observed locks rather than hoping a sleep makes the race happen.",
+        "Isolate resources and clean up only the test’s own schema/server. Record runtime/component versions when results depend on them.",
+        "A mock can establish that our receiver passes exact bytes to an SDK and does not acknowledge a failed receipt. It cannot establish the provider SDK’s signature rules or a real broker’s durability.",
+        "A real library check settles selected functional compatibility, not every deployment property. State these limits next to the result, rather than calling every local check an end-to-end production test."
       ],
       "sourceIds": [
         "testing",
@@ -104,8 +134,13 @@
       "id": "coverage-and-change",
       "title": "Coverage shows execution, not proof",
       "paragraphs": [
-        "Line coverage tells you that code ran. It does not prove the assertion would notice a wrong answer. Selected mutation checks deliberately change a meaningful condition and ask whether the right test fails; surviving changes can reveal weak assertions or an irrelevant mutation. Mutation percentage is not a universal release score. Inspect the failure, the changed behavior and the test’s intended claim.",
-        "TDD can help make an observable contract before implementing it: see a relevant failing check, implement the smallest behavior, then improve clarity while keeping it green. It is a workflow, not evidence that every risk was considered. Static checks and type systems catch another class of mistakes, while runtime input validation and operational recovery remain necessary."
+        "Line coverage tells you that code ran. It does not prove the assertion would notice a wrong answer.",
+        "Selected mutation checks deliberately change a meaningful condition and ask whether the right test fails; surviving changes can reveal weak assertions or an irrelevant mutation.",
+        "Mutation percentage is not a universal release score.",
+        "Inspect the failure, the changed behavior and the test’s intended claim.",
+        "TDD can help make an observable contract before implementing it: see a relevant failing check, implement the smallest behavior, then improve clarity while keeping it green.",
+        "It is a workflow, not evidence that every risk was considered.",
+        "Static checks and type systems catch another class of mistakes, while runtime input validation and operational recovery remain necessary."
       ],
       "sourceIds": [
         "testing"
@@ -115,8 +150,12 @@
       "id": "trust-the-run",
       "title": "A flaky fixture is an engineering issue",
       "paragraphs": [
-        "Distinguish product failure, fixture setup error, resource exhaustion and an unreliable assertion. Retrying until green can hide a race. Assign ownership, retain useful failure output and fix nondeterminism. Keep test data invented and secrets absent. Speed comes from good isolation and focused scope, not skipping the only check that observes the risky boundary.",
-        "This module’s evidence separates pure models, actual local HTTP, installed-library interoperability, real isolated PostgreSQL and browser rendering. A finished local run is not independent content review, learner comprehension or production validation. For each change, record what was run, what it proves and what remains untested; do not manufacture one overall accuracy percentage from unrelated pass counts."
+        "Distinguish product failure, fixture setup error, resource exhaustion and an unreliable assertion. Retrying until green can hide a race. Assign ownership, retain useful failure output and fix nondeterminism.",
+        "Keep test data invented and secrets absent.",
+        "Speed comes from good isolation and focused scope, not skipping the only check that observes the risky boundary.",
+        "This module’s evidence separates pure models, actual local HTTP, installed-library interoperability, real isolated PostgreSQL and browser rendering.",
+        "A finished local run is not independent content review, learner comprehension or production validation.",
+        "For each change, record what was run, what it proves and what remains untested; do not manufacture one overall accuracy percentage from unrelated pass counts."
       ],
       "sourceIds": [
         "testing"
@@ -136,6 +175,24 @@
           }
         ]
       }
+    },
+    {
+      "id": "doubles-and-signals",
+      "title": "Choose a stand-in by the evidence it gives",
+      "paragraphs": [
+        "A dummy is an unused required argument; a stub supplies controlled answers; a spy records calls; a mock checks expected interactions; a fake is a working simplified implementation.",
+        "Naming differs across libraries, so state what your stand-in actually does.",
+        "An invoked no-op logger is not strictly an unused dummy. Prefer observable business state when call order or count is not itself the requirement. A fake database cannot establish PostgreSQL locking or constraints.",
+        "Dependency injection means passing the clock, store or sender into the code that uses it; a framework is optional. Keep decision logic easy to exercise while testing critical side effects at their real boundaries.",
+        "Cyclomatic complexity counts control-flow paths under defined rules; cognitive complexity applies another rule set for understandability. Neither directly measures a person’s comprehension.",
+        "Sonar counts a switch rather than giving it zero cost.",
+        "Use these signals to review nested or risky code, alongside behavior tests, linters, formatting and type checks. Static success cannot validate external JSON or authorization by itself."
+      ],
+      "sourceIds": [
+        "googletesting",
+        "sonarcomplexity",
+        "final-test-doubles"
+      ]
     }
   ],
   "practice": {
