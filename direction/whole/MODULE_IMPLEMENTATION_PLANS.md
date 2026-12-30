@@ -400,7 +400,7 @@ Legacy link anchor. **Phase 13 is removed**, not deferred as a standalone JS/TS 
 
 ## Backend engineering (Phase 14)
 
-**Current planning decision — 29 December 2026:** the owner chooses Backend Engineering before Phase 9 and explicitly confirms **0–4 YOE**, including international learners. The owner accepts a standalone, service-led learning module with lightweight optional links and verified Knowledge export; no application implementation is authorised by this planning task. The earlier **eight-pillar/32-topic** outline remains the baseline. The supplied 31-video title inventory exposes **two proposed explicit additions: search and file/object storage**. Working proposal: eight pillars / 34 topics, pending transcript/coverage review and owner acceptance; do not silently treat that new count as approved or a hard ceiling. All 31 transcripts have been supplied and saved separately in `docs/content/source-notes/backend-transcripts/`; All six batches (entries 1–31) are source-reviewed as of 30 December 2026: 401 supplied chapters (66/48/55/54/84/94). [Batch 5 research](../../docs/content/source-notes/backend-phase140-batch5.md) covers scaling/concurrency/storage; [Batch 6](../../docs/content/source-notes/backend-phase140-batch6.md) covers real-time, testing, Twelve-Factor, OpenAPI, webhooks and delivery/operations. Records retain substantive subtopics/examples, official-document corrections/access limits, advanced questions, causal diagram opportunities and unexecuted verification proposals. Source coverage is complete; curriculum reconciliation and executable lesson checks remain pending. See the existing research ledger for corrections and proposed teaching requirements; final topic count and reference stack remain unsettled; the revised UI/teaching foundation below is owner-approved. Phase numbers stay unchanged; 12/12A/13 remain removed.
+**Consolidated proposal — 30 December 2026:** the owner chooses Backend Engineering before Phase 9 and confirms **0–4 YOE**, including international learners. All six research batches are consolidated: **31/31 supplied transcripts, 401 supplied chapters** (66/48/55/54/84/94). The final proposal below has **eight pillars and 34 topic families**: the original 32 planning labels plus explicit search (33) and object storage (34). Topic families contain focused sections; this is not a promise of 34 giant pages or 401 learner navigation items. The [chapter-to-teaching coverage appendix](../../docs/content/source-notes/backend-phase140.md#consolidated-chapter-to-teaching-map--30-december-2026) retains every chapter and links the detailed subtopic/correction records. The owner-approved UI/teaching foundation is preserved. **This is the curriculum and execution proposal for owner review, not approval to code or publish.** The concrete reference stack still needs agreement before runnable examples are built. Original phase numbers stay unchanged; 12/12A/13 remain removed.
 
 **Quality target:** technically demanding, simple-English backend reasoning for freshers through early-career engineers, with MAANG-level preparation as the owner's minimum aspiration. Published employer expectations, primary technical sources, actual failure checks and useful explanations are evidence; a brand name, video view count or topic count is not proof of interview readiness or market leadership. [Initial research and all 31 source-title mappings](../../docs/content/source-notes/backend-phase140.md).
 
@@ -421,7 +421,7 @@ Use Phase 2/2A's IDs/contracts and relevant verified DBMS, networking and OS mat
 Own the core engineering decisions needed to build and operate a backend service, not “everything inside and around production.” Short prerequisite recaps are allowed; link to the existing explanation rather than copy chapters. No required Node/Express, standalone language course, new simulator, mandatory Project Ideas connection or second scheduler. My Plan alone owns dates.
 
 
-**Owner clarification after Batch 1:** Backend Engineering is a flagship differentiator, not a beginner-only module or a copy of the SQL/LLD experience. Preserve a traceable home for every transcript topic/subtopic, correct false claims rather than remove their subjects, and combine overlaps without losing coverage. Simple English must support advanced production reasoning and long-term senior/staff growth habits for the confirmed 0–4 YOE audience; no hiring/Staff-readiness guarantee. Use explanatory diagrams and show content/design proposals for approval before implementation. The 32-topic baseline plus two candidates is a mapping aid, not permission to trim source coverage or an approved final ceiling. [Batch 2 research](../../docs/content/source-notes/backend-phase140-batch2.md).
+**Owner clarification after Batch 1:** Backend Engineering is a flagship differentiator, not a beginner-only module or a copy of the SQL/LLD experience. Preserve a traceable home for every transcript topic/subtopic, correct false claims rather than remove their subjects, and combine overlaps without losing coverage. Simple English must support advanced production reasoning and long-term senior/staff growth habits for the confirmed 0–4 YOE audience; no hiring/Staff-readiness guarantee. Use explanatory diagrams and show content/design proposals for approval before implementation. The original 32-topic baseline is preserved within the consolidated 34-family proposal below. Neither that grouping nor a page count permits trimming source coverage; owner acceptance remains pending. [Batch 2 research](../../docs/content/source-notes/backend-phase140-batch2.md).
 
 ### Accepted product boundary
 
@@ -446,7 +446,7 @@ For each important decision the learner should **predict → observe → explain
 5. Try a small task, then change a condition; compare against an explained self-check and a simpler valid alternative where one exists.
 6. Connect it to interview follow-ups and real work: invariants, tests, compatibility, observability, recovery and a concise explanation of the decision.
 
-One coherent path serves the confirmed 0–4 YOE audience from necessary foundations through advanced production reasoning. Simple English is a clarity requirement, not a reduction in depth; fundamental recaps must not replace mechanisms, trade-offs, failures and changed requirements. Years are context, not mastery gates. Every transcript topic/subtopic must remain traceable while its exact teaching home and required depth are reconciled after all six reviews. Staff/Principal first-person writing informs quality and trade-offs; it is not a Staff curriculum, a new interview, endorsement or independent review of PrepStack. Include code-reading, small safe changes, hypothesis-driven debugging, restore rehearsal, resource budgets and incident communication inside the existing relevant topics. Avoid mandatory multi-region consensus, platform engineering or Kubernetes internals.
+One coherent path serves the confirmed 0–4 YOE audience from necessary foundations through advanced production reasoning. Simple English is a clarity requirement, not a reduction in depth; fundamental recaps must not replace mechanisms, trade-offs, failures and changed requirements. Years are context, not mastery gates. Every transcript topic/subtopic must remain traceable through the consolidated coverage appendix and its detailed six-batch records; authoring must carry their corrections and depth into the assigned teaching home. Staff/Principal first-person writing informs quality and trade-offs; it is not a Staff curriculum, a new interview, endorsement or independent review of PrepStack. Include code-reading, small safe changes, hypothesis-driven debugging, restore rehearsal, resource budgets and incident communication inside the existing relevant topics. Avoid mandatory multi-region consensus, platform engineering or Kubernetes internals.
 
 ### Approved UI and teaching foundation — 30 December 2026
 
@@ -471,11 +471,11 @@ The owner accepts the revised `backend-review-v2` direction as the foundation, w
 
 ### Research and authoring workflow
 
-1. **Intake the material:** keep a source index with the creator, video title/URL, provided transcript identifier and what was actually reviewed. The supplied playlist contains 31 entries; no transcripts/video review are claimed from that list. Keep raw third-party transcripts as private working inputs, not public course/RAG material by default.
+1. **Intake the material:** keep a source index with the creator, video title/URL, provided transcript identifier and what was actually reviewed. The supplied playlist contains 31 entries; all supplied transcripts are now source-reviewed. A transcript reading is not a claim to have watched or executed its video demonstrations. Keep raw third-party transcripts as private working inputs, not public course/RAG material by default.
 2. **Read and map each transcript:** record concepts, assumptions, examples, follow-up questions and unclear/outdated claims. Map each entry to existing topics, prerequisite references, proposed additions or overview material. Do not force one video into one lesson or count motivational videos as mandatory technical chapters.
 3. **Research the work and interview depth:** use first-party role frameworks, engineering guidance, public postmortems and clearly attributed practitioner/learner accounts across relevant regions. Distinguish standards, vendor guarantees, individual opinions, anecdotes and curriculum recommendations. Country/job labels and years do not define a universal interview.
 4. **Verify the rules:** reopen the relevant primary specifications and pinned product/runtime documentation. Correct transcript errors and missing exceptions; do not simply rewrite a transcript. Record claim → exact source/version → lesson/task → verification method, including access limits.
-5. **Resolve gaps without duplication:** use the 32 baseline topics plus the two search/storage candidates as a working map. Add a separate topic when it has a distinct learner outcome, prerequisites and task; otherwise improve an existing topic or link to its owner. Present count/scope changes before implementing them.
+5. **Resolve gaps without duplication:** use the consolidated 34-family proposal and chapter/subtopic coverage map. Add a separate topic when it has a distinct learner outcome, prerequisites and task; otherwise improve an existing topic or link to its owner. Present count/scope changes before implementing them.
 6. **Author original teaching:** use simple English, correct technical terms, meaningful diagrams, normal/failure traces, a small task, an unfamiliar variation, interview follow-ups and explained alternatives. Attribute influences; do not publish a transcript-shaped substitute or copy vendor examples wholesale.
 7. **Run the relevant examples and failures:** real databases for database claims, controlled independent sessions for concurrency, fake clocks/providers for deterministic local failures where appropriate, actual downloaded files for local tasks. Do not infer cross-system or cloud guarantees from a mock.
 8. **Review the learner experience and compatibility:** check prerequisite order, language, task clarity, diagrams, keyboard/mobile access, source IDs/versions, existing content/progress and optional navigation. Every batch gets its relevant checks; do not repeat full unrelated suites for copy changes.
@@ -512,91 +512,182 @@ Teach a normal path first and keep deeper exceptions reachable. Language-indepen
 
 <a id="practical-learning-progression"></a>
 
-### Baseline syllabus — eight pillars, 32 topics; two explicit additions proposed
+### Consolidated curriculum proposal — eight pillars, 34 topic families
 
-Numbers below preserve the approved 32-topic baseline and existing references; they are not live activity IDs. Search and file/object storage are proposed additions described after the baseline, not silently inserted/re-numbered lessons. The final count follows the transcript/gap audit and owner-approved scope; technical depth must not be cut merely to retain a number.
+**How to read this:** B01–B34 are documentation labels that preserve the earlier 1–32 references. Search/storage are B33/B34 but sit beside database/cache topics in the learner order. They are not runtime IDs or progress keys. Implementation uses permanent namespaced slugs, with no migration of existing progress. Each family below specifies retained depth, a useful visual and a future check. The detailed batch records are part of this specification, not optional background reading.
 
-#### Pillar 1 — Request lifecycle and service structure (6 topics)
+**One clear learning order:** request → representation → context → responsibilities → concurrency → lifecycle → API contracts → safe changes/data → identity/security → background work → real-time → operating the service. The pillar is a navigation group; introduce a prerequisite just before a worked case needs it. For example, define a transaction and the remote-outcome gap before the idempotency case; introduce identity/ownership before any personalised endpoint, and bounded work/shutdown before a worker. Link existing CN/DBMS/OS/LLD explanations instead of making a second course. No years-based gates.
 
-1. **End-to-end request lifecycle:** trace ingress, routing, middleware, handler, domain work and response; identify where errors and cancellation go.
-2. **Serialization and deserialization:** JSON/binary boundaries, schema/data shape, content type and payload limits; distinguish decoding from validation.
-3. **Request context and middleware:** authentication, correlation IDs, logging, error handling and ordering; propagate deadlines safely without logging secrets.
-4. **Clean layering:** handlers/controllers, services/business rules and data access; choose boundaries for a reason rather than require identical layers everywhere.
-5. **I/O-bound and CPU-bound work:** diagnose waiting versus computation, bound concurrency and explain runtime-specific blocking behavior.
-6. **Stateless/stateful behavior and graceful shutdown:** locate state, stop taking work, drain/cancel within a deadline and recover interrupted operations.
+#### Pillar 1 — Follow a request and structure the service
 
-#### Pillar 2 — API and data contract design (5 topics)
-
-7. **Resource modeling and HTTP semantics:** define inputs/results and the roles of 400, 401, 403, 404, 409, 422, 429 and 503; verify each applicable standard, including 429's separate definition.
-8. **Consistent error contracts:** apply RFC 9457 where appropriate, document error types and avoid sensitive implementation details.
-9. **Validation and safe transformations:** check untrusted inputs, size/range/shape, normalization and files where relevant; preserve meaning across boundaries.
-10. **Offset and cursor pagination:** use a deterministic order and tie-breaker, compare query cost and concurrent-change behavior; a large offset may be inefficient, not inherently broken.
-11. **OpenAPI, versioning and compatibility:** describe the contract, compare old/new consumers and use additive/deprecation strategies; connect to schema evolution in topic 18.
-
-#### Pillar 3 — Safe mutations and reliability (3 topics)
-
-12. **Idempotency keys:** logical action identity, atomic local coordination, parameter matching, external-provider uncertainty, replay/retention contract and recovery; see the corrected example below.
-13. **Timeouts, deadlines and retries:** select retryable failures, cap attempts/time, use backoff/jitter, propagate cancellation and avoid multiplicative retry storms.
-14. **Rate limiting and backpressure:** bound incoming/in-flight work, queues and memory; distinguish caller quotas, concurrency limits and overload refusal.
-
-#### Pillar 4 — Database integration in production (5 topics)
-
-15. **Connection pooling:** budget connections across instances, bound acquisition/wait times and release resources; a new connection per request adds overhead and can exhaust limits, not inevitably kill every database.
-16. **N+1, batching and reads:** inspect actual queries, bound batch sizes/results and verify indexing/query plans using the chosen datastore.
-17. **Transaction boundaries and external calls:** keep transactions short; normally avoid holding database locks across remote calls. Explain the consistency/recovery design and any justified exception, rather than state a universal ban.
-18. **Compatible schema migrations:** expand/contract, staged backfills, lock/statement limits, old/new app coexistence and rollback constraints; “zero downtime” is a conditional goal, not a guarantee for every DDL operation.
-19. **Application caching:** choose the source of truth, handle stale reads, stampedes, invalidation and failed cache updates; link to HLD for broader architecture.
-
-#### Pillar 5 — Authentication, authorization and API security (3 topics)
-
-20. **Authentication versus authorization:** verify identity separately from permissions and object ownership; handle cross-account access safely.
-21. **Session designs and token choices:** server-held sessions, opaque tokens and JWT trade-offs, revocation, rotation, expiry, cookie/CSRF considerations and relevant OAuth boundaries; JWT is a token format, not the opposite of a session.
-22. **API trust boundaries:** mass assignment, injection prevention, SSRF where relevant, safe audit logging and applicable OWASP API risks; use established libraries, not custom security primitives.
-
-#### Pillar 6 — Async processing and background work (4 topics)
-
-23. **Synchronous versus asynchronous work:** choose the response/acceptance contract, expose job state and handle failure between database state and message publication, including an outbox where justified.
-24. **Scheduling versus queuing:** cron/scheduled triggers versus workers; missed/overlapping runs, time zones, cancellation and bounded shutdown.
-25. **Delivery, acknowledgement and consumers:** at-least-once assumptions, duplicate-safe effects, poison messages, retry/dead-letter policies and reconciliation; scope ordering and transaction guarantees to the actual broker and external system.
-26. **Reliable webhooks:** verify signatures with supported libraries/SDKs, reject invalid requests, bound replay/duplicate processing and handle retry/out-of-order delivery with an explicit contract.
-
-#### Pillar 7 — Real-time backend patterns (2 topics)
-
-27. **Polling, long polling, SSE and WebSockets:** choose from directionality, latency, reconnect behavior and deployment constraints, not novelty.
-28. **Connection lifecycle and capacity:** heartbeats, authorization lifetime, reconnection/backoff, resume gaps, slow consumers and basic multi-instance delivery; keep broad scaling theory in HLD.
-
-#### Pillar 8 — Configuration, testing, observability and shipping (4 topics)
-
-29. **Configuration and secrets:** validated startup config, safe secret injection/rotation and environment parity; fail fast on invalid required config, with explicit dependency readiness policy.
-30. **Risk-based testing:** unit checks for rules, real-database integration checks for actual database behavior, contract tests for boundaries and selected failure/concurrency tests; mocks alone do not verify a database or provider.
-31. **Observability and diagnosis:** structured logs, correlation/trace IDs, latency/traffic/errors/saturation, basic SLIs/SLOs and actionable alerts; trace an incident and record recovery/learning without fabricated metrics.
-32. **Safe shipping:** flags, staged/canary rollout where appropriate, health/readiness, rollback-safe compatibility, recovery and rollback verification; use local/free rehearsal rather than require paid infrastructure.
-
-### Proposed explicit additions from the supplied playlist
-
-The first title inventory makes two outcomes insufficiently explicit in the baseline. These are **proposed core additions**, not authored/verified lessons. Group them with Pillar 4 as **data access, search and object storage**, giving that group seven topics and a working total of 34. Keep baseline planning labels 1–32 stable until the final learner order is approved; use namespaced IDs rather than list positions in implementation.
-
-| Candidate | Teach and practise | Boundary / primary checks |
+| Label | Learner question and retained depth | Diagram and proposed verification |
 |---|---|---|
-| Search in a backend service | Define the search question and permissions; compare exact/filter versus full-text search, relevance/order, bounded queries, index freshness and a failed indexing update. Choose a dedicated engine only when the requirements justify it. | Start with existing database capabilities where appropriate. PostgreSQL 18 [full-text introduction](https://www.postgresql.org/docs/18/textsearch-intro.html) was opened; Elasticsearch product/version guarantees require its own primary-doc review when authored. No “always fastest” claim or required hosted engine. |
-| Files and object storage | Authorised upload/download, metadata versus object ownership, payload/type/size limits, SDK-generated temporary access, overwrite policy, partial failure/orphan cleanup, bounded streaming and cancellation. | [OWASP upload guidance](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) and [S3 presigned uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html) were opened. State actual vendor/SDK rules; use established signing libraries, no custom crypto, no paid bucket required for learning. Local substitutes do not prove cloud-provider semantics. |
+| B01 | **Where does a request go?** Client/server trust, routes, path/query parameters, matching/fallback, method handling, proxies and connection reuse; HTTP versions/TLS link to CN. | Trace client → proxy → router → handler → response. Check matched, missing, ambiguous and wrong-method requests, including cancellation. |
+| B02 | **What crosses the wire?** Serialization/deserialization, JSON types and encoding, absent/null, dates/numbers, payload limits, malformed content, negotiation/compression and streaming boundaries. | Bytes → parser → validated value. Check malformed/oversized bodies and values that change meaning across representations. |
+| B03 | **What belongs to this request?** Middleware order, identity, request/trace ID, deadline, cancellation, cleanup and safe propagation across async work. | Nested request lifetime and context ownership. Check missing context, concurrent isolation and work that outlives its caller. |
+| B04 | **Who owns each decision?** Handlers, service/business rules and data access; domain errors, dependency direction, test seams and simpler valid alternatives. No compulsory repository for every table. | Responsibility map and one success/failure call trace. Check that changing transport does not move business rules into routes. |
+| B05 | **Why can a server wait or stall?** I/O versus CPU, concurrency versus parallelism, threads/event loops/async state machines, virtual threads/goroutines as scoped examples, bounded tasks, locks/channels, logical races, leaks and multi-replica invariants. | Waiting/ready/running lanes plus competing updates. Check overlap, CPU blocking, bounded admission and a controlled race; runtime behavior needs its named runtime. |
+| B06 | **What survives a restart?** Statelessness, process/instance state, ephemeral disk, startup/readiness, signals, draining, deadlines, resource cleanup and graceful-shutdown limits. | Accept → drain → finish/cancel → close. Check an in-flight request/job during stop and forced termination; shutdown is not guaranteed delivery. |
 
-Other observed needs usually deepen existing topics: recovery/restore in 18/32; codebase changes and documentation in 4/11/30/32; systematic debugging in 5/15/16/31; resource/cost budgets in 5/14/15/19/28/31; incident updates and help-seeking in 31/32. Keep search/storage first-class if their transcript analysis confirms the distinct teaching work; do not add an infrastructure-product catalogue.
+#### Pillar 2 — Make clear API and data contracts
 
-### Proposed eight subphases — implementation waits for the agreed curriculum and UI
-
-| Subphase | Work and why | Evidence / exit |
+| Label | Learner question and retained depth | Diagram and proposed verification |
 |---|---|---|
-| **14.0 Research and transcript audit** | Inspect the current plan, all 31 supplied playlist entries, incoming transcripts, global employer/practitioner evidence, overlap/prerequisites and missing outcomes. | Dated source/coverage map with reviewed versus pending material, proposed final topics and clear provenance. Current work is initial research/planning, not completion of all transcript review. |
-| **14.1 Teaching blueprint and UI approval** | Finalise one learning order, the evolving cases, stable ID/version approach, local reference stack and complete learner-facing examples/screens. | Use the owner-approved Overview/Curriculum/Lesson foundation and lesson-scoped practice/sources; complete the final learning order, IDs and reference stack. Foundation approval does not authorise production code in the current research task; any revised topic count remains explicit. No mandatory external single-lesson pilot. |
-| **14.2 Trace requests and design contracts** | Pillars 1–2: begin with what a backend does, then request flow, boundaries, validation, layering and API compatibility. | Original understandable lessons, worked flows, small tasks and relevant executable/failure checks; preserve existing Notes. |
-| **14.3 Keep data and changes correct** | Pillars 3–4: retries/idempotency, bounded load, queries/pools/transactions/migrations/cache, with proposed search/storage outcomes if approved. | Normal/repeat/conflict/unknown outcomes, controlled races where claimed, search/storage boundary cases and clear recovery limits. |
-| **14.4 Protect access and run background work** | Pillars 5–6: identity versus ownership, trust boundaries, async acceptance, queue/scheduler behavior and webhooks. | Cross-account/replay/duplicate/out-of-order/failure checks using local synthetic data; provider and broker guarantees explicitly scoped. |
-| **14.5 Operate and ship a service** | Pillars 7–8: real-time choices, bounded connections, configuration, risk-based tests, diagnosis, restoration and safe releases. | Concrete diagnosis/restore/compatibility tasks and measured local evidence, not invented production performance. |
-| **14.6 Connected practice and review** | Combine the existing cases into small feature changes, code-reading tasks, incident investigations and changed requirements with explained self-review. | Reproducible task/reference downloads, normal/wrong/failure/variation coverage and applicable tests; technical checks already run throughout prior batches. No new assessment/evidence backend. |
-| **14.7 Lightweight integration and release** | Navbar/Ctrl+K, exact prerequisite/Roadmap links, public teaching Knowledge export, final accessibility/responsiveness/performance/source checks and docs. | Preserve existing IDs/progress/Today; verify old corpus compatibility and authorised release. Live deployment/embeddings and human/learner review remain distinct facts. |
+| B07 | **What should this API promise?** Resources/actions, REST constraints versus common HTTP API conventions, CRUD, safe/idempotent semantics, status decisions, headers, conditional requests and compatibility. | Request/response contract with changed resource state. Check normal, absent, conflicting and unauthorised requests without claiming one universal status policy. |
+| B08 | **How does failure reach the caller safely?** Domain versus dependency failures, RFC 9457-style problem details, field errors, global boundaries, correlation and safe disclosure. | Failure origin → translation → client action. Check expected errors and unexpected faults without leaking internals. |
+| B09 | **What input can we accept?** Parse, syntactic/semantic/cross-field validation, safe transformation, binding/allowlists, size/type limits and ownership checks as a separate responsibility. | Untrusted bytes → allowed fields → business rules. Check coercion surprises, missing/null fields, forbidden fields and cross-field conflicts. |
+| B10 | **How do lists stay usable as data changes?** Filtering/sorting, stable tie-breaks, bounded limits, offset versus cursor, opaque cursor validation and changing-data consistency. | Two pages across insert/delete. Check ties, malformed cursor, empty page, concurrent changes and query-plan assumptions. |
+| B11 | **How do clients and servers agree over time?** Version-pinned OpenAPI, operations/schemas/errors, code-first/design-first, lint/mock/generation and contract checks, deprecation and expand/contract compatibility. Generated types/defaults do not enforce runtime permission or business rules. | Spec → client/server → conformance and drift checks. Check old/new clients, breaking diff and declared versus actual error/body. |
 
-Do not estimate the full build by counting videos or promise a deadline before transcript coverage and the runnable reference approach are settled. Track completed deliverables and remaining source/execution/UI work in the existing build checklist; no second master plan.
+#### Pillar 3 — Make changes safe under failure and load
+
+| Label | Learner question and retained depth | Diagram and proposed verification |
+|---|---|---|
+| B12 | **What if this action is retried?** Logical action keys, request fingerprint, scoped atomic claim, in-progress/replay behavior, retention, provider idempotency and unknown outcomes/reconciliation. | State machine and crash/timeout timeline below. Check simultaneous duplicates, changed payload, lost reply, expired record and crash after remote success. |
+| B13 | **When should we wait, retry or stop?** End-to-end budgets, connect/read/overall timeouts, cancellation versus undo, retry ownership, bounded attempts, exponential backoff/jitter, circuit/failure containment and recovery. | Timeline with one exhausted budget and amplified attempts. Fake-clock checks for retryable/permanent/uncertain failures and capped load. |
+| B14 | **How do we avoid doing more work than we can finish?** Rate limits versus concurrency/admission limits, bounded queues, backpressure, fairness, load shedding and fleet budgets. | Arrival/service/queue occupancy and overload response. Check bursts, saturation, slow dependencies and recovery without unbounded memory. |
+
+#### Pillar 4 — Use databases, caches, search and files correctly
+
+| Label | Learner question and retained depth | Diagram and proposed verification |
+|---|---|---|
+| B15 | **How many database connections can we afford?** Pool acquire/release, waiting/timeouts, leaks, internal/external pooling and replica/fleet connection budgets. | Occupied/free/waiting slots. Check exhausted pool, failed transaction cleanup and total budget arithmetic; a mock cannot prove DB limits. |
+| B16 | **Why is this read slow or stale?** Schema/types/constraints and seeding as applied recaps; SQL/NoSQL choice, N+1/batching, indexes/query plans, bounded reads, read-replica freshness and database-specific behavior. | Query fan-out and measured plan versus expectation. Run real DB fixtures/plans with pinned version; avoid universal index/benchmark claims. |
+| B17 | **Which changes must succeed together?** Invariants, atomic updates, uniqueness/isolation/locks, transaction boundaries, conflict retry and external calls/unknown outcomes. Keep remote work out of long-held DB transactions; it does not become atomic by moving it. | Two sessions competing and a DB/remote failure gap. Check rollback, commit, duplicates and concurrent updates in independent DB sessions. |
+| B18 | **How do we change a live schema safely?** Expand/backfill/validate/contract, lock and capacity costs, resumable migrations, old/new readers/writers, restore and rollback limits. | Mixed-version timeline. Check interrupted/repeated backfill and both application versions before destructive contraction. |
+| B19 | **When does a cache lie or overload the database?** Local/shared/network/CDN cache scopes, source of truth, policies/eviction/TTL, invalidation/refill races, stampedes, hit ratio, stale reads and fallback capacity. DNS/hardware caches remain linked context. | Stale refill timeline and miss burst. Check expiry, concurrent refresh, cache loss and authorisation-sensitive keys. |
+| B33 | **How do we search useful, current, permitted data?** Exact/filter versus full-text, inverted indexes, tokenisation/relevance, sorting/pagination, PostgreSQL versus a justified dedicated engine, source/index freshness, outbox/reindex and benchmark method. | Source write → indexing → visible result, including deletion/permission changes. Check stale/deleted/forbidden results and interrupted reindex; pin engine guarantees. |
+| B34 | **How do files get in and out safely?** Block/file/object model, keys/metadata/planes/durability context, conditional writes, bounded streaming, presigned access/POST-policy limits, owner/size/type/quota checks and quarantine. Include DB/object partial failure, cleanup safety, multipart sizing/caps/completion-body errors/abort/resume, opaque ETags/explicit checksums, Range/version integrity, private CDN access, HLS/DASH context and storage/request/egress costs. | Upload/DB state machine, multipart timeline and authorised download flow. Check abandoned versus completed cleanup, overwrite/reuse, interrupted parts, integrity and concurrent finalisation. Local doubles prove our state machine, not provider guarantees. |
+
+#### Pillar 5 — Protect identity, permissions and trust boundaries
+
+| Label | Learner question and retained depth | Diagram and proposed verification |
+|---|---|---|
+| B20 | **Who may do this to this object?** Authentication versus object/function/tenant authorisation, roles/attributes, least privilege and ownership on every operation. | Identity → policy → owned resource. Check another user's ID, tenant mismatch, revoked permission and list/detail consistency. |
+| B21 | **How does identity stay trustworthy over time?** Sessions, cookies, JWT trade-offs, expiry/revocation/rotation, MFA/API keys, OAuth versus OIDC, verified claims and safe account linking. Use established libraries and current defensive guidance. | Login/session lifecycle and trust boundaries. Check expired/revoked/wrong-audience credentials, CSRF boundary and rotation failure; no custom cryptography. |
+| B22 | **Where can untrusted data cross a dangerous boundary?** Parameterised queries, command/injection boundaries, mass assignment, XSS/CSRF, SSRF/egress controls, secure configuration, redacted audit events and upload policy links. | Input → interpreter/external target/data access. Check allowlists, ownership and safe error/log output using bounded defensive fixtures. No attack optimisation or cryptanalysis. |
+
+#### Pillar 6 — Finish background work reliably
+
+| Label | Learner question and retained depth | Diagram and proposed verification |
+|---|---|---|
+| B23 | **What does accepted background work mean?** Sync/async decision, durable acceptance, producer/worker contract, outbox/inbox, transactional email/notifications and recovery from partial publication. | Commit intent → publish → consume with crash points. Check failure between commit and publish; return semantics must match durability. |
+| B24 | **When should work run?** Scheduler versus queue, recurring/one-off tasks, time zones/DST, missed runs, overlap, ownership/leases and expiry. | Clock → due task → claimed execution. Use fake time to check missed, repeated, overlapping and late work. |
+| B25 | **What if a message is lost, repeated or out of order?** Broker-specific acknowledgements/delivery/order, worker lease, idempotent consumers, poison events, dead letters, replay/backlog budgets and operator recovery. | Delivery → side effect → acknowledgement. Check redelivery after crash, duplicate effect, stale event and safe replay; an in-memory broker is not a durability proof. |
+| B26 | **How do servers notify each other safely?** Sender/receiver contracts, bounded raw-body signature verification via established SDKs, timestamp/replay policy, endpoint verification, SSRF controls, durable receipt, retries/order and outbox dispatcher. Event-log/cursor sync is a separate need. | Sender → uncertain network → durable receiver → worker. Check duplicate/reordered delivery, body mutation, secret rotation and acceptance before processing. |
+
+#### Pillar 7 — Keep live connections useful and bounded
+
+| Label | Learner question and retained depth | Diagram and proposed verification |
+|---|---|---|
+| B27 | **Which live-update transport fits?** Polling, long polling, SSE and WebSockets; direction, browser/proxy constraints, handshake/frame/control behavior and operating cost. None is automatically the best or most advanced. | Same event through four transport timelines. Check disconnect/timeout and stale data, with version-specific protocol/API assumptions. |
+| B28 | **What happens after disconnect or another server joins?** File descriptors/ports/memory, heartbeats, slow-consumer buffers, multi-instance pub/sub versus consumer groups, cursors/retention/snapshot catch-up, reconnect storms and presence context. CRDTs remain explicitly scoped context unless separately justified. | Connection states and missed-event recovery. Check bounded buffers, expired cursor, replica handoff, duplicate event and jittered reconnect. |
+
+#### Pillar 8 — Configure, test, observe and ship the service
+
+| Label | Learner question and retained depth | Diagram and proposed verification |
+|---|---|---|
+| B29 | **What changes between environments?** Config sources/precedence, parse and cross-field validation, secrets/rotation, startup failure, safe reload/rollback, Twelve-Factor config/backing-service/dependency/parity principles and versioned guidance. Environment variables are not a complete secret boundary. | Versioned config lifecycle. Check missing/invalid/conflicting config, failed reload and safe redaction. |
+| B30 | **What evidence would make this change trustworthy?** Risk-based oracles; unit/integration/end-to-end versus test size; doubles/DI, real DB boundaries, network/time control, TDD, flaky-test ownership, coverage/mutation limits, complexity and static checks. No arbitrary universal score threshold. | Change → relevant oracle → caught failure. Run meaningful normal/failure/concurrency checks and distinguish test failure from fixture fault; label what mocks cannot prove. |
+| B31 | **How do we find and recover from the real problem?** Structured/redacted logs, metrics/traces/correlation, user outcomes/golden signals, percentiles/histograms, throughput/utilisation, profiling/bottlenecks, sampling/cardinality/buffer cost, SLI/SLO/error budget and incident/postmortem/restore practice. | Evidence-led diagnosis and a recovery timeline. Check synthetic faults, histogram arithmetic, missing signals and recovery evidence; no invented production results. |
+| B32 | **How do we ship and operate a safe change?** Git/CI, build–release–run, pinned artefacts/dependencies, containers/OCI/registries/kernel boundaries, single-machine hosting/TLS, Kubernetes/control-loop context, serverless/edge context, rolling/blue-green/canary, feature flags/GitOps, IaC/state/drift, rollback-compatible data, supply chain and DORA with dated definitions. Scale up/out, load balancing, replicas/shards and monolith/microservices remain service decisions with HLD links, not a required platform course. | Commit → artefact → mixed-version rollout → observe/rollback. Check config/contract/health mistakes and interrupted rollout/restore with local fixtures where valid; cloud topology needs provider evidence. |
+
+### Coverage rules and chapter appendix
+
+The [401-chapter appendix](../../docs/content/source-notes/backend-phase140.md#consolidated-chapter-to-teaching-map--30-december-2026) is the reconciliation index; the linked six research records retain each chapter's substantive examples, subtopics, corrections, uncertainties, primary sources and deeper questions. **An appendix row does not replace that detailed row.** Authoring must account for both, with section IDs and evidence attached before that family closes. One canonical explanation can satisfy several source references; do not duplicate a lesson merely because a subject appears in several videos.
+
+- Overview/philosophy, sponsor segments, source history and tooling mentions are explicitly marked as context, not silently counted as taught engineering outcomes. Keep the source record; do not turn advertising or a named tool into a requirement.
+- HTTP/TLS/DNS, DB internals, runtime examples and large-scale architecture retain applied explanations or exact prerequisite links. A source mention is not falsely promoted to a complete specialist course. Do not remove its place from the map.
+- False, absolute or provider-specific statements are corrected **in their teaching home**, with the original issue/source visible in the research record. Pin runtime/provider/spec versions and recheck mutable limits when authoring. No universal TTL, benchmark, pool size, percentage or “exactly once” promise.
+- Search and object storage have independent outcomes and checks, so are explicit families; testing, security, failure, cost and recovery also run across the whole curriculum. They are not postponed until Pillar 8.
+
+### Diagram contract and three worked storyboards
+
+Each technical family needs the mechanism-specific visual named above and an equivalent plain-English trace. State the assumption, direction of time, ownership, state before/after, invariant and uncertain result. Use semantic labels as well as colour. Diagrams must remain readable on mobile; keyboard-controlled steps, reduced motion and a noninteractive reading alternative apply where interaction helps. Do not require an animation for every paragraph. Numeric examples use labelled assumptions and shown arithmetic or a reproducible check.
+
+**B12: a remote result can be uncertain.** This is a conceptual decision model, not an implementation or an automatic recovery guarantee.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Claimed: Atomic local claim
+    Claimed --> Calling: Persist provider action identity
+    Calling --> Saved: Provider result known and saved
+    Calling --> Unknown: Timeout or crash leaves result uncertain
+    Unknown --> Saved: Reconcile using provider action identity
+    Unknown --> ManualReview: Provider cannot resolve outcome safely
+    Saved --> Saved: Same action replays saved outcome
+```
+
+**B34: completing an upload and recording it are separate operations.** A cleanup worker must recheck ownership/state before deletion; a prefix name alone does not establish abandonment.
+
+```mermaid
+flowchart LR
+    A[Authorise owner and upload limits] --> B[Record pending upload identity]
+    B --> C[Upload object or parts]
+    C --> D[Verify version and required metadata]
+    D --> E[Commit ready reference in database]
+    C -. Interrupted or uncertain .-> R[Reconcile object and database state]
+    E -. Stale cleanup candidate .-> R
+    R --> F{Still abandoned and safe to delete?}
+    F -->|Yes| G[Delete exact eligible object or upload]
+    F -->|No| H[Keep or repair ready reference]
+```
+
+**B25: acknowledging a delivery is not the same as completing its effect.** The real broker/DB transaction model determines how the gap is handled.
+
+```mermaid
+sequenceDiagram
+    participant Q as Queue
+    participant W as Worker
+    participant D as Durable state
+    Q->>W: Deliver event with stable identity
+    W->>D: Apply allowed effect with duplicate protection
+    D-->>W: Commit result
+    Note over W,Q: Crash here can cause redelivery
+    alt Crash before acknowledgement
+        Q->>W: Redeliver after recovery
+        W->>D: Read or claim identity safely
+        D-->>W: Already applied; do not repeat effect
+        W-->>Q: Acknowledge repeated delivery
+    else Worker remains available
+        W-->>Q: Acknowledge completed delivery
+    end
+```
+
+The other required storyboards are request/context lifetime, bounded pool occupancy, concurrent update, stale-cache refill, source/index drift, old/new schema coexistence, live-connection catch-up, telemetry diagnosis and mixed-version rollback. Use the detailed batch storyboards for their changed-condition examples.
+
+### Verification contract — start with each authored family
+
+**Planning status: no new lesson checks have been executed by this consolidation.** Before calling an authored family technically verified, record `family/section ID + content hash/version → claim/source section and pinned version → assumptions/fixture → exact command/tool → expected invariant → actual output → limit`. Synthetic inputs and narrated transcript demos must be labelled. A link to a proposed test is not a passed test.
+
+| Check group | Required evidence when applicable | What it cannot establish |
+|---|---|---|
+| Success and boundaries | Small reproducible fixture; normal, empty, malformed, limit and forbidden cases; explain the result in simple English. | A single happy path does not verify a production contract. |
+| Failure and changed conditions | Timeout/lost reply, retry, interrupted work, stale state, compatibility change and an unfamiliar transfer task, selected by risk. | A self-check/rubric does not grade mastery or prove retention. |
+| Concurrency and persistence | Independent database sessions/processes; explicit ordering/barriers; durable state before/after restart and uniqueness checks. | An in-memory fake cannot prove isolation, broker durability or provider behavior. |
+| Time and resource budgets | Fake clocks, bounded waits, expiry/retry schedules, pool/queue/buffer counts and shown arithmetic; real measurements only if actually run. | Small local runs do not establish a global throughput/cost/SLO claim. |
+| Provider/protocol contracts | Pinned official docs plus a labelled local emulator/double where useful; later sandbox execution only if available and authorised. | A local S3/broker/payment substitute is not conformance evidence for a cloud product. |
+| UI/content compatibility | Mobile/desktop reading, keyboard/focus/text alternatives, deep links, existing IDs/content/progress and unchanged My Plan/Today behavior. | Automated layout checks alone do not establish comprehension or physical-device smoothness. |
+| Release/Knowledge | Export verified original public prose only; preserve old chunk IDs/hashes, exclude raw transcripts/answers/drafts, inspect incremental embedding cost and retrieval/citations. | A local export/dry-run is not Atlas ingestion, publication or a successful live answer. |
+
+**Proposed low-cost reference approach, not yet selected:** HTTP/SQL/short pseudocode for teaching; reuse the repository's existing JavaScript/Node toolchain for a small optional runnable reference, PostgreSQL for DB-specific checks, fake clocks and synthetic providers for controlled failure. Learners may implement in any language. No Java course, multiple framework copies, mandatory Docker/Kubernetes/cloud account or new dependency is implied. Confirm available versions/tools and agree the exact stack in 14.1; record any unavailable real-provider check rather than replacing it with a fictional pass. Keep benchmarks separate from deterministic correctness checks.
+
+Track **research coverage / authored content / executed technical checks / independent human review / learner-and-device validation / owner release approval / local export / live publication and ingestion** independently. An unavailable reviewer does not stop drafting or technical checks; record independent review pending. Never convert owner approval, a passing script or a topic count into another evidence category.
+
+### Updated eight implementation subphases — 14.0 to 14.7
+
+| Subphase | What we will do and why | Exit evidence / current status |
+|---|---|---|
+| **14.0 — Research and consolidate** | Combine all six reviews; keep 31 transcripts/401 chapters traceable; propose eight pillars/34 families, prerequisites, corrections, diagrams, checks and clean module boundaries. | **Research and documentation proposal complete; owner review pending.** No production lessons or runtime checks claimed. This section is the single Phase 14 plan; Current execution remains the one checklist. |
+| **14.1 — Lock the teaching blueprint and build the reading shell** | After owner agreement, confirm the reference stack, stable catalogue/section IDs and per-family source/verification bindings. Implement the approved Overview/Curriculum/Lesson foundation and one complete B12 worked lesson with visible uncertainty/recovery, diagrams, prediction feedback and changed-condition task. Reuse the accepted preview rather than redesign it. | Owner accepts the complete learner flow/content direction; relevant runnable reference and desktop/mobile/keyboard checks pass. Original topic order is clear; family count is not a fixed page count. No broad authoring before the template works. |
+| **14.2 — Requests and clear contracts** | Author **B01–B11**, with just-in-time programming/CN/LLD prerequisites and identity boundaries on examples. Teach from request/representation through context, concurrency/lifecycle and API/schema compatibility. Carry B12 forward from the worked reference. | All assigned source subtopics accounted for; normal/failure/changed-condition checks, diagrams, simple-English and scoped compatibility checks recorded for this batch. |
+| **14.3 — Safe changes and dependable data** | Author **B12–B19 plus B33/B34**: idempotency/retry/load, real DB use, migrations, cache, search and files. Establish transaction/remote-outcome prerequisites before the advanced B12 case. Reuse the 14.1 reference without duplicate content. | Real DB/concurrency evidence, retry/caching/index/upload state checks, recovery/cleanup cases and provider limits recorded. This is the largest content batch; deliver reviewed small groups within it rather than one giant merge. |
+| **14.4 — Identity, security and background work** | Author **B20–B26**: identity/permission choices, safe boundaries, durable intent, schedules, delivery and webhooks. Link existing explanations and use defensive established-library integration. | Ownership/tenant/expiry/revocation checks, crash/redelivery/reordering, signature/rotation and safe replay evidence; no real payment, attack experiment or new auth backend. |
+| **14.5 — Live connections and production operation** | Author **B27–B32**: transport choices/recovery, configuration, testing judgment, observability/diagnosis and safe shipping. Carry forward testing/security/recovery practices already used in earlier batches. | Transport/reconnect/resource fixtures; config/fault/trace examples; mixed-version rollout/restore checks with clear local/provider limits. Cover source-mentioned tools as scoped context instead of requiring a platform course. |
+| **14.6 — Connected engineering practice and full coverage review** | Connect the evolving service cases: inspect a request, change a contract, recover a duplicate action, diagnose stale data, fix a worker/upload/connection failure and defend a rollout. Add realistic synthetic logs, broken pseudocode, incomplete contracts, reproducible local task/reference downloads and unfamiliar variations. Review every family against all six records. | Every retained chapter/subtopic maps to an authored section or explicit linked/context disposition; commands/references actually run where claimed; accessible diagrams, clear wording and explained alternatives. Human/learner review states remain honest. This phase adds transfer practice; it does not postpone earlier checks. |
+| **14.7 — Light integration and release preparation** | Connect Learn/Ctrl+K, exact optional prerequisite/Roadmap links and verified public Knowledge export. Verify preservation, relevant build/lint/tests, mobile/keyboard/performance and source citations; update docs and hand over release steps. | Owner release decision, independent-review and learner-validation states recorded separately. Preserve all existing IDs/progress/navbar/animations; no scheduler/evidence/API writes. Preview embedding delta/cost before any separately authorised Atlas seed; verify live publication/ingestion only after it occurs. |
+
+**Immediate corrective scope for owner review:** accept or revise the 34-family grouping/order, carry forward the approved visual/teaching foundation, and agree the concrete low-cost reference stack before 14.1 implementation. The full six-batch research is retained; no new master plan, production code or silent curriculum approval is created by this consolidation.
 
 ### Corrected worked example — idempotency keys
 

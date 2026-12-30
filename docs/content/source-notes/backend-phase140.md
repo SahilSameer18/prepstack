@@ -3,7 +3,7 @@
 **Historical initial research checkpoint — 29 December 2026 (UTC); superseded by the current checkpoint below for status.** Research only: no application code, curriculum approval, lesson execution, learner study or publication. Read the existing eight-pillar/32-topic Phase 14 outline in `direction/whole/MODULE_IMPLEMENTATION_PLANS.md`; that plan was not changed. No Sriniously transcript was supplied to this research task, and no video/transcript review is claimed.
 
 
-**Current checkpoint — 30 December 2026:** the owner-approved [UI/teaching foundation](../../refinement-plans/backend-phase140/README.md) is unchanged. [Batch 5](backend-phase140-batch5.md) and [Batch 6](backend-phase140-batch6.md) complete entries 21–31: 178 additional chapter mappings (84+94), with technical corrections, advanced depth, causal diagram opportunities and unexecuted checks. Total **31/31 transcripts source-reviewed; 401 supplied chapters accounted for** across six batches. Primary-document checks are selective and access limits remain explicit; security stays defensive. Next: reconcile every topic/subtopic into one final proposed teaching order and agree the local reference/verification stack. Executable verification, independent human review, learner validation and publication remain separate; no production implementation is authorised. Earlier dated checkpoints retain historical counts.
+**Current checkpoint — 30 December 2026:** all six source-review batches are consolidated into the existing Phase 14 plan: **31/31 supplied transcripts, 401 chapters, eight pillars and 34 proposed topic families**. The [chapter-to-teaching appendix](#consolidated-chapter-to-teaching-map--30-december-2026) gives every chapter a home/disposition while the six detailed records retain all subtopics, examples, corrections, source/access limits, diagram opportunities and unexecuted checks. The approved UI/teaching foundation is preserved. Curriculum/order and concrete reference-stack agreement remain owner decisions before production coding. Source review is complete; lesson execution, independent human review, learner/device validation and publication/ingestion remain separate and pending for Phase 14. Earlier dated checkpoints retain historical counts.
 
 ## Finding and recommendation
 
@@ -141,7 +141,7 @@ The [creator homepage](https://www.sriniously.com/) describes a “30-part” se
 | 30 | 29 | 56:07 | Webhooks: how the server calls you | Topic 26 | 21k | 3 mo ago | [Source-reviewed in Batch 6; execution pending](backend-transcripts/30-webhooks.md) |
 | 31 | 30 | 1:48:26 | DevOps for backend engineers | Topics 29–32; safe shipping, no mandatory platform-engineering course | 86k | 3 mo ago | [Source-reviewed in Batch 6; execution pending](backend-transcripts/31-devops-for-backend-engineers.md) |
 
-The inventory exposes **search** and **file/object storage** as proposed explicit capabilities rather than small incidental examples. The existing 32-topic baseline mentions validation/files and trust boundaries but does not give these outcomes a coherent home. Recommend grouping two new topics within the data pillar: **working proposal 34 topics**, pending final gap/overlap reconciliation and owner acceptance; all transcripts are now source-reviewed. No lesson or fixed final count is approved by a title alone. Other missing practical work can strengthen existing topics rather than create a new pillar. The owner explicitly retained **0–4 YOE**.
+The inventory exposes **search** and **file/object storage** as proposed explicit capabilities rather than small incidental examples. The existing 32-topic baseline mentions validation/files and trust boundaries but does not give these outcomes a coherent home. The consolidated proposal groups these two outcomes within the data pillar: **34 topic families**, with gap/overlap reconciliation documented below and owner acceptance pending; all transcripts are now source-reviewed. No lesson or fixed final count is approved by a title alone. Other missing practical work can strengthen existing topics rather than create a new pillar. The owner explicitly retained **0–4 YOE**.
 
 ## Additional coordinator source checks
 
@@ -293,3 +293,629 @@ The owner's post-Batch-1 clarification governs later consolidation: this flagshi
 ## Batch 1 — expanded review standard completed
 
 **30 December 2026:** the owner requested the same full topic/subtopic, advanced-depth and diagram treatment as Batch 2. The [Batch 1 supplement](backend-phase140-batch1-depth.md) records all 66 supplied chapters, meaningful secondary topics/examples, announced versus explained versus narrated-demo status, advanced engineering questions, diagram/text-equivalent directions, changed-condition tasks and additional official-source checks. It supplements rather than replaces the original Batch 1 corrections above. Both Batches 1 and 2 now have the explicit expanded format; the total remains ten reviewed transcripts, not fifteen. Twenty-one transcripts await review. Application examples remain unexecuted, and final curriculum/UI approval remains pending.
+
+## Consolidated chapter-to-teaching map — 30 December 2026
+
+This appendix consolidates the six existing reviews into the [single Phase 14 curriculum proposal](../../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#consolidated-curriculum-proposal--eight-pillars-34-topic-families). It is a coverage index for authoring, not a learner menu or proof of executed examples. **31 source entries / 401 supplied chapters / 34 proposed teaching families**; the original transcripts are unchanged.
+
+**How coverage is retained:** read each row together with the linked batch record, which retains that chapter's substantive subtopics, examples, assumptions, corrections, diagram opportunities, sources and proposed checks. A chapter can reference several families; author one canonical explanation and cross-link it. The first listed family is the main teaching home. B01–B34 are planning labels, not progress/runtime IDs. Overview/context is an explicit disposition outside the technical-family count. Chapters that only announce a subject do not independently establish its depth.
+
+**Authoring closure:** bind every retained subtopic/correction in the detailed review to an actual section ID, source and check/disposition before marking the family technically complete. Chapter-count parity checks verify accounting, not semantic completeness or correctness. False source claims are corrected, not copied; ads remain source context. Security subjects stay defensive, using established libraries without cryptanalytic/attack research.
+
+### Entry 01 — roadmap for backend from first principles
+
+[Supplied transcript](backend-transcripts/01-roadmap-for-backend-from-first-principles.md) · [Detailed Batch 1 subtopics, corrections and checks](backend-phase140-batch1-depth.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 01.01 | Roadmap intro | Overview — orientation/practice philosophy; no separate technical lesson |
+| 01.02 | A high-level understanding | B01 |
+| 01.03 | HTTP protocol | B01 |
+| 01.04 | Routing | B01 |
+| 01.05 | Serialisation and deserialisation | B02 |
+| 01.06 | Authentication and authorisation | B20 / B21 |
+| 01.07 | Validation and transformation | B09 |
+| 01.08 | Middlewares | B03 |
+| 01.09 | Request context | B03 |
+| 01.10 | Handlers, controllers and services | B04 |
+| 01.11 | CRUD deepdive | B07 |
+| 01.12 | RESTful architecture and best practices | B07 |
+| 01.13 | Databases | B16 / B17 |
+| 01.14 | Business logic layer (BLL) | B04 |
+| 01.15 | Caching | B19 |
+| 01.16 | Transactional emails | B23 |
+| 01.17 | Task queuing and scheduling | B24 / B25 |
+| 01.18 | Elasticsearch | B33 |
+| 01.19 | Error handling | B08 / B13 |
+| 01.20 | Config management | B29 |
+| 01.21 | Logging, monitoring and observability | B31 |
+| 01.22 | Graceful shutdown | B06 |
+| 01.23 | Security | B22 |
+| 01.24 | Scaling and performance | B14 / B31 / B32 |
+| 01.25 | Concurrency and parallelism | B05 |
+| 01.26 | Object storage and large files | B34 |
+| 01.27 | Real-time backend systems | B27 / B28 |
+| 01.28 | Testing and code quality | B30 |
+| 01.29 | 12 factor app | B29 / B32 |
+| 01.30 | OpenAPI standards | B11 |
+| 01.31 | Webhooks | B26 |
+| 01.32 | DevOps for backend engineers | B32 |
+
+### Entry 02 — walk the path of a true backend engineer
+
+[Supplied transcript](backend-transcripts/02-walk-the-path-of-a-true-backend-engineer.md) · [Detailed Batch 1 subtopics, corrections and checks](backend-phase140-batch1-depth.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 02.01 | Course overview and philosophy | Overview — orientation/practice philosophy; no separate technical lesson |
+| 02.02 | Implementation deep dive | Overview — orientation/practice philosophy; no separate technical lesson |
+| 02.03 | Production projects and goals | Overview — orientation/practice philosophy; no separate technical lesson |
+
+### Entry 03 — what is a backend
+
+[Supplied transcript](backend-transcripts/03-what-is-a-backend.md) · [Detailed Batch 1 subtopics, corrections and checks](backend-phase140-batch1-depth.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 03.01 | What is a backend? | B01 |
+| 03.02 | How backends work? | B01 |
+| 03.03 | Why do we need backends? | B01 |
+| 03.04 | How frontends work? | B01 |
+| 03.05 | Why can't we write backend logic in frontends? | B20 / B22 |
+
+### Entry 04 — benefits of learning backend from first principles
+
+[Supplied transcript](backend-transcripts/04-benefits-of-learning-backend-from-first-principles.md) · [Detailed Batch 1 subtopics, corrections and checks](backend-phase140-batch1-depth.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 04.01 | Common backend challenges | Overview — orientation/practice philosophy; no separate technical lesson |
+| 04.02 | Understanding first principles | Overview — orientation/practice philosophy; no separate technical lesson |
+| 04.03 | Onboarding and new projects | Overview — orientation/practice philosophy; no separate technical lesson |
+| 04.04 | Overcoming language fatigue | Overview — orientation/practice philosophy; no separate technical lesson |
+| 04.05 | Applying concepts in practice | Overview — orientation/practice philosophy; no separate technical lesson |
+| 04.06 | Choosing the right tools | Overview — orientation/practice philosophy; no separate technical lesson |
+| 04.07 | Career impact and next steps | Overview — orientation/practice philosophy; no separate technical lesson |
+| 04.08 | Introduction to principles | Overview — orientation/practice philosophy; no separate technical lesson |
+
+### Entry 05 — understanding http for backend engineers
+
+[Supplied transcript](backend-transcripts/05-understanding-http-for-backend-engineers.md) · [Detailed Batch 1 subtopics, corrections and checks](backend-phase140-batch1-depth.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 05.01 | Intro | B01 |
+| 05.02 | HTTP intro | B01 |
+| 05.03 | Evolution of HTTP | B01 |
+| 05.04 | HTTP messages | B02 / B07 |
+| 05.05 | Why do we need HTTP headers | B07 |
+| 05.06 | Types of HTTP headers | B07 |
+| 05.07 | HTTP methods | B07 |
+| 05.08 | Idempotent vs non-idempotent | B07 / B12 |
+| 05.09 | OPTIONS method and CORS workflow | B20 / B22 |
+| 05.10 | CORS demo with burp suite | B22 |
+| 05.11 | Response status codes | B07 / B08 |
+| 05.12 | Response status codes demo | B07 / B08 |
+| 05.13 | HTTP caching | B19 |
+| 05.14 | HTTP content negotiation | B02 / B07 |
+| 05.15 | HTTP compression | B02 / B14 |
+| 05.16 | Persistend connections and keep-alive | B01 / B06 |
+| 05.17 | Multipart data and chunked transfer | B02 / B34 |
+| 05.18 | SSL, TLS and HTTPS | B01 / B21 |
+
+### Entry 06 — routing in backend
+
+[Supplied transcript](backend-transcripts/06-routing-in-backend.md) · [Detailed Batch 2 subtopics, corrections and checks](backend-phase140-batch2.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 06.01 | Introduction to Routing | B01 |
+| 06.02 | Demonstrating Static Routes | B01 |
+| 06.03 | Understanding Dynamic Routes | B01 / B09 |
+| 06.04 | Query Parameters | B01 / B10 |
+| 06.05 | Nested Routing | B01 |
+| 06.06 | Versioning and Deprecation | B11 |
+| 06.07 | Catch-All Route | B01 / B08 |
+| 06.08 | Conclusion | B01 |
+
+### Entry 07 — serialization and deserialization
+
+[Supplied transcript](backend-transcripts/07-serialization-and-deserialization.md) · [Detailed Batch 2 subtopics, corrections and checks](backend-phase140-batch2.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 07.01 | Client server communication | B02 |
+| 07.02 | Data transmission basics | B02 |
+| 07.03 | Serialization standards | B02 |
+| 07.04 | Introduction to JSON | B02 |
+| 07.05 | JSON in API demo | B02 / B09 |
+
+### Entry 08 — authentication and authorization
+
+[Supplied transcript](backend-transcripts/08-authentication-and-authorization.md) · [Detailed Batch 2 subtopics, corrections and checks](backend-phase140-batch2.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 08.01 | Introduction | B20 |
+| 08.02 | Historical context | B21 |
+| 08.03 | Digital era origins | B21 |
+| 08.04 | Multifactor authentication | B21 |
+| 08.05 | Modern authentication | B21 |
+| 08.06 | Session based auth | B21 |
+| 08.07 | Understanding JWT | B21 |
+| 08.08 | Hybrid auth approach | B21 |
+| 08.09 | Role of cookies | B21 / B22 |
+| 08.10 | Auth strategies compared | B21 |
+| 08.11 | API key auth | B21 |
+| 08.12 | OAuth2 explained | B21 |
+| 08.13 | OpenID Connect | B21 |
+| 08.14 | Choosing auth methods | B20 / B21 |
+| 08.15 | Introduction to Arback | B20 |
+| 08.16 | Security best practices | B21 / B22 |
+
+### Entry 09 — validations and transformations
+
+[Supplied transcript](backend-transcripts/09-validations-and-transformations.md) · [Detailed Batch 2 subtopics, corrections and checks](backend-phase140-batch2.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 09.01 | API architecture overview | B04 / B09 |
+| 09.02 | Validation and transformation | B09 |
+| 09.03 | Implementing validations | B09 |
+| 09.04 | Syntactic validation demo | B09 |
+| 09.05 | Types of validations | B09 |
+| 09.06 | Data transformation techniques | B09 |
+| 09.07 | Semantic validation demo | B09 |
+| 09.08 | Complex validation scenarios | B09 / B20 |
+| 09.09 | Transformation demo | B09 |
+| 09.10 | Type validation demo | B02 / B09 |
+| 09.11 | Frontend vs backend validation | B09 / B22 |
+
+### Entry 10 — controllers services repositories middlewares request context
+
+[Supplied transcript](backend-transcripts/10-controllers-services-repositories-middlewares-request-context.md) · [Detailed Batch 2 subtopics, corrections and checks](backend-phase140-batch2.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 10.01 | Introduction to backends | B01 / B04 |
+| 10.02 | Request lifecycle overview | B01 / B03 |
+| 10.03 | Handler responsibilities | B04 |
+| 10.04 | Validation and transformation | B09 |
+| 10.05 | Service layer role | B04 |
+| 10.06 | Repository pattern | B04 / B16 |
+| 10.07 | Middleware implementation | B03 |
+| 10.08 | Request context usage | B03 / B05 |
+
+### Entry 11 — complete rest api design
+
+[Supplied transcript](backend-transcripts/11-complete-rest-api-design.md) · [Detailed Batch 3 subtopics, corrections and checks](backend-phase140-batch3.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 11.01 | Introduction to API design | B07 |
+| 11.02 | History and core constraints | B07 |
+| 11.03 | Understanding REST principles | B07 |
+| 11.04 | URL structure and design | B01 / B07 |
+| 11.05 | API route conventions | B07 |
+| 11.06 | HTTP methods and idempotency | B07 / B12 |
+| 11.07 | API design workflow | B07 / B11 |
+| 11.08 | Resource and schema design | B07 / B09 |
+| 11.09 | Implementing CRUD operations | B07 / B17 |
+| 11.10 | Pagination and sorting | B10 |
+| 11.11 | Filtering and custom actions | B07 / B10 |
+| 11.12 | Advanced API implementation | B07 / B11 |
+| 11.13 | Consistent API design patterns | B07 / B08 |
+| 11.14 | Project resource endpoints | B07 |
+| 11.15 | API best practices summary | B07 / B11 |
+
+### Entry 12 — mastering databases with postgres
+
+[Supplied transcript](backend-transcripts/12-mastering-databases-with-postgres.md) · [Detailed Batch 3 subtopics, corrections and checks](backend-phase140-batch3.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 12.01 | Introduction to databases | B16 |
+| 12.02 | Disk-based systems | B16 |
+| 12.03 | Database management systems | B16 |
+| 12.04 | Limitations of text files | B16 / B17 |
+| 12.05 | SQL vs NoSQL | B16 |
+| 12.06 | Choosing Postgres | B16 |
+| 12.07 | Postgres data types | B02 / B16 |
+| 12.08 | Database migrations | B18 |
+| 12.09 | Designing a schema | B16 / B17 |
+| 12.10 | Data seeding | B16 / B30 |
+| 12.11 | Querying data | B16 |
+| 12.12 | Advanced database features | B16 / B17 |
+
+### Entry 13 — caching
+
+[Supplied transcript](backend-transcripts/13-caching.md) · [Detailed Batch 3 subtopics, corrections and checks](backend-phase140-batch3.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 13.01 | Understanding caching basics | B19 |
+| 13.02 | Google search caching example | B19 |
+| 13.03 | Netflix and CDN technology | B19 / B32 |
+| 13.04 | Social media trending topics | B19 |
+| 13.05 | Network level caching in depth | B19 |
+| 13.06 | DNS caching layers | B19 |
+| 13.07 | Hardware and in-memory caches | B19 / B05 |
+| 13.08 | Caching strategies and eviction | B19 |
+| 13.09 | Practical use cases for caching | B19 |
+
+### Entry 14 — task queues and background jobs
+
+[Supplied transcript](backend-transcripts/14-task-queues-and-background-jobs.md) · [Detailed Batch 3 subtopics, corrections and checks](backend-phase140-batch3.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 14.01 | Introduction to background jobs | B23 |
+| 14.02 | How background tasks work | B23 / B25 |
+| 14.03 | Technical architecture | B23 / B25 |
+| 14.04 | Types of background tasks | B23 / B24 |
+| 14.05 | Design considerations | B23 / B25 |
+| 14.06 | Best practices and summary | B23 / B25 |
+
+### Entry 15 — full text search
+
+[Supplied transcript](backend-transcripts/15-full-text-search.md) · [Detailed Batch 3 subtopics, corrections and checks](backend-phase140-batch3.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 15.01 | The SQL search problem | B33 |
+| 15.02 | Requirements for better search | B33 |
+| 15.03 | Databases as librarians | B33 |
+| 15.04 | The information explosion | B33 |
+| 15.05 | Inverted index technology | B33 |
+| 15.06 | Apache Lucene and Elasticsearch | B33 |
+| 15.07 | Relevance scoring algorithms | B33 |
+| 15.08 | Advanced search features | B33 |
+| 15.09 | Elasticsearch use cases | B33 |
+| 15.10 | Demo project setup | B33 |
+| 15.11 | Populating the databases | B33 |
+| 15.12 | API implementation | B33 |
+| 15.13 | Performance benchmark results | B33 / B31 |
+
+### Entry 16 — error handling and fault tolerance
+
+[Supplied transcript](backend-transcripts/16-error-handling-and-fault-tolerance.md) · [Detailed Batch 4 subtopics, corrections and checks](backend-phase140-batch4.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 16.01 | The reality of backend errors | B08 / B13 |
+| 16.02 | Understanding logic errors | B04 / B30 |
+| 16.03 | Database error management | B08 / B17 |
+| 16.04 | External service failures | B13 |
+| 16.05 | Input validation best practices | B09 |
+| 16.06 | Configuration error prevention | B29 |
+| 16.07 | Proactive error detection | B30 |
+| 16.08 | Monitoring and observability | B31 |
+| 16.09 | Handling errors gracefully | B08 / B13 |
+| 16.10 | Global error handling | B03 / B08 |
+| 16.11 | Security implications | B22 |
+
+### Entry 17 — configuration management
+
+[Supplied transcript](backend-transcripts/17-configuration-management.md) · [Detailed Batch 4 subtopics, corrections and checks](backend-phase140-batch4.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 17.01 | Introduction to config | B29 |
+| 17.02 | E-commerce example | B29 |
+| 17.03 | Challenges in modern systems | B29 |
+| 17.04 | Sponsor: Sevalla | Source context only — sponsorship; not a learner requirement |
+| 17.05 | Types of configuration | B29 |
+| 17.06 | Config storage and sources | B29 |
+| 17.07 | Environment specific config | B29 |
+| 17.08 | Security and validation | B29 / B22 |
+
+### Entry 18 — logging monitoring and observability
+
+[Supplied transcript](backend-transcripts/18-logging-monitoring-and-observability.md) · [Detailed Batch 4 subtopics, corrections and checks](backend-phase140-batch4.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 18.01 | Introduction to observability | B31 |
+| 18.02 | Why distributed systems need it | B31 |
+| 18.03 | The fundamentals of logging | B31 |
+| 18.04 | Monitoring system health | B31 |
+| 18.05 | The three pillars of observability | B31 |
+| 18.06 | Debugging workflow | B31 |
+| 18.07 | Platform as a service options | B31 / B32 |
+| 18.08 | Log levels and formatting | B31 |
+| 18.09 | Implementing monitoring in Go | B31 |
+| 18.10 | Instrumenting code for traces | B03 / B31 |
+| 18.11 | Reviewing data in New Relic | B31 |
+
+### Entry 19 — graceful shutdown
+
+[Supplied transcript](backend-transcripts/19-graceful-shutdown.md) · [Detailed Batch 4 subtopics, corrections and checks](backend-phase140-batch4.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 19.01 | The problem of shutdowns | B06 |
+| 19.02 | Process lifecycle | B06 |
+| 19.03 | Interprocess communication | B06 |
+| 19.04 | Polite termination signals | B06 |
+| 19.05 | Handling SIGINT interrupts | B06 |
+| 19.06 | The kill signal | B06 |
+| 19.07 | Connection draining | B06 |
+| 19.08 | Setting timeouts | B06 / B13 |
+| 19.09 | Resource cleanup | B06 / B15 |
+| 19.10 | Implementation example | B06 |
+
+### Entry 20 — backend security
+
+[Supplied transcript](backend-transcripts/20-backend-security.md) · [Detailed Batch 4 subtopics, corrections and checks](backend-phase140-batch4.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 20.01 | Introduction to Security | B22 |
+| 20.02 | Injection Attacks Overview | B22 |
+| 20.03 | SQL Injection Deep Dive | B22 |
+| 20.04 | Parameterized Queries (Prevention) | B22 |
+| 20.05 | Command Injection | B22 |
+| 20.06 | Authentication Security & Password Storage | B21 |
+| 20.07 | Session Management & Cookie Security | B21 |
+| 20.08 | JWT & Stateless Authentication | B21 |
+| 20.09 | Rate Limiting Strategies | B14 |
+| 20.10 | Authorization Vulnerabilities (BOLA/BFLA) | B20 |
+| 20.11 | Cross-Site Scripting (XSS) | B22 |
+| 20.12 | CSRF Overview | B21 / B22 |
+| 20.13 | Security Misconfiguration | B22 / B29 |
+| 20.14 | Security Mindset & Resources | B22 |
+
+### Entry 21 — scaling and performance part 1
+
+[Supplied transcript](backend-transcripts/21-scaling-and-performance-part-1.md) · [Detailed Batch 5 subtopics, corrections and checks](backend-phase140-batch5.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 21.01 | Introduction | B31 |
+| 21.02 | What is Latency? | B31 |
+| 21.03 | Why Averages Are Misleading | B31 |
+| 21.04 | Percentiles: P50, P90, P99 | B31 |
+| 21.05 | Throughput Explained | B31 |
+| 21.06 | Utilization & The Latency Curve | B14 / B31 |
+| 21.07 | Finding Bottlenecks: Measure, Don't Guess | B31 |
+| 21.08 | Profiling & Distributed Tracing | B31 |
+| 21.09 | The N+1 Query Problem | B16 |
+| 21.10 | Database Indexes Deep Dive | B16 |
+| 21.11 | Connection Pooling (Internal vs External) | B15 |
+| 21.12 | Caching Strategies & Invalidation | B19 |
+| 21.13 | Cache Hit Ratio | B19 / B31 |
+| 21.14 | Vertical Scaling (Scaling Up) | B14 / B32 |
+| 21.15 | Horizontal Scaling (Scaling Out) | B06 / B14 / B32 |
+
+### Entry 22 — scaling and performance part 2
+
+[Supplied transcript](backend-transcripts/22-scaling-and-performance-part-2.md) · [Detailed Batch 5 subtopics, corrections and checks](backend-phase140-batch5.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 22.01 | Introduction & Recap | B32 |
+| 22.02 | Statelessness: The Key to Horizontal Scaling | B06 / B32 |
+| 22.03 | Load Balancers & Algorithms | B14 / B32 |
+| 22.04 | Database Scaling (Read Replicas & Sharding) | B16 / B32 |
+| 22.05 | Content Delivery Networks (CDNs) | B19 / B34 |
+| 22.06 | Edge Computing | B32 |
+| 22.07 | Asynchronous Processing & Background Jobs | B23 |
+| 22.08 | Microservices vs Monolith | B04 / B32 |
+| 22.09 | Serverless Computing | B06 / B32 |
+| 22.10 | Key Takeaways & Mental Models | B32 |
+
+### Entry 23 — concurrency and parallelism
+
+[Supplied transcript](backend-transcripts/23-concurrency-and-parallelism.md) · [Detailed Batch 5 subtopics, corrections and checks](backend-phase140-batch5.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 23.01 | Introduction: Why Concurrency Matters | B05 |
+| 23.02 | The Cost of Not Using Concurrency | B05 |
+| 23.03 | IO Bound vs CPU Bound Operations | B05 |
+| 23.04 | Concurrency vs Parallelism Explained | B05 |
+| 23.05 | Visualizing Concurrent Request Handling | B05 |
+| 23.06 | Threading Model Deep Dive | B05 |
+| 23.07 | Thread Overhead & Context Switching | B05 |
+| 23.08 | Event Loop Model Deep Dive | B05 |
+| 23.09 | Async/Await Explained | B05 |
+| 23.10 | Virtual Threads & Goroutines (Go Runtime) | B05 |
+| 23.11 | How Async/Await Works Under the Hood (State Machines) | B05 |
+| 23.12 | Race Conditions & Shared State Problems | B05 / B17 |
+| 23.13 | Solutions: Locks, Mutexes & Channels | B05 / B17 |
+| 23.14 | Summary & Key Takeaways | B05 |
+
+### Entry 24 — object storage part 1
+
+[Supplied transcript](backend-transcripts/24-object-storage-part-1.md) · [Detailed Batch 5 subtopics, corrections and checks](backend-phase140-batch5.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 24.01 | Introduction: the backend you already have | B34 |
+| 24.02 | The naive design: save the file, store the path | B34 |
+| 24.03 | Where it breaks: size, memory and the 4 GB video | B02 / B14 / B34 |
+| 24.04 | Ephemeral disks and three instances | B06 / B34 |
+| 24.05 | Why object storage exists | B34 |
+| 24.06 | Problem 1: the disk is ephemeral | B06 / B34 |
+| 24.07 | Problem 2: horizontal scaling | B06 / B34 |
+| 24.08 | Problem 4: durability | B34 |
+| 24.09 | Problem 5: downloads through your server | B14 / B34 |
+| 24.10 | Three kinds of storage: block, file, object | B34 |
+| 24.11 | Object storage: the interface | B34 |
+| 24.12 | The trade-offs, and what you get back | B34 |
+| 24.13 | What an object actually is | B34 |
+| 24.14 | Folders are an illusion | B34 |
+| 24.15 | Designing the key | B34 |
+| 24.16 | Behind the interface: the two planes | B34 |
+| 24.17 | Eleven nines and erasure coding | B34 |
+| 24.18 | The metadata plane | B34 |
+| 24.19 | Conditional writes: If-None-Match and If-Match | B17 / B34 |
+| 24.20 | Getting the file in: two architectures | B34 |
+| 24.21 | The buffering trap, and streaming | B14 / B34 |
+| 24.22 | The ceiling you cannot stream past | B14 / B34 |
+| 24.23 | Pre-signed URLs | B21 / B34 |
+| 24.24 | The hole in a signed URL: POST policies | B09 / B34 |
+| 24.25 | The two-phase flow: telling your database | B17 / B34 |
+| 24.26 | Cleanup: the uploads that never finish | B34 |
+| 24.27 | CORS | B22 / B34 |
+
+### Entry 25 — object storage part 2
+
+[Supplied transcript](backend-transcripts/25-object-storage-part-2.md) · [Detailed Batch 5 subtopics, corrections and checks](backend-phase140-batch5.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 25.01 | Why a single PUT stops working | B34 |
+| 25.02 | Multipart upload: the three calls | B34 |
+| 25.03 | Choosing the part size, and the 10,000 part cap | B34 |
+| 25.04 | The ETag trap on multipart objects | B34 |
+| 25.05 | Abandoned uploads: the storage you pay for and cannot see | B34 |
+| 25.06 | Pre-signed URLs and multipart, the full architecture | B34 |
+| 25.07 | Four implementation notes, and resumable uploads | B34 |
+| 25.08 | Demo: a 2 GB upload, 125 parts, five at a time | B34 |
+| 25.09 | Downloads: never proxy them through your server | B34 |
+| 25.10 | Pattern 1: a public bucket, or a CDN in front of a private one | B19 / B34 |
+| 25.11 | Pattern 2: pre-signed GET, and why it kills your cache | B19 / B34 |
+| 25.12 | Range requests: 206, Content-Range and 416 | B07 / B34 |
+| 25.13 | What ranges unlock: seeking, resuming, parallel downloads | B34 |
+| 25.14 | Demo: range requests against MinIO | B34 |
+| 25.15 | Segmented streaming, HLS and DASH | B34 |
+| 25.16 | What changes on the storage side (nothing) | B34 |
+| 25.17 | Cost: storage, operations and egress | B34 |
+| 25.18 | Recap of both parts | B34 |
+
+### Entry 26 — real time backends
+
+[Supplied transcript](backend-transcripts/26-real-time-backends.md) · [Detailed Batch 6 subtopics, corrections and checks](backend-phase140-batch6.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 26.01 | Intro | B27 |
+| 26.02 | Polling | B27 |
+| 26.03 | What polling costs | B14 / B27 |
+| 26.04 | Long polling | B27 |
+| 26.05 | Server-sent events | B27 |
+| 26.06 | One direction only | B27 |
+| 26.07 | The WebSocket handshake | B27 |
+| 26.08 | Frames, and the mask bit | B27 |
+| 26.09 | Ping, pong, and a connection that is already dead | B28 |
+| 26.10 | One machine: file descriptors | B28 |
+| 26.11 | Ports, and the four-tuple | B28 |
+| 26.12 | Memory per connection | B28 |
+| 26.13 | The second machine | B28 |
+| 26.14 | Publish and subscribe | B25 / B28 |
+| 26.15 | At most once, and catching up | B28 |
+| 26.16 | Fan-out, and reconnect storms | B14 / B28 |
+| 26.17 | What we measured | B28 / B31 |
+
+### Entry 27 — testing for backend engineers
+
+[Supplied transcript](backend-transcripts/27-testing-for-backend-engineers.md) · [Detailed Batch 6 subtopics, corrections and checks](backend-phase140-batch6.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 27.01 | A backend with zero tests | B30 |
+| 27.02 | What a test actually is | B30 |
+| 27.03 | The first test, red then green | B30 |
+| 27.04 | Unit, integration, end to end | B30 |
+| 27.05 | The test pyramid and test sizes | B30 |
+| 27.06 | Test doubles: dummy, stub, spy, mock, fake | B30 |
+| 27.07 | Dependency injection and the functional core | B04 / B30 |
+| 27.08 | Testing the database with Testcontainers | B17 / B30 |
+| 27.09 | Network and time in tests | B13 / B30 |
+| 27.10 | TDD: red, green, refactor | B30 |
+| 27.11 | Flaky tests and their causes | B30 |
+| 27.12 | Code coverage, what it can and cannot say | B30 |
+| 27.13 | Mutation testing with Stryker | B30 |
+| 27.14 | Cyclomatic and cognitive complexity | B30 |
+| 27.15 | Linters, formatters and type checkers | B09 / B30 |
+
+### Entry 28 — twelve factor app
+
+[Supplied transcript](backend-transcripts/28-twelve-factor-app.md) · [Detailed Batch 6 subtopics, corrections and checks](backend-phase140-batch6.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 28.01 | The twelve-factor app, and why it runs our lives | B29 / B32 |
+| 28.02 | Where it came from: Heroku, 2011, software erosion | B29 / B32 |
+| 28.03 | Who owns it now: open-sourced, and being revised | B29 / B32 |
+| 28.04 | I. Codebase | B32 |
+| 28.05 | II. Dependencies | B29 / B32 |
+| 28.06 | III. Config | B29 |
+| 28.07 | IV. Backing services | B29 |
+| 28.08 | V. Build, release, run | B32 |
+| 28.09 | VI. Processes | B06 |
+| 28.10 | VII. Port binding | B01 / B06 |
+| 28.11 | VIII. Concurrency | B05 / B14 |
+| 28.12 | IX. Disposability | B06 |
+| 28.13 | X. Dev/prod parity | B29 / B30 |
+| 28.14 | XI. Logs | B31 |
+| 28.15 | XII. Admin processes, and the live formation | B24 / B32 |
+
+### Entry 29 — openapi
+
+[Supplied transcript](backend-transcripts/29-openapi.md) · [Detailed Batch 6 subtopics, corrections and checks](backend-phase140-batch6.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 29.01 | The knowledge that lives in three places | B11 |
+| 29.02 | A signature for the remote call | B11 |
+| 29.03 | One file, and the programs that read it | B11 |
+| 29.04 | What OpenAPI is, and where it came from | B11 |
+| 29.05 | The document: info, servers, paths | B11 |
+| 29.06 | Operations, parameters and the request body | B11 |
+| 29.07 | Responses and the Schema Object | B11 |
+| 29.08 | Code-first and design-first | B11 |
+| 29.09 | The design-first pipeline: lint, mock, generate | B11 |
+| 29.10 | Test the server against the file | B11 / B30 |
+| 29.11 | GitHub, Stripe, and the standard | B11 |
+| 29.12 | What OpenAPI is, in one sentence | B11 |
+
+### Entry 30 — webhooks
+
+[Supplied transcript](backend-transcripts/30-webhooks.md) · [Detailed Batch 6 subtopics, corrections and checks](backend-phase140-batch6.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 30.01 | What a webhook is: the server calls you | B26 |
+| 30.02 | Polling against pushing | B26 / B27 |
+| 30.03 | Where the name came from, and who sends them | B26 |
+| 30.04 | One delivery, end to end: the receiver | B26 |
+| 30.05 | The anatomy of a delivery, and the timeouts | B13 / B26 |
+| 30.06 | Handshakes, and a tunnel to your laptop | B26 |
+| 30.07 | Trusting a delivery: the threat | B21 / B26 |
+| 30.08 | Five ways to prove it, and HMAC | B21 / B26 |
+| 30.09 | What exactly is signed, and the raw-body trap | B21 / B26 |
+| 30.10 | Replays, and constant-time comparison | B21 / B26 |
+| 30.11 | SSRF: the provider's own danger | B22 / B26 |
+| 30.12 | At least once: idempotency and ordering | B25 / B26 |
+| 30.13 | Retries, backoff, and the clock against the load | B13 / B26 |
+| 30.14 | Building your own: the outbox | B23 / B26 |
+| 30.15 | The dispatcher: sign, POST, record, retry | B26 |
+| 30.16 | When a webhook is the wrong tool: syncing | B26 |
+| 30.17 | The event log: the right way to sync | B26 / B28 |
+
+### Entry 31 — devops for backend engineers
+
+[Supplied transcript](backend-transcripts/31-devops-for-backend-engineers.md) · [Detailed Batch 6 subtopics, corrections and checks](backend-phase140-batch6.md).
+
+| Source chapter | Supplied chapter title | Teaching home / explicit disposition |
+|---|---|---|
+| 31.01 | What DevOps is, and why it exists | B32 |
+| 31.02 | How it is measured: the four DORA numbers | B31 / B32 |
+| 31.03 | Git branching: trunk, git-flow, releases | B32 |
+| 31.04 | Continuous integration: the pipeline, GitHub Actions | B32 |
+| 31.05 | Secrets, and how the pipeline talks to the cloud | B22 / B29 / B32 |
+| 31.06 | What a container is | B32 |
+| 31.07 | Namespaces, cgroups, a container from scratch | B05 / B32 |
+| 31.08 | Images, layers, and the Dockerfile | B32 |
+| 31.09 | Registries, runtimes, the OCI, and scanning the image | B22 / B32 |
+| 31.10 | Running it on one machine: systemd, TLS, Kamal | B06 / B32 |
+| 31.11 | Kubernetes: the cluster, pods, the control loop | B32 |
+| 31.12 | Manifests, rollouts, and the ladder of hosting | B06 / B32 |
+| 31.13 | Shipping a change safely: rolling, blue-green, canary | B18 / B32 |
+| 31.14 | GitOps and Argo CD | B32 |
+| 31.15 | Infrastructure as code: Terraform, state, drift | B29 / B32 |
+| 31.16 | Keeping it up: SLOs, on-call, incidents, postmortems | B31 / B32 |
+| 31.17 | Trusting what you ship: the supply chain and xz | B22 / B32 |
+| 31.18 | The whole picture, end to end | B32 |
