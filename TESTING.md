@@ -1,3 +1,7 @@
+## Backend transcript intake — verification
+
+Saved supplied transcripts 1–31 as separate Markdown source records with attribution, available source URLs, timestamps and pending-review status. Checked file presence, transcripts 1 and 3–31 against their supplied attachments, and tracking consistency. No application code or Knowledge export changed; no application tests needed for this source-record update. Technical transcript reviews remain pending.
+
 ## Phase 14 planning and research — 29 December 2026
 
 Documentation/research only. Verified all 31 supplied playlist entries have coverage mappings; 18 selected sources plus ten additional coordinator checks are attributed with limits. Confirmed 0–4 YOE, service-led/static-module boundaries and eight proposed subphases are synced in the existing plan/checklist/roadmap/status/handoff. Search/object storage are two explicit proposed additions, not silently approved lessons. Local Markdown references, source-label counts, phase boundaries and diff scope/whitespace were checked. No application code, runtime, package, data/progress, seed, embedding or publication change; no server/client tests, build or lint rerun for this planning-only work. Transcripts, technical lesson verification, final topic/stack/UI approval, independent review and learner validation remain pending.

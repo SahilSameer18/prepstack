@@ -9,6 +9,7 @@ The owner selects Backend Engineering next, before Phase 9, confirms **0–4 YOE
 - [x] Read the existing Phase 14 scope, preserve the original eight-pillar/32-topic baseline and record the accepted product/teaching boundary.
 - [x] Gather initial attributed first-party engineering, regional employer and practitioner/mistake evidence with clear anecdotal/access limits; staff advice does not certify our curriculum.
 - [x] Map all 31 provided titles and identify explicit search/object-storage candidates; working proposal 34 topics, not a silently approved count.
+- [x] Register the exact Sriniously playlist URL/ID and latest supplied 31-entry metadata; retain source numbering, durations, view/age snapshots and per-entry transcript status. Direct web access returned no video list, so metadata is owner-supplied; 31/31 transcripts received and saved separately; 0/31 completed technical reviews.
 - [x] Propose eight implementation subphases (14.0–14.7), including complete learner-facing examples and desktop/mobile UI before coding.
 - [ ] Receive/read/map the actual transcripts; verify claims and gaps against primary docs. No videos/transcripts claimed reviewed from titles.
 - [ ] Settle the final topic order/count, concrete local verification stack and learner-facing/UI proposals with the owner before implementation.

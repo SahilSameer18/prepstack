@@ -96,41 +96,47 @@ Before authoring, map the supplied transcripts against these exact 32 topics and
 
 ## Owner-supplied playlist inventory and coverage mapping
 
-Added by the coordinator after the initial research. The owner pasted **31 video titles/durations**, with source labels 21.1 and 21.2 counted separately. The [creator homepage](https://www.sriniously.com/) describes a “30-part” series; part labels and individual video count need not match. This is a user-supplied title inventory, not independently verified current YouTube metadata, a transcript audit or evidence that any video was watched. Titles are retained for source identification; their marketing claims are not adopted. Views/likes are excluded from curriculum decisions. Exact video URLs will be recorded with the supplied transcripts.
+The owner supplied the exact [Backend from first principles playlist](https://www.youtube.com/playlist?list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1), by **Sriniously**, and its displayed inventory. Playlist ID: `PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1`. The latest supplied snapshot shows **31 videos / 2,042,496 playlist views**; these are owner-provided, time-sensitive metadata, not learning-quality evidence. The supplied description is: “A set of videos where we explore backend systems from the most fundamental concepts.”
 
-| Entry | Source label | Supplied duration | Supplied title | Current baseline / proposed home |
-|---|---|---|---|---|
-| 1 | 1 | 31:24 | Roadmap for backend from first principles | Overview and source map; not another roadmap product |
-| 2 | 2 | 3:53 | Walk the path of a true backend engineer | Overview: engineering habits and expectations |
-| 3 | 3 | 19:01 | What is a Backend, how do they work and why do we need them? | Topic 1 beginner prelude and request flow |
-| 4 | 4 | 10:11 | Benefits of learning backend engineering from first principles | Optional overview motivation; no separate compulsory chapter |
-| 5 | 5 | 1:18:13 | Understanding HTTP for backend engineers, where it all starts | Topics 1/7; link Networking for protocol foundations |
-| 6 | 6 | 24:04 | What is Routing in Backend? How Requests Find Their Way Home | Topics 1/3: routing and request context |
-| 7 | 7 | 21:48 | Serialization and Deserialization for backend engineers | Topic 2 |
-| 8 | 8 | 1:35:57 | Authentication and authorization for backend engineers | Topics 20–22 |
-| 9 | 9 | 42:48 | Validations and transformations for backend engineers | Topic 9 |
-| 10 | 10 | 59:57 | What are controllers, services, repositories, middlewares and request context? | Topics 3/4 |
-| 11 | 11 | 2:03:34 | Complete REST API Design | Topics 7/8/10/11; verify claims against primary standards |
-| 12 | 12 | 2:45:25 | Mastering Databases with Postgres | Topics 15–18; reuse SQL/DBMS prerequisites instead of another database course |
-| 13 | 13 | 1:04:23 | Caching, the secret behind it all | Topic 19 |
-| 14 | 14 | 55:47 | Task queues and background jobs | Topics 23–25 |
-| 15 | 15 | 32:08 | Full text search using Elasticsearch for blazingly fast search | Proposed explicit search outcome; no universal speed or required-engine claim |
-| 16 | 16 | 1:09:25 | Error Handling and Building Fault Tolerant Systems | Topics 8/12/13/14 |
-| 17 | 17 | 36:14 | Production-grade Configuration Management | Topic 29 |
-| 18 | 18 | 39:51 | Logging, Monitoring and Observability | Topic 31 |
-| 19 | 19 | 35:56 | Graceful Shutdown | Topics 6/24 |
-| 20 | 20 | 2:50:03 | Backend Security: Everything You Need to Know | Topics 20–22; title does not establish completeness |
-| 21 | 21.1 | 1:47:31 | Backend Scaling and Performance Engineering: Part-1 | Topics 5/14–16/28/31; HLD reference for broader architecture |
-| 22 | 21.2 | 2:18:11 | Backend Scaling and Performance Engineering: Part-2 | Topics 14–19/28/31/32; scope after transcript review |
-| 23 | 22 | 1:28:06 | Concurrency & Parallelism: IO Bound vs CPU Bound | Topics 5/14/17/25; OS/LLD prerequisites |
-| 24 | 23 | 1:29:29 | Object Storage - Everything You Need to Know: Part -1 | Proposed explicit file/object-storage outcome |
-| 25 | 24 | 49:37 | Object Storage - Everything You Need to Know: Part -2 | Same storage outcome with deeper failure/lifecycle cases |
-| 26 | 25 | 51:54 | Real-Time Backends | Topics 27/28 |
-| 27 | 26 | 1:24:32 | Testing for Backend Engineers: mocks, TDD and coverage | Topic 30; testing also accompanies every authored batch |
-| 28 | 27 | 1:33:18 | The Twelve-Factor App | Topics 6/29/32; engineering guidance with scope/context |
-| 29 | 28 | 43:55 | OpenAPI: The universal contract between clients and servers | Topic 11 |
-| 30 | 29 | 56:07 | Webhooks: how the server calls you | Topic 26 |
-| 31 | 30 | 1:48:26 | DevOps for backend engineers | Topics 29–32; safe shipping, no mandatory platform-engineering course |
+**Access check:** the playlist URL was opened with the web tool, but its returned text contained only YouTube footer/navigation rather than video entries. Therefore titles, durations, views and relative upload ages below remain explicitly **owner-supplied**; individual video URLs/IDs and current YouTube counts were not independently verified. No video was watched and no transcript was read from this metadata check.
+
+The [creator homepage](https://www.sriniously.com/) describes a “30-part” series. The inventory has **31 actual entries** because source labels **21.1 and 21.2** are separate videos. Preserve both source numbering and sequential entry number when matching transcripts. Titles are retained for identification; marketing claims are not adopted. Relative ages are stored as supplied, not converted into invented publication dates. Individual video URLs will be recorded with each provided transcript.
+
+**Intake state:** 31 titles registered; **31 transcripts received / 0 completed transcript reviews / 0 transcript claim-verification passes**. This is separate from the primary-source curriculum research above. All 31 entries are saved separately; transcript intake is complete, while technical reviews remain pending. As material arrives, record the provided file/URL, review status, concepts, verified/corrected claims, prerequisites/overlap, gaps, target lesson and proposed practical checks. The owner requested separate Markdown source records in `backend-transcripts/`; these are not automatically committed, published or embedded.
+
+| Entry | Source label | Supplied duration | Supplied title | Current baseline / proposed home | Supplied views | Supplied age | Transcript review |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 31:24 | Roadmap for backend from first principles | Overview and source map; not another roadmap product | 1.2m | 2 yr ago | [Received; review pending](backend-transcripts/01-roadmap-for-backend-from-first-principles.md) |
+| 2 | 2 | 3:53 | Walk the path of a true backend engineer | Overview: engineering habits and expectations | 219k | 2 yr ago | [Received; review pending](backend-transcripts/02-walk-the-path-of-a-true-backend-engineer.md) |
+| 3 | 3 | 19:01 | What is a Backend, how do they work and why do we need them? | Topic 1 beginner prelude and request flow | 288k | 2 yr ago | [Received; review pending](backend-transcripts/03-what-is-a-backend.md) |
+| 4 | 4 | 10:11 | Benefits of learning backend engineering from first principles | Optional overview motivation; no separate compulsory chapter | 148k | 2 yr ago | [Received; review pending](backend-transcripts/04-benefits-of-learning-backend-from-first-principles.md) |
+| 5 | 5 | 1:18:13 | Understanding HTTP for backend engineers, where it all starts | Topics 1/7; link Networking for protocol foundations | 389k | 2 yr ago | [Received; review pending](backend-transcripts/05-understanding-http-for-backend-engineers.md) |
+| 6 | 6 | 24:04 | What is Routing in Backend? How Requests Find Their Way Home | Topics 1/3: routing and request context | 141k | 2 yr ago | [Received; review pending](backend-transcripts/06-routing-in-backend.md) |
+| 7 | 7 | 21:48 | Serialization and Deserialization for backend engineers | Topic 2 | 107k | 2 yr ago | [Received; review pending](backend-transcripts/07-serialization-and-deserialization.md) |
+| 8 | 8 | 1:35:57 | Authentication and authorization for backend engineers | Topics 20–22 | 223k | 2 yr ago | [Received; review pending](backend-transcripts/08-authentication-and-authorization.md) |
+| 9 | 9 | 42:48 | Validations and transformations for backend engineers | Topic 9 | 79k | 1 yr ago | [Received; review pending](backend-transcripts/09-validations-and-transformations.md) |
+| 10 | 10 | 59:57 | What are controllers, services, repositories, middlewares and request context? | Topics 3/4 | 90k | 1 yr ago | [Received; review pending](backend-transcripts/10-controllers-services-repositories-middlewares-request-context.md) |
+| 11 | 11 | 2:03:34 | Complete REST API Design | Topics 7/8/10/11; verify claims against primary standards | 159k | 1 yr ago | [Received; review pending](backend-transcripts/11-complete-rest-api-design.md) |
+| 12 | 12 | 2:45:25 | Mastering Databases with Postgres | Topics 15–18; reuse SQL/DBMS prerequisites instead of another database course | 152k | 1 yr ago | [Received; review pending](backend-transcripts/12-mastering-databases-with-postgres.md) |
+| 13 | 13 | 1:04:23 | Caching, the secret behind it all | Topic 19 | 71k | 1 yr ago | [Received; review pending](backend-transcripts/13-caching.md) |
+| 14 | 14 | 55:47 | Task queues and background jobs | Topics 23–25 | 54k | 1 yr ago | [Received; review pending](backend-transcripts/14-task-queues-and-background-jobs.md) |
+| 15 | 15 | 32:08 | Full text search using Elasticsearch for blazingly fast search | Proposed explicit search outcome; no universal speed or required-engine claim | 34k | 1 yr ago | [Received; review pending](backend-transcripts/15-full-text-search.md) |
+| 16 | 16 | 1:09:25 | Error Handling and Building Fault Tolerant Systems | Topics 8/12/13/14 | 34k | 1 yr ago | [Received; review pending](backend-transcripts/16-error-handling-and-fault-tolerance.md) |
+| 17 | 17 | 36:14 | Production-grade Configuration Management | Topic 29 | 25k | 1 yr ago | [Received; review pending](backend-transcripts/17-configuration-management.md) |
+| 18 | 18 | 39:51 | Logging, Monitoring and Observability | Topic 31 | 29k | 1 yr ago | [Received; review pending](backend-transcripts/18-logging-monitoring-and-observability.md) |
+| 19 | 19 | 35:56 | Graceful Shutdown | Topics 6/24 | 23k | 1 yr ago | [Received; review pending](backend-transcripts/19-graceful-shutdown.md) |
+| 20 | 20 | 2:50:03 | Backend Security: Everything You Need to Know | Topics 20–22; title does not establish completeness | 56k | 1 yr ago | [Received; review pending](backend-transcripts/20-backend-security.md) |
+| 21 | 21.1 | 1:47:31 | Backend Scaling and Performance Engineering: Part-1 | Topics 5/14–16/28/31; HLD reference for broader architecture | 43k | 1 yr ago | [Received; review pending](backend-transcripts/21-scaling-and-performance-part-1.md) |
+| 22 | 21.2 | 2:18:11 | Backend Scaling and Performance Engineering: Part-2 | Topics 14–19/28/31/32; scope after transcript review | 31k | 1 yr ago | [Received; review pending](backend-transcripts/22-scaling-and-performance-part-2.md) |
+| 23 | 22 | 1:28:06 | Concurrency & Parallelism: IO Bound vs CPU Bound | Topics 5/14/17/25; OS/LLD prerequisites | 49k | 11 mo ago | [Received; review pending](backend-transcripts/23-concurrency-and-parallelism.md) |
+| 24 | 23 | 1:29:29 | Object Storage - Everything You Need to Know: Part -1 | Proposed explicit file/object-storage outcome | 45k | 4 mo ago | [Received with page context; review pending](backend-transcripts/24-object-storage-part-1.md) |
+| 25 | 24 | 49:37 | Object Storage - Everything You Need to Know: Part -2 | Same storage outcome with deeper failure/lifecycle cases | 26k | 4 mo ago | [Received; review pending](backend-transcripts/25-object-storage-part-2.md) |
+| 26 | 25 | 51:54 | Real-Time Backends | Topics 27/28 | 48k | 4 mo ago | [Received; review pending](backend-transcripts/26-real-time-backends.md) |
+| 27 | 26 | 1:24:32 | Testing for Backend Engineers: mocks, TDD and coverage | Topic 30; testing also accompanies every authored batch | 26k | 3 mo ago | [Received; review pending](backend-transcripts/27-testing-for-backend-engineers.md) |
+| 28 | 27 | 1:33:18 | The Twelve-Factor App | Topics 6/29/32; engineering guidance with scope/context | 25k | 3 mo ago | [Received; review pending](backend-transcripts/28-twelve-factor-app.md) |
+| 29 | 28 | 43:55 | OpenAPI: The universal contract between clients and servers | Topic 11 | 26k | 3 mo ago | [Received; review pending](backend-transcripts/29-openapi.md) |
+| 30 | 29 | 56:07 | Webhooks: how the server calls you | Topic 26 | 21k | 3 mo ago | [Received; review pending](backend-transcripts/30-webhooks.md) |
+| 31 | 30 | 1:48:26 | DevOps for backend engineers | Topics 29–32; safe shipping, no mandatory platform-engineering course | 86k | 3 mo ago | [Received; review pending](backend-transcripts/31-devops-for-backend-engineers.md) |
 
 The inventory exposes **search** and **file/object storage** as proposed explicit capabilities rather than small incidental examples. The existing 32-topic baseline mentions validation/files and trust boundaries but does not give these outcomes a coherent home. Recommend grouping two new topics within the data pillar: **working proposal 34 topics**, pending actual transcripts, complete gap/overlap audit and owner acceptance. No lesson or fixed final count is approved by a title alone. Other missing practical work can strengthen existing topics rather than create a new pillar. The owner explicitly retained **0–4 YOE**.
 
