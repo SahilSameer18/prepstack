@@ -1,6 +1,18 @@
+## Backend Batch 1 coverage/depth upgrade — 30 December 2026
+
+The [Batch 1 supplement](docs/content/source-notes/backend-phase140-batch1-depth.md) retains the earlier corrections and adds all 66 chapter mappings, twelve advanced-depth threads, ten diagram storyboards with text equivalents and eight transfer cases. Re-inspected the supplied texts; checked table counts (32/3/5/8/18), local links, unchanged transcript archives, research-only diff and whitespace. Seven additional official documents were opened with inspected sections/limits recorded. Both batches are now documented to the expanded standard; this does not increase the reviewed transcript count beyond ten. No application examples, demos, tests, build, lint, security experiments, seeds or embeddings executed. Proposed checks and independent human/learner review remain pending.
+
+## Backend Batch 2 source review — 30 December 2026
+
+[Batch 2 research](docs/content/source-notes/backend-phase140-batch2.md) covers complete supplied-text readings of entries 6–10 and all 48 chapter mappings, primary-document checks, corrections/uncertainties, advanced-depth questions and proposed diagrams. Checked coverage-table counts, local source links, ten reviewed/21 pending tracking, original transcript preservation, diff scope and whitespace. This is documentation/source research: no application code, examples, demos, security probes, servers, tests, benchmarks, build, lint, Knowledge export, paid APIs, seeds or embeddings were run or changed. Future verification ideas are explicitly unexecuted; human/learner review and content/UI approval remain separate. Batch 1's detailed-format expansion is complete in the linked entry above.
+
+## Backend Batch 1 source review — 30 December 2026
+
+Read all five supplied transcripts (entries 1–5) and recorded timestamped corrections and qualifications in the [existing research ledger](docs/content/source-notes/backend-phase140.md#batch-1--transcript-source-review). Selected consequential claims were checked against opened primary standards and official documentation. This is source verification, not execution of video demos or lesson examples, independent human review, learner validation or publication. All original transcript files remain unchanged. Local ledger links, five reviewed/26 pending table statuses, documentation scope and whitespace were checked. No application code, runtime, package, Knowledge export, seeds or embeddings changed; no server/client suites, build or lint were run for this documentation-only review.
+
 ## Backend transcript intake — verification
 
-Saved supplied transcripts 1–31 as separate Markdown source records with attribution, available source URLs, timestamps and pending-review status. Checked file presence, transcripts 1 and 3–31 against their supplied attachments, and tracking consistency. No application code or Knowledge export changed; no application tests needed for this source-record update. Technical transcript reviews remain pending.
+Saved supplied transcripts 1–31 as separate Markdown source records with attribution, available source URLs, timestamps and pending-review status. Checked file presence, transcripts 1 and 3–31 against their supplied attachments, and tracking consistency. No application code or Knowledge export changed; no application tests needed for this source-record update. Batch 1 source review is recorded above; the remaining 26 source reviews and executable lesson checks remain pending.
 
 ## Phase 14 planning and research — 29 December 2026
 

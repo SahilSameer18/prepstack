@@ -102,20 +102,20 @@ The owner supplied the exact [Backend from first principles playlist](https://ww
 
 The [creator homepage](https://www.sriniously.com/) describes a “30-part” series. The inventory has **31 actual entries** because source labels **21.1 and 21.2** are separate videos. Preserve both source numbering and sequential entry number when matching transcripts. Titles are retained for identification; marketing claims are not adopted. Relative ages are stored as supplied, not converted into invented publication dates. Individual video URLs will be recorded with each provided transcript.
 
-**Intake state:** 31 titles registered; **31 transcripts received / 0 completed transcript reviews / 0 transcript claim-verification passes**. This is separate from the primary-source curriculum research above. All 31 entries are saved separately; transcript intake is complete, while technical reviews remain pending. As material arrives, record the provided file/URL, review status, concepts, verified/corrected claims, prerequisites/overlap, gaps, target lesson and proposed practical checks. The owner requested separate Markdown source records in `backend-transcripts/`; these are not automatically committed, published or embedded.
+**Intake state:** 31 titles registered; **31 transcripts received / 10 source reviews complete / 21 source reviews pending**. This is separate from the primary-source curriculum research above. All 31 entries are saved separately. Batch 1 source review is recorded below; [Batch 2 detailed review](backend-phase140-batch2.md) covers entries 6–10. Executable examples, independent review and learner validation remain pending. As material arrives, record the provided file/URL, review status, concepts, verified/corrected claims, prerequisites/overlap, gaps, target lesson and proposed practical checks. The owner requested separate Markdown source records in `backend-transcripts/`; these are not automatically committed, published or embedded.
 
 | Entry | Source label | Supplied duration | Supplied title | Current baseline / proposed home | Supplied views | Supplied age | Transcript review |
 |---|---|---|---|---|---|---|---|
-| 1 | 1 | 31:24 | Roadmap for backend from first principles | Overview and source map; not another roadmap product | 1.2m | 2 yr ago | [Received; review pending](backend-transcripts/01-roadmap-for-backend-from-first-principles.md) |
-| 2 | 2 | 3:53 | Walk the path of a true backend engineer | Overview: engineering habits and expectations | 219k | 2 yr ago | [Received; review pending](backend-transcripts/02-walk-the-path-of-a-true-backend-engineer.md) |
-| 3 | 3 | 19:01 | What is a Backend, how do they work and why do we need them? | Topic 1 beginner prelude and request flow | 288k | 2 yr ago | [Received; review pending](backend-transcripts/03-what-is-a-backend.md) |
-| 4 | 4 | 10:11 | Benefits of learning backend engineering from first principles | Optional overview motivation; no separate compulsory chapter | 148k | 2 yr ago | [Received; review pending](backend-transcripts/04-benefits-of-learning-backend-from-first-principles.md) |
-| 5 | 5 | 1:18:13 | Understanding HTTP for backend engineers, where it all starts | Topics 1/7; link Networking for protocol foundations | 389k | 2 yr ago | [Received; review pending](backend-transcripts/05-understanding-http-for-backend-engineers.md) |
-| 6 | 6 | 24:04 | What is Routing in Backend? How Requests Find Their Way Home | Topics 1/3: routing and request context | 141k | 2 yr ago | [Received; review pending](backend-transcripts/06-routing-in-backend.md) |
-| 7 | 7 | 21:48 | Serialization and Deserialization for backend engineers | Topic 2 | 107k | 2 yr ago | [Received; review pending](backend-transcripts/07-serialization-and-deserialization.md) |
-| 8 | 8 | 1:35:57 | Authentication and authorization for backend engineers | Topics 20–22 | 223k | 2 yr ago | [Received; review pending](backend-transcripts/08-authentication-and-authorization.md) |
-| 9 | 9 | 42:48 | Validations and transformations for backend engineers | Topic 9 | 79k | 1 yr ago | [Received; review pending](backend-transcripts/09-validations-and-transformations.md) |
-| 10 | 10 | 59:57 | What are controllers, services, repositories, middlewares and request context? | Topics 3/4 | 90k | 1 yr ago | [Received; review pending](backend-transcripts/10-controllers-services-repositories-middlewares-request-context.md) |
+| 1 | 1 | 31:24 | Roadmap for backend from first principles | Overview and source map; not another roadmap product | 1.2m | 2 yr ago | [Source-reviewed in Batch 1; execution pending](backend-transcripts/01-roadmap-for-backend-from-first-principles.md) |
+| 2 | 2 | 3:53 | Walk the path of a true backend engineer | Overview: engineering habits and expectations | 219k | 2 yr ago | [Source-reviewed in Batch 1; execution pending](backend-transcripts/02-walk-the-path-of-a-true-backend-engineer.md) |
+| 3 | 3 | 19:01 | What is a Backend, how do they work and why do we need them? | Topic 1 beginner prelude and request flow | 288k | 2 yr ago | [Source-reviewed in Batch 1; execution pending](backend-transcripts/03-what-is-a-backend.md) |
+| 4 | 4 | 10:11 | Benefits of learning backend engineering from first principles | Optional overview motivation; no separate compulsory chapter | 148k | 2 yr ago | [Source-reviewed in Batch 1; execution pending](backend-transcripts/04-benefits-of-learning-backend-from-first-principles.md) |
+| 5 | 5 | 1:18:13 | Understanding HTTP for backend engineers, where it all starts | Topics 1/7; link Networking for protocol foundations | 389k | 2 yr ago | [Source-reviewed in Batch 1; execution pending](backend-transcripts/05-understanding-http-for-backend-engineers.md) |
+| 6 | 6 | 24:04 | What is Routing in Backend? How Requests Find Their Way Home | Topics 1/3: routing and request context | 141k | 2 yr ago | [Source-reviewed in Batch 2; execution pending](backend-transcripts/06-routing-in-backend.md) |
+| 7 | 7 | 21:48 | Serialization and Deserialization for backend engineers | Topic 2 | 107k | 2 yr ago | [Source-reviewed in Batch 2; execution pending](backend-transcripts/07-serialization-and-deserialization.md) |
+| 8 | 8 | 1:35:57 | Authentication and authorization for backend engineers | Topics 20–22 | 223k | 2 yr ago | [Source-reviewed in Batch 2; execution pending](backend-transcripts/08-authentication-and-authorization.md) |
+| 9 | 9 | 42:48 | Validations and transformations for backend engineers | Topic 9 | 79k | 1 yr ago | [Source-reviewed in Batch 2; execution pending](backend-transcripts/09-validations-and-transformations.md) |
+| 10 | 10 | 59:57 | What are controllers, services, repositories, middlewares and request context? | Topics 3/4 | 90k | 1 yr ago | [Source-reviewed in Batch 2; execution pending](backend-transcripts/10-controllers-services-repositories-middlewares-request-context.md) |
 | 11 | 11 | 2:03:34 | Complete REST API Design | Topics 7/8/10/11; verify claims against primary standards | 159k | 1 yr ago | [Received; review pending](backend-transcripts/11-complete-rest-api-design.md) |
 | 12 | 12 | 2:45:25 | Mastering Databases with Postgres | Topics 15–18; reuse SQL/DBMS prerequisites instead of another database course | 152k | 1 yr ago | [Received; review pending](backend-transcripts/12-mastering-databases-with-postgres.md) |
 | 13 | 13 | 1:04:23 | Caching, the secret behind it all | Topic 19 | 71k | 1 yr ago | [Received; review pending](backend-transcripts/13-caching.md) |
@@ -160,3 +160,133 @@ The following ten additional pages were opened on 29 December 2026. They supplem
 ## Transcript intake still required
 
 For every supplied transcript record its title/URL, provided source/file, reviewed sections, assumptions, technical claims to verify, overlap/prerequisites, missing/corrected concepts and target lesson/task. Source material informs original teaching; raw transcripts are not automatically committed, published or embedded. Source checks, executable behavior, independent review, learner understanding and publication remain separate statuses. The initial 18-source research plus ten additional checks is a planning foundation, not exhaustive review of all 32/34 topics or a representative international hiring study.
+
+## Batch 1 — transcript source review
+
+**Review date: 30 December 2026. Scope: playlist entries 1–5.** All five supplied transcripts were read in full, including the roadmap's 32 chapters and the HTTP transcript's 18 chapters. A separate fresh-context research pass read all 621 lines of the HTTP record and checked its claims against primary specifications. This is a textual source review with selected claim verification, not verification of every future topic mentioned in an introductory roadmap, execution of video demos, independent human review, or proof of interview readiness. No video was watched; unclear automatic captions remain uncertain. Original transcript files are unchanged.
+
+### Six-batch review order
+
+| Batch | Playlist entries | Scope | Status |
+|---|---|---|---|
+| 1 | 1–5 | Direction, fundamentals, HTTP | Source review complete; corrections below plus linked coverage/depth upgrade |
+| 2 | 6–10 | Routing, serialization, authentication, validation, service structure | Source review complete; detailed linked record below |
+| 3 | 11–15 | API design, databases, caching, jobs, search | Pending |
+| 4 | 16–20 | Errors, configuration, observability, shutdown, security | Pending |
+| 5 | 21–25 | Both scaling videos, concurrency, both object-storage videos | Pending |
+| 6 | 26–31 | Real time, testing, Twelve-Factor, OpenAPI, webhooks, DevOps | Pending |
+
+Numbers are playlist positions; source labels diverge after 21.1/21.2. A batch review does not approve implementation or change the agreed 0–4 YOE scope.
+
+### Per-video decision
+
+| Entry | Useful contribution | Treatment in PrepStack |
+|---|---|---|
+| 1: Roadmap | Connects request handling, data, reliability, operations and delivery. Goes beyond CRUD. | Keep as a coverage checklist. Do not reproduce its long tool list as the beginner's first lesson or interpret announced topics as taught/verified. Check detailed content in its later batch. |
+| 2: Learning approach | Connects concepts to implementation and projects. | Keep the conceptual approach; insert small practice throughout. At 1:41–2:44 Node/Go implementation playlists are future intentions, not inspected deliverables or our reference-stack decision. At 3:24–3:46 million-user scale is an aspiration, not a demonstrated result. |
+| 3: Backend introduction | A concrete browser → deployed service example and shared-data scenario. | Keep the visual request trace; correct DNS, proxying and trust boundaries. Explain AWS/NGINX/Node as one deployment example, not mandatory architecture. |
+| 4: First-principles motivation | Start from an unfamiliar codebase, identify responsibilities and transfer concepts. | Use a short orientation plus a codebase-reading/debugging task. Drop unsupported speed/readiness claims and universal tool mappings. |
+| 5: HTTP | Broad coverage of messages, methods, CORS, statuses, caches, negotiation and streaming. | Split into short decision-based lessons. Correct the specific rules below; keep version-dependent framing and advanced details optional. |
+
+### Corrections from the overview and introductory transcripts
+
+**Classification:** “correct” means fix the concept in original teaching; “qualify” means retain it with conditions; “caption uncertainty” is not proof that the speaker made the error. Do not silently edit the supplied sources.
+
+| Source / time | Decision and plain-English correction | Evidence / verification boundary |
+|---|---|---|
+| V1 6:27–6:42 | **Correct:** for JSON, apply size/parser limits, parse safely, then validate shape and meaning before business processing. Do not present schema validation as something that always happens before parsing. Unsafe object deserialization is a different concern. | [OWASP Input Validation, Parse Safely Then Validate](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#parse-safely-then-validate), [RFC 8259 §§9/12](https://www.rfc-editor.org/rfc/rfc8259.html#section-9). |
+| V1 6:50–7:07 | **Qualify:** a binary format is not universally faster. Performance depends on data, implementation, message size and the measured operation. | Treat the unconditional comparison as unverified until a specified benchmark exists; no benchmark executed. |
+| V1 10:23–10:39 | **Correct:** normalization is a domain decision. Preserve an email's local-part rather than teaching universal lowercasing; request sufficient country information before normalizing phone numbers. Do not remove meaningful characters by default. | [RFC 5321 §§2.3.11/2.4](https://www.rfc-editor.org/rfc/rfc5321.html#section-2.4) distinguishes local-part from domain case rules; phone behavior remains an explicit product-policy decision. |
+| V1 10:39–10:46 | **Correct:** preventing SQL injection starts with parameterized values and fixed/allowlisted structural choices. Generic string cleaning is insufficient. | [OWASP SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html#primary-defenses). |
+| V1 12:24–12:40 | **Qualify:** middleware order matters, but one universal chain does not fit every route/framework. Early limits, authentication, validation and error handling need a stated framework and threat boundary. | Architectural recommendation; concrete ordering and failure tests remain for Batch 2 and a later agreed reference stack. |
+| V1 20:29–21:31 | **Qualify:** enqueueing work is not completion. Explain durable acceptance, failure/retry visibility and authorization for the job. | Carry to the queue/API reviews; do not claim the roadmap introduction establishes delivery guarantees. |
+| V1 26:28–26:51 | **Qualify:** indexes and lazy loading are not automatic fixes. Query count/plans, data and workload decide; lazy loading can itself cause N+1. | Carry to database/performance batches and existing SQL examples; no plan measurement claimed here. |
+| V1 28:29–28:45 | **Qualify:** complexity/maintainability metrics are signals, not proof of understandable, correct code. Cyclomatic complexity concerns independent control-flow paths. | The introduction contains no operational quality rubric or supporting measurement. Define behavior-based checks in later testing review. |
+| V1 25:23–25:32, 31:10; V3 0:09, 6:11 | **Caption uncertainty:** signal names, “red green”, port 0, and changing localhost ports may be transcription errors. | Preserve raw text. Use verified terminology and consistent labelled ports when authoring; do not infer unseen configurations or missing words. |
+| V3 0:00–0:41, 8:42–9:12 | **Correct:** a backend is server-side software and supporting services. A web server is a program role; it need not be a single public computer or keep every user's data in one place. Private services and workers exist. | [RFC 9110 §§3.3/3.6/3.7](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.3) establishes program roles/intermediaries; workers are a curriculum scope clarification. |
+| V3 2:00–3:07, 6:36–6:58 | **Correct:** DNS answers a name lookup; it does not forward the application's HTTP request to the machine. Cached resolution can avoid another lookup. Then the client connects to the destination. | [RFC 1034 §§3.6/5.1/5.2](https://www.rfc-editor.org/rfc/rfc1034.html#section-5). A/CNAME explanation is useful but not a complete record-type lesson. |
+| V3 3:14–4:13 | **Keep with scope:** an AWS security group filters allowed traffic by rules. An allowed port alone does not prove application health or authorization. | [AWS VPC security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html). No real firewall was inspected or changed. |
+| V3 4:21–6:58 | **Correct:** forwarding a request through a reverse proxy is different from returning a browser redirect. Keep these as two separate arrows. | [NGINX proxy_pass](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass), [RFC 9110 §15.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4). |
+| V3 12:04–12:35 | **Correct:** browsers can discover/request resources in parallel while parsing. Rendering and hydration are not one fixed “fetch everything, then run everything” sequence. | [Mozilla browser processing guide, parsing/preload scanner](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work#parsing). No visual demo execution. |
+| V3 14:04–14:45 | **Correct:** explain cross-origin response sharing, not “different domain always means request blocked.” An origin normally includes scheme, host and port. | [WHATWG Fetch CORS](https://fetch.spec.whatwg.org/#http-cors-protocol), [HTML origins](https://html.spec.whatwg.org/multipage/browsers.html#origin). HTTP details below. |
+| V3 15:32–17:38 | **Correct emphasis:** authoritative permissions and secrets belong in a trusted service. Client code can be changed. Browsers also support binary data and persistent WebSocket connections; those capabilities do not make direct privileged DB access safe. | [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request), [Mozilla WebSocket API](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket). |
+| V3 16:21–17:38 | **Qualify:** do not say browser-to-data access is impossible in all systems. Managed client SDKs can use provider-enforced rules; this is not permission to expose administrative DB credentials. | [Firestore security rules](https://firebase.google.com/docs/firestore/security/get-started). Exception only, not a proposed PrepStack dependency. |
+| V3 18:17–18:33 | **Qualify:** server capacity is controllable but bounded by cost, quotas and bottlenecks. More RAM/CPU is not a guarantee that a service can handle any load. | Curriculum guardrail; demonstrate a measured limit later rather than claiming a scaling result. |
+| V4 2:18, 3:08–3:41, 6:30–6:47 | **Do not adopt:** “10x”, production quality in “2–3 days”, and fixed improvement timelines are unsupported here. Neither the transcript nor this review supplies an outcome study. | Treat as motivational statements, not empirical results or learner promises. |
+| V4 2:28–3:08, 4:12–6:39 | **Qualify:** concepts transfer, but runtime semantics and official framework/library documentation still matter. Switching language is more than translating syntax. | [Official Rust Book, ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html) provides a concrete distinct semantic requirement; this does not select Rust for our course. |
+| V4 7:23–7:49 | **Qualify:** tool choice needs requirements, consistency, operations and cost. “Relational data → PostgreSQL / unstructured → MongoDB / events → Kafka” is not a sufficient decision process. | Recommendation for a trade-off exercise, not a claim those tools are unsuitable. Detailed engine guarantees deferred to their batches. |
+
+### HTTP corrections checked against specifications
+
+The HTTP review covers the entire supplied transcript. The checks below target consequential rules, not every incidental number, anecdote or unseen demo. All linked specifications/documentation were opened in this review; section links identify the relevant rule.
+
+| V5 time | Required correction / qualification | Primary source |
+|---|---|---|
+| 0:36–2:20 | Stateless HTTP does not prohibit application sessions or persisted state. | [RFC 6265 §3](https://www.rfc-editor.org/rfc/rfc6265.html#section-3). |
+| 4:11–7:04 | HTTP/3 uses QUIC; do not extend TCP or unqualified head-of-line claims to all versions. | [RFC 9114 §§1/4.2.1](https://www.rfc-editor.org/rfc/rfc9114.html#section-1). |
+| 8:16; 13:51–13:58 | Host identifies the request target. HttpOnly and Secure have different jobs. | [RFC 9110 §7.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-7.2), [RFC 6265 §§4.1.2.5–6](https://www.rfc-editor.org/rfc/rfc6265.html#section-4.1.2.5). |
+| 16:57–20:00 | POST is broader than creation; PUT can create/replace. Idempotency concerns intended effect, not identical responses. PATCH is not inherently idempotent. | [RFC 9110 §§9.2.2/9.3.3/9.3.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2), [RFC 5789 §2](https://www.rfc-editor.org/rfc/rfc5789.html#section-2). |
+| 20:47–21:29; 32:14–34:44 | A browser may send a simple cross-origin request but prevent script access to its response. CORS does not replace server authorization or CSRF defenses. | [WHATWG Fetch §3.3](https://fetch.spec.whatwg.org/#http-cors-protocol). |
+| 23:03–23:12; 28:08–28:17; 33:10–33:19 | Wildcard origin permission does not authorize credentialed response sharing. | [Fetch §3.3.5](https://fetch.spec.whatwg.org/#cors-protocol-and-credentials). |
+| 25:15–26:06 | `Accept: application/json` alone differs from request `Content-Type: application/json`; the latter is outside the CORS safelist. | [Fetch CORS-safelisted request-header definition](https://fetch.spec.whatwg.org/#cors-safelisted-request-header). |
+| 28:49–29:15 | Preflight caching is scoped to origin, URL, credentials and permitted methods/headers, with browser limits. It is not a blanket exemption for every route. | [Fetch §§4.8–4.9](https://fetch.spec.whatwg.org/#cors-preflight-cache). |
+| 35:32–35:40; 38:01–38:08 | Preflight can succeed with 200 or 204; 204 is not mandatory. | [Fetch §3.3.3](https://fetch.spec.whatwg.org/#http-responses). |
+| 40:42; 46:46; 48:04; 50:21–50:45 | Success is not always 200. Teach 401's challenge and 405's Allow header. 501 is not a promise of later implementation. | [RFC 9110 §§11.6.1/10.2.1/15.6.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.2). |
+| 56:48–56:57 | Freshness expiry does not mean immediate cache deletion. | [RFC 9111 §§4.2–4.3](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2). |
+| 56:57–57:20; 58:24–59:34 | ETags are opaque validators. If-None-Match takes precedence over If-Modified-Since; do not combine them with OR. | [RFC 9110 §§8.8.3/13.1.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.3). |
+| 1:01:34–1:02:23 | A query-data cache and HTTP caches serve different layers; “React Query is better” is an opinion, not a replacement rule. | [TanStack Query caching](https://tanstack.com/query/latest/docs/framework/react/guides/caching), [RFC 9111 §6](https://www.rfc-editor.org/rfc/rfc9111.html#section-6). |
+| 1:09:34–1:10:33 | HTTP/1.1 persistence is the default, not enabled by adding Keep-Alive. | [RFC 9112 §9.3](https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3). |
+| 1:11:46–1:13:32 | Multipart form-data separates fields/files; it does not automatically chunk one file for resumable uploads. | [RFC 7578 §§4–4.4](https://www.rfc-editor.org/rfc/rfc7578.html#section-4). |
+| 1:14:09–1:15:13 | SSE events, application streaming and HTTP framing are different. SSE is UTF-8 text over a response. HTTP/2 and HTTP/3 do not use HTTP/1.1 chunked transfer coding. | [HTML SSE §9.2](https://html.spec.whatwg.org/multipage/server-sent-events.html#server-sent-events), [RFC 9112 §7.1](https://www.rfc-editor.org/rfc/rfc9112.html#section-7.1), [RFC 9113 §8.1](https://www.rfc-editor.org/rfc/rfc9113.html#section-8.1), [RFC 9114 §4.2](https://www.rfc-editor.org/rfc/rfc9114.html#section-4.2). |
+| 1:15:21–1:17:11 | HTTPS adds transport protection. The caption “TLS 1.” is incomplete; use documented modern TLS policy rather than invent a missing version. | [RFC 9325 §3.1.1](https://www.rfc-editor.org/rfc/rfc9325.html#section-3.1.1). |
+
+At 53:42–53:53, “401 bad request” appears to be a caption/spoken slip; the authored concept should use 400. No audio confirmation. V5's “90% of codebases” (0:08), “HTTP/1.1 most used” (8:09), “95% of use cases” (52:05) and completeness claims (1:17:28 onward) lack dated evidence in the supplied material; do not repeat them as facts. Unsupported numbers are not replaced with guessed numbers.
+
+### Gaps and recommendations for our existing curriculum
+
+These are **Batch 1 teaching requirements/recommendations**, not claims that later transcripts omit them. Batches 2–6 must decide whether a gap is absent, only mentioned, correctly demonstrated, or still needs an original task.
+
+| Priority | Learner outcome / proposed small check | Existing home; depth boundary |
+|---|---|---|
+| Core | Explain the trust boundary: a changed browser request must not change who may access an order. Distinguish authentication, authorization and validation. | Topics 1/9/20–22; link existing security prerequisites, no attack lab. |
+| Core | Draw a name lookup separately from the request; name browser, proxy and application responsibilities. Explain localhost from each machine's perspective. | Topics 1/3; link Networking for DNS/TCP/TLS internals. |
+| Core | Read method, path, headers, body and response; distinguish a DNS/connection failure from an HTTP error response. | Topics 1/7/8; keep packets/transport internals optional. |
+| Core | Separate safe operations, idempotent effects and safe retries. Predict a repeated DELETE with a changed response, then explain why duplicate POST needs a separate contract. | Topics 7/12/13. Do not require retrying all failures. |
+| Core | Given two origins and request headers, predict preflight, actual request and script-visible response separately. Include credentialed sharing and a negative server-permission check. | Topics 3/20–22; CORS is not the permission check. |
+| Core | Distinguish malformed JSON, a wrong field type, an invalid business value and an unauthorized operation. State size limits before parsing. | Topics 2/8/9; short HTTP/JSON examples, no full language lesson. |
+| Core, then deeper | Explain fresh cache, revalidation/304, no-cache versus no-store, private/shared caches and Vary. Avoid personalized-data leakage. Predict conflicting validators correctly. | Topic 19 plus Topic 7/11. Caching rules are an original lesson task, not a second database course. |
+| Core | Trace timeout/cancellation and bounded input/work, then say what evidence supports the next debugging step. | Topics 3/5/13/14/31. Introduce one failure at a time. |
+| Deeper | Explain conditional updates, 202/pending work, redirects that preserve a method, range downloads, proxy buffering and streamed responses. | Topics 7/11/18/23–28 and proposed storage candidate; do not front-load this entire list. |
+| Throughout | Read a small existing service, make one compatible change, add the relevant check and explain the trade-off. | Topics 4/11/30/32. Choose a reference stack only after approval; language-independent does not mean unverifiable. |
+
+### Proposed opening sequence, for owner discussion
+
+Do not copy the five-video order as five compulsory chapters. V1/V2/V4 overlap in motivation. Proposed learner progression inside existing topics:
+
+1. **What does a backend do?** One familiar action, shared state and one protected business rule. Explain client/server roles without cloud tools.
+2. **Follow one request.** Name lookup separately, then connection/proxy/application/response; contrast local and deployed environments.
+3. **Read an HTTP conversation.** Method/target/headers/body/status; request Content-Type versus Accept for the desired response.
+4. **Choose the operation and failure response.** Safe/idempotent operations, repeated requests, useful errors; link later duplicate-protection depth.
+5. **Understand the browser boundary.** Origins, cookies/session recap, CORS/preflight versus actual permission checks.
+6. **Avoid unnecessary work.** Freshness, validation, validators and private responses; deeper version/framing/streaming cases remain expandable.
+
+These are proposed lesson groupings, **not six new pillars, a replacement roadmap, approved final topic counts or implementation subphases**. Keep eight pillars/32 baseline plus two candidates until all six batches are reconciled. Use the existing order/reservation example and simple language: explain “idempotent” as “repeating the same operation has the same intended effect,” then show its limits.
+
+For beginners, ask the learner to trace and predict the normal path before one failure. For learners with experience, add proxy, race, retry, conditional-update and measurement variations. Offer depth by demonstrated needs, not hard YOE gates. Staff advice and a large syllabus do not establish MAANG equivalence; standards-correct explanations plus relevant demonstrated tasks are the quality target.
+
+### Verification and next gate
+
+- Completed: full supplied-text review of entries 1–5; timestamped correction/qualification map; opened relevant official standards/vendor sources; curriculum/prerequisite/task recommendations.
+- Not executed: video demos, HTTP servers, browser experiments, load measurements or lesson examples. Proposed checks above are requirements, not passing test results.
+- Pending: Batches 2–6; final curriculum/reference-stack/UI approval; original lesson authoring and execution; human/learner review; publication and Knowledge export.
+- No application code, original transcript text, personal progress, runtime, package, live database, seeds or embeddings changed. Documentation checks only; no unrelated server/client suites, build or lint.
+
+## Batch 2 — full coverage, depth and diagrams
+
+**30 December 2026:** [Detailed Batch 2 review](backend-phase140-batch2.md) records complete reading of entries 6–10, all **48 supplied chapters** and the substantive subtopics/examples within them, timestamped corrections/conditions, opened official references, advanced engineering questions, diagram storyboards and unexecuted verification proposals. This is not a final curriculum, UI approval, implementation, independent human review or proof of hiring readiness. Some historical, speculative and provider-specific claims remain explicitly unresolved.
+
+The owner's post-Batch-1 clarification governs later consolidation: this flagship is not beginner-only, simple English must preserve advanced depth, every transcript topic remains traceable, and the design must not default to the SQL/LLD presentation. Diagrams explain state, time, ownership and failure rather than decorate a page. Keep 0–4 YOE as the audience without using years as a depth ceiling. Preserve every topic's coverage obligation while correcting claims and combining repeated explanations into one clear home. No topic count/design is approved by this review. [Batch 1 coverage/depth upgrade](backend-phase140-batch1-depth.md) is complete at the owner's request: all 66 supplied chapters, 12 depth threads, 10 diagram storyboards and eight explicitly unexecuted transfer cases. The original correction tables remain intact.
+
+## Batch 1 — expanded review standard completed
+
+**30 December 2026:** the owner requested the same full topic/subtopic, advanced-depth and diagram treatment as Batch 2. The [Batch 1 supplement](backend-phase140-batch1-depth.md) records all 66 supplied chapters, meaningful secondary topics/examples, announced versus explained versus narrated-demo status, advanced engineering questions, diagram/text-equivalent directions, changed-condition tasks and additional official-source checks. It supplements rather than replaces the original Batch 1 corrections above. Both Batches 1 and 2 now have the explicit expanded format; the total remains ten reviewed transcripts, not fifteen. Twenty-one transcripts await review. Application examples remain unexecuted, and final curriculum/UI approval remains pending.
