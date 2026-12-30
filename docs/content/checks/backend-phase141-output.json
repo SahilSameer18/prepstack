@@ -1,0 +1,66 @@
+{
+  "phase": "14.1",
+  "recordedAt": "2026-12-30",
+  "scope": "Public reading shell and one idempotency lesson; no product backend, progress/scheduling writes or Knowledge ingestion.",
+  "referenceStack": "Existing Node 24 toolchain with synthetic adapters; PostgreSQL 18 SQL supplied. PostgreSQL verification subsequently confirmed correct by the owner; no agent rerun or detailed log supplied.",
+  "contentVersion": "1.0.0",
+  "sourceReview": {
+    "status": "targeted-primary-checks",
+    "urls": [
+      "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2",
+      "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "https://www.postgresql.org/docs/18/ddl-constraints.html",
+      "https://docs.stripe.com/api/idempotent_requests"
+    ]
+  },
+  "checks": {
+    "client": "21 focused assertions passed across four test files",
+    "reference": "11 synthetic workflow tests passed; same tests also passed from the extracted actual ZIP; four-file archive/source parity passed",
+    "database": "owner-confirmed correct (2026-12-30); exact commands, scenario coverage and output not supplied; not independently rerun by agent",
+    "browser": "4/4 passed: five views at six viewport/theme combinations (320,390,768,1440px), keyboard trace/prediction, deep links, curriculum search, no fake links, unsaved draft departure/refresh and real ZIP response. Final run 1.5 minutes.",
+    "lint": "passed: npm run lint -- --quiet",
+    "build": "passed: final npm run build; 334 prerendered pages, 212 indexable, SEO check zero warnings. Existing large shared/PDF chunk warning remains.",
+    "preservation": "All 31 raw transcripts match HEAD; no server or dependency changes.",
+    "visualReview": "Self-inspected real desktop overview/lesson/sources and phone overview/practice captures; PrepStack palette, reading layout and mobile controls preserved. Browser checks are not physical-device or learner validation."
+  },
+  "independentHumanReview": "pending",
+  "learnerAndPhysicalDeviceValidation": "pending",
+  "publication": "owner release decision pending; pages accessible for review and noindex",
+  "knowledgeExportAndIngestion": "not run; final integration remains Phase 14.7",
+  "sha256": {
+    "client/src/pages/backend/backend.css": "a6f90ce3963bb233d73cf81898dec7f0239b165296ac366848730c11ba3e150e",
+    "client/src/pages/backend/BackendCurriculum.jsx": "c1a17926dd54441e77d3bcdc44ad8ce2844fd05a37053fe506236811cf3c3ef8",
+    "client/src/pages/backend/BackendLayout.jsx": "fc1aa511d5cbb5e4199f0f6e3544413247582bd2635e428ecac0757f2c1b8ace",
+    "client/src/pages/backend/BackendLesson.jsx": "7c29f6c5d6a01cfc3e7e8604eb4654d3d6153d1bed4df752fdd819bb23b2ac0e",
+    "client/src/pages/backend/BackendOverview.jsx": "302a481d7f8d5aa5e7d3da682355ccc98bb0fff9267b2a1a3c2a9cef29f2313a",
+    "client/src/pages/backend/BackendPractice.jsx": "077fa2af17f412fa3888cbbd6bba746560375eeb91db2ff627b3feba12923c54",
+    "client/src/pages/backend/BackendSources.jsx": "9101058f8fcfdbbd1e05f6d244cc969319dcba91aaaa22c0034180acc983149e",
+    "client/src/pages/backend/RequestTrace.jsx": "8f8b9e712e4a7de748eb74252a8518dee59c59ffb797bfe145779e1bd2322e09",
+    "client/src/data/backend/backend.test.js": "064f6818be607a47f37fe36c227efad1456dd3937e8ee38eece95dd14def1b3f",
+    "client/src/data/backend/catalog.json": "5239ad3d6ac5f90e5d34e95ac9f987937fe688ff272e6313bbb638aaebf88743",
+    "client/src/data/backend/lesson.js": "37a73e05de40385fb0290fe2154ebde58fdaf258483b5a68565d7ae66a5959d4",
+    "docs/content/backend/idempotency-reference.mjs": "4c3f4033eb45c03a9c79baa42990c6f58bb7526c4d4a15576229bbe26a720e52",
+    "docs/content/backend/idempotency-reference.test.mjs": "70fb201e67dcea64570c747cd0872b3b7591ef3147093e8890f468b2a759ad42",
+    "docs/content/backend/local-order.sql": "1d32da6ba8fd15ab79b4dcf7aa664145dd01a1df27b775a522e9fccab1b2650c",
+    "docs/content/backend/README.md": "1c77e1bd1ab08905715c35d3c10ca40f54e5adc1e0fdcbf1d69da9e500c1cc28",
+    "client/public/backend/downloads/idempotency-reference.zip": "7a2e4fa69a212644c448f58c4c96ce84454cb245f30785a2b49da27a2c27fac7"
+  },
+  "screenshots": [
+    "docs/content/checks/backend-phase141/desktop-overview.png",
+    "docs/content/checks/backend-phase141/mobile-overview.png",
+    "docs/content/checks/backend-phase141/desktop-lesson.png",
+    "docs/content/checks/backend-phase141/mobile-practice.png",
+    "docs/content/checks/backend-phase141/desktop-curriculum.png",
+    "docs/content/checks/backend-phase141/mobile-sources.png"
+  ],
+  "databaseVerification": {
+    "status": "owner-confirmed-correct",
+    "reportedAt": "2026-12-30",
+    "reportedBy": "project owner",
+    "statement": "i have checked , pg verification , it is corect",
+    "executionLogProvided": false,
+    "agentRerun": false,
+    "scenarioCoverage": "not specified by owner",
+    "priorAgentStatus": "Not run: isolated PostgreSQL startup permission declined during implementation."
+  }
+}

@@ -105,6 +105,39 @@ const sqlRoutes = [
   },
 ];
 
+const BackendLayout = lazy(() => import("./pages/backend/BackendLayout"));
+const BackendOverview = lazy(() => import("./pages/backend/BackendOverview"));
+const BackendCurriculum = lazy(
+  () => import("./pages/backend/BackendCurriculum"),
+);
+const BackendLessonLayout = lazy(() =>
+  import("./pages/backend/BackendLesson").then((module) => ({
+    default: module.BackendLessonLayout,
+  })),
+);
+const BackendLesson = lazy(() => import("./pages/backend/BackendLesson"));
+const BackendPractice = lazy(() => import("./pages/backend/BackendPractice"));
+const BackendSources = lazy(() => import("./pages/backend/BackendSources"));
+const backendRoutes = [
+  {
+    path: "/backend",
+    element: <BackendLayout />,
+    children: [
+      { index: true, element: <BackendOverview /> },
+      { path: "curriculum", element: <BackendCurriculum /> },
+      {
+        path: "lessons/idempotency",
+        element: <BackendLessonLayout />,
+        children: [
+          { index: true, element: <BackendLesson /> },
+          { path: "practice", element: <BackendPractice /> },
+          { path: "sources", element: <BackendSources /> },
+        ],
+      },
+    ],
+  },
+];
+
 export const router = createBrowserRouter([
   {
     element: <MainLayout />,
@@ -112,6 +145,7 @@ export const router = createBrowserRouter([
       ...thinkingRoutes,
       ...lldRoutes,
       ...sqlRoutes,
+      ...backendRoutes,
 
       { path: "/", element: <Home /> },
       { path: "/my-plan", element: <MyPlan /> },

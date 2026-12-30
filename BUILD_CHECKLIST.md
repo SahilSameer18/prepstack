@@ -2,7 +2,7 @@
 
 ## Current execution
 
-### Phase 14.0 — consolidated proposal ready for owner review, 0–4 YOE
+### Phase 14.1 — implemented locally; PostgreSQL owner-confirmed, 0–4 YOE
 
 The owner selects Backend Engineering next, before Phase 9, confirms **0–4 YOE** and accepts service-led learning. Plan it as a flagship standalone public module with optional navigation/prerequisite/Knowledge links and no new scheduler/evidence/progress backend. The owner supplied all **31 transcripts**, saved separately. Review them in six batches (1–5, 6–10, 11–15, 16–20, 21–25, 26–31). [Canonical Phase 14 plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14), [initial research and complete playlist map](docs/content/source-notes/backend-phase140.md).
 
@@ -22,9 +22,13 @@ The owner selects Backend Engineering next, before Phase 9, confirms **0–4 YOE
 - [x] Batch 6: fully read entries 26–31 (3,539 raw lines), retain all 94 supplied chapters (17/15/15/12/17/18), check official documentation and record depth, corrections, causal diagrams and unexecuted checks. [Batch 6 record](docs/content/source-notes/backend-phase140-batch6.md). Defensive verification-library integration only; no timing-attack/cryptanalytic work.
 - [x] Complete all six source-review batches: 31/31 transcripts, 401 supplied chapters (66/48/55/54/84/94). Selective primary-document checks are recorded; source review is not executed lesson verification.
 - [x] Consolidate all six records into the existing plan: eight pillars / 34 proposed families, retained depth/prerequisites, diagrams/checks, gap/overlap decisions and eight updated subphases. The [401-chapter coverage appendix](docs/content/source-notes/backend-phase140.md#consolidated-chapter-to-teaching-map--30-december-2026) links the complete subtopic/correction records; authoring must bind these to actual section IDs and evidence before completion.
-- [ ] Owner reviews the consolidated **34-family curriculum/order and 14.0–14.7 execution proposal**; agree the concrete local verification stack before 14.1 coding. The existing UI/teaching foundation stays approved. No implementation or final curriculum acceptance is inferred from this documentation request.
+- [x] Owner authorises Phase 14.1 end to end using the approved UI/teaching foundation and PrepStack’s shared colours. Retain the consolidated scope. Reuse the existing Node toolchain for a synthetic reference and disposable PostgreSQL for scoped database checks; these do not impose a learner framework.
+- [x] Implement the approved five-view reading foundation with PrepStack tokens, 34 stable topic identities/one available lesson, illustrative trace/prediction, unsaved practice, source bindings and reproducible local reference.
+- [x] Focused verification: 21 client assertions, 11 synthetic workflow cases (including actual ZIP extraction), four browser journeys, lint and final build/SEO. [Evidence](docs/content/checks/backend-phase141-output.json).
+- [x] Owner confirms PostgreSQL verification is correct (30 December 2026). Recorded as owner-reported verification; exact commands, scenario coverage and output were not supplied, and the agent did not rerun it. The earlier declined startup remains historical.
+- [ ] Owner reviews the implemented foundation; 14.2 authoring, independent human/learner/device review and release remain distinct next steps.
 
-**Now authorised:** research and existing-plan/document consolidation only. **Approved foundation only:** portable UI/sample preview and teaching direction, not a full curriculum or production build. **Not started:** production application UI/lessons/exercises, new services, runtime changes, seeds or embeddings. Phase 9 is deferred, not removed; all original phase numbers and completed module content/progress remain intact. Source review, execution, independent human review, learner validation and publication are tracked separately. SQL deployment/ingestion was owner-reported “done” after the last checkpoint; this planning task does not independently verify that live state.
+**Now authorised:** Phase 14.1 implementation and focused verification. Preserve the approved layout/teaching flow and reuse PrepStack colour/font/motion tokens. No new product service, progress/scheduler API, live provider, seed or embedding is authorised. Phase 9 is deferred, not removed; all original phase numbers and completed module content/progress remain intact. Source review, execution, independent human review, learner validation and publication are tracked separately. SQL deployment/ingestion was owner-reported “done” after the last checkpoint; this planning task does not independently verify that live state.
 
 ### Phase 5.3–5.4 — technically complete locally, 29 December 2026
 

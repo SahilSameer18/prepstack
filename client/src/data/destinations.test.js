@@ -17,19 +17,21 @@ describe("navigation destinations", () => {
   });
 
   it("keeps upcoming modules out of destination search", () => {
-    for (const label of ["DebugLab", "Backend Engineering"]) {
+    for (const label of ["DebugLab"]) {
       expect(matchDestinations(label)).toEqual([]);
     }
     expect(NAVIGATION_GROUPS.find(group => group.name === "Learn").links.find(link => link.label === "SQL").to).toBe("/sql");
   });
 
-  it("removes retired curriculum entries and keeps Backend Engineering honestly upcoming", () => {
+  it("removes retired curriculum entries and exposes the implemented Backend reader", () => {
     const links = NAVIGATION_GROUPS.flatMap(group => group.links);
     expect(links.some(link => link.label === "JavaScript & TypeScript")).toBe(false);
     expect(links.some(link => link.label === "Interview Simulations")).toBe(false);
     const backend = links.find(link => link.label === "Backend Engineering");
     expect(backend.description).toContain("in any language");
-    expect(backend.to).toBeUndefined();
+    expect(backend.to).toBe("/backend");
+    expect(matchDestinations("Backend Engineering")[0].to).toBe("/backend");
+    expect(matchDestinations("idempotency")[0].to).toBe("/backend/lessons/idempotency");
     expect(NAVIGATION_GROUPS.find(group => group.name === "Practice").links.map(link => link.label)).toEqual(["DebugLab"]);
     expect(links.find(link => link.label === "LLD & Machine Coding").to).toBe("/lld");
   });

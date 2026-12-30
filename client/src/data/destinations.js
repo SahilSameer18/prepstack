@@ -14,7 +14,7 @@ export const NAVIGATION_GROUPS = [
     { label: "Roadmaps", to: "/roadmaps" },
     { label: "SQL", to: "/sql", description: "Learn SQL with worked queries and clear results" },
     { label: "LLD & Machine Coding", to: "/lld", aliases: "low level design OOD Java machine coding", description: "Learn design and build small applications" },
-    { label: "Backend Engineering", description: "Learn how to think like a backend engineer, in any language" },
+    { label: "Backend Engineering", to: "/backend", description: "Learn how to think like a backend engineer, in any language" },
   ] },
   { name: "Practice", links: [
     { label: "DebugLab", description: "Practise finding and fixing bugs" },
@@ -52,6 +52,7 @@ export const DESTINATIONS = [
   ...sqlModules.map(item => ({ label: `SQL: ${item.title}`, to: `/sql/learn/${item.slug}`, aliases: item.slug.replaceAll("-", " ") })),
   { label: 'SQL practice', to: '/sql/practice', aliases: 'queries exercises PostgreSQL' },
   ...sqlPracticeCatalog.map(item => ({ label: `SQL exercise: ${item.title}`, to: `/sql/practice/${item.slug}`, aliases: item.skills.join(' ') })),
+  { label: "Backend: Idempotency and safe retries", to: "/backend/lessons/idempotency", aliases: "duplicate protection lost response recovery" },
   { label: "Dashboard", to: "/dashboard" },
   { label: "Profile", to: "/profile" },
   { label: "Privacy policy", to: "/privacy" },

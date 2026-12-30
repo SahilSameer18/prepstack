@@ -1,0 +1,123 @@
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
+import catalog from "../../data/backend/catalog.json" with { type: "json" };
+import { IDEMPOTENCY_PATH } from "../../data/backend/lesson";
+
+export default function BackendCurriculum() {
+  const [query, setQuery] = useState("");
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const frame = requestAnimationFrame(() =>
+      document
+        .getElementById(hash.slice(1))
+        ?.scrollIntoView({ block: "start" }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
+  const matches = (topic) =>
+    `${topic.title} ${topic.scope}`
+      .toLowerCase()
+      .includes(query.trim().toLowerCase());
+  const groups = catalog
+    .map((group) => ({ ...group, topics: group.topics.filter(matches) }))
+    .filter((group) => group.topics.length);
+  return (
+    <>
+      <header className="be-page-heading">
+        <p className="be-breadcrumb">Backend Engineering / Curriculum</p>
+        <h1>
+          One path.
+          <br />
+          The full service in view.
+        </h1>
+        <p className="be-lead">
+          Learn the normal flow first. Then examine its limits, failures and
+          recovery.
+        </p>
+      </header>
+      <div className="be-curriculum-layout">
+        <aside className="be-curriculum-aside">
+          <h2>How to use this path</h2>
+          <p>
+            Follow the groups in order as the course grows. Already know the
+            foundations? Choose a situation you cannot yet explain.
+          </p>
+          <Link className="be-button" to={IDEMPOTENCY_PATH}>
+            Open the available lesson <ArrowRight />
+          </Link>
+          <p className="be-caption">
+            8 groups · 34 topics in the outline.
+            <br />
+            Idempotency is the first complete lesson. Other topics are being
+            prepared.
+          </p>
+        </aside>
+        <div>
+          <label className="be-search">
+            <MagnifyingGlass aria-hidden="true" />
+            <span className="sr-only">Find a backend topic</span>
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Find a topic, such as caching or retries"
+              type="search"
+            />
+          </label>
+          <p className="be-caption" role="status">
+            {groups.reduce((total, group) => total + group.topics.length, 0)}{" "}
+            topics
+            {query.trim() ? " matching your search" : " in the learning path"}
+          </p>
+          {groups.length === 0 && (
+            <div className="be-quiet-panel">
+              <h2>No matching topic</h2>
+              <p>Try a broader word, such as requests, data or security.</p>
+              <button
+                className="be-button be-secondary"
+                onClick={() => setQuery("")}
+              >
+                Show all topics
+              </button>
+            </div>
+          )}
+          {groups.map((group) => (
+            <section
+              className="be-curriculum-group"
+              id={group.slug}
+              key={group.id}
+            >
+              <h2>{group.title}</h2>
+              {group.topics.map((topic) =>
+                topic.status === "available" ? (
+                  <Link
+                    className="be-topic-row be-topic-available"
+                    key={topic.id}
+                    to={IDEMPOTENCY_PATH}
+                  >
+                    <div>
+                      <h3>{topic.title}</h3>
+                      <p>{topic.question}</p>
+                    </div>
+                    <span>
+                      Read lesson <ArrowRight />
+                    </span>
+                  </Link>
+                ) : (
+                  <details className="be-topic-row" key={topic.id}>
+                    <summary>
+                      <h3>{topic.title}</h3>
+                      <span>Course outline</span>
+                    </summary>
+                    <p>{topic.scope}</p>
+                  </details>
+                ),
+              )}
+            </section>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
