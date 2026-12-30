@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-30T09:32:16.072056+00:00",
+  "correctionId": "CONTENT-001",
+  "sourceFile": "server/src/modules/notes/content/dbms/dbms-indexing-file-organization.md",
+  "reviewedRevision": "6dd4bafe6790b7b42e77dc9751b55e0a19fc563d",
+  "reviewDate": "2026-12-23",
+  "reviewedSectionSha256": "2e54dc9bdf808c946159644ab4e08372fec49757e7eba81c2503cd8d4874dbcb",
+  "currentSectionSha256": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
+  "reviewEvidence": "docs/content/source-notes/phase3-integration.md",
+  "reviewProvenance": "Existing owner-attested teacher review, identity withheld at owner request; no new or direct reviewer report asserted.",
+  "comparisons": {
+    "Range queries and which searches an index helps": {
+      "unchanged": true,
+      "sha256": "983d4cd08180b4bff10de7b2ac18a517d4009c62da3d69c4612ce01dc29a98e3"
+    },
+    "Composite (multi-column) indexes": {
+      "unchanged": true,
+      "sha256": "ed389dc11ac28ceb2ca308c986579204fac3874f1e07dfc31f0c4254b3544d97"
+    },
+    "Questions": {
+      "unchanged": true,
+      "sha256": "5fa1d17617ef025425c24f72feee300a3d4bd708f21d23ad10dab2ae7fe7f51f"
+    },
+    "Mistakes": {
+      "unchanged": true,
+      "sha256": "e9e3607a723d5bc4e66efcd2c53e6781437f710e9f720f100a8edb613b1cc4b8"
+    },
+    "Quiz": {
+      "unchanged": true,
+      "sha256": "31f6de274abbcdec1d01843cbe075574c5e7f51481c1bebe2a986f5e449cbf01"
+    },
+    "Diagram": {
+      "unchanged": true,
+      "sha256": "5f98228113274154bf4b00710d8cee645c8894865fd405756055b66a925b6a57"
+    }
+  },
+  "technicalExecutionEvidence": "docs/content/checks/dbms-check-output.txt",
+  "limits": "Historical PostgreSQL execution was inspected, not rerun. Only unaffected correction passages and section Questions/Mistakes/Quiz/Diagram retain the earlier review. The two subsequently revised first-topic fields do not inherit it. Formal per-topic release and independent-review statuses remain unchanged."
+}

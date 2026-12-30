@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-29T16:35:00.408Z",
+  "checkedAt": "2026-12-30T09:32:16.144998+00:00",
   "database": "prepnova",
   "model": "gemini-embedding-001",
   "dimensions": 768,
@@ -9,10 +9,27 @@
   "sqlToEmbed": 95,
   "orphans": 0,
   "charactersToEmbed": 44213,
-  "status": "preflight-passed-live-seed-not-run",
+  "status": "owner-reported-complete-live-verification-pending",
   "ownerApproval": "Owner reports reviewing all content and approves publication plus RAG/embedding sync on 29 December 2026.",
-  "execution": "Live seed process was rejected by execution permission before creation; no embedding, write or deletion occurred. No retry or bypass.",
+  "execution": "Owner reports deployment and Knowledge seeding completed. No seed, embedding call or Atlas query was run during this housekeeping update.",
   "expectedCost": "Expected $0 using the owner-confirmed Free Tier key; billing tier was not independently inspected.",
   "pricingReference": "https://aistudio.google.com/docs/pricing#gemini-embedding",
-  "next": "Owner runs existing incremental Knowledge seed after deployment; final dry-run and live SQL citation check remain."
+  "next": "Run a fresh read-only Knowledge dry-run and representative live SQL citation check when release verification is requested; do not rerun embeddings merely to update this record.",
+  "preflightSnapshot": {
+    "checkedAt": "2026-12-29T16:35:00.408Z",
+    "total": 1079,
+    "unchanged": 984,
+    "toEmbed": 95,
+    "sqlToEmbed": 95,
+    "orphans": 0,
+    "charactersToEmbed": 44213,
+    "status": "preflight-passed-live-seed-not-run",
+    "execution": "Live seed process was rejected by execution permission before creation; no embedding, write or deletion occurred. No retry or bypass."
+  },
+  "countProvenance": "Top-level counts describe the retained 29 December preflight, not a new Atlas observation.",
+  "liveVerification": {
+    "status": "pending",
+    "atlasQueriedThisUpdate": false,
+    "sqlCitationCheckedThisUpdate": false
+  }
 }
