@@ -1,0 +1,4 @@
+{
+  "prompt": "Edit only the illustrative weekly schedule labels in BOTH the light and dark landing-page panels. Replace the Tuesday task 'Backend (60 min)' with 'CS Notes (60 min)'. Replace the Wednesday task 'SQL (45 min)' with 'DSA review (45 min)'. Keep every other word, image, layout, typography, colour, position, scale, board label and section unchanged. This matters because Backend and SQL are standalone modules, not scheduled activities in this preview. Do not redesign anything. Both weekly schedules must use only DSA, CS Notes, Review and Rest. Preserve both full-page panels uncropped.",
+  "reason": "Remove illustrative Backend/SQL scheduling labels: these modules remain standalone."
+}

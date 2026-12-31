@@ -2,6 +2,23 @@
 
 ## Current execution
 
+### Phase 9 — eight-subphase implementation plan; navbar consistency fixed
+
+31 December 2026: owner selects **C homepage structure + A hero + expressive D2 lessons**, soothing non-pitch-black dark mode and the current logo, and explicitly requests **no further previews**. The [existing Phase 9 plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#phase-9--eight-subphases-90-through-97) now defines exactly **9.0–9.7**. Execute one authorised subphase at a time; rendered screens are verification, not a new preview approval loop. Preserve content, technical depth, progress, My Plan ownership, functionality and liked motion. Owner additionally requires studio-level animations across the site with a shared motion language, consistent spacing/typography and complete light/soft-dark/reduced-motion treatment in every subphase.
+
+- [x] Complete the [bounded UI audit](docs/research/PHASE_9_UX_AUDIT.md); save original references and four concept boards; record C/A/D2 selection.
+- [x] Apply the separately requested navbar fix: every dropdown entry has icon + title + short explanation, including non-clickable Upcoming DebugLab. Six destination tests and changed-file lint pass; desktop groups and mobile Learn inspected. Audit UX-08 resolved; other audit findings are not claimed fixed.
+- [ ] **9.0:** shared theme/type/spacing/control foundation; remaining navbar/footer/search/skip-link consistency. Navbar item presentation is done; this subphase is not complete.
+- [ ] **9.1:** A hero within C homepage structure; honest product copy/demos and responsive actions.
+- [ ] **9.2:** D2 CS Notes reader; inline diagram associations, readable examples and mobile within-section navigation across five subjects.
+- [ ] **9.3:** DSA Thinking, independent practice and all five sheets; clear entry/teaching flow and protected progress.
+- [ ] **9.4:** SQL, LLD and Backend reader/practice consistency; retain each module’s distinct teaching structure and downloads.
+- [ ] **9.5:** all sixteen Roadmaps; consistent catalogue/map/reader navigation, topic clarity and existing progress.
+- [ ] **9.6:** Career tools, Dashboard, My Plan presentation, Profile and auth; preserve all engine/security/storage behaviour and sacred Today.
+- [ ] **9.7:** final cross-site accessibility/responsiveness/motion/performance checks, preservation, docs and release handoff.
+
+Only the navbar item fix is implemented in this planning step. No new content store, backend service, adaptive/evidence engine, provider or paid dependency. The homepage scope is now included by owner choice; a new onboarding workflow is not included. [Audit/evidence](docs/content/checks/phase9-ui-audit-output.json).
+
 ### Phase 14 — implementation complete; owner-approved release handoff, 0–4 YOE
 
 The owner selects Backend Engineering next, before Phase 9, confirms **0–4 YOE** and accepts service-led learning. Plan it as a flagship standalone public module with optional navigation/prerequisite/Knowledge links and no new scheduler/evidence/progress backend. The owner supplied all **31 transcripts**, saved separately. Review them in six batches (1–5, 6–10, 11–15, 16–20, 21–25, 26–31). [Canonical Phase 14 plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#backend-engineering-phase-14), [initial research and complete playlist map](docs/content/source-notes/backend-phase140.md).

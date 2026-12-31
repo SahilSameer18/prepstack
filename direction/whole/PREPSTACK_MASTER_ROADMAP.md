@@ -1,5 +1,7 @@
 # PrepStack Master Roadmap
 
+**Current Phase 9 direction — 31 December 2026:** [eight subphases, 9.0–9.7](MODULE_IMPLEMENTATION_PLANS.md#phase-9--eight-subphases-90-through-97), using C structure + A hero + D2 lessons, soothing non-pitch-black dark mode, shared typography/spacing and studio-level animation craft throughout. No more previews requested. Only the scoped navbar consistency fix has shipped locally in this planning step; use the [current checklist](../../BUILD_CHECKLIST.md#current-execution). Older dated next-step/deferral statements below are historical.
+
 **Phase 14 completion — 30 December 2026:**34 families, eight service-work cases, full401-chapter accounting, scoped checks and owner-approved publication preparation complete. Live Atlas sync is verified at 1,262 chunks (183new / 1,079unchanged). Owner deployment via GitHub/Vercel/Render is the release handoff; independent review/learner evidence stays separate. Phase9 remains deferred. [Evidence](../../docs/content/checks/backend-phase146147-output.json).
 
 **Latest checkpoint — 30 December 2026:** Phase 14 is locally implemented through 14.5: 34 available lesson families, with scoped identity/delivery/operation checks. Next proposed is 14.6, followed by 14.7 Knowledge/integration/release preparation. Review/publication are separate; Phase9 remains deferred. [Evidence](../../docs/content/checks/backend-phase144145-output.json).

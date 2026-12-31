@@ -1,3 +1,31 @@
+## Navbar consistency and Phase 9 plan — 31 December 2026
+
+Owner requests icon + title + short explanation for every dropdown item and no additional design previews. `NavigationGroup.jsx` uses the same item layout for available links and Upcoming entries; SQL/LLD/Backend/DebugLab icons and missing concise descriptions are supplied. Existing routes, availability, active states and main navbar/motion are preserved. The existing Phase 9 plan is divided into 9.0–9.7; other redesign work has not started. The subsequent owner request adds shared animation, spacing and typography acceptance to all eight subphases; this is plan work, not an implemented motion-system change.
+
+Executed: `cd client; npm test -- src/data/destinations.test.js` — **6 passed**; `npx eslint src/components/NavigationGroup.jsx src/data/destinations.js` — passed. Browser Use: desktop groups had one icon plus description per entry, and Upcoming DebugLab had no link. Learn was inspected in both themes; at 390 px all five Learn entries had icons/descriptions and no page overflow, with Space/Escape exercised. Pointer automation was unstable around animated viewport changes; do not represent this as an all-touch or physical-phone pass. No server was needed; unrelated tests/full build were not rerun for this presentation-only change. The local frontend was used only for verification. Historical audit source hashes are preserved; the two changed files are separately recorded in [evidence](docs/content/checks/phase9-ui-audit-output.json). No commit/push performed.
+
+Optional owner commit for the scoped navbar source change:
+
+```powershell
+git add client/src/components/NavigationGroup.jsx client/src/data/destinations.js
+git commit -m "fix: make navbar dropdown icons and descriptions consistent"
+```
+
+## Phase 9 audit — 31 December 2026
+
+Documentation/reference images only. [Audit report](docs/research/PHASE_9_UX_AUDIT.md) and [evidence](docs/content/checks/phase9-ui-audit-output.json) distinguish measured observations, source findings, visual decisions and untested states. Used Browser Use with existing Vite and a disposable browser-test API/account; viewport samples 320/390/768/1440, light/dark, relevant drawers/search/navigation. Structurally inspected all 66 Notes sections/467 topics/127 diagrams. Impeccable detector returned no findings on six selected targets; manual audit identified 15 issues. This is not all-device/WCAG/performance certification. No app tests, lint, build, provider generation, Atlas write, seed or production deployment was run. Source hashes, local links, JSON and diff scope are checked for this documentation handoff. Existing source/content/progress are unchanged.
+
+Owner prefers concrete previews before deciding the dark palette, homepage CTA and restrained/expressive lesson styling. Do not implement from inspiration alone. No commit/push performed.
+
+The subsequent requested [visual comparison round](docs/refinement-plans/phase9-inspiration/README.md#visual-comparison-round) contains four image-generated boards / fourteen screen views. Original references and prompts are saved. One targeted image correction removed unsupported Backend/SQL schedule labels. These are concepts, not app screenshots or tested functionality; no application source changed. The disposable audit servers were stopped after inspection.
+
+Optional owner commit for this documentation/preview checkpoint only (exclude unrelated local settings):
+
+```powershell
+git add BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/research/PHASE_9_UX_AUDIT.md docs/content/checks/phase9-ui-audit-output.json docs/refinement-plans/phase9-inspiration
+git commit -m "docs: audit learning UX and save Phase 9 design concepts"
+```
+
 ## Phase 14.6 and 14.7 Backend completion and live Knowledge — 30 December 2026
 
 **Implementation and live Knowledge sync complete; owner-reviewed and approved for publication.** All 34 families now have eight connected service-work investigations, with tickets, contracts, invented logs/state, incomplete local starters, changed conditions and explained recovery. Audience is 0–4 YOE **with prior basic HTTP API and database read/write experience**. The overview states that prerequisite and links the Backend Roadmap. Existing colour system, CSS, navbar/motion, stable IDs/anchors, previous archives, progress and My Plan Today are preserved. [Final evidence](docs/content/checks/backend-phase146147-output.json).

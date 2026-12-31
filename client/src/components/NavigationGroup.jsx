@@ -1,4 +1,7 @@
-import { BookOpenText, CaretDown, ChatCircle, Code, Cpu, FileText, MapTrifold, Target } from "@phosphor-icons/react";
+import {
+  BookOpenText, Bug, CaretDown, ChatCircle, Code, Cpu, Database,
+  FileText, HardDrives, MapTrifold, Target, TreeStructure,
+} from "@phosphor-icons/react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { isDestinationActive } from "../data/destinations";
@@ -9,10 +12,14 @@ const LINK_ICONS = {
   "/dsa": Code,
   "/notes": BookOpenText,
   "/roadmaps": MapTrifold,
+  "/sql": Database,
+  "/lld": TreeStructure,
+  "/backend": HardDrives,
   "/analyzer": Target,
   "/ai-projects": Cpu,
   "/behavioral": ChatCircle,
   "/resume": FileText,
+  DebugLab: Bug,
 };
 
 // Desktop disclosures and mobile accordions share destinations and availability labels.
@@ -25,21 +32,23 @@ export default function NavigationGroup({ group, open, onToggle, onClose, mobile
   const upcoming = group.links.filter(link => !link.to);
 
   function renderItem(link) {
-    const Icon = LINK_ICONS[link.to];
+    const Icon = LINK_ICONS[link.to || link.label];
     const content = <>
-      <span className="flex items-center justify-between gap-3">
-        <span>{link.label}</span>
-        {link.preview && <span className="rounded-md border border-brand/40 px-1.5 py-0.5 text-xs text-brand">Preview</span>}
+      {Icon && <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-ink/[0.08] bg-ink/[0.05] text-muted transition-all group-hover:bg-brand/10 group-hover:text-brand"><Icon aria-hidden="true" /></span>}
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center justify-between gap-3">
+          <span>{link.label}</span>
+          {link.preview && <span className="rounded-md border border-brand/40 px-1.5 py-0.5 text-xs text-brand">Preview</span>}
+        </span>
+        {link.description && <span className="mt-1 block text-xs leading-relaxed text-muted">{link.description}</span>}
       </span>
-      {link.description && <span className="mt-1 block text-xs leading-relaxed text-muted">{link.description}</span>}
     </>;
-    const classes = "rounded-lg px-3 py-3 text-sm";
+    const classes = "group flex items-start gap-3 rounded-lg px-3 py-3 text-sm";
     return link.to ? (
       <Link key={link.label} to={link.to} onClick={onClose}
         aria-current={isDestinationActive(pathname, link.to) ? "page" : undefined}
-        className={`${classes} group flex items-start gap-3 transition-all duration-200 ${isDestinationActive(pathname, link.to) ? "bg-brand/10 text-brand" : "text-fg-2 hover:bg-ink/[0.05] hover:text-fg"}`}>
-        {Icon && <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-ink/[0.08] bg-ink/[0.05] text-muted transition-all group-hover:bg-brand/10 group-hover:text-brand"><Icon aria-hidden="true" /></span>}
-        <span className="min-w-0 flex-1">{content}</span>
+        className={`${classes} transition-all duration-200 ${isDestinationActive(pathname, link.to) ? "bg-brand/10 text-brand" : "text-fg-2 hover:bg-ink/[0.05] hover:text-fg"}`}>
+        {content}
       </Link>
     ) : <div key={link.label} className={`${classes} text-muted`}>{content}</div>;
   }

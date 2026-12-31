@@ -1,0 +1,309 @@
+{
+  "date": "2026-12-31",
+  "baseline": "b2f8244",
+  "mode": "audit-only; no application changes",
+  "ownerScope": "Most of website redesign; supplied images are inspiration only; soothing non-pitch-black dark mode required; exact visual decisions pending",
+  "environment": "Existing isolated browser-test API, repository Notes/sheets, disposable local account; Vite dev frontend. No Atlas/provider writes or AI generation.",
+  "viewportSamples": [
+    {
+      "width": 320,
+      "height": 780
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "inventory": {
+    "subjects": [
+      {
+        "slug": "os",
+        "sections": 11,
+        "topics": 84,
+        "diagrams": 11
+      },
+      {
+        "slug": "dbms",
+        "sections": 10,
+        "topics": 76,
+        "diagrams": 16
+      },
+      {
+        "slug": "cn",
+        "sections": 10,
+        "topics": 70,
+        "diagrams": 12
+      },
+      {
+        "slug": "oops",
+        "sections": 12,
+        "topics": 76,
+        "diagrams": 4
+      },
+      {
+        "slug": "hld",
+        "sections": 23,
+        "topics": 161,
+        "diagrams": 84
+      }
+    ],
+    "sections": 66,
+    "topics": 467,
+    "diagrams": 127,
+    "sectionsWithDiagrams": 58,
+    "longTextFieldCount": 132,
+    "largestTextFields": [
+      {
+        "slug": "oops",
+        "section": "oops-interview-questions",
+        "topic": "Composition against inheritance",
+        "field": "example",
+        "characters": 3572
+      },
+      {
+        "slug": "oops",
+        "section": "oops-design-patterns",
+        "topic": "Observer",
+        "field": "example",
+        "characters": 3565
+      },
+      {
+        "slug": "os",
+        "section": "os-synchronization",
+        "topic": "Monitors and condition variables",
+        "field": "example",
+        "characters": 3322
+      },
+      {
+        "slug": "dbms",
+        "section": "dbms-advanced-concepts",
+        "topic": "Reading a query plan with EXPLAIN",
+        "field": "example",
+        "characters": 3274
+      },
+      {
+        "slug": "oops",
+        "section": "oops-solid-principles",
+        "topic": "Dependency inversion",
+        "field": "example",
+        "characters": 2687
+      },
+      {
+        "slug": "os",
+        "section": "os-file-systems-disk",
+        "topic": "Crash consistency and journaling",
+        "field": "example",
+        "characters": 2523
+      },
+      {
+        "slug": "hld",
+        "section": "hld-messaging-streaming",
+        "topic": "Why put a queue between services",
+        "field": "example",
+        "characters": 2473
+      },
+      {
+        "slug": "cn",
+        "section": "cn-transport-layer",
+        "topic": "Deadlines, retries and keepalive",
+        "field": "example",
+        "characters": 2364
+      },
+      {
+        "slug": "cn",
+        "section": "cn-key-flows",
+        "topic": "Diagnosing a slow or failed request",
+        "field": "example",
+        "characters": 2283
+      },
+      {
+        "slug": "dbms",
+        "section": "dbms-sql",
+        "topic": "Window functions",
+        "field": "example",
+        "characters": 1944
+      },
+      {
+        "slug": "os",
+        "section": "os-virtual-memory",
+        "topic": "Memory mappings, allocation and page-fault types",
+        "field": "example",
+        "characters": 1721
+      },
+      {
+        "slug": "oops",
+        "section": "oops-design-patterns",
+        "topic": "Singleton",
+        "field": "example",
+        "characters": 1670
+      }
+    ]
+  },
+  "measurements": {
+    "dbmsIntroductionDiagramsDesktopY": 5683,
+    "dbmsIntroductionDiagrams320Y": 10832,
+    "networkBasicsDiagrams390Y": 7299,
+    "hldIntroductionDiagrams390Y": 8379,
+    "backendObjectStorageTitle390Y": 640,
+    "sqlHashlessLesson390": {
+      "h1Top": -1.98,
+      "h1ScrollMargin": "0px",
+      "parentHeaderScrollMargin": "110px",
+      "navbarBottom": 64.8
+    }
+  },
+  "confirmedFindings": {
+    "P0": 0,
+    "P1": 6,
+    "P2": 9
+  },
+  "detector": {
+    "targets": 6,
+    "result": []
+  },
+  "palette": {
+    "proposedPalette": {
+      "ivory": "#F5F0E6",
+      "amber": "#F59E0B",
+      "ink": "#171610",
+      "muted": "#776F63"
+    },
+    "contrastRatios": {
+      "ink_on_ivory": 15.96,
+      "amber_on_ivory": 1.89,
+      "muted_on_ivory": 4.36,
+      "ink_on_amber": 8.44
+    }
+  },
+  "sourceHashes": {
+    "client/src/layout/MainLayout.jsx": "94352bf9ec36add8bdedd7ef80f5449c376e8067f5dacc74c4a062aa494a21f5",
+    "client/src/components/Navbar.jsx": "b13a2f66e8c3d255c11543c44ad8cab9fec1c6b45311970fccedfaa6de432da8",
+    "client/src/components/NavigationGroup.jsx": "f0cf4254593a4810af1aae818b9b33d5f59e3a422caa3aaf55c420b8c9974fff",
+    "client/src/components/Footer.jsx": "70d1b679df7cb40d701ce501654fb199ac256ff3fa9f0adfa4980d23cf149237",
+    "client/src/components/CommandPalette.jsx": "a47f49fcd5c2aea667dc41f9100b7ef29d7cab40b8623af1a6946e120f86ed75",
+    "client/src/components/ScrollToTop.jsx": "5ca5877cb363dd0494d0e964442c864b79cff3badd2f5a21b6dae92aba85d7ac",
+    "client/src/data/destinations.js": "a32adf141f6313cffeb4aa75616c01ab76f875e7a8a421b0214b99094d9735dd",
+    "client/src/pages/csNotes/NotesDetail.jsx": "da24a7fd6a49f19c6b050752487862d9b8b77864da988d34389e921199dbf256",
+    "client/src/components/notes/Diagram.jsx": "f0f1a1dccd2091ee709c308f8bc8f43fb0668003e5e33e38d105663ab2281f6c",
+    "client/src/pages/sql/SqlLesson.jsx": "07b6897f9974e06d4b1cdf46379f0616236141ec97c191107c504ac1f133acc6",
+    "client/src/pages/sql/sql.css": "3290d639e05851e4d582e52b2f4d1e997bc13a534851ea7e49cae0d7940eb57d",
+    "client/src/pages/backend/BackendLayout.jsx": "8fa41919b10b780a6fc75a2f811393035c82c94d1628cf0f22733e97a8f7fdea",
+    "client/src/pages/backend/BackendReaderLayout.jsx": "a92e069617eff5d325d71cad9a6527e7ba165a953cd278eee91da7b40fb5923d",
+    "client/src/pages/backend/BackendTopic.jsx": "7900876664d4d148ca26194cb5bc15f6142327432e1a3b20b32d43aeab9903cf",
+    "client/src/pages/backend/backend.css": "e5853173e53e105d362bb5bbe885d4d2ff112dbe1899aa5b8cd35b8cdae5212a",
+    "client/src/pages/dsaThinking/ThinkingLayout.jsx": "59cee4c12e4bb06b980ef0013305cd5d36fef8f16687187844b335b807e67594",
+    "client/src/pages/dsaThinking/ThinkingGuide.jsx": "6e021d764e1598a80f4838c59009f3166f3c35b2ee4b35195f730bc961db9a7d",
+    "client/src/pages/auth/Login.jsx": "3c2a06255e9e63650d7565a6d102502463f86ef9e6644f4199cdb2d3da821fb7",
+    "client/src/components/homePage/StatsRow.jsx": "b0fc4655538afb7bb54afed8321d82c7a7520c08e43b65b802b4ef917db25db3",
+    "client/src/components/homePage/SuiteSection.jsx": "5b9035b880482e50c54b7937a3488c8a87803841913c5084c3ab97d87e6f051b",
+    "client/src/index.css": "9b685e9b350ab0aa779938ad8abcc9aa81016eeb0431ea403eb69fe93c8648e9"
+  },
+  "limits": [
+    "Viewport emulation, not physical phones or synthesized touch.",
+    "Sampled flows and source/data inventory, not every subpage/state or every technical claim.",
+    "No overall accessibility/performance certification or real-user comprehension score.",
+    "No application test suites/build/seed run; changes are documentation/reference images only."
+  ],
+  "visualProposals": {
+    "method": "Built-in image_gen; conceptual, not application screenshots",
+    "boards": 4,
+    "screenViews": 14,
+    "ownerApproved": true,
+    "workingPrototype": "Owner explicitly requests no further previews; actual authorised UI work is verified per subphase.",
+    "originalReferencesBytePreserved": true,
+    "media": [
+      {
+        "path": "docs/refinement-plans/phase9-inspiration/A-editorial-hero.png",
+        "width": 1536,
+        "height": 1024,
+        "sha256": "a46e0f0ee996011c1b7f98cf641a70c5aec7a666b114f4864156a33817d3f6c8"
+      },
+      {
+        "path": "docs/refinement-plans/phase9-inspiration/B-engineering-hero.png",
+        "width": 1536,
+        "height": 1024,
+        "sha256": "e8d1b59d3206b97baf3563c3f79558692dd4c38c5504d16a9dcd4b1c275acee9"
+      },
+      {
+        "path": "docs/refinement-plans/phase9-inspiration/C-full-landing.png",
+        "width": 1536,
+        "height": 1024,
+        "sha256": "c07c83b3ea9243aaf6c9df6b7ac0875fc7d8caa3083bdf8a54b731aedd8c79df"
+      },
+      {
+        "path": "docs/refinement-plans/phase9-inspiration/D-lesson-styles.png",
+        "width": 1536,
+        "height": 1024,
+        "sha256": "ad898faf12e931a68aac360c14f709b00b14500275c9f8b8ced3d81916b4d5f4"
+      },
+      {
+        "path": "docs/refinement-plans/phase9-inspiration/hero-reference.png",
+        "width": 1586,
+        "height": 992,
+        "sha256": "9f565a6392553e3b38b539a0ebb7c6c915968a98f3e0bc780f3907abd9973ca3"
+      },
+      {
+        "path": "docs/refinement-plans/phase9-inspiration/landing-reference.png",
+        "width": 800,
+        "height": 1600,
+        "sha256": "4b1b50d8514e824dc6c7cc6f53f7e1e6c962ef24b4ce27d8b78ad18d190bbf25"
+      },
+      {
+        "path": "docs/refinement-plans/phase9-inspiration/palette-reference.png",
+        "width": 575,
+        "height": 1280,
+        "sha256": "73178ba8495a37a0f009652aa2064bf5e7f3d11e53505030a1e8a7b676444ac8"
+      }
+    ],
+    "prompts": "docs/refinement-plans/phase9-inspiration/preview-prompts.json",
+    "correction": "docs/refinement-plans/phase9-inspiration/landing-correction-prompt.json",
+    "ownerSelectedDirections": {
+      "homepageStructure": "C â€” Full landing section structure",
+      "hero": "A â€” Editorial",
+      "lessons": "D2 â€” Expressive editorial",
+      "logo": "Preserve current logo; no replacement selected"
+    },
+    "ownerApprovedMeaning": "C structure + A hero + D2 lessons selected visual direction. Not a claim of implemented redesign."
+  },
+  "sourceHashesMeaning": "Historical audit snapshot. Subsequent intentional source changes are separately bound under resolutions; do not rebaseline these hashes.",
+  "resolutions": {
+    "UX-08": {
+      "status": "implemented-locally",
+      "scope": "All twelve dropdown entries have icon/title/description; routes, availability and motion retained.",
+      "tests": {
+        "destinationTests": 6,
+        "result": "passed",
+        "lint": "changed two files passed"
+      },
+      "browser": "1440 desktop groups inspected; Learn light/dark; 390 mobile Learn has five icons/descriptions and no page overflow; Space/Escape verified. Not a physical-touch test.",
+      "sourceHashes": {
+        "client/src/components/NavigationGroup.jsx": "3d541586eed92c803ac2df8f36f142ff154614219e59d902aa300b51f4eba095",
+        "client/src/data/destinations.js": "4e0352970a7ef8840a5a112d13ccaef9e66eab47794233a8d06277bae6dc270a"
+      }
+    }
+  },
+  "remainingBaselineFindings": 14,
+  "phase9Plan": {
+    "path": "direction/whole/MODULE_IMPLEMENTATION_PLANS.md#phase-9--eight-subphases-90-through-97",
+    "subphases": [
+      "9.0",
+      "9.1",
+      "9.2",
+      "9.3",
+      "9.4",
+      "9.5",
+      "9.6",
+      "9.7"
+    ],
+    "status": "planned; only separately requested navbar item fix implemented",
+    "motionRequirement": "Shared site-wide animation language plus consistent spacing, typography and overall experience across all eight subphases; preserve liked motion, support reduced motion and verify actual performance."
+  }
+}

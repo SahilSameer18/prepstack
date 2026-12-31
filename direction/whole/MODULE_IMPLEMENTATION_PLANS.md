@@ -385,7 +385,157 @@ Current checkpoint: all sixteen readers / 127 milestones / 290 topic groups and 
 Inspect client/src/data/roadmaps.js, client/src/pages/roadmaps/{RoadmapDetail.jsx,roadmapLinks.js}, server/src/shared/content/roadmapCatalog.json, server/src/modules/plan/roadmapMilestones.js. Preserve nine paths/83 steps, goal/time/topics/practice/checkpoint/project/resources. Canonical graph stable concept IDs, prerequisite edges, role/skill/interview views, mobile list, keyboard graph navigation. Validate DAG and references. Fix topic links discarded by the DSA resolver and add precise links to verified material available at release. Add DebugLab links after 11A ships; standalone simulation integration is removed. Authored project briefs usable without AI. Map positional IDs using snapshot; preserve estimates (no inflation), intro/practice/setup caps and checkpoint order. Review 36 unlinked steps individually; external resources acceptable. Targets backend API/data/security/testing/reliability; frontend browser/accessibility/JS/TS/rendering/testing; fullstack integration; Java/Spring collections/concurrency/DI/JPA; DSA patterns/strings; DevOps Linux/network/CI/CD/containers/observability/IaC; Android Kotlin/lifecycle/Compose; analytics SQL/stats/metrics; ML math/leakage/evaluation/deployment. Original graph, no roadmap.sh redistribution. Gate migration, link precision, schedule parity, accessibility.
 
 ## Content experience (Phase 9) and adaptive (Phase 10)
-Extend existing NotesDetail renderer (legacy and structured formats), no third independent content store. Roll out quick revision, deep, advanced, interview and engineering views as their content is verified. The homepage and broader onboarding redesign are deferred. For assessment views, hide answers until attempted, preserve navigation/diagrams/quizzes/Ask PrepStack. Search, reading position, copy code, responsive typography, WCAG 2.2 AA target, reduced motion, performance baseline. Existing planner/StudyReview: retain rest/light days, recovery preview, protected completed work, due reviews, repair/transfer/rehearsal. Evidence fields conceptId/activityId/type/outcome/evaluationMethod/version/time/hints/misconceptions; distinguish self-report, automated, human. Exposure ≠ mastery. Recall failure→simpler repair; hints→independent variation; independent→delayed recall; transfer failure→pattern review; weak defense→explanation; time shortage→preview reduced plan. Example review days 0/1/3/7/14/30 only after comparison with current scheduler, not mandatory replacement. No duplicate engine or unexplained readiness scores. Verify daily budgets, retry/idempotence, progress migration, network failure, content version changes, existing 84/288 scenario tests (existence previously observed, execution pending). Compare retention, recovery and transfer against the Phase 0 My Plan baseline before tuning.
+
+### Phase 9 — eight subphases, 9.0 through 9.7
+
+**Owner direction, 31 December 2026:** use **C’s homepage section structure + A’s hero + expressive D2 lessons**. Support light and soothing charcoal dark mode; no pitch-black page background. Preserve the existing logo, content, technical depth, progress, module responsibilities and liked animations. The owner explicitly says **no more preview rounds**; do not reinstate the earlier mandatory prototype/preview approval gate. Work on actual UI in the authorised subphase and use rendered screens as verification evidence, not as another proposal loop. The full plan below is prepared for phase-by-phase execution; only the separately requested navbar consistency fix has been implemented during planning.
+
+[Audit and 15 findings](../../docs/research/PHASE_9_UX_AUDIT.md), [selected images and original references](../../docs/refinement-plans/phase9-inspiration/README.md), [single execution checklist](../../BUILD_CHECKLIST.md#current-execution). These remain existing project documents, not another master plan.
+
+### Shared Phase 9 quality contract — motion, typography and spacing
+
+**Owner addition:** bring studio-level, distinctive animation craft to the overall PrepStack experience, with consistent typography, spacing and interaction quality. This is part of all eight subphases, not a ninth subphase or decoration added at the end.
+
+- **One motion language:** inventory and reuse `client/src/utils/motion.js`, existing Reveal/transition components, Framer Motion and CSS. Define shared easing/springs, timing roles, distance/scale limits and interaction states; do not give every module arbitrary timings or add another animation library by default.
+- **Four purposeful roles:** immediate control feedback (hover/press/focus/toggle), navigation (menus/tabs/dialogs/route continuity), teaching (existing diagram/trace/row/state changes) and a small number of memorable brand moments (hero/section transitions/theme change). Match intensity to the task; consistency does not mean animating everything identically.
+- **Hero and landing craft:** use an authored typographic entrance, controlled stagger, meaningful transitions and crisp button feedback. Keep the main message/action usable immediately; no forced wait for a reveal sequence, scroll-jacking or blocking intro.
+- **Reading stays calm:** expressive D2 headings can have a distinctive arrival, while body text remains stable and readable. Animate existing diagram/trace state changes in a way that explains the mechanism, with clear controls; avoid endless motion beside long-form reading.
+- **Spacing and type are shared rules:** define a deliberate spacing scale, page/section rhythm, heading/body/code roles, comfortable line lengths, line heights and responsive sizes. Preserve intentional module differences while aligning controls, panels and navigation. No fix based only on random extra margins or smaller mobile text.
+- **Complete states:** consider opening/closing, selected/current, loading, empty, success, error, cancellation and back navigation. Do not simulate backend progress or outcomes to make an animation look impressive. Input, focus, scroll position and actionable feedback must remain correct throughout.
+- **Both themes and all layouts:** motion, overlays, focus, borders, diagram labels and shadows must work in warm light and soothing non-pitch-black dark modes. Avoid bright flashing surfaces; do not remove the liked theme/navbar animations wholesale.
+- **Accessibility and performance:** honour reduced motion with a deliberate low-motion equivalent that preserves feedback/information. Pause/stop optional repeating teaching playback. Keep normal scrolling and keyboard access; avoid hover-only meaning. Profile substantial effects, prefer efficient animation properties, reserve layout space and clean up observers/listeners/offscreen work. No paid tool or new dependency without need.
+- **Verification is part of delivery:** inspect real rendered interactions at representative phone/tablet/laptop/desktop sizes and short heights; check reduced motion, focus, interruptions and both themes. Record what device/browser was actually exercised. Screenshots alone do not verify smoothness; no broad test-suite repetition for each cosmetic edit.
+
+#### 9.0 — Shared design foundation, themes and navigation
+
+**Build:** one consistent foundation for the existing site: warm light/soft charcoal dark surfaces; semantic text, link, button, border and feedback colours; heading/body/code typography; content widths; spacing; radii; primary/secondary actions; fixed-navbar offsets and visible focus. Reuse existing Geist, Tailwind, Phosphor, Radix and Framer Motion. No new design package by default.
+
+- Every dropdown item has an icon, title and concise explanation on desktop/mobile. **This small owner-requested part is implemented:** twelve entries, including non-clickable Upcoming DebugLab. Preserve all routes, active states and menu motion.
+- Complete remaining shared navigation work: footer links for available modules, consistent names/counts from the public catalogue, instant search entries for public DSA Thinking guides and a shared skip-to-content path.
+- Preserve existing main menu responsibilities. Do not silently relocate modules or turn Upcoming DebugLab into an available feature. Review any changed Practice-menu grouping with the owner as a concrete scope change.
+- Keep system-theme behaviour until the visitor chooses. Dark mode needs distinct base/reading/elevated surfaces and legible diagrams, forms and code; do not merely invert the light palette.
+
+**Motion/type/spacing:** establish the shared tokens and reusable transitions now; inventory existing animations, preserve effective ones and correct inconsistent timing/alignment before page rollout.
+
+**Why:** fix the inconsistent foundation before propagating another set of page-specific styles. Audit UX-05/08/09/10/13.
+
+**Check:** affected navigation/search tests, changed-file lint, desktop/mobile menu open/close/Escape/focus, relevant overflow and theme states. Measure text contrast against actual surfaces. A six-test destination run and changed-file lint already pass for the navbar item fix; they do not complete 9.0.
+
+#### 9.1 — Homepage and landing page
+
+**Build:** A’s typographic “Learn. Think. Adapt.” hero inside C’s full section structure. Make the study-plan action obvious; offer a quieter learning entry. Follow with a clear teaching example, resource directory, honest schedule example, roadmap discovery, Career links, concise FAQs and footer.
+
+- Give Backend Engineering an appropriate visible place alongside DSA Thinking, CS Notes, SQL and LLD. Keep links optional and modules independently useful.
+- Replace outdated roadmap counts and placement-only framing where it excludes the confirmed 0–4 YOE audience. Use current catalogue data, not invented marketing numbers.
+- Keep the array/request demonstrations technically correct and explicitly illustrative. No fabricated testimonials, employer logos, readiness scores or guaranteed results.
+- Show preview/confirmation for schedule changes. Do not depict Backend/SQL/LLD as scheduled My Plan activities or claim automatic replanning that is not implemented.
+- Adapt the hero composition for phones and short laptop screens; show the meaning and main action without requiring several screens of scrolling. Retain purposeful motion without delaying usable content.
+
+**Motion:** author the signature A hero typography and C section transitions; polish button/menu/theme continuity without making the page wait for animation.
+
+**Why:** explain what PrepStack does and why someone should try it, with a recognisable brand rather than only a large slogan.
+
+**Check:** real links, demonstrated calculations, small/short viewports, both themes, keyboard interaction and relevant homepage/SEO checks. Preserve existing planner links/settings and honest access rules.
+
+#### 9.2 — CS Notes reading and diagrams
+
+**Build:** apply D2’s expressive titles and controlled editorial hierarchy to all five subjects, with quiet readable body text. Cover the existing 66 sections / 467 topics / 127 diagrams; this is presentation and source association, not permission to replace reviewed explanations.
+
+- Associate each diagram explicitly with its relevant concept. Keep useful overview diagrams; avoid a dump after all topics or moving every diagram to the top. Preserve existing deep links with compatible anchors.
+- Give prose, code, expected output, traces and tables the appropriate readable rendering. Retain legacy payload support and all technical caveats; do not guess content types using brittle text matching.
+- Add compact mobile within-section navigation as well as the existing section drawer. Improve heading spacing, long examples, optional sources and try-first answer disclosure.
+- Preserve quiz questions/answers/IDs, topic/section identities, reading estimates consumed by My Plan and saved progress. Do not regenerate schedules or migrate user data for a reader redesign.
+- Sources are traceable to existing verified records. Clarify review meaning without falsely upgrading owner review to independent review.
+
+**Motion:** calm D2 title/section arrivals, smooth disclosure/outline state and concept-linked diagram emphasis. Keep paragraphs stable, respect reduced motion and retain manual diagram control.
+
+**Why:** make the same deep material understandable at the moment it is read. Audit UX-01/02/03/14/15.
+
+**Check:** all diagram/topic bindings and old anchors, legacy/structured rendering, actual code/table readability, quiz parity, mobile drawers/dropdowns while scrolled, optional disclosures and relevant Notes tests. Run examples only if their technical content changes. Knowledge export/reseed is required only for changed public text, not CSS.
+
+#### 9.3 — DSA Thinking and DSA Sheets
+
+**Build:** bring the selected visual language to the existing topic-first Thinking directory, guides, worked traces, independent practice and all five sheet experiences.
+
+- Keep one canonical pattern guide with topic-to-pattern links; no return to duplicate “families versus sheet topics” navigation.
+- Start with a clear problem/example before optional detail; keep simple English and precise terms. No full DSA lecture expansion or loss of technical depth.
+- Move storage/help notices beside the relevant practice action. Make the next useful action visible without exposing internal development terminology.
+- Retain sheet search/filter/check state, external problem/editorial links and progress. In independent practice, titles, breadcrumbs, hints and search must not reveal the intended pattern/answer before it is eligible.
+
+**Motion:** highlight existing pointer/window/trace transitions and sheet selection/check feedback so learners can follow the state change. Do not leak the intended pattern or invent solve/completion evidence.
+
+**Why:** help learners find an approach and practise reasoning without making the interface another problem to solve.
+
+**Check:** guide/topic/practice links, trace controls, filtering, progress preservation, keyboard and narrow-screen behaviour. Use relevant DSA/client tests; do not rerun unrelated planner scenarios for styling.
+
+#### 9.4 — SQL, LLD and Backend learning/practice
+
+**Build:** apply the shared foundation and D2 reading hierarchy while keeping each module’s useful teaching structure. Work through the three modules sequentially inside this subphase.
+
+- SQL: fix initial heading/navbar overlap; retain tables, expected results, query copy, hints/solutions, filters and exact local downloads.
+- LLD: preserve Learn/Design/Build, diagrams, model/trace flow, Java starters/references, guided/independent modes and existing browser-only drafts.
+- Backend: title and purpose before a compact mobile outline; retain helpful foundation links on phones, clear practice location and all causal diagrams/service-work evidence. Keep its basic API/database prerequisite and advanced 0–4 YOE depth.
+- Preserve sources, published IDs/URLs, code blocks, reveal/assistance states and existing storage semantics. Do not force all modules into identical screens or add scheduler/account evidence APIs.
+
+**Motion:** coordinated existing SQL row/result reveals, LLD model/state transitions and Backend request/recovery traces; keep copy/reveal/draft controls immediate and body reading stable. No new execution engine is implied.
+
+**Why:** make the product feel coherent without flattening the flagship Backend course or breaking effective SQL/LLD practice. Audit UX-04/06/07/12.
+
+**Check:** affected reader/practice regressions, local drafts/copy/reveal behaviour, exact download availability, mobile tables/diagrams/code and old links. No full Java/PostgreSQL rerun unless executable examples/downloads actually change.
+
+#### 9.5 — All sixteen Roadmaps
+
+**Build:** align catalogue, visual map, step reader, sidebar, mobile controls and current-step state with the new foundation.
+
+- Keep one canonical learning path per roadmap; Map and Read steps remain two projections of the same content.
+- Make prerequisites, starting point, core/optional status and the next action clear. Preserve all topic groups, resources, learner assignments and honest execution limits.
+- Fix scroll/focus offsets, long titles and narrow-screen map/detail behaviour. Keep keyboard/text equivalents for visual interactions.
+- Preserve all sixteen public roadmaps and separate legacy planner IDs/progress mappings; do not rebaseline or delete old catalogues just to simplify presentation.
+
+**Motion:** meaningful node/edge selection, current-step emphasis, panel continuity and map navigation; keep the map stable and avoid an entrance animation for every node.
+
+**Why:** show where to begin and how to move forward without another confusing curriculum view.
+
+**Check:** each public roadmap’s map/read/deep links, selected-step/topic behaviour, progress parity, long labels, mobile/keyboard and relevant roadmap tests. Do not rebuild the assigned specialist apps as part of UI work.
+
+#### 9.6 — Career, Dashboard, My Plan and account UI
+
+**Build:** apply the established presentation rules to Resume, Behavioral, Role Analyzer, Project Ideas, Dashboard, My Plan entry/workspace, Profile and authentication. Deliver each existing module in turn, not one giant rewrite.
+
+- Resume/Behavioral: preserve examples/templates/downloads, experience controls, all 65 questions and stable numbering, project defense and unsaved Story Bank/draft behaviour.
+- Analyzer/Project Ideas: clear forms, upload/validation/consent, quotas, loading/empty/success/error states and readable existing results. No ATS-score expansion, new AI coach, provider-model change or paid API requirement.
+- Dashboard: coherent tabs, useful new-user/empty states and existing saved data. My Plan remains the only scheduling authority.
+- My Plan Today remains sacred: only today’s items, required time and one main Start action. Keep planning/recovery controls in their existing appropriate views. No engine, learning-score, review-ladder or evidence-contract changes.
+- Auth/Profile: consistent controls, accessible field focus and errors, account menus, email verification/recovery and loading states. Preserve every existing security/privacy behaviour. UI cleanup is not an auth redesign.
+
+**Motion:** shared form/control feedback, tab/panel continuity, truthful loading/success/error states and carefully paced dashboard/worksheet transitions. Never delay typing, authentication, saving or recovery to finish an effect.
+
+**Why:** the premium experience must continue beyond the public learning pages without reopening completed backend features.
+
+**Check:** relevant client flows with disposable accounts/fixtures, return URLs, consent, copy/clear drafts, empty/populated/error states, account isolation where touched and responsive keyboard behaviour. Use controlled AI responses for UI checks. Run server tests only when a touched contract or behaviour justifies them.
+
+#### 9.7 — Cross-site integration, accessibility and release
+
+**Build:** resolve remaining cross-page inconsistencies, remove accidental duplicate styles and close the audit with evidence tied to the actual changed screens.
+
+- Walk discovery → reading → practice → next step, and public → sign-in → existing saved workspace. Cover all shipped modules and main route families.
+- Check 320/390 px phones, tablet, laptop and large desktop, plus short heights/zoom, both themes, keyboard/focus, long content, internal scrolling, dialogs and reduced motion. Physical phones/other engines remain separately labelled if unavailable.
+- Check real foreground/background contrast, essential controls/diagram labels, title offsets, layout shifts, sensible lazy loading and motion responsiveness. No claim of “perfect” or “AI-free” from a mechanical score.
+- Verify old content/progress/URLs, free-tier operation and module separation. Keep all unbuilt/removed features honest. No hidden scope expansion into Phases 10–11 or removed 12/12A/13.
+- Run final frontend tests/lint/production build appropriate to accumulated changes, plus affected server/content checks. Do not repeat full unrelated suites after every cosmetic edit. Rebuild/reseed Knowledge only when approved public content changes; unchanged embeddings are not regenerated.
+- Update the existing checklist, status, handoff, source/content records if applicable and TESTING. Distinguish local technical completion, owner review, independent review, learner validation, public deployment and live Knowledge sync. Owner retains GitHub/Vercel/Render release workflow; no agent commit/push.
+
+**Motion/type/spacing acceptance:** review the whole journey together for rhythm, repeated motion patterns, interrupted transitions, reduced-motion equivalents, actual scroll/input responsiveness and layout stability. Measure/profile the demanding effects and fix inconsistencies in one bounded pass.
+
+**Why:** close the whole experience, not just the first attractive screen.
+
+**Done when:** each scoped defect has a verified disposition, all eight subphases have their relevant evidence, content/progress are preserved and deployment/real-device limits are explicit. No further speculative polish loop.
+
+### Phase 10 boundary — remains separate
+
+One coherent default lesson is the Phase 9 rule. Quick revision, deeper explanations and interview/engineering context are optional authoring/presentation concerns, not five compulsory learner-facing versions. Algorithmic adaptation, evidence capture and new scheduling behaviour remain Phase 10:
+
+Existing planner/StudyReview: retain rest/light days, recovery preview, protected completed work, due reviews, repair/transfer/rehearsal. Evidence fields conceptId/activityId/type/outcome/evaluationMethod/version/time/hints/misconceptions; distinguish self-report, automated, human. Exposure ≠ mastery. Recall failure→simpler repair; hints→independent variation; independent→delayed recall; transfer failure→pattern review; weak defense→explanation; time shortage→preview reduced plan. Example review days 0/1/3/7/14/30 only after comparison with current scheduler, not mandatory replacement. No duplicate engine or unexplained readiness scores. Verify daily budgets, retry/idempotence, progress migration, network failure, content version changes, existing 84/288 scenario tests (existence previously observed, execution pending). Compare retention, recovery and transfer against the Phase 0 My Plan baseline before tuning.
 
 ## DebugLab (Phase 11 integration)
 Separate DEBUGLAB_MASTER_PLAN_V5.md is authoritative for scope; do not rewrite. Learn/Practice/Simulate; Diagnose, Repo, Review, Optimize, conditional Browser, Mock. JS/TS Express first, Java/Spring next, Python deferred. Authored AI patches, optional BYO, deterministic mentor; repository labs remain available and browser execution is conditional on the v5 feasibility gates. No execution on API/auth origin or remote arbitrary code. Shared evidence and skill IDs; verified failing tests/fixes/alternative fixes/wrong fixes/regressions/unfamiliar variants. Proposed MVP 24 static/3 repos/4 review/4 AI/4 optimize/2 mocks; 12-week indicative solo estimate not master deadline. A standalone prototype may start after Phase 2A with owner approval. Product integration requires the Phase 10D evidence contract. See the [v5 delivery plan](../../docs/debug-lab/DEBUGLAB_MASTER_PLAN_V5.md).

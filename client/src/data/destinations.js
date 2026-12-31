@@ -12,20 +12,20 @@ export const NAVIGATION_GROUPS = [
     { label: "DSA Sheets", to: "/dsa", description: "Practise curated problems" },
   ] },
   { name: "Learn", links: [
-    { label: "CS Notes", to: "/notes" },
-    { label: "Roadmaps", to: "/roadmaps" },
-    { label: "SQL", to: "/sql", description: "Learn SQL with worked queries and clear results" },
-    { label: "LLD & Machine Coding", to: "/lld", aliases: "low level design OOD Java machine coding", description: "Learn design and build small applications" },
-    { label: "Backend Engineering", to: "/backend", description: "Learn how to think like a backend engineer, in any language" },
+    { label: "CS Notes", to: "/notes", description: "Understand core CS concepts" },
+    { label: "Roadmaps", to: "/roadmaps", description: "Choose your learning path" },
+    { label: "SQL", to: "/sql", description: "Learn with worked SQL queries" },
+    { label: "LLD & Machine Coding", to: "/lld", aliases: "low level design OOD Java machine coding", description: "Design and build small apps" },
+    { label: "Backend Engineering", to: "/backend", description: "Think in any language" },
   ] },
   { name: "Practice", links: [
     { label: "DebugLab", description: "Practise finding and fixing bugs" },
   ] },
   { name: "Career", links: [
-    { label: "Role Analyzer", to: "/analyzer" },
-    { label: "Project Ideas", to: "/ai-projects", aliases: "AI projects" },
-    { label: "Behavioral Prep", to: "/behavioral" },
-    { label: "Resume Guide", to: "/resume" },
+    { label: "Role Analyzer", to: "/analyzer", description: "Compare your resume with a job" },
+    { label: "Project Ideas", to: "/ai-projects", aliases: "AI projects", description: "Find an idea for your stack" },
+    { label: "Behavioral Prep", to: "/behavioral", description: "Practise explaining your work" },
+    { label: "Resume Guide", to: "/resume", description: "Write a clear, focused resume" },
   ] },
 ];
 
