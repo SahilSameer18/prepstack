@@ -111719,7 +111719,7 @@
       "evidence": "docs/content/checks/backend-phase141-output.json",
       "agentRerun": false
     },
-    "snapshotMeaning": "Historical 14.1 checkpoint; hashes describe that version. See backendCoreAndData for the current additive batch."
+    "snapshotMeaning": "Historical version-specific checkpoint; backendCompletion tracks the current final content, publication approval and live Knowledge evidence."
   },
   "backendCoreAndData": {
     "phases": [
@@ -112477,7 +112477,7 @@
     "publication": "owner decision pending; accessible noindex",
     "knowledge": "not exported or seeded; Phase 14.7",
     "historicalFoundation": "backendLearningFoundation",
-    "snapshotMeaning": "Historical 14.2/14.3 checkpoint; current catalogue availability is tracked in backendIdentityAndOperations. Original lesson hashes remain valid."
+    "snapshotMeaning": "Historical version-specific checkpoint; backendCompletion tracks the current final content, publication approval and live Knowledge evidence."
   },
   "backendIdentityAndOperations": {
     "phases": [
@@ -113736,6 +113736,74 @@
       "Full 401-chapter/subtopic reconciliation and connected transfer practice remain 14.6. Source-home rows are not an automatic semantic completeness proof.",
       "No product auth/backend/progress/scheduler changes, new dependencies, paid APIs, Atlas/seed/embedding or Knowledge export. Knowledge remains 14.7.",
       "Owner publication decision pending; accessible reading remains noindex. No commit/push/deployment performed."
-    ]
+    ],
+    "snapshotMeaning": "Historical version-specific checkpoint; backendCompletion tracks the current final content, publication approval and live Knowledge evidence."
+  },
+  "backendCompletion": {
+    "phase": "14.6–14.7",
+    "recordedAt": "2026-12-30",
+    "status": "implementation-complete-owner-approved-for-publication",
+    "families": 34,
+    "connectedCases": 8,
+    "entryPrerequisite": "Built a basic HTTP API and read/written to a database; 0–4 YOE is audience, not a beginner guarantee.",
+    "coverage": "docs/content/checks/backend-final-coverage-output.json",
+    "evidence": "docs/content/checks/backend-phase146147-output.json",
+    "sources": "docs/content/SOURCES.md",
+    "contentHashes": {
+      "client/src/data/backend/lessons/authorization.json": "aa9cd3c6ed8efc8102c558c244159a1c6fd557dbf5116d05af2a6282e8d9014c",
+      "client/src/data/backend/lessons/backpressure.json": "c8fc0f17da2bc74427220e16ca1588f18c57946b927685ace08d13fa9fc9dece",
+      "client/src/data/backend/lessons/caching.json": "5669820b639cc272ba725b32feef480216ac76362dc249e31730d6a0b65ffac4",
+      "client/src/data/backend/lessons/concurrency.json": "95a72c91825f774d548d42abe3c2e854a53f6e470611f3dbdfec4c5df253eea0",
+      "client/src/data/backend/lessons/configuration.json": "d6a0f926ca86096bbea2545c8ec624d286d3576b608899aebb4270e0d1879e69",
+      "client/src/data/backend/lessons/connection-pooling.json": "f6a932b71c273e1c134328bd1a5fd7dc1c72229b02f9e364f3380be198d74d15",
+      "client/src/data/backend/lessons/connection-recovery.json": "7afffcb1c9089098c72ef9020e156d53dce2e249775b3b6bd68ba60f1ada6ede",
+      "client/src/data/backend/lessons/database-reads.json": "8ffbbdb068d32a022a2c099a6edc2d037e92098675d058e0173716e9041b8480",
+      "client/src/data/backend/lessons/durable-background-work.json": "da32403023fd4c930a1ed3fab8c1525c088c407475e94e74c55ea8bbe52ae1cc",
+      "client/src/data/backend/lessons/error-contracts.json": "3839a57751b40d6ad638a31764761fc7fa9900c81c12a36ef92c5d70393f5022",
+      "client/src/data/backend/lessons/graceful-shutdown.json": "5d27c479d3025bc578bec46b8c940cdf86052a9aed8337f2f408b2ed8eb493f7",
+      "client/src/data/backend/lessons/http-contracts.json": "fd97fa2d1b154d429ac7263cbf47bb4fe769faee1f36ef1c81679ee6eb2b248b",
+      "client/src/data/backend/lessons/message-delivery.json": "2d788bf9c90a4a52c32297c684b5b644a9b923e3a3f75a9f0b13f62c4eef165d",
+      "client/src/data/backend/lessons/object-storage.json": "bb0381690d43c1c287034ba6212790c27dff03dfe7577a26b7ca291e0e091f76",
+      "client/src/data/backend/lessons/observability.json": "c87d7b3f6615a0523de5a7aded97f8b0c2e1770f4ac2f3970994f4723df82a70",
+      "client/src/data/backend/lessons/openapi.json": "c05157a9fe82693998ae719d128415a3fdbf1ddfb016c76c6b89069f085436f3",
+      "client/src/data/backend/lessons/pagination.json": "b89652e1c630a40b5a61027b91d841dc0a84ee80b08ae63be3894d5a7d626adb",
+      "client/src/data/backend/lessons/real-time-transports.json": "c86b046d1462a64c85ee18fc84e8b4925e00bd6301a53d647e4d6d915af3f900",
+      "client/src/data/backend/lessons/request-context.json": "11c3253bc8438d1efeda3cf0cb709012b28882b47a6e05a3cad4ae7dd2ce1e46",
+      "client/src/data/backend/lessons/request-lifecycle.json": "be336941ba37f44536bbeacfa3c61ff286974b6c3fcc59649079609a7659a209",
+      "client/src/data/backend/lessons/safe-shipping.json": "34615e47e77a7b53bcace1fc41dd15ad54a0fc65f8c787c0738203f1d3cc5a5a",
+      "client/src/data/backend/lessons/schema-migrations.json": "e20ef8c996c8c3dd2b9ce89f545c5633767151bb4a74d40915581d761bf11fdb",
+      "client/src/data/backend/lessons/search.json": "bc8888d4b7d68af061e6eba3909492689ea295783dc2f0fd9055c8fa411db268",
+      "client/src/data/backend/lessons/serialization.json": "569e759244a154f801d52511432101972c64e3de8c686bb2dab01dd89b4cc445",
+      "client/src/data/backend/lessons/service-structure.json": "80eabb8613df26bea264e312bc749275bfe27c015207a1d2c266a077b795ea0d",
+      "client/src/data/backend/lessons/sessions-and-tokens.json": "db2b25603a1ad2c7014bdc6cd23e227c38c07033fa727dff039a35da0134be2d",
+      "client/src/data/backend/lessons/task-scheduling.json": "395e928112bce177abd1e5e763da6387976f1df3674ff1019bc35c15f4bfe757",
+      "client/src/data/backend/lessons/testing.json": "fe97b6db6a2c5c6760f9645d494c212007589448450804f639e0b5847c71917f",
+      "client/src/data/backend/lessons/timeouts-and-retries.json": "702d32c4d90c148dfaecb4e1be016cba24957617dd0a9c0c76172d3c19366e77",
+      "client/src/data/backend/lessons/transactions.json": "4ec1fc2eb7a4c0c3565a73c97b778e186de3b03f85ccfa928407612b6793cb70",
+      "client/src/data/backend/lessons/trust-boundaries.json": "8286a868ae7b2539934574cbe10a1e84dd953f7cd96c8028b6eb89a27047ec45",
+      "client/src/data/backend/lessons/validation.json": "a85afa4051904b9e909f992680bc727067ae7f96aa9cc1ff1b5a9141debe75f6",
+      "client/src/data/backend/lessons/webhooks.json": "dc63a035674b4c5f605899775392d42f1c93cc967b42828dd35c10752375a08c",
+      "client/src/data/backend/serviceCases.json": "8cca9145e2a96376e42825e1f03a367ad8773d7fbba7f7b499efcc92e0467829",
+      "client/src/data/backend/serviceCaseCatalog.json": "4c3f140d796101f80f27d62e1953712576e0063d06fcfe94543b7dc7e61cf499",
+      "client/src/data/backend/idempotencyPublic.json": "7fdf8bfceff6bb18e43500fdd78f488ecccc0591717fb6f0b8cbdb201f08acb7",
+      "server/src/shared/content/backendTeaching.json": "fa90d5683c6693ab8a24147f0653dae27f23404b32abf728260dc221b5b24b4c",
+      "client/public/backend/downloads/service-work.zip": "1307cfd36805b34591c1673f6c632b6cff0e3c3dabaca01233e7e9fd56bd110c"
+    },
+    "knowledge": {
+      "export": "server/src/shared/content/backendTeaching.json",
+      "units": 183,
+      "priorUnchanged": 1079,
+      "localAndLiveTotal": 1262,
+      "liveStatus": "ingested-and-corpus-verified",
+      "liveEvidence": "docs/content/checks/backend-knowledge-live-output.json",
+      "retrievalEvidence": "docs/content/checks/backend-live-retrieval-output.json"
+    },
+    "review": {
+      "owner": "all notes reviewed; publication/RAG approved",
+      "independentHuman": "pending",
+      "learnerPhysicalDevice": "pending"
+    },
+    "publication": "public build approved; owner GitHub/Vercel/Render deployment revision remains separate",
+    "progressMigration": false
   }
 }

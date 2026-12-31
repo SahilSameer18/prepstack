@@ -19,6 +19,25 @@ const oneOf = (value, allowed, label) => assert.ok(allowed.includes(value), `Inv
 const byId = items => new Map(items.map(item => [item.id, item]));
 
 assert.equal(register.schemaVersion, 1, 'Unsupported register version');
+if (register.backendCompletion) {
+  const batch = register.backendCompletion;
+  const { buildBackendKnowledge } = require('../../../server/scripts/export-backend-knowledge.cjs');
+  const { buildChunks, sha256 } = require('../../../server/src/modules/knowledge/chunker');
+  const coverage = JSON.parse(read(batch.coverage));
+  assert.equal(coverage.chapters, 401);
+  assert.equal(coverage.unresolvedStructuralTargets, 0);
+  assert.equal(batch.families, 34);
+  assert.equal(batch.connectedCases, 8);
+  assert.equal(batch.progressMigration, false);
+  for (const [file, expected] of Object.entries(batch.contentHashes)) assert.equal(hash(read(file)), expected, `Stale Backend completion content: ${file}`);
+  assert.deepEqual(JSON.parse(read(batch.knowledge.export)), buildBackendKnowledge());
+  const previous = buildChunks({ includeBackend: false });
+  const retained = JSON.parse(read('docs/research/data/backend-phase146-knowledge-baseline.json'));
+  assert.equal(previous.length, retained.count);
+  assert.equal(sha256(JSON.stringify(previous.map(chunk => ({ id: chunk.chunkId, hash: chunk.contentHash, embedKey: chunk.embedKey })))), retained.digest);
+  assert.equal(buildChunks().length, batch.knowledge.localAndLiveTotal);
+  exists(batch.evidence); exists(batch.knowledge.liveEvidence); exists(batch.knowledge.retrievalEvidence);
+}
 if (register.sqlCompletion) {
   const batch = register.sqlCompletion;
   const executed = JSON.parse(read('docs/content/checks/sql-practice-output.json'));

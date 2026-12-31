@@ -1,0 +1,25 @@
+{
+  "scope": "Read-only public HTTP observations; not proof of exact Git revision, signed-in Ask or deployment access. Initial web open tool could not access these URLs.",
+  "checks": [
+    {
+      "name": "overview",
+      "url": "https://prepstack-ss.vercel.app/backend",
+      "httpStatus": 200,
+      "expectedContentObserved": false,
+      "bodySha256": "69e9049c8a1e2ca485f8939570b91e5eb32b3300aadecb5635d93a8f9a818dac"
+    },
+    {
+      "name": "service-case",
+      "url": "https://prepstack-ss.vercel.app/backend/practice/stale-read",
+      "httpStatus": 200,
+      "expectedContentObserved": true,
+      "bodySha256": "9f2400f48e627efb79cac82cabfdd31cdb3e61cef6ff869eeed1c588adc1e4ba"
+    },
+    {
+      "name": "backend-health",
+      "url": "https://prepstack-doaw.onrender.com/health",
+      "httpStatus": 503,
+      "expectedContentObserved": false
+    }
+  ]
+}
