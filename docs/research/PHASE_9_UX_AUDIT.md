@@ -147,3 +147,8 @@ UX-05 (individual DSA guide discovery), UX-09 (footer destinations), UX-10 (publ
 ## Phase 9.1 follow-up
 
 UX-04 (SQL focused lesson title under the fixed navbar) is resolved locally by applying the shared navbar-aware scroll margin to the actual focused h1 target. Its position was inspected after correction; lesson content is unchanged. With the previous five closures, **six of fifteen baseline findings are resolved; nine remain** in their assigned subphases. The owner approves 9.1 navbar/hero appearance. [Evidence and verification limits](../content/checks/phase91-homepage-output.json).
+
+
+## Notes and DSA presentation follow-up — 31 December 2026
+
+UX-01/02/03/14/15 are addressed locally: explicit inline diagram associations, readable prose/authored code/tables, compact mobile outline, subject-source/review disclosure and deliberate try-first answer reveals. Source disclosure is subject-level, not a per-claim citation interface. Sidebar/outline ordering, anchor offsets and cross-directory alignment were corrected after the owner's screenshots. **Eleven of fifteen baseline findings are addressed; four remain** (Backend UX-06/07/12 and Practice menu UX-11) for their own approved subphases. No navbar or hero change. [Verification and limitations](../content/checks/phase9293-reading-output.json). The new five-image DSA visual teaching direction remains a proposal and does not count as shipped or owner-approved redesign.

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "activities": [
+    {
+      "id": "reasoning-001",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "guided",
+      "skills": [
+        "T01",
+        "T02"
+      ],
+      "title": "Find the first matching position",
+      "prompt": "The values are [7, 7, 1]. Return the first position containing 7. Positions start at 0.",
+      "constraints": [
+        "Return a position, not the value or the count.",
+        "Return -1 when the value is absent."
+      ],
+      "hints": [
+        "The first item is at position 0."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          7,
+          7,
+          1
+        ]
+      },
+      "questions": [
+        {
+          "id": "position",
+          "kind": "number",
+          "prompt": "What position should be returned?",
+          "expected": 0,
+          "feedback": {
+            "correct": "Position 0 is the first match. The later 7 does not change the first position.",
+            "incorrect": "Check the output contract: return the first position, starting at 0."
+          }
+        }
+      ],
+      "explanation": "The requested output determines when the search may stop. Finding a value, a position and a count are different questions.",
+      "next": "Change the target to a missing value and state the return value.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    }
+  ]
+}

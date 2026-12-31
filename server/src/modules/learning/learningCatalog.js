@@ -8,7 +8,7 @@ const referenceKey = (ref) => `${ref.kind}:${ref.id}`;
 const contentVersion = (content) =>
   crypto.createHash("sha256").update(JSON.stringify(content)).digest("hex");
 // Pure builder is also used by compatibility tests. It never seeds data or changes legacy IDs.
-function buildCatalog({ topicCatalog, notes, sheets, roadmapCatalog, skills }) {
+function buildCatalog({ topicCatalog, notes, sheets, roadmapCatalog, skills, thinkingActivities = [] }) {
   const activities = new Map();
   const legacyTopics = new Map();
   const legacyChunks = new Map();
@@ -102,6 +102,10 @@ function buildCatalog({ topicCatalog, notes, sheets, roadmapCatalog, skills }) {
       }
     }
 
+  for (const activity of thinkingActivities) {
+    add({ kind: 'thinking-task', id: activity.id }, activity.title, activity, `/dsa/practice/${activity.id}`);
+  }
+
   const skillsById = new Map();
   for (const skill of skills) {
     if (skillsById.has(skill.id))
@@ -146,12 +150,19 @@ function getCatalog() {
       require('../sheets/seeds/sheetSeeds/striverA2ZSeed').data,
       require('../sheets/seeds/sheetSeeds/loveBabbarSeed').data,
     ];
+    const thinkingActivities = require('../../shared/content/dsaThinkingActivities.json').activities;
     cached = buildCatalog({
       topicCatalog: topics,
       notes,
       sheets,
       roadmapCatalog: roadmaps,
-      skills: skillCatalog.skills,
+      thinkingActivities,
+      skills: skillCatalog.skills.map(skill => ({
+        ...skill,
+        resources: [...skill.resources, ...thinkingActivities
+          .filter(activity => skill.competency && activity.skills.includes(skill.competency))
+          .map(activity => ({ kind: 'thinking-task', id: activity.id }))],
+      })),
     });
   }
   return cached;

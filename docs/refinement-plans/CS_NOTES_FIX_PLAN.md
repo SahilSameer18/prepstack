@@ -1,5 +1,9 @@
 # PrepStack — CS Notes Learning Experience Refinement
 
+**Current implementation checkpoint — 31 December 2026:** the combined 9.2–9.3 presentation scope is implemented and technically verified locally. Preserve the existing curriculum/progress and the approved navbar/hero. Shared alignment/sidebar refinements follow the owner's screenshot feedback. [Evidence and limits](../content/checks/phase9293-reading-output.json), [Current execution](../../BUILD_CHECKLIST.md#current-execution). Owner visual acceptance is pending; the five new DSA visual walkthrough references remain proposals, not a completed redesign. Earlier approval/order statements below are historical.
+
+**Current presentation plan — 31 December 2026:** CS Notes and DSA presentation are planned together under existing 9.2–9.3. Follow the [combined delivery plan](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#combined-92-and-93-delivery-plan) and [Current execution](../../BUILD_CHECKLIST.md#current-execution). Approved D2 styling supersedes older preview/order proposals for this work. Preserve content, canonical IDs, progress and the approved navbar/hero; no implementation is claimed by this planning update. Historical checkpoints below remain historical.
+
 ## Consolidated authority and approval boundary
 
 Documentation consolidation approved by the owner, 25 December 2026. Product implementation, sample screens and broad rollout remain pending approval. [BUILD_CHECKLIST.md](../../BUILD_CHECKLIST.md#current-execution) is the only execution checklist; task lists here specify acceptance, not a separate backlog. The [educational standard](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template) is proposed for learner-facing review. Its [screen proposals](PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#reviewable-content-and-screen-proposals) are not implemented UI.

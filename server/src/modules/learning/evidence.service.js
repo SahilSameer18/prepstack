@@ -63,12 +63,18 @@ async function appendObservation(user, payload, session) {
 
 // Internal producers supply authenticated ownership and their evaluation method.
 // There is deliberately no generic HTTP write endpoint accepting a claimed test result.
-async function recordEvidence(context, observation) {
+async function recordEvidence(context, observation, options = {}) {
   const producer = parseProducerContext(context);
   const payload = evidencePayload(producer, parseObservation(observation));
   const user = new mongoose.Types.ObjectId(producer.userId);
   if (process.env.LEARNING_EVIDENCE_WRITES === 'off') throw new AppError(503, 'Learning evidence recording is disabled.');
   await Evidence.init();
+  // Trusted module producers can finalize their owned attempt and observations
+  // in one transaction. This option is internal and never accepted over HTTP.
+  if (options.session) {
+    if (!options.session.inTransaction()) throw new AppError(503, 'Evidence needs an active transaction.');
+    return appendObservation(user, payload, options.session);
+  }
   const topology = await mongoose.connection.db.admin().command({ hello: 1 });
   if (!topology.setName && topology.msg !== 'isdbgrid') {
     throw new AppError(503, 'Learning evidence recording requires a MongoDB replica set.');

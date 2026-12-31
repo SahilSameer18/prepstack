@@ -1,3 +1,4 @@
+import '../../components/learning/learning.css';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { ArrowLeft, CaretDown, MagnifyingGlass } from "@phosphor-icons/react";
 import { useParams, useSearchParams, Link } from 'react-router-dom';
@@ -198,9 +199,9 @@ const SheetsDetail = () => {
     .filter(({ shown }) => !filtersActive || shown.length > 0);
 
   return (
-    <div className="relative">
+    <div className="learning-surface relative">
       <PageBackdrop />
-      <div className="relative z-10 mx-auto max-w-5xl px-4 md:px-6 pb-12 pt-2 text-fg">
+      <div className="relative z-10 mx-auto max-w-7xl pb-12 pt-2 text-fg">
         <Link to="/dsa" className="group mb-3 inline-flex min-h-[44px] items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
           <ArrowLeft className="transition-transform group-hover:-translate-x-0.5" />
           Back to sheets
@@ -223,7 +224,7 @@ const SheetsDetail = () => {
         </p>}
 
         {/* ── Filters: stays under the navbar on larger screens so it is always within reach ── */}
-        <div className="z-20 mb-4 bg-canvas/85 py-3 backdrop-blur-xl md:sticky md:top-[72px]">
+        <div className="sheet-filters z-20 mb-4 bg-canvas/85 py-3 backdrop-blur-xl md:sticky md:top-[72px]">
           <div className="flex flex-wrap items-center gap-2">
             {LEVEL_FILTERS.map((name) => {
               const count = name === 'All' ? stats.total : stats.byLevel[name].total;
@@ -307,7 +308,7 @@ const SheetsDetail = () => {
                     <motion.span
                       aria-hidden="true"
                       animate={{ rotate: isOpen ? 180 : 0 }}
-                      transition={SPRING.smooth}
+                      transition={calm ? { duration: 0 } : SPRING.smooth}
                       className={`shrink-0 text-base ${isOpen ? 'text-brand' : 'text-muted'}`}
                     >
                       <CaretDown />
@@ -318,10 +319,10 @@ const SheetsDetail = () => {
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
+                      initial={calm ? false : { height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={SPRING.smooth}
+                      transition={calm ? { duration: 0 } : SPRING.smooth}
                       className="overflow-hidden"
                     >
                       <div className="mb-4 ml-0 border-t border-ink/[0.08] sm:ml-14">

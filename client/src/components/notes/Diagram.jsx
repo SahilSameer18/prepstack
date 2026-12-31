@@ -32,7 +32,7 @@ const Shape = ({ b, fill }) => {
   return <rect x={x} y={y} width={w} height={h} rx="8" {...common} />;
 };
 
-const Diagram = ({ diagram }) => {
+const Diagram = ({ diagram, caption }) => {
   const markerId = useId();
   const { width, height, boxes, arrows, groups = [], lifelines = [] } = layoutDiagram(diagram);
   const isLayers = diagram.kind === "layers";
@@ -90,7 +90,7 @@ const Diagram = ({ diagram }) => {
         ))}
       </svg>
       </div>
-      <figcaption className="text-muted text-xs sm:text-sm text-center mt-2 leading-relaxed">{diagram.caption}</figcaption>
+      <figcaption className={`text-muted text-xs sm:text-sm leading-relaxed ${caption ? 'mt-3 text-left' : 'mt-2 text-center'}`}>{caption || diagram.caption}</figcaption>
     </figure>
   );
 };

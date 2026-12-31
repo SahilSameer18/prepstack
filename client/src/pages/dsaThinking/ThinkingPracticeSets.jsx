@@ -3,8 +3,9 @@ import { practiceSets } from './practiceSets';
 
 export default function ThinkingPracticeSets() {
   return (
-    <article className="mx-auto min-w-0 max-w-3xl [overflow-wrap:anywhere]">
+    <article className="mr-auto min-w-0 max-w-3xl [overflow-wrap:anywhere]">
       <Link to="/dsa/thinking" className="mb-6 inline-flex min-h-11 items-center text-sm text-muted">← Browse guides</Link>
+      <p className="learning-eyebrow">DSA / Mixed practice</p>
       <h1 className="font-display text-3xl font-bold sm:text-4xl">Practise without pattern labels.</h1>
       <p className="mt-4 text-base leading-relaxed text-fg-3">Choose a short mixed set. Give your own reasoning first. Compare answers, check assumptions and accept other valid approaches.</p>
       <p className="mt-3 text-sm leading-relaxed text-muted">Answers and set progress are not saved. Returning later does not erase earlier exposure or prove independent skill. There is no required timer or mastery score.</p>

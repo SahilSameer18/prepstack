@@ -1,6 +1,6 @@
 import { useState, useEffect, useId } from 'react';
 import { CaretLeft, CaretRight, ChatCircle, Check, CheckCircle, Clock, Flag, Info, List, Warning } from "@phosphor-icons/react";
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
 import { useNotes, useNotesSummary } from '../../hooks/useNotes';
 import { useActiveHeading } from '../../hooks/useActiveHeading';
 import { useAuth } from '../../hooks/useAuth';
@@ -13,6 +13,9 @@ import { PageErrorState } from '../../components/ui/ErrorComponents';
 import SelectField from '../../components/ui/SelectField';
 import Accordion from '../../components/ui/Accordion';
 import Quiz from '../../components/notes/Quiz';
+import ReadingText from '../../components/learning/ReadingText';
+import '../../components/learning/learning.css';
+import { topicId, presentationFor, outlineOf, subjectReferences } from './notesPresentation';
 import Diagram from '../../components/notes/Diagram';
 import AskPrepStack from '../../components/notes/AskPrepStack';
 import { formatDate } from '../../utils/formatDate';
@@ -81,7 +84,7 @@ const LegacySection = ({ section }) => (
   <>
     {section.overview?.length > 0 && (
       <div className="mb-8 space-y-3 text-fg-2 text-[17px] leading-[1.75] text-left">
-        {section.overview.map((line, i) => <p key={i}>{line}</p>)}
+        {section.overview.map((line, i) => <ReadingText key={i} text={line} />)}
       </div>
     )}
     {section.topics.map((topic) => <LegacyTopic key={topic.name} topic={topic} />)}
@@ -92,23 +95,22 @@ const LegacySection = ({ section }) => (
 const Heading = ({ id, children }) => <h2 id={id} className="scroll-mt-28 border-b border-ink pb-3 text-left font-code text-xs uppercase tracking-[0.14em] text-fg-3">{children}</h2>;
 
 // Why it matters, Example and How it fails: a small label and a thin coloured rule, not a filled box
-const Aside = ({ label, tone, rule, children, pre }) => (
+const Aside = ({ label, tone, rule, children, layout }) => (
   <div className={`border-l-2 pl-5 ${rule}`}>
     <p className={`mb-1.5 font-code text-xs uppercase tracking-[0.14em] ${tone}`}>{label}</p>
-    <p className={`text-[15px] leading-[1.7] text-fg-3 ${pre ? 'whitespace-pre-wrap' : ''}`}>{children}</p>
+    <ReadingText text={children} layout={layout} className="text-[15px] text-fg-3" />
   </div>
 );
 
-const topicId = (name) => 'topic-' + String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-
-const TopicCard = ({ topic }) => (
-  <article id={topicId(topic.name)} className="scroll-mt-28 border-b border-ink/[0.1] py-10 text-left">
-    <h3 className="font-display text-2xl font-bold tracking-tight text-fg">{topic.name}</h3>
-    <p className="mt-4 text-fg-2 text-[17px] leading-[1.75]">{topic.definition}</p>
-    <div className="mt-6 space-y-6">
-      <Aside label="Why it matters" tone="text-brand" rule="border-brand/50">{topic.why}</Aside>
-      <Aside label="Example" tone="text-muted" rule="border-ink/[0.25]" pre>{topic.example}</Aside>
-      <Aside label="How it fails" tone="text-bad" rule="border-bad-solid/50">{topic.failure}</Aside>
+const TopicCard = ({ topic, fields, diagrams, firstDiagram }) => (
+  <article id={topicId(topic.name)} className="notes-topic text-left">
+    <h3>{topic.name}</h3>
+    <ReadingText text={topic.definition} layout={fields?.definition} className="notes-definition" />
+    <div className="mt-7 space-y-7">
+      <Aside label="Why it matters" tone="text-brand" rule="border-brand/50" layout={fields?.why}>{topic.why}</Aside>
+      <Aside label="Example" tone="text-muted" rule="border-ink/[0.25]" layout={fields?.example}>{topic.example}</Aside>
+      {diagrams?.map((diagram, index) => <div key={diagram.caption} id={firstDiagram && index === 0 ? 'diagrams' : undefined}><Diagram diagram={diagram} caption={<ReadingText text={diagram.caption} />} /></div>)}
+      <Aside label="How it fails" tone="text-bad" rule="border-bad-solid/50" layout={fields?.failure}>{topic.failure}</Aside>
     </div>
   </article>
 );
@@ -119,19 +121,9 @@ const relatedLinks = (links) => [
   ...links.roadmapSteps.map((target) => { const [slug, step] = target.split(':'); return { key: target, path: `/roadmaps/${slug}#${step}`, label: `Roadmap: ${slug.replace(/-/g, ' ')}` }; }),
 ];
 
-// The headings of a reviewed section, for the "On this page" list: [{ id, label, sub?: [{ id, label }] }]
-const outlineOf = (section) => [
-  { id: 'topics', label: 'Topics', sub: section.topics.map((t) => ({ id: topicId(t.name), label: t.name })) },
-  ...(section.diagrams?.length > 0 ? [{ id: 'diagrams', label: 'Diagrams' }] : []),
-  { id: 'mistakes', label: 'Common mistakes' },
-  { id: 'questions', label: 'Interview questions' },
-  { id: 'quiz', label: 'Check yourself' },
-  { id: 'keep-going', label: 'Keep going' },
-];
-
 const OnThisPage = ({ outline }) => {
   const ids = outline.flatMap((o) => [o.id, ...(o.sub || []).map((s) => s.id)]);
-  const active = useActiveHeading(ids);
+  const active = useActiveHeading(ids, 184);
   const link = (item, small) => (
     <a
       key={item.id}
@@ -143,7 +135,7 @@ const OnThisPage = ({ outline }) => {
     </a>
   );
   return (
-    <nav aria-label="On this page" className="text-left">
+    <nav aria-label="On this page" className="notes-outline text-left">
       <p className="mb-2 font-code text-xs uppercase tracking-[0.14em] text-muted">On this page</p>
       <ul className="space-y-0.5 border-l border-ink/[0.1] pl-3">
         {outline.map((o) => (
@@ -158,25 +150,23 @@ const OnThisPage = ({ outline }) => {
 };
 
 const ReviewedSection = ({ section }) => {
+  const presentation = presentationFor(section);
+  const firstDiagramTopic = section.topics.find(topic => presentation.grouped[topic.name]?.length)?.name;
   const { user, loading: authLoading } = useAuth();
   const [quizDone, setQuizDone] = useState(false);
   return (
   <div className="min-w-0 space-y-14 [overflow-wrap:anywhere]">
     <div className="space-y-3 text-fg-2 text-[17px] leading-[1.75] text-left">
-      {section.overview.map((line, i) => <p key={i}>{line}</p>)}
+      {section.overview.map((line, i) => <ReadingText key={i} text={line} />)}
     </div>
 
+    {presentation.overview.length > 0 && <section id="diagrams" aria-label="Section diagrams" className="space-y-5">
+      {presentation.overview.map(diagram => <Diagram key={diagram.caption} diagram={diagram} />)}
+    </section>}
     <div>
       <Heading id="topics">Topics</Heading>
-      <div>{section.topics.map((topic) => <TopicCard key={topic.name} topic={topic} />)}</div>
+      <div>{section.topics.map(topic => <TopicCard key={topic.name} topic={topic} fields={presentation.fields[topic.name]} diagrams={presentation.grouped[topic.name]} firstDiagram={!presentation.overview.length && firstDiagramTopic === topic.name} />)}</div>
     </div>
-
-    {section.diagrams?.length > 0 && (
-      <div>
-        <Heading id="diagrams">Diagrams</Heading>
-        <div className="mt-6 space-y-5">{section.diagrams.map((d) => <Diagram key={d.caption} diagram={d} />)}</div>
-      </div>
-    )}
 
     <div>
       <Heading id="mistakes">Common mistakes</Heading>
@@ -184,7 +174,7 @@ const ReviewedSection = ({ section }) => {
         {section.mistakes.map((m) => (
           <li key={m} className="flex items-start gap-3 text-fg-2 text-base leading-relaxed">
             <Warning className="text-bad mt-1.5 shrink-0" aria-hidden="true" />
-            <span>{m}</span>
+            <ReadingText text={m} />
           </li>
         ))}
       </ul>
@@ -195,7 +185,7 @@ const ReviewedSection = ({ section }) => {
       <div className="text-left">
         {section.questions.map((q) => (
           <Accordion flat key={q.question} title={q.question}>
-            <p className="text-fg-2 text-base leading-relaxed whitespace-pre-wrap">{q.answer}</p>
+            <ReadingText text={q.answer} className="text-fg-2 text-base" />
           </Accordion>
         ))}
       </div>
@@ -288,6 +278,7 @@ const SectionList = ({ subject, subjectTitle, sections, activeId, onPick, slideI
 
 export default function NotesDetail() {
   const { subject, sectionId } = useParams();
+  const { hash } = useLocation();
   const { data: noteConfig, loading, error } = useNotes(subject);
   const gate = useLoadingGate(loading);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -307,6 +298,16 @@ export default function NotesDetail() {
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [subject, sectionId]);
+
+  // The API may arrive after the browser's initial hash scroll. Restore the
+  // exact old anchor once its content is mounted, below the floating navigation.
+  useEffect(() => {
+    if (gate !== 'ready' || !hash || !noteConfig) return undefined;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return undefined; }
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    return () => cancelAnimationFrame(frame);
+  }, [gate, hash, noteConfig, sectionId]);
 
   if (gate === 'blank') return <div className="min-h-[60vh]" />;
   if (gate === 'skeleton') return <SkeletonNotesDetail />;
@@ -329,11 +330,11 @@ export default function NotesDetail() {
   const listProps = { subject, subjectTitle, sections, activeId: section.id, onPick: () => setIsSidebarOpen(false) };
 
   return (
-    <div className="relative">
-      <div className="relative z-10 mx-auto max-w-7xl lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[16rem_minmax(0,1fr)_13rem]">
+    <div className="learning-surface relative">
+      <div className="learning-reader-grid relative z-10 mx-auto">
 
         {/* ── Phone: the section list opens as a drawer ── */}
-        <div className="lg:hidden sticky top-16 z-30 -mx-4 mb-6 flex items-center justify-between gap-3 border-b border-ink/[0.1] bg-canvas/85 px-4 py-2 backdrop-blur-xl">
+        <div className="lg:hidden sticky top-24 z-30 -mx-4 mb-6 flex items-center justify-between gap-3 border-b border-ink/[0.1] bg-canvas/85 px-4 py-2 backdrop-blur-xl">
           <div className="min-w-0 text-left">
             <p className="font-ui text-xs font-semibold text-muted">{subjectTitle}</p>
             <p className="truncate text-sm font-semibold text-fg">{section.title}</p>
@@ -360,8 +361,8 @@ export default function NotesDetail() {
         )}
 
         {/* ── Desktop: the section list stays beside the article ── */}
-        <aside className="hidden lg:block">
-          <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-6 pr-1 scrollbar-thin">
+        <aside className="notes-sidebar hidden lg:block">
+          <div className="learning-reader-side pb-6">
             <Link to="/notes" className="mb-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg">
               <CaretLeft aria-hidden="true" /> All subjects
             </Link>
@@ -371,13 +372,14 @@ export default function NotesDetail() {
 
         {/* ── The article: one section ── */}
         <div className="min-w-0 pb-4">
-          <motion.div key={section.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }} className="max-w-[46rem]">
+          <motion.div key={section.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }} className="learning-reader-article">
             <div className="mb-5 flex items-center gap-1.5 font-ui text-xs text-muted">
               <Link to="/notes" className="transition-colors hover:text-fg-2">{subjectTitle}</Link>
               <CaretRight className="text-xs" aria-hidden="true" />
               <span className="truncate text-fg-2">{section.title}</span>
             </div>
 
+            <p className="learning-eyebrow">CS Notes · Section {String(index + 1).padStart(2, '0')}</p>
             <h1 className="mb-4 text-left font-display text-3xl font-black leading-[1.08] tracking-[-0.04em] text-fg md:text-5xl">{section.title}</h1>
 
             <div className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-ink/[0.1] pb-5 font-ui text-sm text-muted">
@@ -386,7 +388,16 @@ export default function NotesDetail() {
               <a href={reportHref} className="flex min-h-[44px] items-center gap-1.5 text-fg-3 transition-colors hover:text-brand"><Flag aria-hidden="true" /> Report a mistake</a>
             </div>
 
-            {reviewed ? <ReviewedSection section={section} /> : <LegacySection section={section} />}
+            {reviewed && <details key={`outline-${section.id}`} className="learning-outline notes-mobile-outline">
+              <summary>In this section · {section.topics.length} topics</summary>
+              <nav aria-label="In this section">{outlineOf(section).flatMap(item => [item, ...(item.sub || [])]).map(item => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}</nav>
+            </details>}
+            {reviewed ? <ReviewedSection key={section.id} section={section} /> : <LegacySection section={section} />}
+            <details className="mt-10 border-y border-ink/10 py-3">
+              <summary className="text-sm font-semibold">Sources and review</summary>
+              <p className="my-3 text-sm leading-relaxed text-muted">The check date records a technical self-check, not independent review or proof of interview readiness. These subject references are useful refreshers; they are not citations for every claim in this section.</p>
+              <ul>{(subjectReferences[subject] || []).map(source => <li key={source.url}><a className="inline-flex min-h-11 items-center text-sm text-brand underline underline-offset-4" href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a></li>)}</ul>
+            </details>
 
             {section.id === 'dbms-sql' && (
               <aside className="my-8 border-l-2 border-brand pl-5">
@@ -419,7 +430,7 @@ export default function NotesDetail() {
         {/* ── Wide screens: the headings of this section ── */}
         {reviewed && (
           <aside className="hidden xl:block">
-            <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-6 scrollbar-thin">
+            <div className="learning-reader-side pb-6">
               <OnThisPage key={section.id} outline={outlineOf(section)} />
             </div>
           </aside>

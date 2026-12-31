@@ -56,7 +56,7 @@ const ProblemRow = ({
   );
 
   return (
-    <div id={anchorId} className="border-b border-ink/[0.06] last:border-b-0">
+    <div id={anchorId} className="sheet-problem border-b border-ink/[0.06] last:border-b-0">
       <div className={`group flex flex-col justify-between gap-2 py-2 transition-colors md:flex-row md:items-center md:gap-4 ${isDrawerOpen ? 'bg-ink/[0.03]' : 'hover:bg-ink/[0.02]'}`}>
         <div className="flex min-w-0 flex-1 items-center gap-3.5">
           {/* Solved tick */}

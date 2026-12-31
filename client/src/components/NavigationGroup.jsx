@@ -5,7 +5,7 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { isDestinationActive } from "../data/destinations";
-import { SPRING, TWEEN } from "../utils/motion";
+import { SPRING, TWEEN, NAV_PANEL_EXIT } from "../utils/motion";
 
 const LINK_ICONS = {
   "/dsa/thinking": BookOpenText,
@@ -72,7 +72,7 @@ export default function NavigationGroup({ group, open, onToggle, onClose, mobile
         <motion.div id={id}
           initial={calm ? false : mobile ? { height: 0, opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
           animate={mobile ? { height: 'auto', opacity: 1 } : { opacity: 1, y: 0, scale: 1, rotate: calm ? 0 : [-2.2, 1.3, -0.5, 0] }}
-          exit={calm ? { opacity: 0 } : mobile ? { height: 0, opacity: 0 } : { opacity: 0, y: -6, scale: 0.98, rotate: 0 }}
+          exit={calm ? { opacity: 0 } : mobile ? { height: 0, opacity: 0, transition: { height: { ...TWEEN.medium, duration: 0.36 }, opacity: { delay: 0.1, duration: 0.26 } } } : NAV_PANEL_EXIT}
           transition={calm ? { duration: 0 } : mobile ? { height: { ...TWEEN.medium, duration: 0.36 }, opacity: { duration: 0.22 } } : { ...SPRING.dropdown, opacity: { duration: 0.22 }, rotate: { duration: 0.8, times: [0, 0.4, 0.7, 1], ease: 'easeInOut' } }}
           style={mobile ? undefined : { transformOrigin: "top center", top: 'calc(100% + var(--nav-dropdown-offset, 18px))', transition: 'top var(--nav-resize-duration) var(--nav-resize-ease)' }}
           className={mobile ? "ml-3 overflow-hidden border-l border-ink/[0.1]" : "absolute left-1/2 top-[calc(100%+8px)] max-h-[calc(100dvh-6rem)] w-72 -translate-x-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-ink/[0.1] bg-card p-2 shadow-[0_20px_50px_color-mix(in_srgb,var(--shadow)_85%,transparent)] backdrop-blur-2xl"}>

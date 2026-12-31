@@ -7,27 +7,140 @@
       "title": "Relational data model",
       "prerequisites": [],
       "resources": [
-        { "kind": "notes-topic", "id": "dbms-introduction/data-models-and-the-relational-model" },
-        { "kind": "notes-section", "id": "dbms:dbms-introduction" }
+        {
+          "kind": "notes-topic",
+          "id": "dbms-introduction/data-models-and-the-relational-model"
+        },
+        {
+          "kind": "notes-section",
+          "id": "dbms:dbms-introduction"
+        }
       ]
     },
     {
       "id": "dbms.btree-indexes",
       "title": "B+ tree indexes",
-      "prerequisites": ["dbms.relational-model"],
+      "prerequisites": [
+        "dbms.relational-model"
+      ],
       "resources": [
-        { "kind": "notes-topic", "id": "dbms-indexing-file-organization/b-tree" }
+        {
+          "kind": "notes-topic",
+          "id": "dbms-indexing-file-organization/b-tree"
+        }
       ]
     },
     {
       "id": "dbms.composite-indexes",
       "title": "Composite indexes",
-      "prerequisites": ["dbms.btree-indexes"],
+      "prerequisites": [
+        "dbms.btree-indexes"
+      ],
       "resources": [
-        { "kind": "notes-topic", "id": "dbms-indexing-file-organization/composite-multi-column-indexes" },
-        { "kind": "notes-section", "id": "dbms:dbms-indexing-file-organization" },
-        { "kind": "roadmap-step", "id": "backend:database-design" }
+        {
+          "kind": "notes-topic",
+          "id": "dbms-indexing-file-organization/composite-multi-column-indexes"
+        },
+        {
+          "kind": "notes-section",
+          "id": "dbms:dbms-indexing-file-organization"
+        },
+        {
+          "kind": "roadmap-step",
+          "id": "backend:database-design"
+        }
       ]
+    },
+    {
+      "id": "dsa.thinking.contract",
+      "title": "Understand the problem contract",
+      "competency": "T01",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.trace",
+      "title": "Represent and trace state",
+      "competency": "T02",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.decompose",
+      "title": "Break a problem into smaller decisions",
+      "competency": "T03",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.baseline",
+      "title": "Build a correct first approach",
+      "competency": "T04",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.properties",
+      "title": "Identify useful input properties",
+      "competency": "T05",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.selection",
+      "title": "Compare valid approaches",
+      "competency": "T06",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.optimization",
+      "title": "Avoid repeated work safely",
+      "competency": "T07",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.correctness",
+      "title": "Explain why an update is safe",
+      "competency": "T08",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.complexity",
+      "title": "Reason about work and storage",
+      "competency": "T09",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.translation",
+      "title": "Translate reasoning into code decisions",
+      "competency": "T10",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.testing",
+      "title": "Choose tests and counterexamples",
+      "competency": "T11",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.transfer",
+      "title": "Adapt to a changed requirement",
+      "competency": "T12",
+      "prerequisites": [],
+      "resources": []
+    },
+    {
+      "id": "dsa.thinking.explanation",
+      "title": "Explain a design decision",
+      "competency": "T13",
+      "prerequisites": [],
+      "resources": []
     }
   ]
 }

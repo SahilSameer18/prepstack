@@ -1,3 +1,4 @@
+import '../../components/learning/learning.css';
 import React, { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
@@ -174,11 +175,12 @@ const Sheets = () => {
   }, [categories, activeCategory]);
 
   return (
-    <div className="relative">
+    <div className="learning-surface relative">
       <PageBackdrop />
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pb-12 text-left">
+      <div className="relative z-10 mx-auto max-w-7xl pb-12 text-left">
         {/* ── HEADER ── */}
         <div className="mb-10 pt-2">
+          <p className="learning-eyebrow">DSA / Problem sheets</p>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-[-0.04em] leading-[1.04] text-fg">
             DSA problem sheets.
           </h1>

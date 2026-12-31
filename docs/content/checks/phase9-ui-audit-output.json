@@ -309,9 +309,34 @@
       "status": "implemented-locally",
       "scope": "Actual SQL h1 focus target now has shared-navbar-aware scroll margin.",
       "evidence": "phase91-homepage-output.json"
+    },
+    "UX-01": {
+      "status": "implemented-locally",
+      "scope": "127 diagrams explicitly bound to named concepts, with compatible old anchor and readable captions.",
+      "evidence": "phase9293-reading-output.json"
+    },
+    "UX-02": {
+      "status": "implemented-locally",
+      "scope": "Authored fence/table display metadata and word-preserving paragraph views; stale payload fallback.",
+      "evidence": "phase9293-reading-output.json"
+    },
+    "UX-03": {
+      "status": "implemented-locally",
+      "scope": "Optional mobile topic outline separate from the section drawer.",
+      "evidence": "phase9293-reading-output.json"
+    },
+    "UX-14": {
+      "status": "implemented-locally",
+      "scope": "Learner-accessible subject references from existing technical ledgers and qualified review disclosure; not per-claim citation UI.",
+      "evidence": "phase9293-reading-output.json"
+    },
+    "UX-15": {
+      "status": "implemented-locally",
+      "scope": "43 authored try-before-check passages now have explicit deliberate answer disclosure.",
+      "evidence": "phase9293-reading-output.json"
     }
   },
-  "remainingBaselineFindings": 9,
+  "remainingBaselineFindings": 4,
   "phase9Plan": {
     "path": "direction/whole/MODULE_IMPLEMENTATION_PLANS.md#phase-9--eight-subphases-90-through-97",
     "subphases": [
@@ -324,7 +349,7 @@
       "9.6",
       "9.7"
     ],
-    "status": "planned; only separately requested navbar item fix implemented",
+    "status": "9.0–9.3 implemented locally; final Notes/DSA visual acceptance pending; 9.4–9.7 not started",
     "motionRequirement": "Shared site-wide animation language plus consistent spacing, typography and overall experience across all eight subphases; preserve liked motion, support reduced motion and verify actual performance."
   }
 }

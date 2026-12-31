@@ -1,5 +1,9 @@
 # PrepStack — DSA Thinking Fix
 
+**Current implementation checkpoint — 31 December 2026:** the combined 9.2–9.3 presentation scope is implemented and technically verified locally. Preserve the existing curriculum/progress and the approved navbar/hero. Shared alignment/sidebar refinements follow the owner's screenshot feedback. [Evidence and limits](../content/checks/phase9293-reading-output.json), [Current execution](../../BUILD_CHECKLIST.md#current-execution). Owner visual acceptance is pending; the five new DSA visual walkthrough references remain proposals, not a completed redesign. Earlier approval/order statements below are historical.
+
+**Current presentation plan — 31 December 2026:** CS Notes and DSA presentation are planned together under existing 9.2–9.3. Follow the [combined delivery plan](../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#combined-92-and-93-delivery-plan) and [Current execution](../../BUILD_CHECKLIST.md#current-execution). Approved D2 styling supersedes older preview/order proposals for this work. Preserve content, canonical IDs, progress and the approved navbar/hero; no implementation is claimed by this planning update. Historical checkpoints below remain historical.
+
 **Publication update — 26 December 2026:** the owner approved all implemented content for production. DSA Thinking is now a public header/footer/search destination; the production preview/Upcoming hold for this implemented module is superseded. Its 35 guides and 105 manual tasks retain existing IDs and help semantics. Other unbuilt tools remain Upcoming. No new presentation redesign is included. [Current execution](../../BUILD_CHECKLIST.md#current-execution) and [release verification](../../TESTING.md#production-publication-readiness--26-december-2026) control current status; dated draft-only statements below are historical.
 
 ## Consolidated authority and approval boundary

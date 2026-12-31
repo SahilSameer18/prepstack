@@ -1,0 +1,245 @@
+{
+  "os-introduction": {
+    "Layers of a computer, top to bottom. A system call is the door between the user-mode layers and the kernel.": "System calls"
+  },
+  "os-processes": {
+    "Process states and the moves between them.": "Process states"
+  },
+  "os-threads": {
+    "Inside one process: the top layer is shared by all threads, the bottom layer is private to each thread.": "Thread against process"
+  },
+  "os-ipc": {
+    "An ordinary pipe between a parent and its child: bytes go one way, from the write end to the read end.": "Pipes and named pipes (FIFO)"
+  },
+  "os-cpu-scheduling": {
+    "An example multilevel feedback queue: new jobs start at the top, and a job that uses up its time at a level moves down one level.": "Multilevel queue and multilevel feedback queue"
+  },
+  "os-synchronization": {
+    "The shape of every process that uses a critical section.": "The critical section and its three requirements"
+  },
+  "os-deadlocks": {
+    "Deadlock as a cycle: thread A holds lock L1 and waits for L2, thread B holds L2 and waits for L1. Each lock has one instance, so the cycle is a real deadlock.": "Resource-allocation graph"
+  },
+  "os-memory-management": {
+    "Paging with a TLB: the CPU gives a logical address, the page number is looked up in the TLB or the page table, and the frame number joins the offset.": "The TLB and effective access time"
+  },
+  "os-virtual-memory": {
+    "A recoverable fault: validate access, obtain the needed page or mapping, update translation and retry. Not every fault reads disk.": "Valid bit, page fault steps and their cost"
+  },
+  "os-file-systems-disk": {
+    "Journaling an update: log it, commit it, then copy it to its real place.": "Crash consistency and journaling"
+  },
+  "os-linux-security-interview": {
+    "How a command reaches the hardware on Linux: user programs call the kernel through system calls.": "The shell, kernel space and user space"
+  },
+  "dbms-introduction": {
+    "A three-tier application: the client never talks to the database directly.": "Tiers, users and the administrator",
+    "The three steps of query processing.": "What is inside a DBMS"
+  },
+  "dbms-er-model": {
+    "A many-to-many relationship: Student and Course are connected through the relationship set Enrolls, which has its own attribute grade.": "Relationships, degree and roles",
+    "A weak entity: Section cannot be identified without its owner Course, so its key includes course_id.": "Weak entity sets"
+  },
+  "dbms-keys-constraints": {
+    "Each layer is a smaller group inside the one above it: every candidate key is a super key, and the primary key is the one candidate key you chose.": "Primary key"
+  },
+  "dbms-functional-dependency": {
+    "How to compute the closure of a set of columns X.": "Attribute closure"
+  },
+  "dbms-normalization": {
+    "Each normal form is stricter than the one above it, so a table in BCNF is also in 3NF, 2NF and 1NF.": "Boyce-Codd normal form (BCNF)",
+    "Splitting a table into BCNF, one violating dependency at a time.": "Boyce-Codd normal form (BCNF)"
+  },
+  "dbms-transactions": {
+    "The states of a transaction. A failed transaction ends up aborted.": "Transaction states",
+    "Precedence graph of R1(A) R2(A) W1(A) W2(A): the cycle between T1 and T2 means it is not conflict serializable.": "Schedules and conflict serializability"
+  },
+  "dbms-concurrency-control": {
+    "A wait-for graph with a cycle: T1 waits for T2 and T2 waits for T1, so the transactions are deadlocked.": "Deadlock",
+    "The four standard isolation levels, with stronger standard anomaly restrictions toward the top. This does not rank real-world throughput or describe every product's behavior.": "Isolation levels and read problems"
+  },
+  "dbms-indexing-file-organization": {
+    "A small B+ tree. The root keys 30 and 60 split the keys into three leaves. The leaves are linked in order, so a range scan follows the links.": "B+ tree"
+  },
+  "dbms-sql": {
+    "Logical SQL stages. A physical plan can reorder equivalent work without changing the required result.": "What order a query runs in"
+  },
+  "dbms-advanced-concepts": {
+    "How a query gets its plan.": "How a query is optimized",
+    "Single-leader replication: writes go to the primary, which sends the changes to the replicas. Replicas serve reads.": "Replication"
+  },
+  "cn-basics": {
+    "A star topology: every computer connects to the central switch. If the switch fails, all of them lose the network.": "Topologies"
+  },
+  "cn-osi-tcpip-models": {
+    "The seven OSI layers from top to bottom. The TCP/IP model joins the top three into one application layer and the bottom two into one link layer.": "The seven OSI layers",
+    "Encapsulation on the sending side: each layer adds its own header.": "Encapsulation"
+  },
+  "cn-ip-addressing": {
+    "NAT on the way out and the way back: the router swaps the private address and port for its public one, then reverses it for the reply.": "NAT",
+    "DHCP in four steps: Discover, Offer, Request, Acknowledge.": "DHCP"
+  },
+  "cn-subnetting": {
+    "One /24 split into four /26 subnets. Each subnet has 62 usable hosts.": "Splitting a network"
+  },
+  "cn-transport-layer": {
+    "The TCP three-way handshake with sample sequence numbers: client starts at 1000, server at 5000.": "Three-way handshake"
+  },
+  "cn-http-https-tls": {
+    "A TLS 1.3 connection in outline: hello, server key and certificate, client Finished, then encrypted HTTP.": "HTTPS and TLS"
+  },
+  "cn-dns-email": {
+    "A DNS lookup when nothing is cached: resolver asks root, then the top-level domain server, then the authoritative server.": "How a lookup works"
+  },
+  "cn-devices-routing-security": {
+    "Where common devices work in the OSI layers: the higher the layer, the more of the packet the device reads.": "Hub, switch and router"
+  },
+  "cn-key-flows": {
+    "Simplified cold HTTPS-over-TCP path; cache hits, reused connections, neighbour discovery and HTTP/3 can change these steps.": "Step 5: HTTP request and response"
+  },
+  "cn-system-design-concepts": {
+    "A request to a busy site: DNS leads to the CDN, which answers static files itself and forwards the rest to the load balancer and then an app server.": "Putting it together"
+  },
+  "oops-pillars": {
+    "A small class family: every class descends from Object.": "Inheritance with extends, and Object at the top"
+  },
+  "oops-abstraction": {
+    "Square and Circle extend the abstract class Shape; Dog implements the interface Walker.": "One parent class, many interfaces"
+  },
+  "oops-constructors": {
+    "Order of setup the first time new Dog() runs.": "Setup order for one object"
+  },
+  "oops-relationships": {
+    "Team has many Player objects (aggregation, labelled has). House owns its Room objects (composition, labelled owns). Car extends Vehicle (inheritance). Diamonds are not drawn here.": "Reading UML arrows in words"
+  },
+  "hld-approach-estimation": {
+    "One way to spend 45 minutes on a design answer, in order: clarify the task, write the requirements, estimate numbers, sketch the data and API, draw a first design, go deep on one or two parts, then failures and trade-offs.": "How to organise a 45-minute answer",
+    "Places to measure in a request, not universal hardware timings. Sequential waits add; parallel waits overlap. Measure representative workloads and percentiles.": "The latency ladder",
+    "Traffic estimate with the example numbers (assumptions). 100 million daily users make 20 reads each, which is 23,148 reads per second on average, and 2 writes each, which is 2,315 writes per second. Peak reads are twice the average, 46,296 per second.": "Estimating traffic and storage",
+    "Storage estimate from the same example. The writes add 200 GB a day. Kept for 5 years that is 365 TB, and with 3 copies it is 1,095 TB.": "Estimating traffic and storage"
+  },
+  "hld-scaling-basics": {
+    "Stateless servers behind a load balancer. The user's request goes to the balancer (1), which sends it to any one of the servers (2). That server reads the session from the shared store (3) and reads data from the database (4). The dashed arrows are examples of the same steps for the other servers, so no server is special.": "Vertical and horizontal scaling, and stateless servers",
+    "A health check in action. The balancer asks server A if it is healthy and gets an error or no reply (checks run on a timer, not before each request), then asks server B and gets OK. When the client's request arrives, the balancer skips A and forwards it to B, which answers.": "Health checks, lame duck and subsets"
+  },
+  "hld-caching": {
+    "Cache-aside read of key 42. The app asks the cache (1) and gets a miss (2). It reads the database (3), gets the value (4), and then stores the value in the cache with an expiry (5) before replying. On a hit the app would stop after step 2 and the database would not be touched.": "Cache-aside and read-through",
+    "Assumed request coalescing across these callers: only A loads the missing key; B waits for that result. This requires an explicit coordination mechanism, not ordinary GET/SET alone. Per-process coordination does not promise one refill across the whole fleet.": "Stampede, cold caches and cache addiction",
+    "Write-through against write-behind with an inline cache (the cache itself writes the database). Write-through (messages 1 to 4): the cache writes x=5 to the database and only then tells the app it is done. Write-behind (messages 5 to 8): the cache answers done for x=6 at once, and saves it to the database later, so a change in that gap lives only in the cache. These are normal-path examples; partial failures and concurrent writers still need a defined policy.": "Write-through, write-behind and refresh-ahead"
+  },
+  "hld-choosing-databases": {
+    "A decision ladder, read from the top. Start with the questions and let each answer narrow the kind of store: first the shape of the data, then the exact reads and writes, then how fresh a read must be, then the size, and only last a product name.": "Start from the questions, not the product",
+    "Two assumed data models: normalized order/item tables can be joined; an opaque key-value model returns one value by key. Real products may add secondary indexes or queries, so this drawing is not a limit on every key-value database.": "Relational tables, SQL and transactions"
+  },
+  "hld-replication-partitioning": {
+    "A hash ring of servers A to D with a new server E (clockwise from top: A, B, C, E, D), one position per server. Key k is hashed to a spot on the ring and belongs to the first server clockwise from it, here B (1). When E joins between C and D, only D hands over keys, the ones between C and E, and the other servers keep theirs.": "Why hash mod N fails, and consistent hashing",
+    "Asynchronous replication loses an acknowledged write (Kafka with acks=1, a made-up value x = 5). The client is told the write worked (2) after only the leader saved it. The leader crashes before copying. The controller sees that the leader's heartbeats (regular signs of life) have stopped and makes the follower the new leader (3). A later read finds x missing (4, 5).": "Synchronous or asynchronous, and the acknowledged write that is lost"
+  },
+  "hld-consistency-cap": {
+    "A read that breaks read your writes (made-up). Ana writes a name to the leader (1) and is told OK (2). Her next read goes to a follower (3) that has not yet received the copy, so it returns the old name (4). The copy arrives later (5).": "What \"consistent\" means",
+    "A partition with two sides. Client 1 writes v1 to p1 (1). The messages between p1 and p2 are lost (dashed line). Client 2 reads from p2 (2). Server p2 can answer with an old value or not answer at all, which is the choice CAP describes.": "CAP stated exactly",
+    "A vocabulary guide, not a universal speed/strength ladder. The operation/session scope and protocol matter; eventual convergence also needs propagation and conflict resolution. A weaker promise does not automatically mean every implementation is faster or available through every partition.": "What \"consistent\" means"
+  },
+  "hld-consensus-coordination": {
+    "Raft current-term write in a fixed three-voter cluster, assuming the protocol’s persisted log/term rules. The leader and follower A durably store the current-term entry, allowing majority commitment; follower B may catch up later. Majority copies alone do not directly commit an older-term entry.": "Raft in plain words",
+    "Raft election in a cluster of five servers, A to E. The old leader E is down and D is not shown. Follower A times out first, raises its term to 2 and asks B and C for votes (1, 2). B and C each vote for A (3, 4). With its own vote, A has 3 of 5, a majority. It becomes leader and sends heartbeats (5, 6) so nobody else starts an election. This assumes persisted single voting per term and Raft’s candidate-log eligibility rule; a stale server in another term may still believe it is leader.": "Raft in plain words",
+    "Fencing tokens (Kleppmann's example): client 1 gets token 33 (1, 2) and then pauses past its lease. Client 2 gets token 34 (3, 4) and writes (5); storage accepts it (6). Client 1 wakes and writes with 33 (7); storage has seen 34 and rejects it (8).": "Distributed locks, leases and fencing tokens"
+  },
+  "hld-messaging-streaming": {
+    "Kafka topic with three partitions. Producers choose a partition from the message key (1). A consumer group reads: each partition is read by exactly one consumer of the group (2); consumer 1 reads partitions 0 and 1, consumer 2 reads partition 2.": "Partitions, keys and ordering",
+    "At-least-once delivery with a crash: consumer 1 fetches message 7 (1, 2) and applies it (3), then crashes before saving its offset. Consumer 2 takes over, asks for the saved position, which is still 7 (4, 5), fetches message 7 again (6, 7) and applies it a second time (8). An idempotent consumer makes step 8 harmless.": "Delivery semantics"
+  },
+  "hld-api-rate-limiting": {
+    "Request path through a gateway: the client sends a request (1); the gateway checks the caller's count in the counter store (2) and, if allowed, forwards to the right service (3). Over the limit, it answers 429 instead.": "API gateway",
+    "Fixed window, limit 5 per 10 s: five requests at 9.0 to 9.8 s are allowed (1), the counter resets at 10.0 (2), five more are allowed (3). Result: 10 requests in 1.8 s (4), twice the limit. This obeys the fixed-window policy; it exceeds a different rolling-ten-second limit, not its own per-window contract.": "Rate limiting algorithms",
+    "Sliding window log, limit 5 per 10 s: five requests at 9.0 to 9.8 s are allowed (1), at 10.0 the log still holds them (2), so the next five are refused (3). Result: 5 of 10 allowed (4).": "Rate limiting algorithms",
+    "A 429 with Retry-After: the client's request is over its limit, so the gateway answers 429 with Retry-After 3 (1, 2). The client waits 3 seconds (an assumed value), asks again (3), and this time the request is forwarded and succeeds (4, 5, 6). Success on the later attempt is an assumed example outcome, not a guarantee from Retry-After.": "HTTP 429 and Retry-After"
+  },
+  "hld-reliability": {
+    "Retry with backoff, then a circuit breaker opening and closing. The client calls through a breaker (1 and 2) and gets an error (3 and 4). It retries after a random wait (5), and once enough failures pass the threshold the breaker is open and fails the call at once (6). After the open timer the client calls again (7), the breaker lets a trial call through (8), the service succeeds (9) and the breaker closes (10).": "Circuit breaker and bulkhead",
+    "Retries multiply across three layers. One user request (1) reaches layer A. A tries layer B up to 4 times (2), B tries layer C up to 4 times for each of those, so C can see 16 calls (3), and C tries the database up to 4 times for each of those, so the database can see 4 x 4 x 4 = 64 attempts (4).": "Safe retries: idempotency, backoff, jitter and a budget",
+    "A ladder of protections, from the outside in: each layer catches what the layer above lets through.": "Load shedding, queue limits and fallback"
+  },
+  "hld-storage-indexes": {
+    "GFS-style read path (our own drawing). The client asks the metadata server (coordinator) which chunk holds the byte range and where its copies are (1), the server answers (2), and the client reads the data directly from one chunkserver (3). The metadata server does not carry file data. The dashed lines between chunkservers show which servers keep copies of the chunk, not read traffic.": "How a big file system stores a file (GFS)",
+    "LSM write path as in Bigtable: the write arrives (1), is appended to the commit log (2) and put in the memtable in memory (3); when the memtable is full it is written out as an immutable SSTable (4), and background compactions merge SSTables (5).": "LSM tree: memtable and SSTable"
+  },
+  "hld-case-url-shortener": {
+    "The first design. A user sends a short-link request (1) to the app servers. The app checks the cache (2); on a miss it reads the database (3). For a new link, the app gets numbers from the number service (4, dashed).": "The first design",
+    "Write path. The app gets a number from its own block, turns it into a code, stores the record, and returns the code. If the block is used up, it first asks the number service (\"Numbers\") for another block.": "Making short codes",
+    "Read path. The app asks the cache first. On a miss it reads the database, fills the cache, and the user gets a 302 redirect either way.": "Fast redirects",
+    "Assumed replica read path. The leader copies writes asynchronously. During cache loss, a replica can answer only within the chosen freshness and capacity policy; lag and overload may require bounded rejection or authoritative reads.": "Failures and scaling",
+    "Counter to code. The counter 1,000,000 is divided by 62 again and again. The remainders come out as 2, 9, c (the value 12) and 4; read backwards they give the code 4c92.": "Making short codes"
+  },
+  "hld-case-rate-limiter": {
+    "The first design. A client sends a request (1) to a gateway server, which keeps its rules in memory. It asks the shared counter store to take a token (2). If allowed, the gateway forwards to the service (3); if not, it answers 429.": "The first design",
+    "The decision. The gateway asks the store to take a token in one atomic step. With tokens left it forwards and the service answers. For a later request the store has none left, so the gateway answers 429 and a wait time.": "Where it runs and which algorithm",
+    "A small version of the read-then-write race. Two requests both read the counter as 4 before either writes. Each writes 5 and each is allowed, though the limit allows only one more. An atomic increment would give one of them 5 and the other 6; 6 is over the limit, so that request is refused.": "Counting across many servers",
+    "Chosen degraded fallback when the store cannot answer. A local bound can preserve partial service, but dividing by a server count alone does not enforce an exact global quota through resets or membership changes.": "Failures and scaling"
+  },
+  "hld-case-key-value-store": {
+    "The first design. A client sends a request (1) to any node; if that node is not in the key's list it forwards to the first node of the list, which acts as coordinator. The coordinator sends the request to the three nodes of the key's list (2). All nodes are equal and there is no leader.": "The first design",
+    "Write with W = 2. The coordinator sends the value to the three copies; two are drawn and the third works the same. After two confirm, it tells the client the write succeeded. The third copy may confirm later.": "Spreading and copying the data",
+    "Read with R = 2. The coordinator asks the copies and waits for two answers. If they hold versions that conflict, it returns both to the client with their context so the client can merge.": "Spreading and copying the data",
+    "Hinted handoff. Node D is down. The coordinator writes to A and C (1, 2) and to the next healthy node E with a hint that the copy belongs to D (3). When D returns, E hands the data back (4, dashed).": "Staying correct after failures",
+    "Merkle-tree repair. Two nodes compare the top hash of a key range. If it differs, they compare the next level, and repeat for 20 levels until they reach the one key that differs. Only that key is copied.": "Staying correct after failures"
+  },
+  "hld-case-chat": {
+    "The first design. A phone keeps a WebSocket to a connection server (1). That server passes messages to the chat service (2), which stores them (3) and looks up where each member is connected (4). Connection servers and stores sit in one data centre. A push service outside it (5, dashed) wakes phones that are offline.": "The first design",
+    "Write path, part 1: store first. Sender A's message goes through its connection server to the chat service, which stores it with the next seq and only then acks A through the same connection server. In this design, identity deduplication, committed conversation order and delivery intent share the durable transaction before sender acceptance.": "Delivering messages in order, once, to everyone",
+    "Write path, part 2: deliver. The chat service asks the lookup store where receiver B is, gets server 17, and tells that connection server to push seq 41. The server pushes it to B, and B's ack comes back.": "Delivering messages in order, once, to everyone",
+    "Read path after being offline. B reconnects through a connection server and says its last seq is 40. The chat service reads the messages after 40 from the store and pushes 41 and 42 in order. B acks the last one.": "Delivering messages in order, once, to everyone",
+    "A connection-server failure interrupts the phone. After bounded reconnect, use the last contiguous applied cursor to fetch retained messages and deduplicate overlapping delivery. Recovery depends on the declared durable-history and retention contract.": "Failures and scaling",
+    "How one conversation is stored. The partition key is the conversation plus a bucket (seq divided by 10,000), so a partition stays small. Inside it rows are sorted by seq, so 'after 40' is a short range read.": "Delivering messages in order, once, to everyone"
+  },
+  "hld-case-notifications": {
+    "The first design. A calling service calls the API (1), which saves the record and puts it on the code queue or the marketing queue (2). Workers take from their queue (3), pass a rate limiter and call the providers (push, email, SMS) (4). Messages that give up go to the dead-letter queue (\"Dead letters\", 5, dashed). Saving the notification and a durable outbox intent is one local transaction; relay-to-queue handoff can repeat.": "The first design",
+    "Commit notification plus outbox intent before 202. A relay later enqueues it. Provider acceptance, recording its outcome and user presentation are separate boundaries; duplicate internal deliveries and unknown provider outcomes need explicit handling.": "Not losing and not repeating",
+    "Read path. The caller asks for the status of a send id (1). The API reads the stored record (2, 3) and answers with the status, for example 'accepted by provider' (4).": "API and data",
+    "Retry with backoff, shortened: only the first retry is drawn. The worker's first send to an email provider (assumption: one that states no wait) fails (1, 2). It waits 1 s and fails again (3, 4). Retries 2 to 5 wait 2, 4, 8 and 16 s and are not drawn; after the last one, 31 s after the first failure, the message goes to the dead-letter queue (5).": "Failures and scaling",
+    "What a worker does with an answer: success is recorded; a bad token is removed and not retried; a temporary error is retried with growing waits; after the last try the message is parked in the dead-letter queue.": "Failures and scaling"
+  },
+  "hld-case-news-feed": {
+    "The first design. An author posts (1) to the post service, which saves the post and queues an event (2). Fan-out workers take the event (3) and add the post id to each follower's feed list (4, dashed, in the background). A reader's request (5) goes to the feed service, which reads the list (6) and the posts (7).": "The first design",
+    "Fan-out after a post and its outbox intent commit together. Relay/worker retries can repeat; adding viewer/post candidates is idempotent and feed reads still check current access/deletion.": "Fan-out on write, on read, or both",
+    "Read path. The reader asks for the feed (1). The feed service reads the user's id list and the list of big accounts followed (2, 3), then those accounts' recent posts (4, 5), merges them by id, loads the post bodies from the cache (6, 7) and returns a page with a cursor (8).": "Building and ranking one feed",
+    "One big-account post under the hybrid rule. An ordinary author's post is copied to followers' lists (1). A big account's post is stored once in that account's own timeline (2) and is not copied. When a follower opens the feed, the feed service reads the follower's list (3) and the big account's timeline (4) and merges them.": "Fan-out on write, on read, or both",
+    "One feed page is built from the bottom up: post bodies, then the merged id list, then the page with a cursor.": "Building and ranking one feed"
+  },
+  "hld-case-file-storage": {
+    "Main architecture (our own design). The client sends commit and change requests (1) to a stateless API server, which reads and writes file records in the metadata database (2). The client uploads blocks straight to the block store (3), as Dropbox described in 2014; the API server checks with the block store which blocks exist (4, dashed).": "The first design",
+    "Write path: the client commits the list of block hashes, the server names the missing blocks, the client uploads only those straight to the block store, then commits again and the server records a new version. The final commit verifies permitted complete blocks and conditionally publishes the manifest/version plus change entry together; duplicate commits reuse their recorded result.": "Splitting files into blocks",
+    "Read path: a device sends its cursor, receives the changed files, and downloads only the blocks it does not already have straight from the block store.": "Metadata and syncing devices",
+    "Conflict case: both devices start from version 5, the first commit becomes version 6, the second commit names version 5, so the server keeps it as a conflict copy.": "Metadata and syncing devices"
+  },
+  "hld-case-video-streaming": {
+    "Main architecture (our own design). The upload service stores the original file (1) and queues a job (2). Workers take the job (3), read the original (4, dashed), convert segments and write them to segment storage (5). The origin reads segments from storage (6, dashed). Viewers get playlists and segments from the CDN (8), which asks the origin on a miss (7).": "The first design",
+    "Write path: the upload service queues segment jobs (1), a worker takes one (2) and writes the converted segment to storage (3). When every segment of every rendition exists, the worker reports (4) and the upload service sets the status to ready. Outputs and publication are generation-scoped. Visibility timeouts do not prevent duplicate workers; readiness requires the complete declared validated set, not only a fixed output name.": "Preparing the video",
+    "Read path: the player gets the playlist from the CDN, then requests each segment; on a miss the CDN asks the origin and keeps a copy.": "Playing it smoothly",
+    "Adaptive bit rate in our assumed rule: measure the speed, take 80 percent of it, pick the highest rendition at or below that, request the next segment, and repeat.": "Playing it smoothly"
+  },
+  "hld-case-ride-sharing": {
+    "Main architecture (our own design). The driver app sends positions (1) to the location service, which updates the in-memory grid index (2) and puts history on a queue (3). The rider's request reaches matching (4), which asks the index for nearby drivers (5) and claims the driver and saves the ride in the rides database (6).": "The first design",
+    "Matching, after the rider's request has reached matching. It asks the index for drivers near the pickup (1, 2), claims driver 7 in the rides database only if still available (3) and offers the ride to that one driver (4). If the driver declines (5), it releases 7 and claims the next, 9 (6). One offer at a time.": "Matching one driver to one rider",
+    "The 3 by 3 search. The rider is in the middle cell. The lines go from the middle cell to the four side cells and the four corner cells: nine cells in all are read, so any driver within one cell width of the rider is included. Drivers outside the block are not read.": "Finding nearby drivers",
+    "Assumed index rebuild after loss. Only fresh returning location sessions repopulate it; four seconds is a reporting interval, not a universal recovery guarantee. Durable offer/ride transitions still require identity/version checks.": "Failures and scaling"
+  },
+  "hld-case-web-crawler": {
+    "Crawler parts. The frontier gives a URL to a fetcher (1). The fetcher asks DNS (2), downloads from the internet (3) and saves the page in the page store (4). The parser reads the stored page and finds links (5); the seen check keeps only new URLs (6) and returns them to the frontier (7, dashed).": "The first design",
+    "Fetching one page. The fetcher asks the frontier for a URL (1, 2) and downloads the page from the site (3, 4); its DNS and robots.txt answers come from caches, so no message is drawn. The page is saved to the page store (not drawn). The fetcher sends the links it found to the seen check (5), which returns only new URLs to the frontier (6).": "The first design",
+    "Polite frontier. A router puts each URL in its site's queue (1). A heap holds one entry per site, ordered by the time the site may be contacted again (2). The fetcher takes the earliest ready site from the heap (3), fetches the head URL of that queue (4, dashed) and puts the site back in the heap with a later time (5, dashed).": "Choosing the next page politely",
+    "A fetcher dies. The frontier hands a URL to fetcher 1 with a timeout (1). Fetcher 1 crashes and sends no reply (2). When the timeout ends, the frontier gives the URL to fetcher 2 (3), which confirms (4).": "Failures and scaling"
+  },
+  "hld-case-ticket-booking": {
+    "Ticket booking. Buyers enter a waiting room (1), which admits them at a fixed rate to the booking service (2). The service updates seats in the database (3) and calls the payment provider (4).": "The first design",
+    "Two buyers want one seat. Both send the conditional update (1, 2). B waits while A's change is made (3). A gets 1 row changed (4); B re-checks, finds the seat held and gets 0 rows changed (5), so B is told it is taken.": "Never selling a seat twice",
+    "Payment after the hold expired. The buyer pays (1) and the provider takes the money (2). The service tries to confirm the seat (3), but the seat is no longer the buyer's, so 0 rows change (4). The service refunds with a new key, k1-refund (5) and tells the buyer (6).": "Holds, waiting rooms and payment",
+    "Waiting room. A burst of buyers arrives at once (1) and waits in a line. A gate releases people at the rate the booking service can finish, for example 2,000 a second (2). The booking service sees a steady flow (3).": "Holds, waiting rooms and payment"
+  },
+  "hld-case-top-k-counting": {
+    "Counting pipeline. Web servers append events to a log (1). Counter workers read the log (2) and update the minute's sketch and candidate list (3). A merge job adds the 60 newest sketches and keeps the top K (4), and writes it to a cache (5) that the dashboard reads (6). This is an approximate candidate pipeline, not an exact top-K guarantee. The exact baseline retains complete eligible item IDs/counts; replay requires state and matching offsets.": "The first design",
+    "One click. The server appends the event to the log (1). The worker reads it (2), adds 1 to one cell in each of the 5 rows (3) and asks for the item's estimate, the smallest of the 5 cells (4). If the estimate beats the heap's smallest entry, the heap is updated (5).": "Counting without storing everything",
+    "Aligned minute buckets with the same sketch dimensions and hash functions can be added cell by cell for the selected hour. This gives a count sketch, not an item list or a complete top-K ranking. Candidate coverage is a separate requirement. Remove the oldest whole bucket as the aligned window advances.": "Windows and late events",
+    "Two alternative late-event paths, not successive updates: after window cleanup, use the chosen drop/repair path; before cleanup, an accepted late event may update the retained window and emit a replacement result. An event timestamp below the watermark alone does not prove its window was removed.": "Windows and late events"
+  }
+}

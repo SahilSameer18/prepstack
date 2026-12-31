@@ -1,3 +1,4 @@
+import '../../components/learning/learning.css';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
@@ -87,12 +88,13 @@ const Notes = () => {
   }, [trimmed]);
 
   return (
-    <div className="relative">
+    <div className="learning-surface relative">
       <PageBackdrop />
-      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-12 text-left sm:px-6">
+      <div className="relative z-10 mx-auto max-w-7xl pb-12 text-left">
 
         {/* ── HEADER ── */}
         <div className="mb-10 pt-2">
+          <p className="learning-eyebrow">Learn / CS Notes</p>
           <h1 className="font-display text-4xl font-black leading-[1.04] tracking-[-0.04em] text-fg sm:text-5xl lg:text-6xl">
             Computer science internals.
           </h1>

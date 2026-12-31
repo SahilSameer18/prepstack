@@ -10,7 +10,7 @@ const observationSchema = z.object({
   sourceEventId: text(200),
   attemptId: text(200),
   activity: z.object({
-    kind: z.enum(['notes-section', 'notes-topic', 'roadmap-step', 'sheet-topic', 'problem']),
+    kind: z.enum(['notes-section', 'notes-topic', 'roadmap-step', 'sheet-topic', 'problem', 'thinking-task']),
     id: text(600),
   }).strict(),
   activityVersion: text(80),

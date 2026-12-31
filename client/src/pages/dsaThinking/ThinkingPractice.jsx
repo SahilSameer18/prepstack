@@ -1,3 +1,4 @@
+import ReadingText from '../../components/learning/ReadingText';
 import { useEffect, useRef, useState } from 'react';
 import { STUDY_HELP_OPENED_EVENT } from '../../utils/studyHelp';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
@@ -82,11 +83,11 @@ function PracticeBody({ task, guide, setId }) {
   }
 
   return (
-    <article className="mx-auto min-w-0 max-w-3xl space-y-7 [overflow-wrap:anywhere]">
+    <article className="mr-auto min-w-0 max-w-3xl space-y-7 [overflow-wrap:anywhere]">
       <header>
         <p className="mb-3 font-code text-xs uppercase tracking-widest text-brand">Practice task</p>
         <h1 ref={taskHeading} tabIndex={-1} className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{task.title}</h1>
-        <p className="mt-4 text-base leading-relaxed text-fg-3">{task.prompt}</p>
+        <ReadingText text={task.prompt} className="mt-4 text-base leading-relaxed text-fg-3" />
         <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-fg-3">
           {task.constraints.map((condition) => <li key={condition}>{condition}</li>)}
         </ul>
@@ -113,7 +114,7 @@ function PracticeBody({ task, guide, setId }) {
         <span id="practice-notes-help" className="mt-2 block font-normal leading-relaxed text-muted">Use your own editor to run Java if you want. This text stays only on this screen and is not sent or saved.</span>
       </label>
 
-      <section className="rounded-xl border border-ink/15 p-4 sm:p-6" aria-labelledby="practice-help-heading">
+      <section className="border-y border-ink/15 py-6" aria-labelledby="practice-help-heading">
         <h2 id="practice-help-heading" className="font-display text-xl font-bold">Need a nudge?</h2>
         <div className="mt-4 max-w-md">
           <label id="practice-obstacle-label" className="mb-2 block text-sm font-medium">Where are you stuck? (optional)</label>
@@ -131,7 +132,7 @@ function PracticeBody({ task, guide, setId }) {
           {task.hints.slice(0, attempt.hintCount).map((hint) => (
             <li key={hint.title}>
               <h3 className="text-sm font-semibold text-fg">{hint.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-fg-3">{hint.text}</p>
+              <ReadingText text={hint.text} className="mt-1 text-sm leading-relaxed text-fg-3" />
             </li>
           ))}
         </ol>
@@ -145,7 +146,7 @@ function PracticeBody({ task, guide, setId }) {
         <section className="space-y-5 border-y border-ink/15 py-7" aria-labelledby="practice-feedback-heading">
           <h2 id="practice-feedback-heading" ref={focusFeedback} tabIndex={-1} className="font-display text-2xl font-bold">Compare and self-review</h2>
           <p className="text-sm leading-relaxed text-muted">This is self-reported feedback, not a code test or a mastery score. The help summary above describes what was known before you opened this answer.</p>
-          <p className="text-base leading-relaxed text-fg-3">{task.answer.explanation}</p>
+          <ReadingText text={task.answer.explanation} className="text-base leading-relaxed text-fg-3" />
           <fieldset className="space-y-3">
             <legend className="mb-3 text-sm font-semibold">Which checks can you explain?</legend>
             {task.answer.rubric.map((check, index) => (
@@ -155,7 +156,7 @@ function PracticeBody({ task, guide, setId }) {
               </label>
             ))}
           </fieldset>
-          <p className="text-sm leading-relaxed text-muted">{task.answer.next}</p>
+          <ReadingText text={task.answer.next} className="text-sm leading-relaxed text-muted" />
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <button type="button" onClick={retry} className="min-h-11 text-sm font-semibold text-brand">Try again with help history kept</button>
             {queue ? (

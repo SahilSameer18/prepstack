@@ -1,3 +1,4 @@
+import ReadingText from '../../components/learning/ReadingText';
 import TracePlayer from './TracePlayer';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -27,7 +28,7 @@ export default function SubpatternList({ subpatterns }) {
               {unit.depth === 'reference' && <p className="text-sm font-semibold text-brand">Optional reference branch · Check the stated implementation scope.</p>}
               <dl className="space-y-4 text-sm leading-relaxed">
                 {Object.entries(labels).map(([key, label]) => (
-                  <div key={key}><dt className="font-semibold text-fg">{label}</dt><dd className="mt-1 text-fg-3">{unit[key]}</dd></div>
+                  <div key={key}><dt className="font-semibold text-fg">{label}</dt><dd className="mt-1 text-fg-3"><ReadingText text={unit[key]} /></dd></div>
                 ))}
               </dl>
               <p className="text-sm leading-relaxed text-muted"><strong>Costs and limits:</strong> {unit.costs}</p>
@@ -36,12 +37,12 @@ export default function SubpatternList({ subpatterns }) {
               ) : (
                 <>
                   <h3 className="text-lg font-semibold">{unit.example.title}</h3>
-                  <p className="text-sm leading-relaxed text-fg-3">{unit.example.prompt}</p>
+                  <ReadingText text={unit.example.prompt} className="text-sm text-fg-3" />
                   <TracePlayer values={unit.example.values} trace={unit.example.trace} />
                   <details>
                     <summary className="cursor-pointer py-4 font-semibold text-brand">Compare this variation with Java</summary>
                     <pre tabIndex={0} className="overflow-x-auto rounded-xl border border-ink/15 bg-card p-4 text-sm leading-relaxed"><code>{unit.example.code}</code></pre>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">{unit.example.codeNote}</p>
+                    <ReadingText text={unit.example.codeNote} className="mt-3 text-sm text-muted" />
                   </details>
                 </>
               )}

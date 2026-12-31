@@ -1,5 +1,7 @@
 # Notes template
 
+**Reader display metadata:** after changing authored Notes, run `node client/scripts/build-notes-presentation.cjs` from the repository root. The script reads existing Markdown fences/tables and explicit `client/src/data/notesDiagramPlacement.json` caption-to-topic associations without changing the API, source text, IDs, quizzes or reading estimates. Add/review named bindings for new diagrams; do not map by array position. Commit the generated client display metadata with the source change. Stale fields retain the published API text as a fallback. This display build does not replace normal content verification, Knowledge export or release checks.
+
 ## Teaching and presentation boundary
 
 This file defines the current supported storage/parser shape, not a compulsory reading order or a mandate for repeated visible labels. Use the [proposed educational standard](../refinement-plans/PREPSTACK_TEACHING_AND_LEARNER_EXPERIENCE_FIX.md#2-shared-teaching-contract-author-and-reviewer-not-a-screen-template): coherent examples, explained terms, nearby relevant diagrams, optional deeper detail and visible essential assumptions. Preserve current parser/schema/quiz contracts until an additive change is separately approved. Do not impose historical word-count/layout targets as proof of readability. Existing heading-derived anchors need preserved aliases if headings change. Extend the current register rather than creating a competing topic ledger.

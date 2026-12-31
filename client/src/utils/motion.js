@@ -18,5 +18,16 @@ export const SPRING = {
   soft: { type: "spring", stiffness: 90, damping: 20, mass: 1.1 }, // large fills and reveals, a small gentle overshoot
 };
 
+// Keep the hanging panel visible while it lifts back toward its top anchor.
+// Fading immediately hides that reverse movement and reads like a dismissal.
+export const NAV_PANEL_EXIT = {
+  opacity: 0, y: -18, scale: 0.98, rotate: [0, -0.5, 1.3, -2.2],
+  transition: {
+    type: 'tween', duration: 0.48, ease: [0.4, 0, 0.2, 1],
+    opacity: { delay: 0.16, duration: 0.3 },
+    rotate: { type: 'tween', duration: 0.48, times: [0, 0.3, 0.6, 1], ease: 'easeInOut' },
+  },
+};
+
 // The tick squeezes a little, then settles filled
 export const TICK_SQUEEZE = [1, 0.8, 1.06, 1];

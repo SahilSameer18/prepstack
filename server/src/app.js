@@ -67,6 +67,7 @@ const usageRouter = require('./modules/usage/usage.routes')
 const problemNotesRouter = require('./modules/problem-notes/problemNotes.routes')
 const planRouter = require('./modules/plan/plan.routes')
 const learningRouter = require('./modules/learning/learning.routes')
+const thinkingRouter = require('./modules/dsa-thinking/thinking.routes')
 
 
 // use all the routes here
@@ -81,6 +82,7 @@ app.use('/api/usage', usageRouter)
 app.use('/api/problem-notes', problemNotesRouter)
 app.use('/api/plan', planRouter)
 app.use('/api/learning', learningRouter)
+app.use('/api/dsa-thinking', thinkingRouter)
 
 
 // 404: catch any unmatched routes and forward to error handler

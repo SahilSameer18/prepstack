@@ -1,3 +1,29 @@
+## CS Notes and DSA reader implementation — 31 December 2026
+
+**Result:** scoped 9.2–9.3 presentation implemented locally; owner visual acceptance is pending. Five newly supplied visual-teaching references were discussed, not implemented or assumed approved. [Evidence, source hashes and protection baseline](docs/content/checks/phase9293-reading-output.json).
+
+- **244 tests / seven files passed:** `npx vitest run src/components/learning/readingText.test.jsx src/pages/dsaThinking/thinking.test.js src/components/notes/quizScoring.test.js src/components/notes/diagramLayout.test.js src/hooks/problemNotesSync.test.js src/utils/sheetTopicLinks.test.js src/utils/dsaThinkingLinks.test.js src/test/theme.test.js` from client. The filter includes an absent filename; seven actual files ran. Tests cover every Notes topic field, all 127 diagram associations, 130 structured fields, stale-payload fallback/escaped HTML, reference-ledger provenance, outline order, all 35 DSA guides/105 tasks, existing quiz, diagram, note-sync and link/help logic.
+- **Focused Playwright coverage:** ten distinct journeys passed across initial and follow-up runs: five-subject Notes rendering, code/sources, mobile outlines and try-first keyboard reveal; directory alignment; topic-first browsing; trace/partial quiz/Java; neutral practice/help tracking; guide exposure; global search assistance; all five sheets with signed-out filters/save gating; signed-in progress retained through reader visits and reload; reduced motion. Sampled widths 320/390/768/1366/1440 depending on journey. The final three journeys rechecked alignment and Notes navigation/dark mode after refinements. Screenshots are in `.tmp/reading-ui/`.
+- **Failures found and corrected:** an extensionless Windows import selected a similarly named model module; Intl sentence segmentation could split beside an inline-code closing backtick; diagram outline order and a 140px active-heading threshold disagreed with the 176px anchor margin. Relevant reruns pass. The first dark screenshot used an incorrect localStorage key; final tests assert `data-theme=dark` with the actual `prepstack-theme` preference and recapture it.
+- **Client lint, production build, prerender and SEO passed:** 442 pages, 248 indexable, zero SEO warnings. Existing >500kB chunk warning remains; no new whole-site performance certification.
+- **Governance passed:** 66 sections, 467 topics, 2,198 claims and zero open corrections. Tracking only; not an independent technical review.
+- **Preservation:** all 158 baseline files are byte-identical, including Notes Markdown, DSA authored content/catalogue, navbar, hero and protected scheduling files where present. Working diff contains no server edits; API/progress/quiz data, sheet seeds and global theme tokens remain unchanged. The shared active-heading hook keeps its previous 140px default for other readers; only Notes/DSA opt into their matching offset. The optional diagram caption prop leaves LLD's previous rendering unchanged.
+- **Rebuild display metadata after future Notes authoring:** `node client/scripts/build-notes-presentation.cjs`. Explicit caption/topic bindings live in `client/src/data/notesDiagramPlacement.json`; never infer them from array position. API text wins when a structured field's signature is stale.
+- **Not run:** unrelated server/planner/Java/SQL suites, live database/embedding/provider calls, full screen-reader/physical-device testing or a learner-comprehension study. Existing source explanations were not changed, so no Knowledge/SEO content export or Atlas seed is needed for these display changes. No commit, push or deployment.
+
+### Owner Git commands
+
+These paths cover this delivery and its preceding planning update; the unrelated `.claude/settings.local.json` stays excluded. No command has been executed by the agent.
+
+```powershell
+git add BUILD_CHECKLIST.md CLAUDE.md PROJECT_STATUS.md TESTING.md client/src/components/learning client/src/components/notes/Diagram.jsx client/src/hooks/useActiveHeading.js client/src/pages/csNotes client/src/pages/dsaThinking client/src/pages/DsaSheets client/src/data/notesDiagramPlacement.json client/src/data/notesPresentation.json client/scripts/build-notes-presentation.cjs client/e2e/learning-readers.spec.js direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/HANDOFF.md docs/content/NOTES_TEMPLATE.md docs/content/checks/phase9293-reading-output.json docs/content/checks/phase9-ui-audit-output.json docs/research/PHASE_9_UX_AUDIT.md docs/refinement-plans/CS_NOTES_FIX_PLAN.md docs/refinement-plans/dsa%20thinking%20fix.md
+git commit -m "Improve Notes and DSA reading layouts and navigation"
+```
+
+## CS Notes and DSA combined planning — 31 December 2026
+
+Documentation only: recorded delivery order, preservation boundaries, scoped acceptance checks and descriptive commit-message preference. Checked changed Markdown links and diff whitespace. Application code was not changed; no application tests, build, browser checks, database writes or embeddings were run for this planning update. Earlier implementation results below remain separate evidence.
+
 ## Phase 9.1 homepage and floating navbar — 31 December 2026
 
 **Result:** implemented locally; owner explicitly approves navbar/hero appearance. [Evidence and source/protection hashes](docs/content/checks/phase91-homepage-output.json). Publication is separate.

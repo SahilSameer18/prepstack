@@ -268,7 +268,7 @@ const Navbar = () => {
                       exit={
                         calm
                           ? { opacity: 0 }
-                          : { opacity: 0, y: -6, scale: 0.96 }
+                          : { opacity: 0, y: -14, scale: 0.96, transition: { type: 'tween', duration: 0.42, ease: [0.4, 0, 0.2, 1], opacity: { delay: 0.12, duration: 0.28 } } }
                       }
                       transition={calm ? { duration: 0 } : SPRING.smooth}
                       style={{ transformOrigin: "top right", top: 'calc(100% + var(--nav-dropdown-offset, 18px))', transition: 'top var(--nav-resize-duration) var(--nav-resize-ease)' }}
