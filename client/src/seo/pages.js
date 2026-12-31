@@ -111,11 +111,11 @@ const pages = [
   },
   {
     path: '/', kind: 'home', priority: 1.0, changefreq: 'weekly',
-    title: 'PrepStack: Free Interview Study Plan, DSA Sheets & Notes',
-    description: 'Build a free interview study plan around your hours, then practise curated DSA sheets, computer science notes and developer roadmaps. No payment needed.',
-    h1: 'Stop grinding blindly. Engineer your placement.',
-    intro: ['PrepStack is a free interview preparation workspace for software engineers. Build a study plan around the hours you have, track curated DSA sheets, revise core computer science, follow role-based roadmaps and generate project ideas with AI.'],
-    links: [link('/my-plan', 'Study Plan Builder'), link('/dsa', 'DSA Sheets'), link('/notes', 'CS Notes'), link('/roadmaps', 'Roadmaps'), link('/behavioral', 'Behavioral Interview Prep'), link('/resume', 'Resume Guide')],
+    title: 'PrepStack: Learn. Think. Adapt. | Interview Preparation',
+    description: 'Understand DSA, core CS, SQL, low-level design and backend engineering. Explore free learning material, 16 roadmaps and a study plan that fits your hours.',
+    h1: 'Learn. Think. Adapt.',
+    intro: ['PrepStack is a free engineering interview preparation platform for software engineers with 0–4 years of experience. Learn how to approach problems, understand core computer science and reason about backend systems. Explore modules independently or preview a study plan around your hours.'],
+    links: [link('/my-plan', 'Study Plan Builder'), link('/dsa/thinking', 'DSA Thinking'), link('/dsa', 'DSA Sheets'), link('/notes', 'CS Notes'), link('/sql', 'SQL'), link('/lld', 'LLD & Machine Coding'), link('/backend', 'Backend Engineering'), link('/roadmaps', 'Roadmaps'), link('/behavioral', 'Behavioral Interview Prep'), link('/resume', 'Resume Guide')],
   },
   {
     path: '/dsa', kind: 'index', priority: 0.9, changefreq: 'weekly', parent: HOME,

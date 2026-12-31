@@ -511,8 +511,8 @@ all colour and motion remain on shared tokens. */
 .sql-lesson-section:focus{
   outline:none
 }
-.sql-article header,.sql-lesson-section{
-  scroll-margin-top:110px
+.sql-article header,.sql-article h1[tabindex],.sql-lesson-section{
+  scroll-margin-top:calc(var(--spacing-nav-height) + var(--spacing-nav-inset) + 24px)
 }
 .sql-module .sql-intro{
   font-size:17px;

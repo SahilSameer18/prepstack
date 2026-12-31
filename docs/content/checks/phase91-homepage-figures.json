@@ -1,0 +1,63 @@
+{
+  "purpose": "Illustrations only; not a generated plan or learner result",
+  "assumptions": {
+    "hoursPerDay": 1,
+    "studyDaysPerWeek": 5,
+    "minutesPerProblem": 40
+  },
+  "preparation": [
+    {
+      "weeks": 4,
+      "studyDays": 20,
+      "problems": 30,
+      "total": 75
+    },
+    {
+      "weeks": 8,
+      "studyDays": 40,
+      "problems": 60,
+      "total": 75
+    },
+    {
+      "weeks": 12,
+      "studyDays": 60,
+      "problems": 75,
+      "total": 75
+    }
+  ],
+  "fixedWindow": {
+    "input": [
+      -4,
+      2,
+      -1,
+      3
+    ],
+    "windowSize": 2,
+    "steps": [
+      {
+        "positions": [
+          0,
+          1
+        ],
+        "sum": -2,
+        "best": -2
+      },
+      {
+        "positions": [
+          1,
+          2
+        ],
+        "sum": 1,
+        "best": 1
+      },
+      {
+        "positions": [
+          2,
+          3
+        ],
+        "sum": 2,
+        "best": 2
+      }
+    ]
+  }
+}

@@ -142,3 +142,8 @@ Further focused verification when fixes are implemented: global route-error fall
 ## Phase 9.0 delivery — 31 December 2026
 
 UX-05 (individual DSA guide discovery), UX-09 (footer destinations), UX-10 (public roadmap counts) and UX-13 (shared keyboard bypass) are now resolved locally. Together with UX-08, **five of fifteen baseline findings are resolved; ten remain** in their assigned module/IA subphases. The soft-dark theme and shared foundation are implemented; homepage and lesson compositions remain later work. Original audit source hashes remain historical; [new implementation evidence](../content/checks/phase90-foundation-output.json) records current sources and verification limits.
+
+
+## Phase 9.1 follow-up
+
+UX-04 (SQL focused lesson title under the fixed navbar) is resolved locally by applying the shared navbar-aware scroll margin to the actual focused h1 target. Its position was inspected after correction; lesson content is unchanged. With the previous five closures, **six of fifteen baseline findings are resolved; nine remain** in their assigned subphases. The owner approves 9.1 navbar/hero appearance. [Evidence and verification limits](../content/checks/phase91-homepage-output.json).

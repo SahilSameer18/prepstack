@@ -12,6 +12,7 @@ export const TWEEN = {
 };
 
 export const SPRING = {
+  dropdown: { type: "spring", duration: 0.6, bounce: 0.08 }, // base reveal; navigation adds its top-anchored swing separately
   snappy: { type: "spring", stiffness: 300, damping: 30 }, // ticks, toggles
   smooth: { type: "spring", stiffness: 170, damping: 26 }, // highlights, panels
   soft: { type: "spring", stiffness: 90, damping: 20, mass: 1.1 }, // large fills and reveals, a small gentle overshoot

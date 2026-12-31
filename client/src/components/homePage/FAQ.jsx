@@ -1,20 +1,20 @@
 import React, { useState, useCallback, useId, memo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Reveal from "../ui/Reveal";
 import { SPRING } from "../../utils/motion";
 
 const TECHNICAL_FAQS = [
   {
     question: "Is PrepStack free?",
-    answer: "Yes, there is no payment. Reading is open: the DSA sheets, CS notes, roadmaps and the behavioral guide need no account. You sign in to save your progress and plan and to use the Role Analyzer and AI projects.",
+    answer: "Yes. Public learning material, sheets and roadmaps are open to read. You need a free account to save account progress and plans, and to use the Role Analyzer and Project Ideas. Some practice drafts stay only in your browser tab; each module explains what is saved.",
   },
   {
     question: "How does PrepStack differ from solving directly on LeetCode?",
-    answer: "LeetCode has 3,000+ uncurated problems with noisy forums. PrepStack provides vetted pattern progressions (Blind 75, NeetCode 150, Striver SDE) with progress tracking per sheet, CS interview notes, and AI-written project ideas in one place.",
+    answer: "You can keep solving on LeetCode. PrepStack adds explanations of how to approach problems, curated sheets, core CS material and an optional study plan. Choose the tools that help you; you do not have to use every module.",
   },
   {
-    question: "Which DSA sheet should I start with if I have 30 to 60 days?",
-    answer: "If you have under 60 days, we recommend starting with Blind 75 (FAANG essentials) followed by NeetCode 150. If you are building foundational mastery from scratch, Striver A2Z or Love Babbar 450 provides exhaustive topic-by-topic depth.",
+    question: "Where should I start?",
+    answer: "Choose a roadmap for your goal if you need an order to follow. DSA Thinking helps you work through problem-solving decisions; the sheets give you practice. Check the prerequisites of each module. Backend Engineering assumes you have already built a basic HTTP API and used a database.",
   },
   {
     question: "How is my progress saved?",
@@ -32,6 +32,7 @@ const TECHNICAL_FAQS = [
 
 const FAQItem = memo(({ idx, question, answer, isOpen, toggle }) => {
   const panelId = useId();
+  const calm = useReducedMotion();
   return (
     <div className="border-b border-ink/[0.1]">
       <button
@@ -48,7 +49,7 @@ const FAQItem = memo(({ idx, question, answer, isOpen, toggle }) => {
         <motion.span
           aria-hidden="true"
           animate={{ rotate: isOpen ? 45 : 0 }}
-          transition={SPRING.smooth}
+          transition={calm ? { duration: 0 } : SPRING.smooth}
           className="shrink-0 text-2xl leading-none text-muted"
         >
           +
@@ -59,10 +60,10 @@ const FAQItem = memo(({ idx, question, answer, isOpen, toggle }) => {
         {isOpen && (
           <motion.div
             id={panelId}
-            initial={{ height: 0, opacity: 0 }}
+            initial={calm ? false : { height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={SPRING.smooth}
+            transition={calm ? { duration: 0 } : SPRING.smooth}
             className="overflow-hidden"
           >
             <p className="max-w-3xl pb-6 pl-10 text-sm leading-relaxed text-muted sm:pl-12 sm:text-base">{answer}</p>
@@ -81,7 +82,7 @@ const FAQ = () => {
   }, []);
 
   return (
-    <section aria-labelledby="home-faq-heading" className="border-t border-ink/[0.1] pt-16 text-left">
+    <section aria-labelledby="home-faq-heading" className="home-section home-faq">
       <p className="font-code text-xs uppercase tracking-[0.14em] text-muted">Questions</p>
       <h2 id="home-faq-heading" className="mt-3 font-display text-4xl font-bold leading-[1.04] tracking-[-0.04em] text-fg sm:text-5xl">
         Frequently asked questions

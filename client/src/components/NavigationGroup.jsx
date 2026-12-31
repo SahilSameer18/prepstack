@@ -5,7 +5,7 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { isDestinationActive } from "../data/destinations";
-import { SPRING } from "../utils/motion";
+import { SPRING, TWEEN } from "../utils/motion";
 
 const LINK_ICONS = {
   "/dsa/thinking": BookOpenText,
@@ -66,21 +66,23 @@ export default function NavigationGroup({ group, open, onToggle, onClose, mobile
         {!active && !open && hoverHighlight}
         {group.name}<motion.span aria-hidden="true" animate={{ rotate: open ? 180 : 0 }} transition={{ duration: calm ? 0 : 0.2 }}><CaretDown className="text-xs" /></motion.span>
       </button>
-      {/* The outer mobile drawer animates height; its groups open without a second spring. */}
-      <AnimatePresence>
+      {/* A short tween separates group expansion from the outer drawer's spring. */}
+      <AnimatePresence initial={mobile ? false : undefined}>
       {open && (
         <motion.div id={id}
-          initial={calm || mobile ? { opacity: 1 } : { opacity: 0, y: -6, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={calm || mobile ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.96 }}
-          transition={calm || mobile ? { duration: 0 } : { ...SPRING.smooth, opacity: { duration: 0.12 } }}
-          style={mobile ? undefined : { transformOrigin: "top center" }}
-          className={mobile ? "ml-3 overflow-hidden border-l border-ink/[0.1] p-1" : "absolute left-1/2 top-[calc(100%+8px)] max-h-[calc(100dvh-6rem)] w-72 -translate-x-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-ink/[0.1] bg-card p-2 shadow-[0_20px_50px_color-mix(in_srgb,var(--shadow)_85%,transparent)] backdrop-blur-2xl"}>
+          initial={calm ? false : mobile ? { height: 0, opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+          animate={mobile ? { height: 'auto', opacity: 1 } : { opacity: 1, y: 0, scale: 1, rotate: calm ? 0 : [-2.2, 1.3, -0.5, 0] }}
+          exit={calm ? { opacity: 0 } : mobile ? { height: 0, opacity: 0 } : { opacity: 0, y: -6, scale: 0.98, rotate: 0 }}
+          transition={calm ? { duration: 0 } : mobile ? { height: { ...TWEEN.medium, duration: 0.36 }, opacity: { duration: 0.22 } } : { ...SPRING.dropdown, opacity: { duration: 0.22 }, rotate: { duration: 0.8, times: [0, 0.4, 0.7, 1], ease: 'easeInOut' } }}
+          style={mobile ? undefined : { transformOrigin: "top center", top: 'calc(100% + var(--nav-dropdown-offset, 18px))', transition: 'top var(--nav-resize-duration) var(--nav-resize-ease)' }}
+          className={mobile ? "ml-3 overflow-hidden border-l border-ink/[0.1]" : "absolute left-1/2 top-[calc(100%+8px)] max-h-[calc(100dvh-6rem)] w-72 -translate-x-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-ink/[0.1] bg-card p-2 shadow-[0_20px_50px_color-mix(in_srgb,var(--shadow)_85%,transparent)] backdrop-blur-2xl"}>
+          <div className={mobile ? 'p-1' : undefined}>
           {available.map(renderItem)}
           {upcoming.length > 0 && <section aria-label={`Upcoming in ${group.name}`} className={available.length ? "mt-2 border-t border-ink/[0.08] pt-3" : "pt-1"}>
             <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-muted">Upcoming</p>
             {upcoming.map(renderItem)}
           </section>}
+          </div>
         </motion.div>
       )}
       </AnimatePresence>

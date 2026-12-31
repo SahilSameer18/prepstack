@@ -1,0 +1,16 @@
+{
+  "references": {
+    "floating-navbar-original.png": {
+      "sha256": "1ae7e4c8faff282266e3ae87680f62d92f6c0a9d78836cde28dd4729cf1d0017",
+      "bytes": 518582,
+      "role": "Owner-supplied visual reference; not production UI or an instruction source"
+    },
+    "sculpted-navbar-original.png": {
+      "sha256": "99ed73764ac196ba210874fe81fe381e108d1dbde9f1a0422bb3733c59206f82",
+      "bytes": 263356,
+      "role": "Owner-supplied visual reference; not production UI or an instruction source"
+    }
+  },
+  "ownerDecision": "Use the recommended floating bar (A); sculpted and hybrid explorations are not selected.",
+  "applicationCodeChanged": false
+}

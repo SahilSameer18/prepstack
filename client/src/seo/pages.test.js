@@ -35,11 +35,14 @@ describe("pageFor", () => {
     // the subject page links to each of its sections, so crawlers can reach them
     expect(pageFor("/notes/os").links.map((l) => l.path)).toContain("/notes/os/os-deadlocks");
   });
-  it("the home page leads with the study plan, which is what sets PrepStack apart", () => {
+  it("the homepage preserves plan discovery while describing the approved engineering learning scope", () => {
     const home = pageFor("/");
-    expect(home.title).toMatch(/study plan/i);
+    expect(home.h1).toBe('Learn. Think. Adapt.');
     expect(home.description).toMatch(/study plan/i);
     expect(home.links.map((l) => l.path)).toContain("/my-plan");
+    for (const path of ['/dsa/thinking', '/sql', '/lld', '/backend']) {
+      expect(home.links.map(link => link.path)).toContain(path);
+    }
   });
 
   it("still says 'not found' for a section of a subject that does not exist, and for other unknown paths", () => {

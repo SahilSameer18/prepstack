@@ -41,7 +41,7 @@ const MainLayout = () => {
       <CommandPalette />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="app-main flex-grow px-4 pb-4 overflow-x-clip relative z-10">
-        <div key={pathname} className="route-enter max-w-7xl mx-auto">
+        <div key={pathname} className={`route-enter mx-auto ${pathname === '/' ? 'max-w-[96rem]' : 'max-w-7xl'}`}>
           <Suspense fallback={<RouteFallback />}>
             <Outlet /> {/* Render the child route pages here */}
           </Suspense>

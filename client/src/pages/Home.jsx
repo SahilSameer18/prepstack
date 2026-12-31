@@ -1,29 +1,29 @@
 import React from "react";
-import PageBackdrop from "../components/ui/PageBackdrop";
 import HeroSection from "../components/homePage/HeroSection";
-import StatsRow from "../components/homePage/StatsRow";
 import HowItWorks from "../components/homePage/HowItWorks";
 import SuiteSection from "../components/homePage/SuiteSection";
-import AnalyzerShowcase from "../components/homePage/AnalyzerShowcase";
-import WhySection from "../components/homePage/WhySection";
+import UnderstandingStatement from "../components/homePage/UnderstandingStatement";
+import LearningExample from "../components/homePage/LearningExample";
+import RoadmapDiscovery from "../components/homePage/RoadmapDiscovery";
+import CareerSection from "../components/homePage/CareerSection";
+import TrustSection from "../components/homePage/TrustSection";
 import CtaBanner from "../components/homePage/CtaBanner";
 import FAQ from "../components/homePage/FAQ";
+import '../components/homePage/homepage.css';
 
 const Home = () => {
   return (
-    <div className="relative min-h-screen bg-canvas text-fg-2 selection:bg-brand/25 selection:text-fg overflow-x-hidden">
-      <PageBackdrop />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-28 relative z-10 space-y-14 sm:space-y-16">
+    <div className="home-editorial">
         <HeroSection />
-        <StatsRow />
-        <HowItWorks />
+        <UnderstandingStatement />
+        <LearningExample />
         <SuiteSection />
-        <AnalyzerShowcase />
-        <WhySection />
-        <CtaBanner />
+        <HowItWorks />
+        <RoadmapDiscovery />
+        <CareerSection />
+        <TrustSection />
         <FAQ />
-      </div>
+        <CtaBanner />
     </div>
   );
 };

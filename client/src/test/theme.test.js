@@ -14,6 +14,8 @@ const block = (start) => {
 const tokens = (text) => Object.fromEntries([...text.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 const light = tokens(block(':root[data-theme="light"] {'));
 const dark = tokens(block(':root {'));
+const homeCss = readFileSync(fileURLToPath(new URL('../components/homePage/homepage.css', import.meta.url)), 'utf8');
+const home = tokens(homeCss.slice(homeCss.indexOf('.home-editorial {'), homeCss.indexOf('\n}')));
 
 const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 function rgb(v) {
@@ -62,6 +64,15 @@ describe('soft dark theme contrast', () => {
   it('keeps the pre-paint browser colour aligned with both theme canvases', () => {
     const html = readFileSync(fileURLToPath(new URL('../../index.html', import.meta.url)), 'utf8');
     expect(html).toContain(`t === 'light' ? '${light.canvas}' : '${dark.canvas}'`);
+  });
+});
+
+describe('homepage editorial contrast', () => {
+  it('keeps the large amber light-theme heading at least 3:1 against its canvas', () => {
+    expect(ratio({ ...light, ...home }, 'home-heading-accent', 'canvas')).toBeGreaterThanOrEqual(3);
+  });
+  it('keeps inverse-band body text at least 4.5:1', () => {
+    expect(ratio(home, 'home-band-text', 'home-band')).toBeGreaterThanOrEqual(4.5);
   });
 });
 

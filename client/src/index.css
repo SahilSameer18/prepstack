@@ -298,6 +298,7 @@ body, #root {
 /* Shared roles; Tailwind's existing 4px spacing scale remains the source for controls. */
 @theme {
   --spacing-nav-height: 4rem;
+  --spacing-nav-inset: 0.75rem;
   --container-reading: 46rem;
   --text-page-title: clamp(2rem, 1.4rem + 2vw, 3.5rem);
   --text-page-title--line-height: 1.12;
@@ -319,9 +320,49 @@ body, #root {
 }
 .skip-to-content:focus { transform: translateY(0); }
 .app-main:focus { outline: none; }
-.app-main { padding-top: calc(var(--spacing-nav-height) + 1rem); }
+.app-main { padding-top: calc(var(--spacing-nav-height) + var(--spacing-nav-inset) + 1rem); }
 @media (min-width: 640px) {
-  .app-main { padding-top: calc(var(--spacing-nav-height) + 2rem); }
+  .app-main { padding-top: calc(var(--spacing-nav-height) + var(--spacing-nav-inset) + 2rem); }
+}
+
+/* One inset shell on every route. Keep dropdowns outside the rounded bar's bounds. */
+.floating-nav {
+  --nav-resize-duration: 480ms;
+  --nav-resize-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --nav-width: 80rem;
+  --nav-row-height: var(--spacing-nav-height);
+  --nav-dropdown-offset: 18px;
+  position: fixed;
+  top: var(--spacing-nav-inset);
+  left: max(var(--spacing-nav-inset), calc((100% - var(--nav-width)) / 2));
+  right: max(var(--spacing-nav-inset), calc((100% - var(--nav-width)) / 2));
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--card) 97%, transparent);
+  box-shadow: 0 2px 3px color-mix(in srgb, var(--shadow) 5%, transparent), 0 12px 28px -18px color-mix(in srgb, var(--shadow) 35%, transparent);
+  transition: left var(--nav-resize-duration) var(--nav-resize-ease), right var(--nav-resize-duration) var(--nav-resize-ease), background-color 240ms, border-color 240ms, box-shadow 240ms;
+}
+.floating-nav[data-scrolled], .floating-nav[data-menu-open] {
+  background: var(--card);
+  border-color: color-mix(in srgb, var(--ink) 16%, transparent);
+  box-shadow: 0 4px 20px -10px color-mix(in srgb, var(--shadow) 35%, transparent);
+}
+.nav-bar-row {
+  height: var(--nav-row-height);
+  transition: height var(--nav-resize-duration) var(--nav-resize-ease);
+}
+.floating-nav[data-compact] { --nav-row-height: 3.75rem; --nav-dropdown-offset: 16px; }
+@media (min-width: 1280px) {
+  .floating-nav[data-condensed] {
+    --nav-width: 74rem;
+  }
+  .floating-nav[data-menu-expanded] { --nav-width: 82rem; --nav-row-height: 4.5rem; --nav-dropdown-offset: 22px; }
+  .floating-nav[data-condensed][data-menu-expanded] { --nav-width: 76rem; }
+}
+#navbar-mobile { border-radius: 0 0 1.25rem 1.25rem; }
+@media (max-width: 360px) {
+  .floating-nav [aria-label="PrepStack home"] { gap: 6px; }
+  .floating-nav [aria-label="PrepStack home"] > span { font-size: 1rem; }
 }
 
 body {

@@ -304,9 +304,14 @@
     "UX-13": {
       "status": "implemented-locally",
       "evidence": "phase90-foundation-output.json"
+    },
+    "UX-04": {
+      "status": "implemented-locally",
+      "scope": "Actual SQL h1 focus target now has shared-navbar-aware scroll margin.",
+      "evidence": "phase91-homepage-output.json"
     }
   },
-  "remainingBaselineFindings": 10,
+  "remainingBaselineFindings": 9,
   "phase9Plan": {
     "path": "direction/whole/MODULE_IMPLEMENTATION_PLANS.md#phase-9--eight-subphases-90-through-97",
     "subphases": [

@@ -2,14 +2,16 @@
 
 ## Current execution
 
-### Phase 9 — shared foundation 9.0 complete locally; 9.1 next
+### Phase 9 — 9.0 and 9.1 complete locally; navbar/hero owner-approved
 
 31 December 2026: owner selects **C homepage structure + A hero + expressive D2 lessons**, soothing non-pitch-black dark mode and the current logo, and explicitly requests **no further previews**. The [existing Phase 9 plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#phase-9--eight-subphases-90-through-97) now defines exactly **9.0–9.7**. Execute one authorised subphase at a time; rendered screens are verification, not a new preview approval loop. Preserve content, technical depth, progress, My Plan ownership, functionality and liked motion. Owner additionally requires studio-level animations across the site with a shared motion language, consistent spacing/typography and complete light/soft-dark/reduced-motion treatment in every subphase.
+
+**Latest design decision:** use the recommended floating navbar (A); sculpted/hybrid explorations are not selected. Both original navbar references are [saved](docs/refinement-plans/phase9-navbar-comparison/README.md#owner-decision-and-original-references). Preserve the three-line staggered Learn. / Think. / Adapt. hero, Think in amber; no single-line replacement. Phase 9.1 includes navbar presentation on the completed 9.0 foundation. That selection is now implemented in 9.1; the saved originals remain reference assets.
 
 - [x] Complete the [bounded UI audit](docs/research/PHASE_9_UX_AUDIT.md); save original references and four concept boards; record C/A/D2 selection.
 - [x] Apply the separately requested navbar fix: every dropdown entry has icon + title + short explanation, including non-clickable Upcoming DebugLab. Six destination tests and changed-file lint pass; desktop groups and mobile Learn inspected. Audit UX-08 resolved; other audit findings are not claimed fixed.
 - [x] **9.0:** [six-step foundation delivery](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#phase-90--concrete-execution-order) implemented locally: soft-dark surfaces/contrast, shared shell/type/motion roles, synchronised theme controls, skip link, complete footer discovery, 35 DSA guide search entries and correct public roadmap counts. **176 focused tests**, client lint, build, 442-page prerender/SEO and bounded browser checks passed. [Evidence](docs/content/checks/phase90-foundation-output.json); browser/accessibility/performance limits are explicit.
-- [ ] **9.1:** A hero within C homepage structure; honest product copy/demos and responsive actions.
+- [x] **9.1:** floating navbar, reference-aligned staggered A hero and C homepage structure implemented locally. Owner approves final navbar/hero; avatar-only account control, slower resize/menu motion, modest menu-open width/height expansion and requested panel swing are included. Explore the code section removed. **189 focused tests**, client lint, production build/prerender/SEO and bounded earlier browser journeys passed; final owner review and verification limits are separate. [Evidence](docs/content/checks/phase91-homepage-output.json).
 - [ ] **9.2:** D2 CS Notes reader; inline diagram associations, readable examples and mobile within-section navigation across five subjects.
 - [ ] **9.3:** DSA Thinking, independent practice and all five sheets; clear entry/teaching flow and protected progress.
 - [ ] **9.4:** SQL, LLD and Backend reader/practice consistency; retain each module’s distinct teaching structure and downloads.
@@ -17,7 +19,7 @@
 - [ ] **9.6:** Career tools, Dashboard, My Plan presentation, Profile and auth; preserve all engine/security/storage behaviour and sacred Today.
 - [ ] **9.7:** final cross-site accessibility/responsiveness/motion/performance checks, preservation, docs and release handoff.
 
-Phase 9.0 is implemented and locally verified; Phase 9.1 (A hero/C homepage) is next, and 9.1–9.7 are not claimed complete. No new content store, backend service, adaptive/evidence engine, provider or paid dependency. The homepage scope is now included by owner choice; a new onboarding workflow is not included. [Audit/evidence](docs/content/checks/phase9-ui-audit-output.json).
+Phases 9.0 and 9.1 are implemented and verified locally; owner approves the navbar and hero. Phase 9.2 is the next planned subphase; 9.2–9.7 are not claimed complete. No new content store, backend service, adaptive/evidence engine, provider or paid dependency. The homepage scope is now included by owner choice; a new onboarding workflow is not included. [Audit/evidence](docs/content/checks/phase9-ui-audit-output.json).
 
 ### Phase 14 — implementation complete; owner-approved release handoff, 0–4 YOE
 
