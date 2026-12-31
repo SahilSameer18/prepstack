@@ -10,7 +10,7 @@
   <title>PrepStack</title>
   <!--seo-head-->
 
-  <meta name="theme-color" content="#060608" />
+  <meta name="theme-color" content="#22231f" />
   <meta name="color-scheme" content="dark light" />
 
   <!-- Sets the theme before the first paint (no flash). Saved choice first, else the system setting. Same rule as src/utils/theme.js. -->
@@ -21,7 +21,7 @@
       if (t !== 'light' && t !== 'dark') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', t === 'light' ? '#fbf6ee' : '#060608');
+      if (m) m.setAttribute('content', t === 'light' ? '#fbf6ee' : '#22231f');
     })();
   </script>
 

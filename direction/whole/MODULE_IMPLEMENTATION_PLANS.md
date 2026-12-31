@@ -408,6 +408,8 @@ Inspect client/src/data/roadmaps.js, client/src/pages/roadmaps/{RoadmapDetail.js
 
 #### 9.0 — Shared design foundation, themes and navigation
 
+**Delivery status — 31 December 2026:** implemented and locally verified. Soft-dark semantic palette plus feedback contrast; synchronised desktop/mobile theme controls and prepaint colour; shared Geist/type/reading-width/nav-height roles; retained control APIs with central easing and reduced-motion press/lift treatment; footer registry links, 35-guide metadata search, sixteen-roadmap public counts and shared keyboard bypass. Existing shared inputs/selects/dialogs/loading/error treatments were inspected and retained where already consistent, rather than rebuilt. Module-specific D2 layouts, page control adoption and richer brand choreography remain their assigned later subphases. 176 relevant tests, lint/build/prerender/SEO and bounded browser checks passed; [evidence and limits](../../docs/content/checks/phase90-foundation-output.json). No server, content/progress, dependency or live seed change.
+
 **Build:** one consistent foundation for the existing site: warm light/soft charcoal dark surfaces; semantic text, link, button, border and feedback colours; heading/body/code typography; content widths; spacing; radii; primary/secondary actions; fixed-navbar offsets and visible focus. Reuse existing Geist, Tailwind, Phosphor, Radix and Framer Motion. No new design package by default.
 
 - Every dropdown item has an icon, title and concise explanation on desktop/mobile. **This small owner-requested part is implemented:** twelve entries, including non-clickable Upcoming DebugLab. Preserve all routes, active states and menu motion.
@@ -419,7 +421,43 @@ Inspect client/src/data/roadmaps.js, client/src/pages/roadmaps/{RoadmapDetail.js
 
 **Why:** fix the inconsistent foundation before propagating another set of page-specific styles. Audit UX-05/08/09/10/13.
 
-**Check:** affected navigation/search tests, changed-file lint, desktop/mobile menu open/close/Escape/focus, relevant overflow and theme states. Measure text contrast against actual surfaces. A six-test destination run and changed-file lint already pass for the navbar item fix; they do not complete 9.0.
+**Check:** affected navigation/search tests, changed-file lint, desktop/mobile menu open/close/Escape/focus, relevant overflow and theme states. Measure text contrast against actual surfaces. The earlier six-test navbar result is historical; final 9.0 verification is recorded above and in TESTING.md.
+
+##### Phase 9.0 — concrete execution order
+
+**Purpose:** establish the shared foundation on which A’s hero, C’s landing structure and D2’s lessons can be built consistently. This is not the homepage or lesson redesign itself. No additional concept-preview round; verify actual implementation as it ships. The existing navbar icon/title/description correction is retained, not rebuilt.
+
+**Step 1 — Map and protect the existing foundation.** Inspect `index.css`, `utils/theme.js`, the pre-paint theme script, `utils/motion.js`, `MainLayout`, navbar/footer/search and existing shared UI primitives. Record current source/visual baselines for comparison. Identify which styles are global, shared components or deliberately module-scoped. Keep backward-compatible token aliases and unchanged component APIs wherever practical. Do not replace every page or introduce a second design system.
+
+**Step 2 — Build the two complete theme palettes.** Keep the selected warm-ivory light direction and warm charcoal soft-dark direction. Give canvas, reading/card, hover, elevated menu/dialog and inset/code surfaces explicit semantic roles. Define strong/body/secondary text, readable amber links, amber action fills with appropriate label colours, borders, focus and feedback states for both modes. Distinguish bright decorative/action amber from the deeper readable light-theme text colour. Check actual foreground/background combinations before accepting exact values. Remove the current almost-black dark-canvas treatment without flattening every dark surface to one grey. Preserve system preference, saved choice, storage-denied fallback, first-paint behaviour and the existing theme-transition intent.
+
+**Step 3 — Establish typography, spacing and layout roles.** Reuse Geist/Geist Mono; avoid font downloads/dependencies. Define expressive heading, section heading, body, label and code roles; comfortable reading line lengths/heights; consistent button/input sizes and intentional line wrapping. Use a small spacing scale (4/8/12/16/24/32/48/64 px as a starting vocabulary, with responsive larger section spacing only where needed). Distinguish reading widths from tool/table widths. Tie navbar height, sticky offsets and content padding together so headings/focus targets are not covered. Apply shared roles to the shell/primitives now; adopt module-specific D2 layouts in their own later subphases, without blanket `!important` overrides or shrinking mobile text to make things fit.
+
+**Step 4 — Unify shared controls and motion.** Update the existing primary/secondary/quiet/destructive button treatments, inputs/selects, disclosures, dialogs, skeleton/error/empty states and panels where they are already shared. Preserve auth wrapper focus/forced-colour behaviour and native semantics. Reuse rather than wrap every control in a new abstraction. Centralise motion roles with the existing easing/springs: responsive hover/press/focus, coordinated menu/tab/dialog opening/closing, modest route continuity and the existing theme switch. Keep liked motion; tune timing only after observing it. Brand hero choreography and module teaching-animation rollouts belong to later subphases. Provide reduced-motion equivalents with visible state feedback, handle rapid open/close/interruption and keep scrolling/typing usable immediately.
+
+**Step 5 — Finish shared navigation and discovery.**
+
+- Keep the current brand mark, route groups and the completed icon/title/description pattern. Match desktop and mobile alignment, overflow, current state, Escape and focus restoration.
+- Add available SQL, LLD and Backend destinations to the footer through the shared registry with deliberate grouping; do not make the footer an exhaustive list of every lesson.
+- Add public DSA Thinking guide titles/aliases from existing manifest metadata to instant Ctrl+K search without importing full lesson bodies. Preserve hidden independent-practice labels/answers and existing semantic-search debounce/quota behaviour.
+- Derive public roadmap counts from the sixteen-roadmap directory rather than the legacy nine-roadmap planner collection. Inspect homepage/login copy where those shared counts are shown; preserve planner IDs/catalogues.
+- Add a shared visible-on-focus Skip to content target with route-aware focus that does not break deep links, modals or return navigation. Preserve the Resume-specific skip destination as appropriate.
+- Leave Upcoming DebugLab non-clickable. Do not silently change Practice-menu grouping, add a new feature or connect more modules to My Plan.
+
+**Step 6 — Verify the shared rollout and record it.** Run the existing theme/colour/destination checks and add meaningful regressions only for changed behaviour (dark contrast, safe static guide discovery, footer availability, focus/theme preference where needed). Run client lint and a production build once the global foundation is integrated. Use bounded browser checks for shared controls and representative old/new module pages; verify small phones (320/390), tablet, laptop (including short height), desktop, both themes, keyboard, reduced motion, long labels and internal scrolling. Profile the costly shared transitions; screenshots alone do not establish smoothness. No full server/planner/Java/PostgreSQL suite unless a touched behaviour requires it, and no embedding/Knowledge seed for theme/navigation changes. Update this plan, current checklist, status, handoff and TESTING with actual results and limits.
+
+**Expected edit areas:** `client/src/index.css`, `client/index.html` only if its pre-paint theme handling needs alignment, `client/src/utils/{theme,motion}.js`, `client/src/layout/MainLayout.jsx`, existing Navbar/NavigationGroup/Footer/CommandPalette, `data/destinations.js`, relevant existing shared UI primitives and the few consumers that render stale public counts. Extend the existing test files and selected browser checks. Review any expansion beyond these responsibilities before introducing it.
+
+**Completion criteria:**
+
+1. Both modes have coherent, measured readable surfaces/text/controls; soft dark is visibly charcoal rather than pitch black. System/saved preference and first paint remain correct.
+2. Shared typography, spacing, control states, navbar offsets and motion roles are implemented and reused, not only written in a document.
+3. All dropdowns retain both icons and explanations, the footer exposes available core modules, static search finds Thinking guides and roadmap counts agree with the public directory.
+4. Keyboard skip/menu/search/dialog flows, reduced motion and small/short viewports work in the checked environments; no new page-level overflow or disruptive layout shifts.
+5. Content, anchors, quizzes, downloads, existing drafts/progress, auth/security behaviour, My Plan scheduling and Today are preserved. No new backend/dependency/paid service or mandatory cross-module integration.
+6. Relevant tests/lint/build and bounded browser checks have recorded outcomes. Unchecked physical devices/engines or human comprehension are labelled honestly. The next implementation slice is 9.1; there is no new preview approval gate.
+
+**Status:** properly planned; only the earlier dropdown item consistency fix is implemented. No further application changes were made while writing this detailed plan.
 
 #### 9.1 — Homepage and landing page
 

@@ -7,13 +7,10 @@ const COLUMNS = [
   {
     title: "Learn",
     links: [
-      { name: "My plan", url: "/my-plan" },
-      ...NAVIGATION_GROUPS.find(group => group.name === "DSA").links
-        .filter(link => link.label === "DSA Thinking")
-        .map(link => ({ name: link.label, url: link.to, preview: link.preview })),
-      { name: "DSA Sheets", url: "/dsa" },
-      { name: "CS Notes", url: "/notes" },
-      { name: "Roadmaps", url: "/roadmaps" },
+      { name: "My Plan", url: "/my-plan" },
+      ...NAVIGATION_GROUPS.filter(group => ['DSA', 'Learn'].includes(group.name))
+        .flatMap(group => group.links.filter(link => link.to))
+        .map(link => ({ name: link.label, url: link.to })),
     ],
   },
   {

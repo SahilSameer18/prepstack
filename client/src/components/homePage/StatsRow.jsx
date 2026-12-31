@@ -1,5 +1,5 @@
 import React from "react";
-import { roadmaps } from "../../data/roadmaps";
+import roadmaps from "../../data/roadmapDirectory.json" with { type: 'json' };
 import { behavioralQuestions } from "../../data/behavioralQuestions";
 import homeFacts from "../../data/homeFacts.json";
 import CountUp from "../ui/CountUp";

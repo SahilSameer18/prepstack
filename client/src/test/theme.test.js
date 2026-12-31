@@ -51,6 +51,20 @@ describe('light theme contrast', () => {
   });
 });
 
+describe('soft dark theme contrast', () => {
+  for (const surface of ['canvas', 'card', 'card-hover', 'elevated', 'inset']) {
+    for (const name of ['fg', 'fg-1', 'fg-2', 'fg-3', 'body', 'muted', 'faint', 'brand', 'brand-hover', 'ok', 'bad', 'warn', 'info', 'cyan', 'violet', 'pink', 'orange', 'yellow']) {
+      it(`${name} on ${surface} is at least 4.5:1`, () => {
+        expect(ratio(dark, name, surface)).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  }
+  it('keeps the pre-paint browser colour aligned with both theme canvases', () => {
+    const html = readFileSync(fileURLToPath(new URL('../../index.html', import.meta.url)), 'utf8');
+    expect(html).toContain(`t === 'light' ? '${light.canvas}' : '${dark.canvas}'`);
+  });
+});
+
 it('keeps the final progress mark empty until every item is complete', () => {
   const render = (value) => renderToStaticMarkup(createElement(ProgressMarks, { value, total: 50, max: 20, label: 'Tasks' }));
   expect(render(49).match(/bg-brand mark-fill/g)).toHaveLength(19);

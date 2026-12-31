@@ -12,6 +12,12 @@ const MainLayout = () => {
   const { pathname } = useLocation();
   return (
     <div className="relative min-h-screen flex flex-col bg-canvas text-body selection:bg-brand/25 selection:text-fg overflow-x-clip">
+      <a className="skip-to-content" href="#main-content" onClick={(event) => {
+        event.preventDefault();
+        const main = document.getElementById('main-content');
+        main?.focus({ preventScroll: true });
+        main?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }}>Skip to content</a>
       {/* ── LUXURY ATMOSPHERIC CANVAS (Subtle architectural grid + radial light) ── */}
       <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
         {/* Subtle dot matrix grid with top radial mask */}
@@ -34,7 +40,7 @@ const MainLayout = () => {
       <ScrollToTop />
       <CommandPalette />
       <Navbar />
-      <main className="flex-grow pt-20 sm:pt-24 px-4 pb-4 overflow-x-clip relative z-10">
+      <main id="main-content" tabIndex={-1} className="app-main flex-grow px-4 pb-4 overflow-x-clip relative z-10">
         <div key={pathname} className="route-enter max-w-7xl mx-auto">
           <Suspense fallback={<RouteFallback />}>
             <Outlet /> {/* Render the child route pages here */}

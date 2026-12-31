@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useRevealed } from "../../hooks/useRevealed";
+import { EASE } from "../../utils/motion";
 
-const EASE = [0.23, 1, 0.32, 1];
 const at = (x, y) => `translate3d(${x}px, ${y}px, 0)`;
 
 // Fades and slides its content in on page load (onLoad) or when it scrolls into view.

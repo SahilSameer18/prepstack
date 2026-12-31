@@ -1,7 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
-import { isDestinationActive, matchDestinations, NAVIGATION_GROUPS } from "./destinations";
+import { DESTINATIONS, isDestinationActive, matchDestinations, NAVIGATION_GROUPS } from "./destinations";
 
 describe("navigation destinations", () => {
+  it('finds individual Thinking guides using titles and familiar route aliases without indexing task content', () => {
+    expect(matchDestinations('fixed size sliding window')[0].to).toBe('/dsa/thinking/fixed-window');
+    expect(matchDestinations('prefix difference')[0].to).toBe('/dsa/thinking/prefix-difference');
+    const guides = DESTINATIONS.filter(item => item.to.startsWith('/dsa/thinking/'));
+    expect(guides).toHaveLength(35);
+    expect(guides.every(item => Object.keys(item).every(key => ['label', 'to', 'aliases'].includes(key)))).toBe(true);
+  });
   it("finds SQL practice and individual exercises through the shared search", () => {
     expect(matchDestinations('SQL practice')[0].to).toBe('/sql/practice');
     expect(matchDestinations('SQL exercise transfer')[0].to).toBe('/sql/practice/transfer-with-rollback');

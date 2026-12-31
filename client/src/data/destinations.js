@@ -4,6 +4,7 @@ import { modules as sqlModules } from './sql/modules.js';
 import sqlPracticeCatalog from './sql/practiceCatalog.json' with { type: 'json' };
 import lldCatalog from './lld/catalog.json' with { type: 'json' };
 import roadmapCatalog from "./roadmapDirectory.json" with { type: 'json' };
+import thinkingCatalog from './dsaThinkingCatalog.json' with { type: 'json' };
 
 // Only implemented public destinations have links. Unbuilt modules stay Upcoming.
 export const NAVIGATION_GROUPS = [
@@ -43,6 +44,11 @@ export function isDestinationActive(pathname, destination) {
 export const DESTINATIONS = [
   { label: "My plan", to: "/my-plan" },
   ...NAVIGATION_GROUPS.flatMap(group => group.links.filter(link => link.to)),
+  ...thinkingCatalog.patterns.map(pattern => ({
+    label: `DSA Thinking: ${pattern.title}`,
+    to: `/dsa/thinking/${encodeURIComponent(pattern.id)}`,
+    aliases: pattern.id.replaceAll('-', ' '),
+  })),
   ...[["Blind 75", "blind-75"], ["NeetCode 150", "neetcode-150"], ["Striver SDE", "striver-sde"], ["Striver A2Z", "striver-a2z"], ["Love Babbar", "love-babbar"]]
     .map(([name, slug]) => ({ label: `DSA sheet: ${name}`, to: `/dsa/${slug}` })),
   ...[["Operating Systems", "os"], ["DBMS", "dbms"], ["Computer Networks", "cn"], ["OOP in Java", "oops"], ["System Design", "hld"]]

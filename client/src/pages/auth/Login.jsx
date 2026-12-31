@@ -10,7 +10,7 @@ import AuthShell, { BackLink, Item } from "../../components/auth/AuthShell";
 import AuthField, { PasswordToggle } from "../../components/auth/AuthField";
 import { extractError } from "../../utils/extractError";
 import { safeReturnTo } from '../../utils/planBuilder';
-import { roadmaps } from "../../data/roadmaps";
+import roadmaps from "../../data/roadmapDirectory.json" with { type: 'json' };
 import { behavioralQuestions } from "../../data/behavioralQuestions";
 
 // Numbers come from the app's own data, so they cannot go stale

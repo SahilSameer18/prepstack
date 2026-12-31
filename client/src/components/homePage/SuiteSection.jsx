@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpenText, ChatsCircle, CodeBlock, MapTrifold, Robot, Target } from "@phosphor-icons/react";
 import homeFacts from "../../data/homeFacts.json";
 import Reveal from "../ui/Reveal";
-import { roadmaps } from "../../data/roadmaps";
+import roadmaps from "../../data/roadmapDirectory.json" with { type: 'json' };
 import { behavioralQuestions } from "../../data/behavioralQuestions";
 
 // One line per real page, in the order of a preparation. The right-hand note is a real count where we have one, or what the page needs.

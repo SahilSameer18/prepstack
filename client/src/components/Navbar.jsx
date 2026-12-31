@@ -115,7 +115,7 @@ const Navbar = () => {
       }}
       className={`fixed top-0 w-full z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${scrolled ? 'bg-canvas/80 border-ink/[0.08]' : 'bg-canvas/60 border-transparent'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-nav-height">
 
           {/* ── Logo (text only) ── */}
           <NavLink to="/" className="flex items-center gap-2.5 min-h-[44px] group" aria-label="PrepStack home">

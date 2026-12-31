@@ -116,13 +116,13 @@ body, #root {
 
 :root {
   /* ── surfaces ── */
-  --canvas: #060608;
-  --card: #0c0c0e;
-  --card-hover: #121216;
-  --elevated: oklch(21% 0.006 285.885);
+  --canvas: #22231f;
+  --card: #292a25;
+  --card-hover: #30312b;
+  --elevated: #35362f;
   --ink: #ffffff;
   --scrim: #000000;
-  --inset: #000000;
+  --inset: #1c1d19;
   --glow: 24%;   /* strength of the warm page glows (Home) */
   --shadow: #000000;
 
@@ -131,8 +131,8 @@ body, #root {
   --fg-1: #e3dfd6;
   --fg-2: #d3cfc6;
   --fg-3: #bcb8af;
-  --muted: oklch(70.5% 0.015 286.067);
-  --faint: oklch(55.2% 0.016 285.938);
+  --muted: #bcb8af;
+  --faint: #b4b0a6;
   --body: #d9d5cc;
   --line: oklch(37% 0.013 285.805);   /* a solid, stronger border */
 
@@ -150,7 +150,7 @@ body, #root {
   /* ── status and accent colors (-solid = the stronger shade for filled backgrounds) ── */
   --ok: oklch(76.5% 0.177 163.223);
   --ok-solid: oklch(69.6% 0.17 162.48);
-  --bad: oklch(71.2% 0.194 13.428);
+  --bad: oklch(75% 0.194 13.428);
   --bad-solid: oklch(64.5% 0.246 16.439);
   --warn: oklch(82.8% 0.189 84.429);
   --warn-solid: oklch(76.9% 0.188 70.08);
@@ -158,9 +158,9 @@ body, #root {
   --info-solid: oklch(62.3% 0.214 259.815);
   --cyan: oklch(78.9% 0.154 211.53);
   --cyan-solid: oklch(71.5% 0.143 215.221);
-  --violet: oklch(71.4% 0.203 305.504);
+  --violet: oklch(75% 0.203 305.504);
   --violet-solid: oklch(62.7% 0.265 303.9);
-  --pink: oklch(71.8% 0.202 349.761);
+  --pink: oklch(75% 0.202 349.761);
   --pink-solid: oklch(65.6% 0.241 354.308);
   --orange: oklch(75% 0.183 55.934);
   --orange-solid: oklch(70.5% 0.213 47.604);
@@ -185,7 +185,7 @@ body, #root {
   --logo-bottom: #f59300;
 
   /* ── older names, now aliases of the tokens above (kept so existing CSS keeps working) ── */
-  --overlay-base: #08080b;
+  --overlay-base: #292a25;
   --surface-base: var(--canvas);
   --surface-card: var(--card);
   --surface-card-hover: var(--card-hover);
@@ -295,6 +295,35 @@ body, #root {
 
 /* ---------------- BODY & TYPOGRAPHY (Apple Optical Sizing Hierarchy) ---------------- */
 
+/* Shared roles; Tailwind's existing 4px spacing scale remains the source for controls. */
+@theme {
+  --spacing-nav-height: 4rem;
+  --container-reading: 46rem;
+  --text-page-title: clamp(2rem, 1.4rem + 2vw, 3.5rem);
+  --text-page-title--line-height: 1.12;
+  --text-reading: 1.0625rem;
+  --text-reading--line-height: 1.75;
+}
+
+.skip-to-content {
+  position: fixed;
+  top: 0.5rem;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--brand);
+  border-radius: 0.5rem;
+  background: var(--elevated);
+  color: var(--fg);
+  transform: translateY(-160%);
+}
+.skip-to-content:focus { transform: translateY(0); }
+.app-main:focus { outline: none; }
+.app-main { padding-top: calc(var(--spacing-nav-height) + 1rem); }
+@media (min-width: 640px) {
+  .app-main { padding-top: calc(var(--spacing-nav-height) + 2rem); }
+}
+
 body {
   background-color: var(--surface-base);
   color: var(--lc-text);
@@ -372,7 +401,7 @@ kbd {
   background: linear-gradient(180deg, var(--brand-grad-hover-top) 0%, var(--brand-grad-hover-bottom) 100%);
   color: var(--on-grad);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-deep) 35%, transparent), 0 1px 2px color-mix(in srgb, var(--brand-deep) 25%, transparent);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+  transition: transform 0.2s var(--ease-out), filter 0.2s ease;
 }
 
 .amber-specular-button:hover {
@@ -412,7 +441,7 @@ a.btn:active,
 
 /* ── ENVIRONMENTAL ACCESSIBILITY TRIAD (Apple WWDC Standards) ── */
 
-/* 1. Reduced Motion: non-vestibular cross-fades without jarring skips */
+/* 1. Reduced Motion: retain colours, focus and final states without spatial motion. */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
@@ -420,6 +449,10 @@ a.btn:active,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  button:active:not(:disabled):not(.w-full),
+  button:active:not(:disabled), a.btn:active, [role="button"]:active { transform: none; }
+  .surface-card-link:hover { translate: none; }
+  .surface-card-link:active { scale: none; }
 }
 
 /* 2. Reduced Transparency: Solidify translucent layers for contrast and cognitive clarity */

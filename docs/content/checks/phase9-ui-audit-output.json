@@ -288,9 +288,25 @@
         "client/src/components/NavigationGroup.jsx": "3d541586eed92c803ac2df8f36f142ff154614219e59d902aa300b51f4eba095",
         "client/src/data/destinations.js": "4e0352970a7ef8840a5a112d13ccaef9e66eab47794233a8d06277bae6dc270a"
       }
+    },
+    "UX-05": {
+      "status": "implemented-locally",
+      "evidence": "phase90-foundation-output.json"
+    },
+    "UX-09": {
+      "status": "implemented-locally",
+      "evidence": "phase90-foundation-output.json"
+    },
+    "UX-10": {
+      "status": "implemented-locally",
+      "evidence": "phase90-foundation-output.json"
+    },
+    "UX-13": {
+      "status": "implemented-locally",
+      "evidence": "phase90-foundation-output.json"
     }
   },
-  "remainingBaselineFindings": 14,
+  "remainingBaselineFindings": 10,
   "phase9Plan": {
     "path": "direction/whole/MODULE_IMPLEMENTATION_PLANS.md#phase-9--eight-subphases-90-through-97",
     "subphases": [

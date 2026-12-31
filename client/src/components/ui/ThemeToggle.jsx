@@ -10,6 +10,13 @@ export default function ThemeToggle({ className = "" }) {
   const [theme, setTheme] = useState(currentTheme);
   const button = useRef(null);
 
+  // Desktop and mobile each mount a control; either one must update both labels.
+  useEffect(() => {
+    const sync = () => setTheme(currentTheme());
+    window.addEventListener('prepstack-theme-change', sync);
+    return () => window.removeEventListener('prepstack-theme-change', sync);
+  }, []);
+
   useEffect(() => {
     const query = window.matchMedia?.("(prefers-color-scheme: light)");
     if (!query) return undefined;
