@@ -1,3 +1,29 @@
+## DSA release improvements — 1 January 2027
+
+Implemented and verified locally. Publication is approved; deployment and actual learner/physical-phone validation remain pending. [Release evidence](docs/content/checks/dsa-thinking-release-output.json) records source hashes and limits. [Learner and phone checklist](docs/refinement-plans/dsa-thinking-ui/learner-and-phone-check.md) is ready; no participant observations are claimed.
+
+| Executed check | Result / scope |
+|---|---|
+| Client: `npx vitest run src/pages/dsaThinking/activities.test.jsx src/pages/dsaThinking/previewSession.test.js src/pages/dsaThinking/mixedSessions.test.js src/pages/dsaThinking/thinking.test.js src/data/destinations.test.js src/seo/pages.test.js` | 53 passed in six focused files. |
+| Server: `node --test --test-force-exit test/dsa-thinking-recommendations.test.js test/dsa-thinking.test.js` and the final recommendation-only rerun | 17 distinct checks passed across focused runs: 11 API checks and six recommendation checks. The final wording correction was verified by rerunning those six. |
+| `node docs/content/checks/dsa-thinking-activities-check.cjs` | 73 activities, 132 questions, 103 finite reference/contract checks; matching client/server data and original 55 definitions preserved. |
+| Client browser: `npx playwright test e2e/dsa-release.spec.js --reporter=line` with `BROWSER_REPL_SET=1` | Five distinct journeys passed across focused runs. The signed-in hint/refresh regression failed before the fix, then passed. Final hint/account and mixed-set journeys were rerun together: two passed. An inaccessible set-length label found during browser checks was fixed. |
+| Browser/font coverage | Chrome at 320, 768 and 1440px, light/dark, shared Geist, keyboard, reduced motion, 200% text scaling and an accessibility-tree sample. Installed Edge at 390px with touch emulation. Not true browser zoom, physical phones, Firefox/Safari or a WCAG certification. |
+| Client `npm run lint` / `npm run build` | Passed; 517 prerendered pages, 248 indexable, zero SEO warnings. Existing large-chunk warnings remain. |
+| `node docs/content/checks/governance-check.cjs` / `git diff --check` | Passed. Governance tracks 66 sections, 467 topics, 2198 claims and zero open corrections. |
+
+The original 55 activity objects remain unchanged. Additive coaching supplies 219 progressive hints and 88 targeted wrong-answer entries. Eighteen unfamiliar follow-ups bring own-approach coverage to 14 families. Mixed sets balance families and avoid duplicate IDs; recommendations use distinct saved attempts rather than treating retries as new evidence. These are checked reasoning activities, not a code judge, mastery measurement or demonstrated learning outcome.
+
+No production deployment, authenticated live smoke, database seed or embedding request was performed. [One pre-deployment public observation](docs/content/checks/dsa-release-live-output.json) saw frontend HTTP 200 and backend health HTTP 429; it does not verify the new revision. Render and Vercel connections are pending. After the owner pushes, deploy both existing services and check practice, save/resume, history and My Plan confirmation. Do not count local checks as that live check.
+
+Owner-only Git commands, not executed by the agent. These omit unrelated `.claude/settings.local.json`:
+
+```powershell
+git add client/src/pages/dsaThinking client/src/data/dsaThinkingActivities.json client/src/pages/legal/PrivacyPolicy.jsx client/e2e/dsa-release.spec.js server/src/modules/dsa-thinking server/src/shared/content/dsaThinkingActivities.json server/test/dsa-thinking.test.js server/test/dsa-thinking-recommendations.test.js
+git add BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md docs/plans/MY_PLAN_PLAN.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/refinement-plans/dsa-thinking-ui docs/content/checks/dsa-thinking-activities-check.cjs docs/content/checks/dsa-thinking-activities-output.json docs/content/checks/dsa-thinking-interactive-output.json docs/content/checks/dsa-thinking-release-output.json docs/content/checks/dsa-release-live-output.json
+git commit -m "Improve DSA hint history, mixed practice and next-step guidance"
+```
+
 ## CS Notes and DSA reader implementation — 31 December 2026
 
 ## DSA full-plan audit — 1 January 2027

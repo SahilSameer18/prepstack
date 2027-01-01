@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { reasoningActivities } from './activities';
 import { Link } from 'react-router-dom';
 import { practiceSets } from './practiceSets';
+import MixedPractice from './MixedPractice';
 
 export default function ThinkingPracticeSets() {
   const [mode, setMode] = useState('guided');
@@ -18,6 +19,7 @@ export default function ThinkingPracticeSets() {
       <h1 className="font-display text-3xl font-bold sm:text-4xl">Choose how you want to practise.</h1>
       <p className="mt-4 text-base leading-relaxed text-fg-3">Choose a short mixed set. Give your own reasoning first. Compare answers, check assumptions and accept other valid approaches.</p>
       <p className="mt-3 text-sm leading-relaxed text-muted">New structured activities give feedback on specific answers. The original mixed sets use self-review. Neither is a full coding test; there is no required timer or mastery score.</p>
+      <MixedPractice />
       <section className="dt-checked-catalog"><h2>Short reasoning activities</h2><p className="dt-intro">Follow a guided example, or choose a question that leaves the approach to you.</p>
         <div className="dt-practice-filters">{[['guided','With guidance'],['own','Choose my own approach'],['diagnostic','Find a starting point']].map(([value,label]) => <button type="button" key={value} aria-pressed={mode === value} onClick={() => { setMode(value); setExpanded(false); }}>{label}</button>)}<label><span className="sr-only">Find an activity</span><input type="search" placeholder="Find an activity" value={query} onChange={event => { setQuery(event.target.value); setExpanded(false); }} /></label></div>
         <div className="dt-activity-grid">{visible.map(activity => <section key={activity.id}><h3>{activity.title}</h3><p>{activity.prompt}</p><Link to={`/dsa/practice/${activity.id}`} className="dt-inline-action">Try this question →</Link></section>)}</div>

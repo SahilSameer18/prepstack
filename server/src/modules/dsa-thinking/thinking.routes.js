@@ -6,6 +6,7 @@ const controller = require("./thinking.controller");
 const {
   idSchema,
   startSchema,
+  patchSchema,
   updateSchema,
 } = require("./thinking.validators");
 
@@ -29,7 +30,7 @@ router.patch(
   "/attempts/:attemptId",
   planTickLimiter,
   validate(idSchema, "params"),
-  validate(updateSchema),
+  validate(patchSchema),
   controller.patch,
 );
 router.post(

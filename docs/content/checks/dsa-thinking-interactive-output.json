@@ -101,5 +101,11 @@
     "scope": "Publish the current DSA Thinking version",
     "deployment": "not executed or verified by this audit",
     "note": "Does not establish full-plan completion, independent review, learner efficacy or blanket acceptance of undisclosed gaps."
+  },
+  "latestReleaseImprovements": {
+    "date": "2027-01-01",
+    "status": "implemented-and-verified-locally; deployment-and-human-device-validation-pending",
+    "evidence": "docs/content/checks/dsa-thinking-release-output.json",
+    "note": "Historical counts below describe the earlier checkpoint. The later delivery fixes the reproduced hint-refresh gap and adds coaching, mixed practice, follow-ups and multi-attempt recommendations. Full-plan work remains partial."
   }
 }

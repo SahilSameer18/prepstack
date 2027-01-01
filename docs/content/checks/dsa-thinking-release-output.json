@@ -1,0 +1,125 @@
+{
+  "date": "2027-01-01",
+  "status": "local-implementation-verified; deployment-and-human-device-validation-pending",
+  "ownerCheckpoint": "8455c82",
+  "authorisation": "Owner requests necessary release fixes plus hints/feedback, balanced checked sessions, unfamiliar follow-ups, multi-attempt recommendations, expanded validation and publication. No agent Git write or live Knowledge call.",
+  "content": {
+    "activities": 73,
+    "questions": 132,
+    "guided": 45,
+    "independent": 13,
+    "transfer": 13,
+    "diagnostic": 2,
+    "optionalBridges": 10,
+    "newFollowups": 18,
+    "ownApproachFamilies": 14,
+    "coachingOverlays": 73,
+    "progressiveHints": 219,
+    "wrongAnswerCoachingEntries": 88,
+    "finiteReferenceChecks": 103,
+    "original55DefinitionDigest": "b7485c97c4c439c81d98643fd7e639e5e092d1b1f926e6f149edbe48f6ac0715",
+    "canonicalJsonSha256": "2b29ce5d6870ac98f2bfd8f52c0f4716eb3408ff1ae06688cb8497ee8d3d0aaa",
+    "published55ObjectsUnchanged": true,
+    "legacyGuides": 35,
+    "legacyVariations": 125,
+    "legacyManualTasks": 105,
+    "legacyMixedSets": 17,
+    "sources": "Existing guide-ledger bindings; no fresh full source or Java audit."
+  },
+  "hintRegression": {
+    "reproducedBeforeFix": true,
+    "observedFailure": "After a saved first-time attempt used a hint and refreshed before Save/Check, server completion reported independent instead of hinted.",
+    "fix": "Owner-scoped bounded sessionStorage exposure; saved attempts receive monotone help-only PATCH with no answers or completion. Search and hints share the update.",
+    "finalBrowser": "Original scenario passes; account B does not inherit account A help, and returning account A retains saved assistance.",
+    "unit": "Reload, account/guest isolation, monotone help, denied storage and conservative overflow tested."
+  },
+  "mixedPractice": {
+    "sizes": [
+      3,
+      5,
+      8
+    ],
+    "modes": [
+      "guided",
+      "own-approach"
+    ],
+    "balance": "Deterministic seeded selection balances authored families, prefers unseen activities within that balance, and has no duplicate IDs.",
+    "storage": "One bounded local set order/count recap per owner per tab; individual account checks use existing private API. No scratchpad, free text or account evidence from recap.",
+    "scope": "No automatic sheet solves, plan completion or readiness score. Latest200 history and in-tab exposure help repeat avoidance; familiarity is not proven."
+  },
+  "recommendations": {
+    "method": "Current-version first completion per activity, at most40 recent distinct records, per-question skill observations; repeated-gap offer requires two distinct misses.",
+    "historyBound": 1000,
+    "exposure": "All bounded account history preserves known prior exposure; guided/unknown/independent provenance stays distinct.",
+    "integration": "Existing shared catalog/evidence and My Plan preview/checksum/apply; no new scheduler or Today controls.",
+    "limits": "Thresholds and diagnostic equivalence are not learner-calibrated; no persistent weakness or mastery label."
+  },
+  "checks": {
+    "client": "53 passed in six focused files",
+    "server": "17 distinct scoped checks passed across runs; final copy-only recommendation wording rerun6passed, unchanged API11passed.",
+    "content": "103 finite independent/reference/contract checks plus mirror/schema/source bindings.",
+    "browser": "Five distinct local journeys passed across focused runs; original red fixed then passes; final hint/account and full mixed-set recap rerun2passed.",
+    "browserCoverage": [
+      "Chrome desktop/tablet/narrow320,768,1440 in light/dark with shared Geist",
+      "Keyboard hint/order/choice flow, reduced motion,200% text scaling and Chrome accessibility tree sample",
+      "Real disposable-replica-set hint/refresh/retry/account A-B-A boundaries",
+      "Guest mixed checks/skip/recap/reload without private Thinking API requests",
+      "Network save failure preserves answers and offers explicit local checks",
+      "Installed Edge390px touch emulation starts/skips mixed sessions"
+    ],
+    "physicalPhones": "not tested; emulation is not physical-device evidence",
+    "firefoxSafari": "not installed/run; no browser download or dependency added",
+    "lint": "full client lint passed",
+    "build": {
+      "status": "passed",
+      "prerenderPages": 517,
+      "indexable": 248,
+      "seoWarnings": 0,
+      "remainingWarning": "Existing >500kB chunk warnings; no measured global performance certification."
+    },
+    "governance": "passed66sections/467topics/2198claims/0opencorrections; tracking only",
+    "diff": "passed"
+  },
+  "humanValidation": {
+    "status": "awaiting actual participants/device feedback",
+    "newLearnerObservations": 0,
+    "physicalDeviceChecks": 0,
+    "delayedTransferResults": 0,
+    "note": "No AI review, automated browser flow or owner publication approval counted as a learner study."
+  },
+  "deployment": {
+    "authorised": true,
+    "performed": false,
+    "connections": {
+      "Vercel": "not connected",
+      "Render": "not connected"
+    },
+    "git": "Owner checkpoint is ahead of origin; remaining verified changes are uncommitted. CLAUDE.md:8 reserves staging/commit/push to owner.",
+    "observation": "docs/content/checks/dsa-release-live-output.json",
+    "liveAuthenticatedSmoke": "not run; final client/server revision not deployed/verified"
+  },
+  "sourceHashes": {
+    "client/src/pages/dsaThinking/previewSession.js": "476e54fa510d7b0ba4eb1c65c08ba6414a75657fef48e7d044fc605c9574f52d",
+    "client/src/pages/dsaThinking/ReasoningPractice.jsx": "c7570c6246e122c4e0c5353ead1ff45df6fde2bb52bd7496c2ed84f3f67f7a9a",
+    "client/src/pages/dsaThinking/ThinkingGuide.jsx": "8969104c7be6c22d87efe45a1ae12f673ef4249c3bdb630e7f8aca875c461173",
+    "client/src/pages/dsaThinking/ThinkingPractice.jsx": "d3b88a635b76ed85cec5a13a4f2b923e0552c0a7684e3c9f3f0a11a0a3c7bc81",
+    "client/src/pages/dsaThinking/ThinkingPracticeSets.jsx": "c0b6011b4647e46ab392fa624cdd319a97cfcc8e4b3b9c3d7e622457b64e1516",
+    "client/src/pages/dsaThinking/activities.js": "005d3d5928eebc6ef57ae7802fea397abcbe3cbfc6b92f827546f4c6ef82596f",
+    "client/src/pages/dsaThinking/mixedSessions.js": "7813f668e432ea72667cd52c46738568b20b2e7059fb23c846279ba26af2b4ea",
+    "client/src/pages/dsaThinking/MixedPractice.jsx": "78a95e383487b126c0a082229f7c2bfc8df66509c40e145afd382ebd75b273d5",
+    "client/src/pages/dsaThinking/PracticeNextStep.jsx": "8cfa66d0ecca517deb2e4870d6c8afee00c91d148742ff212bcbad25faa359db",
+    "client/src/pages/dsaThinking/thinking.css": "f71be8a289b7d9007185f9ab3d10dd1f36bb03aa71ad140a78589acc97a47dcd",
+    "client/src/pages/legal/PrivacyPolicy.jsx": "0b3f539e5225424eac0a15add377aca48b3807f9b7cbf76e1c8be3ae402d5cda",
+    "server/src/modules/dsa-thinking/thinking.service.js": "8c852911f63e6bc7943d8be46ce5ca85b066734c30ec380e7ecd88101d498ae9",
+    "server/src/modules/dsa-thinking/thinking.catalog.js": "836658bb72fc3b369c910b21cb2651c67a41fa26245c843876637c62c224f578",
+    "server/src/modules/dsa-thinking/thinking.validators.js": "2f2f94f58201abcd70135fdc4813f06e3f8da42fda51c531a96e7f3b29bf3d1a",
+    "server/src/modules/dsa-thinking/thinking.routes.js": "55b944294d5592e816bc62cf9a81766c78a1e6b8f8dd5b9c1a9587a3aec4b8c4",
+    "server/src/shared/content/dsaThinkingActivities.json": "2b29ce5d6870ac98f2bfd8f52c0f4716eb3408ff1ae06688cb8497ee8d3d0aaa",
+    "client/src/data/dsaThinkingActivities.json": "2b29ce5d6870ac98f2bfd8f52c0f4716eb3408ff1ae06688cb8497ee8d3d0aaa"
+  },
+  "limits": [
+    "No runtime code judge, free-text grading, new languages, standalone simulations or paid provider.",
+    "No live Atlas/seed/RAG/embedding operation; active assessment answers/private attempts remain outside public Knowledge.",
+    "Full plan remains partial: deeper interactive editors, due recall/Dashboard, offline/version-history features and learner calibration are not claimed complete."
+  ]
+}

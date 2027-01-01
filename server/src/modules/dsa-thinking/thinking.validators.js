@@ -9,6 +9,7 @@ const answer = z.union([
 const answers = z.record(z.string().regex(/^[a-zA-Z0-9_-]{1,100}$/), answer)
   .refine(value => Object.keys(value).length <= 30, 'At most 30 question responses are allowed.');
 const help = z.enum(['none', 'hinted', 'solution-seen']);
+const revision = z.number().int().min(0).max(100000);
 
 module.exports = {
   idSchema: z.object({ attemptId: id }).strict(),
@@ -19,5 +20,7 @@ module.exports = {
     mode: z.enum(['guided', 'independent', 'transfer', 'diagnostic']),
     priorExposure: z.enum(['first-time', 'seen-before', 'unknown']).default('unknown'),
   }).strict(),
-  updateSchema: z.object({ revision: z.number().int().min(0).max(100000), answers, help }).strict(),
+  patchSchema: z.object({ revision, answers: answers.optional(), help: help.optional() }).strict()
+    .refine(value => value.answers !== undefined || value.help !== undefined, 'Provide answers or a help update.'),
+  updateSchema: z.object({ revision, answers, help }).strict(),
 };

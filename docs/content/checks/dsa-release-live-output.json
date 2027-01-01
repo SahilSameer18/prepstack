@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2027-01-01T04:33:15.808Z",
+  "scope": "Read-only observations of URLs already recorded in project docs before deployment; no publication/revision or authenticated-live-flow claim.",
+  "checks": [
+    {
+      "url": "https://prepstack-ss.vercel.app/dsa/practice",
+      "httpStatus": 200,
+      "localBundleReferenced": false
+    },
+    {
+      "url": "https://prepstack-doaw.onrender.com/health",
+      "httpStatus": 429
+    }
+  ],
+  "deploymentStatus": "not-performed; authenticated service connections unavailable and final changes not pushed",
+  "limits": [
+    "Frontend HTTP200 is not proof of the final release; its asset reference did not match the local build.",
+    "Backend health returned429 during the single pre-deployment observation; no bypass/retry storm or authenticated production writes.",
+    "Vercel and Render directory entries are not connected; requesting connection does not grant access."
+  ]
+}

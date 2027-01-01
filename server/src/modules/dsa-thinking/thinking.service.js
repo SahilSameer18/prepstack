@@ -5,7 +5,7 @@ const { Evidence } = require('../learning/evidence.model');
 const { recordEvidence } = require('../learning/evidence.service');
 const { resolveActivity } = require('../learning/learningCatalog');
 const AppError = require('../../shared/http/AppError');
-const { activities, activityById, activityHash, checkAnswers, skillId } = require('./thinking.catalog');
+const { activities, activityById, activityHash, checkAnswers, skillId, COMPETENCIES, pathwayFor } = require('./thinking.catalog');
 
 const HELP = ['none', 'hinted', 'solution-seen'];
 const strongerHelp = (a, b) => HELP[Math.max(HELP.indexOf(a), HELP.indexOf(b))];
@@ -79,10 +79,17 @@ async function patchAttempt(userId, attemptId, input) {
   return ownerTransaction(userId, async session => {
     const attempt = await owned(userId, attemptId, session);
     if (attempt.status === 'completed') throw new AppError(409, 'This attempt is already checked. Start a new attempt to practise again.');
-    if (attempt.revision !== input.revision) throw new AppError(409, 'This attempt changed in another tab. Reload it before saving.');
-    checkAnswers(currentActivity(attempt), input.answers);
-    attempt.answers = input.answers;
-    attempt.help = strongerHelp(attempt.help, input.help);
+    const helpOnly = input.answers === undefined;
+    if (!helpOnly && attempt.revision !== input.revision) throw new AppError(409, 'This attempt changed in another tab. Reload it before saving.');
+    const help = strongerHelp(attempt.help, input.help || 'none');
+    // A delayed exposure update can only increase help; it cannot overwrite
+    // another tab's answers or check an attempt.
+    if (helpOnly && help === attempt.help) return publicAttempt(attempt);
+    if (!helpOnly) {
+      checkAnswers(currentActivity(attempt), input.answers);
+      attempt.answers = input.answers;
+    }
+    attempt.help = help;
     attempt.revision++;
     await attempt.save({ session });
     return publicAttempt(attempt);
@@ -157,27 +164,82 @@ async function progress(userId) {
     note: 'Showing the latest 200 saved attempts. These results are separate from DSA sheet solves and coding verification.' };
 }
 
-async function recommendations(userId) {
-  const history = await progress(userId);
-  const completed = history.attempts.filter(attempt => attempt.status === 'completed');
-  const seen = new Set(history.attempts.map(attempt => attempt.activityId));
-  const latest = completed[0];
-  const catalog = activities();
-  const latestActivity = latest && catalog.find(item => item.id === latest.activityId);
-  let activity;
-  let reason;
-  if (!latest || !latestActivity) {
-    activity = catalog.find(item => item.mode === 'diagnostic') || catalog[0];
-    reason = 'Try a short optional starting check, or choose any topic yourself.';
-  } else if (latest.result.correct < latest.result.total) {
-    activity = catalog.find(item => item.guideId === latestActivity.guideId && item.mode === 'guided') || latestActivity;
-    reason = 'Your latest checked responses missed at least one decision. A guided example can help you inspect that step.';
-  } else {
-    activity = catalog.find(item => item.guideId === latestActivity.guideId && item.mode !== 'guided' && !seen.has(item.id))
-      || catalog.find(item => !seen.has(item.id)) || catalog[0];
-    reason = 'Try a different activity next. A correct response to one example does not establish transfer or coding skill.';
+function recommendFromHistory(history, catalog = activities(), pathway = pathwayFor) {
+  const seen = new Set(history.map(attempt => attempt.activityId));
+  const byId = new Map(catalog.map(activity => [activity.id, activity]));
+  const distinct = new Map();
+  // Keep the first completion for each published activity, rather than letting
+  // repeated feedback-assisted answers manufacture independent observations.
+  const ordered = [...history].sort((a, b) => new Date(a.completedAt || a.createdAt) - new Date(b.completedAt || b.createdAt)
+    || String(a.attemptId).localeCompare(String(b.attemptId)));
+  for (const attempt of ordered) {
+    const activity = byId.get(attempt.activityId);
+    const key = `${attempt.activityId}@${attempt.contentVersion}`;
+    if (attempt.status !== 'completed' || distinct.has(key) || !activity
+      || activity.version !== attempt.contentVersion || activityHash(activity) !== attempt.activityHash
+      || !Array.isArray(attempt.result?.checks)) continue;
+    const checks = attempt.result.checks;
+    if (checks.length !== activity.questions.length || new Set(checks.map(check => check.questionId)).size !== checks.length
+      || activity.questions.some(question => !checks.some(check => check.questionId === question.id && typeof check.correct === 'boolean'))) continue;
+    const observations = new Map();
+    for (const question of activity.questions) {
+      const correct = checks.find(check => check.questionId === question.id).correct;
+      for (const competency of question.skills || activity.skills.slice(0, 1)) {
+        if (skillId(competency) && activity.skills.includes(competency)) observations.set(competency, correct && observations.get(competency) !== false);
+      }
+    }
+    distinct.set(key, { activity, attempt, observations, correct: checks.every(check => check.correct) });
   }
-  return { recommendations: activity ? [{ activityId: activity.id, title: activity.title, reason, url: `/dsa/practice/${activity.id}` }] : [],
+  const recent = [...distinct.values()].reverse().slice(0, 40);
+  const latest = recent[0];
+  const assessed = (activity, competency) => activity.questions.some(question => (question.skills || activity.skills.slice(0, 1)).includes(competency));
+  const choose = candidates => candidates.find(activity => !seen.has(activity.id)) || candidates[0];
+  const make = (activity, reason, kind, competency, count = 0) => activity ? [{ activityId: activity.id, title: activity.title,
+    url: `/dsa/practice/${activity.id}`, reason, kind, skillId: skillId(competency) || null,
+    evidence: { distinctActivities: count, assistance: latest?.attempt.result.assistance || 'unknown',
+      mode: latest?.attempt.mode || 'unknown', observedHelp: latest?.attempt.help || 'unknown',
+      priorExposure: latest?.attempt.priorExposure || 'unknown',
+      scope: 'Structured decisions only. Help outside this app and prior exposure are self-reported; this is not an ability or interview-readiness rating.' } }] : [];
+  if (!latest) return make(choose(catalog.filter(activity => activity.mode === 'diagnostic')) || choose(catalog),
+    'There is not enough current checked work to suggest a specific repair. Try an optional short starting check, or choose a topic yourself.', 'starting-check');
+
+  for (const competency of Object.keys(COMPETENCIES)) {
+    const observations = recent.filter(record => record.observations.has(competency)).slice(0, 3);
+    if (observations.length < 2 || observations[0].observations.get(competency) || observations[1].observations.get(competency)) continue;
+    const authored = (pathway(observations[0].activity).remediation?.[competency] || []).map(id => byId.get(id)).filter(Boolean);
+    const candidates = [...authored, ...catalog.filter(activity => activity.mode === 'guided' && assessed(activity, competency))];
+    return make(choose(candidates), `Two different recent activities missed a checked step. Practise this skill: ${COMPETENCIES[competency][1].toLowerCase()}. Use the guided example to inspect that step; this does not establish a lasting weakness.`, 'guided-repair', competency, 2);
+  }
+
+  const family = pathway(latest.activity).family || latest.activity.guideId;
+  const related = catalog.filter(activity => (pathway(activity).family || activity.guideId) === family);
+  if (!latest.correct) {
+    const competency = [...latest.observations].find(([, correct]) => !correct)?.[0];
+    const activity = choose(related.filter(item => item.mode === 'guided' && assessed(item, competency)))
+      || choose(catalog.filter(item => item.mode === 'guided' && assessed(item, competency)));
+    return make(activity, 'One activity missed a checked decision. Review that step or try another example; one result is not evidence of a recurring gap.', 'review-one-decision', competency, 1);
+  }
+
+  const followups = (pathway(latest.activity).followups || []).map(id => byId.get(id)).filter(Boolean);
+  const unseen = [...followups, ...related].find(activity => !seen.has(activity.id) && ['independent', 'transfer'].includes(activity.mode));
+  if (unseen) return make(unseen,
+    latest.attempt.result.assistance === 'independent'
+      ? 'Try an unseen related problem with changed conditions. One correct activity does not establish transfer or coding skill.'
+      : 'The checked example was correct with guidance or uncertain prior exposure. Try an unseen related problem using your own approach next.', 'own-approach', null, 1);
+  // A diagnostic is a small sample, not a gate or a broad skill rating. Do not
+  // chain diagnostic forms just because another form remains unseen.
+  const next = choose(related.filter(activity => activity.mode === 'guided' && !seen.has(activity.id)))
+    || choose(catalog.filter(activity => activity.mode === 'guided' && !seen.has(activity.id)));
+  return make(next, latest.activity.mode === 'diagnostic'
+    ? 'This short check sampled only a few decisions. Choose a learning example next; it does not establish broad readiness.'
+    : 'No unseen own-approach activity is available for this family yet. Explore another guided example or choose your next topic.', 'explore', null, 1);
+}
+
+async function recommendations(userId) {
+  // The account has a hard 1,000-attempt bound. Include older first completions
+  // and exposures so recent repeated attempts cannot erase their provenance.
+  const history = await Attempt.find({ user: userId }).sort({ createdAt: 1, _id: 1 }).limit(1000).lean();
+  return { recommendations: recommendFromHistory(history),
     scheduling: { available: true, requiresActivePlan: true, url: '/my-plan/study?tab=plan', note: 'Review the optional Thinking suggestion in My Plan, then preview and apply it there. The preview checks capacity. No saved plan changes automatically.' } };
 }
 
@@ -196,4 +258,4 @@ async function planOffers(userId, plan) {
   });
 }
 
-module.exports = { startAttempt, readAttempt, patchAttempt, completeAttempt, progress, recommendations, planOffers };
+module.exports = { startAttempt, readAttempt, patchAttempt, completeAttempt, progress, recommendations, planOffers, recommendFromHistory };

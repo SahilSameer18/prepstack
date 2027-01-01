@@ -171,3 +171,23 @@
 @media (prefers-reduced-motion: reduce) { .dt-module *, .dt-module *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 @media (max-width: 767px) { .dt-mobile-topics { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-bottom: 1.5rem; font-size: .85rem; } .dt-mobile-topics select { min-height: 44px; max-width: 100%; border: 1px solid var(--line); border-radius: .4rem; padding: .6rem; background: var(--card); color: var(--fg); } }
+
+.dt-mixed-launcher { margin-top: 2rem; padding: 1.5rem; border-block: 1px solid var(--line); }
+.dt-mixed-launcher h2 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+.dt-mixed-launcher > p { max-width: 72ch; margin-block: .8rem; line-height: 1.7; color: var(--fg-3); }
+.dt-mixed-launcher fieldset { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-block: 1rem; }
+.dt-mixed-launcher legend { font-size: .9rem; font-weight: 600; margin-bottom: .5rem; }
+.dt-mixed-launcher fieldset label { display: flex; min-height: 44px; align-items: center; gap: .6rem; }
+.dt-mixed-launcher input { accent-color: var(--brand); }
+.dt-mixed-size { display: inline-flex; align-items: center; gap: .8rem; margin-right: 1rem; margin-bottom: 1rem; font-size: .9rem; }
+.dt-mixed-size select { min-height: 44px; padding: .5rem; background: var(--card); border: 1px solid var(--line); border-radius: .4rem; color: var(--fg); }
+.dt-mixed-session { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--card); }
+.dt-mixed-session h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+.dt-mixed-session .dt-small-label { margin-bottom: .5rem; }
+.dt-mixed-session .dt-actions { margin-top: 0; }
+.dt-mixed-session > p { flex-basis: 100%; }
+.dt-mixed-recap { margin-block: 1.5rem; padding: 1rem; border-left: 2px solid var(--brand); background: var(--card); }
+.dt-mixed-recap h3 { font-weight: 700; font-size: 1.1rem; }
+.dt-mixed-recap p { margin-block: .8rem; line-height: 1.7; font-size: .85rem; }
+.dt-mixed-recap li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: .8rem 0; border-bottom: 1px solid var(--line); font-size: .85rem; }
+@media (max-width: 767px) { .dt-mixed-launcher { padding-inline: 0; } .dt-mixed-session { align-items: flex-start; } }

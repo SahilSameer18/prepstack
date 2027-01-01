@@ -4879,6 +4879,3799 @@
         }
       ],
       "diagnosticForm": "B"
+    },
+    {
+      "id": "reasoning-056",
+      "guideId": "linked-pointers",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T09"
+      ],
+      "title": "A chain that returns to an earlier node",
+      "prompt": "Start at A and follow each next link: A goes to B, B to C, and C back to B. Stop just before visiting a node for the second time.",
+      "constraints": [
+        "Node labels identify nodes, not positions.",
+        "There is no null link in this example."
+      ],
+      "hints": [
+        "Follow one link at a time, writing each node identity.",
+        "Before recording a node, check whether it is already in your list.",
+        "Count the first visits only. Then consider how many identities the remembered set holds."
+      ],
+      "scene": {
+        "kind": "list",
+        "directed": true,
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "B"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "distinct",
+          "kind": "number",
+          "prompt": "How many different nodes do you visit before stopping?",
+          "expected": 3,
+          "feedback": {
+            "correct": "The first visits are A, B, and C. The next visit would repeat B.",
+            "incorrect": "The first visits are A, B, and C. The next visit would repeat B."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "memory",
+          "kind": "select",
+          "prompt": "You remember every visited node in a set. For n different visited nodes, how much extra storage can that set need?",
+          "options": [
+            {
+              "id": "constant",
+              "label": "A fixed amount, independent of n"
+            },
+            {
+              "id": "linear",
+              "label": "Space for up to n node identities"
+            },
+            {
+              "id": "none",
+              "label": "No stored identities"
+            }
+          ],
+          "expected": "linear",
+          "feedback": {
+            "correct": "The set may hold one identity for every different visited node. This is O(n) extra storage.",
+            "incorrect": "The set may hold one identity for every different visited node. This is O(n) extra storage."
+          },
+          "skills": [
+            "T09"
+          ]
+        }
+      ],
+      "explanation": "A repeated node identity reveals a cycle. Repeated values alone would not prove that two visits reached the same node.",
+      "next": "Try a chain ending at null. Would the same stopping rule still work?",
+      "sources": [
+        {
+          "title": "Open Data Structures: singly linked lists",
+          "url": "https://opendatastructures.org/ods-java/3_1_SLList_Singly_Linked_Li.html"
+        },
+        {
+          "title": "USACO: recursive search",
+          "url": "https://usaco.guide/bronze/complete-rec"
+        }
+      ],
+      "transferOf": "reasoning-016"
+    },
+    {
+      "id": "reasoning-057",
+      "guideId": "stack-queue",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T08"
+      ],
+      "title": "Close the most recent open group",
+      "prompt": "Read these brackets from left to right: [ ( ) ]. A closing bracket must match the most recent opening bracket that has not yet been closed.",
+      "constraints": [
+        "Only () and [] are allowed.",
+        "Every opening bracket must eventually be closed."
+      ],
+      "hints": [
+        "Track only opening brackets that are still unmatched.",
+        "When ) arrives, it removes the most recent (.",
+        "Now compare the final ] with what remains; for the changed input, inspect the first closing bracket."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          "[",
+          "(",
+          ")",
+          "]"
+        ]
+      },
+      "questions": [
+        {
+          "id": "open",
+          "kind": "select",
+          "prompt": "Just before the final ], which opening bracket is still unmatched?",
+          "options": [
+            {
+              "id": "square",
+              "label": "["
+            },
+            {
+              "id": "round",
+              "label": "("
+            },
+            {
+              "id": "none",
+              "label": "None"
+            }
+          ],
+          "expected": "square",
+          "feedback": {
+            "correct": "The ) already closes (. The remaining unmatched opening bracket is [.",
+            "incorrect": "The ) already closes (. The remaining unmatched opening bracket is [."
+          },
+          "skills": [
+            "T08"
+          ]
+        },
+        {
+          "id": "change",
+          "kind": "select",
+          "prompt": "Change the input to [ ( ] ). Is the new input valid under the same rule?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes, each bracket type appears equally often"
+            },
+            {
+              "id": "no",
+              "label": "No, ] tries to close [ while ( is still open"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "Equal counts are not enough. The most recent unmatched opening bracket must be closed first.",
+            "incorrect": "Equal counts are not enough. The most recent unmatched opening bracket must be closed first."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Matching counts do not guarantee valid nesting. The order of opening and closing matters.",
+      "next": "Construct another input with equal counts but invalid nesting.",
+      "sources": [
+        {
+          "title": "Java 21: ArrayDeque",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html"
+        },
+        {
+          "title": "USACO Guide: monotonic stacks",
+          "url": "https://usaco.guide/gold/stacks"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ],
+      "transferOf": "reasoning-010"
+    },
+    {
+      "id": "reasoning-058",
+      "guideId": "tree-dfs",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T03"
+      ],
+      "title": "Measure the longest downward route",
+      "prompt": "A is the root. Its children are B and C. B has child D; D has child E. Count nodes, including the root and leaf, on the longest downward route.",
+      "constraints": [
+        "The diagram is a rooted tree.",
+        "A leaf has height 1 when height counts nodes."
+      ],
+      "hints": [
+        "Draw each route from A to a leaf.",
+        "Count nodes on each route rather than adding nodes from different routes.",
+        "A child height describes one smaller version of the same problem; include the current node once."
+      ],
+      "scene": {
+        "kind": "tree",
+        "directed": true,
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          },
+          {
+            "id": "D",
+            "label": "D"
+          },
+          {
+            "id": "E",
+            "label": "E"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "B",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "E"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "height",
+          "kind": "number",
+          "prompt": "What is the height of A?",
+          "expected": 4,
+          "feedback": {
+            "correct": "The longest route is A, B, D, E: four nodes.",
+            "incorrect": "The longest route is A, B, D, E: four nodes."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "parts",
+          "kind": "select",
+          "prompt": "Suppose you already know the heights below B and C. How do you combine them to get the height at A?",
+          "options": [
+            {
+              "id": "sum",
+              "label": "Add both child heights and 1"
+            },
+            {
+              "id": "maximum",
+              "label": "Take the greater child height and add 1"
+            },
+            {
+              "id": "minimum",
+              "label": "Take the smaller child height and add 1"
+            }
+          ],
+          "expected": "maximum",
+          "feedback": {
+            "correct": "A single downward route uses one child branch. Choose the longer branch and include A.",
+            "incorrect": "A single downward route uses one child branch. Choose the longer branch and include A."
+          },
+          "skills": [
+            "T03"
+          ]
+        }
+      ],
+      "explanation": "The height problem splits into child-height problems. Combining their maximum measures one route; adding them measures something else.",
+      "next": "How would the answer change if height counted edges?",
+      "sources": [
+        {
+          "title": "USACO: recursive search",
+          "url": "https://usaco.guide/bronze/complete-rec"
+        },
+        {
+          "title": "CP Algorithms: DFS",
+          "url": "https://cp-algorithms.com/graph/depth-first-search.html"
+        },
+        {
+          "title": "Princeton: binary search trees",
+          "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+        }
+      ],
+      "transferOf": "reasoning-019"
+    },
+    {
+      "id": "reasoning-059",
+      "guideId": "tree-bfs",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T08",
+        "T09"
+      ],
+      "title": "Reach a place using the fewest moves",
+      "prompt": "Start at A. Each undirected connection takes one move. Connections are A–B, A–C, B–D, C–D, and D–E.",
+      "constraints": [
+        "All connections have the same move cost.",
+        "A place may be reached through more than one route."
+      ],
+      "hints": [
+        "List the places reachable in one move, then two moves.",
+        "Keep a discovered set so two routes do not add the same place twice.",
+        "Count the places processed and connection entries inspected separately."
+      ],
+      "scene": {
+        "kind": "graph",
+        "directed": false,
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          },
+          {
+            "id": "D",
+            "label": "D"
+          },
+          {
+            "id": "E",
+            "label": "E"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "B",
+            "to": "D"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "E"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "moves",
+          "kind": "number",
+          "prompt": "What is the fewest number of moves from A to E?",
+          "expected": 3,
+          "feedback": {
+            "correct": "Both A–B–D–E and A–C–D–E use three moves; no shorter route reaches E.",
+            "incorrect": "Both A–B–D–E and A–C–D–E use three moves; no shorter route reaches E."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "repeat",
+          "kind": "select",
+          "prompt": "To avoid processing D repeatedly, when should it be marked as discovered?",
+          "options": [
+            {
+              "id": "enqueue",
+              "label": "When first added to the waiting queue"
+            },
+            {
+              "id": "later",
+              "label": "Only after every route into D has been processed"
+            },
+            {
+              "id": "never",
+              "label": "Never; every repeated arrival must start D again"
+            }
+          ],
+          "expected": "enqueue",
+          "feedback": {
+            "correct": "Marking a place when it first enters the queue prevents repeated queue entries for that place.",
+            "incorrect": "Marking a place when it first enters the queue prevents repeated queue entries for that place."
+          },
+          "skills": [
+            "T08"
+          ]
+        },
+        {
+          "id": "work",
+          "kind": "select",
+          "prompt": "With adjacency lists, each place processed once, and each stored connection entry inspected once, what is the total work?",
+          "options": [
+            {
+              "id": "linear",
+              "label": "O(V + E), for V places and E connections"
+            },
+            {
+              "id": "square",
+              "label": "Always O(V × V), even with very few connections"
+            },
+            {
+              "id": "constant",
+              "label": "O(1), regardless of the input size"
+            }
+          ],
+          "expected": "linear",
+          "feedback": {
+            "correct": "The work counts places plus connection entries. An undirected edge has two stored entries, a constant factor.",
+            "incorrect": "The work counts places plus connection entries. An undirected edge has two stored entries, a constant factor."
+          },
+          "skills": [
+            "T09"
+          ]
+        }
+      ],
+      "explanation": "Equal-cost moves allow a search in increasing move count. The discovered set also bounds repeated work.",
+      "next": "Would increasing move count still mean increasing total cost if connections had different costs?",
+      "sources": [
+        {
+          "title": "CP Algorithms: BFS",
+          "url": "https://cp-algorithms.com/graph/breadth-first-search.html"
+        },
+        {
+          "title": "Princeton: binary search trees",
+          "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+        }
+      ],
+      "transferOf": "reasoning-020"
+    },
+    {
+      "id": "reasoning-060",
+      "guideId": "topological-order",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T08",
+        "T12"
+      ],
+      "title": "A dependency loop",
+      "prompt": "A must finish before B, B before C, and C before A. No task is complete at the start.",
+      "constraints": [
+        "A task starts only after every prerequisite is complete.",
+        "Arrows point from prerequisite to dependent task."
+      ],
+      "hints": [
+        "Count the unmet requirements of each task.",
+        "A first task would need zero unmet requirements.",
+        "After removing C → A, recalculate the requirements instead of keeping the old conclusion."
+      ],
+      "scene": {
+        "kind": "graph",
+        "directed": true,
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "start",
+          "kind": "select",
+          "prompt": "Which task can start first?",
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "label": "B"
+            },
+            {
+              "id": "c",
+              "label": "C"
+            },
+            {
+              "id": "none",
+              "label": "None"
+            }
+          ],
+          "expected": "none",
+          "feedback": {
+            "correct": "Every task has an unfinished prerequisite, so no task can start.",
+            "incorrect": "Every task has an unfinished prerequisite, so no task can start."
+          },
+          "skills": [
+            "T08"
+          ]
+        },
+        {
+          "id": "remove",
+          "kind": "select",
+          "prompt": "Now remove only the C → A requirement. Can all three tasks finish?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes, in the order A, B, C"
+            },
+            {
+              "id": "no",
+              "label": "No, the original loop makes completion impossible forever"
+            }
+          ],
+          "expected": "yes",
+          "feedback": {
+            "correct": "Removing C → A breaks the loop. A is ready first, followed by B and then C.",
+            "incorrect": "Removing C → A breaks the loop. A is ready first, followed by B and then C."
+          },
+          "skills": [
+            "T12"
+          ]
+        }
+      ],
+      "explanation": "A dependency cycle blocks an ordering of all tasks. A changed requirement can change that conclusion.",
+      "next": "Add a separate task D with no requirements. Could D finish even while A, B, C remain blocked?",
+      "sources": [
+        {
+          "title": "CP Algorithms: topological order",
+          "url": "https://cp-algorithms.com/graph/topological-sort.html"
+        },
+        {
+          "title": "CP Algorithms: DFS",
+          "url": "https://cp-algorithms.com/graph/depth-first-search.html"
+        }
+      ],
+      "transferOf": "reasoning-025"
+    },
+    {
+      "id": "reasoning-061",
+      "guideId": "intervals-sweep",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T12"
+      ],
+      "title": "Does touching count as overlap?",
+      "prompt": "Two bookings run from time 1 to 3 and from time 3 to 5. First, treat bookings as [start, end): the start is included and the end is excluded.",
+      "constraints": [
+        "Both booking lengths are positive.",
+        "Use the stated endpoint rule, rather than assuming all intervals share one convention."
+      ],
+      "hints": [
+        "Check whether the first booking includes time 3.",
+        "Then check whether the second includes time 3.",
+        "Repeat those checks after changing the endpoint rule."
+      ],
+      "scene": {
+        "kind": "intervals",
+        "items": [
+          {
+            "id": "A",
+            "label": "A",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "start": 3,
+            "end": 5
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "half",
+          "kind": "select",
+          "prompt": "Do the half-open bookings occupy any instant together?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "The first booking excludes time 3 and the second begins at 3. No instant is occupied by both.",
+            "incorrect": "The first booking excludes time 3 and the second begins at 3. No instant is occupied by both."
+          },
+          "skills": [
+            "T01"
+          ]
+        },
+        {
+          "id": "closed",
+          "kind": "select",
+          "prompt": "Change both bookings to closed intervals [start, end]. Do they overlap now?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes, at time 3"
+            },
+            {
+              "id": "no",
+              "label": "No, touching never counts"
+            }
+          ],
+          "expected": "yes",
+          "feedback": {
+            "correct": "Closed intervals include both ends. Both now include time 3. The endpoint assumption changes the answer.",
+            "incorrect": "Closed intervals include both ends. Both now include time 3. The endpoint assumption changes the answer."
+          },
+          "skills": [
+            "T12"
+          ]
+        }
+      ],
+      "explanation": "The same numeric endpoints can require different overlap decisions. Endpoint rules are part of the problem contract.",
+      "next": "Write a touching example that follows the convention used by your own calendar app.",
+      "sources": [
+        {
+          "title": "USACO Guide: greedy choices and counterexamples",
+          "url": "https://usaco.guide/silver/greedy-sorting"
+        },
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ],
+      "transferOf": "reasoning-012"
+    },
+    {
+      "id": "reasoning-062",
+      "guideId": "greedy",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T12"
+      ],
+      "title": "Choose bookings by value",
+      "prompt": "Three jobs are available. A uses [0, 2) and pays 2; B uses [2, 4) and pays 2; C uses [0, 4) and pays 7. Choose non-overlapping jobs.",
+      "constraints": [
+        "The goal is maximum total payment.",
+        "Jobs are half-open, so a job may start exactly when another ends."
+      ],
+      "hints": [
+        "List compatible choices, including a single job.",
+        "Add payments rather than counting jobs.",
+        "Compare A plus B with C alone before reusing a rule for maximising job count."
+      ],
+      "scene": {
+        "kind": "intervals",
+        "items": [
+          {
+            "id": "A: pays 2",
+            "label": "A: pays 2",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "id": "B: pays 2",
+            "label": "B: pays 2",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "id": "C: pays 7",
+            "label": "C: pays 7",
+            "start": 0,
+            "end": 4
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "payment",
+          "kind": "number",
+          "prompt": "What is the greatest total payment?",
+          "expected": 7,
+          "feedback": {
+            "correct": "C alone pays 7. A and B together pay only 4.",
+            "incorrect": "C alone pays 7. A and B together pay only 4."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "rule",
+          "kind": "select",
+          "prompt": "Always picking the earliest-finishing available job can maximise the number of jobs here. Does that also maximise payment here?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes, the two goals always agree"
+            },
+            {
+              "id": "no",
+              "label": "No, two shorter jobs pay less than C"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "The objective changed from job count to payment. A choice rule justified for count is not automatically justified for value.",
+            "incorrect": "The objective changed from job count to payment. A choice rule justified for count is not automatically justified for value."
+          },
+          "skills": [
+            "T12"
+          ]
+        }
+      ],
+      "explanation": "A useful counterexample can show that a rule does not solve a changed objective. This example disproves the claim that earliest finish always maximises payment.",
+      "next": "What payment for C would make both choices equally valuable?",
+      "sources": [
+        {
+          "title": "USACO Guide: greedy choices and counterexamples",
+          "url": "https://usaco.guide/silver/greedy-sorting"
+        },
+        {
+          "title": "Walkccc: jump-layer reference",
+          "url": "https://walkccc.me/LeetCode/problems/45/"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ],
+      "transferOf": "reasoning-013"
+    },
+    {
+      "id": "reasoning-063",
+      "guideId": "backtracking",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T12"
+      ],
+      "title": "A large first choice may still work",
+      "prompt": "Choose a subset of the values [4, -1] whose sum is 3. Each position may be used at most once. A subset may leave out values.",
+      "constraints": [
+        "Negative values are allowed.",
+        "The goal is to find a subset, not necessarily neighbouring positions."
+      ],
+      "hints": [
+        "List all choices: neither value, either value alone, or both.",
+        "Check the total of the choice using both values.",
+        "A later value can lower the total when negative values are allowed."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          4,
+          -1
+        ]
+      },
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "prompt": "How many subsets have sum 3?",
+          "expected": 1,
+          "feedback": {
+            "correct": "The only matching subset uses both values: 4 + (-1) = 3.",
+            "incorrect": "The only matching subset uses both values: 4 + (-1) = 3."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "stop",
+          "kind": "select",
+          "prompt": "After choosing 4, is it safe to stop this branch only because 4 is greater than 3?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes, any later choice can only raise the total"
+            },
+            {
+              "id": "no",
+              "label": "No, the remaining negative value can lower the total"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "The remaining -1 lowers 4 to 3. The stop rule needs a nonnegative-values condition that this input does not satisfy.",
+            "incorrect": "The remaining -1 lowers 4 to 3. The stop rule needs a nonnegative-values condition that this input does not satisfy."
+          },
+          "skills": [
+            "T12"
+          ]
+        }
+      ],
+      "explanation": "Discarding a whole branch needs a reason that remains valid for every choice below it. A positive-only assumption cannot be silently reused.",
+      "next": "Try [4, 1] instead. Which totals can the branch starting with 4 reach?",
+      "sources": [
+        {
+          "title": "USACO: recursive search",
+          "url": "https://usaco.guide/bronze/complete-rec"
+        }
+      ],
+      "transferOf": "reasoning-018"
+    },
+    {
+      "id": "reasoning-064",
+      "guideId": "heaps",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T07"
+      ],
+      "title": "Keep only the two greatest readings",
+      "prompt": "Readings arrive in order: 4, 9, 2, 8. After each arrival, keep only the two greatest readings seen so far. Equal readings would count separately.",
+      "constraints": [
+        "Only two retained readings are needed.",
+        "This is about the final retained values, not sorting every reading for display."
+      ],
+      "hints": [
+        "Identify the greatest two values in the complete small input.",
+        "For the update question, compare the incoming value with the smaller retained value.",
+        "Replacing that smaller value keeps exactly the strongest two candidates."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          4,
+          9,
+          2,
+          8
+        ]
+      },
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "prompt": "What is the sum of the final two retained readings?",
+          "expected": 17,
+          "feedback": {
+            "correct": "The greatest two readings are 9 and 8, with total 17.",
+            "incorrect": "The greatest two readings are 9 and 8, with total 17."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "change",
+          "kind": "select",
+          "prompt": "Just before 8 arrives, the retained readings are 4 and 9. Which update avoids sorting all earlier readings again?",
+          "options": [
+            {
+              "id": "replace",
+              "label": "Replace the smaller retained reading, 4, with 8"
+            },
+            {
+              "id": "replacebig",
+              "label": "Replace 9 with 8"
+            },
+            {
+              "id": "keepall",
+              "label": "Keep every reading as a required final result"
+            }
+          ],
+          "expected": "replace",
+          "feedback": {
+            "correct": "Only 4 must be replaced. Comparing with the smallest retained reading avoids sorting the entire history for each arrival.",
+            "incorrect": "Only 4 must be replaced. Comparing with the smallest retained reading avoids sorting the entire history for each arrival."
+          },
+          "skills": [
+            "T07"
+          ]
+        }
+      ],
+      "explanation": "Keeping only relevant candidates can reduce repeated work and storage. A small min-heap is one way to maintain the smallest retained candidate as the input grows.",
+      "next": "Change the number retained from two to k. What information must remain available?",
+      "sources": [
+        {
+          "title": "Java 21: PriorityQueue",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+        }
+      ],
+      "transferOf": "reasoning-022"
+    },
+    {
+      "id": "reasoning-065",
+      "guideId": "dp-state",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T03"
+      ],
+      "title": "Count routes around a blocked square",
+      "prompt": "In a 3 by 3 grid, start at the top-left square and finish at the bottom-right square. Move only right or down. The centre square is blocked.",
+      "constraints": [
+        "A route cannot enter #.",
+        "Different sequences of moves count as different routes."
+      ],
+      "hints": [
+        "Sketch complete routes and remove those that enter the centre.",
+        "Every final move into a square comes from above or from its left.",
+        "Count those two separate groups; a blocked square contributes no routes."
+      ],
+      "scene": {
+        "kind": "grid",
+        "cells": [
+          [
+            "S",
+            ".",
+            "."
+          ],
+          [
+            ".",
+            "#",
+            "."
+          ],
+          [
+            ".",
+            ".",
+            "F"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "routes",
+          "kind": "number",
+          "prompt": "How many valid routes reach F?",
+          "expected": 2,
+          "feedback": {
+            "correct": "One route follows the top and right boundary; the other follows the left and bottom boundary.",
+            "incorrect": "One route follows the top and right boundary; the other follows the left and bottom boundary."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "parts",
+          "kind": "select",
+          "prompt": "For an unblocked square other than S, suppose route counts above it and left of it are known. How do you combine those smaller answers?",
+          "options": [
+            {
+              "id": "add",
+              "label": "Add the two counts; a missing or blocked predecessor contributes 0"
+            },
+            {
+              "id": "multiply",
+              "label": "Multiply the two counts"
+            },
+            {
+              "id": "one",
+              "label": "Always use 1, because the square is unblocked"
+            }
+          ],
+          "expected": "add",
+          "feedback": {
+            "correct": "The final move comes from above or from the left. Those two groups of routes are separate, so their counts add.",
+            "incorrect": "The final move comes from above or from the left. Those two groups of routes are separate, so their counts add."
+          },
+          "skills": [
+            "T03"
+          ]
+        }
+      ],
+      "explanation": "The smaller problem is the number of routes to one square. Combining smaller answers is valid only when their route groups are counted without overlap.",
+      "next": "Remove the centre block and count again.",
+      "sources": [
+        {
+          "title": "CP Algorithms: DP introduction",
+          "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+        },
+        {
+          "title": "CP Algorithms: knapsack",
+          "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html"
+        }
+      ],
+      "transferOf": "reasoning-030"
+    },
+    {
+      "id": "reasoning-066",
+      "guideId": "dp-variants",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T02",
+        "T12"
+      ],
+      "title": "May the same item be used again?",
+      "prompt": "One item type has weight 2 and value 3. The capacity is 4. First, you own just one copy of the item.",
+      "constraints": [
+        "Total selected weight must not exceed 4.",
+        "The first question allows one copy; the second explicitly allows unlimited copies."
+      ],
+      "hints": [
+        "Keep the number of available copies separate from the item weight.",
+        "With one copy, there is no second item to select.",
+        "With unlimited copies, check how many weight-2 items fit into capacity 4."
+      ],
+      "scene": {
+        "kind": "table",
+        "columns": [
+          "Weight",
+          "Value"
+        ],
+        "rows": [
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "once",
+          "kind": "number",
+          "prompt": "What is the best value with just one copy?",
+          "expected": 3,
+          "feedback": {
+            "correct": "Only one item exists in the first contract, so the best value is 3.",
+            "incorrect": "Only one item exists in the first contract, so the best value is 3."
+          },
+          "skills": [
+            "T01"
+          ]
+        },
+        {
+          "id": "reuse",
+          "kind": "number",
+          "prompt": "Now allow unlimited copies. What is the best value?",
+          "expected": 6,
+          "feedback": {
+            "correct": "Two copies weigh 4 and give value 6.",
+            "incorrect": "Two copies weigh 4 and give value 6."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "changed",
+          "kind": "select",
+          "prompt": "Why are the answers different?",
+          "options": [
+            {
+              "id": "capacity",
+              "label": "The capacity changed"
+            },
+            {
+              "id": "copies",
+              "label": "The rule about reusing an item changed"
+            },
+            {
+              "id": "value",
+              "label": "Each item now has a larger value"
+            }
+          ],
+          "expected": "copies",
+          "feedback": {
+            "correct": "The weight, value and capacity stayed the same. Only the number of allowed copies changed.",
+            "incorrect": "The weight, value and capacity stayed the same. Only the number of allowed copies changed."
+          },
+          "skills": [
+            "T12"
+          ]
+        }
+      ],
+      "explanation": "A recurrence or update order must match the reuse rule. A state value computed using one copy cannot silently stand for unlimited copies.",
+      "next": "What result would a capacity of 3 produce under both rules?",
+      "sources": [
+        {
+          "title": "CP Algorithms: DP introduction",
+          "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+        },
+        {
+          "title": "CP Algorithms: knapsack",
+          "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html"
+        },
+        {
+          "title": "CP Algorithms: increasing subsequence",
+          "url": "https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html"
+        },
+        {
+          "title": "USACO: tree DP",
+          "url": "https://usaco.guide/gold/dp-trees"
+        },
+        {
+          "title": "USACO: interval DP",
+          "url": "https://usaco.guide/gold/dp-ranges"
+        },
+        {
+          "title": "USACO: subset DP",
+          "url": "https://usaco.guide/gold/dp-bitmasks"
+        },
+        {
+          "title": "USACO: digit DP",
+          "url": "https://usaco.guide/gold/digit-dp"
+        }
+      ],
+      "transferOf": "reasoning-031"
+    },
+    {
+      "id": "reasoning-067",
+      "guideId": "binary-search",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T04",
+        "T08"
+      ],
+      "title": "Find the earliest qualifying position",
+      "prompt": "The sorted values are [1, 2, 2, 2, 6]. Return the first position whose value is at least 2. Positions start at 0.",
+      "constraints": [
+        "The list is sorted in nondecreasing order.",
+        "Return a position; repeated qualifying values may exist."
+      ],
+      "hints": [
+        "Find the first qualifying position by reading left to right.",
+        "A middle match may have an earlier match beside it.",
+        "Use the sorted promise to discard positions only when they cannot hold an earlier answer."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          1,
+          2,
+          2,
+          2,
+          6
+        ]
+      },
+      "questions": [
+        {
+          "id": "first",
+          "kind": "number",
+          "prompt": "What position should be returned?",
+          "expected": 1,
+          "feedback": {
+            "correct": "Position 1 is the first qualifying position; positions 2 and 3 are later matches.",
+            "incorrect": "Position 1 is the first qualifying position; positions 2 and 3 are later matches."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "baseline",
+          "kind": "select",
+          "prompt": "For a simple starting solution that also works without sorted input, which rule finds the first qualifying position?",
+          "options": [
+            {
+              "id": "scan",
+              "label": "Read positions from left to right and stop at the first value at least 2"
+            },
+            {
+              "id": "middle",
+              "label": "Always return a qualifying middle position immediately"
+            },
+            {
+              "id": "sort",
+              "label": "Sort and return the new position as if it were the original position"
+            }
+          ],
+          "expected": "scan",
+          "feedback": {
+            "correct": "A left-to-right scan directly respects the first-position contract and is a useful baseline before improving the search.",
+            "incorrect": "A left-to-right scan directly respects the first-position contract and is a useful baseline before improving the search."
+          },
+          "skills": [
+            "T04"
+          ]
+        },
+        {
+          "id": "keep",
+          "kind": "select",
+          "prompt": "When a middle value qualifies in the sorted input, which part may still contain an earlier qualifying position?",
+          "options": [
+            {
+              "id": "left",
+              "label": "Positions to its left"
+            },
+            {
+              "id": "right",
+              "label": "Only positions to its right"
+            },
+            {
+              "id": "none",
+              "label": "No earlier position can qualify"
+            }
+          ],
+          "expected": "left",
+          "feedback": {
+            "correct": "Finding a qualifying value does not prove it is the first. Earlier qualifying positions can remain on the left.",
+            "incorrect": "Finding a qualifying value does not prove it is the first. Earlier qualifying positions can remain on the left."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A clear baseline makes the output contract concrete. A faster boundary search must preserve that same first-position result.",
+      "next": "What should be returned if no value qualifies? State the rule before changing the code.",
+      "sources": [
+        {
+          "title": "Walkccc: row-major search reference (complexity corrected in this guide)",
+          "url": "https://walkccc.me/LeetCode/problems/74/"
+        },
+        {
+          "title": "CP Algorithms: binary search and predicates",
+          "url": "https://cp-algorithms.com/num_methods/binary_search.html"
+        },
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ],
+      "transferOf": "reasoning-009"
+    },
+    {
+      "id": "reasoning-068",
+      "guideId": "string-matching",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T09",
+        "T04"
+      ],
+      "title": "Find matches that share letters",
+      "prompt": "In the text aaaa, find every starting position of the pattern aa. Positions start at 0. Matches are allowed to share letters.",
+      "constraints": [
+        "The pattern must fit entirely within the text.",
+        "For the comparison-count question, compare both letters at every valid start."
+      ],
+      "hints": [
+        "A two-letter pattern can start at positions 0, 1, or 2 here.",
+        "Do not remove position 1 just because the match at 0 uses a shared letter.",
+        "For the stated direct procedure, count two comparisons for each valid start."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          "a",
+          "a",
+          "a",
+          "a"
+        ]
+      },
+      "questions": [
+        {
+          "id": "matches",
+          "kind": "number",
+          "prompt": "How many matching starting positions are there?",
+          "expected": 3,
+          "feedback": {
+            "correct": "The pattern starts at positions 0, 1, and 2. Sharing letters is allowed.",
+            "incorrect": "The pattern starts at positions 0, 1, and 2. Sharing letters is allowed."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "comparisons",
+          "kind": "number",
+          "prompt": "A direct solution compares both pattern letters at each valid start. How many letter comparisons does it make here?",
+          "expected": 6,
+          "feedback": {
+            "correct": "There are three valid starts and two comparisons at each start: 3 × 2 = 6.",
+            "incorrect": "There are three valid starts and two comparisons at each start: 3 × 2 = 6."
+          },
+          "skills": [
+            "T09"
+          ]
+        },
+        {
+          "id": "baseline",
+          "kind": "select",
+          "prompt": "Which direct rule checks all allowed matches?",
+          "options": [
+            {
+              "id": "each",
+              "label": "Try every start where the whole pattern fits"
+            },
+            {
+              "id": "skip",
+              "label": "After a match, skip ahead by the full pattern length"
+            },
+            {
+              "id": "first",
+              "label": "Stop after the first match"
+            }
+          ],
+          "expected": "each",
+          "feedback": {
+            "correct": "Trying every valid start keeps overlapping matches. Skipping or stopping would miss required answers.",
+            "incorrect": "Trying every valid start keeps overlapping matches. Skipping or stopping would miss required answers."
+          },
+          "skills": [
+            "T04"
+          ]
+        }
+      ],
+      "explanation": "A direct solution is useful both as a baseline and as a small reference for checking a more efficient matcher.",
+      "next": "How many valid starts exist when the pattern is longer than the text?",
+      "sources": [
+        {
+          "title": "CP Algorithms: prefix function",
+          "url": "https://cp-algorithms.com/string/prefix-function.html"
+        },
+        {
+          "title": "CP Algorithms: Z function",
+          "url": "https://cp-algorithms.com/string/z-function.html"
+        },
+        {
+          "title": "CP Algorithms: string hashing",
+          "url": "https://cp-algorithms.com/string/string-hashing.html"
+        }
+      ],
+      "transferOf": "reasoning-034"
+    },
+    {
+      "id": "reasoning-069",
+      "guideId": "math",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T12"
+      ],
+      "title": "A common block size after a sign change",
+      "prompt": "Two lengths are 12 and 18. Find the greatest positive whole-number block size that divides both lengths exactly. Then consider the signed inputs -12 and 18, defining the answer using their absolute values.",
+      "constraints": [
+        "The requested common divisor is nonnegative.",
+        "Neither pair is the special case where both inputs are zero."
+      ],
+      "hints": [
+        "List positive divisors of 12.",
+        "Keep only those that also divide 18 exactly.",
+        "For the changed input, apply the stated absolute-value rule before comparing divisors."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          12,
+          18
+        ]
+      },
+      "questions": [
+        {
+          "id": "size",
+          "kind": "number",
+          "prompt": "What is the greatest common block size for 12 and 18?",
+          "expected": 6,
+          "feedback": {
+            "correct": "6 divides both 12 and 18. No larger positive divisor of 12 divides 18.",
+            "incorrect": "6 divides both 12 and 18. No larger positive divisor of 12 divides 18."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "signed",
+          "kind": "select",
+          "prompt": "Under the stated absolute-value rule, what changes for inputs -12 and 18?",
+          "options": [
+            {
+              "id": "same",
+              "label": "The answer stays 6"
+            },
+            {
+              "id": "negative",
+              "label": "The answer must be -6"
+            },
+            {
+              "id": "none",
+              "label": "No common positive divisor can exist"
+            }
+          ],
+          "expected": "same",
+          "feedback": {
+            "correct": "The rule uses absolute values, so the lengths tested remain 12 and 18. A sign change does not make the requested divisor negative.",
+            "incorrect": "The rule uses absolute values, so the lengths tested remain 12 and 18. A sign change does not make the requested divisor negative."
+          },
+          "skills": [
+            "T12"
+          ]
+        }
+      ],
+      "explanation": "A mathematical routine needs a clear contract for zero and signed inputs. The contract here deliberately defines the result using magnitudes.",
+      "next": "State a separate rule for the inputs 0 and 18 before solving them.",
+      "sources": [
+        {
+          "title": "CP Algorithms: Euclidean algorithm",
+          "url": "https://cp-algorithms.com/algebra/euclid-algorithm.html"
+        },
+        {
+          "title": "CP Algorithms: binomial coefficients",
+          "url": "https://cp-algorithms.com/combinatorics/binomial-coefficients.html"
+        },
+        {
+          "title": "CP Algorithms: oriented area",
+          "url": "https://cp-algorithms.com/geometry/oriented-triangle-area.html"
+        },
+        {
+          "title": "Java 21: shift operators",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.19"
+        }
+      ],
+      "transferOf": "reasoning-033"
+    },
+    {
+      "id": "reasoning-070",
+      "guideId": "range-structures",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T09",
+        "T08"
+      ],
+      "title": "Update a value before reading a total",
+      "prompt": "The values are [3, 1, 2, 4]. Add 5 to the value at position 2. Then return the total of positions 2 through 3, including both ends.",
+      "constraints": [
+        "Positions start at 0.",
+        "Apply the update before answering the total."
+      ],
+      "hints": [
+        "Change one stored value before doing the query.",
+        "List the two positions included in the requested range.",
+        "A previously stored total is stale if it includes the changed value."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          3,
+          1,
+          2,
+          4
+        ]
+      },
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "prompt": "What is the total after the update?",
+          "expected": 11,
+          "feedback": {
+            "correct": "Position 2 changes from 2 to 7. The requested total is 7 + 4 = 11.",
+            "incorrect": "Position 2 changes from 2 to 7. The requested total is 7 + 4 = 11."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "reads",
+          "kind": "number",
+          "prompt": "A direct range-summing solution reads each requested value once after the update. How many values does it read?",
+          "expected": 2,
+          "feedback": {
+            "correct": "Only positions 2 and 3 are included, so it reads two values.",
+            "incorrect": "Only positions 2 and 3 are included, so it reads two values."
+          },
+          "skills": [
+            "T09"
+          ]
+        },
+        {
+          "id": "cached",
+          "kind": "select",
+          "prompt": "A saved prefix-total array was built before the update. Can its old entries always answer the new total unchanged?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes, updating one value never affects prefix totals"
+            },
+            {
+              "id": "no",
+              "label": "No, totals containing the changed position must reflect the update"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "Any prefix that includes position 2 changes. Old totals must be updated or replaced by a method that accounts for the change.",
+            "incorrect": "Any prefix that includes position 2 changes. Old totals must be updated or replaced by a method that accounts for the change."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A range-query method must fit both the read operations and the update operations. Correct answers before a change do not guarantee correct cached answers afterwards.",
+      "next": "Which prefixes exclude position 2 and therefore remain unchanged?",
+      "sources": [
+        {
+          "title": "CP Algorithms: Fenwick tree",
+          "url": "https://cp-algorithms.com/data_structures/fenwick.html"
+        },
+        {
+          "title": "CP Algorithms: segment tree",
+          "url": "https://cp-algorithms.com/data_structures/segment_tree.html"
+        }
+      ],
+      "transferOf": "reasoning-035"
+    },
+    {
+      "id": "reasoning-071",
+      "guideId": "recursion",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T03"
+      ],
+      "title": "Follow a small call and its return",
+      "prompt": "A function f returns 1 for input 0. For a positive input n, it returns 2 × f(n - 1). Work out f(3).",
+      "constraints": [
+        "Each call waits for its smaller call to return.",
+        "The base result is f(0) = 1."
+      ],
+      "hints": [
+        "Follow the inputs down until input 0.",
+        "Return 1 at input 0, then double when each waiting call resumes.",
+        "Write return values from the smallest input back to the original call."
+      ],
+      "scene": {
+        "kind": "table",
+        "columns": [
+          "Input n"
+        ],
+        "rows": [
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "result",
+          "kind": "number",
+          "prompt": "What is f(3)?",
+          "expected": 8,
+          "feedback": {
+            "correct": "The returns are f(0)=1, f(1)=2, f(2)=4, f(3)=8.",
+            "incorrect": "The returns are f(0)=1, f(1)=2, f(2)=4, f(3)=8."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "returns",
+          "kind": "order",
+          "prompt": "Put the return values in the order the calls finish.",
+          "options": [
+            {
+              "id": "one",
+              "label": "1"
+            },
+            {
+              "id": "two",
+              "label": "2"
+            },
+            {
+              "id": "four",
+              "label": "4"
+            },
+            {
+              "id": "eight",
+              "label": "8"
+            }
+          ],
+          "expected": [
+            "one",
+            "two",
+            "four",
+            "eight"
+          ],
+          "feedback": {
+            "correct": "The smallest call finishes first. Each waiting caller then doubles the returned value.",
+            "incorrect": "The smallest call finishes first. Each waiting caller then doubles the returned value."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "smaller",
+          "kind": "select",
+          "prompt": "Which smaller answer does the call f(3) need directly?",
+          "options": [
+            {
+              "id": "two",
+              "label": "f(2)"
+            },
+            {
+              "id": "zero",
+              "label": "Only f(0), with no other waiting calls"
+            },
+            {
+              "id": "three",
+              "label": "f(3) again, with no smaller input"
+            }
+          ],
+          "expected": "two",
+          "feedback": {
+            "correct": "The rule for f(3) directly needs f(2). Reducing the input moves the calls towards the base case.",
+            "incorrect": "The rule for f(3) directly needs f(2). Reducing the input moves the calls towards the base case."
+          },
+          "skills": [
+            "T03"
+          ]
+        }
+      ],
+      "explanation": "Calls move towards the base case; returned answers move back through the waiting callers. Those two orders differ.",
+      "next": "Change the multiplier to 3 and trace the same call inputs.",
+      "sources": [
+        {
+          "title": "USACO: recursive search",
+          "url": "https://usaco.guide/bronze/complete-rec"
+        },
+        {
+          "title": "CP Algorithms: DP introduction",
+          "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+        }
+      ],
+      "transferOf": "reasoning-017"
+    },
+    {
+      "id": "reasoning-072",
+      "guideId": "stack-queue",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T08",
+        "T12"
+      ],
+      "title": "An urgent job arrives last",
+      "prompt": "A waiting line contains A, then B. Remove the first job A, then add C at the back. C is urgent, but the line still follows first-in, first-out order.",
+      "constraints": [
+        "Urgency does not change the current line rule.",
+        "The front job is always removed first."
+      ],
+      "hints": [
+        "Cross out A after it leaves.",
+        "Add C after B rather than at the front.",
+        "Separate the stated arrival-order rule from the changed urgency rule."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "questions": [
+        {
+          "id": "next",
+          "kind": "select",
+          "prompt": "Which job leaves the line next?",
+          "options": [
+            {
+              "id": "b",
+              "label": "B"
+            },
+            {
+              "id": "c",
+              "label": "C"
+            },
+            {
+              "id": "a",
+              "label": "A again"
+            }
+          ],
+          "expected": "b",
+          "feedback": {
+            "correct": "A has already left. B was waiting before C, so B leaves next.",
+            "incorrect": "A has already left. B was waiting before C, so B leaves next."
+          },
+          "skills": [
+            "T08"
+          ]
+        },
+        {
+          "id": "policy",
+          "kind": "select",
+          "prompt": "Now change the requirement: the most urgent waiting job must leave first. Is first-in, first-out order alone enough?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes, arrival order always gives urgency order"
+            },
+            {
+              "id": "no",
+              "label": "No, urgency needs a different selection rule"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "The selection requirement changed. Arrival time alone does not tell which job is most urgent.",
+            "incorrect": "The selection requirement changed. Arrival time alone does not tell which job is most urgent."
+          },
+          "skills": [
+            "T12"
+          ]
+        }
+      ],
+      "explanation": "A container is useful only when its removal rule matches the problem. A queue preserves arrival order; urgency is a separate ordering requirement.",
+      "next": "What information would you need to break a tie between equally urgent jobs?",
+      "sources": [
+        {
+          "title": "Java 21: ArrayDeque",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html"
+        },
+        {
+          "title": "USACO Guide: monotonic stacks",
+          "url": "https://usaco.guide/gold/stacks"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ],
+      "transferOf": "reasoning-010"
+    },
+    {
+      "id": "reasoning-073",
+      "guideId": "shortest-paths",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T12"
+      ],
+      "title": "A later route can cost less",
+      "prompt": "Directed edges have these costs: A → B costs 2, A → C costs 5, and C → B costs -4. Start at A and finish at B.",
+      "constraints": [
+        "Total route cost is the sum of edge costs.",
+        "This graph has no directed cycle. Negative edge costs are allowed."
+      ],
+      "hints": [
+        "There are only two routes from A to B in this graph.",
+        "Include the negative cost when adding the route through C.",
+        "Compare that result with declaring the direct cost final too early."
+      ],
+      "scene": {
+        "kind": "graph",
+        "directed": true,
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "2"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "5"
+          },
+          {
+            "from": "C",
+            "to": "B",
+            "label": "-4"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "cost",
+          "kind": "number",
+          "prompt": "What is the least route cost from A to B?",
+          "expected": 1,
+          "feedback": {
+            "correct": "The direct route costs 2. A → C → B costs 5 + (-4) = 1.",
+            "incorrect": "The direct route costs 2. A → C → B costs 5 + (-4) = 1."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "final",
+          "kind": "select",
+          "prompt": "A procedure picks the smallest current cost, 2 for B, and declares B final before considering C. Is that declaration safe here?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes, the first cost found for a node is always final"
+            },
+            {
+              "id": "no",
+              "label": "No, a later route through C lowers the cost"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "The negative edge from C to B can improve a cost that looked final. The nonnegative-edge assumption is absent.",
+            "incorrect": "The negative edge from C to B can improve a cost that looked final. The nonnegative-edge assumption is absent."
+          },
+          "skills": [
+            "T12"
+          ]
+        }
+      ],
+      "explanation": "Finalising a shortest-path cost requires the assumptions of the chosen method. This acyclic example gives a concrete counterexample to ignoring a negative edge.",
+      "next": "Change the edge C → B to cost 4. Does the same counterexample still work?",
+      "sources": [
+        {
+          "title": "CP Algorithms: BFS",
+          "url": "https://cp-algorithms.com/graph/breadth-first-search.html"
+        },
+        {
+          "title": "CP Algorithms: sparse Dijkstra",
+          "url": "https://cp-algorithms.com/graph/dijkstra_sparse.html"
+        },
+        {
+          "title": "CP Algorithms: 0–1 BFS",
+          "url": "https://cp-algorithms.com/graph/01_bfs.html"
+        },
+        {
+          "title": "CP Algorithms: Bellman–Ford",
+          "url": "https://cp-algorithms.com/graph/bellman_ford.html"
+        },
+        {
+          "title": "CP Algorithms: Floyd–Warshall",
+          "url": "https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html"
+        },
+        {
+          "title": "Java 21: PriorityQueue",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+        }
+      ],
+      "transferOf": "reasoning-026"
     }
-  ]
+  ],
+  "coaching": {
+    "reasoning-001@1": {
+      "hints": [
+        "The answer must be a position, not the value 7.",
+        "Read from position 0 towards the right.",
+        "Stop at the first match; another match later does not move the first one."
+      ],
+      "feedback": {
+        "position": {
+          "incorrect": "Position 0 is the first match. A later 7 does not change that.",
+          "byAnswer": {
+            "7": "7 is the stored value. The requested answer is its first position, which is 0.",
+            "2": "There are two matches, but the question asks for the first matching position."
+          }
+        }
+      }
+    },
+    "reasoning-002@1": {
+      "hints": [
+        "Ask what value would complete the total with the current value.",
+        "Subtract the current value from 8.",
+        "Look for that needed value among earlier positions before recording the current position."
+      ],
+      "feedback": {
+        "needed": {
+          "incorrect": "8 - 4 = 4. The next 4 is at a different position."
+        },
+        "timing": {
+          "incorrect": "Checking first prevents a position from pairing with itself.",
+          "byAnswer": {
+            "before": "Recording the current position first could let it act as its own partner. Check earlier positions before inserting this one."
+          }
+        }
+      }
+    },
+    "reasoning-003@1": {
+      "hints": [
+        "The requested range includes both end positions.",
+        "A prefix total includes everything before its boundary.",
+        "Remove the total before position 1 from the total through position 3."
+      ],
+      "feedback": {
+        "total": {
+          "incorrect": "P[4] - P[1] = 10 - 3 = 7."
+        },
+        "formula": {
+          "incorrect": "P[4] includes the right endpoint. P[1] removes only earlier values.",
+          "byAnswer": {
+            "a": "P[3] stops before position 3, so this leaves out the final requested value.",
+            "c": "P[4] - P[0] includes position 0, which is outside the requested range."
+          }
+        }
+      }
+    },
+    "reasoning-004@1": {
+      "hints": [
+        "First add the two values at the ends.",
+        "The values are sorted. Moving the left end right cannot reduce this sum.",
+        "When the sum is too large, discard the right end instead."
+      ],
+      "feedback": {
+        "sum": {
+          "incorrect": "Add the endpoint values, 1 and 12. Their total is 13; the position labels are not added."
+        },
+        "move": {
+          "incorrect": "Even the smallest remaining partner makes 12 too large. No remaining partner can make it work.",
+          "byAnswer": {
+            "left": "Moving left rightwards cannot reduce the sum in this sorted input. A smaller right value is needed.",
+            "both": "Moving both can skip a valid pair. One justified move is enough when the current sum is too large."
+          }
+        }
+      }
+    },
+    "reasoning-005@1": {
+      "hints": [
+        "Keep only values that are not zero.",
+        "Read the surviving values in their original order.",
+        "Count those survivors; moving them does not create new values."
+      ],
+      "feedback": {
+        "length": {
+          "incorrect": "Removing zero leaves 4 and 2, in that order. Count the two surviving values."
+        },
+        "order": {
+          "incorrect": "Reading left to right and writing only kept values preserves their order."
+        }
+      }
+    },
+    "reasoning-006@1": {
+      "hints": [
+        "Write down the first three values and their total.",
+        "When moving right once, only the leaving value and entering value change.",
+        "Subtract the leaving value, add the entering value, and compare each valid total with the best so far."
+      ],
+      "feedback": {
+        "next": {
+          "incorrect": "Reuse 7: subtract 2 and add 7, giving 12."
+        },
+        "best": {
+          "incorrect": "The totals are 7, 12, 11 and 15.",
+          "byAnswer": {
+            "12": "12 is a valid middle-window total, but the final window totals 15. Compare every valid window.",
+            "18": "The window must contain exactly three values, so adding a larger part is not allowed."
+          }
+        }
+      }
+    },
+    "reasoning-007@1": {
+      "hints": [
+        "A valid range must reach a total of at least 5.",
+        "Compare ranges of length 1, then length 2.",
+        "Once a range is valid, removing its left value tests whether a shorter valid range exists."
+      ],
+      "feedback": {
+        "length": {
+          "incorrect": "The last two values total 5. No single value reaches 5."
+        },
+        "shrink": {
+          "incorrect": "The goal is shortest length. Each smaller range still needs a validity check.",
+          "byAnswer": {
+            "always": "A shorter range may stop meeting the target. Shrinking tests that possibility; it does not assume success."
+          }
+        }
+      }
+    },
+    "reasoning-008@1": {
+      "hints": [
+        "Repeated values still occupy separate positions in the sorted order.",
+        "Sort the small example without removing duplicates.",
+        "Count from the first value: the third value has two values before it."
+      ],
+      "feedback": {
+        "rank": {
+          "incorrect": "The order is [2, 2, 5, 8]."
+        },
+        "original": {
+          "incorrect": "Sorting changes positions. Keep original positions when the output requires them.",
+          "byAnswer": {
+            "values": "Sorted values alone lose the connection to their original positions. Keep a position alongside each value."
+          }
+        }
+      }
+    },
+    "reasoning-009@1": {
+      "hints": [
+        "There is more than one occurrence of 4.",
+        "The first boundary asks where values stop being below 4.",
+        "The last boundary asks where values stop being at most 4; do not return an arbitrary matching position."
+      ],
+      "feedback": {
+        "first": {
+          "incorrect": "Position 1 is the first qualifying value.",
+          "byAnswer": {
+            "2": "Position 2 matches, but position 1 is an earlier match. The question asks for the first boundary.",
+            "3": "Position 3 is the last match. The first match is at position 1."
+          }
+        },
+        "last": {
+          "incorrect": "Position 3 is the final 4."
+        }
+      }
+    },
+    "reasoning-010@1": {
+      "hints": [
+        "A closing bracket must match the most recent unmatched opening bracket.",
+        "Compare ) with the opening bracket currently on top, not an earlier opening bracket.",
+        "For a queue, adding at the back does not change the item already at the front."
+      ],
+      "feedback": {
+        "valid": {
+          "incorrect": "The top is [. It needs ], not ).",
+          "byAnswer": {
+            "yes": "The current top is [. It cannot be closed by ). The earlier ( cannot be reached through an unmatched [."
+          }
+        },
+        "waiting": {
+          "incorrect": "A queue removes the oldest waiting item.",
+          "byAnswer": {
+            "b": "B arrived after A. Adding C does not remove A from the front.",
+            "c": "C joins at the back, so it cannot leave before A."
+          }
+        }
+      }
+    },
+    "reasoning-011@1": {
+      "hints": [
+        "Find the first later temperature that is strictly warmer than 35.",
+        "A cooler temperature on the way is not an answer.",
+        "Subtract the starting position from the first warmer position; count positions travelled, not temperatures."
+      ],
+      "feedback": {
+        "wait": {
+          "incorrect": "35 waits until 40 at position 3: two days."
+        },
+        "remove": {
+          "incorrect": "Its first warmer day has arrived, so its wait is known.",
+          "byAnswer": {
+            "no": "The incoming 40 answers the waiting 33: it is later and strictly warmer. That waiting position can be removed."
+          }
+        }
+      }
+    },
+    "reasoning-012@1": {
+      "hints": [
+        "The endpoints are included: these are closed intervals.",
+        "Two intervals sharing an included endpoint belong to one connected covered range.",
+        "Merge the touching pair before counting the remaining separate ranges."
+      ],
+      "feedback": {
+        "count": {
+          "incorrect": "The first two form [1,5]; [7,8] stays separate."
+        },
+        "boundary": {
+          "incorrect": "The endpoint contract makes touching count as overlap.",
+          "byAnswer": {
+            "all": "Only touching or overlapping closed intervals merge. The separate interval [7,8] does not join the first pair."
+          }
+        }
+      }
+    },
+    "reasoning-013@1": {
+      "hints": [
+        "An activity ending at a time allows another activity to start at that time.",
+        "Try the activity that finishes first and see what still fits after it.",
+        "Compare that pair with taking the longer overlapping activity alone."
+      ],
+      "feedback": {
+        "count": {
+          "incorrect": "Choose [1,2) then [2,4)."
+        },
+        "first": {
+          "incorrect": "It finishes at 2, leaving room for the next activity.",
+          "byAnswer": {
+            "a": "[0,3) finishes later than [1,2), leaving less room for another compatible activity.",
+            "c": "[2,4) finishes last. Choosing [1,2) first still allows [2,4) afterwards."
+          }
+        }
+      }
+    },
+    "reasoning-014@1": {
+      "hints": [
+        "You must choose at least one value.",
+        "Zero is not a candidate unless an actual nonempty part totals zero.",
+        "For this all-negative input, compare the single values as well as longer parts."
+      ],
+      "feedback": {
+        "best": {
+          "incorrect": "The one-value segment [-1] is best.",
+          "byAnswer": {
+            "0": "Choosing no values would total zero, but this question requires a nonempty part.",
+            "-8": "That adds all values. A single value is also a valid nonempty part."
+          }
+        },
+        "zero": {
+          "incorrect": "That would admit an empty or nonexistent answer.",
+          "byAnswer": {
+            "yes": "An initial best value of zero would incorrectly beat every negative candidate, even though choosing nothing is forbidden."
+          }
+        }
+      }
+    },
+    "reasoning-015@1": {
+      "hints": [
+        "Visit the outer boundary clockwise, starting at the top left.",
+        "Read the top row, then the right edge, without visiting a corner twice.",
+        "Continue along the bottom towards the left; there are only two rows here."
+      ],
+      "feedback": {
+        "order": {
+          "incorrect": "Move across the top, down the right edge, then left across the bottom."
+        }
+      }
+    },
+    "reasoning-016@1": {
+      "hints": [
+        "Reversing a link replaces its old next pointer.",
+        "Before changing a link, keep a way to reach the remaining unprocessed nodes.",
+        "The old tail becomes the new head after all links have been reversed."
+      ],
+      "feedback": {
+        "head": {
+          "incorrect": "The result is 3 → 2 → 1."
+        },
+        "save": {
+          "incorrect": "The old next link may be the only route to the unread part.",
+          "byAnswer": {
+            "value": "Saving only value 2 does not preserve a reference to node 3. Save the old next link before changing it."
+          }
+        }
+      }
+    },
+    "reasoning-017@1": {
+      "hints": [
+        "A suffix contains the starting position and everything after it.",
+        "List the values starting at position 1 and add them.",
+        "At position equal to the list length, no values remain, so the sum contributes zero."
+      ],
+      "feedback": {
+        "suffix": {
+          "incorrect": "The suffix contains 3 and 4, totaling 7."
+        },
+        "base": {
+          "incorrect": "Position 3 is past the last value. This suffix is empty."
+        }
+      }
+    },
+    "reasoning-018@1": {
+      "hints": [
+        "Each of the two values has two choices: included or left out.",
+        "List the empty choice, each single value, and the pair.",
+        "Before exploring a sibling choice, undo the previous choice so it cannot leak into that branch."
+      ],
+      "feedback": {
+        "count": {
+          "incorrect": "They are [], [1], [2] and [1,2]."
+        },
+        "undo": {
+          "incorrect": "The next branch must start from the same earlier state.",
+          "byAnswer": {
+            "keep": "Keeping 1 makes the branch meant to leave it out still contain it. Undo the choice before exploring its sibling."
+          }
+        }
+      }
+    },
+    "reasoning-019@1": {
+      "hints": [
+        "Height is counted in nodes here, not edges.",
+        "Find the longest path from the root down to a leaf.",
+        "For the total, include each node once even if it is not on that longest path."
+      ],
+      "feedback": {
+        "height": {
+          "incorrect": "The path 5 → 2 → 1 contains three nodes.",
+          "byAnswer": {
+            "2": "That counts edges on the longest path. This question counts nodes, including the root."
+          }
+        },
+        "sum": {
+          "incorrect": "5 + 2 + 8 + 1 + 3 = 19."
+        }
+      }
+    },
+    "reasoning-020@1": {
+      "hints": [
+        "The root is at depth 0.",
+        "Its direct children are at depth 1.",
+        "Follow one more edge from those children to find all nodes at depth 2."
+      ],
+      "feedback": {
+        "level": {
+          "incorrect": "D and E are both two edges from A."
+        }
+      }
+    },
+    "reasoning-021@1": {
+      "hints": [
+        "At each node, compare 6 with that node value.",
+        "A smaller target goes left; a larger target goes right.",
+        "Record the nodes actually visited, rather than listing all values in sorted order."
+      ],
+      "feedback": {
+        "path": {
+          "incorrect": "6 is smaller than 8, larger than 3, then equal to 6."
+        }
+      }
+    },
+    "reasoning-022@1": {
+      "hints": [
+        "Only two values may remain in the requested result.",
+        "Compare all four values, including values near the end.",
+        "Keep the two greatest values; the display order does not make them a sorted result."
+      ],
+      "feedback": {
+        "largest": {
+          "incorrect": "7 and 9 are the two largest values."
+        }
+      }
+    },
+    "reasoning-023@1": {
+      "hints": [
+        "A prefix may stop before a word ends.",
+        "Both stored words start with ca.",
+        "A complete-word lookup also needs a word-end mark after the final requested letter."
+      ],
+      "feedback": {
+        "prefix": {
+          "incorrect": "Both stored words begin with ca.",
+          "byAnswer": {
+            "no": "ca does not need to be a complete stored word for a prefix lookup. It starts both car and cat."
+          }
+        },
+        "word": {
+          "incorrect": "The path exists, but neither stored word ends at ca.",
+          "byAnswer": {
+            "yes": "The path c→a exists, but neither stored word ends at a. A word lookup also checks the word-end mark."
+          }
+        }
+      }
+    },
+    "reasoning-024@1": {
+      "hints": [
+        "A component is a group connected by paths.",
+        "Starting in one group cannot reach a separate group.",
+        "After finishing one traversal, start again from any node not yet visited."
+      ],
+      "feedback": {
+        "groups": {
+          "incorrect": "The groups are {A,B,C} and {D,E}."
+        }
+      }
+    },
+    "reasoning-025@1": {
+      "hints": [
+        "A task is ready only when all of its prerequisites are complete.",
+        "Find nodes with no incoming prerequisite edges.",
+        "Finishing A alone leaves B unfinished, so C still has an unmet prerequisite."
+      ],
+      "feedback": {
+        "ready": {
+          "incorrect": "A and B have no unfinished prerequisites."
+        },
+        "after": {
+          "incorrect": "C is still waiting for B.",
+          "byAnswer": {
+            "yes": "C also depends on B. Completing A removes just one unmet prerequisite."
+          }
+        }
+      }
+    },
+    "reasoning-026@1": {
+      "hints": [
+        "Add edge costs along each complete route.",
+        "Compare the direct route with the route through B.",
+        "The fewest edges and the smallest total cost need not describe the same route."
+      ],
+      "feedback": {
+        "cost": {
+          "incorrect": "A→B→C costs 1 + 1 = 2, less than the direct cost 4."
+        }
+      }
+    },
+    "reasoning-027@1": {
+      "hints": [
+        "Start with each value in its own group.",
+        "Joining values already in the same group does not reduce the group count.",
+        "Track how many joins actually connect two previously separate groups."
+      ],
+      "feedback": {
+        "groups": {
+          "incorrect": "0,1,2 form one group. Node 3 stays separate."
+        },
+        "merge": {
+          "incorrect": "0 and 2 were already connected through 1.",
+          "byAnswer": {
+            "yes": "0 and 2 are already connected through 1. The extra edge does not connect two different groups."
+          }
+        }
+      }
+    },
+    "reasoning-028@1": {
+      "hints": [
+        "A spanning tree must connect every node without a cycle.",
+        "For three nodes, compare connected choices of two edges.",
+        "Add their costs; the expensive direct edge is not required if a cheaper route already connects its ends."
+      ],
+      "feedback": {
+        "total": {
+          "incorrect": "Choose A–B and B–C: 1 + 2 = 3."
+        },
+        "skip": {
+          "incorrect": "All nodes are already connected; the extra edge closes the triangle.",
+          "byAnswer": {
+            "negative": "The edge cost is positive. It is skipped because its ends are already connected and adding it forms a cycle."
+          }
+        }
+      }
+    },
+    "reasoning-029@1": {
+      "hints": [
+        "A bridge is an edge whose removal increases the number of connected groups.",
+        "Try removing each edge and ask whether its ends still have another route between them.",
+        "Edges in the triangle have an alternative route; inspect the edge leading away from the triangle."
+      ],
+      "feedback": {
+        "bridge": {
+          "incorrect": "Removing C–D isolates D. Each triangle edge has another route."
+        }
+      }
+    },
+    "reasoning-030@1": {
+      "hints": [
+        "The goal is the fewest coins, not the largest first coin.",
+        "Compare all pairs of available coin values before trying longer combinations.",
+        "An impossible amount must be kept distinct from the empty amount, which needs zero coins."
+      ],
+      "feedback": {
+        "count": {
+          "incorrect": "3 + 3 makes 6 with two coins. Choosing 4 first needs three.",
+          "byAnswer": {
+            "3": "Taking 4 first leaves two 1 coins. Two 3 coins use fewer coins overall."
+          }
+        },
+        "unreachable": {
+          "incorrect": "Zero coins is a valid answer for amount 0, not an impossible positive amount.",
+          "byAnswer": {
+            "yes": "Zero means no coins are needed for amount zero. Reusing zero for an impossible amount would confuse impossible and already solved states."
+          }
+        }
+      }
+    },
+    "reasoning-031@1": {
+      "hints": [
+        "Each item may be selected at most once.",
+        "List the subsets whose total weight fits the capacity.",
+        "When updating one array for this rule, avoid reading a value that already used the current item."
+      ],
+      "feedback": {
+        "best": {
+          "incorrect": "Choose B alone: weight 3 and value 4."
+        },
+        "direction": {
+          "incorrect": "Descending capacity reads the previous-item state before this item overwrites it.",
+          "byAnswer": {
+            "up": "Updating small capacities first can let a larger capacity reuse this same item from an already changed state. Descending capacity preserves the one-copy rule."
+          }
+        }
+      }
+    },
+    "reasoning-032@1": {
+      "hints": [
+        "Write 5 and 3 in binary, lining up equal bit positions.",
+        "XOR produces 1 where the two bits differ.",
+        "For the second answer, count the 1 bits in 5 alone, not in the XOR result."
+      ],
+      "feedback": {
+        "xor": {
+          "incorrect": "101 XOR 011 is 110, decimal 6."
+        },
+        "ones": {
+          "incorrect": "101 has two set bits."
+        }
+      }
+    },
+    "reasoning-033@1": {
+      "hints": [
+        "A common divisor divides both numbers with no remainder.",
+        "List the divisors of the smaller number and test them against the other number.",
+        "Choose the greatest successful divisor, not the smaller input automatically."
+      ],
+      "feedback": {
+        "gcd": {
+          "incorrect": "6 divides both numbers. It is the last non-zero remainder in the chain."
+        }
+      }
+    },
+    "reasoning-034@1": {
+      "hints": [
+        "Try every possible starting position where three letters still fit.",
+        "A successful match does not forbid a later match from sharing letters with it.",
+        "Compare the three-letter slice at each candidate start, including position 2."
+      ],
+      "feedback": {
+        "starts": {
+          "incorrect": "aba starts at 0 and at 2. These matches overlap."
+        }
+      }
+    },
+    "reasoning-035@1": {
+      "hints": [
+        "Apply the change to the value at position 1 first.",
+        "Adding 4 is different from replacing the value with 4.",
+        "Use the changed values when adding the requested inclusive range."
+      ],
+      "feedback": {
+        "changed": {
+          "incorrect": "The instruction adds 4 to the old value 1. It changes to 5, rather than being replaced by 4."
+        },
+        "range": {
+          "incorrect": "The requested values are now 5 and 3, totaling 8."
+        }
+      }
+    },
+    "reasoning-036@1": {
+      "hints": [
+        "The box already contains 3.",
+        "The operation adds 2 to what is there.",
+        "Write the old value plus the added value; do not replace it with the added value."
+      ],
+      "feedback": {
+        "value": {
+          "incorrect": "The old value 3 stays and 2 is added to it. The new stored value is 5."
+        }
+      }
+    },
+    "reasoning-037@1": {
+      "hints": [
+        "At least 5 includes 5 and larger values.",
+        "Compare the given value 4 with that threshold.",
+        "A value below the threshold does not satisfy the condition."
+      ],
+      "feedback": {
+        "keep": {
+          "incorrect": "At least 5 means 5 or more. The value 4 is below that threshold, so the condition is false.",
+          "byAnswer": {
+            "yes": "4 is below 5. The condition is false even though the two numbers are close."
+          }
+        }
+      }
+    },
+    "reasoning-038@1": {
+      "hints": [
+        "One round adds 2.",
+        "There are three rounds, each doing the same addition.",
+        "Write 2 + 2 + 2; count the work once per round."
+      ],
+      "feedback": {
+        "total": {
+          "incorrect": "The totals are 2, 4 and 6."
+        }
+      }
+    },
+    "reasoning-039@1": {
+      "hints": [
+        "Positions start at 0.",
+        "Position 0 is the first box; position 1 is the next box.",
+        "Read the value inside the requested box, rather than returning the position label."
+      ],
+      "feedback": {
+        "value": {
+          "incorrect": "Positions 0, 1 and 2 contain 8, 3 and 6."
+        }
+      }
+    },
+    "reasoning-040@1": {
+      "hints": [
+        "Consecutive positions have no skipped position between them.",
+        "Check the difference between the two position labels.",
+        "Neighbouring positions differ by exactly 1."
+      ],
+      "feedback": {
+        "pair": {
+          "incorrect": "Positions 1 and 2 touch. The other pair skips a position.",
+          "byAnswer": {
+            "a": "Positions 0 and 2 skip position 1. Neighbouring positions must differ by exactly one."
+          }
+        }
+      }
+    },
+    "reasoning-041@1": {
+      "hints": [
+        "Double means two copies of the value.",
+        "The input value is 3.",
+        "Add 3 to another 3; do not add the word length or change the input position."
+      ],
+      "feedback": {
+        "result": {
+          "incorrect": "Doubling makes two copies of 3: 3 + 3 = 6. It does not add just one."
+        }
+      }
+    },
+    "reasoning-042@1": {
+      "hints": [
+        "Only the first two values belong to this partial total.",
+        "Start at zero and add the first value.",
+        "Add the second value to that result; leave the third value out."
+      ],
+      "feedback": {
+        "total": {
+          "incorrect": "The first two values are 2 and 4. Their total is 6; the later value is outside this partial total."
+        }
+      }
+    },
+    "reasoning-043@1": {
+      "hints": [
+        "Each box is inspected exactly once.",
+        "Count the boxes, not the values stored inside them.",
+        "One visit per box means the visit count equals the number of boxes."
+      ],
+      "feedback": {
+        "visits": {
+          "incorrect": "One per box gives 8 inspections."
+        }
+      }
+    },
+    "reasoning-044@1": {
+      "hints": [
+        "The question asks how many times 7 appears.",
+        "Inspect every position, including repeated values.",
+        "Add one for each matching position; the value 7 itself is not the count."
+      ],
+      "feedback": {
+        "count": {
+          "incorrect": "Two positions contain 7."
+        }
+      }
+    },
+    "reasoning-045@1": {
+      "hints": [
+        "An empty list contains no positions.",
+        "Position 0 exists only when there is a first value.",
+        "Check that the list is nonempty before trying to read its first value."
+      ],
+      "feedback": {
+        "position": {
+          "incorrect": "There are no positions to read.",
+          "byAnswer": {
+            "yes": "An empty list has no first value, so position 0 is not available."
+          }
+        }
+      }
+    },
+    "reasoning-046@1": {
+      "hints": [
+        "Exactly two neighbouring values must be chosen.",
+        "There are two possible pairs; compute both totals.",
+        "Compare the negative totals. The one closer to zero is greater; choosing nothing is not allowed."
+      ],
+      "feedback": {
+        "best": {
+          "incorrect": "The candidate sums are -7 and -6. The greater one is -6.",
+          "byAnswer": {
+            "0": "An empty choice is not allowed: exactly two neighbouring values are required.",
+            "-7": "The other neighbouring pair totals -6, which is greater than -7."
+          }
+        }
+      }
+    },
+    "reasoning-047@1": {
+      "hints": [
+        "The new input includes a negative value.",
+        "List single-value ranges before considering longer ones.",
+        "Do not assume removing the left value always lowers a range total when negative values are allowed."
+      ],
+      "feedback": {
+        "length": {
+          "incorrect": "The one-value range [5] is already valid."
+        }
+      }
+    },
+    "reasoning-048@1": {
+      "hints": [
+        "The two 4 values are in different positions.",
+        "A pair must use two different positions, but the values may be equal.",
+        "List unordered position pairs, counting each pair once rather than once in each direction."
+      ],
+      "feedback": {
+        "exists": {
+          "incorrect": "The two copies of 4 are at different positions.",
+          "byAnswer": {
+            "no": "The two equal values are at different positions. They may form a pair without reusing one position."
+          }
+        },
+        "count": {
+          "incorrect": "Only the pair {0,1} exists."
+        }
+      }
+    },
+    "reasoning-049@1": {
+      "hints": [
+        "The question compares how often each value appears.",
+        "Count 1 and 2 separately in each list.",
+        "Having the same distinct values is not enough when their counts differ."
+      ],
+      "feedback": {
+        "same": {
+          "incorrect": "One array has two 1s; the other has two 2s.",
+          "byAnswer": {
+            "yes": "The distinct values match, but the counts differ: 1 appears twice in the first list and once in the second."
+          }
+        }
+      }
+    },
+    "reasoning-050@1": {
+      "hints": [
+        "The range includes positions 1, 2, and 3.",
+        "Read those three values from the input.",
+        "Add only those values, leaving position 0 out."
+      ],
+      "feedback": {
+        "total": {
+          "incorrect": "The values 1, 4 and 2 total 7."
+        }
+      }
+    },
+    "reasoning-051@1": {
+      "hints": [
+        "The values are not sorted in the given order.",
+        "The output must keep the original position meaning.",
+        "A direct scan works; sorting needs saved original positions. Halving without an ordered condition can discard the answer."
+      ],
+      "feedback": {
+        "position": {
+          "incorrect": "1 is at original position 1."
+        },
+        "valid": {
+          "incorrect": "A scan works. Sorting can work when original positions are kept. Unjustified elimination can lose the answer."
+        }
+      }
+    },
+    "reasoning-052@1": {
+      "hints": [
+        "Any available coin value may be used again.",
+        "Compare combinations rather than committing to the largest coin first.",
+        "Look for two equal coins that make the target before accepting a longer combination."
+      ],
+      "feedback": {
+        "coins": {
+          "incorrect": "4 + 4 uses two coins. Starting with 6 needs 6 + 1 + 1, three coins.",
+          "byAnswer": {
+            "3": "Taking 6 first gives 6 + 1 + 1. Two 4 coins reach 8 with fewer coins."
+          }
+        }
+      }
+    },
+    "reasoning-053@1": {
+      "hints": [
+        "Compare total cost, not just the number of edges.",
+        "Write every complete route from A to D.",
+        "Add all costs on each route, including the final edge into D."
+      ],
+      "feedback": {
+        "cost": {
+          "incorrect": "A→C→E→D costs 4. The two-edge route A→B→D costs 11."
+        }
+      }
+    },
+    "reasoning-054@1": {
+      "hints": [
+        "For each question, use its own stated input and output rule.",
+        "Keep values separate from positions, and trace repeated additions one at a time.",
+        "Check the sorted-input promise and include an all-negative example when testing a nonempty maximum."
+      ],
+      "feedback": {
+        "contract": {
+          "incorrect": "Their positions are different, even though the values match.",
+          "byAnswer": {
+            "no": "Equal values are allowed at different positions. The restriction is against using the same position twice."
+          }
+        },
+        "trace": {
+          "incorrect": "Apply the update twice, keeping the first updated value."
+        },
+        "property": {
+          "incorrect": "The ordering must justify what is discarded.",
+          "byAnswer": {
+            "large": "Input size alone gives no ordering guarantee. Safe halving needs the stated ordering property."
+          }
+        },
+        "boundary": {
+          "incorrect": "Choose the less negative value. An empty choice is not allowed."
+        },
+        "test": {
+          "incorrect": "Repeated values directly test that condition.",
+          "byAnswer": {
+            "rename": "Renaming a variable keeps the input behaviour the same. Repeated equal values exercise a different boundary case."
+          }
+        }
+      }
+    },
+    "reasoning-055@1": {
+      "hints": [
+        "Treat this as a new small example, not a memory test of another form.",
+        "Trace the additions and check the output rule before choosing an answer.",
+        "A repeated value can occupy two positions; a required nonempty result cannot be replaced by choosing nothing."
+      ],
+      "feedback": {
+        "contract": {
+          "incorrect": "Their positions are different, even though the values match.",
+          "byAnswer": {
+            "no": "Two different positions may store equal values. Equal values do not automatically violate the distinct-position rule."
+          }
+        },
+        "trace": {
+          "incorrect": "Apply the update twice, keeping the first updated value."
+        },
+        "property": {
+          "incorrect": "The ordering must justify what is discarded.",
+          "byAnswer": {
+            "large": "Many values do not make an unordered condition safe to halve. The required ordering is the relevant property."
+          }
+        },
+        "boundary": {
+          "incorrect": "Choose the less negative value. An empty choice is not allowed."
+        },
+        "test": {
+          "incorrect": "Repeated values directly test that condition.",
+          "byAnswer": {
+            "rename": "The renamed variable does not create a new input case. A repeated-value input can expose position or counting mistakes."
+          }
+        }
+      }
+    },
+    "reasoning-056@1": {
+      "hints": [
+        "Follow one link at a time, writing each node identity.",
+        "Before recording a node, check whether it is already in your list.",
+        "Count the first visits only. Then consider how many identities the remembered set holds."
+      ],
+      "feedback": {
+        "distinct": {
+          "incorrect": "The first visits are A, B, and C. The next visit would repeat B."
+        },
+        "memory": {
+          "incorrect": "The set may hold one identity for every different visited node. This is O(n) extra storage.",
+          "byAnswer": {
+            "constant": "The set may hold one identity for every different visited node. This is O(n) extra storage.",
+            "none": "The set may hold one identity for every different visited node. This is O(n) extra storage."
+          }
+        }
+      }
+    },
+    "reasoning-057@1": {
+      "hints": [
+        "Track only opening brackets that are still unmatched.",
+        "When ) arrives, it removes the most recent (.",
+        "Now compare the final ] with what remains; for the changed input, inspect the first closing bracket."
+      ],
+      "feedback": {
+        "open": {
+          "incorrect": "The ) already closes (. The remaining unmatched opening bracket is [.",
+          "byAnswer": {
+            "round": "The ) already closes (. The remaining unmatched opening bracket is [.",
+            "none": "The ) already closes (. The remaining unmatched opening bracket is [."
+          }
+        },
+        "change": {
+          "incorrect": "Equal counts are not enough. The most recent unmatched opening bracket must be closed first.",
+          "byAnswer": {
+            "yes": "Equal counts are not enough. The most recent unmatched opening bracket must be closed first."
+          }
+        }
+      }
+    },
+    "reasoning-058@1": {
+      "hints": [
+        "Draw each route from A to a leaf.",
+        "Count nodes on each route rather than adding nodes from different routes.",
+        "A child height describes one smaller version of the same problem; include the current node once."
+      ],
+      "feedback": {
+        "height": {
+          "incorrect": "The longest route is A, B, D, E: four nodes."
+        },
+        "parts": {
+          "incorrect": "A single downward route uses one child branch. Choose the longer branch and include A.",
+          "byAnswer": {
+            "sum": "A single downward route uses one child branch. Choose the longer branch and include A.",
+            "minimum": "A single downward route uses one child branch. Choose the longer branch and include A."
+          }
+        }
+      }
+    },
+    "reasoning-059@1": {
+      "hints": [
+        "List the places reachable in one move, then two moves.",
+        "Keep a discovered set so two routes do not add the same place twice.",
+        "Count the places processed and connection entries inspected separately."
+      ],
+      "feedback": {
+        "moves": {
+          "incorrect": "Both A–B–D–E and A–C–D–E use three moves; no shorter route reaches E."
+        },
+        "repeat": {
+          "incorrect": "Marking a place when it first enters the queue prevents repeated queue entries for that place.",
+          "byAnswer": {
+            "later": "Marking a place when it first enters the queue prevents repeated queue entries for that place.",
+            "never": "Marking a place when it first enters the queue prevents repeated queue entries for that place."
+          }
+        },
+        "work": {
+          "incorrect": "The work counts places plus connection entries. An undirected edge has two stored entries, a constant factor.",
+          "byAnswer": {
+            "square": "The work counts places plus connection entries. An undirected edge has two stored entries, a constant factor.",
+            "constant": "The work counts places plus connection entries. An undirected edge has two stored entries, a constant factor."
+          }
+        }
+      }
+    },
+    "reasoning-060@1": {
+      "hints": [
+        "Count the unmet requirements of each task.",
+        "A first task would need zero unmet requirements.",
+        "After removing C → A, recalculate the requirements instead of keeping the old conclusion."
+      ],
+      "feedback": {
+        "start": {
+          "incorrect": "Every task has an unfinished prerequisite, so no task can start.",
+          "byAnswer": {
+            "a": "Every task has an unfinished prerequisite, so no task can start.",
+            "b": "Every task has an unfinished prerequisite, so no task can start.",
+            "c": "Every task has an unfinished prerequisite, so no task can start."
+          }
+        },
+        "remove": {
+          "incorrect": "Removing C → A breaks the loop. A is ready first, followed by B and then C.",
+          "byAnswer": {
+            "no": "Removing C → A breaks the loop. A is ready first, followed by B and then C."
+          }
+        }
+      }
+    },
+    "reasoning-061@1": {
+      "hints": [
+        "Check whether the first booking includes time 3.",
+        "Then check whether the second includes time 3.",
+        "Repeat those checks after changing the endpoint rule."
+      ],
+      "feedback": {
+        "half": {
+          "incorrect": "The first booking excludes time 3 and the second begins at 3. No instant is occupied by both.",
+          "byAnswer": {
+            "yes": "The first booking excludes time 3 and the second begins at 3. No instant is occupied by both."
+          }
+        },
+        "closed": {
+          "incorrect": "Closed intervals include both ends. Both now include time 3. The endpoint assumption changes the answer.",
+          "byAnswer": {
+            "no": "Closed intervals include both ends. Both now include time 3. The endpoint assumption changes the answer."
+          }
+        }
+      }
+    },
+    "reasoning-062@1": {
+      "hints": [
+        "List compatible choices, including a single job.",
+        "Add payments rather than counting jobs.",
+        "Compare A plus B with C alone before reusing a rule for maximising job count."
+      ],
+      "feedback": {
+        "payment": {
+          "incorrect": "C alone pays 7. A and B together pay only 4."
+        },
+        "rule": {
+          "incorrect": "The objective changed from job count to payment. A choice rule justified for count is not automatically justified for value.",
+          "byAnswer": {
+            "yes": "The objective changed from job count to payment. A choice rule justified for count is not automatically justified for value."
+          }
+        }
+      }
+    },
+    "reasoning-063@1": {
+      "hints": [
+        "List all choices: neither value, either value alone, or both.",
+        "Check the total of the choice using both values.",
+        "A later value can lower the total when negative values are allowed."
+      ],
+      "feedback": {
+        "count": {
+          "incorrect": "The only matching subset uses both values: 4 + (-1) = 3."
+        },
+        "stop": {
+          "incorrect": "The remaining -1 lowers 4 to 3. The stop rule needs a nonnegative-values condition that this input does not satisfy.",
+          "byAnswer": {
+            "yes": "The remaining -1 lowers 4 to 3. The stop rule needs a nonnegative-values condition that this input does not satisfy."
+          }
+        }
+      }
+    },
+    "reasoning-064@1": {
+      "hints": [
+        "Identify the greatest two values in the complete small input.",
+        "For the update question, compare the incoming value with the smaller retained value.",
+        "Replacing that smaller value keeps exactly the strongest two candidates."
+      ],
+      "feedback": {
+        "total": {
+          "incorrect": "The greatest two readings are 9 and 8, with total 17."
+        },
+        "change": {
+          "incorrect": "Only 4 must be replaced. Comparing with the smallest retained reading avoids sorting the entire history for each arrival.",
+          "byAnswer": {
+            "replacebig": "Only 4 must be replaced. Comparing with the smallest retained reading avoids sorting the entire history for each arrival.",
+            "keepall": "Only 4 must be replaced. Comparing with the smallest retained reading avoids sorting the entire history for each arrival."
+          }
+        }
+      }
+    },
+    "reasoning-065@1": {
+      "hints": [
+        "Sketch complete routes and remove those that enter the centre.",
+        "Every final move into a square comes from above or from its left.",
+        "Count those two separate groups; a blocked square contributes no routes."
+      ],
+      "feedback": {
+        "routes": {
+          "incorrect": "One route follows the top and right boundary; the other follows the left and bottom boundary."
+        },
+        "parts": {
+          "incorrect": "The final move comes from above or from the left. Those two groups of routes are separate, so their counts add.",
+          "byAnswer": {
+            "multiply": "The final move comes from above or from the left. Those two groups of routes are separate, so their counts add.",
+            "one": "The final move comes from above or from the left. Those two groups of routes are separate, so their counts add."
+          }
+        }
+      }
+    },
+    "reasoning-066@1": {
+      "hints": [
+        "Keep the number of available copies separate from the item weight.",
+        "With one copy, there is no second item to select.",
+        "With unlimited copies, check how many weight-2 items fit into capacity 4."
+      ],
+      "feedback": {
+        "once": {
+          "incorrect": "Only one item exists in the first contract, so the best value is 3."
+        },
+        "reuse": {
+          "incorrect": "Two copies weigh 4 and give value 6."
+        },
+        "changed": {
+          "incorrect": "The weight, value and capacity stayed the same. Only the number of allowed copies changed.",
+          "byAnswer": {
+            "capacity": "The weight, value and capacity stayed the same. Only the number of allowed copies changed.",
+            "value": "The weight, value and capacity stayed the same. Only the number of allowed copies changed."
+          }
+        }
+      }
+    },
+    "reasoning-067@1": {
+      "hints": [
+        "Find the first qualifying position by reading left to right.",
+        "A middle match may have an earlier match beside it.",
+        "Use the sorted promise to discard positions only when they cannot hold an earlier answer."
+      ],
+      "feedback": {
+        "first": {
+          "incorrect": "Position 1 is the first qualifying position; positions 2 and 3 are later matches."
+        },
+        "baseline": {
+          "incorrect": "A left-to-right scan directly respects the first-position contract and is a useful baseline before improving the search.",
+          "byAnswer": {
+            "middle": "A left-to-right scan directly respects the first-position contract and is a useful baseline before improving the search.",
+            "sort": "A left-to-right scan directly respects the first-position contract and is a useful baseline before improving the search."
+          }
+        },
+        "keep": {
+          "incorrect": "Finding a qualifying value does not prove it is the first. Earlier qualifying positions can remain on the left.",
+          "byAnswer": {
+            "right": "Finding a qualifying value does not prove it is the first. Earlier qualifying positions can remain on the left.",
+            "none": "Finding a qualifying value does not prove it is the first. Earlier qualifying positions can remain on the left."
+          }
+        }
+      }
+    },
+    "reasoning-068@1": {
+      "hints": [
+        "A two-letter pattern can start at positions 0, 1, or 2 here.",
+        "Do not remove position 1 just because the match at 0 uses a shared letter.",
+        "For the stated direct procedure, count two comparisons for each valid start."
+      ],
+      "feedback": {
+        "matches": {
+          "incorrect": "The pattern starts at positions 0, 1, and 2. Sharing letters is allowed."
+        },
+        "comparisons": {
+          "incorrect": "There are three valid starts and two comparisons at each start: 3 × 2 = 6."
+        },
+        "baseline": {
+          "incorrect": "Trying every valid start keeps overlapping matches. Skipping or stopping would miss required answers.",
+          "byAnswer": {
+            "skip": "Trying every valid start keeps overlapping matches. Skipping or stopping would miss required answers.",
+            "first": "Trying every valid start keeps overlapping matches. Skipping or stopping would miss required answers."
+          }
+        }
+      }
+    },
+    "reasoning-069@1": {
+      "hints": [
+        "List positive divisors of 12.",
+        "Keep only those that also divide 18 exactly.",
+        "For the changed input, apply the stated absolute-value rule before comparing divisors."
+      ],
+      "feedback": {
+        "size": {
+          "incorrect": "6 divides both 12 and 18. No larger positive divisor of 12 divides 18."
+        },
+        "signed": {
+          "incorrect": "The rule uses absolute values, so the lengths tested remain 12 and 18. A sign change does not make the requested divisor negative.",
+          "byAnswer": {
+            "negative": "The rule uses absolute values, so the lengths tested remain 12 and 18. A sign change does not make the requested divisor negative.",
+            "none": "The rule uses absolute values, so the lengths tested remain 12 and 18. A sign change does not make the requested divisor negative."
+          }
+        }
+      }
+    },
+    "reasoning-070@1": {
+      "hints": [
+        "Change one stored value before doing the query.",
+        "List the two positions included in the requested range.",
+        "A previously stored total is stale if it includes the changed value."
+      ],
+      "feedback": {
+        "total": {
+          "incorrect": "Position 2 changes from 2 to 7. The requested total is 7 + 4 = 11."
+        },
+        "reads": {
+          "incorrect": "Only positions 2 and 3 are included, so it reads two values."
+        },
+        "cached": {
+          "incorrect": "Any prefix that includes position 2 changes. Old totals must be updated or replaced by a method that accounts for the change.",
+          "byAnswer": {
+            "yes": "Any prefix that includes position 2 changes. Old totals must be updated or replaced by a method that accounts for the change."
+          }
+        }
+      }
+    },
+    "reasoning-071@1": {
+      "hints": [
+        "Follow the inputs down until input 0.",
+        "Return 1 at input 0, then double when each waiting call resumes.",
+        "Write return values from the smallest input back to the original call."
+      ],
+      "feedback": {
+        "result": {
+          "incorrect": "The returns are f(0)=1, f(1)=2, f(2)=4, f(3)=8."
+        },
+        "returns": {
+          "incorrect": "The smallest call finishes first. Each waiting caller then doubles the returned value."
+        },
+        "smaller": {
+          "incorrect": "The rule for f(3) directly needs f(2). Reducing the input moves the calls towards the base case.",
+          "byAnswer": {
+            "zero": "The rule for f(3) directly needs f(2). Reducing the input moves the calls towards the base case.",
+            "three": "The rule for f(3) directly needs f(2). Reducing the input moves the calls towards the base case."
+          }
+        }
+      }
+    },
+    "reasoning-072@1": {
+      "hints": [
+        "Cross out A after it leaves.",
+        "Add C after B rather than at the front.",
+        "Separate the stated arrival-order rule from the changed urgency rule."
+      ],
+      "feedback": {
+        "next": {
+          "incorrect": "A has already left. B was waiting before C, so B leaves next.",
+          "byAnswer": {
+            "c": "A has already left. B was waiting before C, so B leaves next.",
+            "a": "A has already left. B was waiting before C, so B leaves next."
+          }
+        },
+        "policy": {
+          "incorrect": "The selection requirement changed. Arrival time alone does not tell which job is most urgent.",
+          "byAnswer": {
+            "yes": "The selection requirement changed. Arrival time alone does not tell which job is most urgent."
+          }
+        }
+      }
+    },
+    "reasoning-073@1": {
+      "hints": [
+        "There are only two routes from A to B in this graph.",
+        "Include the negative cost when adding the route through C.",
+        "Compare that result with declaring the direct cost final too early."
+      ],
+      "feedback": {
+        "cost": {
+          "incorrect": "The direct route costs 2. A → C → B costs 5 + (-4) = 1."
+        },
+        "final": {
+          "incorrect": "The negative edge from C to B can improve a cost that looked final. The nonnegative-edge assumption is absent.",
+          "byAnswer": {
+            "yes": "The negative edge from C to B can improve a cost that looked final. The nonnegative-edge assumption is absent."
+          }
+        }
+      }
+    }
+  },
+  "pathways": {
+    "reasoning-001@1": {
+      "family": "foundations"
+    },
+    "reasoning-002@1": {
+      "family": "hashing",
+      "followups": [
+        "reasoning-048",
+        "reasoning-049"
+      ]
+    },
+    "reasoning-003@1": {
+      "family": "arrays",
+      "followups": [
+        "reasoning-050"
+      ]
+    },
+    "reasoning-004@1": {
+      "family": "arrays"
+    },
+    "reasoning-005@1": {
+      "family": "arrays"
+    },
+    "reasoning-006@1": {
+      "family": "arrays",
+      "followups": [
+        "reasoning-046"
+      ]
+    },
+    "reasoning-007@1": {
+      "family": "arrays",
+      "followups": [
+        "reasoning-047"
+      ]
+    },
+    "reasoning-008@1": {
+      "family": "ordering"
+    },
+    "reasoning-009@1": {
+      "family": "ordering",
+      "followups": [
+        "reasoning-051",
+        "reasoning-067"
+      ]
+    },
+    "reasoning-010@1": {
+      "family": "stacks-queues",
+      "followups": [
+        "reasoning-057",
+        "reasoning-072"
+      ]
+    },
+    "reasoning-011@1": {
+      "family": "stacks-queues"
+    },
+    "reasoning-012@1": {
+      "family": "intervals",
+      "followups": [
+        "reasoning-061"
+      ]
+    },
+    "reasoning-013@1": {
+      "family": "intervals",
+      "followups": [
+        "reasoning-062"
+      ]
+    },
+    "reasoning-014@1": {
+      "family": "arrays"
+    },
+    "reasoning-015@1": {
+      "family": "matrices"
+    },
+    "reasoning-016@1": {
+      "family": "linked-lists",
+      "followups": [
+        "reasoning-056"
+      ]
+    },
+    "reasoning-017@1": {
+      "family": "recursion",
+      "followups": [
+        "reasoning-071"
+      ]
+    },
+    "reasoning-018@1": {
+      "family": "recursion",
+      "followups": [
+        "reasoning-063"
+      ]
+    },
+    "reasoning-019@1": {
+      "family": "trees",
+      "followups": [
+        "reasoning-058"
+      ]
+    },
+    "reasoning-020@1": {
+      "family": "trees",
+      "followups": [
+        "reasoning-059"
+      ]
+    },
+    "reasoning-021@1": {
+      "family": "trees"
+    },
+    "reasoning-022@1": {
+      "family": "heaps",
+      "followups": [
+        "reasoning-064"
+      ]
+    },
+    "reasoning-023@1": {
+      "family": "trees"
+    },
+    "reasoning-024@1": {
+      "family": "graphs"
+    },
+    "reasoning-025@1": {
+      "family": "graphs",
+      "followups": [
+        "reasoning-060"
+      ]
+    },
+    "reasoning-026@1": {
+      "family": "graphs",
+      "followups": [
+        "reasoning-053",
+        "reasoning-073"
+      ]
+    },
+    "reasoning-027@1": {
+      "family": "graphs"
+    },
+    "reasoning-028@1": {
+      "family": "graphs"
+    },
+    "reasoning-029@1": {
+      "family": "graphs"
+    },
+    "reasoning-030@1": {
+      "family": "dynamic-programming",
+      "followups": [
+        "reasoning-052",
+        "reasoning-065"
+      ]
+    },
+    "reasoning-031@1": {
+      "family": "dynamic-programming",
+      "followups": [
+        "reasoning-066"
+      ]
+    },
+    "reasoning-032@1": {
+      "family": "maths"
+    },
+    "reasoning-033@1": {
+      "family": "maths",
+      "followups": [
+        "reasoning-069"
+      ]
+    },
+    "reasoning-034@1": {
+      "family": "strings",
+      "followups": [
+        "reasoning-068"
+      ]
+    },
+    "reasoning-035@1": {
+      "family": "ranges",
+      "followups": [
+        "reasoning-070"
+      ]
+    },
+    "reasoning-036@1": {
+      "family": "foundations"
+    },
+    "reasoning-037@1": {
+      "family": "foundations"
+    },
+    "reasoning-038@1": {
+      "family": "foundations"
+    },
+    "reasoning-039@1": {
+      "family": "foundations"
+    },
+    "reasoning-040@1": {
+      "family": "foundations"
+    },
+    "reasoning-041@1": {
+      "family": "foundations"
+    },
+    "reasoning-042@1": {
+      "family": "foundations"
+    },
+    "reasoning-043@1": {
+      "family": "foundations"
+    },
+    "reasoning-044@1": {
+      "family": "foundations"
+    },
+    "reasoning-045@1": {
+      "family": "foundations"
+    },
+    "reasoning-046@1": {
+      "family": "arrays",
+      "remediation": {
+        "T01": [
+          "reasoning-006"
+        ],
+        "T08": [
+          "reasoning-006"
+        ],
+        "T11": [
+          "reasoning-006"
+        ],
+        "T02": [
+          "reasoning-006"
+        ]
+      }
+    },
+    "reasoning-047@1": {
+      "family": "arrays",
+      "remediation": {
+        "T05": [
+          "reasoning-007"
+        ],
+        "T11": [
+          "reasoning-007"
+        ],
+        "T12": [
+          "reasoning-007"
+        ],
+        "T02": [
+          "reasoning-007"
+        ]
+      }
+    },
+    "reasoning-048@1": {
+      "family": "hashing",
+      "remediation": {
+        "T01": [
+          "reasoning-002"
+        ],
+        "T08": [
+          "reasoning-002"
+        ],
+        "T12": [
+          "reasoning-002"
+        ],
+        "T02": [
+          "reasoning-002"
+        ]
+      }
+    },
+    "reasoning-049@1": {
+      "family": "hashing",
+      "remediation": {
+        "T01": [
+          "reasoning-002"
+        ],
+        "T05": [
+          "reasoning-002"
+        ],
+        "T12": [
+          "reasoning-002"
+        ],
+        "T08": [
+          "reasoning-002"
+        ]
+      }
+    },
+    "reasoning-050@1": {
+      "family": "arrays",
+      "remediation": {
+        "T01": [
+          "reasoning-003"
+        ],
+        "T06": [
+          "reasoning-003"
+        ],
+        "T12": [
+          "reasoning-003"
+        ],
+        "T02": [
+          "reasoning-003"
+        ]
+      }
+    },
+    "reasoning-051@1": {
+      "family": "ordering",
+      "remediation": {
+        "T05": [
+          "reasoning-009"
+        ],
+        "T06": [
+          "reasoning-009"
+        ],
+        "T11": [
+          "reasoning-009"
+        ],
+        "T02": [
+          "reasoning-009"
+        ]
+      }
+    },
+    "reasoning-052@1": {
+      "family": "dynamic-programming",
+      "remediation": {
+        "T06": [
+          "reasoning-030"
+        ],
+        "T11": [
+          "reasoning-030"
+        ],
+        "T12": [
+          "reasoning-030"
+        ],
+        "T02": [
+          "reasoning-030"
+        ]
+      }
+    },
+    "reasoning-053@1": {
+      "family": "graphs",
+      "remediation": {
+        "T01": [
+          "reasoning-026"
+        ],
+        "T05": [
+          "reasoning-026"
+        ],
+        "T12": [
+          "reasoning-026"
+        ],
+        "T02": [
+          "reasoning-026"
+        ]
+      }
+    },
+    "reasoning-054@1": {
+      "family": "foundations"
+    },
+    "reasoning-055@1": {
+      "family": "foundations"
+    },
+    "reasoning-056@1": {
+      "family": "linked-lists",
+      "remediation": {
+        "T02": [
+          "reasoning-016"
+        ],
+        "T09": [
+          "reasoning-016"
+        ]
+      }
+    },
+    "reasoning-057@1": {
+      "family": "stacks-queues",
+      "remediation": {
+        "T08": [
+          "reasoning-010"
+        ]
+      }
+    },
+    "reasoning-058@1": {
+      "family": "trees",
+      "remediation": {
+        "T02": [
+          "reasoning-019"
+        ],
+        "T03": [
+          "reasoning-019"
+        ]
+      }
+    },
+    "reasoning-059@1": {
+      "family": "trees",
+      "remediation": {
+        "T02": [
+          "reasoning-020"
+        ],
+        "T08": [
+          "reasoning-020"
+        ],
+        "T09": [
+          "reasoning-020"
+        ]
+      }
+    },
+    "reasoning-060@1": {
+      "family": "graphs",
+      "remediation": {
+        "T08": [
+          "reasoning-025"
+        ],
+        "T12": [
+          "reasoning-025"
+        ]
+      }
+    },
+    "reasoning-061@1": {
+      "family": "intervals",
+      "remediation": {
+        "T01": [
+          "reasoning-012"
+        ],
+        "T12": [
+          "reasoning-012"
+        ]
+      }
+    },
+    "reasoning-062@1": {
+      "family": "intervals",
+      "remediation": {
+        "T02": [
+          "reasoning-013"
+        ],
+        "T12": [
+          "reasoning-013"
+        ]
+      }
+    },
+    "reasoning-063@1": {
+      "family": "recursion",
+      "remediation": {
+        "T02": [
+          "reasoning-018"
+        ],
+        "T12": [
+          "reasoning-018"
+        ]
+      }
+    },
+    "reasoning-064@1": {
+      "family": "heaps",
+      "remediation": {
+        "T02": [
+          "reasoning-022"
+        ],
+        "T07": [
+          "reasoning-022"
+        ]
+      }
+    },
+    "reasoning-065@1": {
+      "family": "dynamic-programming",
+      "remediation": {
+        "T02": [
+          "reasoning-030"
+        ],
+        "T03": [
+          "reasoning-030"
+        ]
+      }
+    },
+    "reasoning-066@1": {
+      "family": "dynamic-programming",
+      "remediation": {
+        "T01": [
+          "reasoning-031"
+        ],
+        "T02": [
+          "reasoning-031"
+        ],
+        "T12": [
+          "reasoning-031"
+        ]
+      }
+    },
+    "reasoning-067@1": {
+      "family": "ordering",
+      "remediation": {
+        "T02": [
+          "reasoning-009"
+        ],
+        "T04": [
+          "reasoning-009"
+        ],
+        "T08": [
+          "reasoning-009"
+        ]
+      }
+    },
+    "reasoning-068@1": {
+      "family": "strings",
+      "remediation": {
+        "T02": [
+          "reasoning-034"
+        ],
+        "T09": [
+          "reasoning-034"
+        ],
+        "T04": [
+          "reasoning-034"
+        ]
+      }
+    },
+    "reasoning-069@1": {
+      "family": "maths",
+      "remediation": {
+        "T02": [
+          "reasoning-033"
+        ],
+        "T12": [
+          "reasoning-033"
+        ]
+      }
+    },
+    "reasoning-070@1": {
+      "family": "ranges",
+      "remediation": {
+        "T02": [
+          "reasoning-035"
+        ],
+        "T09": [
+          "reasoning-035"
+        ],
+        "T08": [
+          "reasoning-035"
+        ]
+      }
+    },
+    "reasoning-071@1": {
+      "family": "recursion",
+      "remediation": {
+        "T02": [
+          "reasoning-017"
+        ],
+        "T03": [
+          "reasoning-017"
+        ]
+      }
+    },
+    "reasoning-072@1": {
+      "family": "stacks-queues",
+      "remediation": {
+        "T08": [
+          "reasoning-010"
+        ],
+        "T12": [
+          "reasoning-010"
+        ]
+      }
+    },
+    "reasoning-073@1": {
+      "family": "graphs",
+      "remediation": {
+        "T02": [
+          "reasoning-026"
+        ],
+        "T12": [
+          "reasoning-026"
+        ]
+      }
+    }
+  },
+  "sourceBinding": {
+    "status": "inherited-guide-ledger",
+    "scope": "Activity source links are inherited from their existing canonical guide ledgers. This addition checks bindings and original finite examples; it does not claim a fresh network or independent human source review."
+  }
 }

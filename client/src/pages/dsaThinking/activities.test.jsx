@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ThinkingScene from './ThinkingScene';
-import { answersComplete, checkLocalAnswers, readDraft, saveDraft, reasoningActivities } from './activities';
+import { answersComplete, checkLocalAnswers, readDraft, saveDraft, reasoningActivities, activityHints, activityById } from './activities';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -11,6 +11,13 @@ const question = (kind, expected) => ({ id: 'answer', kind, expected,
 const activity = q => ({ id: 'unit-example', version: 1, hints: ['Read the rule.'], questions: [q] });
 
 describe('structured reasoning checks', () => {
+  it('explains a common wrong answer with progressive coaching without altering its published definition', () => {
+    const item = activityById('reasoning-046');
+    expect(activityHints(item)).toHaveLength(3);
+    expect(item.hints).toHaveLength(1);
+    expect(checkLocalAnswers(item, { best: 0 }).checks[0].feedback).toContain('An empty choice is not allowed');
+    expect(checkLocalAnswers(item, { best: -7 }).checks[0].feedback).toContain('-6');
+  });
   it('checks exact numbers, sets and ordered steps without accepting duplicate or unknown choices', () => {
     for (const [kind, expected, wrong] of [['number', -7, 0], ['select', 'b', 'a'], ['multi', ['a', 'b'], ['a']], ['order', ['b', 'a'], ['a', 'b']]]) {
       const item = activity(question(kind, expected));

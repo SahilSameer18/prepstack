@@ -56,9 +56,9 @@ describe('DSA reasoning private attempts and shared evidence', () => {
     assert.throws(() => checkAnswers(fixture, { ...answers, o: ['b'] }, true), /each available step/);
   });
 
-  it('checks all 55 canonical activities and rejects plausible wrong answers for each question', () => {
+  it('checks every canonical activity and rejects plausible wrong answers for each question', () => {
     const catalog = activities().filter(activity => activity.id !== fixture.id);
-    assert.equal(catalog.length, 55);
+    assert.ok(catalog.length >= 55, 'retain all originally published activities');
     for (const activity of catalog) {
       const expected = Object.fromEntries(activity.questions.map(question => [question.id, question.expected]));
       assert.ok(checkAnswers(activity, expected, true).every(check => check.correct), activity.id);
@@ -123,6 +123,30 @@ describe('DSA reasoning private attempts and shared evidence', () => {
     const later = input(); await post(separate, later); await complete(separate, later.attemptId);
     const afterLater = await post(separate, input());
     assert.equal(afterLater.body.data.attempt.help, 'solution-seen', 'a later completed attempt must dominate an earlier hint-only attempt');
+  });
+
+  it('persists help without answers or checking, merges delayed exposure, and resumes the same attempt', async () => {
+    const owner = await t.register(); const body = input(); await post(owner, body);
+    const path = `/api/dsa-thinking/attempts/${body.attemptId}`;
+    const patch = payload => t.api.patch(path, { cookies: owner.cookies, body: payload });
+    const hint = await patch({ revision: 0, help: 'hinted' });
+    assert.equal(hint.status, 200);
+    assert.equal(hint.body.data.attempt.status, 'started');
+    assert.deepEqual(hint.body.data.attempt.answers || {}, {});
+    assert.equal(await Evidence.countDocuments({ user: owner.id }), 0);
+    const saved = await patch(update(1));
+    assert.equal(saved.status, 200);
+    const delayed = await patch({ revision: 0, help: 'solution-seen' });
+    assert.equal(delayed.status, 200);
+    assert.deepEqual(delayed.body.data.attempt.answers, answers);
+    assert.equal(delayed.body.data.attempt.revision, 3);
+    const repeat = await patch({ revision: 0, help: 'hinted' });
+    assert.equal(repeat.body.data.attempt.revision, 3);
+    const resumed = await post(owner, body);
+    assert.equal(resumed.body.data.attempt.help, 'solution-seen');
+    assert.equal(await Attempt.countDocuments({ user: owner.id }), 1);
+    assert.equal((await complete(owner, body.attemptId, update(3))).status, 200);
+    assert.equal((await patch({ revision: 0, help: 'solution-seen' })).status, 409);
   });
 
   it('rolls attempt finalization back when shared evidence writes are disabled', async () => {

@@ -1,5 +1,7 @@
 # DSA Thinking — full-plan gap audit
 
+**Later authorised delivery — 1 January 2027:** the release-improvement work now fixesA1, implements balanced checked sessionsA5 and progressive coachingA6, broadens unfamiliar work and improves multi-attempt routingA7/A8. See [current release evidence](../../content/checks/dsa-thinking-release-output.json). Counts are now73 activities/132questions with26 own-approach activities across14 families; the original audit below remains a dated baseline. Due review/Dashboard, richer editors, complete offline/history lifecycle, human calibration/observations and publication/live validation are still open. Owner publication approval remains.
+
 1 January 2027. Compared the full supplied 42-section / eight-stage plan with current code, content and existing check records at owner checkpoint `a65d62f` plus the uncommitted implementation. This is a source-and-record audit, not a new live-site inspection or test run. The owner explicitly approves publication of the current version. Approval is not evidence that deployment occurred, that every planned feature exists, or that learner outcomes have been validated. No new approval is needed simply to recognise that publication decision.
 
 ## Conclusion

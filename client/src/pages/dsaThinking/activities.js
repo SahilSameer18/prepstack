@@ -3,6 +3,8 @@ import data from '../../data/dsaThinkingActivities.json' with { type: 'json' };
 export const reasoningActivities = data.activities;
 export const activityById = id => reasoningActivities.find(activity => activity.id === id);
 export const activitiesForGuide = guideId => reasoningActivities.filter(activity => activity.guideId === guideId);
+export const activityHints = activity => data.coaching?.[`${activity.id}@${activity.version}`]?.hints || activity.hints;
+export const activityFamily = activity => data.pathways?.[`${activity.id}@${activity.version}`]?.family || activity.guideId;
 
 // Local feedback checks only the authored structured answer. It is not verified
 // code, server evidence or proof that somebody used no outside help.
@@ -13,7 +15,9 @@ export function checkLocalAnswers(activity, answers) {
       ? Array.isArray(value) && JSON.stringify([...value].sort()) === JSON.stringify([...question.expected].sort())
       : question.kind === 'order' ? JSON.stringify(value) === JSON.stringify(question.expected)
         : value === question.expected;
-    return { questionId: question.id, correct, feedback: correct ? question.feedback.correct : question.feedback.incorrect };
+    const coaching = data.coaching?.[`${activity.id}@${activity.version}`]?.feedback?.[question.id];
+    return { questionId: question.id, correct, feedback: correct ? question.feedback.correct
+      : coaching?.byAnswer?.[String(value)] || coaching?.incorrect || question.feedback.incorrect };
   });
   return { correct: checks.filter(check => check.correct).length, total: checks.length, checks,
     note: 'Checked in this browser. This checks these answers, not your code or interview readiness.' };
@@ -46,7 +50,7 @@ export function readDraft(activity) {
         || question.kind === 'select' && ids.has(value)
         || ['multi', 'order'].includes(question.kind) && Array.isArray(value) && value.length <= ids.size && new Set(value).size === value.length && value.every(id => ids.has(id))) answers[question.id] = value;
     }
-    return { answers, help: ['none', 'hinted', 'solution-seen'].includes(draft.help) ? draft.help : 'none', hintCount: Number.isInteger(draft.hintCount) ? Math.max(0, Math.min(draft.hintCount, activity.hints.length)) : 0 };
+    return { answers, help: ['none', 'hinted', 'solution-seen'].includes(draft.help) ? draft.help : 'none', hintCount: Number.isInteger(draft.hintCount) ? Math.max(0, Math.min(draft.hintCount, activityHints(activity).length)) : 0 };
   } catch { return null; }
 }
 export function saveDraft(activity, draft) {

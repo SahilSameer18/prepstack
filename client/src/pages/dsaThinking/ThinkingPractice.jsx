@@ -1,3 +1,4 @@
+import { useAuth } from '../../hooks/useAuth';
 import ReasoningPractice from './ReasoningPractice';
 import { activityById } from './activities';
 import ReadingText from '../../components/learning/ReadingText';
@@ -34,9 +35,9 @@ function focusFeedback(heading) {
   heading?.focus();
 }
 
-function PracticeBody({ task, guide, setId }) {
+function PracticeBody({ task, guide, setId, owner }) {
   const taskHeading = useRef(null);
-  const [attempt, setAttempt] = useState(() => newAttempt(task, helpForTask(task.id)));
+  const [attempt, setAttempt] = useState(() => newAttempt(task, helpForTask(task.id, owner)));
   const [notes, setNotes] = useState('');
   const [obstacle, setObstacle] = useState('');
   const [checked, setChecked] = useState([]);
@@ -47,27 +48,27 @@ function PracticeBody({ task, guide, setId }) {
   // opening it as help so a retry cannot claim known help was independent work.
   useEffect(() => {
     function rememberSearchHelp() {
-      rememberHelp([task.id], 'hinted');
+      rememberHelp([task.id], 'hinted', owner);
       setAttempt(previous => ({ ...previous, help: strongerHelp(previous.help, 'hinted') }));
     }
     window.addEventListener(STUDY_HELP_OPENED_EVENT, rememberSearchHelp);
     return () => window.removeEventListener(STUDY_HELP_OPENED_EVENT, rememberSearchHelp);
-  }, [task.id]);
+  }, [task.id, owner]);
 
   function openHint() {
     setAttempt((previous) => nextHint(previous, task.hints.length));
-    rememberHelp([task.id], 'hinted');
+    rememberHelp([task.id], 'hinted', owner);
   }
 
   function chooseObstacle(value) {
     setObstacle(value);
     setAttempt((previous) => ({ ...previous, help: strongerHelp(previous.help, 'hinted') }));
-    rememberHelp([task.id], 'hinted');
+    rememberHelp([task.id], 'hinted', owner);
   }
 
   function compare() {
     setAttempt((previous) => compareAttempt(previous));
-    rememberHelp([task.id], 'solution-seen');
+    rememberHelp([task.id], 'solution-seen', owner);
   }
 
   function retry() {
@@ -176,12 +177,15 @@ function PracticeBody({ task, guide, setId }) {
 }
 
 function LegacyPractice() {
+  const { user, loading } = useAuth();
+  const owner = user?._id || user?.id || 'guest';
   const { taskId } = useParams();
   const [params] = useSearchParams();
   const reply = useThinkingContent('task', taskId);
+  if (loading) return <ThinkingState status="loading" />;
   if (reply.status !== 'ready') return <ThinkingState status={reply.status} onRetry={reply.reload} />;
   // A new task gets a clean answer field; its own same-visit help history remains.
-  return <PracticeBody key={`${reply.task.id}:${reply.task.version}`} task={reply.task} guide={reply.guide} setId={params.get('set')} />;
+  return <PracticeBody key={`${reply.task.id}:${reply.task.version}:${owner}`} owner={owner} task={reply.task} guide={reply.guide} setId={params.get('set')} />;
 }
 
 export default function ThinkingPractice() {

@@ -1,33 +1,46 @@
 {
   "date": "2027-01-01",
   "status": "finite-reference-and-schema-checks-passed",
-  "activities": 55,
+  "activities": 73,
   "guideCoverage": 35,
-  "questions": 90,
+  "questions": 132,
   "questionKinds": {
-    "number": 50,
-    "select": 31,
-    "order": 3,
+    "number": 67,
+    "select": 55,
+    "order": 4,
     "multi": 6
   },
   "scenes": {
-    "sequence": 36,
-    "table": 6,
+    "sequence": 44,
+    "table": 8,
     "stack": 1,
-    "intervals": 2,
-    "grid": 1,
-    "list": 1,
-    "tree": 5,
-    "graph": 7
+    "intervals": 4,
+    "grid": 2,
+    "list": 2,
+    "tree": 6,
+    "graph": 10
   },
-  "referenceChecks": 61,
-  "sha256": "abd522bf8f377fa1c4f480aeae17fecdd4b30bfe76dc4d490a5bb96ec8fe0cec",
+  "referenceChecks": 103,
+  "addedReferenceChecks": 42,
+  "published55Hash": "b7485c97c4c439c81d98643fd7e639e5e092d1b1f926e6f149edbe48f6ac0715",
+  "coachingOverlays": 73,
+  "progressiveHints": 219,
+  "wrongAnswerMessages": 88,
+  "pathwayFamilies": 16,
+  "modeCounts": {
+    "guided": 45,
+    "independent": 13,
+    "transfer": 13,
+    "diagnostic": 2
+  },
+  "sha256": "2b29ce5d6870ac98f2bfd8f52c0f4716eb3408ff1ae06688cb8497ee8d3d0aaa",
   "limits": [
     "Authored finite structured checks, not a full coding judge or proof of independent strategy generation.",
     "Some state/choice answers are explicit contract checks; numerical examples use small independent references.",
     "Source links are reused from the current guide ledgers; no fresh network link audit or new Java execution.",
-    "Eight independent/transfer activities have no preselected answer scene. Prior exposure remains unknown/self-reported.",
+    "Independent/transfer activities have no preselected answer scene. Prior exposure remains unknown/self-reported.",
     "Two five-item diagnostics sample a few behaviours; no causal efficacy, mastery or interview-readiness claim.",
+    "Original 55 version-1 grading objects are frozen; coaching and pathways are non-grading overlays outside their hashes.",
     "No learner pilot, physical-device test, live data write or publication is claimed."
   ],
   "sourceBindingCheck": "Every activity reference matches its existing canonical guide; URLs were not freshly fetched."

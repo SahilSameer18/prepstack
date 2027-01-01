@@ -16,7 +16,9 @@ const knownGuides = new Set(catalog.patterns.map(item => item.id));
 const activities = new Map(data.activities.map(item => [item.id, item]));
 assert.equal(data.schemaVersion, 1);
 assert.equal(activities.size, data.activities.length);
-assert.equal(data.activities.length, 55);
+assert.equal(data.activities.length, 73);
+const published55Hash = crypto.createHash('sha256').update(JSON.stringify(data.activities.slice(0,55))).digest('hex');
+assert.equal(published55Hash, 'b7485c97c4c439c81d98643fd7e639e5e092d1b1f926e6f149edbe48f6ac0715', 'published first 55 v1 grading objects must not change');
 assert.equal(new Set(data.activities.map(item => item.guideId)).size, 35);
 let questions = 0;
 const kindCounts = {};
@@ -84,6 +86,37 @@ for (const item of data.activities) {
     }
   }
 }
+assert.equal(Object.keys(data.coaching).length, 73);
+assert.equal(Object.keys(data.pathways).length, 73);
+let wrongAnswerMessages = 0;
+for (const item of data.activities) {
+  const key = `${item.id}@${item.version}`;
+  const coaching = data.coaching[key];
+  assert(coaching && coaching.hints.length >= 2 && coaching.hints.length <= 3, `${key}: progressive coaching hints`);
+  assert(new Set(coaching.hints).size === coaching.hints.length);
+  assert(coaching.hints.every(hint => typeof hint === 'string' && hint.trim().length > 10));
+  for (const [id, feedback] of Object.entries(coaching.feedback)) {
+    const question = item.questions.find(candidate => candidate.id === id);
+    assert(question && typeof feedback.incorrect === 'string' && feedback.incorrect.length > 20);
+    for (const [answer,message] of Object.entries(feedback.byAnswer || {})) {
+      assert(['number','select'].includes(question.kind));
+      assert.notEqual(answer,String(question.expected), `${key}: wrong-answer feedback cannot key the correct answer`);
+      if (question.kind === 'number') assert(Number.isFinite(Number(answer)) && String(Number(answer)) === answer);
+      else assert(question.options.some(option => option.id === answer));
+      assert(typeof message === 'string' && message.length > 20);
+      wrongAnswerMessages++;
+    }
+  }
+  assert.equal(Object.keys(coaching.feedback).length,item.questions.length);
+  const pathway = data.pathways[key];
+  assert(pathway && typeof pathway.family === 'string' && pathway.family.length);
+  for (const id of pathway.followups || []) assert(activities.get(id)?.transferOf === item.id);
+  for (const [skill, ids] of Object.entries(pathway.remediation || {})) {
+    assert(item.skills.includes(skill) && ids.length);
+    for (const id of ids) assert(activities.has(id) && activities.get(id).guideId === item.guideId);
+  }
+}
+assert.equal(data.sourceBinding.status,'inherited-guide-ledger');
 function q(id, question) { return activities.get(`reasoning-${String(id).padStart(3, '0')}`).questions.find(item => item.id === question).expected; }
 function s(id) { return activities.get(`reasoning-${String(id).padStart(3, '0')}`).scene; }
 function sum(values) { return values.reduce((a,b) => a+b, 0); }
@@ -161,9 +194,61 @@ eq(q(48,'count'),s(48).values.reduce((count,x,i)=>count+s(48).values.slice(i+1).
 eq(q(50,'total'),sum(s(50).values.slice(1,4)),'unlabelled range');eq(q(51,'position'),s(51).values.indexOf(1),'original unsorted position');
 eq(q(52,'coins'),minimumCoins(s(52).values,8),'changed coin system');eq(q(53,'cost'),cheapest(s(53),'A','D'),'weighted transfer');
 eq(q(54,'trace'),2+3*2,'diagnostic A trace');eq(q(54,'boundary'),Math.max(-3,-1),'diagnostic A boundary');eq(q(55,'trace'),3+2*2,'diagnostic B trace');eq(q(55,'boundary'),Math.max(-4,-2),'diagnostic B boundary');
+const priorReferenceChecks = referenceChecks;
+// New fixtures use direct enumeration/simulation, independent of the methods
+// named by their linked guides. Choice checks below are explicit contract checks.
+const visitedChain = new Set(); let current = 'A';
+while (!visitedChain.has(current)) { visitedChain.add(current); current = s(56).edges.find(edge => edge.from === current).to; }
+eq(q(56,'distinct'),visitedChain.size,'cycle first visits');eq(q(56,'memory'),'linear','visited identity storage contract');
+const unmatched=[];
+for (const symbol of s(57).values.slice(0,-1)) { if ('(['.includes(symbol)) unmatched.push(symbol); else assert.equal(unmatched.pop(),symbol===')'?'(':'['); }
+eq(q(57,'open'),unmatched.at(-1)==='['?'square':'round','unmatched opening simulation');
+function balanced(symbols) { const stack=[];for(const symbol of symbols) {if('(['.includes(symbol))stack.push(symbol);else if(stack.pop()!==(symbol===')'?'(':'['))return false;}return stack.length===0; }
+eq(q(57,'change'),balanced(['[','(',']',')'])?'yes':'no','changed nesting counterexample');
+function leafPaths(graph,node) { const children=graph.edges.filter(edge=>edge.from===node).map(edge=>edge.to);return children.length?children.flatMap(child=>leafPaths(graph,child).map(route=>[node,...route])):[[node]]; }
+eq(q(58,'height'),Math.max(...leafPaths(s(58),'A').map(route=>route.length)),'tree route enumeration');eq(q(58,'parts'),'maximum','height composition contract');
+const undirected59={...s(59),edges:s(59).edges.flatMap(edge=>[{...edge,label:'1'},{from:edge.to,to:edge.from,label:'1'}])};
+eq(q(59,'moves'),cheapest(undirected59,'A','E'),'unweighted simple-route enumeration');eq(q(59,'repeat'),'enqueue','single-enqueue policy');eq(q(59,'work'),'linear','stated per-node per-edge work contract');
+const ready=graph=>graph.nodes.filter(node=>!graph.edges.some(edge=>edge.to===node.id)).map(node=>node.id);
+eq(q(60,'start'),ready(s(60)).length===0?'none':ready(s(60))[0].toLowerCase(),'cycle ready set');
+const changed60={...s(60),edges:s(60).edges.filter(edge=>!(edge.from==='C'&&edge.to==='A'))};
+const ordering=['A','B','C'];
+eq(q(60,'remove'),changed60.edges.every(edge=>ordering.indexOf(edge.from)<ordering.indexOf(edge.to))?'yes':'no','changed dependency ordering');
+const [left61,right61]=s(61).items;
+eq(q(61,'half'),Math.max(left61.start,right61.start)<Math.min(left61.end,right61.end)?'yes':'no','half-open overlap');
+eq(q(61,'closed'),Math.max(left61.start,right61.start)<=Math.min(left61.end,right61.end)?'yes':'no','closed overlap');
+const weightedJobs=s(62).items.map((item,index)=>({...item,pay:[2,2,7][index]}));
+let maximumPay=0;
+for(let mask=0;mask<1<<weightedJobs.length;mask++) {
+ const selected=weightedJobs.filter((_,index)=>mask&(1<<index)).sort((a,b)=>a.start-b.start);
+ if(selected.every((item,index)=>index===0||selected[index-1].end<=item.start)) maximumPay=Math.max(maximumPay,sum(selected.map(item=>item.pay)));
+}
+eq(q(62,'payment'),maximumPay,'weighted subset enumeration');eq(q(62,'rule'),2+2<maximumPay?'no':'yes','count-to-value counterexample');
+let matchingSubsets=0;for(let mask=0;mask<1<<s(63).values.length;mask++) if(sum(s(63).values.filter((_,index)=>mask&(1<<index)))===3)matchingSubsets++;
+eq(q(63,'count'),matchingSubsets,'signed subset enumeration');eq(q(63,'stop'),4+(-1)===3?'no':'yes','overshoot stop counterexample');
+eq(q(64,'total'),sum([...s(64).values].sort((a,b)=>b-a).slice(0,2)),'top values reference sort');eq(q(64,'change'),'replace','retained candidate replacement contract');
+function gridRoutes(cells,r=0,c=0) { if(r>=cells.length||c>=cells[0].length||cells[r][c]==='#')return 0;if(r===cells.length-1&&c===cells[0].length-1)return 1;return gridRoutes(cells,r+1,c)+gridRoutes(cells,r,c+1); }
+eq(q(65,'routes'),gridRoutes(s(65).cells),'complete grid route enumeration');eq(q(65,'parts'),'add','disjoint final-move composition');
+eq(q(66,'once'),Math.max(0,...s(66).rows.filter(row=>row[0]<=4).map(row=>row[1])),'single-copy subset');eq(q(66,'reuse'),Math.floor(4/s(66).rows[0][0])*s(66).rows[0][1],'repeated identical item');eq(q(66,'changed'),'copies','changed reuse contract');
+eq(q(67,'first'),s(67).values.findIndex(value=>value>=2),'earliest qualifying scan');eq(q(67,'baseline'),'scan','original-order baseline');eq(q(67,'keep'),'left','earlier boundary condition');
+let matches68=0, comparisons68=0;
+for(let start=0;start+2<=s(68).values.length;start++){let match=true;for(let offset=0;offset<2;offset++){comparisons68++;if(s(68).values[start+offset]!=='a')match=false;}if(match)matches68++;}
+eq(q(68,'matches'),matches68,'overlap enumeration');eq(q(68,'comparisons'),comparisons68,'explicit direct comparison count');eq(q(68,'baseline'),'each','all required starts contract');
+const divisors69=Array.from({length:Math.abs(s(69).values[0])},(_,index)=>index+1).filter(divisor=>s(69).values.every(value=>value%divisor===0));
+eq(q(69,'size'),Math.max(...divisors69),'common divisor enumeration');eq(q(69,'signed'),Math.max(...divisors69)===6?'same':'none','absolute value contract');
+const changed70=[...s(70).values];changed70[2]+=5;
+eq(q(70,'total'),sum(changed70.slice(2,4)),'updated inclusive range');eq(q(70,'reads'),changed70.slice(2,4).length,'direct inspected-value count');eq(q(70,'cached'),sum(changed70)!==sum(s(70).values)?'no':'yes','stale prefix counterexample');
+const returns71=[1];for(let n=1;n<=3;n++)returns71.push(2*returns71.at(-1));
+eq(q(71,'result'),returns71.at(-1),'iterative recurrence reference');eq(q(71,'returns'),returns71.map(value=>({1:'one',2:'two',4:'four',8:'eight'})[value]),'return order reference');eq(q(71,'smaller'),'two','direct dependency contract');
+const waiting72=['A','B'];waiting72.shift();waiting72.push('C');eq(q(72,'next'),waiting72[0].toLowerCase(),'queue operation simulation');eq(q(72,'policy'),'no','changed selection contract');
+eq(q(73,'cost'),cheapest(s(73),'A','B'),'signed acyclic simple routes');eq(q(73,'final'),5+(-4)<2?'no':'yes','negative-edge finalisation counterexample');
+const addedReferenceChecks = referenceChecks - priorReferenceChecks;
+// Plausible numeric mistakes must differ from the independently checked answer.
+const numericMistakes={56:{distinct:[2,4]},58:{height:[3,5]},59:{moves:[2,4]},62:{payment:[4,11]},63:{count:[0,2]},64:{total:[13,23]},65:{routes:[0,6]},66:{once:[0,6],reuse:[3,9]},67:{first:[2,3]},68:{matches:[2,4],comparisons:[3,8]},69:{size:[3,12]},70:{total:[6,9],reads:[3,4]},71:{result:[6,16]},73:{cost:[2,7]}};
+for(const [id,questions]of Object.entries(numericMistakes))for(const [question,wrongs]of Object.entries(questions))for(const wrong of wrongs) assert.notEqual(q(Number(id),question),wrong,`${id}/${question}: wrong candidate`);
 const now = new Date();
 const localDate = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
-const output={date:localDate,status:'finite-reference-and-schema-checks-passed',activities:data.activities.length,guideCoverage:knownGuides.size,questions,questionKinds:kindCounts,scenes:sceneCounts,referenceChecks,sha256:crypto.createHash('sha256').update(raw).digest('hex'),limits:['Authored finite structured checks, not a full coding judge or proof of independent strategy generation.','Some state/choice answers are explicit contract checks; numerical examples use small independent references.','Source links are reused from the current guide ledgers; no fresh network link audit or new Java execution.','Eight independent/transfer activities have no preselected answer scene. Prior exposure remains unknown/self-reported.','Two five-item diagnostics sample a few behaviours; no causal efficacy, mastery or interview-readiness claim.','No learner pilot, physical-device test, live data write or publication is claimed.']};
+const output={date:localDate,status:'finite-reference-and-schema-checks-passed',activities:data.activities.length,guideCoverage:knownGuides.size,questions,questionKinds:kindCounts,scenes:sceneCounts,referenceChecks,addedReferenceChecks,published55Hash,coachingOverlays:Object.keys(data.coaching).length,progressiveHints:Object.values(data.coaching).reduce((count,item)=>count+item.hints.length,0),wrongAnswerMessages,pathwayFamilies:new Set(Object.values(data.pathways).map(item=>item.family)).size,modeCounts:data.activities.reduce((counts,item)=>({...counts,[item.mode]:(counts[item.mode]||0)+1}),{}),sha256:crypto.createHash('sha256').update(raw).digest('hex'),limits:['Authored finite structured checks, not a full coding judge or proof of independent strategy generation.','Some state/choice answers are explicit contract checks; numerical examples use small independent references.','Source links are reused from the current guide ledgers; no fresh network link audit or new Java execution.','Independent/transfer activities have no preselected answer scene. Prior exposure remains unknown/self-reported.','Two five-item diagnostics sample a few behaviours; no causal efficacy, mastery or interview-readiness claim.','Original 55 version-1 grading objects are frozen; coaching and pathways are non-grading overlays outside their hashes.','No learner pilot, physical-device test, live data write or publication is claimed.']};
 async function finish() {
   const sourcesByGuide = new Map();
   for (const guideId of new Set(data.activities.map(item => item.guideId))) {

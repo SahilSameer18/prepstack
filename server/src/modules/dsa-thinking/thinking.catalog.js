@@ -23,6 +23,16 @@ function activities() {
   return require('../../shared/content/dsaThinkingActivities.json').activities;
 }
 
+// Coaching and pathways are additive presentation/routing overlays. They must
+// not change the hash of an already published activity or its saved history.
+function pathwayFor(activity) {
+  return require('../../shared/content/dsaThinkingActivities.json').pathways?.[`${activity.id}@${activity.version}`] || {};
+}
+
+function coachingFor(activity) {
+  return require('../../shared/content/dsaThinkingActivities.json').coaching?.[`${activity.id}@${activity.version}`] || {};
+}
+
 function activityById(id, version) {
   const activity = activities().find(item => item.id === id);
   if (!activity) throw new AppError(404, 'This reasoning activity was not found.');
@@ -55,9 +65,11 @@ function checkAnswers(activity, answers, requireComplete = false) {
         ? JSON.stringify(answer) === JSON.stringify(question.expected)
         : JSON.stringify([...answer].sort()) === JSON.stringify([...question.expected].sort());
     } else throw new AppError(422, 'This question does not have a supported checker.');
-    checks.push({ questionId: question.id, correct, feedback: correct ? question.feedback.correct : question.feedback.incorrect });
+    const coaching = coachingFor(activity).feedback?.[question.id];
+    const incorrect = coaching?.byAnswer?.[String(answer)] || coaching?.incorrect || question.feedback.incorrect;
+    checks.push({ questionId: question.id, correct, feedback: correct ? question.feedback.correct : incorrect });
   }
   return checks;
 }
 
-module.exports = { activities, activityById, checkAnswers, skillId, COMPETENCIES, activityHash: contentVersion };
+module.exports = { activities, activityById, checkAnswers, skillId, COMPETENCIES, pathwayFor, coachingFor, activityHash: contentVersion };

@@ -39,3 +39,19 @@ Check fixtures using known results plus independent reference checks where appro
 ## Delivered local candidate — 1 January 2027
 
 The screen contract is implemented with55 original activities / 90 questions and the existing private evidence/My Plan contracts. Raw light/dark/mobile renders were reviewed by a separate content reviewer (AI, not an independent human teacher). The reviewer identified competing walkthrough/quiz inputs; a plain separate-input note is now immediately before the quiz. “Your practice” became “Practice history” to distinguish it from starting practice. Double-digit miniature values no longer wrap. Typed scenes render their whole bounded authored inputs, including self-loop paths. The optional mobile scratchpad remains visible; collapsing it is a non-blocking future usability choice. Existing shelf content and Java are retained. [Executed checks and limits](../../content/checks/dsa-thinking-interactive-output.json). Human beginner usability, physical devices, preference acceptance and delayed transfer are not inferred from this technical review.
+
+## Approved release improvement work — 1 January 2027
+
+Keep the current shared-font design. Mixed practice will use the existing practice page shell: choose a short balanced set, see position and completed checks, answer one neutral activity at a time, continue/skip without a timer, and see a scope-limited recap. No new marketing layout or preview round. Guidance is voluntary and remains recorded. Beginner wording explains the observation before naming a method; feedback points to an actual mistake and a next action.
+
+| Task | Owner | Write scope | State |
+|---|---|---|---|
+| Hint regression, owner-scoped tab exposure, mixed-session UI, final rendering | Coordinator | Client DSA pages/helpers/tests; release/docs integration | done locally; focused checks passed |
+| Progressive coaching and 18 original follow-ups with independent finite checks | Content specialist | Shared/client activity JSON, content checker/evidence | done;103 finite checks |
+| Distinct-attempt recommendations and monotone hint-only update | Contract specialist | DSA server services/catalog/validators/routes/tests | done;17 scoped server checks |
+| Opt-in learner/physical-phone observation | Actual learners/owner + coordinator | Consent-based feedback record only | blocked: people/devices not yet supplied |
+| Client/server deployment and live smoke | Owner Git workflow + connected services | Existing deployment surfaces only | blocked: no service connections, final source not pushed; pre-deploy health429 |
+
+Coaching is a separate id/version overlay, leaving existing 55 published definition hashes intact. New follow-ups have new IDs. No worker commits, live seeds, paid calls or competing plans.
+
+Actual render/interaction checks cover shared Geist at320/768/1440 in both themes,200% text scaling,reduced motion,keyboard and Chrome accessibility-tree sampling. Edge390 touch emulation starts/skips sets. The first mixed-set probe caught an ambiguous implicit select label; its explicit label now passes the completed-set/skip/recap/reload journey. These are technical observations,not learner-study results.

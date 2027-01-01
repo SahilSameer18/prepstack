@@ -1,3 +1,4 @@
+import { useAuth } from '../../hooks/useAuth';
 import { activitiesForGuide } from './activities';
 import ThinkingSidebar from './ThinkingSidebar';
 import ReadingText from '../../components/learning/ReadingText';
@@ -35,12 +36,14 @@ function Connections({ pattern }) {
 }
 
 function GuideBody({ guide, pattern }) {
+  const { user, loading } = useAuth();
+  const owner = user?._id || user?.id || 'guest';
   const [knowledgeOpen, setKnowledgeOpen] = useState(false);
   // The title and explanations already reveal an approach. A linked practice
   // attempt must not call this same-visit exposure independent work.
   useEffect(() => {
-    rememberHelp([...guide.tasks, ...activitiesForGuide(guide.patternId)].map(task => task.id), 'hinted');
-  }, [guide]);
+    if (!loading) rememberHelp([...guide.tasks, ...activitiesForGuide(guide.patternId)].map(task => task.id), 'hinted', owner);
+  }, [guide, owner, loading]);
 
   return (
     <>
