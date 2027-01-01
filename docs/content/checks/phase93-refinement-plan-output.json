@@ -1,0 +1,1479 @@
+{
+  "status": "Planning only; no production changes or runtime tests",
+  "baselineCommit": "bd78520de18b928e8692cbbd05f6c7bd7518d99a",
+  "scope": "9.3 DSA Thinking and DSA Sheets; 9.4+ paused",
+  "plan": "docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md#910-current-93-delivery-plan--thinking-and-sheets",
+  "ownerNotesConfirmation": {
+    "allCsNotesVerifiedByOwner": true,
+    "furtherOwnerReviewRequired": false,
+    "embeddingRefresh": "Completed, owner reported",
+    "agentLiveDatabaseRecheck": false,
+    "clientServerDeployment": "Not newly confirmed"
+  },
+  "inventory": {
+    "topicAreas": 15,
+    "guides": 35,
+    "variations": 125,
+    "selfReviewTasks": 105,
+    "legacySets": 17,
+    "legacySetCountMethod": "Source: three rounds times five groups plus reference-check and rehearsal",
+    "activities": 73,
+    "questions": 132,
+    "activityModes": {
+      "guided": 45,
+      "independent": 13,
+      "transfer": 13,
+      "diagnostic": 2
+    },
+    "basicsRefreshers": 10,
+    "progressiveCoachingHints": 219,
+    "answerSpecificFeedback": 88,
+    "sheets": 5,
+    "topicEntries": 1302,
+    "sumOfWithinSheetUniqueLinks": 1276,
+    "liveDatabaseQueried": false
+  },
+  "guides": [
+    {
+      "id": "inward-pointers",
+      "source": "client/src/pages/dsaThinking/content/linear/inward-pointers.js",
+      "sha256": "7f2de045afcaaecb98a374d20f9c7ef1fae4c85f0392a66a1543e6d5510b717a",
+      "variationIds": [
+        "sorted-pair",
+        "symmetric-ends",
+        "anchor-and-pair",
+        "limiting-wall",
+        "side-bounded-water"
+      ],
+      "taskIds": [
+        "dev-dsa-check-001",
+        "dev-dsa-check-002",
+        "dev-dsa-check-003"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "foundations",
+      "source": "client/src/pages/dsaThinking/content/linear/foundations.js",
+      "sha256": "8b0bd8329170d899f9800dbe0d99a45d0eaf1377a7bb01c03d1e967344c86514",
+      "variationIds": [
+        "output-contract",
+        "trace-state",
+        "boundaries-and-cost"
+      ],
+      "taskIds": [
+        "dev-dsa-check-004",
+        "dev-dsa-check-005",
+        "dev-dsa-check-006"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "hashing",
+      "source": "client/src/pages/dsaThinking/content/linear/hashing.js",
+      "sha256": "3255af7ef8d0f48c5e2ce4a3b6779b77b957f2f7afeb10618001146d28b5e295",
+      "variationIds": [
+        "complement-lookup",
+        "frequency-counts",
+        "canonical-grouping",
+        "set-runs"
+      ],
+      "taskIds": [
+        "dev-dsa-check-007",
+        "dev-dsa-check-008",
+        "dev-dsa-check-009"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "prefix-difference",
+      "source": "client/src/pages/dsaThinking/content/linear/prefix-difference.js",
+      "sha256": "2c1ae7e06f109387a6a6ae3574b5554b7c7295277d19fc503563d6dec99bc2c8",
+      "variationIds": [
+        "static-range-sums",
+        "prefix-frequency",
+        "offline-difference",
+        "rectangle-prefix",
+        "prefix-suffix-product"
+      ],
+      "taskIds": [
+        "dev-dsa-check-010",
+        "dev-dsa-check-011",
+        "dev-dsa-check-012"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "read-write-pointers",
+      "source": "client/src/pages/dsaThinking/content/linear/read-write-pointers.js",
+      "sha256": "26bba0dee0390bc7f02aef56f688f65c5f83f01b6af3411f6b6cae7679a540b6",
+      "variationIds": [
+        "stable-filter",
+        "sorted-deduplication",
+        "three-way-partition"
+      ],
+      "taskIds": [
+        "dev-dsa-check-013",
+        "dev-dsa-check-014",
+        "dev-dsa-check-015"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "fixed-window",
+      "source": "client/src/pages/dsaThinking/content/linear/fixed-window.js",
+      "sha256": "e236f7a1cbbd4703db11f6a743b90441e5403ef67bce98188c26cd157121c040",
+      "variationIds": [
+        "fixed-sum",
+        "fixed-frequency",
+        "fixed-anagram"
+      ],
+      "taskIds": [
+        "dev-dsa-check-016",
+        "dev-dsa-check-017",
+        "dev-dsa-check-018"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "variable-window",
+      "source": "client/src/pages/dsaThinking/content/linear/variable-window.js",
+      "sha256": "15f6e00ff0bc737825237648f73597d138a58e1690a80374e23ce8afcfa0d5da",
+      "variationIds": [
+        "longest-at-most",
+        "shortest-nonnegative-sum",
+        "minimum-cover",
+        "exactly-k-via-at-most",
+        "last-seen-jump"
+      ],
+      "taskIds": [
+        "dev-dsa-check-019",
+        "dev-dsa-check-020",
+        "dev-dsa-check-021"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "sorting-selection",
+      "source": "client/src/pages/dsaThinking/content/linear/sorting-selection.js",
+      "sha256": "2bdc895014025ee130113b14dc5de2a4fd8d8ecf702c6a4e2f451f90686c17d2",
+      "variationIds": [
+        "sort-and-scan",
+        "merge-sorted-streams",
+        "partition-selection",
+        "merge-inversions"
+      ],
+      "taskIds": [
+        "dev-dsa-check-022",
+        "dev-dsa-check-023",
+        "dev-dsa-check-024"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "binary-search",
+      "source": "client/src/pages/dsaThinking/content/linear/binary-search.js",
+      "sha256": "b3de001f0688136dd530fa2c74bb2b9ab39f8623733fe5f753ce54c782a2206d",
+      "variationIds": [
+        "lower-upper-bound",
+        "monotone-predicate",
+        "rotated-order",
+        "search-answer-space",
+        "row-major-search"
+      ],
+      "taskIds": [
+        "dev-dsa-check-025",
+        "dev-dsa-check-026",
+        "dev-dsa-check-027"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "stack-queue",
+      "source": "client/src/pages/dsaThinking/content/linear/stack-queue.js",
+      "sha256": "0bb042cb45bfa21f23189a8e50f356cf75a26f97d8a9e09a163894a0b18edb5a",
+      "variationIds": [
+        "nested-delimiters",
+        "postfix-evaluation",
+        "fifo-simulation"
+      ],
+      "taskIds": [
+        "dev-dsa-check-028",
+        "dev-dsa-check-029",
+        "dev-dsa-check-030"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "monotonic-stack-deque",
+      "source": "client/src/pages/dsaThinking/content/linear/monotonic-stack-deque.js",
+      "sha256": "9f31541e124d5f15413b165fb113cef1a8ed4efc0f9b2c177207faa72271d511",
+      "variationIds": [
+        "next-greater",
+        "histogram-boundaries",
+        "window-extreme",
+        "negative-sum-shortest"
+      ],
+      "taskIds": [
+        "dev-dsa-check-031",
+        "dev-dsa-check-032",
+        "dev-dsa-check-033"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "intervals-sweep",
+      "source": "client/src/pages/dsaThinking/content/linear/intervals-sweep.js",
+      "sha256": "b3ddf86a280eff76895afd1abe9612fbb49a965cfdd85d31267083be9ee0a839",
+      "variationIds": [
+        "merge-closed",
+        "half-open-peak",
+        "union-length"
+      ],
+      "taskIds": [
+        "dev-dsa-check-034",
+        "dev-dsa-check-035",
+        "dev-dsa-check-036"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "greedy",
+      "source": "client/src/pages/dsaThinking/content/linear/greedy.js",
+      "sha256": "42441c03dbad3da8570cefca7deb338e735b4851ed57f272ea2883e60c024cbc",
+      "variationIds": [
+        "earliest-finish",
+        "farthest-reachable",
+        "minimum-jump-layers"
+      ],
+      "taskIds": [
+        "dev-dsa-check-037",
+        "dev-dsa-check-038",
+        "dev-dsa-check-039"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "running-state",
+      "source": "client/src/pages/dsaThinking/content/linear/running-state.js",
+      "sha256": "902f5f4267a223e2f1cc814d380339183077c2a8a222931f1a470a1a253f7b95",
+      "variationIds": [
+        "kadane-ending-here",
+        "product-extremes",
+        "majority-candidate",
+        "two-majority-candidates",
+        "earlier-minimum"
+      ],
+      "taskIds": [
+        "dev-dsa-check-040",
+        "dev-dsa-check-041",
+        "dev-dsa-check-042"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "matrix-traversal",
+      "source": "client/src/pages/dsaThinking/content/linear/matrix-traversal.js",
+      "sha256": "4f6c80fcb3c70756c6cae2afac987cf75993e746bcc359b69e095d39621c0fdf",
+      "variationIds": [
+        "spiral-boundaries",
+        "square-rotation",
+        "row-column-markers",
+        "staircase-search"
+      ],
+      "taskIds": [
+        "dev-dsa-check-043",
+        "dev-dsa-check-044",
+        "dev-dsa-check-045"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "linked-pointers",
+      "source": "client/src/pages/dsaThinking/content/advanced/linked-pointers.js",
+      "sha256": "dcfd9e1d426c9c55b313eed2ae39367e566813525bb3cdd9107bf2d74ca4953d",
+      "variationIds": [
+        "save-next-reverse",
+        "dummy-gap-removal",
+        "slow-fast-entry",
+        "merge-linked-frontiers"
+      ],
+      "taskIds": [
+        "dev-dsa-check-046",
+        "dev-dsa-check-047",
+        "dev-dsa-check-048"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "recursion",
+      "source": "client/src/pages/dsaThinking/content/advanced/recursion.js",
+      "sha256": "39c1dd9a276edeb8fd729c50e145c5db9919bc759cb6e9665a62178740065ff3",
+      "variationIds": [
+        "recursive-contract",
+        "divide-shrinking-region",
+        "reuse-one-half-result"
+      ],
+      "taskIds": [
+        "dev-dsa-check-049",
+        "dev-dsa-check-050",
+        "dev-dsa-check-051"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "backtracking",
+      "source": "client/src/pages/dsaThinking/content/advanced/backtracking.js",
+      "sha256": "3a2da66165605e302bf7a107480339514a6b5f8e24381f029760b86e58001a98",
+      "variationIds": [
+        "subset-choose-skip",
+        "permutation-used-choices",
+        "positive-combination-pruning",
+        "grid-path-undo"
+      ],
+      "taskIds": [
+        "dev-dsa-check-052",
+        "dev-dsa-check-053",
+        "dev-dsa-check-054"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "tree-dfs",
+      "source": "client/src/pages/dsaThinking/content/advanced/tree-dfs.js",
+      "sha256": "b8cd48a74e25db382c3b2f6bf5082e101dcd45e65c1392b91e3e9ec3c062916a",
+      "variationIds": [
+        "subtree-height-diameter",
+        "root-leaf-carried-state",
+        "tree-path-gain",
+        "lowest-common-identity"
+      ],
+      "taskIds": [
+        "dev-dsa-check-055",
+        "dev-dsa-check-056",
+        "dev-dsa-check-057"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "tree-bfs",
+      "source": "client/src/pages/dsaThinking/content/advanced/tree-bfs.js",
+      "sha256": "80c2e49543db1b7fc9a96b67b515f58cf20bd4be06bd8c3440a60b5860ed0683",
+      "variationIds": [
+        "snapshot-level-size",
+        "first-real-leaf"
+      ],
+      "taskIds": [
+        "dev-dsa-check-058",
+        "dev-dsa-check-059",
+        "dev-dsa-check-060"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "bst",
+      "source": "client/src/pages/dsaThinking/content/advanced/bst.js",
+      "sha256": "75fb16d490c39dc0c750010fa855f0ceb06b7d875618c610cee9bf64d74b4cba",
+      "variationIds": [
+        "bst-safe-subtree",
+        "ancestor-bounds",
+        "inorder-rank"
+      ],
+      "taskIds": [
+        "dev-dsa-check-061",
+        "dev-dsa-check-062",
+        "dev-dsa-check-063"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "heaps",
+      "source": "client/src/pages/dsaThinking/content/advanced/heaps.js",
+      "sha256": "5cb43958f29525bb81a03100da80e82c1cd75c4eb86298fdd583807dceadf9ea",
+      "variationIds": [
+        "bounded-top-k",
+        "heap-merge-frontiers",
+        "two-heap-median"
+      ],
+      "taskIds": [
+        "dev-dsa-check-064",
+        "dev-dsa-check-065",
+        "dev-dsa-check-066"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "trie",
+      "source": "client/src/pages/dsaThinking/content/advanced/trie.js",
+      "sha256": "89ec8e79c13edce31cc20957564ce999e91aa8e9c9415e875c94e600f4cda4ad",
+      "variationIds": [
+        "trie-terminal-prefix",
+        "trie-wildcard-branching"
+      ],
+      "taskIds": [
+        "dev-dsa-check-067",
+        "dev-dsa-check-068",
+        "dev-dsa-check-069"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "graph-traversal",
+      "source": "client/src/pages/dsaThinking/content/advanced/graph-traversal.js",
+      "sha256": "282e073b52d73906a7a46ce8a6efe8f4219c99c3fee6b9e0dd5c0c39b76e168d",
+      "variationIds": [
+        "component-outer-loop",
+        "multi-source-grid",
+        "bipartite-colouring",
+        "state-key-inventory"
+      ],
+      "taskIds": [
+        "dev-dsa-check-070",
+        "dev-dsa-check-071",
+        "dev-dsa-check-072"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "topological-order",
+      "source": "client/src/pages/dsaThinking/content/advanced/topological-order.js",
+      "sha256": "9486540af3585f9392fe61b80cb2b29a795ac7509856f2d41180fe72f0c543aa",
+      "variationIds": [
+        "unmet-dependency-queue",
+        "active-finished-dfs"
+      ],
+      "taskIds": [
+        "dev-dsa-check-073",
+        "dev-dsa-check-074",
+        "dev-dsa-check-075"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "dsu",
+      "source": "client/src/pages/dsaThinking/content/advanced/dsu.js",
+      "sha256": "c4a96d1e8812cad85bbb12d3ab3e1d730ce870de65e2666dea051bee7b884dbf",
+      "variationIds": [
+        "union-connectivity",
+        "union-cycle-edge"
+      ],
+      "taskIds": [
+        "dev-dsa-check-076",
+        "dev-dsa-check-077",
+        "dev-dsa-check-078"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "shortest-paths",
+      "source": "client/src/pages/dsaThinking/content/advanced/shortest-paths.js",
+      "sha256": "f7512cbf356a83cd8d28288e9ef80a15f4ec286d8fd030b878279c848bd1d870",
+      "variationIds": [
+        "nonnegative-relaxation",
+        "zero-one-relaxation",
+        "negative-edge-passes",
+        "all-pairs-intermediate"
+      ],
+      "taskIds": [
+        "dev-dsa-check-079",
+        "dev-dsa-check-080",
+        "dev-dsa-check-081"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "mst",
+      "source": "client/src/pages/dsaThinking/content/advanced/mst.js",
+      "sha256": "7018cd39328422002c5b1faf7e44ad11e6d06c32a5cb5676010ba8fa875777d7",
+      "variationIds": [
+        "kruskal-safe-join",
+        "prim-cut-frontier"
+      ],
+      "taskIds": [
+        "dev-dsa-check-082",
+        "dev-dsa-check-083",
+        "dev-dsa-check-084"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "graph-structure",
+      "source": "client/src/pages/dsaThinking/content/advanced/graph-structure.js",
+      "sha256": "a4611e252ffc16cd08849e60c88a4afaa2a31257844cfde6cd34e6dde6cd03aa",
+      "variationIds": [
+        "lowlink-bridge-identity",
+        "lowlink-cut-root",
+        "mutual-reachability-reference",
+        "euler-edge-contract"
+      ],
+      "taskIds": [
+        "dev-dsa-check-085",
+        "dev-dsa-check-086",
+        "dev-dsa-check-087"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "dp-state",
+      "source": "client/src/pages/dsaThinking/content/advanced/dp-state.js",
+      "sha256": "eb8ea18957919d2c643903b7468b38536f51eb091f1eac42356c52fceb0c7b49",
+      "variationIds": [
+        "memo-complete-state",
+        "grid-dependency-order",
+        "minimum-unreachable-state"
+      ],
+      "taskIds": [
+        "dev-dsa-check-088",
+        "dev-dsa-check-089",
+        "dev-dsa-check-090"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "dp-variants",
+      "source": "client/src/pages/dsaThinking/content/advanced/dp-variants.js",
+      "sha256": "784f4467e2ec233049d9082e2c76cf50d372a85ebfdc1c0a41109e6cc2b5934b",
+      "variationIds": [
+        "zero-one-capacity",
+        "unbounded-capacity",
+        "sequence-reconstruction",
+        "strict-increasing-tails",
+        "tree-selected-state",
+        "interval-split-order",
+        "subset-assignment-state",
+        "digit-state-reference"
+      ],
+      "taskIds": [
+        "dev-dsa-check-091",
+        "dev-dsa-check-092",
+        "dev-dsa-check-093"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "bits",
+      "source": "client/src/pages/dsaThinking/content/advanced/bits.js",
+      "sha256": "18a324cd12fcb6f94ee62a19d1e07a7ba393ec5417f8007154505222c3642b0d",
+      "variationIds": [
+        "xor-paired-counts",
+        "fixed-width-one-bits",
+        "bounded-subset-masks"
+      ],
+      "taskIds": [
+        "dev-dsa-check-094",
+        "dev-dsa-check-095",
+        "dev-dsa-check-096"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "math",
+      "source": "client/src/pages/dsaThinking/content/advanced/math.js",
+      "sha256": "c2bc43bd029c3f0109b88eb03a28d5880f3ca7a904a8dfa97b04a854292c3c3d",
+      "variationIds": [
+        "remainder-gcd",
+        "exact-choice-count",
+        "exact-turn-orientation"
+      ],
+      "taskIds": [
+        "dev-dsa-check-097",
+        "dev-dsa-check-098",
+        "dev-dsa-check-099"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "string-matching",
+      "source": "client/src/pages/dsaThinking/content/advanced/string-matching.js",
+      "sha256": "0bf6feef71be7ebf4c10a859a25d5b33c708c66248aeeb46a7978fec48562844",
+      "variationIds": [
+        "kmp-border-fallback",
+        "z-prefix-window",
+        "hash-filter-exact-check"
+      ],
+      "taskIds": [
+        "dev-dsa-check-100",
+        "dev-dsa-check-101",
+        "dev-dsa-check-102"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    },
+    {
+      "id": "range-structures",
+      "source": "client/src/pages/dsaThinking/content/advanced/range-structures.js",
+      "sha256": "8b8a75ef0e04de8ac78231edd1a84c3c0bd4e94d89529635553d57e00be2b843",
+      "variationIds": [
+        "dynamic-sum-reference",
+        "associative-summary-reference",
+        "range-update-contract-reference"
+      ],
+      "taskIds": [
+        "dev-dsa-check-103",
+        "dev-dsa-check-104",
+        "dev-dsa-check-105"
+      ],
+      "reviewStatus": "Pending refinement audit; preserved baseline, not a technical-review claim"
+    }
+  ],
+  "activities": [
+    {
+      "id": "reasoning-001",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "guided",
+      "questionIds": [
+        "position"
+      ]
+    },
+    {
+      "id": "reasoning-002",
+      "version": 1,
+      "guideId": "hashing",
+      "mode": "guided",
+      "questionIds": [
+        "needed",
+        "timing"
+      ]
+    },
+    {
+      "id": "reasoning-003",
+      "version": 1,
+      "guideId": "prefix-difference",
+      "mode": "guided",
+      "questionIds": [
+        "total",
+        "formula"
+      ]
+    },
+    {
+      "id": "reasoning-004",
+      "version": 1,
+      "guideId": "inward-pointers",
+      "mode": "guided",
+      "questionIds": [
+        "sum",
+        "move"
+      ]
+    },
+    {
+      "id": "reasoning-005",
+      "version": 1,
+      "guideId": "read-write-pointers",
+      "mode": "guided",
+      "questionIds": [
+        "length",
+        "order"
+      ]
+    },
+    {
+      "id": "reasoning-006",
+      "version": 1,
+      "guideId": "fixed-window",
+      "mode": "guided",
+      "questionIds": [
+        "next",
+        "best"
+      ]
+    },
+    {
+      "id": "reasoning-007",
+      "version": 1,
+      "guideId": "variable-window",
+      "mode": "guided",
+      "questionIds": [
+        "length",
+        "shrink"
+      ]
+    },
+    {
+      "id": "reasoning-008",
+      "version": 1,
+      "guideId": "sorting-selection",
+      "mode": "guided",
+      "questionIds": [
+        "rank",
+        "original"
+      ]
+    },
+    {
+      "id": "reasoning-009",
+      "version": 1,
+      "guideId": "binary-search",
+      "mode": "guided",
+      "questionIds": [
+        "first",
+        "last"
+      ]
+    },
+    {
+      "id": "reasoning-010",
+      "version": 1,
+      "guideId": "stack-queue",
+      "mode": "guided",
+      "questionIds": [
+        "valid",
+        "waiting"
+      ]
+    },
+    {
+      "id": "reasoning-011",
+      "version": 1,
+      "guideId": "monotonic-stack-deque",
+      "mode": "guided",
+      "questionIds": [
+        "wait",
+        "remove"
+      ]
+    },
+    {
+      "id": "reasoning-012",
+      "version": 1,
+      "guideId": "intervals-sweep",
+      "mode": "guided",
+      "questionIds": [
+        "count",
+        "boundary"
+      ]
+    },
+    {
+      "id": "reasoning-013",
+      "version": 1,
+      "guideId": "greedy",
+      "mode": "guided",
+      "questionIds": [
+        "count",
+        "first"
+      ]
+    },
+    {
+      "id": "reasoning-014",
+      "version": 1,
+      "guideId": "running-state",
+      "mode": "guided",
+      "questionIds": [
+        "best",
+        "zero"
+      ]
+    },
+    {
+      "id": "reasoning-015",
+      "version": 1,
+      "guideId": "matrix-traversal",
+      "mode": "guided",
+      "questionIds": [
+        "order"
+      ]
+    },
+    {
+      "id": "reasoning-016",
+      "version": 1,
+      "guideId": "linked-pointers",
+      "mode": "guided",
+      "questionIds": [
+        "head",
+        "save"
+      ]
+    },
+    {
+      "id": "reasoning-017",
+      "version": 1,
+      "guideId": "recursion",
+      "mode": "guided",
+      "questionIds": [
+        "suffix",
+        "base"
+      ]
+    },
+    {
+      "id": "reasoning-018",
+      "version": 1,
+      "guideId": "backtracking",
+      "mode": "guided",
+      "questionIds": [
+        "count",
+        "undo"
+      ]
+    },
+    {
+      "id": "reasoning-019",
+      "version": 1,
+      "guideId": "tree-dfs",
+      "mode": "guided",
+      "questionIds": [
+        "height",
+        "sum"
+      ]
+    },
+    {
+      "id": "reasoning-020",
+      "version": 1,
+      "guideId": "tree-bfs",
+      "mode": "guided",
+      "questionIds": [
+        "level"
+      ]
+    },
+    {
+      "id": "reasoning-021",
+      "version": 1,
+      "guideId": "bst",
+      "mode": "guided",
+      "questionIds": [
+        "path"
+      ]
+    },
+    {
+      "id": "reasoning-022",
+      "version": 1,
+      "guideId": "heaps",
+      "mode": "guided",
+      "questionIds": [
+        "largest"
+      ]
+    },
+    {
+      "id": "reasoning-023",
+      "version": 1,
+      "guideId": "trie",
+      "mode": "guided",
+      "questionIds": [
+        "prefix",
+        "word"
+      ]
+    },
+    {
+      "id": "reasoning-024",
+      "version": 1,
+      "guideId": "graph-traversal",
+      "mode": "guided",
+      "questionIds": [
+        "groups"
+      ]
+    },
+    {
+      "id": "reasoning-025",
+      "version": 1,
+      "guideId": "topological-order",
+      "mode": "guided",
+      "questionIds": [
+        "ready",
+        "after"
+      ]
+    },
+    {
+      "id": "reasoning-026",
+      "version": 1,
+      "guideId": "shortest-paths",
+      "mode": "guided",
+      "questionIds": [
+        "cost"
+      ]
+    },
+    {
+      "id": "reasoning-027",
+      "version": 1,
+      "guideId": "dsu",
+      "mode": "guided",
+      "questionIds": [
+        "groups",
+        "merge"
+      ]
+    },
+    {
+      "id": "reasoning-028",
+      "version": 1,
+      "guideId": "mst",
+      "mode": "guided",
+      "questionIds": [
+        "total",
+        "skip"
+      ]
+    },
+    {
+      "id": "reasoning-029",
+      "version": 1,
+      "guideId": "graph-structure",
+      "mode": "guided",
+      "questionIds": [
+        "bridge"
+      ]
+    },
+    {
+      "id": "reasoning-030",
+      "version": 1,
+      "guideId": "dp-state",
+      "mode": "guided",
+      "questionIds": [
+        "count",
+        "unreachable"
+      ]
+    },
+    {
+      "id": "reasoning-031",
+      "version": 1,
+      "guideId": "dp-variants",
+      "mode": "guided",
+      "questionIds": [
+        "best",
+        "direction"
+      ]
+    },
+    {
+      "id": "reasoning-032",
+      "version": 1,
+      "guideId": "bits",
+      "mode": "guided",
+      "questionIds": [
+        "xor",
+        "ones"
+      ]
+    },
+    {
+      "id": "reasoning-033",
+      "version": 1,
+      "guideId": "math",
+      "mode": "guided",
+      "questionIds": [
+        "gcd"
+      ]
+    },
+    {
+      "id": "reasoning-034",
+      "version": 1,
+      "guideId": "string-matching",
+      "mode": "guided",
+      "questionIds": [
+        "starts"
+      ]
+    },
+    {
+      "id": "reasoning-035",
+      "version": 1,
+      "guideId": "range-structures",
+      "mode": "guided",
+      "questionIds": [
+        "changed",
+        "range"
+      ]
+    },
+    {
+      "id": "reasoning-036",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "guided",
+      "questionIds": [
+        "value"
+      ]
+    },
+    {
+      "id": "reasoning-037",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "guided",
+      "questionIds": [
+        "keep"
+      ]
+    },
+    {
+      "id": "reasoning-038",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "guided",
+      "questionIds": [
+        "total"
+      ]
+    },
+    {
+      "id": "reasoning-039",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "guided",
+      "questionIds": [
+        "value"
+      ]
+    },
+    {
+      "id": "reasoning-040",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "guided",
+      "questionIds": [
+        "pair"
+      ]
+    },
+    {
+      "id": "reasoning-041",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "guided",
+      "questionIds": [
+        "result"
+      ]
+    },
+    {
+      "id": "reasoning-042",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "guided",
+      "questionIds": [
+        "total"
+      ]
+    },
+    {
+      "id": "reasoning-043",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "guided",
+      "questionIds": [
+        "visits"
+      ]
+    },
+    {
+      "id": "reasoning-044",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "guided",
+      "questionIds": [
+        "count"
+      ]
+    },
+    {
+      "id": "reasoning-045",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "guided",
+      "questionIds": [
+        "position"
+      ]
+    },
+    {
+      "id": "reasoning-046",
+      "version": 1,
+      "guideId": "fixed-window",
+      "mode": "independent",
+      "questionIds": [
+        "best"
+      ]
+    },
+    {
+      "id": "reasoning-047",
+      "version": 1,
+      "guideId": "variable-window",
+      "mode": "transfer",
+      "questionIds": [
+        "length"
+      ]
+    },
+    {
+      "id": "reasoning-048",
+      "version": 1,
+      "guideId": "hashing",
+      "mode": "independent",
+      "questionIds": [
+        "exists",
+        "count"
+      ]
+    },
+    {
+      "id": "reasoning-049",
+      "version": 1,
+      "guideId": "hashing",
+      "mode": "transfer",
+      "questionIds": [
+        "same"
+      ]
+    },
+    {
+      "id": "reasoning-050",
+      "version": 1,
+      "guideId": "prefix-difference",
+      "mode": "independent",
+      "questionIds": [
+        "total"
+      ]
+    },
+    {
+      "id": "reasoning-051",
+      "version": 1,
+      "guideId": "binary-search",
+      "mode": "transfer",
+      "questionIds": [
+        "position",
+        "valid"
+      ]
+    },
+    {
+      "id": "reasoning-052",
+      "version": 1,
+      "guideId": "dp-state",
+      "mode": "independent",
+      "questionIds": [
+        "coins"
+      ]
+    },
+    {
+      "id": "reasoning-053",
+      "version": 1,
+      "guideId": "shortest-paths",
+      "mode": "transfer",
+      "questionIds": [
+        "cost"
+      ]
+    },
+    {
+      "id": "reasoning-054",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "diagnostic",
+      "questionIds": [
+        "contract",
+        "trace",
+        "property",
+        "boundary",
+        "test"
+      ]
+    },
+    {
+      "id": "reasoning-055",
+      "version": 1,
+      "guideId": "foundations",
+      "mode": "diagnostic",
+      "questionIds": [
+        "contract",
+        "trace",
+        "property",
+        "boundary",
+        "test"
+      ]
+    },
+    {
+      "id": "reasoning-056",
+      "version": 1,
+      "guideId": "linked-pointers",
+      "mode": "independent",
+      "questionIds": [
+        "distinct",
+        "memory"
+      ]
+    },
+    {
+      "id": "reasoning-057",
+      "version": 1,
+      "guideId": "stack-queue",
+      "mode": "independent",
+      "questionIds": [
+        "open",
+        "change"
+      ]
+    },
+    {
+      "id": "reasoning-058",
+      "version": 1,
+      "guideId": "tree-dfs",
+      "mode": "independent",
+      "questionIds": [
+        "height",
+        "parts"
+      ]
+    },
+    {
+      "id": "reasoning-059",
+      "version": 1,
+      "guideId": "tree-bfs",
+      "mode": "independent",
+      "questionIds": [
+        "moves",
+        "repeat",
+        "work"
+      ]
+    },
+    {
+      "id": "reasoning-060",
+      "version": 1,
+      "guideId": "topological-order",
+      "mode": "transfer",
+      "questionIds": [
+        "start",
+        "remove"
+      ]
+    },
+    {
+      "id": "reasoning-061",
+      "version": 1,
+      "guideId": "intervals-sweep",
+      "mode": "transfer",
+      "questionIds": [
+        "half",
+        "closed"
+      ]
+    },
+    {
+      "id": "reasoning-062",
+      "version": 1,
+      "guideId": "greedy",
+      "mode": "transfer",
+      "questionIds": [
+        "payment",
+        "rule"
+      ]
+    },
+    {
+      "id": "reasoning-063",
+      "version": 1,
+      "guideId": "backtracking",
+      "mode": "transfer",
+      "questionIds": [
+        "count",
+        "stop"
+      ]
+    },
+    {
+      "id": "reasoning-064",
+      "version": 1,
+      "guideId": "heaps",
+      "mode": "independent",
+      "questionIds": [
+        "total",
+        "change"
+      ]
+    },
+    {
+      "id": "reasoning-065",
+      "version": 1,
+      "guideId": "dp-state",
+      "mode": "independent",
+      "questionIds": [
+        "routes",
+        "parts"
+      ]
+    },
+    {
+      "id": "reasoning-066",
+      "version": 1,
+      "guideId": "dp-variants",
+      "mode": "transfer",
+      "questionIds": [
+        "once",
+        "reuse",
+        "changed"
+      ]
+    },
+    {
+      "id": "reasoning-067",
+      "version": 1,
+      "guideId": "binary-search",
+      "mode": "independent",
+      "questionIds": [
+        "first",
+        "baseline",
+        "keep"
+      ]
+    },
+    {
+      "id": "reasoning-068",
+      "version": 1,
+      "guideId": "string-matching",
+      "mode": "independent",
+      "questionIds": [
+        "matches",
+        "comparisons",
+        "baseline"
+      ]
+    },
+    {
+      "id": "reasoning-069",
+      "version": 1,
+      "guideId": "math",
+      "mode": "transfer",
+      "questionIds": [
+        "size",
+        "signed"
+      ]
+    },
+    {
+      "id": "reasoning-070",
+      "version": 1,
+      "guideId": "range-structures",
+      "mode": "transfer",
+      "questionIds": [
+        "total",
+        "reads",
+        "cached"
+      ]
+    },
+    {
+      "id": "reasoning-071",
+      "version": 1,
+      "guideId": "recursion",
+      "mode": "independent",
+      "questionIds": [
+        "result",
+        "returns",
+        "smaller"
+      ]
+    },
+    {
+      "id": "reasoning-072",
+      "version": 1,
+      "guideId": "stack-queue",
+      "mode": "transfer",
+      "questionIds": [
+        "next",
+        "policy"
+      ]
+    },
+    {
+      "id": "reasoning-073",
+      "version": 1,
+      "guideId": "shortest-paths",
+      "mode": "transfer",
+      "questionIds": [
+        "cost",
+        "final"
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "slug": "blind-75",
+      "source": "server/src/modules/sheets/seeds/sheetSeeds/blind75.js",
+      "sha256": "59c897d9e8b9db8f97da2745ee9415fe573b685002a3f6467cf96c8063109578",
+      "topics": 17,
+      "entries": 75,
+      "uniqueLinks": 75,
+      "difficultyByEntry": {
+        "Easy": 19,
+        "Medium": 49,
+        "Hard": 7
+      }
+    },
+    {
+      "slug": "love-babbar",
+      "source": "server/src/modules/sheets/seeds/sheetSeeds/loveBabbarSeed.js",
+      "sha256": "2b95d475cb918c217159c12dc2d35ededf3c59230621956fa78dea5fa3d631c8",
+      "topics": 15,
+      "entries": 445,
+      "uniqueLinks": 419,
+      "difficultyByEntry": {
+        "Easy": 142,
+        "Medium": 219,
+        "Hard": 84
+      }
+    },
+    {
+      "slug": "neetcode-150",
+      "source": "server/src/modules/sheets/seeds/sheetSeeds/neetCodeSeed.js",
+      "sha256": "29596c0344b465d087cd34d138d9c45d6b2a6a1c153e434728de30235ee2a134",
+      "topics": 18,
+      "entries": 150,
+      "uniqueLinks": 150,
+      "difficultyByEntry": {
+        "Easy": 28,
+        "Medium": 101,
+        "Hard": 21
+      }
+    },
+    {
+      "slug": "striver-a2z",
+      "source": "server/src/modules/sheets/seeds/sheetSeeds/striverA2ZSeed.js",
+      "sha256": "d89cbd398eacf53011b02f82051a4b5568c3b7f06dee398d455f92f92c129da8",
+      "topics": 20,
+      "entries": 453,
+      "uniqueLinks": 453,
+      "difficultyByEntry": {
+        "Easy": 158,
+        "Medium": 224,
+        "Hard": 71
+      }
+    },
+    {
+      "slug": "striver-sde",
+      "source": "server/src/modules/sheets/seeds/sheetSeeds/striverSDESeed.js",
+      "sha256": "ca40d5a16f17bfbe7049ded232e1555c81731f93744140a5568ac750e6d0e97b",
+      "topics": 17,
+      "entries": 179,
+      "uniqueLinks": 179,
+      "difficultyByEntry": {
+        "Medium": 154,
+        "Hard": 19,
+        "Easy": 6
+      }
+    }
+  ],
+  "references": [
+    {
+      "file": "01-thinking-home.png",
+      "sha256": "e6e3a3da39f8a4ceaebde034c3cd336491a2cfca260cee1b5a292409ec3ebd6c",
+      "matchesSavedHash": true
+    },
+    {
+      "file": "02-practice-history.png",
+      "sha256": "66bf3ee56106d367f5233fce2d46dbcb8011fe192267af9432275cd7b9f735ba",
+      "matchesSavedHash": true
+    },
+    {
+      "file": "03-start.png",
+      "sha256": "57627bc36be0ccf1db5cafd538eafa5ff517ef3e984c87f9d4f5c32728ed1103",
+      "matchesSavedHash": true
+    },
+    {
+      "file": "04-guide.png",
+      "sha256": "ce75532845dbd5e75836e6fc099e693031d5dd20e99433c6451189a16e52953d",
+      "matchesSavedHash": true
+    },
+    {
+      "file": "05-topic-explorer.png",
+      "sha256": "975daf49145c190ac6ec05d1adf31c48fb92eedec71fb3ea1bab4c9717b36523",
+      "matchesSavedHash": true
+    },
+    {
+      "file": "06-practice-catalogue.png",
+      "sha256": "2bfb7cadcd1cc95ff2e5624a177aaf93387dc8b930c0dc59fbe065fd92c414e4",
+      "matchesSavedHash": true
+    },
+    {
+      "file": "07-mixed-practice.png",
+      "sha256": "cbfe43a99389e20e6d600374008599ab59a3560e67027e7fd48234d481d41004",
+      "matchesSavedHash": true
+    },
+    {
+      "file": "08-sheets-directory.png",
+      "sha256": "4dfecfe0c5e25b436d867f1592c04dded71f88cb08a2060b23554640365dc7a6",
+      "matchesSavedHash": true
+    },
+    {
+      "file": "09-sheet-notes.png",
+      "sha256": "8721369867ad4ca5394ad4dd6fd2e5b2def872f36f953ec45f2f69fc41b55717",
+      "matchesSavedHash": true
+    },
+    {
+      "file": "10-sheet-detail.png",
+      "sha256": "b8ca5ec24b0e79cfe439523e6df3dde13bfa553b77fdc29607d93625479dda4f",
+      "matchesSavedHash": true
+    }
+  ],
+  "sourceHashes": {
+    "client/src/data/dsaThinkingCatalog.json": "f92e9e87f2209be7ce5f177497994cf61d3c03394aef837747696dea2aeaf23e",
+    "client/src/data/dsaThinkingActivities.json": "2b29ce5d6870ac98f2bfd8f52c0f4716eb3408ff1ae06688cb8497ee8d3d0aaa",
+    "server/src/shared/content/dsaThinkingActivities.json": "2b29ce5d6870ac98f2bfd8f52c0f4716eb3408ff1ae06688cb8497ee8d3d0aaa",
+    "client/src/pages/dsaThinking/thinkingTopics.js": "eef90b765b9546afc64bbda55a286607d13d89bfff4b91aff1ef30ea6a18e452",
+    "client/src/pages/dsaThinking/practiceSets.js": "e8b5aa25db4e705700243fbdf90f1b8e7e304fcf633fa09b40a63a249fe09705",
+    "client/src/pages/dsaThinking/mixedSessions.js": "7813f668e432ea72667cd52c46738568b20b2e7059fb23c846279ba26af2b4ea",
+    "client/src/pages/dsaThinking/previewSession.js": "476e54fa510d7b0ba4eb1c65c08ba6414a75657fef48e7d044fc605c9574f52d",
+    "client/src/pages/dsaThinking/ReasoningPractice.jsx": "c7570c6246e122c4e0c5353ead1ff45df6fde2bb52bd7496c2ed84f3f67f7a9a",
+    "client/src/pages/dsaThinking/ThinkingProgress.jsx": "f61639cfd033638d3ba45d8bbf26beab788f16d341f25321ae6129ed513726f7",
+    "client/src/hooks/useProblemNotes.js": "f35ed4c28a5927596c3c9eb17f6c55ee45790fd87173a56a219196239931ecea",
+    "client/src/hooks/problemNotesSync.js": "3ae4617c675d500fdb87a7e1bcdcd7922cf6cd2b5b866fb24f5c7c7533b577a2",
+    "client/src/pages/DsaSheets/SheetsDetail.jsx": "c751a267875c15134169e706aac92df1516bc18bec550689345f83ca6c890787"
+  },
+  "verification": {
+    "readOnlyInventory": true,
+    "savedImageHashesMatched": 10,
+    "runtimeTestsRun": false,
+    "buildLintRun": false,
+    "paidCalls": false,
+    "productionCodeChanged": false,
+    "externalSourceReverification": false,
+    "learnerObservations": false
+  }
+}

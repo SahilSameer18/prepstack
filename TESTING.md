@@ -1,3 +1,20 @@
+## DSA refinement planning and owner Notes confirmation
+
+Planning-only update: reviewed refined V5 DSA sections 9–15 and the existing A1–A18/42-section audit; inspected current discovery/guide/practice/history, mixed/help and Sheets/notes persistence code; recounted canonical local source definitions without opening environment files or connecting to a database. Verified all ten saved DSA SHA256 hashes. Current source baseline: `bd78520de18b928e8692cbbd05f6c7bd7518d99a`.
+
+Inventory: 15 areas, 35 guides, 125 variations, 105 self-review tasks, 17 legacy sets, 73 activities / 132 questions, 219 progressive coaching hints / 88 answer-specific feedback entries. Five local seed sheets contain 1,302 topic entries / 1,276 links deduplicated within each sheet; these are not live/global unique counts. The first short hint-count command had a syntax typo; it made no changes and the corrected command succeeded.
+
+Owner explicitly verifies all CS Notes and says no further review is needed; owner also confirms embedding refresh completed. Recorded separately in the existing [Notes evidence](docs/content/checks/phase92-refinement-output.json). No new agent live database or deployment check. No repeat Notes review or embedding run is pending.
+
+[Plan and acceptance](docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md#910-current-93-delivery-plan--thinking-and-sheets). [Inventory evidence](docs/content/checks/phase93-refinement-plan-output.json). Documentation/source consistency and diff checks only; client/server tests, lint, build, browser and learner checks were **not rerun** for this planning-only task. No production files changed, paid calls, seed, commit or push.
+
+Owner-only commands (not executed):
+
+```powershell
+git add BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md docs/refinement-plans/phase9-inspiration/README.md docs/content/checks/phase92-refinement-output.json docs/content/checks/phase93-refinement-plan-output.json
+git commit -m "Plan DSA learning and sheet refinement and record Notes verification"
+```
+
 ## CS Notes refinement implemented locally — 1 January 2027
 
 Owner-authorized 9.2 implementation is complete as a local technical candidate: Engineering Library and corrected labelled subject schematics, stable reader, restored left section/right topic sidebars per latest owner instruction, inline diagrams with text equivalents, code copy/highlighting, six finite causal teaching examples with explicit assumptions and alternative paths, and Notes-only explicit quiz checking. Original 66 sections / 467 topics / 127 diagrams / 330 quiz questions / 267 interview questions are preserved. A full topic/field/hash/disposition ledger records 182 Keep and 285 presentation Restructure decisions; this is not independent technical review. Shared navbar/hero/fonts, DSA pages, progress, Today and account contracts remain unchanged.

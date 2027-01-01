@@ -360,5 +360,24 @@
     "server/src/shared/content/notesTeaching.json": "69a6fa1102e45bda0ffb4e5793c85d352798418547eacf7122768f960dd27fc0",
     "server/test/notes-teaching.test.js": "6dbe9d931a41c00a36eb4ec655cd73461151a9014c2b4ca23b69e45743338a00",
     "client/e2e/notes-refinement.spec.js": "fa7060ceae157689b1154f10166eabb927f6c0b0cf455f45a60878806fc4963e"
+  },
+  "ownerConfirmation": {
+    "scope": "All CS Notes, including current content and UI",
+    "verifiedBy": "Owner, explicit conversation confirmation",
+    "reviewStatus": "Verified; no further owner review required",
+    "embeddingRefresh": "Completed, owner reported",
+    "evidenceType": "Owner confirmation; historical local check results retained",
+    "newAgentLiveDatabaseCheck": false,
+    "clientServerDeployment": "Not newly confirmed",
+    "coverage": {
+      "subjects": "All CS Notes subjects",
+      "sections": 66,
+      "topics": 467,
+      "diagrams": 127,
+      "quizQuestions": 330,
+      "interviewQuestions": 267,
+      "currentNotesUi": true,
+      "appliesTo": "Every entry in phase92-content-audit.json; original hashes/dispositions retained"
+    }
   }
 }

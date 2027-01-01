@@ -16,15 +16,25 @@ Latest checks: five focused Playwright journeys passed, six homepage/model tests
 
 ## Current execution
 
-### 9.2 implemented locally — owner review next
+### Current next work — 9.3 plan ready; implementation not started
+
+- [x] Record owner verification of **all CS Notes**, with **no further Notes content/UI review required**.
+- [x] Record owner confirmation that the Notes embedding refresh is complete; no duplicate ingestion run.
+- [x] Read the refined DSA contracts, current implementation and original gap audit; verify all ten saved DSA image hashes and recount the local inventory.
+- [x] Update the existing [9.3 delivery plan](docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md#910-current-93-delivery-plan--thinking-and-sheets): eight work packages, all ten reference states, full guide/task review, preserved IDs/progress/help/notes, motion and release checks.
+- [ ] Owner authorizes 9.3 implementation; then execute the plan. This planning request makes no production changes and does not authorize deployment. 9.4+ remains paused.
+
+[Planning evidence](docs/content/checks/phase93-refinement-plan-output.json). Deployment was not newly confirmed; prior local verification records remain historical.
+
+### 9.2 implemented and owner verified — embeddings complete
 
 Owner-authorized 9.2 implementation is complete as a local technical candidate: Engineering Library and corrected labelled subject schematics, stable reader, restored left section/right topic sidebars per latest owner instruction, inline diagrams with text equivalents, code copy/highlighting, six finite causal teaching examples with explicit assumptions and alternative paths, and Notes-only explicit quiz checking. Original 66 sections / 467 topics / 127 diagrams / 330 quiz questions / 267 interview questions are preserved. A full topic/field/hash/disposition ledger records 182 Keep and 285 presentation Restructure decisions; this is not independent technical review. Shared navbar/hero/fonts, DSA pages, progress, Today and account contracts remain unchanged.
 
-Verification:35 relevant client tests,14 distinct server checks across runs,five browser journeys plus final atlas recheck,full lint,production build(517 pages/248 indexable/zero SEO warnings),local Knowledge export and parity checks. Existing large-chunk warnings remain. Six additive public explanatory units bring the local corpus1262→1268 with old IDs/content hashes unchanged; predictions/private evidence excluded. No live seed,paid embeddings,commit or deployment. Final owner visual review,real learners/physical phones and field performance remain open. The transient missing stylesheet import was fixed and is covered by the subsequent build/browser checks.
+Verification:35 relevant client tests,14 distinct server checks across runs,five browser journeys plus final atlas recheck,full lint,production build(517 pages/248 indexable/zero SEO warnings),local Knowledge export and parity checks. Existing large-chunk warnings remain. Six additive public explanatory units bring the local corpus1262→1268 with old IDs/content hashes unchanged; predictions/private evidence excluded. The agent did not perform a live embedding call or deployment during implementation. The owner now verifies all CS Notes with no further review required and confirms the embedding refresh completed. Physical-device/field measurements were not newly performed. The transient missing stylesheet import was fixed and is covered by the subsequent build/browser checks.
 
 - [x] Implement and technically verify the authorized Notes scope, including latest split sidebar preference.
 - [x] Preserve original content/progress and all1262 previous Knowledge chunks; prepare six additive local explanations.
-- [ ] Owner review of the working Notes candidate/new pilot prose, then explicit release/live ingestion.
+- [x] Owner verifies all CS Notes and confirms completed embedding refresh; no further Notes content/UI review required.
 - [ ] Human learning observations,physical-device/cross-browser and field-performance evidence remain unclaimed.
 
 
@@ -35,7 +45,7 @@ Verification:35 relevant client tests,14 distinct server checks across runs,five
 - [x] Inspect V5 8.1–8.10/current Notes components and recount local inventory: 66 sections, 467 topics, 127 diagrams, 330 quiz questions.
 - [x] Expand existing V5 section 8.11: eight work packages, six pilots plus full topic/diagram review, calm Notes motion and preservation/verification/release boundaries.
 - [x] Owner subsequently authorized end-to-end implementation; technical candidate delivered.
-- [ ] Execute the scoped plan, then record actual verification and owner review; no 9.3 implementation or deployment inferred.
+- [x] Execute the scoped Notes plan and record technical verification plus owner review/embedding confirmation. No 9.3 implementation or new deployment inferred.
 
 Existing cinema candidate/deployment records below keep their actual status. [Detailed plan](docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md#811-owner-confirmed-92-execution-plan--1-january-2027).
 

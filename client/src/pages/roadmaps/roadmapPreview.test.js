@@ -151,6 +151,8 @@ describe('approved roadmap reading and topic tasks', () => {
       'client/src/pages/roadmaps/roadmapLinks.js': '936300670fa79407fd953f2c19ad0ce1ed502da61f09a0acdf69794fab85382c',
       // 29 Dec: retain split-part outcomes before starting the shared review ladder.
       'server/src/modules/plan/planAdjust.js': '37c711bd7e5c9c4eca7c15709e3bc45b92c55d352499c03bba747042cea4debe',
+      // 31 Dec (a65d62f): register DSA Thinking skills alongside unchanged baseline entries.
+      'server/src/modules/learning/skillCatalog.json': '9b4e2f668c2238c5d617a739cc44045a59bda8f2437a62cf26a2804821eed8eb',
     };
     for (const [file, expected] of Object.entries(baseline.sourceHashes)) {
       if (presentationFiles.has(file)) continue;
