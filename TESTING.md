@@ -1,3 +1,39 @@
+## CS Notes refinement implemented locally — 1 January 2027
+
+Owner-authorized 9.2 implementation is complete as a local technical candidate: Engineering Library and corrected labelled subject schematics, stable reader, restored left section/right topic sidebars per latest owner instruction, inline diagrams with text equivalents, code copy/highlighting, six finite causal teaching examples with explicit assumptions and alternative paths, and Notes-only explicit quiz checking. Original 66 sections / 467 topics / 127 diagrams / 330 quiz questions / 267 interview questions are preserved. A full topic/field/hash/disposition ledger records 182 Keep and 285 presentation Restructure decisions; this is not independent technical review. Shared navbar/hero/fonts, DSA pages, progress, Today and account contracts remain unchanged.
+
+Verification:35 relevant client tests,14 distinct server checks across runs,five browser journeys plus final atlas recheck,full lint,production build(517 pages/248 indexable/zero SEO warnings),local Knowledge export and parity checks. Existing large-chunk warnings remain. Six additive public explanatory units bring the local corpus1262→1268 with old IDs/content hashes unchanged; predictions/private evidence excluded. No live seed,paid embeddings,commit or deployment. Final owner visual review,real learners/physical phones and field performance remain open. The transient missing stylesheet import was fixed and is covered by the subsequent build/browser checks.
+
+[Implementation evidence](docs/content/checks/phase92-refinement-output.json).
+
+Checks ran only on local fixtures3100/5175. No app tests were rerun for the preceding planning-only update; the implementation now has the executed checks above.
+
+Owner-only commands,not executed:
+
+```powershell
+git add client/src/pages/csNotes client/src/data/notesLessons.json client/src/components/learning/ReadingText.jsx client/src/components/notes/Diagram.jsx client/src/components/notes/Quiz.jsx client/src/hooks/useNotes.js client/e2e/notes-refinement.spec.js
+git add server/scripts/export-notes-teaching.cjs server/src/shared/content/notesTeaching.json server/src/modules/knowledge/chunker.js server/src/modules/knowledge/knowledge-manifest.json server/src/modules/knowledge/dsa-preview-manifest.json server/test/notes-teaching.test.js server/test/sql-knowledge.test.js server/test/lld-knowledge.test.js server/test/backend-knowledge.test.js server/test/architecture.test.js
+git add BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/content/CONTENT_REGISTER.json docs/content/SOURCES.md docs/content/checks/governance-check.cjs docs/content/checks/phase92-refinement-plan-output.json docs/content/checks/phase92-refinement-output.json docs/content/checks/phase92-content-audit.json docs/research/notes-refinement-pilot-sources.md docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md docs/refinement-plans/phase9-inspiration
+git commit -m "Refine CS Notes library, readers and interactive teaching examples"
+```
+
+Before release,new public teaching prose still needs owner review. Live Notes source text was not changed; no Notes seed is necessary for this UI. After approved deployment,the six new public units need incremental Knowledge ingestion through the established owner workflow; do not claim local export is live embedding.
+
+## CS Notes refinement plan confirmed — 1 January 2027
+
+Owner confirms unchanged numbering: plan 9.2 CS Notes next; retain the ten DSA Thinking/Sheets concepts for 9.3. Three CS Notes concepts are now saved as the library, reader and interview/quiz states. The existing V5 plan section 8.11 records eight work packages, six teaching pilots, full inventory/parity review, Notes-specific motion timings, primary-source correction gates, focused verification and the Knowledge/release boundary. Geist, approved floating navbar/homepage and all existing content/progress contracts remain. This is a planning update only; implementation is not newly authorized.
+
+Read-only local source recount: five subjects, six retained content groupings, 66 sections, 467 topics, 127 diagrams and 330 quiz questions. Source hashes/counts are in `docs/content/checks/phase92-refinement-plan-output.json`; this is not live Atlas or runtime verification. References are copied byte-for-byte with SHA256 manifests. No production code, data, deployment, new learner validation or embedding operation. Previous implementation/release records remain historical evidence, not completion of this expanded refinement.
+
+Verification for this documentation-only change: parsed planning/reference JSON, recomputed reference SHA256 hashes and source counts, checked local links, reviewed changed paths and ran `git diff --check`. Application tests/lint/build were not rerun because application code is unchanged.
+
+Owner-only commands, not executed:
+
+```powershell
+git add BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md docs/refinement-plans/phase9-inspiration docs/content/checks/phase92-refinement-plan-output.json
+git commit -m "Plan CS Notes refinement and retain DSA design references"
+```
+
 ## Cinematic landing choreography — 1 January 2027
 
 Owner authorized the full V12-based motion storyboard and implementation on the approved landing layout. Delivered a 2.2-second hero scene (readable headline settling with 160ms stagger), three bounded parallax planes, alternating first-entry left/right chapter motion, staggered resources and a quieter closing/FAQ rhythm. Existing navbar/theme, page geometry, content, progress and planner behavior remain. Compact/coarse-pointer devices get 620ms vertical entrances and static artwork; live reduced motion cancels motion. Moving hit targets pause through click dispatch before settling. Reveals do not replay on scroll-back or preference changes within the same visit.

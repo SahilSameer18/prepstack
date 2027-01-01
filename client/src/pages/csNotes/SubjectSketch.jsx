@@ -1,0 +1,13 @@
+// Labelled conceptual views, not claims about a particular storage engine.
+export default function SubjectSketch({ subject }) {
+  const box = (x, y, text, width = 96, active = false) => <g key={`${x}-${y}`} className={active ? 'is-emphasized' : undefined}><rect x={x} y={y} width={width} height="34" rx="3" /><text x={x + width / 2} y={y + 22} textAnchor="middle">{text}</text></g>;
+  const line = (x1, y1, x2, y2) => <path key={`${x1}-${y1}-${x2}-${y2}`} d={`M${x1} ${y1} L${x2} ${y2}`} />;
+  const names = { dbms: 'Illustration: index entry 103 points to the matching table row, not a storage-engine tree.', os: 'A scheduler chooses work from the ready queue for a CPU.', cn: 'A request travels from client through the network to the server; a response returns.', oops: 'Dog and Cat inherit from Animal; this sketch shows class relationships, not individual objects.', hld: 'A load balancer routes requests to service instances which access a database.' };
+  return <svg className="notes-subject-sketch" viewBox="0 0 420 180" role="img" aria-label={names[subject]}>
+    {subject === 'dbms' ? <>
+      <text x="70" y="21" textAnchor="middle">Index on id</text><text x="295" y="21" textAnchor="middle">Illustrative table</text>
+      {[101, 102, 103, 104, 105].map((id, i) => <g key={id} className={id === 103 ? 'is-emphasized' : undefined}><rect x="30" y={31 + i * 28} width="80" height="26" rx="2" /><text x="70" y={49 + i * 28} textAnchor="middle">{id}</text><rect x="212" y={31 + i * 28} width="166" height="26" rx="2" /><text x="295" y={49 + i * 28} textAnchor="middle">{id} · Row {i + 1}</text></g>)}
+      <path className="notes-sketch-accent" d="M110 100 H202 m-8 -5 8 5 -8 5" />
+    </> : subject === 'os' ? <>{box(10, 70, 'Ready queue', 116)}{line(126, 87, 158, 87)}{box(158, 70, 'Scheduler', 112, true)}{line(270, 87, 304, 87)}{box(304, 70, 'CPU', 96)}<text x="210" y="141" textAnchor="middle">Choose which thread runs next.</text></> : subject === 'cn' ? <>{box(8, 70, 'Client')}{box(160, 70, 'Network')}{box(312, 70, 'Server')}{line(104, 80, 160, 80)}{line(256, 80, 312, 80)}<path d="M304 115 H112 m8 -5 -8 5 8 5" /><text x="210" y="48" textAnchor="middle">Request →</text><text x="210" y="148" textAnchor="middle">← Response</text></> : subject === 'oops' ? <>{box(160, 18, 'Animal', 100)}<path d="M210 53 L203 66 H217 Z M210 66 V91 H92 V116 M210 91 H328 V116" />{box(42, 116, 'Dog', 100)}{box(278, 116, 'Cat', 100)}</> : <>{box(2, 72, 'Client', 66)}{line(68, 89, 88, 89)}{box(88, 72, 'Balancer', 88, true)}<path d="M176 89 H190 V42 H213 M190 89 V134 H213 M309 42 H326 V89 H342 M309 134 H326 V89" />{box(213, 25, 'Service A')}{box(213, 117, 'Service B')}{box(342, 72, 'Data', 70)}</>}
+  </svg>;
+}

@@ -1,3 +1,11 @@
+## Latest 9.2 owner instruction and delivery — 1 January 2027
+
+The owner authorized end-to-end implementation after section8.11 planning. During implementation they explicitly restored the earlier split desktop sidebar: section navigation left, main lesson centre, topic outline right. This latest instruction supersedes one-sidebar/no-third-panel design alternatives in sections8.1,8.7 and8.11; mobile retains drawers and local contents. All functional/technical/preservation requirements remain.
+
+Owner-authorized 9.2 implementation is complete as a local technical candidate: Engineering Library and corrected labelled subject schematics, stable reader, restored left section/right topic sidebars per latest owner instruction, inline diagrams with text equivalents, code copy/highlighting, six finite causal teaching examples with explicit assumptions and alternative paths, and Notes-only explicit quiz checking. Original 66 sections / 467 topics / 127 diagrams / 330 quiz questions / 267 interview questions are preserved. A full topic/field/hash/disposition ledger records 182 Keep and 285 presentation Restructure decisions; this is not independent technical review. Shared navbar/hero/fonts, DSA pages, progress, Today and account contracts remain unchanged.
+
+Verification:35 relevant client tests,14 distinct server checks across runs,five browser journeys plus final atlas recheck,full lint,production build(517 pages/248 indexable/zero SEO warnings),local Knowledge export and parity checks. Existing large-chunk warnings remain. Six additive public explanatory units bring the local corpus1262→1268 with old IDs/content hashes unchanged; predictions/private evidence excluded. No live seed,paid embeddings,commit or deployment. Final owner visual review,real learners/physical phones and field performance remain open. The transient missing stylesheet import was fixed and is covered by the subsequent build/browser checks.
+
 ## Authorized cinematic landing storyboard — 1 January 2027
 
 Owner requests a full landing-page motion pass using both V12 documents. This supersedes the earlier cautious homepage motion direction, preserves the approved layout/navbar and does not authorize lesson redesign, deployment or new dependencies. Surface: Persuade with Experience as supporting intent. Motion intensity: high at the opening, medium at chapter handoffs, quiet during reading/input. Existing Geist, colour tokens, source content and native scrolling stay intact.
@@ -751,6 +759,67 @@ Recommended R4/R5 work slices:
 | Comprehension | Actual novice pilot can explain problem, trace causes and effect, define term correctly, answer a fresh question and find advanced depth without help; experienced reviewer checks caveats/implementation trade-offs. Compare baseline and revised study, record misunderstanding and repeat failures; no unsupported claims of MAANG readiness. |
 
 V4 adds design/detail within R4/R5, G3 and G5/G6. Re-estimate after baseline/pilots; no new phase. For all 66 sections/467 topics at baseline, apply §8.4 rubric and retain complete content review; correct high-risk misconceptions first, don't use polished typography or visual inspection as substitute for proof. All five subjects and HLD cases receive the same editorial quality while visual teaching form differs according to content. Verify actual dark/mobile designs and interaction clips before final approval; normalize global chrome across three concepts. The owner requested recording the direction, not publication or execution. No scope creep outside Phase 9.0–9.3.
+
+
+### 8.11 Owner-confirmed 9.2 execution plan — 1 January 2027
+
+**Decision and scope:** retain numbering. 9.2 is CS Notes; the ten newly supplied DSA images are saved for 9.3. The three subsequent CS Notes images are the 9.2 reference set. This is planning authorization, not permission to begin production changes or release. Preserve the approved homepage, floating navbar, menu/profile/theme behavior and Geist/Geist Mono. The serif wordmarks/headings and alternative navbars in the concepts do not override the owner's existing decisions. Sections 8.1–8.10 remain binding; this breakdown makes their delivery concrete.
+
+**Reference mapping:** `phase9-inspiration/cs-notes-v5/03-engineering-library.png` guides `/notes`; `02-reader-lost-update.png` guides a reader's worked-example state; `01-interview-check.png` guides interview/quiz feedback within that same reader. They do not create three separate applications. Keep `/notes/:subject` and `/notes/:subject/:sectionId` plus their existing hash links. The ten DSA references and their source hashes are retained separately under `phase9-inspiration/dsa-v5/` for 9.3.
+
+**Current local source inventory, recounted during planning:**
+
+| Subject | Sections | Topics | Diagrams | Quiz questions |
+|---|---:|---:|---:|---:|
+| Operating Systems | 11 | 84 | 11 | 55 |
+| DBMS | 10 | 76 | 16 | 50 |
+| Computer Networks | 10 | 70 | 12 | 50 |
+| Java & OOP | 12 | 76 | 4 | 60 |
+| System Design, both existing groups | 23 | 161 | 84 | 115 |
+| **Total** | **66** | **467** | **127** | **330** |
+
+These are source counts, not a live Atlas query or a new content-review claim. Preserve the six existing content groupings, including HLD foundations/cases. Evidence: `docs/content/checks/phase92-refinement-plan-output.json`. Re-pin content/ID/anchor/quiz/Knowledge hashes before implementation; rederive the current Knowledge-unit count rather than copying a historical number. Existing diagram bindings, structured presentation metadata, legacy support and paragraph helpers are useful foundations, not work to throw away.
+
+| Order | Work package | What we will build and why | Acceptance |
+|---|---|---|---|
+| 1 | Preservation and gap map | Inventory every topic, diagram, code/table field, interview answer, quiz and route. Classify each topic Keep / Simplify / Restructure / Deepen / Correct with an explicit reason. Inspect the existing reviewed/legacy renderers before changing them. | All current units accounted for; no missing field, changed ID, lost caveat or silent quiz change. Baseline is reproducible. |
+| 2 | Engineering Library | A clear catalogue opening and scoped search, featured DBMS spread and four illustrated subject entries. Use the supplied atlas composition and actual subject routes, metadata and access rules. Technical illustrations use accessible live labels. | Five subjects equally reachable; real loading/error/empty/search states; no guessed counts or fabricated resume state. Preserve existing semantic search/Ask contracts. |
+| 3 | One coherent reader | A stable readable column, wider technical plates, one optional desktop contents area, mobile contents drawer and compact within-section outline. Combine topic explanation into a connected lesson rather than repeating a box/label pattern mechanically. | Existing subject picker, active/expanded section, previous/next, sources, report action, self-check meaning and old anchors work. No permanent competing third panel. 64ch is the shared starting role, calibrated within the V5 55–70ch range. |
+| 4 | Flagship worked example | Build the DBMS lost-update pilot first: precise chronological lanes, prediction before result, manual Previous/Next/Replay, stored value and corresponding explanation. Provide a prevented-path comparison with explicitly stated assumptions. | Start before the answer; trace state, label and operation update together; no automatic advance. A text equivalent and stacked mobile chronology are complete. Review actual database/statement/isolation caveats against primary sources before changing claims. |
+| 5 | Five further pilots and full content pass | OS counter race; networking HTTP/HTTPS/TLS; Java generics; HLD cache hit/miss; HLD last-seat booking. Then finish all remaining topic dispositions and diagram checks across the complete inventory. | Interaction only where it explains a cause/state change; static figures remain valid. Retain normal path, failure cases, guarantees, trade-offs and harder interview follow-ups. Every edited technical example has a checked model/source record; not all 127 diagrams need animation. |
+| 6 | Interview and knowledge checks | Integrate try-first interview answer disclosure, existing quiz selection/check/retry/score, useful misconception feedback, sources and contextual Ask in the same reading flow. | Selection is neutral until the existing check action; wrong/correct status is explicit and not colour-only. Keep original IDs, scoring, guest/auth/account boundaries and saved evidence. New illustrative checks are not silently added to persisted quiz scores. Offer another example only when an actual validated variant exists. |
+| 7 | Purposeful motion and responsive polish | Apply the Notes motion score below; align headings, code, diagrams, sidebars and next actions across light/soft-dark and narrow/wide layouts. Keep controls responsive during transitions. | No marketing-style cinema on reading prose, no moving paragraphs or blocked reading. Native scroll/zoom, visible keyboard focus, reduced-motion equivalent, readable labels/code and reliable scrolled drawer/anchor offsets. |
+| 8 | Verification and handoff | Verify changed rendering/model behavior with focused tests, browser evidence and actual source/ID parity. Review the diff and update the existing records last. | No data/progress loss. Record actual results separately from unobserved human/phone/performance outcomes. Obtain owner review of the working pilot before broadly replicating its interaction pattern; final publication remains a separate decision. |
+
+**Implementation sequence:** baseline → catalogue/reader shell → DBMS working pilot and owner review → five other subject-specific pilots → full 467-topic / 127-diagram audit with targeted changes → checks/motion/accessibility → closeout. The six pilots do not replace the full review, and full review does not mean rewriting already-correct material. Keep code changes localized and reuse the installed stack.
+
+#### Reference corrections and conflict resolution
+
+- Use the actual PrepStack logo, Geist fonts, tokens and approved floating navbar. Do not copy inconsistent screenshot headers, serif body text or tiny mockup-sized labels.
+- The DBMS catalogue drawing needs correction before implementation: use one internally consistent, correctly labelled index illustration and matching table keys, as required by 8.6. Do not ship the mockup's literal B-Tree labels/data merely because they look attractive.
+- The reader image is a completed trace, not the initial state. Its stored outcome is conditional on the stated simplified stale-overwrite model; explain actual engine/isolation/statement differences. A transaction by itself is not presented as a universal remedy. Section names in both sidebars come from the real catalogue.
+- The quiz image shows feedback after checking. Selecting an option alone must not expose correctness. Preserve the existing grading action and guest/authenticated behavior; the new pilot's check is distinct from existing saved quiz evidence unless deliberately versioned.
+- Use short, connected paragraphs and plain wording, while preserving technical terms, mechanisms, counterexamples and interview depth. Optional advanced disclosure must not hide essential prerequisites or failure cases.
+- `Notes.jsx` currently starts/cancels semantic requests but does not check a request identity before committing results. Record this as a source-observed race risk; reproduce it with controlled responses before claiming a runtime bug or choosing its localized fix. Preserve the existing debounce/quota/service rather than add another search backend.
+
+#### 9.2 motion storyboard and timing
+
+This follows V12 Read/Operate intent and V5 8.9. It does not reuse the 2.2-second landing scene. Timing is calibrated against actual existing tokens; approved navbar/theme timings remain untouched.
+
+| Moment | Planned motion | Timing / safeguards |
+|---|---|---|
+| Library arrival | Subtle illustration/rule settle; headline, search and subject links immediately present | 180–300ms, 6–12px at most; optional noncritical art accents 35–55ms apart. No moving body copy. |
+| Subject action | Small ink/arrow response and clear focus | About 90–160ms visual feedback; immediate navigation/state. Touch and keyboard equivalents. |
+| Search | Actual pending/results/error state, restrained list transition if useful | Preserve existing request debounce; no artificial wait, stale result or animation-driven fetch. |
+| Contents/drawer | Active indicator follows the real section; anchored drawer transition | Existing shared quick/disclosure tokens, around 160–240ms where appropriate; focus restoration, hash offset, rapid reversal and reduced motion. |
+| Manual diagram step | Model changes immediately; relevant marker/operation follows with bounded movement | About 180–300ms or calibrated restrained selection spring; exact labels/values never count up. Previous/Reset can retarget mid-motion. |
+| Answer/quiz | Neutral selection, requested disclosure, inline status and explanation | Roughly 160–240ms disclosure; grade/state immediate. No shake, confetti, automatic advance or unsolicited scroll. |
+| Sources/Ask/next | Quiet optional disclosure or native link | No covering the article, invented loading or forced interaction; preserve citations, errors and contextual subject. |
+| Reduced/compact | Static state or instant equivalent; mobile chronology instead of shrunk desktop timeline | Remove spatial decoration; preserve controls, text alternatives, supported zoom and safe areas. |
+
+**Verification scope:** full inventory/legacy-field parity; concept-to-diagram placement and old `#diagrams` links; all modified golden traces and boundary states; quiz/question/answer hashes and existing account semantics; source/Ask/search availability and controlled stale-response scenarios; loading, failed, empty and resume states only where supported. Inspect actual light/dark desktop/mobile, keyboard, text zoom, focus, native anchors, rapid step/reversal/reset and live reduced-motion changes. Run relevant Notes/diagram/quiz/model tests, client lint/build and targeted server tests if their contracts or public content change. Content corrections require primary sources and the normal governance checks. No unrelated full planner reruns for CSS. Physical-device checks, independent technical/human learning review and measured field performance remain separate and must not be fabricated.
+
+**Knowledge/release boundary:** no embedding refresh for CSS/presentation alone. Changed public lesson text/URLs requires the existing reviewed Knowledge/SEO export and stable-ID/diff checks, with live ingestion separately approved. No paid provider calls, production seed, new schema/progress API, scheduler/Today change or deployment in planning or styling. 9.3 references are retained, not authorization to implement DSA in the Notes pass.
 
 
 ## 9. 9.3 — DSA Thinking: product and information architecture

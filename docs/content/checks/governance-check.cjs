@@ -19,6 +19,20 @@ const oneOf = (value, allowed, label) => assert.ok(allowed.includes(value), `Inv
 const byId = items => new Map(items.map(item => [item.id, item]));
 
 assert.equal(register.schemaVersion, 1, 'Unsupported register version');
+if (register.notesRefinement) {
+  const batch = register.notesRefinement;
+  const { buildNotesTeaching } = require('../../../server/scripts/export-notes-teaching.cjs');
+  const { buildChunks } = require('../../../server/src/modules/knowledge/chunker');
+  const models = JSON.parse(read(batch.model));
+  assert.equal(models.length, batch.pilots);
+  assert.deepEqual(buildNotesTeaching(models), JSON.parse(read(batch.export)));
+  assert.equal(buildChunks().length, batch.localChunks);
+  assert.equal(buildChunks({ includeNotesTeaching: false }).length, batch.previousChunks);
+  assert.equal(batch.sourceTextChanged, false);
+  assert.equal(batch.progressMigration, false);
+  assert.equal(batch.liveIngestion, 'not-run');
+  [batch.sourceNotes, batch.audit, batch.evidence].forEach(exists);
+}
 if (register.backendCompletion) {
   const batch = register.backendCompletion;
   const { buildBackendKnowledge } = require('../../../server/scripts/export-backend-knowledge.cjs');
@@ -31,11 +45,11 @@ if (register.backendCompletion) {
   assert.equal(batch.progressMigration, false);
   for (const [file, expected] of Object.entries(batch.contentHashes)) assert.equal(hash(read(file)), expected, `Stale Backend completion content: ${file}`);
   assert.deepEqual(JSON.parse(read(batch.knowledge.export)), buildBackendKnowledge());
-  const previous = buildChunks({ includeBackend: false });
+  const previous = buildChunks({ includeBackend: false, includeNotesTeaching: false });
   const retained = JSON.parse(read('docs/research/data/backend-phase146-knowledge-baseline.json'));
   assert.equal(previous.length, retained.count);
   assert.equal(sha256(JSON.stringify(previous.map(chunk => ({ id: chunk.chunkId, hash: chunk.contentHash, embedKey: chunk.embedKey })))), retained.digest);
-  assert.equal(buildChunks().length, batch.knowledge.localAndLiveTotal);
+  assert.equal(buildChunks({ includeNotesTeaching: false }).length, batch.knowledge.localAndLiveTotal);
   exists(batch.evidence); exists(batch.knowledge.liveEvidence); exists(batch.knowledge.retrievalEvidence);
 }
 if (register.sqlCompletion) {
@@ -55,12 +69,12 @@ if (register.sqlCompletion) {
   assert.deepEqual(JSON.parse(read('server/src/shared/content/sqlTeaching.json')), sql.buildSqlKnowledge());
   const { buildChunks, sha256 } = require('../../../server/src/modules/knowledge/chunker');
   const baselineSql = JSON.parse(read('docs/research/data/sql-phase5354-knowledge-baseline.json'));
-  const legacy = buildChunks({ includeSql: false, includeBackend: false });
+  const legacy = buildChunks({ includeSql: false, includeBackend: false, includeNotesTeaching: false });
   assert.equal(legacy.length, baselineSql.chunks);
   assert.equal(sha256(JSON.stringify(legacy.map(chunk => [chunk.chunkId, chunk.contentHash]))), baselineSql.contentDigest);
   // This is SQL's historical checkpoint. Later additive teaching is checked
   // separately instead of rewriting the earlier preservation baseline.
-  assert.equal(buildChunks({ includeBackend: false }).length, batch.knowledge.localTotal);
+  assert.equal(buildChunks({ includeBackend: false, includeNotesTeaching: false }).length, batch.knowledge.localTotal);
   assert.equal(batch.progressMigration, false);
 }
 if (register.lldDesignImplementation) {
@@ -158,8 +172,8 @@ if (register.dsaThinkingIntegration) {
   assert.equal(new Set(units.map(unit => unit.guideId)).size, integration.guides);
   const published = JSON.parse(read('server/src/modules/knowledge/knowledge-manifest.json'));
   const preview = JSON.parse(read('server/src/modules/knowledge/dsa-preview-manifest.json'));
-  assert.equal(published.totalChunks, integration.publishedChunks);
-  assert.equal(preview.totalChunks, integration.previewChunks);
+  assert.equal(published.totalChunks, integration.publishedChunks + (register.notesRefinement?.pilots || 0));
+  assert.equal(preview.totalChunks, integration.previewChunks + (register.notesRefinement?.pilots || 0));
   assert.deepEqual(preview.chunkIds, published.chunkIds, 'Legacy manifest alias must match the public corpus');
   for (const unit of units) assert.ok(published.chunkIds.includes(`dsa:${unit.id}`), 'Approved DSA unit missing from public corpus');
 }

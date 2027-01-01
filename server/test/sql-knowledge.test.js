@@ -37,12 +37,12 @@ describe('Public SQL Knowledge explanations', () => {
   });
 
   it('appends SQL without changing any of the 984 existing chunks', async () => {
-    const previous = buildChunks({ includeSql: false, includeBackend: false });
+    const previous = buildChunks({ includeSql: false, includeBackend: false, includeNotesTeaching: false });
     assert.equal(previous.length, 984);
     // The previous production manifest and every content hash remain an independent baseline.
     const baseline = require('../../docs/research/data/sql-phase5354-knowledge-baseline.json');
     assert.equal(sha256(JSON.stringify(previous.map((chunk) => [chunk.chunkId, chunk.contentHash]))), baseline.contentDigest);
-    const all = buildChunks({ includeBackend: false });
+    const all = buildChunks({ includeBackend: false, includeNotesTeaching: false });
     assert.deepEqual(all.slice(0, previous.length), previous);
     assert.equal(all.length, previous.length + teaching.units.length);
     for (const chunk of all.slice(previous.length)) {

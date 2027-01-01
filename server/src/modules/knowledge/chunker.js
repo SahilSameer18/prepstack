@@ -12,6 +12,7 @@ const dsaPreview = require("../../shared/content/dsaThinkingPreview.json");
 const lldTeaching = require("../../shared/content/lldTeaching.json");
 const sqlTeaching = require("../../shared/content/sqlTeaching.json");
 const backendTeaching = require("../../shared/content/backendTeaching.json");
+const notesTeaching = require("../../shared/content/notesTeaching.json");
 
 const CHUNKER_VERSION = "v2";
 // Static literal requires so server/test/architecture.test.js can verify module boundaries.
@@ -212,6 +213,7 @@ function buildChunks({
   includeLld = true,
   includeSql = true,
   includeBackend = true,
+  includeNotesTeaching = true,
 } = {}) {
   const opts = { embeddingModel, embeddingDims };
   const chunks = [];
@@ -222,6 +224,7 @@ function buildChunks({
       chunks.push(...chunkNoteSection(subjectSlug, mod.subject, section, opts));
     }
   }
+
 
   for (const roadmap of roadmapCatalog) {
     chunks.push(...chunkRoadmap(roadmap, opts));
@@ -303,6 +306,15 @@ function buildChunks({
       chunks.push(makeChunk({
         chunkId: `backend:${unit.id}`,
         sourceType: 'backend', subject: 'backend', sectionId: unit.id,
+        title: unit.title, url: unit.url, text: unit.text, ...opts,
+      }));
+    }
+  }
+  if (includeNotesTeaching) {
+    for (const unit of notesTeaching.units) {
+      chunks.push(makeChunk({
+        chunkId: `notes:pilot:${unit.id}`, sourceType: 'notes',
+        subject: unit.subject, sectionId: unit.sectionId,
         title: unit.title, url: unit.url, text: unit.text, ...opts,
       }));
     }

@@ -7,8 +7,9 @@ import ProgressRing from "../../pages/DsaSheets/components/ProgressRing";
 const LETTERS = ["A", "B", "C", "D"];
 
 // A short multiple-choice quiz. Pick an answer to see whether it was right and why; the score shows when every question is answered.
-const Quiz = ({ quiz, onComplete, disabled = false, showSummary = true }) => {
+const Quiz = ({ quiz, onComplete, disabled = false, showSummary = true, confirmAnswers = false }) => {
   const [picks, setPicks] = useState(() => emptyPicks(quiz));
+  const [drafts, setDrafts] = useState(() => emptyPicks(quiz));
   const score = scoreQuiz(quiz, picks);
   const calm = useReducedMotion();
 
@@ -37,12 +38,12 @@ const Quiz = ({ quiz, onComplete, disabled = false, showSummary = true }) => {
                     key={option}
                     type="button"
                     disabled={answered || disabled}
-                    onClick={() => chooseAnswer(i, o)}
-                    aria-pressed={chosen === o}
+                    onClick={() => confirmAnswers ? setDrafts(value => value.map((answer, index) => index === i ? o : answer)) : chooseAnswer(i, o)}
+                    aria-pressed={(answered ? chosen : drafts[i]) === o}
                     className={`flex items-start gap-3 text-left px-4 py-3 min-h-[44px] rounded-xl border text-base transition-colors duration-300 ${
                       isRight ? "border-ok-solid/40 bg-ok-solid/10 text-fg"
                         : isWrongPick ? "border-bad-solid/40 bg-bad-solid/10 text-fg"
-                        : "border-ink/[0.1] bg-card text-fg-3 hover:border-ink/[0.22] disabled:hover:border-ink/[0.1]"
+                        : confirmAnswers && drafts[i] === o ? "border-brand bg-brand/10 text-fg" : "border-ink/[0.1] bg-card text-fg-3 hover:border-ink/[0.22] disabled:hover:border-ink/[0.1]"
                     } ${answered ? "cursor-default" : "cursor-pointer"}`}
                   >
                     <span className="font-ui font-bold text-xs mt-0.5 w-5 shrink-0 text-muted">{LETTERS[o]}</span>
@@ -53,6 +54,8 @@ const Quiz = ({ quiz, onComplete, disabled = false, showSummary = true }) => {
                 );
               })}
             </div>
+            {confirmAnswers && !answered && <button type="button" disabled={disabled || drafts[i] === null} onClick={() => chooseAnswer(i, drafts[i])} className="inline-flex min-h-11 items-center rounded-md border border-brand/30 px-4 text-sm font-semibold text-brand disabled:opacity-50">Check answer</button>}
+            {confirmAnswers && answered && <p role="status" className="text-sm font-semibold text-fg">{chosen === q.answer ? 'Correct.' : 'Not quite. Review the explanation below.'}</p>}
             <AnimatePresence initial={false}>
               {answered && (
                 <motion.div
@@ -78,7 +81,7 @@ const Quiz = ({ quiz, onComplete, disabled = false, showSummary = true }) => {
           <button
             type="button"
             disabled={disabled}
-            onClick={() => { setPicks(emptyPicks(quiz)); onComplete?.(null); }}
+            onClick={() => { setPicks(emptyPicks(quiz)); setDrafts(emptyPicks(quiz)); onComplete?.(null); }}
             className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-brand-hover"
           >
             <ArrowCounterClockwise aria-hidden="true" /> Try again

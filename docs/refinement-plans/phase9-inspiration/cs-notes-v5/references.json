@@ -1,0 +1,21 @@
+{
+  "scope": "9.2 CS Notes",
+  "status": "Owner-supplied visual references; existing Geist/approved navbar/actual data and contracts take precedence. Not implementation or runtime evidence.",
+  "files": [
+    {
+      "file": "01-interview-check.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-d5612ab6-589d-420c-bd0d-800b6fbc5902.png",
+      "sha256": "3faaf88443001196eaea34896275ad129989745264a711574aefd8744fe46841"
+    },
+    {
+      "file": "02-reader-lost-update.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-a24a8034-c06b-4d7f-80b4-728435f5aa2c.png",
+      "sha256": "b39ef67f9fd31348ccf825c99ecd4601d0675314ab15bd169b0f71535214d905"
+    },
+    {
+      "file": "03-engineering-library.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-74a9d161-400a-4cda-8bdc-13d9ea9f8e2f.png",
+      "sha256": "46d240abbb59179e577f3b9355c99129deeee38e4162fdd41bba54f01f5687d9"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "chunkerVersion": "v2",
-  "totalChunks": 1262,
+  "totalChunks": 1268,
   "chunkIds": [
     "backend:backend.authorization:identity-and-authority",
     "backend:backend.authorization:one-policy",
@@ -836,6 +836,12 @@
     "lld:lld-guide-validation-errors:prepare-first-commit-second",
     "lld:lld-guide-validation-errors:test-the-state-after-the-error",
     "lld:lld-guide-validation-errors:there-are-different-kinds-of-checks",
+    "notes:pilot:cn-https-flow",
+    "notes:pilot:dbms-lost-update",
+    "notes:pilot:hld-cache-staleness",
+    "notes:pilot:hld-seat-reservation",
+    "notes:pilot:java-generics-contract",
+    "notes:pilot:os-counter-race",
     "oops-abstraction#abstract-class-or-interface-4",
     "oops-abstraction#abstract-classes-1",
     "oops-abstraction#abstraction-as-a-contract-0",

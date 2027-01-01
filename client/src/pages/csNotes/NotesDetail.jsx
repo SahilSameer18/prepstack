@@ -13,7 +13,7 @@ import { PageErrorState } from '../../components/ui/ErrorComponents';
 import SelectField from '../../components/ui/SelectField';
 import Accordion from '../../components/ui/Accordion';
 import Quiz from '../../components/notes/Quiz';
-import ReadingText from '../../components/learning/ReadingText';
+import ReadingText from './NotesText';
 import '../../components/learning/learning.css';
 import { topicId, presentationFor, outlineOf, subjectReferences } from './notesPresentation';
 import Diagram from '../../components/notes/Diagram';
@@ -21,6 +21,9 @@ import AskPrepStack from '../../components/notes/AskPrepStack';
 import { formatDate } from '../../utils/formatDate';
 import { CONTACT_EMAIL } from '../../data/contact';
 import { SPRING } from "../../utils/motion";
+import NotesLesson from './NotesLesson';
+import { lessonFor, notesLessons } from './notesLessons';
+import './notes.css';
 
 // ── Sections written before the new template (no lastChecked): their topics keep the old blocks ────────────────
 // One neutral look for every block; amber marks the interview answer and red the traps, as everywhere else in the app.
@@ -102,14 +105,15 @@ const Aside = ({ label, tone, rule, children, layout }) => (
   </div>
 );
 
-const TopicCard = ({ topic, fields, diagrams, firstDiagram }) => (
+const TopicCard = ({ sectionId, topic, fields, diagrams, firstDiagram }) => (
   <article id={topicId(topic.name)} className="notes-topic text-left">
     <h3>{topic.name}</h3>
     <ReadingText text={topic.definition} layout={fields?.definition} className="notes-definition" />
     <div className="mt-7 space-y-7">
       <Aside label="Why it matters" tone="text-brand" rule="border-brand/50" layout={fields?.why}>{topic.why}</Aside>
       <Aside label="Example" tone="text-muted" rule="border-ink/[0.25]" layout={fields?.example}>{topic.example}</Aside>
-      {diagrams?.map((diagram, index) => <div key={diagram.caption} id={firstDiagram && index === 0 ? 'diagrams' : undefined}><Diagram diagram={diagram} caption={<ReadingText text={diagram.caption} />} /></div>)}
+      {lessonFor(sectionId, topic.name) && <NotesLesson lesson={lessonFor(sectionId, topic.name)} />}
+      {diagrams?.map((diagram, index) => <div key={diagram.caption} id={firstDiagram && index === 0 ? 'diagrams' : undefined}><Diagram diagram={diagram} textView caption={<ReadingText text={diagram.caption} />} /></div>)}
       <Aside label="How it fails" tone="text-bad" rule="border-bad-solid/50" layout={fields?.failure}>{topic.failure}</Aside>
     </div>
   </article>
@@ -121,7 +125,7 @@ const relatedLinks = (links) => [
   ...links.roadmapSteps.map((target) => { const [slug, step] = target.split(':'); return { key: target, path: `/roadmaps/${slug}#${step}`, label: `Roadmap: ${slug.replace(/-/g, ' ')}` }; }),
 ];
 
-const OnThisPage = ({ outline }) => {
+const OnThisPage = ({ outline, onPick }) => {
   const ids = outline.flatMap((o) => [o.id, ...(o.sub || []).map((s) => s.id)]);
   const active = useActiveHeading(ids, 184);
   const link = (item, small) => (
@@ -135,7 +139,7 @@ const OnThisPage = ({ outline }) => {
     </a>
   );
   return (
-    <nav aria-label="On this page" className="notes-outline text-left">
+    <nav aria-label="On this page" className="notes-outline text-left" onClick={onPick}>
       <p className="mb-2 font-code text-xs uppercase tracking-[0.14em] text-muted">On this page</p>
       <ul className="space-y-0.5 border-l border-ink/[0.1] pl-3">
         {outline.map((o) => (
@@ -161,11 +165,11 @@ const ReviewedSection = ({ section }) => {
     </div>
 
     {presentation.overview.length > 0 && <section id="diagrams" aria-label="Section diagrams" className="space-y-5">
-      {presentation.overview.map(diagram => <Diagram key={diagram.caption} diagram={diagram} />)}
+      {presentation.overview.map(diagram => <Diagram key={diagram.caption} diagram={diagram} textView />)}
     </section>}
     <div>
       <Heading id="topics">Topics</Heading>
-      <div>{section.topics.map(topic => <TopicCard key={topic.name} topic={topic} fields={presentation.fields[topic.name]} diagrams={presentation.grouped[topic.name]} firstDiagram={!presentation.overview.length && firstDiagramTopic === topic.name} />)}</div>
+      <div>{section.topics.map(topic => <TopicCard key={topic.name} sectionId={section.id} topic={topic} fields={presentation.fields[topic.name]} diagrams={presentation.grouped[topic.name]} firstDiagram={!presentation.overview.length && firstDiagramTopic === topic.name} />)}</div>
     </div>
 
     <div>
@@ -185,6 +189,7 @@ const ReviewedSection = ({ section }) => {
       <div className="text-left">
         {section.questions.map((q) => (
           <Accordion flat key={q.question} title={q.question}>
+            <p className="notes-interview-prompt">Try explaining it in your own words, then compare with this answer.</p>
             <ReadingText text={q.answer} className="text-fg-2 text-base" />
           </Accordion>
         ))}
@@ -193,7 +198,8 @@ const ReviewedSection = ({ section }) => {
 
     <div>
       <Heading id="quiz">Check yourself</Heading>
-      <div className="mt-6"><Quiz quiz={section.quiz} onComplete={(correct) => setQuizDone(correct !== null)} /></div>
+      <p className="notes-interview-prompt">Choose an answer, then check it. Your reading position does not depend on your score.</p>
+      <div className="mt-6"><Quiz quiz={section.quiz} confirmAnswers onComplete={(correct) => setQuizDone(correct !== null)} /></div>
       {quizDone && !user && !authLoading && (
         <div className="mt-4">
           <SignInNotice text="This score is not saved. Sign in to keep track of your progress in My plan." />
@@ -282,6 +288,7 @@ export default function NotesDetail() {
   const { data: noteConfig, loading, error } = useNotes(subject);
   const gate = useLoadingGate(loading);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isOutlineOpen, setIsOutlineOpen] = useState(false);
 
   // Native dialogs share the document scroll lock in index.css; only the breakpoint is local.
   useEffect(() => {
@@ -309,8 +316,7 @@ export default function NotesDetail() {
     return () => cancelAnimationFrame(frame);
   }, [gate, hash, noteConfig, sectionId]);
 
-  if (gate === 'blank') return <div className="min-h-[60vh]" />;
-  if (gate === 'skeleton') return <SkeletonNotesDetail />;
+  if (gate === 'blank' || gate === 'skeleton') return <SkeletonNotesDetail />;
 
   if (error || !noteConfig) {
     return <PageErrorState title="Failed to load notes" message={error || "Notes not found"} backTo="/notes" />;
@@ -328,9 +334,12 @@ export default function NotesDetail() {
   const reviewed = Boolean(section.lastChecked);
   const reportHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Mistake in notes: ${section.title} (${section.id})`)}`;
   const listProps = { subject, subjectTitle, sections, activeId: section.id, onPick: () => setIsSidebarOpen(false) };
+  const pilot = notesLessons.find(lesson => lesson.sectionId === section.id);
 
   return (
-    <div className="learning-surface relative">
+    <div className="learning-surface notes-surface notes-reader relative">
+      <div className="notes-module-bar"><Link to="/notes">CS Notes</Link><span>Engineering notes for core CS subjects</span><button type="button" aria-haspopup="dialog" aria-expanded={isOutlineOpen} onClick={() => setIsOutlineOpen(true)}>In this section ↓</button></div>
+      {isOutlineOpen && <PlanDialog title="In this section" placement="drawer" onClose={() => setIsOutlineOpen(false)}><OnThisPage outline={outlineOf(section)} onPick={() => setIsOutlineOpen(false)} /></PlanDialog>}
       <div className="learning-reader-grid relative z-10 mx-auto">
 
         {/* ── Phone: the section list opens as a drawer ── */}
@@ -372,7 +381,7 @@ export default function NotesDetail() {
 
         {/* ── The article: one section ── */}
         <div className="min-w-0 pb-4">
-          <motion.div key={section.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }} className="learning-reader-article">
+          <div key={section.id} className="learning-reader-article">
             <div className="mb-5 flex items-center gap-1.5 font-ui text-xs text-muted">
               <Link to="/notes" className="transition-colors hover:text-fg-2">{subjectTitle}</Link>
               <CaretRight className="text-xs" aria-hidden="true" />
@@ -388,7 +397,8 @@ export default function NotesDetail() {
               <a href={reportHref} className="flex min-h-[44px] items-center gap-1.5 text-fg-3 transition-colors hover:text-brand"><Flag aria-hidden="true" /> Report a mistake</a>
             </div>
 
-            {reviewed && <details key={`outline-${section.id}`} className="learning-outline notes-mobile-outline">
+            {pilot && <a className="notes-pilot-entry" href={`#lesson-${pilot.id}`}>Work through an example: {pilot.title} <CaretRight aria-hidden="true" /></a>}
+            {reviewed && <details id="notes-section-contents" key={`outline-${section.id}`} className="learning-outline notes-mobile-outline">
               <summary>In this section · {section.topics.length} topics</summary>
               <nav aria-label="In this section">{outlineOf(section).flatMap(item => [item, ...(item.sub || [])]).map(item => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}</nav>
             </details>}
@@ -424,17 +434,10 @@ export default function NotesDetail() {
                 </Link>
               ) : <div />}
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* ── Wide screens: the headings of this section ── */}
-        {reviewed && (
-          <aside className="hidden xl:block">
-            <div className="learning-reader-side pb-6">
-              <OnThisPage key={section.id} outline={outlineOf(section)} />
-            </div>
-          </aside>
-        )}
+        {reviewed && <aside className="notes-right-sidebar hidden xl:block"><div className="learning-reader-side pb-6"><OnThisPage key={section.id} outline={outlineOf(section)} /></div></aside>}
       </div>
     </div>
   );

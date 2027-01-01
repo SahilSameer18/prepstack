@@ -1,0 +1,620 @@
+[
+  {
+    "id": "dbms-lost-update",
+    "sectionId": "dbms-concurrency-control",
+    "topicName": "The problem: lost updates",
+    "title": "Why can a database lose an update?",
+    "intro": "Assumption: an account starts with ₹100. A adds ₹10 and B adds ₹20. Both first read the old balance. Predict what their later writes will store.",
+    "assumptions": "This model permits a stale computed value to overwrite an earlier committed write. Each displayed write is committed before the next displayed write. Real outcomes depend on the database, isolation level and statement; this is not a universal SQL schedule.",
+    "columns": [
+      "Transaction A",
+      "Transaction B",
+      "Stored balance"
+    ],
+    "steps": [
+      {
+        "cells": [
+          "Not started",
+          "Not started",
+          "₹100"
+        ],
+        "explanation": "The account has ₹100 before either operation."
+      },
+      {
+        "cells": [
+          "Reads ₹100",
+          "Not started",
+          "₹100"
+        ],
+        "explanation": "A keeps its earlier read and plans to add ₹10."
+      },
+      {
+        "cells": [
+          "Keeps its earlier read",
+          "Reads ₹100",
+          "₹100"
+        ],
+        "explanation": "B also keeps ₹100 and plans to add ₹20."
+      },
+      {
+        "cells": [
+          "Writes and commits ₹110",
+          "Keeps its earlier read",
+          "₹110"
+        ],
+        "explanation": "A writes its computed value: ₹100 + ₹10 = ₹110."
+      },
+      {
+        "cells": [
+          "Finished",
+          "Writes and commits ₹120",
+          "₹120"
+        ],
+        "explanation": "B writes ₹100 + ₹20 = ₹120 from its stale read. Both additions should give ₹100 + ₹10 + ₹20 = ₹130; A’s ₹10 is lost."
+      }
+    ],
+    "prediction": {
+      "question": "Under this stale-overwrite model, what is stored after B writes its computed value?",
+      "options": [
+        "₹110",
+        "₹120",
+        "₹130",
+        "₹100"
+      ],
+      "answer": 1,
+      "feedback": [
+        "A wrote ₹110, but B writes afterwards. Follow the last committed write.",
+        "Yes. B computes ₹100 + ₹20, overwriting A’s earlier change.",
+        "₹130 is the expected total when both additions are retained. B instead uses its old read.",
+        "Both operations begin from ₹100, but later writes change it."
+      ]
+    },
+    "alternative": {
+      "title": "Compare database-side increments",
+      "steps": [
+        {
+          "cells": [
+            "Not started",
+            "Not started",
+            "₹100"
+          ],
+          "explanation": "Use a database-side increment instead of writing a stale constant."
+        },
+        {
+          "cells": [
+            "Adds ₹10 and commits",
+            "Not started",
+            "₹110"
+          ],
+          "explanation": "Assume UPDATE uses balance = balance + 10 on this row."
+        },
+        {
+          "cells": [
+            "Finished",
+            "Adds ₹20 and commits",
+            "₹130"
+          ],
+          "explanation": "The later increment uses the current row value: ₹110 + ₹20 = ₹130."
+        }
+      ],
+      "explanation": "These ordered increments keep both changes. Concurrent PostgreSQL Read Committed updates can wait and apply to the updated row; other isolation levels can abort. Locks or a version check with retry are other choices. A transaction boundary alone does not fix a stale read–modify–write."
+    },
+    "sources": [
+      {
+        "title": "PostgreSQL: transaction isolation",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      }
+    ]
+  },
+  {
+    "id": "os-counter-race",
+    "sectionId": "os-synchronization",
+    "topicName": "Race condition",
+    "title": "What changes when two threads increment together?",
+    "intro": "Assumption: two threads each increment the same counter once. The counter starts at 0. Follow their separate reads and writes.",
+    "assumptions": "This is a simplified, sequentially consistent load/add/store illustration, not an executable C or C++ data-race program. The threads may interleave on one CPU; simultaneous execution is not required.",
+    "columns": [
+      "Thread A",
+      "Thread B",
+      "Shared counter"
+    ],
+    "steps": [
+      {
+        "cells": [
+          "Not started",
+          "Not started",
+          "0"
+        ],
+        "explanation": "No increment has happened yet."
+      },
+      {
+        "cells": [
+          "Reads 0",
+          "Not started",
+          "0"
+        ],
+        "explanation": "A keeps a private temporary value."
+      },
+      {
+        "cells": [
+          "Keeps 0",
+          "Reads 0",
+          "0"
+        ],
+        "explanation": "B reads before A writes."
+      },
+      {
+        "cells": [
+          "Writes 0 + 1",
+          "Keeps 0",
+          "1"
+        ],
+        "explanation": "A stores its computed result."
+      },
+      {
+        "cells": [
+          "Finished",
+          "Writes 0 + 1",
+          "1"
+        ],
+        "explanation": "B stores the same result. Two completed increments have retained only one increase."
+      }
+    ],
+    "prediction": {
+      "question": "In this particular interleaving, what does the shared counter contain after both writes?",
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 1,
+      "feedback": [
+        "The threads both write after reading. The initial value does not remain.",
+        "Yes. Each computes 0 + 1, so the later write stores 1 again.",
+        "2 is the desired result. It requires retaining both increments; these separate operations do not."
+      ]
+    },
+    "alternative": {
+      "title": "Compare one shared mutex",
+      "steps": [
+        {
+          "cells": [
+            "Not started",
+            "Not started",
+            "0"
+          ],
+          "explanation": "Both threads follow the same locking rule."
+        },
+        {
+          "cells": [
+            "Locks; reads 0; writes 1; unlocks",
+            "Waits if necessary",
+            "1"
+          ],
+          "explanation": "The complete read–modify–write is inside the critical section."
+        },
+        {
+          "cells": [
+            "Finished",
+            "Locks; reads 1; writes 2; unlocks",
+            "2"
+          ],
+          "explanation": "B reads the value left by A."
+        }
+      ],
+      "explanation": "A shared mutex serializes the protected operations. All relevant accesses must obey the same protocol. Locking has costs; atomic read–modify–write operations may fit a simple counter, but compound invariants still need appropriate coordination."
+    },
+    "sources": [
+      {
+        "title": "OSTEP: concurrency introduction",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
+      }
+    ]
+  },
+  {
+    "id": "cn-https-flow",
+    "sectionId": "cn-http-https-tls",
+    "topicName": "HTTPS and TLS",
+    "title": "What does HTTPS protect on the journey?",
+    "intro": "A browser wants to send an HTTP request to a server. Compare an HTTPS connection with sending HTTP without TLS.",
+    "assumptions": "This simplified path uses a fresh, certificate-authenticated TLS 1.3 connection. It omits resumption, early data and optional client authentication. Trusted endpoints can read the request; HTTPS does not make an endpoint safe.",
+    "columns": [
+      "Browser",
+      "Connection",
+      "Server"
+    ],
+    "steps": [
+      {
+        "cells": [
+          "Has not sent the HTTP request",
+          "Not established",
+          "Waiting"
+        ],
+        "explanation": "Start before the application request leaves the browser."
+      },
+      {
+        "cells": [
+          "Starts TLS negotiation",
+          "Handshake begins",
+          "Responds to the handshake"
+        ],
+        "explanation": "The peers agree how to establish a protected connection."
+      },
+      {
+        "cells": [
+          "Checks server authentication",
+          "Handshake completes",
+          "Proves its identity through the handshake"
+        ],
+        "explanation": "Successful authentication and handshake processing establish the protected channel."
+      },
+      {
+        "cells": [
+          "Sends the HTTP request",
+          "Application data protected by TLS",
+          "Receives and reads the request"
+        ],
+        "explanation": "A network observer cannot simply read the protected HTTP path or body, but can still observe network metadata such as peer IP addresses."
+      }
+    ],
+    "prediction": {
+      "question": "What can a passive network observer still see for this HTTPS connection?",
+      "options": [
+        "The full protected HTTP request body",
+        "Peer IP addresses and traffic timing",
+        "Nothing about the connection"
+      ],
+      "answer": 1,
+      "feedback": [
+        "TLS protects application data in transit; observing the network alone does not reveal that body.",
+        "Yes. Encrypting application data does not hide all network metadata.",
+        "The connection still sends packets with observable addressing and timing."
+      ]
+    },
+    "alternative": {
+      "title": "Compare HTTP without TLS",
+      "steps": [
+        {
+          "cells": [
+            "Has not sent the request",
+            "No TLS channel",
+            "Waiting"
+          ],
+          "explanation": "This comparison intentionally has no TLS protection."
+        },
+        {
+          "cells": [
+            "Sends HTTP request",
+            "Application data is not TLS-protected",
+            "Receives request"
+          ],
+          "explanation": "An on-path observer may read or alter unprotected HTTP data."
+        }
+      ],
+      "explanation": "TLS protects transport, not every risk. Keep certificate and hostname validation, application authorization and endpoint security. A valid certificate does not prove the website is trustworthy."
+    },
+    "sources": [
+      {
+        "title": "RFC 8446: TLS 1.3 protocol overview",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446.html#section-2"
+      },
+      {
+        "title": "RFC 9525: service identity in TLS",
+        "url": "https://www.rfc-editor.org/rfc/rfc9525.html"
+      }
+    ]
+  },
+  {
+    "id": "java-generics-contract",
+    "sectionId": "oops-generics",
+    "topicName": "Generic classes and invariance",
+    "title": "Why is a list of strings not a list of objects?",
+    "intro": "A String is an Object. Does that mean a mutable List<String> can be used wherever a List<Object> is required?",
+    "assumptions": "Java illustration with java.util.List and java.util.ArrayList imported. These are compiler-rule examples, not code executed by this page. Raw types and unchecked casts deliberately bypass useful guarantees.",
+    "columns": [
+      "Java declaration",
+      "Type relationship",
+      "What it permits"
+    ],
+    "steps": [
+      {
+        "cells": [
+          "ArrayList<String> words = new ArrayList<>();",
+          "ArrayList<String>",
+          "The list holds String values"
+        ],
+        "explanation": "Begin with a parameterized collection."
+      },
+      {
+        "cells": [
+          "List<String> names = words;",
+          "Allowed",
+          "The String type argument is preserved"
+        ],
+        "explanation": "ArrayList<String> implements List<String>."
+      },
+      {
+        "cells": [
+          "List<Object> objects = names;",
+          "Compile-time error",
+          "No wider mutable view is created"
+        ],
+        "explanation": "If allowed, that view could insert a plain Object into the String list. Generic types are not covariant this way."
+      }
+    ],
+    "prediction": {
+      "question": "Which assignment preserves this collection’s declared element type?",
+      "options": [
+        "List<String> names = words;",
+        "List<Object> objects = words;"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Yes. The implementation and interface keep the same String type argument.",
+        "That would allow writes that violate the String list’s contract. Java rejects this assignment."
+      ]
+    },
+    "alternative": {
+      "title": "Compare a wildcard view",
+      "steps": [
+        {
+          "cells": [
+            "List<String> names = words;",
+            "Allowed",
+            "String element type"
+          ],
+          "explanation": "Keep the original typed list."
+        },
+        {
+          "cells": [
+            "List<?> view = names;",
+            "Allowed",
+            "Read an element as Object"
+          ],
+          "explanation": "The wildcard means an unknown element type, not a list into which arbitrary objects may be added."
+        },
+        {
+          "cells": [
+            "view.add(new Object());",
+            "Compile-time error",
+            "Arbitrary insertion is rejected"
+          ],
+          "explanation": "The compiler cannot prove the new Object has the unknown required type."
+        }
+      ],
+      "explanation": "A wildcard view permits useful reading without allowing arbitrary insertion through that view. It does not make the underlying list immutable; aliases can still change it. null is a special permitted type-level case, subject to the collection’s runtime rules."
+    },
+    "sources": [
+      {
+        "title": "Oracle: generics and subtyping",
+        "url": "https://docs.oracle.com/javase/tutorial/java/generics/inheritance.html"
+      },
+      {
+        "title": "Java Language Specification: parameterized types",
+        "url": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.5"
+      }
+    ]
+  },
+  {
+    "id": "hld-cache-staleness",
+    "sectionId": "hld-caching",
+    "topicName": "Cache-aside and read-through",
+    "title": "Why can a cache return an older value?",
+    "intro": "Assumption: a product price is ₹100 in the database. The application uses cache-aside: check the cache, load a missing value, then cache it.",
+    "assumptions": "A finite, ordered single-key trace. Values and prices are illustrative. No concurrent refill occurs in the alternative; invalidation alone is not a general freshness guarantee.",
+    "columns": [
+      "Application operation",
+      "Cache entry",
+      "Database price"
+    ],
+    "steps": [
+      {
+        "cells": [
+          "Before the first request",
+          "Empty",
+          "₹100"
+        ],
+        "explanation": "The database is the source of truth."
+      },
+      {
+        "cells": [
+          "Read the cache: miss",
+          "Empty",
+          "₹100"
+        ],
+        "explanation": "The application must load the missing value."
+      },
+      {
+        "cells": [
+          "Load database value and cache it",
+          "₹100",
+          "₹100"
+        ],
+        "explanation": "The next request can reuse this cached copy."
+      },
+      {
+        "cells": [
+          "Another write changes only the database",
+          "₹100",
+          "₹120"
+        ],
+        "explanation": "The cached entry has not been removed or refreshed."
+      },
+      {
+        "cells": [
+          "Read the cache: hit",
+          "₹100",
+          "₹120"
+        ],
+        "explanation": "This hit returns an older value even though the database has changed."
+      }
+    ],
+    "prediction": {
+      "question": "With no invalidation or expiry yet, which price does the next cache hit return?",
+      "options": [
+        "₹100",
+        "₹120",
+        "A cache hit always fails after a write"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Yes. The unchanged cached copy still contains ₹100.",
+        "The database contains ₹120, but this request uses the older cache entry.",
+        "A database write does not automatically tell this cache to reject its entry."
+      ]
+    },
+    "alternative": {
+      "title": "Compare ordered invalidation and reload",
+      "steps": [
+        {
+          "cells": [
+            "Before the write",
+            "₹100",
+            "₹100"
+          ],
+          "explanation": "Start with matching copies."
+        },
+        {
+          "cells": [
+            "Commit the new database price",
+            "₹100",
+            "₹120"
+          ],
+          "explanation": "The cached copy can still be stale during this interval."
+        },
+        {
+          "cells": [
+            "Delete the cached entry",
+            "Empty",
+            "₹120"
+          ],
+          "explanation": "Invalidation forces the next request to miss."
+        },
+        {
+          "cells": [
+            "Load and cache the current database value",
+            "₹120",
+            "₹120"
+          ],
+          "explanation": "With no competing stale refill in this trace, the next read gets ₹120."
+        }
+      ],
+      "explanation": "Cache-aside does not guarantee consistency. A delayed older reader can refill stale data after invalidation. Choose expiry, versioning or an authoritative read according to the actual freshness requirement; the existing lesson covers that race."
+    },
+    "sources": [
+      {
+        "title": "Microsoft: cache-aside pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      }
+    ]
+  },
+  {
+    "id": "hld-seat-reservation",
+    "sectionId": "hld-case-ticket-booking",
+    "topicName": "Never selling a seat twice",
+    "title": "Who gets the last seat?",
+    "intro": "Assumption: two requests try to book the same available seat. Compare separate availability checks with an atomic database decision.",
+    "assumptions": "An illustrative single-database seat/show record. The unsafe path has no effective conditional claim or uniqueness guard. The safe path commits the state change and booking record together. No real reservation or payment is made.",
+    "columns": [
+      "Request A",
+      "Request B",
+      "Committed bookings"
+    ],
+    "steps": [
+      {
+        "cells": [
+          "Not started",
+          "Not started",
+          "None"
+        ],
+        "explanation": "The seat is available."
+      },
+      {
+        "cells": [
+          "Reads available",
+          "Not started",
+          "None"
+        ],
+        "explanation": "An availability read does not reserve the seat."
+      },
+      {
+        "cells": [
+          "Keeps earlier read",
+          "Reads available",
+          "None"
+        ],
+        "explanation": "Both requests now think they may book."
+      },
+      {
+        "cells": [
+          "Creates a booking",
+          "Keeps earlier read",
+          "A"
+        ],
+        "explanation": "A commits its booking."
+      },
+      {
+        "cells": [
+          "Finished",
+          "Creates a booking from earlier read",
+          "A and B"
+        ],
+        "explanation": "Without an authoritative guard, both requests can record success for one seat."
+      }
+    ],
+    "prediction": {
+      "question": "Why are two separate availability reads insufficient?",
+      "options": [
+        "Reading availability gives each request a reservation",
+        "Both can read available before either claims the seat",
+        "The network always processes requests one at a time"
+      ],
+      "answer": 1,
+      "feedback": [
+        "A plain read is not an exclusive claim. Another request can read the same state.",
+        "Yes. The decision must be protected where the shared seat state is stored.",
+        "Requests can overlap; network arrival order is not a reservation protocol."
+      ]
+    },
+    "alternative": {
+      "title": "Compare a conditional database claim",
+      "steps": [
+        {
+          "cells": [
+            "Not started",
+            "Not started",
+            "None"
+          ],
+          "explanation": "Use one authoritative available-to-booked decision."
+        },
+        {
+          "cells": [
+            "Claims the available row and commits booking",
+            "Waits if necessary",
+            "A"
+          ],
+          "explanation": "A conditional update succeeds for A; the booking and claim commit together."
+        },
+        {
+          "cells": [
+            "Finished",
+            "Condition no longer matches; no booking",
+            "A"
+          ],
+          "explanation": "The later claim affects no available row and B does not report success."
+        }
+      ],
+      "explanation": "Check the affected-row result and keep the invariant inside the transaction. Appropriate unique constraints or locks can help enforce it. Handle aborts/retries and ambiguous payment outcomes separately; the database transaction alone cannot atomically include an unrelated payment provider."
+    },
+    "sources": [
+      {
+        "title": "PostgreSQL: concurrent update behavior",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED"
+      },
+      {
+        "title": "PostgreSQL: row-level locking",
+        "url": "https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS"
+      }
+    ]
+  }
+]

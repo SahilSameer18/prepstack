@@ -667,3 +667,8 @@ No new notes seed or curriculum publication is included. Self-reported results a
 ## Correction record maintenance — 30 December 2026
 
 [CONTENT-001 closure evidence](checks/content-001-resolution.json) supersedes historical awaiting-review statements for that correction. Existing execution evidence and exact retained affected passages/quiz match the checksum-bound, owner-attested teacher review from 23 December; no new reviewer report or blanket release-gate approval is asserted. Later changes outside that correction keep their separate review status. [SQL release provenance](checks/sql-knowledge-live-output.json) now distinguishes owner-reported deployment/ingestion from the historical preflight and pending fresh Atlas/citation verification.
+
+
+## CS Notes causal examples — 1 January 2027
+
+Six new finite teaching models preserve all original Notes text. Primary documents actually read, model assumptions and arithmetic are recorded in [the pilot source notes](../research/notes-refinement-pilot-sources.md). Model data: `client/src/data/notesLessons.json`. Public explanatory traces are exported separately; prediction questions/options/feedback and private attempts are excluded. This is self-verification, not independent human review or live execution of a database, compiler or TLS stack. The catalogue index illustration follows [PostgreSQL indexes introduction](https://www.postgresql.org/docs/current/indexes-intro.html); it is labelled as a conceptual lookup and does not claim a specific B-tree storage layout.

@@ -30,11 +30,11 @@ describe('Public Backend Knowledge', () => {
     assert.deepEqual(buildBackendTeaching([lesson,{...lesson,slug:'another'}]),buildBackendTeaching([{...lesson,slug:'another'},lesson]));
   });
   it('preserves all 1079 previous IDs and content hashes while appending Backend', async () => {
-    const previous=buildChunks({includeBackend:false});
+    const previous=buildChunks({includeBackend:false,includeNotesTeaching:false});
     const baseline=require('../../docs/research/data/backend-phase146-knowledge-baseline.json');
     assert.equal(previous.length,1079);
     assert.equal(sha256(JSON.stringify(previous.map(c=>({id:c.chunkId,hash:c.contentHash,embedKey:c.embedKey})))),baseline.digest);
-    const all=buildChunks(); assert.deepEqual(all.slice(0,previous.length),previous);
+    const all=buildChunks({includeNotesTeaching:false}); assert.deepEqual(all.slice(0,previous.length),previous);
     assert.equal(all.length,previous.length+teaching.units.length);
     for(const chunk of all.slice(previous.length)){
       assert.equal(chunk.sourceType,'backend');assert.equal(chunk.subject,'backend');

@@ -1,0 +1,56 @@
+{
+  "scope": "9.3 DSA Thinking and Sheets",
+  "status": "Owner-supplied visual references; existing Geist/approved navbar/actual data and contracts take precedence. Not implementation or runtime evidence.",
+  "files": [
+    {
+      "file": "01-thinking-home.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-112c2689-ff01-4ca0-847f-c299012e3596.png",
+      "sha256": "e6e3a3da39f8a4ceaebde034c3cd336491a2cfca260cee1b5a292409ec3ebd6c"
+    },
+    {
+      "file": "02-practice-history.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-62fcd984-a993-4e23-bb19-83c5b73cfac2.png",
+      "sha256": "66bf3ee56106d367f5233fce2d46dbcb8011fe192267af9432275cd7b9f735ba"
+    },
+    {
+      "file": "03-start.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-3e4c9bcd-a556-47eb-94c6-f89584af46df.png",
+      "sha256": "57627bc36be0ccf1db5cafd538eafa5ff517ef3e984c87f9d4f5c32728ed1103"
+    },
+    {
+      "file": "04-guide.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-822cc54b-38c0-4290-8f42-f34c5c673c98.png",
+      "sha256": "ce75532845dbd5e75836e6fc099e693031d5dd20e99433c6451189a16e52953d"
+    },
+    {
+      "file": "05-topic-explorer.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-e0f655b0-e6bb-4547-a4b6-cb10d8c6c79f.png",
+      "sha256": "975daf49145c190ac6ec05d1adf31c48fb92eedec71fb3ea1bab4c9717b36523"
+    },
+    {
+      "file": "06-practice-catalogue.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-44efbb6c-6a2c-4ac4-af14-06a97b4fdd7e.png",
+      "sha256": "2bfb7cadcd1cc95ff2e5624a177aaf93387dc8b930c0dc59fbe065fd92c414e4"
+    },
+    {
+      "file": "07-mixed-practice.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-797c0df3-9e58-4270-9b98-ed7b561a0ead.png",
+      "sha256": "cbfe43a99389e20e6d600374008599ab59a3560e67027e7fd48234d481d41004"
+    },
+    {
+      "file": "08-sheets-directory.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-b31a9b71-fa45-417b-9507-1162f27174e6.png",
+      "sha256": "4dfecfe0c5e25b436d867f1592c04dded71f88cb08a2060b23554640365dc7a6"
+    },
+    {
+      "file": "09-sheet-notes.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-6619736d-89e1-4400-9e5f-5d7ae1632b82.png",
+      "sha256": "8721369867ad4ca5394ad4dd6fd2e5b2def872f36f953ec45f2f69fc41b55717"
+    },
+    {
+      "file": "10-sheet-detail.png",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-17ba4e51-445b-4d2e-a63e-a77d0c1ebd00.png",
+      "sha256": "b8ca5ec24b0e79cfe439523e6df3dde13bfa553b77fdc29607d93625479dda4f"
+    }
+  ]
+}

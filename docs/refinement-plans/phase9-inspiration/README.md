@@ -1,3 +1,20 @@
+## CS Notes refinement implemented locally — 1 January 2027
+
+Owner-authorized 9.2 implementation is complete as a local technical candidate: Engineering Library and corrected labelled subject schematics, stable reader, restored left section/right topic sidebars per latest owner instruction, inline diagrams with text equivalents, code copy/highlighting, six finite causal teaching examples with explicit assumptions and alternative paths, and Notes-only explicit quiz checking. Original 66 sections / 467 topics / 127 diagrams / 330 quiz questions / 267 interview questions are preserved. A full topic/field/hash/disposition ledger records 182 Keep and 285 presentation Restructure decisions; this is not independent technical review. Shared navbar/hero/fonts, DSA pages, progress, Today and account contracts remain unchanged.
+
+Verification:35 relevant client tests,14 distinct server checks across runs,five browser journeys plus final atlas recheck,full lint,production build(517 pages/248 indexable/zero SEO warnings),local Knowledge export and parity checks. Existing large-chunk warnings remain. Six additive public explanatory units bring the local corpus1262→1268 with old IDs/content hashes unchanged; predictions/private evidence excluded. No live seed,paid embeddings,commit or deployment. Final owner visual review,real learners/physical phones and field performance remain open. The transient missing stylesheet import was fixed and is covered by the subsequent build/browser checks.
+
+[Implementation evidence](../../content/checks/phase92-refinement-output.json).
+
+## Saved CS Notes and DSA references — 1 January 2027
+
+Owner confirms **9.2 CS Notes first; DSA stays 9.3**. Originals were copied unchanged from the supplied attachments. Each directory includes `references.json` with source path and SHA256. These are visual references, not implemented screens or approval of fonts/nav/data/technical errors.
+
+- [CS Notes: interview/check](cs-notes-v5/01-interview-check.png), [lost-update reader](cs-notes-v5/02-reader-lost-update.png), [Engineering Library](cs-notes-v5/03-engineering-library.png).
+- [DSA reference manifest](dsa-v5/references.json): Thinking home, history, start, guide, topic explorer, practice catalogue, mixed task, sheets directory, inline notes and sheet detail. All ten retained for 9.3.
+- Existing Geist and approved floating navbar prevail over screenshot serif/wordmark/nav differences. Notes catalogue index illustration requires technical correction, reader starts before its final shown state, and quiz feedback follows actual checking.
+- [Current 9.2 execution plan](../PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md#811-owner-confirmed-92-execution-plan--1-january-2027).
+
 ## Cinematic landing choreography — 1 January 2027
 
 Owner authorized the full V12-based motion storyboard and implementation on the approved landing layout. Delivered a 2.2-second hero scene (readable headline settling with 160ms stagger), three bounded parallax planes, alternating first-entry left/right chapter motion, staggered resources and a quieter closing/FAQ rhythm. Existing navbar/theme, page geometry, content, progress and planner behavior remain. Compact/coarse-pointer devices get 620ms vertical entrances and static artwork; live reduced motion cancels motion. Moving hit targets pause through click dispatch before settling. Reveals do not replay on scroll-back or preference changes within the same visit.

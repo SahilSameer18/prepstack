@@ -113805,5 +113805,30 @@
     },
     "publication": "public build approved; owner GitHub/Vercel/Render deployment revision remains separate",
     "progressMigration": false
+  },
+  "notesRefinement": {
+    "date": "2027-01-01",
+    "phase": "9.2",
+    "status": "implemented-locally; owner-review-and-release-pending",
+    "sourceInventory": {
+      "sections": 66,
+      "topics": 467,
+      "diagrams": 127,
+      "quizQuestions": 330,
+      "interviewQuestions": 267
+    },
+    "sourceTextChanged": false,
+    "pilots": 6,
+    "sourceNotes": "docs/research/notes-refinement-pilot-sources.md",
+    "audit": "docs/content/checks/phase92-content-audit.json",
+    "evidence": "docs/content/checks/phase92-refinement-output.json",
+    "export": "server/src/shared/content/notesTeaching.json",
+    "model": "client/src/data/notesLessons.json",
+    "previousChunks": 1262,
+    "localChunks": 1268,
+    "liveIngestion": "not-run",
+    "independentReview": "pending",
+    "learnerValidation": "pending",
+    "progressMigration": false
   }
 }

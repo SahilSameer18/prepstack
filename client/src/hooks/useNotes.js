@@ -7,12 +7,15 @@ export const useNotes = (subject) => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    let current = true;
+    const controller = new AbortController();
     const fetchNotes = async () => {
       try {
         setLoading(true);
         setError(null);
         // data.data is the actual payload from our API format: {success: true, data: { ... }}
-        const response = await notesService.getNotesBySubject(subject);
+        const response = await notesService.getNotesBySubject(subject, controller.signal);
+        if (!current) return;
         // Older published sections can still contain the header's outer quote marks.
         const notes = response.data;
         setData({
@@ -23,15 +26,17 @@ export const useNotes = (subject) => {
           })),
         });
       } catch (err) {
+        if (!current || controller.signal.aborted) return;
         setError(err.response?.data?.message || err.message || 'Failed to fetch notes');
       } finally {
-        setLoading(false);
+        if (current) setLoading(false);
       }
     };
 
     if (subject) {
       fetchNotes();
     }
+    return () => { current = false; controller.abort(); };
   }, [subject]);
 
   return { data, loading, error };

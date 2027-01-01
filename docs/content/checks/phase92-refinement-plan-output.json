@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-01",
+  "status": "planning-only; no production code or runtime verification",
+  "head": "e415ab0ad19e29799cad06d2ed58205df83b34bd",
+  "subjects": [
+    {
+      "slug": "os",
+      "sections": 11,
+      "topics": 84,
+      "diagrams": 11,
+      "quizQuestions": 55
+    },
+    {
+      "slug": "dbms",
+      "sections": 10,
+      "topics": 76,
+      "diagrams": 16,
+      "quizQuestions": 50
+    },
+    {
+      "slug": "cn",
+      "sections": 10,
+      "topics": 70,
+      "diagrams": 12,
+      "quizQuestions": 50
+    },
+    {
+      "slug": "oops",
+      "sections": 12,
+      "topics": 76,
+      "diagrams": 4,
+      "quizQuestions": 60
+    },
+    {
+      "slug": "hld",
+      "sections": 23,
+      "topics": 161,
+      "diagrams": 84,
+      "quizQuestions": 115
+    }
+  ],
+  "totals": {
+    "sections": 66,
+    "topics": 467,
+    "diagrams": 127,
+    "quizQuestions": 330
+  },
+  "references": {
+    "notes": "docs/refinement-plans/phase9-inspiration/cs-notes-v5/references.json",
+    "dsa": "docs/refinement-plans/phase9-inspiration/dsa-v5/references.json"
+  },
+  "sourceHashes": {
+    "client/src/pages/csNotes/Notes.jsx": "78c201b9f9631fe42269d6e79e1d8817ff5e69b31cb15e249de8659643ae5ce9",
+    "client/src/pages/csNotes/NotesDetail.jsx": "b5c34544be248fa9ba8709cc61f12ccf09ca330dcec3bba89769e3666c0d3e43",
+    "client/src/pages/csNotes/notesPresentation.js": "6a7f5460347ad99d6d76bd5b53951718ad3d22577b06cdf8409e796c589ec603",
+    "client/src/data/notesPresentation.json": "813d58327aa06b802ca7259a4f602ce1e3a9e8f6b2c0a401c0cffa1bc4cf0472",
+    "client/src/data/notesDiagramPlacement.json": "a70d45ad4fcf446092d8dbaef3616f18eebe168dafe6167fe1433b56e7d8003f",
+    "client/src/components/notes/Diagram.jsx": "6ad5e3930e19abdf45f62e1985c8f39ee761aa31cc817c0e1044ffe482b2c361",
+    "client/src/components/notes/Quiz.jsx": "a25bedc014c36d9549ce44111578a951ca68b71a9928d9ea8435bc6a73288ca1",
+    "client/src/components/notes/AskPrepStack.jsx": "94ac9fbfb564249159d7cd4eed7e1be5c8abccc8e4854da40dd178bba9ddbe50"
+  },
+  "limits": [
+    "Read-only current local source counts, not live Atlas inventory.",
+    "Plan and reference retention only; no new learner validation, application tests, build, visual acceptance or deployment claimed.",
+    "Old 9.2/9.3 implementation records remain historical; V5 refinement is a new scope."
+  ]
+}
