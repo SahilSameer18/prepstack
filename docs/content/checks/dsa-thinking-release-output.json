@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "status": "local-implementation-verified; deployment-and-human-device-validation-pending",
+  "status": "deployed-and-live-checked-owner-reported; learner-and-device-validation-pending",
   "ownerCheckpoint": "8455c82",
   "authorisation": "Owner requests necessary release fixes plus hints/feedback, balanced checked sessions, unfamiliar follow-ups, multi-attempt recommendations, expanded validation and publication. No agent Git write or live Knowledge call.",
   "content": {
@@ -89,14 +89,15 @@
   },
   "deployment": {
     "authorised": true,
-    "performed": false,
-    "connections": {
-      "Vercel": "not connected",
-      "Render": "not connected"
-    },
-    "git": "Owner checkpoint is ahead of origin; remaining verified changes are uncommitted. CLAUDE.md:8 reserves staging/commit/push to owner.",
-    "observation": "docs/content/checks/dsa-release-live-output.json",
-    "liveAuthenticatedSmoke": "not run; final client/server revision not deployed/verified"
+    "performed": true,
+    "performedBy": "owner existing GitHub/Vercel/Render workflow, reported by owner",
+    "reportedAt": "2027-01-01",
+    "commit": "8e87228",
+    "gitObservation": "Local main matches origin/main tracking reference; no new remote fetch performed.",
+    "liveAuthenticatedSmoke": "Owner reports live checks complete, all good; individual checklist/device results not independently recorded by agent.",
+    "agentLiveRecheck": false,
+    "historicalPredeploymentObservation": "docs/content/checks/dsa-release-live-output.json",
+    "knowledgeSync": "Not required: public guide/export inputs unchanged; no seed or embedding operation performed."
   },
   "sourceHashes": {
     "client/src/pages/dsaThinking/previewSession.js": "476e54fa510d7b0ba4eb1c65c08ba6414a75657fef48e7d044fc605c9574f52d",

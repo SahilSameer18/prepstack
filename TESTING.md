@@ -1,6 +1,19 @@
+## Public deployment and owner live acceptance — 1 January 2027
+
+The owner confirms the changes were committed, pushed and deployed publicly for client/server, then reports: “live check is done, all good”. Local `main` matches its origin tracking reference at `8e87228`. Record this as owner-reported live acceptance; no new agent HTTP/authenticated smoke, individual device matrix or health status was measured during this documentation update. Earlier pending-deployment text and HTTP 429 observations below describe the pre-release checkpoint. Public guide exports are unchanged, so no RAG/embedding sync or Notes seed is needed. Learner observations and separately evidenced real-device coverage remain open. Documentation-only verification: release JSON parsing, changed-document consistency and `git diff --check`; no app tests/build rerun.
+
+Owner-only commands for this status update, not executed:
+
+```powershell
+git add BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md docs/plans/MY_PLAN_PLAN.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/refinement-plans/dsa-thinking-ui/full-plan-gap-audit.md docs/content/checks/dsa-thinking-release-output.json docs/content/checks/dsa-release-live-output.json
+git commit -m "Record public deployment and successful owner live checks"
+git push origin main
+```
+
+
 ## DSA release improvements — 1 January 2027
 
-Implemented and verified locally. Publication is approved; deployment and actual learner/physical-phone validation remain pending. [Release evidence](docs/content/checks/dsa-thinking-release-output.json) records source hashes and limits. [Learner and phone checklist](docs/refinement-plans/dsa-thinking-ui/learner-and-phone-check.md) is ready; no participant observations are claimed.
+Historical pre-deployment checkpoint: implemented and verified locally; the owner-confirmed public deployment and live acceptance are recorded above. Actual learner observations and separately evidenced physical-phone coverage remain pending. [Release evidence](docs/content/checks/dsa-thinking-release-output.json) records source hashes and limits. [Learner and phone checklist](docs/refinement-plans/dsa-thinking-ui/learner-and-phone-check.md) is ready; no participant observations are claimed.
 
 | Executed check | Result / scope |
 |---|---|

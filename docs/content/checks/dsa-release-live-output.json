@@ -12,10 +12,17 @@
       "httpStatus": 429
     }
   ],
-  "deploymentStatus": "not-performed; authenticated service connections unavailable and final changes not pushed",
+  "deploymentStatus": "superseded-by-owner-confirmed-public-deployment-and-successful-live-checks",
   "limits": [
     "Frontend HTTP200 is not proof of the final release; its asset reference did not match the local build.",
     "Backend health returned429 during the single pre-deployment observation; no bypass/retry storm or authenticated production writes.",
     "Vercel and Render directory entries are not connected; requesting connection does not grant access."
-  ]
+  ],
+  "ownerReleaseConfirmation": {
+    "reportedAt": "2027-01-01",
+    "commit": "8e87228",
+    "deployed": true,
+    "liveCheck": "Owner reports live check complete, all good.",
+    "provenance": "Owner report, not a new agent production probe; checks above remain historical pre-deployment observations."
+  }
 }
