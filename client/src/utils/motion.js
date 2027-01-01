@@ -37,7 +37,10 @@ export const HOME_MOTION = {
   specimen: { type: 'spring', stiffness: 185, damping: 27, mass: 1 },
   selection: { type: 'spring', stiffness: 440, damping: 34, mass: 0.8 },
   chapter: { duration: 0.35, ease: EASE },
-  entrance: { duration: 0.76, delay: 0.12, ease: EASE },
-  heroTravel: 36,
+  entrance: { duration: 2.08, delay: 0.12, ease: EASE },
+  opening: { duration: 1.65, stagger: 0.16, travel: 40 },
+  reveal: { duration: 1.1, panelDuration: 1.2, stagger: 0.14, travel: 56 },
+  compact: { duration: 0.62, stagger: 0.07, travel: 16 },
+  heroTravel: 64,
   focusTravel: 16,
 };

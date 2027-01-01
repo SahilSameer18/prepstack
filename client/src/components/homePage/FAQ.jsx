@@ -81,7 +81,7 @@ const FAQ = () => {
   }, []);
 
   return (
-    <section aria-labelledby="home-faq-heading" className="home-section home-faq">
+    <section aria-labelledby="home-faq-heading" className="home-section home-faq" data-home-reveal="right" data-home-quiet="true" data-home-beat="1">
       <h2 id="home-faq-heading" className="mt-3 font-display text-4xl font-bold leading-[1.04] tracking-[-0.04em] text-fg sm:text-5xl">
         Frequently asked questions
       </h2>

@@ -12,12 +12,12 @@ export default function RoadmapDiscovery() {
   const middleBranch = useTransform(progress, [0.05, 0.4, 1], [0.03, 1, 1]);
   const lowerBranch = useTransform(progress, [0.1, 0.45, 1], [0.03, 1, 1]);
   return <section ref={ref} className="home-section home-roadmaps" aria-labelledby="home-roadmaps-heading">
-    <div className="home-section-heading">
+    <div className="home-section-heading" data-home-reveal="right">
       <h2 id="home-roadmaps-heading">{roadmaps.length} roadmaps.<br />Your own path.</h2>
       <p>See what to learn, where to start and what to practise next. Choose the path that fits your goal.</p>
       <Link to="/roadmaps" className="home-text-link">Explore all roadmaps <ArrowRight aria-hidden="true" /></Link>
     </div>
-    <div className="home-pathways">
+    <div className="home-pathways" data-home-reveal="left" data-home-panel="true">
       <div className="home-route-visual">
         <svg className="home-roadmap-branches" aria-hidden="true" viewBox="0 0 360 300" preserveAspectRatio="none">
           <motion.path d="M16 150 C160 150,190 50,330 50" style={{ pathLength: reduced ? 1 : upperBranch }} />

@@ -18,12 +18,12 @@ export default function SuiteSection() {
   const spine = useTransform(progress, [0, 0.5, 1], [0.05, 1, 1]);
   return <section ref={ref} id="home-learning" aria-labelledby="home-suite-heading" className="home-section home-library">
     <motion.span className="home-library-spine" aria-hidden="true" style={{ scaleY: reduced ? 1 : spine }} />
-    <div className="home-section-heading">
+    <div className="home-section-heading" data-home-reveal="right">
       <h2 id="home-suite-heading">Choose what<br />to learn.</h2>
       <p>Start with one subject. Follow a path, or go straight to the idea you want to understand.</p>
       <span className="home-small-note">Public reading. No account needed.</span>
     </div>
-    <ul className="home-directory">{LEARNING.map((item, index) => <li key={item.to}>
+    <ul className="home-directory">{LEARNING.map((item, index) => <li key={item.to} data-home-reveal="left" data-home-beat={index % 2}>
       <Link to={item.to} className={`home-directory-link ${item.featured ? 'home-directory-featured' : ''}`}>
         <motion.span aria-hidden="true" className="home-directory-icon" initial={false} whileInView={reduced ? undefined : { scale: [0.88, 1.04, 1] }} viewport={{ once: true }} transition={{ ...HOME_MOTION.chapter, delay: Math.min(index, 4) * 0.04 }}><item.icon /></motion.span>
         <span><strong>{item.title}</strong><span>{item.text}</span></span>

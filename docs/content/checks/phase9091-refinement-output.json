@@ -1,12 +1,12 @@
 {
   "date": "2027-01-01",
-  "status": "local-layout-and-motion-repair-verified; owner-final-review-pending; not-deployed",
+  "status": "cinematic-motion-implemented-locally; owner-playback-review-pending; not-deployed",
   "baselineCommit": "57266f28d0f4e4826caad0cb71a994682c6850d5",
   "scope": "Authorized combined 9.0 foundation and 9.1 homepage refinement. Not a 9.2–9.3 redesign or completion of all V5 gates.",
   "decisions": {
     "fonts": "Existing Geist/Geist Mono only",
     "colours": "Existing semantic ivory/soft-charcoal/amber tokens retained",
-    "navbar": "Navbar.jsx and theme.js unchanged. Existing motion presets retained; HOME_MOTION appended for homepage only.",
+    "navbar": "Approved Navbar.jsx, NavigationGroup.jsx and theme.js untouched in cinematic pass. Only homepage-specific motion tokens changed.",
     "composition": "Staggered three-line hero and C section order retained; distinct statement, landscape specimen, editorial index, planning illustration, branch map, resources, FAQ and closing.",
     "references": [
       "docs/refinement-plans/phase9-inspiration/homepage-v5-light-reference.png",
@@ -74,14 +74,14 @@
     "fallback": "Missing decorative image leaves live heading/actions readable; browser-tested."
   },
   "checks": {
-    "client": "187 distinct focused tests across six files passed across runs; two obsolete inverse-band token tests were updated for the new shared-canvas roles and rerun green.",
-    "server": "3 home-facts tests passed; no server implementation change",
-    "browser": "Latest five homepage journeys passed: desktop scroll/state/reversal, mobile/reduced-motion/route interruption, responsive light/dark, public module access, wide desktop geometry at 1440/1920.",
-    "responsive": "320/390/768/1440 both themes, 1920 section geometry, 1440x720 CTA; three round hero arrows/dividers and single selected-window outline.",
-    "lint": "Full client npm run lint passed after final repairs.",
+    "client": "Latest 6 homepage/model unit cases passed. Earlier 187-case foundation checks are historical, not rerun for this pass.",
+    "server": "3 home-facts tests passed in this pass; no server implementation change.",
+    "browser": "6 distinct focused journeys passed together; cinematic timing/interaction test rerun successfully after preserving reveal history across preference changes. Actual opening delays, left/right entrances, clicked controls, reversal/re-entry, live reduced motion, compact layouts and 1440/1920 geometry checked.",
+    "responsive": "Existing matrix passed at 320/390/768/1440 in light/dark, 1920 geometry and short 1440x720 CTA. Compact motion uses 620ms vertical entry; no parallax. Physical phones remain unverified.",
+    "lint": "Full client lint passed; scoped ESLint passed after the final hook/test refinement.",
     "build": "Final production build passed: 517 prerender pages,248 indexable,zero SEO warnings; existing large-chunk warnings remain",
-    "production": "Production build passed after final repairs: 517 pages, 248 indexable, zero SEO warnings. Earlier production preview captures precede the final layout repair.",
-    "diff": "git diff --check passed",
+    "production": "Local production walkthrough captured: dark desktop, light touch/mobile, no page errors or horizontal overflow; XHR/fetch intercepted. Preview playback acceptance remains with owner.",
+    "diff": "git diff --check passed; unrelated .claude/settings.local.json preserved.",
     "clientFollowUp": "6 homepage/model tests passed after final repairs; earlier 187 focused checks remain historical."
   },
   "protection": {
@@ -364,20 +364,20 @@
   ],
   "sourceHashes": {
     "client/src/components/homePage/AnalyzerShowcase.jsx": "67f67f8e4f28a71a2d400c7b234112e2841afb079fbdf40eee6ccc31c1352e6c",
-    "client/src/components/homePage/CareerSection.jsx": "81f2cbdd3b9b52b94122909621b88200c131b90dc61cfba80fc05669b7e4a676",
-    "client/src/components/homePage/CtaBanner.jsx": "4fd1b4c38dda3bd545c274c5cff14b629dde2862088e7935cea06bdcf7df2f48",
-    "client/src/components/homePage/FAQ.jsx": "2a76f9a0010575aa710151a1e68589fa75f136d3712d4704e33687387dc876e4",
-    "client/src/components/homePage/HeroSection.jsx": "32ab56bec81f0d45218cb9dd3303667421e1d4d899002225832a8dd9f89b46b3",
-    "client/src/components/homePage/homepage.css": "f29c2eaaf4628b6da8aee8fdc360213c1b7b891f15daf68db00d5575d7ee1af1",
+    "client/src/components/homePage/CareerSection.jsx": "2fd63d048ef7be97d27185200f025c69668e36dab9d3cb3d45b1e5d5dd3e4c4b",
+    "client/src/components/homePage/CtaBanner.jsx": "688823a3507502bbbb75f0a29438a232cb0cbf9b9a925a944ec7b6ff32080119",
+    "client/src/components/homePage/FAQ.jsx": "7503be827a7bcd30fcbef295e9d024310778346bdab908d7de673d7b26fc84ab",
+    "client/src/components/homePage/HeroSection.jsx": "388e5ff4bec4663d7ccf9d2f867dbc7890c54bc6dc4488a1e9b76e74c80999d5",
+    "client/src/components/homePage/homepage.css": "1e0df5bb9fadfcfd607cfc6cb4e4cc6c31bdcf6b862cc57c84c1cf6e5510c545",
     "client/src/components/homePage/homePage.test.jsx": "aa8537ef340b2f8c5bff5713373b56670b4b1e8dcdc21be43e79e4b787a6d936",
-    "client/src/components/homePage/HowItWorks.jsx": "b38a833ad3555de78f5f9e9f1debc6a0669b2138c1dd062002d450c8ba13eb7c",
-    "client/src/components/homePage/LearningExample.jsx": "1ea049546b59dfb7204c1bd9dc9f6fe953ed7f1e02414df4c44dd304ea24b272",
-    "client/src/components/homePage/RoadmapDiscovery.jsx": "720de5dcba84cc73c0237cfc7c50bffe935f014a2ec07311c4c08cd252becb32",
+    "client/src/components/homePage/HowItWorks.jsx": "78cd654d671dbf4d2f3e07d2301fffdfb654a131d4321112cfb1ee52724d9c03",
+    "client/src/components/homePage/LearningExample.jsx": "a39b7e00cd2e2f71d9410fe4cca7ade25867f8eedb8103d5135f6dd1c220fb8c",
+    "client/src/components/homePage/RoadmapDiscovery.jsx": "e617cedf03de87cb06e8f1d674f6476193de83336a5ec64b4bdd5d893a9a3d83",
     "client/src/components/homePage/StatsRow.jsx": "3d4a9044a709b355907da145b9521bc3917ab5a7a9c983772802581e05e55158",
-    "client/src/components/homePage/SuiteSection.jsx": "9c80d8787d8b7eb0f72e59cb262b85641522d3d7fa22b2f5b9dab81f7b47dcdc",
-    "client/src/components/homePage/ThreadArtwork.jsx": "45d4ee3d69e9d3c48db831bce61c30e4a5cd9df5fdb71588bad502aa6c368c18",
-    "client/src/components/homePage/TrustSection.jsx": "6b5fa70b908c572f66593c4ac4a2812749e5d4e2c4840af82cbe77cf3b4593fd",
-    "client/src/components/homePage/UnderstandingStatement.jsx": "7ce5a56dbd405f5bdbff7a5e9e2ce73ae2d5b74652c8ad713340aad855104182",
+    "client/src/components/homePage/SuiteSection.jsx": "fbead76123203032dcbe701de3ac67d8f46c1c56515a457e8428eee4629c39a4",
+    "client/src/components/homePage/ThreadArtwork.jsx": "f384f44fabf60b4eb56edc004cbc111b7947d90bb46abb11e1a66a8ae0ce3a07",
+    "client/src/components/homePage/TrustSection.jsx": "854c0253d83013efadb8d4f409dde299f38e7840ffa7aa442e03ed2fb1b909e9",
+    "client/src/components/homePage/UnderstandingStatement.jsx": "660c6619a37686a730bbdcf6e2e7374d3e14aaa183bf84c478714d4998449772",
     "client/src/components/homePage/WhySection.jsx": "d6d328c7a91441aa0bd480e4de43f650820c3639b7bc24952a49124a18b175c8",
     "client/src/index.css": "6fa6e8732995c39afd82707c4d32acd971e5edf2c5b500c0bc78b5fb2d486c74",
     "client/src/components/NavigationGroup.jsx": "d8782d8ea84048921436b3569e3adf126e3141d7635532e4130147f3fb5a4162",
@@ -385,11 +385,12 @@
     "client/src/components/ui/TopProgress.jsx": "5c05ea727e2703ec7d10b6cb1ed88b8a249ba0e333a12ca55f135e5898528528",
     "client/src/data/destinations.js": "8e4f4be6c8482882599988f022d10165013644bae75b1922590907d8148b6a95",
     "client/public/images/understanding-thread.webp": "ca734bbdf9cebe7afcaf3e3700c1772076e6284969b9ffecdfe6a0a73215b923",
-    "client/src/pages/Home.jsx": "f161e29e2253118cab4054a267834b5d2a886b1d9e45240180b001aa52daca4e",
-    "client/src/utils/motion.js": "33cd0516cfcb82119beb09dc10e2e993b0573fc95714fb854eed86fdf05f9695",
-    "client/src/components/homePage/useHomeChapter.js": "b5c333c0322c21b42a9587e37095e55331bc4c0425daa8ec2232c78f4adba18c",
-    "client/e2e/home-choreography.spec.js": "464280143063db061f5217acb17f08330306a76efde5ff74d445d28361562928",
-    "client/e2e/home-refinement.spec.js": "3a81dcb888d609f36e594266090513ea9335a8990860586e5a8b7d23b9fa1527"
+    "client/src/pages/Home.jsx": "1d47132856c7d3387430fbb080328cf85b87e59c52580fb1c17d847fe6f2438f",
+    "client/src/utils/motion.js": "9134fe1e5f2af97c933dc6550535799f982a660c2b5801f16d10dea6704e7e67",
+    "client/src/components/homePage/useHomeChapter.js": "0a44b8870522068eef677fc060af2aa4f68718023d3f2079e59cebd0f9f2860a",
+    "client/e2e/home-choreography.spec.js": "484153d100645f054fdb7cc60027e7989efb26a6463eeb559e8a6515f574973c",
+    "client/e2e/home-refinement.spec.js": "3a81dcb888d609f36e594266090513ea9335a8990860586e5a8b7d23b9fa1527",
+    "client/src/components/homePage/useLandingChoreography.js": "492991d2d229d1fd8ae6a76cab389dca6448f5be0f20904fec1fcc0b7b45fb58"
   },
   "repair": {
     "reason": "Owner rejected earlier oversized sections and incomplete motion delivery; prior completion wording superseded.",
@@ -409,5 +410,49 @@
       ".tmp/home-refinement/repaired-library-1440.png"
     ],
     "acceptance": "Owner final visual/motion acceptance pending. No new deployment, commit, embedding, real-phone or field-performance claim."
+  },
+  "cinematicPass": {
+    "baselineCommit": "a50853cfe5d90e4f1b718801aa110dbdb631cd41",
+    "storyboard": "docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md#authorized-cinematic-landing-storyboard--1-january-2027",
+    "implementation": "Native WAAPI transform entrances, existing Motion scroll/artwork primitives, no new dependency. Full-opacity readable core, no scroll interception. Three parallax planes; native first-entry-only alternating chapter motion.",
+    "timingSeconds": {
+      "hero": 2.2,
+      "headline": 1.65,
+      "headlineStagger": 0.16,
+      "chapter": 1.1,
+      "panel": 1.2,
+      "pairedStagger": 0.14,
+      "mobile": 0.62,
+      "mobileStagger": 0.07
+    },
+    "fixesDuringVerification": [
+      "Subscribed to matchMedia directly because installed Motion useReducedMotion snapshots the initial preference.",
+      "Hold a moving hit target through pointer-up/click before settling its container; avoid dropped clicks.",
+      "Bound horizontal travel to available viewport gutters instead of clipping headings.",
+      "Preserve first-entry history across motion-preference and compact-layout changes.",
+      "Preserve caption word spacing when desktop line breaks disappear on mobile."
+    ],
+    "preservation": "228 original protected sources unchanged; only homepage HOME_MOTION export changed in motion.js. Approved navbar/theme source and prior shared motion presets preserved. Content/progress/auth/Today/Knowledge inputs unchanged.",
+    "recording": ".tmp/home-cinema/landing-cinema-desktop.webm",
+    "screenshots": [
+      ".tmp/home-cinema/hero-rest-dark.png",
+      ".tmp/home-cinema/hero-mobile-light.png",
+      ".tmp/home-cinema/home-demonstration.png",
+      ".tmp/home-cinema/home-roadmaps.png"
+    ],
+    "localFrameDiagnostic": {
+      "samples": 90,
+      "medianMs": 8.65,
+      "p95Ms": 13.9,
+      "maxMs": 18.9,
+      "over33Ms": 0,
+      "limits": "Headless Chrome dev-fixture sample with local machine load; not field p75 or real-device smoothness proof."
+    },
+    "limits": "No physical phones, Safari/Firefox, field Web Vitals, independent learner study, owner final playback approval or new deployment.",
+    "mobileCaptionSpacing": "Production touch/mobile capture confirms normal spaces when desktop line breaks disappear."
+  },
+  "frameworkSources": {
+    "FRONTEND_DESIGN_ENGINEERING_MASTER_LIST_V12 (1).md": "78fb07d6d9587dfdddff4deabe1822e3b21f70b8ce06fa55cdf785b9de414c5e",
+    "FRONTEND_DESIGN_ENGINEERING_GUIDES_V12 (1).md": "1bb923f35e1f225c5fa1c9edd380c10a6ab4e3595b6b91a9a62492aa9410c8dc"
   }
 }

@@ -19,14 +19,14 @@ export default function HeroSection() {
       <h1 id="home-hero-title" aria-label="Learn. Think. Adapt." className="home-hero-title">
         <span>Learn.</span><span>Think.</span><span>Adapt.</span>
       </h1>
-      <Link to="/notes" className="home-learn-caption home-hero-caption"><span>CS Notes,<br />SQL &amp; LLD</span><span className="home-caption-arrow"><ArrowRight aria-hidden="true" /></span></Link>
+      <Link to="/notes" className="home-learn-caption home-hero-caption"><span>CS Notes,<br /> SQL &amp; LLD</span><span className="home-caption-arrow"><ArrowRight aria-hidden="true" /></span></Link>
       <div className="home-hero-promise">
         <p>Engineering preparation for your goals, pace and progress.</p>
         <a href="#home-learning" className="home-text-link">Explore learning <ArrowDown aria-hidden="true" /></a>
       </div>
       <span className="home-hero-rule" aria-hidden="true" />
-      <Link to="/dsa/thinking" className="home-think-caption home-hero-caption"><span>{thinkingCatalog.patterns.length} DSA<br />Thinking guides</span><span className="home-caption-arrow"><ArrowRight aria-hidden="true" /></span></Link>
-      <Link to={`/my-plan?weeks=${weeks}`} className="home-adapt-caption home-hero-caption"><span>A plan that<br />fits your hours</span><span className="home-caption-arrow"><ArrowRight aria-hidden="true" /></span></Link>
+      <Link to="/dsa/thinking" className="home-think-caption home-hero-caption"><span>{thinkingCatalog.patterns.length} DSA<br /> Thinking guides</span><span className="home-caption-arrow"><ArrowRight aria-hidden="true" /></span></Link>
+      <Link to={`/my-plan?weeks=${weeks}`} className="home-adapt-caption home-hero-caption"><span>A plan that<br /> fits your hours</span><span className="home-caption-arrow"><ArrowRight aria-hidden="true" /></span></Link>
     </div>
     <div className="home-preparation">
       <div role="group" aria-labelledby="hero-weeks-label" className="home-week-choices">

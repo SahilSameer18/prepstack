@@ -14,11 +14,15 @@ export default function ThreadArtwork() {
   const entrance = useAnimationControls();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [0, -HOME_MOTION.heroTravel]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.025]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.035]);
   const farY = useTransform(scrollYProgress, [0, 1], [0, -12]);
   const farX = useTransform(scrollYProgress, [0, 1], [0, 12]);
+  const middleY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+  const foreground = useTransform([y, scale], ([offset, zoom]) => `translateY(${offset}px) scale(${zoom})`);
+  const background = useTransform([farX, farY], ([x, y]) => `translate(${x}px, ${y}px)`);
+  const middle = useTransform(middleY, y => `translateY(${y}px)`);
   useEffect(() => {
-    const final = { x: 0, scale: 1, opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' };
+    const final = { transform: 'translateX(0px) scale(1)', opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' };
     const settle = () => { entrance.stop(); entrance.set(final); };
     if (!spatial || (openingPlayed && !beganHere.current) || window.scrollY > 64 || window.location.hash) {
       settle();
@@ -26,7 +30,8 @@ export default function ThreadArtwork() {
     }
     openingPlayed = true;
     beganHere.current = true;
-    entrance.set({ x: -18, scale: 0.985, opacity: 0.35, clipPath: 'inset(0% 65% 0% 0%)' });
+    queueMicrotask(() => { beganHere.current = false; });
+    entrance.set({ transform: 'translateX(-18px) scale(.985)', opacity: 0.35, clipPath: 'inset(0% 65% 0% 0%)' });
     entrance.start({ ...final, transition: HOME_MOTION.entrance });
     const events = ['scroll', 'pointerdown', 'keydown'];
     events.forEach(event => window.addEventListener(event, settle, { once: true, passive: true }));
@@ -36,8 +41,9 @@ export default function ThreadArtwork() {
     };
   }, [spatial, entrance]);
   return <div ref={ref} className="home-thread-field" aria-hidden="true">
-    <motion.div className="home-thread-depth" style={{ x: spatial ? farX : 0, y: spatial ? farY : 0 }} />
-    <motion.div className="home-thread-scroll" style={{ y: spatial ? y : 0, scale: spatial ? scale : 1 }}>
+    <motion.div className="home-thread-depth" style={{ transform: spatial ? background : 'none' }} />
+    <motion.div className="home-thread-middle" style={{ transform: spatial ? middle : 'none' }} />
+    <motion.div className="home-thread-scroll" style={{ transform: spatial ? foreground : 'none' }}>
       <motion.div className="home-thread-entrance" initial={false} animate={entrance}>
         <div className="home-thread" />
       </motion.div>

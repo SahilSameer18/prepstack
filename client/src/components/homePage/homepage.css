@@ -12,8 +12,9 @@
 .home-thread { position: absolute; inset: 0; background: var(--brand); mask: url('/images/understanding-thread.webp') center / cover no-repeat; opacity: .25; }
 .home-thread-scroll, .home-thread-entrance { position: absolute; inset: 0; }
 .home-thread-depth { position: absolute; inset: -3% -2%; background: var(--brand); mask: url('/images/understanding-thread.webp') center / cover no-repeat; opacity: .06; }
+.home-thread-middle { position: absolute; inset: 4% -3% -2%; background: var(--brand); mask: url('/images/understanding-thread.webp') center / cover no-repeat; opacity: .07; }
 @supports not (mask-image: url('/images/understanding-thread.webp')) {
-  .home-thread, .home-thread-depth, .home-closing-echo { display: none; }
+  .home-thread, .home-thread-depth, .home-thread-middle, .home-closing-echo { display: none; }
 }
 :root[data-theme="dark"] .home-thread { opacity: .2; }
 .home-hero-composition { position: relative; margin: clamp(28px, 3vw, 50px) 0 34px; }
@@ -160,12 +161,8 @@
 .home-editorial .home-closing h2 { max-width: 24ch; margin-inline: auto; font-size: clamp(2rem, 4vw, 4rem); }
 .home-closing p { margin: 18px 0 24px; color: var(--muted); }
 .home-closing > a { border-radius: .5rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .home-hero-rule { animation: home-rule-arrive var(--motion-accent) var(--ease-out) both; }
-  .home-caption-arrow { animation: home-arrow-arrive 650ms var(--ease-out) both; }
-}
-@keyframes home-rule-arrive { from { transform: scaleX(.1); } to { transform: scaleX(1); } }
-@keyframes home-arrow-arrive { from { translate: -4px 0; } to { translate: 0 0; } }
+/* Entrance transforms are owned by useLandingChoreography; the CSS pose is
+   always complete, including when JavaScript or motion enhancement is absent. */
 @media (min-width: 900px) and (max-height: 740px) {
   .home-editorial .home-hero-title { font-size: clamp(5rem, min(14.5vw, 20vh), 8.5rem); }
   .home-hero-composition { margin-top: 12px; }
@@ -188,8 +185,8 @@
 @media (max-width: 767px) {
   .home-editorial { padding-inline: 0; }
   .home-thread { transform: none !important; opacity: .18; mask-size: auto 100%; }
-  .home-thread-scroll, .home-thread-depth, .home-thread-entrance { transform: none !important; clip-path: none !important; }
-  .home-thread-depth { display: none; }
+  .home-thread-scroll, .home-thread-depth, .home-thread-middle, .home-thread-entrance { transform: none !important; clip-path: none !important; }
+  .home-thread-depth, .home-thread-middle { display: none; }
   .home-editorial .home-hero-title { font-size: clamp(4rem, 20.5vw, 9.5rem); line-height: 1; letter-spacing: -.07em; }
   .home-hero-title > span:nth-child(2) { margin-left: 13%; }
   .home-hero-title > span:nth-child(3) { margin-left: 25%; }
@@ -236,7 +233,8 @@
 @media (prefers-reduced-motion: reduce) {
   .home-editorial *, .home-editorial *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .home-thread { transform: none !important; }
-  .home-thread-scroll, .home-thread-depth, .home-thread-entrance { transform: none !important; clip-path: none !important; }
+  .home-thread-scroll, .home-thread-depth, .home-thread-middle, .home-thread-entrance { transform: none !important; clip-path: none !important; }
+  .home-editorial [data-home-reveal], .home-hero-title > span, .home-hero-caption, .home-hero-promise, .home-hero-rule { transform: none !important; }
   .home-text-link:hover svg, .home-think-caption:hover .home-caption-arrow { translate: none; }
 }
 

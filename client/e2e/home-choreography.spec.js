@@ -5,6 +5,57 @@ test.use({ video: 'on' });
 const folder = '../.tmp/home-choreography';
 const transform = locator => locator.evaluate(node => getComputedStyle(node).transform);
 
+test('cinematic timeline keeps text readable and settles immediately for interaction', async ({ page }) => {
+  fs.mkdirSync(folder, { recursive: true });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const title = page.locator('.home-hero-title > span').first();
+  await expect(title).toBeVisible();
+  await expect(title).toHaveCSS('opacity', '1');
+  await expect.poll(() => title.evaluate(node => node.getAnimations().length)).toBe(1);
+  const beats = await page.locator('.home-hero-title > span').evaluateAll(nodes => nodes.map(node => {
+    const effect = node.getAnimations()[0].effect;
+    return { duration: effect.getTiming().duration, delay: effect.getTiming().delay, from: effect.getKeyframes()[0].transform };
+  }));
+  expect(beats).toEqual([0, 160, 320].map(delay => ({ duration: 1650, delay, from: 'translateY(40px)' })));
+  await page.screenshot({ path: `${folder}/cinema-opening.png` });
+  await page.keyboard.press('Escape');
+  await expect(title).toHaveCSS('transform', 'none');
+  await expect(page.locator('.home-thread-entrance')).toHaveCSS('clip-path', 'inset(0%)');
+
+  await page.evaluate(() => {
+    const section = document.querySelector('.home-demonstration');
+    scrollTo({ top: section.offsetTop - innerHeight * 0.6, behavior: 'instant' });
+  });
+  const heading = page.locator('.home-demonstration .home-section-heading');
+  const panel = page.locator('.home-example');
+  await expect.poll(() => panel.evaluate(node => node.getAnimations().length)).toBe(1);
+  const directions = await page.locator('.home-demonstration [data-home-reveal]').evaluateAll(nodes => nodes.map(node => node.getAnimations()[0]?.effect.getKeyframes()[0].transform));
+  expect(directions[0]).toMatch(/^translateX\(-[\d.]+px\)$/);
+  expect(directions[1]).toMatch(/^translateX\([\d.]+px\)$/);
+  for (const direction of directions) expect(Math.abs(parseFloat(direction.match(/-?[\d.]+/)[0]))).toBeLessThanOrEqual(56);
+  await page.screenshot({ path: `${folder}/cinema-chapter-entry.png` });
+  await page.getByRole('tab', { name: 'SQL', exact: true }).focus();
+  await expect(panel).toHaveCSS('transform', 'none');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('tabpanel')).toContainText('SELECT id, name');
+  await expect.poll(() => heading.evaluate(node => node.getAnimations().length)).toBe(0);
+  await page.locator('.home-library').scrollIntoViewIfNeeded();
+  await page.locator('.home-demonstration').scrollIntoViewIfNeeded();
+  await expect(heading).toHaveCSS('transform', 'none');
+  await expect(panel).toHaveCSS('transform', 'none');
+
+  await page.locator('.home-plan').scrollIntoViewIfNeeded();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => page.locator('[data-home-reveal]').evaluateAll(nodes => nodes.reduce((count, node) => count + node.getAnimations().length, 0))).toBe(0);
+  await expect(page.locator('.home-thread-middle')).toHaveCSS('transform', 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await expect(title).toHaveCSS('transform', 'none');
+  await expect(page.locator('.home-plan-intro')).toHaveCSS('transform', 'none');
+});
+
 test('desktop story, springs and reversals follow actual scroll and example state', async ({ page }) => {
   fs.mkdirSync(folder, { recursive: true });
   await page.setViewportSize({ width: 1440, height: 900 });

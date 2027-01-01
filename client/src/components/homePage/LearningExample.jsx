@@ -36,11 +36,11 @@ export default function LearningExample() {
 
   return <section ref={ref} aria-labelledby="home-example-heading" className="home-section home-demonstration">
     <motion.span aria-hidden="true" className="home-scene-rule" style={{ scaleX: reduced ? 1 : rule }} />
-    <div className="home-section-heading">
+    <div className="home-section-heading" data-home-reveal="left">
       <h2 id="home-example-heading">See the thinking.<br />Then try it.</h2>
       <p>An idea is easier to understand when you can follow what changes, and why.</p>
     </div>
-    <div className="home-example">
+    <div className="home-example" data-home-reveal="right" data-home-panel="true" data-home-beat="1">
       <div role="tablist" aria-label="Learning previews" className="home-example-tabs">{EXAMPLES.map((item, index) => <button key={item.id} id={`${id}-tab-${index}`} role="tab" type="button" tabIndex={selected === index ? 0 : -1} aria-selected={selected === index} aria-controls={`${id}-panel`} onClick={() => setSelected(index)} onKeyDown={event => moveTab(event, index)}>
         {item.label}
         {selected === index && <motion.span aria-hidden="true" className="home-tab-indicator" layoutId={reduced ? undefined : `${id}-tab-indicator`} transition={reduced ? { duration: 0 } : HOME_MOTION.selection} />}

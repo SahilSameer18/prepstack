@@ -10,10 +10,12 @@ import TrustSection from "../components/homePage/TrustSection";
 import CtaBanner from "../components/homePage/CtaBanner";
 import FAQ from "../components/homePage/FAQ";
 import '../components/homePage/homepage.css';
+import useLandingChoreography from '../components/homePage/useLandingChoreography';
 
 const Home = () => {
+  const choreography = useLandingChoreography();
   return (
-    <div className="home-editorial">
+    <div ref={choreography} className="home-editorial">
         <HeroSection />
         <UnderstandingStatement />
         <LearningExample />

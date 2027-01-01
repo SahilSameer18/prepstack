@@ -16,13 +16,13 @@ const HowItWorks = () => {
   const weeksDraw = useTransform(progress, [0, 0.35, 1], [0.03, 1, 1]);
   const recoveryDraw = useTransform(progress, [0.1, 0.35, 1], [0.03, 1, 1]);
   return <section ref={ref} aria-labelledby="home-how-heading" className="home-section home-plan">
-    <div className="home-plan-intro">
+    <div className="home-plan-intro" data-home-reveal="left">
       <h2 id="home-how-heading">Life changes.<br />Your plan should too.</h2>
       <p>Preview changes, adjust your timeline and keep your progress recorded.</p>
       <Link to="/my-plan" className="home-text-link">Build my study plan <ArrowRight aria-hidden="true" /></Link>
       <span className="home-small-note">Free to preview. Sign in only when you want to save it.</span>
     </div>
-    <div className="home-plan-illustration">
+    <div className="home-plan-illustration" data-home-reveal="right" data-home-panel="true" data-home-beat="1">
       <p className="home-small-note">Illustration only · an eight-week preparation path</p>
       <ol aria-label="Eight illustrative study weeks" className="home-week-path">
         <li className="home-time-track" aria-hidden="true"><svg viewBox="0 0 800 20" preserveAspectRatio="none"><motion.path d="M50 10 H750" style={{ pathLength: reduced ? 1 : weeksDraw }} /></svg></li>
