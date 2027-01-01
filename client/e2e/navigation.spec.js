@@ -29,7 +29,9 @@ test("desktop menus toggle, close, restore focus and keep the page still", async
   await nav.getByRole("button", { name: "Practice", exact: true }).click();
   const upcoming = nav.getByRole("region", { name: "Upcoming in Practice" });
   await expect(upcoming).toContainText("DebugLab");
-  await expect(upcoming).toContainText("Interview Simulations");
+  for (const route of ['/dsa/practice', '/sql/practice', '/lld/practice', '/backend/practice']) {
+    await expect(nav.locator(`a[href="${route}"]`)).toBeVisible();
+  }
   await expect(upcoming.getByRole("link")).toHaveCount(0);
   await expect(upcoming.getByRole("button")).toHaveCount(0);
 });

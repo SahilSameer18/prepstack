@@ -1,12 +1,11 @@
 import React, { useState, useCallback, useId, memo } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import Reveal from "../ui/Reveal";
-import { SPRING } from "../../utils/motion";
+import { SPRING, TWEEN } from "../../utils/motion";
 
 const TECHNICAL_FAQS = [
   {
     question: "Is PrepStack free?",
-    answer: "Yes. Public learning material, sheets and roadmaps are open to read. You need a free account to save account progress and plans, and to use the Role Analyzer and Project Ideas. Some practice drafts stay only in your browser tab; each module explains what is saved.",
+    answer: "Yes. Public learning material, sheets and roadmaps are open to read. You need a free account to save account progress and plans, and to use the Role Analyzer and Project Ideas. The Resume Guide also needs a free account. Some practice drafts stay only in your browser tab; each module explains what is saved.",
   },
   {
     question: "How does PrepStack differ from solving directly on LeetCode?",
@@ -63,7 +62,7 @@ const FAQItem = memo(({ idx, question, answer, isOpen, toggle }) => {
             initial={calm ? false : { height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={calm ? { duration: 0 } : SPRING.smooth}
+            transition={calm ? { duration: 0 } : TWEEN.quick}
             className="overflow-hidden"
           >
             <p className="max-w-3xl pb-6 pl-10 text-sm leading-relaxed text-muted sm:pl-12 sm:text-base">{answer}</p>
@@ -83,19 +82,18 @@ const FAQ = () => {
 
   return (
     <section aria-labelledby="home-faq-heading" className="home-section home-faq">
-      <p className="font-code text-xs uppercase tracking-[0.14em] text-muted">Questions</p>
       <h2 id="home-faq-heading" className="mt-3 font-display text-4xl font-bold leading-[1.04] tracking-[-0.04em] text-fg sm:text-5xl">
         Frequently asked questions
       </h2>
-      <div className="mt-8 border-t border-ink/[0.1]">
+      <div className="home-faq-list">
         {TECHNICAL_FAQS.map((faq, index) => (
-          <Reveal key={index} y={20} delay={Math.min(index, 5) * 0.07}><FAQItem
+          <div key={index}><FAQItem
             idx={String(index + 1).padStart(2, "0")}
             question={faq.question}
             answer={faq.answer}
             isOpen={openIndex === index}
             toggle={() => handleToggle(index)}
-          /></Reveal>
+          /></div>
         ))}
       </div>
     </section>

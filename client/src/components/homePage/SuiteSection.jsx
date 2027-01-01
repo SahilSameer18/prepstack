@@ -1,31 +1,34 @@
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight, BookOpenText, Code, Database, HardDrives, Stack, TreeStructure } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
-import homeFacts from '../../data/homeFacts.json' with { type: 'json' };
-import Reveal from '../ui/Reveal';
+import { motion, useTransform } from 'framer-motion';
+import { useHomeChapter } from './useHomeChapter';
+import { HOME_MOTION } from '../../utils/motion';
 
 const LEARNING = [
-  { to: '/dsa/thinking', title: 'DSA Thinking', text: 'Learn how to approach a problem, recognise patterns and explain your reasoning.' },
-  { to: '/dsa', title: 'DSA Sheets', text: `${homeFacts.problems.toLocaleString('en-IN')} problems across ${homeFacts.sheets} curated sheets. Keep track of your practice.` },
-  { to: '/notes', title: 'CS Notes', text: 'OS, DBMS, networks, Java OOP and system design. Read the ideas and work through examples.' },
-  { to: '/sql', title: 'SQL', text: 'Read the data, write a query and understand why the result is correct.' },
-  { to: '/lld', title: 'LLD & Machine Coding', text: 'Turn requirements into clear designs, working code and tests.' },
-  { to: '/backend', title: 'Backend Engineering', text: 'Think through requests, data, failures and production decisions. In any language.', featured: true },
+  { icon: Code, to: '/dsa/thinking', title: 'DSA Thinking', text: 'Learn how to approach a problem, recognise patterns and explain your reasoning.' },
+  { icon: Stack, to: '/dsa', title: 'DSA Sheets', text: 'Five curated sheets, with some problems shared across them. Keep track of your practice.' },
+  { icon: BookOpenText, to: '/notes', title: 'CS Notes', text: 'OS, DBMS, networks, Java OOP and system design. Read the ideas and work through examples.' },
+  { icon: Database, to: '/sql', title: 'SQL', text: 'Read the data, write a query and understand why the result is correct.' },
+  { icon: TreeStructure, to: '/lld', title: 'LLD & Machine Coding', text: 'Turn requirements into clear designs, working code and tests.' },
+  { icon: HardDrives, to: '/backend', title: 'Backend Engineering', text: 'Think through requests, data, failures and production decisions. In any language.' },
 ];
 
 export default function SuiteSection() {
-  return <section id="home-learning" aria-labelledby="home-suite-heading" className="home-section home-split">
-    <Reveal className="home-section-heading">
-      <p className="home-eyebrow">Choose what you need</p>
-      <h2 id="home-suite-heading">A place for<br />every next step.</h2>
+  const { ref, progress, reduced } = useHomeChapter();
+  const spine = useTransform(progress, [0, 0.5, 1], [0.05, 1, 1]);
+  return <section ref={ref} id="home-learning" aria-labelledby="home-suite-heading" className="home-section home-library">
+    <motion.span className="home-library-spine" aria-hidden="true" style={{ scaleY: reduced ? 1 : spine }} />
+    <div className="home-section-heading">
+      <h2 id="home-suite-heading">Choose what<br />to learn.</h2>
       <p>Start with one subject. Follow a path, or go straight to the idea you want to understand.</p>
       <span className="home-small-note">Public reading. No account needed.</span>
-    </Reveal>
-    <ul className="home-directory">{LEARNING.map((item, index) => <Reveal as="li" key={item.to} y={14} delay={index * 0.035}>
+    </div>
+    <ul className="home-directory">{LEARNING.map((item, index) => <li key={item.to}>
       <Link to={item.to} className={`home-directory-link ${item.featured ? 'home-directory-featured' : ''}`}>
-        <span className="home-row-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <motion.span aria-hidden="true" className="home-directory-icon" initial={false} whileInView={reduced ? undefined : { scale: [0.88, 1.04, 1] }} viewport={{ once: true }} transition={{ ...HOME_MOTION.chapter, delay: Math.min(index, 4) * 0.04 }}><item.icon /></motion.span>
         <span><strong>{item.title}</strong><span>{item.text}</span></span>
         <ArrowRight aria-hidden="true" />
       </Link>
-    </Reveal>)}</ul>
+    </li>)}</ul>
   </section>;
 }

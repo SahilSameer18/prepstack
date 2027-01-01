@@ -1,3 +1,48 @@
+## Homepage layout and motion repair — 1 January 2027
+
+This correction supersedes the earlier 9.0/9.1 completion wording. The owner rejected the oversized lower sections and incomplete motion pass. Repaired the compact chapter layout, even six-link library grid, roadmap drawing/label separation, bounded example and planning recovery arrow. Restored vertical dividers and round linked arrows on all three hero labels; the example uses one moving selection outline. Hero background, staggered heading and approved navbar remain. Existing motion presets remain; only a homepage HOME_MOTION export is appended. 228 protected files remain byte-identical; the motion export is the sole intentional baseline exception.
+
+Latest checks: five focused Playwright journeys passed, six homepage/model tests passed, and production build passed (517 pages, 248 indexable, zero SEO warnings; existing large-chunk warnings). Earlier broad checks below are historical. Local screenshots/video are recorded in `docs/content/checks/phase9091-refinement-output.json`. Final owner visual/motion acceptance remains pending; no commit, deployment or RAG refresh. Physical-device, cross-browser and field-performance checks remain open.
+
+## Combined foundation and homepage refinement — 1 January 2027
+
+Implemented the authorized 9.0/9.1 local candidate using the owner's two homepage concepts and V12 framework. Original staggered hero, brand/type, navbar shrink/expansion/swing, theme persistence and source curriculum remain. New transparent decorative image is 1280×427 / 137,816 bytes, with semantic theme tint, static mobile/reduced-motion and tested missing-image fallback. Removed whole-route opacity gating and homepage Reveal wrappers around essential content; added a meaningful loading skeleton, shared reading/motion roles, real Practice links and exclusive top-level route ownership. The homepage now has a landscape demonstration, editorial library, explicit illustrative plan, wide route map and distinct resource/FAQ/closing compositions. All six FAQ entries and three planning explanations remain; Resume Guide access is correctly labelled Free account.
+
+| Executed check | Actual outcome |
+|---|---|
+| Client: `npx vitest run src/components/homePage/homePage.test.jsx src/components/homePage/homepageModel.test.js src/data/destinations.test.js src/components/learning/readingText.test.jsx src/test/theme.test.js src/test/themePreference.test.js` | 187 distinct tests passed across focused runs. First combined run found two old inverse-band contrast tests referring to removed tokens; updated them for the new shared canvas and reran `src/test/theme.test.js`: 163 passed. Other five files already passed. |
+| Server: `node --test test/home-facts.test.js` | 3 passed; no server code/schema changed. |
+| Browser: `npx playwright test e2e/home-refinement.spec.js e2e/navigation.spec.js --grep "homepage keeps|shared reader|desktop menus|tabbing out of mobile|reduced-motion preferences" --reporter=line` | Final five journeys passed. Actual data-theme asserted in light/dark at 320/390/768/1440px; 1440×720 CTA visible; example −2→1→2/reset, keyboard tabs, week query, FAQ reversal, image failure and reduced-motion. Six public module routes retain visible headings/no whole-route opacity gate. Existing desktop/menu, mobile focus exit and navbar reduced-motion checks pass. |
+| `npm run lint` | Passed after fixing the new test's missing `node:process` import. Final formatting-only HowItWorks JSX passed scoped ESLint. |
+| `npm run build` | Final token-consolidated production output passed: 517 prerender pages, 248 indexable, zero SEO warnings; existing >500KB chunk warnings remain. |
+| Production preview | Actual built homepage in both themes at desktop/mobile, image loaded, main opacity 1, Geist heading, worked-example update. All fetch/XHR intercepted; no production API or paid provider calls. Local initial JS encoded-body observation 333,054 bytes at documented fonts-ready boundary; not a production-host compression or p75 guarantee. |
+| Protection/diff | 229 protected source/navbar/theme/motion files match baseline hashes; `git diff --check` passed. No curriculum, API, progress, auth engine, My Plan/Today or Knowledge inputs changed. |
+
+[Source hashes, selected principles, asset provenance and limitations](docs/content/checks/phase9091-refinement-output.json). Actual captures: `.tmp/home-refinement/production-hero-light.png`, `production-hero-dark.png`, `production-mobile-light.png`, `production-mobile-dark.png`; full-page captures use `after-{theme}-{width}.png`. Browser videos are under `.tmp/browser-results/home-refinement-*/video.webm`. These are local evidence, not deployed UI or independent motion approval. Initial pre-change screenshot theme names are untrusted because the first capture used the wrong preference key; final/root-asserted and production readings are valid. No before/after performance-improvement claim.
+
+Not newly verified: physical phones, Safari/Firefox, screen-reader session, complete WCAG conformance, field Core Web Vitals, full frame-performance budget, learner/comprehension pilot or owner final visual/motion review. The broader V5 9.0–9.3 gates remain separate. No deployment, seed or embedding refresh; unchanged public Knowledge inputs do not require one. Initial sandbox Vite access failed; successful local verification used approved escalation. No new dependency installed.
+
+Owner-only commands, not executed; omit unrelated `.claude/settings.local.json`:
+
+```powershell
+git add client/src/pages/Home.jsx client/src/utils/motion.js client/e2e/home-choreography.spec.js client/src/components/homePage client/src/components/NavigationGroup.jsx client/src/components/learning/learning.css client/src/components/ui/TopProgress.jsx client/src/index.css client/src/data/destinations.js client/src/data/destinations.test.js client/src/test/theme.test.js client/public/images/understanding-thread.webp client/e2e/home-refinement.spec.js client/e2e/navigation.spec.js
+git add BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md docs/refinement-plans/phase9-inspiration/README.md docs/refinement-plans/phase9-inspiration/homepage-v5-light-reference.png docs/refinement-plans/phase9-inspiration/homepage-v5-dark-reference.png docs/content/checks/phase9091-refinement-output.json
+git commit -m "Refine shared navigation and editorial homepage experience"
+```
+
+## Phase 9 refinement decisions — 1 January 2027
+
+Documentation only: retained the supplied V5 in the existing refinement-plan directory with an owner-decision amendment; synced the canonical Phase 9 plan, Current execution, status and handoff. Recorded fonts, preserved motion, shared reading width, composition-before-motion review and the 9.0–9.3 boundary. Both owner-supplied V12 documents were subsequently read in full, with read-source paths/hashes recorded in the amendment; UI images remain pending. No implementation compliance, external-source research, visual inspection or runtime verification is claimed. Existing deployment/live acceptance is unchanged. No production code, curriculum, personal data, Knowledge/embedding calls, dependencies or generated previews changed.
+
+Verification: reviewed the documentation diff, checked local decision links and source-copy body parity, and ran `git diff --check`. No application tests/lint/build rerun for documentation-only changes. No agent Git staging, commit or push.
+
+Owner-only commands for this documentation update:
+
+```powershell
+git add BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md
+git commit -m "Record approved design decisions for the refinement plan"
+```
+
 ## Public deployment and owner live acceptance — 1 January 2027
 
 The owner confirms the changes were committed, pushed and deployed publicly for client/server, then reports: “live check is done, all good”. Local `main` matches its origin tracking reference at `8e87228`. Record this as owner-reported live acceptance; no new agent HTTP/authenticated smoke, individual device matrix or health status was measured during this documentation update. Earlier pending-deployment text and HTTP 429 observations below describe the pre-release checkpoint. Public guide exports are unchanged, so no RAG/embedding sync or Notes seed is needed. Learner observations and separately evidenced real-device coverage remain open. Documentation-only verification: release JSON parsing, changed-document consistency and `git diff --check`; no app tests/build rerun.

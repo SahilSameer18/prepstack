@@ -31,3 +31,13 @@ export const NAV_PANEL_EXIT = {
 
 // The tick squeezes a little, then settles filled
 export const TICK_SQUEEZE = [1, 0.8, 1.06, 1];
+
+// Homepage-only choreography. Existing navbar and theme timings above stay intact.
+export const HOME_MOTION = {
+  specimen: { type: 'spring', stiffness: 185, damping: 27, mass: 1 },
+  selection: { type: 'spring', stiffness: 440, damping: 34, mass: 0.8 },
+  chapter: { duration: 0.35, ease: EASE },
+  entrance: { duration: 0.76, delay: 0.12, ease: EASE },
+  heroTravel: 36,
+  focusTravel: 16,
+};

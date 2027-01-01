@@ -61,6 +61,9 @@ body, #root {
    One set of curves for the whole app (from the animate skill). Tailwind's own ease-out and its default
    transition curve now use the strong ease-out, so every hover and colour change shares one feel. */
 @theme static {
+  --motion-feedback: 160ms;
+  --motion-selection: 180ms;
+  --motion-accent: 440ms;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -300,6 +303,10 @@ body, #root {
   --spacing-nav-height: 4rem;
   --spacing-nav-inset: 0.75rem;
   --container-reading: 46rem;
+  --reading-prose-width: 64ch;
+  --reading-article-width: 42rem;
+  --page-gutter: clamp(1rem, 3vw, 3rem);
+  --section-space: clamp(3.5rem, 7vw, 7rem);
   --text-page-title: clamp(2rem, 1.4rem + 2vw, 3.5rem);
   --text-page-title--line-height: 1.12;
   --text-reading: 1.0625rem;
@@ -817,11 +824,10 @@ dd, time, [role="progressbar"] + p {
   100% { opacity: 1; transform: scaleY(1); }
 }
 
-/* A page fades up once when you arrive (slow, medium distance). No fill after the end, so nothing keeps a transform. */
-@media (prefers-reduced-motion: no-preference) {
-  .route-enter { animation: route-in 0.85s var(--ease-out) backwards; }
-}
-@keyframes route-in {
-  0% { opacity: 0; transform: translate3d(0, 14px, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
-}
+/* Essential route content is visible immediately. Motion belongs to local state changes. */
+.route-enter { opacity: 1; }
+.route-loading { max-width: var(--reading-article-width); padding-block: 2rem; }
+.route-loading span { display: block; height: 1rem; margin-block: 1rem; border-radius: .2rem; background: var(--card-hover); }
+.route-loading span:first-child { width: 60%; height: 2.2rem; }
+.route-loading span:last-child { width: 80%; }
+.route-loading-label { color: var(--muted); font-size: .9rem; }

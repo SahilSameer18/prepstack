@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { DESTINATIONS, isDestinationActive, matchDestinations, NAVIGATION_GROUPS } from "./destinations";
+import { activeNavigationGroup, DESTINATIONS, isDestinationActive, matchDestinations, NAVIGATION_GROUPS } from "./destinations";
 
 describe("navigation destinations", () => {
   it('finds individual Thinking guides using titles and familiar route aliases without indexing task content', () => {
@@ -39,8 +39,34 @@ describe("navigation destinations", () => {
     expect(backend.to).toBe("/backend");
     expect(matchDestinations("Backend Engineering")[0].to).toBe("/backend");
     expect(matchDestinations("idempotency")[0].to).toBe("/backend/lessons/idempotency");
-    expect(NAVIGATION_GROUPS.find(group => group.name === "Practice").links.map(link => link.label)).toEqual(["DebugLab"]);
+    expect(NAVIGATION_GROUPS.find(group => group.name === "Practice").links.filter(link => link.to).map(link => link.to)).toEqual([
+      '/dsa/practice', '/sql/practice', '/lld/practice', '/backend/practice',
+    ]);
     expect(links.find(link => link.label === "LLD & Machine Coding").to).toBe("/lld");
+  });
+
+  it('gives practice routes one top-level owner without changing learning destinations', () => {
+    for (const base of ['/dsa/practice', '/sql/practice', '/lld/practice', '/backend/practice']) {
+      expect(activeNavigationGroup(base)).toBe('Practice');
+      expect(activeNavigationGroup(`${base}/example`)).toBe('Practice');
+      const entry = DESTINATIONS.filter(link => link.to === base);
+      expect(entry).toHaveLength(1);
+      expect(entry[0].description).toBeTruthy();
+    }
+    expect(activeNavigationGroup('/dsa/thinking/fixed-window')).toBe('DSA');
+    expect(activeNavigationGroup('/dsa/blind-75')).toBe('DSA');
+    expect(activeNavigationGroup('/sql/learn/query-foundations')).toBe('Learn');
+    expect(activeNavigationGroup('/backend/lessons/idempotency')).toBe('Learn');
+    expect(activeNavigationGroup('/my-plan')).toBeUndefined();
+    expect(activeNavigationGroup('/sql/practice-other')).toBe('Learn');
+  });
+
+  it('finds plain-language learning and mixed-practice requests without exposing answers', () => {
+    expect(matchDestinations('how to solve problems')[0].to).toBe('/dsa/thinking');
+    expect(matchDestinations('pattern recognition')[0].to).toBe('/dsa/thinking');
+    expect(matchDestinations('DBMS indexes')[0].to).toBe('/notes');
+    expect(matchDestinations('mixed reasoning')[0].to).toBe('/dsa/practice');
+    expect(NAVIGATION_GROUPS.find(group => group.name === 'Practice').links.at(-1)).toEqual({ label: 'DebugLab', description: 'Practise finding and fixing bugs' });
   });
 
   it("keeps current and old project names searchable at the same URL", () => {

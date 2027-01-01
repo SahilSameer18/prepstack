@@ -14,8 +14,6 @@ const block = (start) => {
 const tokens = (text) => Object.fromEntries([...text.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 const light = tokens(block(':root[data-theme="light"] {'));
 const dark = tokens(block(':root {'));
-const homeCss = readFileSync(fileURLToPath(new URL('../components/homePage/homepage.css', import.meta.url)), 'utf8');
-const home = tokens(homeCss.slice(homeCss.indexOf('.home-editorial {'), homeCss.indexOf('\n}')));
 
 const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 function rgb(v) {
@@ -69,10 +67,10 @@ describe('soft dark theme contrast', () => {
 
 describe('homepage editorial contrast', () => {
   it('keeps the large amber light-theme heading at least 3:1 against its canvas', () => {
-    expect(ratio({ ...light, ...home }, 'home-heading-accent', 'canvas')).toBeGreaterThanOrEqual(3);
+    for (const theme of [light, dark]) expect(ratio(theme, 'brand', 'canvas')).toBeGreaterThanOrEqual(3);
   });
-  it('keeps inverse-band body text at least 4.5:1', () => {
-    expect(ratio(home, 'home-band-text', 'home-band')).toBeGreaterThanOrEqual(4.5);
+  it('keeps the shared canvas reading text at least 4.5:1 in both themes', () => {
+    for (const theme of [light, dark]) expect(ratio(theme, 'fg-2', 'canvas')).toBeGreaterThanOrEqual(4.5);
   });
 });
 

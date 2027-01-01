@@ -21,8 +21,10 @@ const Home = () => {
         <HowItWorks />
         <RoadmapDiscovery />
         <CareerSection />
-        <TrustSection />
-        <FAQ />
+        <div className="home-help-section">
+          <TrustSection />
+          <FAQ />
+        </div>
         <CtaBanner />
     </div>
   );

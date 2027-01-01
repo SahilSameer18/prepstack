@@ -9,17 +9,21 @@ import thinkingCatalog from './dsaThinkingCatalog.json' with { type: 'json' };
 // Only implemented public destinations have links. Unbuilt modules stay Upcoming.
 export const NAVIGATION_GROUPS = [
   { name: "DSA", links: [
-    { label: "DSA Thinking", to: "/dsa/thinking", description: "Learn how to approach a problem", aliases: "patterns problem solving" },
+    { label: "DSA Thinking", to: "/dsa/thinking", description: "Learn how to approach a problem", aliases: "patterns problem solving how to solve problems pattern recognition" },
     { label: "DSA Sheets", to: "/dsa", description: "Practise curated problems" },
   ] },
   { name: "Learn", links: [
-    { label: "CS Notes", to: "/notes", description: "Understand core CS concepts" },
+    { label: "CS Notes", to: "/notes", description: "Understand core CS concepts", aliases: "computer science fundamentals database indexes DBMS networking operating systems" },
     { label: "Roadmaps", to: "/roadmaps", description: "Choose your learning path" },
     { label: "SQL", to: "/sql", description: "Learn with worked SQL queries" },
     { label: "LLD & Machine Coding", to: "/lld", aliases: "low level design OOD Java machine coding", description: "Design and build small apps" },
     { label: "Backend Engineering", to: "/backend", description: "Think in any language" },
   ] },
   { name: "Practice", links: [
+    { label: "DSA reasoning practice", to: "/dsa/practice", description: "Try guided questions or a mixed set", aliases: "guided mixed structured activities independent reasoning" },
+    { label: "SQL practice", to: "/sql/practice", description: "Write queries and inspect the results", aliases: "queries exercises PostgreSQL" },
+    { label: "LLD practice", to: "/lld/practice", description: "Build from a clear problem and contract", aliases: "low level design machine coding assignments Java" },
+    { label: "Backend service work", to: "/backend/practice", description: "Investigate failures and explain your decisions", aliases: "backend engineering connected practice incidents investigations" },
     { label: "DebugLab", description: "Practise finding and fixing bugs" },
   ] },
   { name: "Career", links: [
@@ -40,6 +44,21 @@ export function isDestinationActive(pathname, destination) {
   return pathname === destination || pathname.startsWith(destination + "/");
 }
 
+// Practice routes are nested under their learning module. The most specific
+// registered destination owns the top-level highlight, so only one group wins.
+export function activeNavigationGroup(pathname) {
+  let selected;
+  for (const group of NAVIGATION_GROUPS) {
+    for (const link of group.links) {
+      if (link.to && (pathname === link.to || pathname.startsWith(link.to + '/'))
+        && (!selected || link.to.length > selected.to.length)) {
+        selected = { name: group.name, to: link.to };
+      }
+    }
+  }
+  return selected?.name;
+}
+
 // Every page someone might want to reach, so a few letters find it (the 404 "Jump to" box and the Ctrl+K box share this list).
 export const DESTINATIONS = [
   { label: "My plan", to: "/my-plan" },
@@ -50,7 +69,6 @@ export const DESTINATIONS = [
     aliases: pattern.id.replaceAll('-', ' '),
   })),
   { label: 'DSA Thinking: Start learning', to: '/dsa/thinking/start', aliases: 'basics refresh starting check' },
-  { label: 'DSA reasoning practice', to: '/dsa/practice', aliases: 'guided mixed structured activities' },
   { label: 'DSA saved practice', to: '/dsa/thinking/progress', aliases: 'reasoning attempt history' },
   ...[["Blind 75", "blind-75"], ["NeetCode 150", "neetcode-150"], ["Striver SDE", "striver-sde"], ["Striver A2Z", "striver-a2z"], ["Love Babbar", "love-babbar"]]
     .map(([name, slug]) => ({ label: `DSA sheet: ${name}`, to: `/dsa/${slug}` })),
@@ -61,10 +79,8 @@ export const DESTINATIONS = [
   ...lldCatalog.cases.filter(item => item.status === 'available').map(item => ({ label: `LLD: ${item.title}`, to: `/lld/cases/${item.slug}` })),
   ...lldCatalog.assignments.filter(item => item.status === 'available').map(item => ({ label: `LLD practice: ${item.title}`, to: `/lld/practice/${item.slug}` })),
   ...sqlModules.map(item => ({ label: `SQL: ${item.title}`, to: `/sql/learn/${item.slug}`, aliases: item.slug.replaceAll("-", " ") })),
-  { label: 'SQL practice', to: '/sql/practice', aliases: 'queries exercises PostgreSQL' },
   ...sqlPracticeCatalog.map(item => ({ label: `SQL exercise: ${item.title}`, to: `/sql/practice/${item.slug}`, aliases: item.skills.join(' ') })),
   ...availableBackendTopics.map(topic => ({ label: `Backend: ${topic.title}`, to: backendTopicPath(topic.slug), aliases: `${topic.slug.replaceAll('-', ' ')} ${topic.slug === 'idempotency' ? 'duplicate protection lost response recovery' : ''}` })),
-  { label:'Backend service work', to:'/backend/practice', aliases:'backend engineering connected practice incidents investigations' },
   ...backendCases.map(item => ({ label:`Backend case: ${item.title}`, to:`/backend/practice/${item.slug}`, aliases:item.slug.replaceAll('-', ' ') })),
   { label: "Dashboard", to: "/dashboard" },
   { label: "Profile", to: "/profile" },

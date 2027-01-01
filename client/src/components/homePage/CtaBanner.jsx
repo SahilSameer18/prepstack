@@ -2,17 +2,21 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "@phosphor-icons/react";
 import { useAuth } from "../../hooks/useAuth";
-import Reveal from "../ui/Reveal";
+import { motion, useTransform } from 'framer-motion';
+import { useHomeChapter } from './useHomeChapter';
 
 const CtaBanner = () => {
   const { user } = useAuth();
+  const { ref, progress, spatial, reduced } = useHomeChapter();
+  const echoY = useTransform(progress, [0, 0.5, 1], [18, 0, -8]);
+  const echoOpacity = useTransform(progress, [0, 0.4, 1], [0.04, 0.16, 0.16]);
   return (
-    <Reveal
-      as="section"
-      y={24}
+    <section
+      ref={ref}
       aria-labelledby="home-cta-heading"
       className="home-closing"
     >
+      <motion.span className="home-closing-echo" aria-hidden="true" style={{ y: spatial ? echoY : 0, opacity: reduced ? 0.12 : echoOpacity }} />
       <div>
         <h2
           id="home-cta-heading"
@@ -32,7 +36,7 @@ const CtaBanner = () => {
           className="transition-transform duration-200 group-hover:translate-x-1"
         />
       </Link>
-    </Reveal>
+    </section>
   );
 };
 

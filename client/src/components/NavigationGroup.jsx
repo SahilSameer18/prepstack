@@ -4,7 +4,7 @@ import {
 } from "@phosphor-icons/react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { isDestinationActive } from "../data/destinations";
+import { activeNavigationGroup, isDestinationActive } from "../data/destinations";
 import { SPRING, TWEEN, NAV_PANEL_EXIT } from "../utils/motion";
 
 const LINK_ICONS = {
@@ -15,6 +15,10 @@ const LINK_ICONS = {
   "/sql": Database,
   "/lld": TreeStructure,
   "/backend": HardDrives,
+  "/dsa/practice": Code,
+  "/sql/practice": Database,
+  "/lld/practice": TreeStructure,
+  "/backend/practice": HardDrives,
   "/analyzer": Target,
   "/ai-projects": Cpu,
   "/behavioral": ChatCircle,
@@ -27,7 +31,7 @@ export default function NavigationGroup({ group, open, onToggle, onClose, mobile
   const { pathname } = useLocation();
   const calm = useReducedMotion();
   const id = `navigation-${mobile ? "mobile" : "desktop"}-${group.name.toLowerCase()}`;
-  const active = group.links.some(link => link.to && isDestinationActive(pathname, link.to));
+  const active = activeNavigationGroup(pathname) === group.name;
   const available = group.links.filter(link => link.to);
   const upcoming = group.links.filter(link => !link.to);
 

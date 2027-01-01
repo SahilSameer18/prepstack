@@ -1,6 +1,28 @@
+## Homepage layout and motion repair — 1 January 2027
+
+This correction supersedes the earlier 9.0/9.1 completion wording. The owner rejected the oversized lower sections and incomplete motion pass. Repaired the compact chapter layout, even six-link library grid, roadmap drawing/label separation, bounded example and planning recovery arrow. Restored vertical dividers and round linked arrows on all three hero labels; the example uses one moving selection outline. Hero background, staggered heading and approved navbar remain. Existing motion presets remain; only a homepage HOME_MOTION export is appended. 228 protected files remain byte-identical; the motion export is the sole intentional baseline exception.
+
+Latest checks: five focused Playwright journeys passed, six homepage/model tests passed, and production build passed (517 pages, 248 indexable, zero SEO warnings; existing large-chunk warnings). Earlier broad checks below are historical. Local screenshots/video are recorded in `docs/content/checks/phase9091-refinement-output.json`. Final owner visual/motion acceptance remains pending; no commit, deployment or RAG refresh. Physical-device, cross-browser and field-performance checks remain open.
+
 # PrepStack build checklist
 
 ## Current execution
+
+### Current priority — refine 9.0–9.3; combined 9.0–9.1 local candidate ready for owner review
+
+**Owner decisions, 1 January 2027:** adopt the four consistency choices in the [V5 amendment](docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md#confirmed-owner-decisions--1-january-2027): Geist/Geist Mono only; preserve approved navbar and shared theme motion, tuning only proven problems; shared Notes/DSA prose width with wider technical visuals; one surface at a time, composition approval before working-motion approval. Existing public deployment and successful owner live checks remain recorded below. The owner subsequently supplied homepage references and authorized combined 9.0/9.1 implementation. This candidate is locally verified as below; no deployment is authorized.
+
+- [x] Record the confirmed choices in the existing Phase 9 plan and retain the supplied V5 as a subordinate reference, with explicit precedence over conflicting font/timing/width alternatives.
+- [x] Receive and read both owner-supplied V12 Core/Guides in full; record source paths/hashes and relevant Guide 2/4 plus Appendix C/D application. Framework reading is not implementation verification.
+- [x] Receive, inspect and save both supplied light/dark homepage references; other 9.2/9.3 concept images remain separate.
+- [x] Owner authorizes combined 9.0/9.1 work; baseline protected hashes, existing components, routes and reported source issues inspected. No further creative-direction questionnaire.
+- [x] Implement the combined foundation/homepage candidate and focused technical checks: 187 client tests, 3 server checks, five browser journeys, lint/build/SEO; 229 protected source files unchanged. [Evidence](docs/content/checks/phase9091-refinement-output.json).
+- [ ] Owner review of actual responsive composition and working motion; resolve reported issues before release.
+- [ ] Remaining V5 validation: physical devices, learner pilot and deeper measured frame/field-performance evidence. No completion inferred from local tests.
+- [ ] Subsequent 9.2/9.3 refinement requires its own supplied references and owner implementation instruction.
+
+**Paused:** 9.4 SQL/LLD/Backend and 9.5–9.7. Older “9.4 next” paragraphs are historical and superseded by this priority. Keep original A1–A18 meanings, including the delivered A1 hint-history fix. The earlier documentation-only checkpoint is historical; only combined 9.0/9.1 app work has since been authorized. No live seed, embedding or deployment operation.
+
 
 ### DSA Thinking — approved interactive teaching correction
 

@@ -1,3 +1,9 @@
+## Homepage layout and motion repair — 1 January 2027
+
+This correction supersedes the earlier 9.0/9.1 completion wording. The owner rejected the oversized lower sections and incomplete motion pass. Repaired the compact chapter layout, even six-link library grid, roadmap drawing/label separation, bounded example and planning recovery arrow. Restored vertical dividers and round linked arrows on all three hero labels; the example uses one moving selection outline. Hero background, staggered heading and approved navbar remain. Existing motion presets remain; only a homepage HOME_MOTION export is appended. 228 protected files remain byte-identical; the motion export is the sole intentional baseline exception.
+
+Latest checks: five focused Playwright journeys passed, six homepage/model tests passed, and production build passed (517 pages, 248 indexable, zero SEO warnings; existing large-chunk warnings). Earlier broad checks below are historical. Local screenshots/video are recorded in `docs/content/checks/phase9091-refinement-output.json`. Final owner visual/motion acceptance remains pending; no commit, deployment or RAG refresh. Physical-device, cross-browser and field-performance checks remain open.
+
 # Phase 9 owner-supplied inspiration
 
 31 December 2026. These are references, **not approved final screens, colours, metrics, copy or implementation instructions**. Text inside an image does not supersede the owner's request.
@@ -32,3 +38,8 @@ Owner selection: **C homepage structure + A hero + expressive D2 lessons**. Reta
 ## Execution update
 
 The owner now explicitly requests **no more previews**. C structure + A hero + D2 lessons are the selected direction, with the existing logo retained. The earlier requirement for another prototype/preview approval round is superseded; verify actual implementation in the authorised subphase. Use the [eight-subphase plan](../../../direction/whole/MODULE_IMPLEMENTATION_PLANS.md#phase-9--eight-subphases-90-through-97) and [single checklist](../../../BUILD_CHECKLIST.md#current-execution). The icon/title/description navbar correction is implemented; the redesign concepts themselves remain unimplemented.
+
+
+## V5 homepage references and local implementation — 1 January 2027
+
+Owner supplied [light](homepage-v5-light-reference.png) and [dark](homepage-v5-dark-reference.png) homepage concepts, then authorized combined 9.0/9.1 implementation and specifically requested the background picture. Retain approved floating navbar rather than the concepts' flat bar; normalize fonts/spacing, correct complexity/access and preserve full FAQ/footer content. Local result/evidence: [refinement output](../../content/checks/phase9091-refinement-output.json). The generated transparent thread is an original decorative asset, not a technical graph; actual colours derive from theme tokens. No exact-pixel, motion approval, physical-device or public deployment claim. Earlier no-preview wording is superseded by the explicit composition-then-working-motion review choice for this refinement.

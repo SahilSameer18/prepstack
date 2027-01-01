@@ -5,7 +5,7 @@
 .learning-surface h2 { text-wrap: balance; }
 .learning-surface :is(h1,h2,h3,[id^="topic-"],[id^="subpattern-"],#diagrams) { scroll-margin-top: 11rem; }
 .learning-surface .learning-intro { max-width: 60ch; color: var(--fg-3); font-size: 1.1rem; line-height: 1.8; }
-.learning-surface .reading-text { min-width: 0; line-height: 1.85; overflow-wrap: anywhere; }
+.learning-surface .reading-text { min-width: 0; max-width: var(--reading-prose-width, 64ch); line-height: 1.85; overflow-wrap: anywhere; }
 .reading-text > p { margin: 0 0 1em; white-space: pre-wrap; }
 .reading-text > :last-child { margin-bottom: 0; }
 .reading-text p > code { padding: .08em .25em; border-radius: .2rem; background: var(--inset); font-family: var(--font-mono); font-size: .86em; }
@@ -28,7 +28,7 @@
 .notes-topic > h3 { max-width: 30ch; margin-bottom: 1.4rem; font-size: clamp(1.65rem, 2.5vw, 2.15rem); font-weight: 600; line-height: 1.2; letter-spacing: -.035em; }
 .notes-topic .notes-definition { max-width: 64ch; font-size: 1.03rem; line-height: 1.8; color: var(--fg-2); }
 .learning-reader-grid { max-width: 80rem; }
-.learning-reader-article { width: 100%; max-width: 42rem; }
+.learning-reader-article { width: 100%; max-width: var(--reading-article-width, 42rem); }
 .learning-reader-side { position: sticky; top: 7rem; max-height: calc(100dvh - 8rem); overflow-y: auto; padding-right: .8rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .learning-side-link { display: block; min-height: 44px; padding: .7rem .8rem; border-radius: .4rem; font-size: .82rem; line-height: 1.4; }
 .notes-sidebar nav a { font-size: .82rem; }

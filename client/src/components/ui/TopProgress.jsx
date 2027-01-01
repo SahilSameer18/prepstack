@@ -10,8 +10,14 @@ export default function TopProgress() {
   }, []);
   if (!show) return null;
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 overflow-hidden">
-      <div className="top-progress-bar h-full w-full" style={{ background: "var(--brand-grad-bottom)" }} />
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 overflow-hidden"
+    >
+      <div
+        className="top-progress-bar h-full w-full"
+        style={{ background: "var(--brand-grad-bottom)" }}
+      />
     </div>
   );
 }
@@ -20,5 +26,11 @@ export default function TopProgress() {
 export const RouteFallback = () => (
   <div className="min-h-[60vh]" role="status" aria-label="Loading page">
     <TopProgress />
+    <div className="route-loading" aria-hidden="true">
+      <span />
+      <span />
+      <span />
+    </div>
+    <p className="route-loading-label">Loading the page…</p>
   </div>
 );
