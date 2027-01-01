@@ -1,0 +1,34 @@
+{
+  "date": "2027-01-01",
+  "status": "finite-reference-and-schema-checks-passed",
+  "activities": 55,
+  "guideCoverage": 35,
+  "questions": 90,
+  "questionKinds": {
+    "number": 50,
+    "select": 31,
+    "order": 3,
+    "multi": 6
+  },
+  "scenes": {
+    "sequence": 36,
+    "table": 6,
+    "stack": 1,
+    "intervals": 2,
+    "grid": 1,
+    "list": 1,
+    "tree": 5,
+    "graph": 7
+  },
+  "referenceChecks": 61,
+  "sha256": "abd522bf8f377fa1c4f480aeae17fecdd4b30bfe76dc4d490a5bb96ec8fe0cec",
+  "limits": [
+    "Authored finite structured checks, not a full coding judge or proof of independent strategy generation.",
+    "Some state/choice answers are explicit contract checks; numerical examples use small independent references.",
+    "Source links are reused from the current guide ledgers; no fresh network link audit or new Java execution.",
+    "Eight independent/transfer activities have no preselected answer scene. Prior exposure remains unknown/self-reported.",
+    "Two five-item diagnostics sample a few behaviours; no causal efficacy, mastery or interview-readiness claim.",
+    "No learner pilot, physical-device test, live data write or publication is claimed."
+  ],
+  "sourceBindingCheck": "Every activity reference matches its existing canonical guide; URLs were not freshly fetched."
+}

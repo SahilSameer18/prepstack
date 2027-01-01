@@ -55,11 +55,17 @@ async function startAttempt(userId, input) {
     }
     // Bound new persistence without silently deleting prior learning history.
     if (await Attempt.countDocuments({ user: userId }).session(session) >= 1000) throw new AppError(422, 'This account has reached the 1,000 saved-attempt limit. Your existing history is safe; continue with local practice.');
-    const prior = await Attempt.findOne({ user: userId, activityId: input.activityId, $or: [{ status: 'completed' }, { help: { $ne: 'none' } }] }).session(session);
+    const [prior] = await Attempt.aggregate([
+      { $match: { user: new mongoose.Types.ObjectId(String(userId)), activityId: input.activityId } },
+      { $group: { _id: null, helpRank: { $max: { $switch: { branches: [
+        { case: { $or: [{ $eq: ['$status', 'completed'] }, { $eq: ['$help', 'solution-seen'] }] }, then: 2 },
+        { case: { $eq: ['$help', 'hinted'] }, then: 1 },
+      ], default: 0 } } } } },
+    ]).session(session);
     const [created] = await Attempt.create([{
       ...input, user: userId, activityHash: activityHash(activity),
-      priorExposure: prior ? 'seen-before' : input.priorExposure,
-      help: prior?.help === 'solution-seen' || prior?.status === 'completed' ? 'solution-seen' : prior?.help || 'none',
+      priorExposure: prior?.helpRank > 0 ? 'seen-before' : input.priorExposure,
+      help: HELP[prior?.helpRank || 0],
     }], { session });
     return publicAttempt(created);
   });
@@ -109,16 +115,23 @@ async function completeAttempt(userId, attemptId, input) {
     const registered = resolveActivity({ kind: 'thinking-task', id: activity.id });
     if (!registered) throw new AppError(503, 'This reasoning activity is not registered for saved evidence yet.');
     const now = new Date();
-    for (const competency of activity.skills) {
-      const canonicalSkill = skillId(competency);
-      if (!canonicalSkill) throw new AppError(503, 'This activity has an unmapped reasoning skill.');
-      await recordEvidence({ userId, source: 'dsa' }, {
-        sourceEventId: `thinking:${attemptId}:${competency}`, attemptId,
-        activity: { kind: 'thinking-task', id: activity.id }, activityVersion: registered.version,
-        skillId: canonicalSkill, dimension: competency === 'T12' ? 'transfer' : 'reasoning',
-        criterionId: 'structured-response', rubricVersion: 'thinking-structured-v1',
-        method: 'test-checked', assistance, outcome, occurredAt: now.toISOString(),
-      }, { session });
+    for (const check of checks) {
+      const question = activity.questions.find(item => item.id === check.questionId);
+      // A task's supporting skills are not all demonstrated by one numeric
+      // answer. Use authored per-question mappings; legacy content gets only
+      // its primary declared skill and a question-specific criterion.
+      const competencies = question.skills || activity.skills.slice(0, 1);
+      for (const competency of competencies) {
+        const canonicalSkill = skillId(competency);
+        if (!canonicalSkill || !activity.skills.includes(competency)) throw new AppError(503, 'This question has an unmapped reasoning skill.');
+        await recordEvidence({ userId, source: 'dsa' }, {
+          sourceEventId: `thinking:${activityHash({ attemptId, questionId: check.questionId, competency })}`, attemptId,
+          activity: { kind: 'thinking-task', id: activity.id }, activityVersion: registered.version,
+          skillId: canonicalSkill, dimension: competency === 'T12' ? 'transfer' : 'reasoning',
+          criterionId: `question:${check.questionId}`, rubricVersion: 'thinking-structured-v1',
+          method: 'test-checked', assistance, outcome: check.correct ? 'demonstrated' : 'not-demonstrated', occurredAt: now.toISOString(),
+        }, { session });
+      }
     }
     attempt.answers = input.answers;
     attempt.help = help;
@@ -150,21 +163,37 @@ async function recommendations(userId) {
   const seen = new Set(history.attempts.map(attempt => attempt.activityId));
   const latest = completed[0];
   const catalog = activities();
+  const latestActivity = latest && catalog.find(item => item.id === latest.activityId);
   let activity;
   let reason;
-  if (!latest) {
+  if (!latest || !latestActivity) {
     activity = catalog.find(item => item.mode === 'diagnostic') || catalog[0];
     reason = 'Try a short optional starting check, or choose any topic yourself.';
   } else if (latest.result.correct < latest.result.total) {
-    activity = catalog.find(item => item.guideId === activityById(latest.activityId).guideId && item.mode === 'guided') || activityById(latest.activityId);
+    activity = catalog.find(item => item.guideId === latestActivity.guideId && item.mode === 'guided') || latestActivity;
     reason = 'Your latest checked responses missed at least one decision. A guided example can help you inspect that step.';
   } else {
-    activity = catalog.find(item => item.guideId === activityById(latest.activityId).guideId && item.mode !== 'guided' && !seen.has(item.id))
+    activity = catalog.find(item => item.guideId === latestActivity.guideId && item.mode !== 'guided' && !seen.has(item.id))
       || catalog.find(item => !seen.has(item.id)) || catalog[0];
     reason = 'Try a different activity next. A correct response to one example does not establish transfer or coding skill.';
   }
   return { recommendations: activity ? [{ activityId: activity.id, title: activity.title, reason, url: `/dsa/practice/${activity.id}` }] : [],
-    scheduling: { available: false, note: 'These are optional practice links. My Plan remains the scheduler; this activity does not silently change your saved plan.' } };
+    scheduling: { available: true, requiresActivePlan: true, url: '/my-plan/study?tab=plan', note: 'Review the optional Thinking suggestion in My Plan, then preview and apply it there. The preview checks capacity. No saved plan changes automatically.' } };
 }
 
-module.exports = { startAttempt, readAttempt, patchAttempt, completeAttempt, progress, recommendations };
+async function planOffers(userId, plan) {
+  if (!await Attempt.exists({ user: userId })) return [];
+  const result = await recommendations(userId);
+  return result.recommendations.flatMap(recommendation => {
+    const activity = activityById(recommendation.activityId);
+    const link = recommendation.url;
+    if (plan.items.some(item => item.learningKind && item.link === link && !item.doneAt && !item.skipped)) return [];
+    return [{ id: `thinking:${activity.id}:v${activity.version}`,
+      kind: activity.mode === 'guided' ? 'repair' : activity.mode === 'diagnostic' ? 'foundation' : 'transfer',
+      topicId: `thinking:${activity.guideId}`, ref: `thinking:${activity.id}`, link,
+      title: `Reason through: ${activity.title}`, minutes: 10,
+      objective: `${recommendation.reason} Complete the bounded reasoning activity and explain the decision. About 10 minutes is an estimate. Checked responses and self-reported coding practice stay separate.` }];
+  });
+}
+
+module.exports = { startAttempt, readAttempt, patchAttempt, completeAttempt, progress, recommendations, planOffers };

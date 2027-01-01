@@ -56,6 +56,24 @@ describe('DSA reasoning private attempts and shared evidence', () => {
     assert.throws(() => checkAnswers(fixture, { ...answers, o: ['b'] }, true), /each available step/);
   });
 
+  it('checks all 55 canonical activities and rejects plausible wrong answers for each question', () => {
+    const catalog = activities().filter(activity => activity.id !== fixture.id);
+    assert.equal(catalog.length, 55);
+    for (const activity of catalog) {
+      const expected = Object.fromEntries(activity.questions.map(question => [question.id, question.expected]));
+      assert.ok(checkAnswers(activity, expected, true).every(check => check.correct), activity.id);
+      for (const question of activity.questions) {
+        let wrong;
+        if (question.kind === 'number') wrong = question.expected + 1;
+        else if (question.kind === 'select') wrong = question.options.find(option => option.id !== question.expected).id;
+        else if (question.kind === 'order') wrong = [...question.expected].reverse();
+        else wrong = question.expected.length ? question.expected.slice(1) : [question.options[0].id];
+        const result = checkAnswers(activity, { ...expected, [question.id]: wrong }, true);
+        assert.equal(result.find(check => check.questionId === question.id).correct, false, `${activity.id}/${question.id}`);
+      }
+    }
+  });
+
   it('deduplicates concurrent start and completion retries without duplicate evidence', async () => {
     const owner = await t.register();
     const body = input();
@@ -64,7 +82,8 @@ describe('DSA reasoning private attempts and shared evidence', () => {
     assert.equal(await Attempt.countDocuments({ user: owner.id }), 1);
     const results = await Promise.all(Array.from({ length: 3 }, () => complete(owner, body.attemptId)));
     assert.ok(results.every(result => result.status === 200), JSON.stringify(results.map(result => result.body)));
-    assert.equal(await Evidence.countDocuments({ user: owner.id, source: 'dsa' }), 2);
+    assert.equal(await Evidence.countDocuments({ user: owner.id, source: 'dsa' }), 4);
+    assert.equal(await Evidence.countDocuments({ user: owner.id, skillId: 'dsa.thinking.trace' }), 0, 'supporting skills are not all credited from a structured answer');
     assert.equal(results[0].body.data.attempt.result.correct, 4);
     assert.equal(results[0].body.data.attempt.result.evidenceStatus, 'saved');
     assert.equal((await complete(owner, body.attemptId, update(0, { answers: { ...answers, n: 0 } }))).status, 409);
@@ -97,6 +116,13 @@ describe('DSA reasoning private attempts and shared evidence', () => {
     assert.equal(second.body.data.attempt.help, 'solution-seen');
     const retry = await complete(owner, second.body.data.attempt.attemptId);
     assert.equal(retry.body.data.attempt.result.assistance, 'solution-seen');
+
+    const separate = await t.register();
+    const hintOnly = input(); await post(separate, hintOnly);
+    await t.api.patch(`/api/dsa-thinking/attempts/${hintOnly.attemptId}`, { cookies: separate.cookies, body: update(0, { help: 'hinted' }) });
+    const later = input(); await post(separate, later); await complete(separate, later.attemptId);
+    const afterLater = await post(separate, input());
+    assert.equal(afterLater.body.data.attempt.help, 'solution-seen', 'a later completed attempt must dominate an earlier hint-only attempt');
   });
 
   it('rolls attempt finalization back when shared evidence writes are disabled', async () => {
@@ -127,8 +153,22 @@ describe('DSA reasoning private attempts and shared evidence', () => {
     assert.deepEqual((await t.api.get('/api/sheets/blind-75/progress', { cookies: owner.cookies })).body, solvesBefore.body);
     const offers = await t.api.get('/api/dsa-thinking/recommendations', { cookies: owner.cookies });
     assert.equal(offers.status, 200);
-    assert.equal(offers.body.data.scheduling.available, false);
+    assert.equal(offers.body.data.scheduling.available, true);
     assert.ok(offers.body.data.recommendations.length > 0);
+    const learning = await t.api.get('/api/plan/learning', { cookies: owner.cookies });
+    const offer = learning.body.data.offers.find(item => item.id.startsWith('thinking:'));
+    assert.ok(offer, JSON.stringify(learning.body));
+    const preview = await t.api.post('/api/plan/learning/preview', { cookies: owner.cookies, body: { offerId: offer.id } });
+    assert.equal(preview.status, 200, JSON.stringify(preview.body));
+    assert.deepEqual(await Plan.findOne({ user: owner.id }).lean(), before, 'preview must not save the change');
+    const applied = await t.api.post('/api/plan/learning/apply', { cookies: owner.cookies, body: { offerId: offer.id, checksum: preview.body.data.checksum } });
+    assert.equal(applied.status, 200, JSON.stringify(applied.body));
+    const after = await Plan.findOne({ user: owner.id }).lean();
+    assert.ok(after.items.some(item => item.source === 'learning' && item.link.startsWith('/dsa/practice/reasoning-')));
+    assert.equal(after.deadline, before.deadline);
+    const afterOffers = await t.api.get('/api/plan/learning', { cookies: owner.cookies });
+    assert.ok(!afterOffers.body.data.offers.some(item => item.id === offer.id), 'pending Thinking activity must not be duplicated');
+    assert.deepEqual((await t.api.get('/api/sheets/blind-75/progress', { cookies: owner.cookies })).body, solvesBefore.body);
   });
 
   it('account deletion removes attempts and evidence and fences further writes', async () => {
@@ -138,5 +178,16 @@ describe('DSA reasoning private attempts and shared evidence', () => {
     assert.equal(await Attempt.countDocuments({ user: owner.id }), 0);
     assert.equal(await Evidence.countDocuments({ user: owner.id }), 0);
     await assert.rejects(service.startAttempt(owner.id, input()), error => error.statusCode === 404);
+  });
+
+  it('leaves no orphan reasoning attempts when account deletion races starts', async () => {
+    const owner = await t.register();
+    await Promise.allSettled([
+      ...Array.from({ length: 3 }, () => service.startAttempt(owner.id, input())),
+      t.api.del('/api/user/account', { cookies: owner.cookies, body: { password: owner.password } }),
+    ]);
+    assert.equal(await t.getModels().User.countDocuments({ _id: owner.id }), 0);
+    assert.equal(await Attempt.countDocuments({ user: owner.id }), 0);
+    assert.equal(await Evidence.countDocuments({ user: owner.id }), 0);
   });
 });

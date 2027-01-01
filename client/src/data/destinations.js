@@ -49,6 +49,9 @@ export const DESTINATIONS = [
     to: `/dsa/thinking/${encodeURIComponent(pattern.id)}`,
     aliases: pattern.id.replaceAll('-', ' '),
   })),
+  { label: 'DSA Thinking: Start learning', to: '/dsa/thinking/start', aliases: 'basics refresh starting check' },
+  { label: 'DSA reasoning practice', to: '/dsa/practice', aliases: 'guided mixed structured activities' },
+  { label: 'DSA saved practice', to: '/dsa/thinking/progress', aliases: 'reasoning attempt history' },
   ...[["Blind 75", "blind-75"], ["NeetCode 150", "neetcode-150"], ["Striver SDE", "striver-sde"], ["Striver A2Z", "striver-a2z"], ["Love Babbar", "love-babbar"]]
     .map(([name, slug]) => ({ label: `DSA sheet: ${name}`, to: `/dsa/${slug}` })),
   ...[["Operating Systems", "os"], ["DBMS", "dbms"], ["Computer Networks", "cn"], ["OOP in Java", "oops"], ["System Design", "hld"]]

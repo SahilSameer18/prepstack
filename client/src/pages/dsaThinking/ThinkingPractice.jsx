@@ -1,3 +1,5 @@
+import ReasoningPractice from './ReasoningPractice';
+import { activityById } from './activities';
 import ReadingText from '../../components/learning/ReadingText';
 import { useEffect, useRef, useState } from 'react';
 import { STUDY_HELP_OPENED_EVENT } from '../../utils/studyHelp';
@@ -173,11 +175,17 @@ function PracticeBody({ task, guide, setId }) {
   );
 }
 
-export default function ThinkingPractice() {
+function LegacyPractice() {
   const { taskId } = useParams();
   const [params] = useSearchParams();
   const reply = useThinkingContent('task', taskId);
   if (reply.status !== 'ready') return <ThinkingState status={reply.status} onRetry={reply.reload} />;
   // A new task gets a clean answer field; its own same-visit help history remains.
   return <PracticeBody key={`${reply.task.id}:${reply.task.version}`} task={reply.task} guide={reply.guide} setId={params.get('set')} />;
+}
+
+export default function ThinkingPractice() {
+  const { taskId } = useParams();
+  const activity = activityById(taskId);
+  return activity ? <ReasoningPractice activity={activity} /> : <LegacyPractice />;
 }

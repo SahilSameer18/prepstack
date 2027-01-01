@@ -8,7 +8,7 @@ Use image 1's clear module overview, image 3's problem-first topic cards and ima
 
 The alternative of forcing a rigid four-screen wizard on every guide is rejected: preserve full reading, deep links and optional depth. The alternative of two competing Topics/Patterns catalogues is rejected: one canonical topic browser with shared guide links. Both references inform one system, not two implemented sites.
 
-Typography: expressive system-serif lesson/directory headings for this approved editorial module; existing Geist body and UI. Quiet borders, meaningful diagrams, comfortable readable line widths; no marketing badges or fake mastery bars. Rendered desktop/mobile verification is a check, not a fresh mockup approval gate.
+Typography — owner correction, 1 January 2027: use PrepStack’s shared `--font-display` (Geist) for all module headings, with the existing shared body/UI and monospace tokens. This supersedes the earlier module-specific Georgia/Cambria choice. Preserve the approved layout, hierarchy, sizes and spacing. Quiet borders, meaningful diagrams, comfortable readable line widths; no marketing badges or fake mastery bars. Rendered desktop/mobile verification is a check, not a fresh mockup approval gate.
 
 ## Screen and state contract
 
@@ -30,8 +30,12 @@ Use existing React/router/framer-motion/Phosphor packages. No installation, runt
 
 ## Architecture and ownership
 
-The actual audit establishes 35 guides,125 variations,105 legacy self-review tasks,17sets and281variation trace states. Source content stays canonical. New objective activities are original, versioned and separately identified. Root owns UI, routing and integration; content specialist owns new typed activity data and reference checks; contract specialist owns narrow private attempt producer and shared-evidence registration. Shared scheduling remains My Plan; no silent updates. Existing sheet solves are not reasoning evidence.
+The actual audit establishes 35 guides, 125 variations,105 legacy self-review tasks,17sets and281variation trace states. Source content stays canonical. New objective activities are original, versioned and separately identified. Root owns UI, routing and integration; content specialist owns new typed activity data and reference checks; contract specialist owns narrow private attempt producer and shared-evidence registration. Shared scheduling remains My Plan; no silent updates. Existing sheet solves are not reasoning evidence.
 
 ## Verification and honest limits
 
 Check fixtures using known results plus independent reference checks where appropriate; test incorrect answers, alternatives, mode/help/history and new private API contracts. Use focused browser checks for actual desktop/mobile/light/dark/keyboard/reduced-motion states and reverse navbar exit. Preserve old content/IDs/routes/solves/plans. Full code implementation and unrestricted free text are not objectively graded by numeric/choice checks. Human learner pilot, delayed transfer and live publication remain unverified until observed.
+
+## Delivered local candidate — 1 January 2027
+
+The screen contract is implemented with55 original activities / 90 questions and the existing private evidence/My Plan contracts. Raw light/dark/mobile renders were reviewed by a separate content reviewer (AI, not an independent human teacher). The reviewer identified competing walkthrough/quiz inputs; a plain separate-input note is now immediately before the quiz. “Your practice” became “Practice history” to distinguish it from starting practice. Double-digit miniature values no longer wrap. Typed scenes render their whole bounded authored inputs, including self-loop paths. The optional mobile scratchpad remains visible; collapsing it is a non-blocking future usability choice. Existing shelf content and Java are retained. [Executed checks and limits](../../content/checks/dsa-thinking-interactive-output.json). Human beginner usability, physical devices, preference acceptance and delayed transfer are not inferred from this technical review.

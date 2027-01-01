@@ -1,5 +1,9 @@
 # DSA thinking and pattern practice: learner research
 
+**Implementation use — 1 January 2027:** the owner later authorised the interactive correction through [Current execution](../../BUILD_CHECKLIST.md#current-execution). The approved method now uses small worked examples, manual state changes, short decision checks, optional basics refreshers and neutral follow-up questions.55 original structured activities / 90 questions add bounded feedback; the 105 earlier tasks remain self-review. This implementation does not turn the studies or forum reports below into evidence of PrepStack efficacy. Pilot observation and delayed unfamiliar transfer remain open.
+
+The additional plan's research was sampled, not wholly revalidated: official/original records for [PRIMM](https://eric.ed.gov/?id=EJ1217966), [interleaved mathematics practice](https://nces.ed.gov/use-work/awards/efficacy-study-interleaved-mathematics-practice), [Renkl et al. on fading worked steps (2004)](https://eric.ed.gov/?id=EJ732331) and the [algorithm-visualisation meta-study](https://www.sciencedirect.com/science/article/pii/S1045926X02902375) inform the design. These contexts differ from adult DSA interviews. Visualization alone, school-study results and self-selected learner reports cannot establish interview outcomes. The new activity source URLs are bound to matching existing guide ledgers; no complete fresh network audit or new Java execution was performed. [Finite content checks and limits](../content/checks/dsa-thinking-activities-output.json).
+
 23 December 2026. Research input for revising Phase 4; **not an approved implementation plan**. Owner direction: no duplicate lecture library, Java first, simple English, free operation, and MAANG-level preparation as the minimum ambition. This report does not certify interview readiness or promise hiring outcomes.
 
 ## Conclusion

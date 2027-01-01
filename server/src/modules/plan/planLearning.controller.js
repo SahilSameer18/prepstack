@@ -7,6 +7,7 @@ const { calendarSettings, studyDay } = require('../../shared/calendar/studyCalen
 const { planClock } = require('../../shared/calendar/clock');
 const AppError = require('../../shared/http/AppError');
 const { sendSuccess } = require('../../shared/http/responseFormatter');
+const thinking = require('../dsa-thinking/thinking.service');
 
 const checkSchema = z.object({
   id: z.enum(['foundation', 'role', 'notes']),
@@ -57,7 +58,7 @@ const getLearning = handler(async (req) => {
   const { doc, data, solvedLinks } = await context(req, false);
   return {
     checks: learning.startingChecks(doc), results: doc.startingChecks,
-    offers: learning.recommendations(doc, data, solvedLinks),
+    offers: [...learning.recommendations(doc, data, solvedLinks), ...await thinking.planOffers(req.user._id, doc)],
     attempts: doc.learningAttempts.length,
     note: 'Optional self-checks. These do not establish interview readiness or automatically skip your lessons.',
   };
@@ -78,7 +79,8 @@ const saveCheck = handler(async (req) => {
 async function makePreview(req) {
   const contextValue = await context(req);
   const { doc, data, solvedLinks, day } = contextValue;
-  const offer = learning.recommendations(doc, data, solvedLinks).find((entry) => entry.id === req.body.offerId);
+  const offers = [...learning.recommendations(doc, data, solvedLinks), ...await thinking.planOffers(req.user._id, doc)];
+  const offer = offers.find((entry) => entry.id === req.body.offerId);
   if (!offer) throw new AppError(409, 'This suggestion is no longer available. Refresh your plan.');
   const stored = toStored(doc);
   stored.input.solvedLinks = solvedLinks;

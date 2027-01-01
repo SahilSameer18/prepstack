@@ -19,7 +19,7 @@ const PrivacyPolicy = () => {
       eyebrow="Legal and governance"
       title="Privacy"
       accent="policy."
-      updated="Last updated: November 2026 · Effective for all registered students and visitors"
+      updated="Last updated: January 2027 · Effective for all registered students and visitors"
       outline={OUTLINE}
     >
         {/* Section 1 */}
@@ -56,6 +56,12 @@ const PrivacyPolicy = () => {
               <p className="text-sm text-muted">
                 We store which DSA problems you have marked as solved on each sheet, the notes you write on those problems (pattern, complexity and your own text), the AI project ideas generated for you (title, description, features, tech stack, difficulty, time estimate and the domain you chose), and your Role Analyzer reports (the job description you pasted and the report: score, skill gaps, questions and study plan, including short quotes from your resume), so your progress is available on all your devices. My Plan also stores your optional starting-check answers, exercise familiarity, practice results and relative effort feedback. Each plan keeps up to 200 recent learning attempts to suggest optional practice and preview estimate changes. We do not infer time spent from an open page. These records are deleted with the plan or your account.
               </p>
+            </div>
+            <div className="rounded-xl border border-ink/[0.1] bg-ink/[0.02] p-5 space-y-2 sm:col-span-2">
+              <div className="font-display text-base font-bold tracking-tight text-fg">DSA Thinking practice</div>
+              <p className="text-sm text-muted">When you sign in and choose Check or Save on a supported reasoning activity, we save its version, your structured answers, practice mode, reported familiarity, recorded help and checked results. These records support your practice history and optional suggestions. They do not mark DSA sheet problems as solved.</p>
+              <p className="text-sm text-muted">An account can save up to 1,000 attempts; the history page shows the latest 200. Reaching the limit stops new saves and keeps earlier history. These attempts and their learning evidence are deleted with your account. Deleting a study plan alone does not delete them.</p>
+              <p className="text-sm text-muted">Signed-out practice can keep up to 20 recent structured drafts in this tab’s session storage. The optional scratchpad stays only on the current screen and is never sent or saved. Local answer checks do not call an AI provider.</p>
             </div>
             <div className="rounded-xl border border-ink/[0.1] bg-ink/[0.02] p-5 space-y-2 sm:col-span-2">
               <div className="flex items-center gap-2 font-display text-base font-bold tracking-tight text-fg">

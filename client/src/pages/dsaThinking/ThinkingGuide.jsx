@@ -1,31 +1,16 @@
-import { useActiveHeading } from '../../hooks/useActiveHeading';
+import { activitiesForGuide } from './activities';
+import ThinkingSidebar from './ThinkingSidebar';
 import ReadingText from '../../components/learning/ReadingText';
 import { useEffect, useState } from 'react';
 import AskPrepStack from '../../components/notes/AskPrepStack';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import Quiz from '../../components/notes/Quiz';
-import { catalog, guidePath, practicePath, topicsForPattern, areasForGuide, topicPath, THINKING_TOPICS } from './thinkingCatalog';
+import { catalog, guidePath, practicePath, topicsForPattern, areasForGuide, topicPath } from './thinkingCatalog';
 import { useThinkingContent } from './useThinkingContent';
 import ThinkingState from './ThinkingState';
 import TracePlayer from './TracePlayer';
 import SubpatternList from './SubpatternList';
 import { rememberHelp } from './previewSession';
-
-const GUIDE_OUTLINE = [
-  { id: 'guide-approach', label: 'Understand the approach' },
-  { id: 'worked-example-heading', label: 'Walk through an example' },
-  { id: 'subpatterns-heading', label: 'Explore variations' },
-  { id: 'guide-practice', label: 'Try a task' },
-  { id: 'guide-sources', label: 'Practice links and sources' },
-];
-
-function GuideOutline() {
-  const active = useActiveHeading(GUIDE_OUTLINE.map(item => item.id), 184);
-  return <nav className="notes-outline" aria-label="On this page">
-    <p className="learning-eyebrow">On this page</p>
-    <ul className="border-l border-ink/10 pl-3">{GUIDE_OUTLINE.map(item => <li key={item.id}><a href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined} className={`block py-2 ${active === item.id ? 'font-semibold text-brand' : 'text-muted hover:text-fg'}`}>{item.label}</a></li>)}</ul>
-  </nav>;
-}
 
 function Connections({ pattern }) {
   const areas = areasForGuide(pattern.id);
@@ -54,7 +39,7 @@ function GuideBody({ guide, pattern }) {
   // The title and explanations already reveal an approach. A linked practice
   // attempt must not call this same-visit exposure independent work.
   useEffect(() => {
-    rememberHelp(guide.tasks.map((task) => task.id), 'hinted');
+    rememberHelp([...guide.tasks, ...activitiesForGuide(guide.patternId)].map(task => task.id), 'hinted');
   }, [guide]);
 
   return (
@@ -65,7 +50,7 @@ function GuideBody({ guide, pattern }) {
         <ReadingText text={guide.goal} className="learning-intro mt-4" />
         {guide.scope && <ReadingText text={guide.scope} className="mt-4 border-l-2 border-brand pl-3 text-sm leading-relaxed text-muted" />}
       </header>
-      <details className="learning-outline notes-mobile-outline">
+      <details className="learning-outline">
         <summary>In this guide</summary>
         <nav aria-label="In this guide">
           <a href="#guide-approach">Understand the approach</a>
@@ -106,6 +91,7 @@ function GuideBody({ guide, pattern }) {
           <ReadingText text={guide.baseline} className="text-sm leading-relaxed text-fg-3" />
           <section aria-labelledby="partial-check-heading">
             <h3 id="partial-check-heading" className="mb-4 text-lg font-semibold">Supply the missing decision</h3>
+            <p className="mb-4 text-sm leading-relaxed text-muted">This is a separate check. Use the input stated in the question below, rather than the current walkthrough step.</p>
             <Quiz quiz={[guide.partial]} showSummary={false} />
           </section>
           <details>
@@ -127,9 +113,11 @@ function GuideBody({ guide, pattern }) {
       <section id="guide-practice" className="learning-guide-section">
         <h2 className="font-display text-xl font-bold">Now try a task</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">The next screen hides pattern labels. Opening this guide still counts as help during this visit.</p>
+        <ul className="mt-3 space-y-1">{activitiesForGuide(guide.patternId).map(activity => <li key={activity.id}><Link to={practicePath(activity.id)} className="inline-flex min-h-11 items-center font-semibold text-brand">{activity.title} →</Link></li>)}</ul>
+        <details className="mt-4 border-y border-ink/10 py-2"><summary className="text-sm font-semibold">More questions to explain yourself (self-review)</summary>
         <ul className="mt-3 space-y-1">
           {guide.tasks.map((task) => <li key={task.id}><Link to={practicePath(task.id)} className="inline-flex min-h-11 items-center font-semibold text-brand">{task.title} →</Link></li>)}
-        </ul>
+        </ul></details>
       </section>
       <Connections pattern={pattern} />
       <details className="mt-8 border-y border-ink/10 py-3" onToggle={event => setKnowledgeOpen(event.currentTarget.open)}>
@@ -152,20 +140,15 @@ export default function ThinkingGuide() {
   const { patternId } = useParams();
   const [params] = useSearchParams();
   // Only known, relevant study areas can become return links. Direct entry stays useful.
-  const area = areasForGuide(patternId).find(entry => entry.id === params.get('area'));
+  const areas = areasForGuide(patternId);
+  const area = areas.find(entry => entry.id === params.get('area')) || areas[0];
   const reply = useThinkingContent('guide', patternId);
   if (reply.status !== 'ready' && reply.status !== 'planned') return <ThinkingState status={reply.status} onRetry={reply.reload} />;
   return (
-    <div className="learning-reader-grid">
-      <aside className="hidden lg:block">
-        <div className="learning-reader-side">
-          <p className="learning-eyebrow">DSA Thinking</p>
-          <Link to="/dsa/thinking" className="mb-4 inline-flex min-h-11 items-center text-sm text-muted">← All topics</Link>
-          <nav aria-label="Study topics"><ul>{THINKING_TOPICS.map(topic => <li key={topic.id}><Link to={topicPath(topic.id)} aria-current={area?.id === topic.id ? 'page' : undefined} className={`learning-side-link ${area?.id === topic.id ? 'bg-brand/10 font-semibold text-brand' : 'text-muted hover:text-fg'}`}>{topic.title}</Link></li>)}</ul></nav>
-        </div>
-      </aside>
-      <article className="learning-reader-article min-w-0 [overflow-wrap:anywhere]">
-      <Link to={area ? topicPath(area.id) : "/dsa/thinking"} className={`mb-6 inline-flex min-h-11 items-center text-sm text-muted ${area ? '' : 'lg:hidden'}`}>← {area ? `Back to ${area.title}` : "All topics"}</Link>
+    <div className="dt-guide-layout">
+      <ThinkingSidebar area={area} patternId={patternId} />
+      <article className="dt-guide-main [overflow-wrap:anywhere]">
+      <Link to={area ? topicPath(area.id) : "/dsa/thinking"} className="mb-4 inline-flex min-h-11 items-center text-sm text-muted">← {area ? `Back to ${area.title}` : "All topics"}</Link>
       {reply.status === 'planned' ? (
         <>
           <h1 className="font-display text-3xl font-bold">{reply.pattern.title}</h1>
@@ -174,7 +157,6 @@ export default function ThinkingGuide() {
         </>
       ) : <GuideBody key={reply.guide.id} guide={reply.guide} pattern={reply.pattern} />}
       </article>
-      {reply.status === 'ready' && <aside className="hidden xl:block"><div className="learning-reader-side"><GuideOutline /></div></aside>}
     </div>
   );
 }

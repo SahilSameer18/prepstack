@@ -6,6 +6,7 @@
       "guideId": "foundations",
       "version": 1,
       "mode": "guided",
+      "kind": "activity",
       "skills": [
         "T01",
         "T02"
@@ -17,7 +18,7 @@
         "Return -1 when the value is absent."
       ],
       "hints": [
-        "The first item is at position 0."
+        "Trace one small case by hand. Keep the required output in view."
       ],
       "scene": {
         "kind": "sequence",
@@ -34,13 +35,16 @@
           "prompt": "What position should be returned?",
           "expected": 0,
           "feedback": {
-            "correct": "Position 0 is the first match. The later 7 does not change the first position.",
-            "incorrect": "Check the output contract: return the first position, starting at 0."
-          }
+            "correct": "Position 0 is the first match. A later 7 does not change that.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
         }
       ],
-      "explanation": "The requested output determines when the search may stop. Finding a value, a position and a count are different questions.",
-      "next": "Change the target to a missing value and state the return value.",
+      "explanation": "The output contract tells you when a search may stop. A value, a position and a count answer different questions.",
+      "next": "Change the target to a missing value.",
       "sources": [
         {
           "title": "Java 21: Arrays",
@@ -51,6 +55,4830 @@
           "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
         }
       ]
+    },
+    {
+      "id": "reasoning-002",
+      "guideId": "hashing",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T05",
+        "T08"
+      ],
+      "title": "Remember earlier values",
+      "prompt": "Can two different positions in [4, 4, 7] make a total of 8? Read from left to right.",
+      "constraints": [
+        "A position cannot be used twice.",
+        "Equal values at different positions are allowed."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          4,
+          4,
+          7
+        ]
+      },
+      "questions": [
+        {
+          "id": "needed",
+          "kind": "number",
+          "prompt": "After reading the first 4, what partner value is needed?",
+          "expected": 4,
+          "feedback": {
+            "correct": "8 - 4 = 4. The next 4 is at a different position.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T05"
+          ]
+        },
+        {
+          "id": "timing",
+          "kind": "select",
+          "prompt": "When should the current value enter the seen set?",
+          "options": [
+            {
+              "id": "before",
+              "label": "Before checking for a partner"
+            },
+            {
+              "id": "after",
+              "label": "After checking for a partner"
+            }
+          ],
+          "expected": "after",
+          "feedback": {
+            "correct": "Checking first prevents a position from pairing with itself.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A set remembers earlier values. If the task asks how many pairs exist, counts may be needed too.",
+      "next": "Try the single-value input [4].",
+      "sources": [
+        {
+          "title": "Java 21: HashMap",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
+        },
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-003",
+      "guideId": "prefix-difference",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T02",
+        "T08"
+      ],
+      "title": "Answer a range question",
+      "prompt": "The values are [3, 1, 4, 2]. P[i] is the total of the first i values: [0, 3, 4, 8, 10].",
+      "constraints": [
+        "Positions start at 0.",
+        "Include positions 1 through 3."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "table",
+        "columns": [
+          "i",
+          "P[i]"
+        ],
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "prompt": "What is the requested total?",
+          "expected": 7,
+          "feedback": {
+            "correct": "P[4] - P[1] = 10 - 3 = 7.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "formula",
+          "kind": "select",
+          "prompt": "Which calculation includes exactly that range?",
+          "options": [
+            {
+              "id": "a",
+              "label": "P[3] - P[1]"
+            },
+            {
+              "id": "b",
+              "label": "P[4] - P[1]"
+            },
+            {
+              "id": "c",
+              "label": "P[4] - P[0]"
+            }
+          ],
+          "expected": "b",
+          "feedback": {
+            "correct": "P[4] includes the right endpoint. P[1] removes only earlier values.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Define the prefix boundary before subtracting. A leading zero lets a range starting at position 0 use the same rule.",
+      "next": "What changes if values are updated often?",
+      "sources": [
+        {
+          "title": "Walkccc: prefix/suffix product reference",
+          "url": "https://walkccc.me/LeetCode/problems/238/"
+        },
+        {
+          "title": "Java 21: BigInteger arithmetic",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html"
+        },
+        {
+          "title": "USACO Guide: prefix sums",
+          "url": "https://usaco.guide/silver/prefix-sums"
+        },
+        {
+          "title": "USACO Guide: more prefix sums and difference arrays",
+          "url": "https://usaco.guide/silver/more-prefix-sums"
+        },
+        {
+          "title": "Java 21: HashMap",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-004",
+      "guideId": "inward-pointers",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T05",
+        "T06",
+        "T08",
+        "T02"
+      ],
+      "title": "Rule out a pair safely",
+      "prompt": "The sorted values are [1, 3, 5, 8, 12]. Find two different positions totaling 11. Start at the ends.",
+      "constraints": [
+        "Values go from small to large; equal neighbours are allowed (non-decreasing order).",
+        "The current endpoints hold 1 and 12."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          1,
+          3,
+          5,
+          8,
+          12
+        ],
+        "markers": [
+          {
+            "index": 0,
+            "label": "left"
+          },
+          {
+            "index": 4,
+            "label": "right"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "sum",
+          "kind": "number",
+          "prompt": "What is the current sum?",
+          "expected": 13,
+          "feedback": {
+            "correct": "1 + 12 = 13.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "move",
+          "kind": "select",
+          "prompt": "Which move safely rules out the current largest value?",
+          "options": [
+            {
+              "id": "left",
+              "label": "Move left rightwards"
+            },
+            {
+              "id": "right",
+              "label": "Move right leftwards"
+            },
+            {
+              "id": "both",
+              "label": "Move both without checking"
+            }
+          ],
+          "expected": "right",
+          "feedback": {
+            "correct": "Even the smallest remaining partner makes 12 too large. No remaining partner can make it work.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Sorted order justifies ruling out a whole set of pairs. A pointer move needs that reason.",
+      "next": "Continue until the values 3 and 8 are found.",
+      "sources": [
+        {
+          "title": "Walkccc: container reference",
+          "url": "https://walkccc.me/LeetCode/problems/11/"
+        },
+        {
+          "title": "Walkccc: trapped-water reference",
+          "url": "https://walkccc.me/LeetCode/problems/42/"
+        },
+        {
+          "title": "USACO Guide: two pointers",
+          "url": "https://usaco.guide/silver/two-pointers"
+        },
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-005",
+      "guideId": "read-write-pointers",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T08"
+      ],
+      "title": "Keep values in order",
+      "prompt": "Remove zeroes from [0, 4, 0, 2] in the same array, keeping other values in order.",
+      "constraints": [
+        "Return the length of the kept prefix.",
+        "Values after that prefix do not matter."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          0,
+          4,
+          0,
+          2
+        ]
+      },
+      "questions": [
+        {
+          "id": "length",
+          "kind": "number",
+          "prompt": "How many values remain?",
+          "expected": 2,
+          "feedback": {
+            "correct": "Only 4 and 2 remain.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "order",
+          "kind": "order",
+          "prompt": "Put the kept values in order.",
+          "options": [
+            {
+              "id": "four",
+              "label": "4"
+            },
+            {
+              "id": "two",
+              "label": "2"
+            }
+          ],
+          "expected": [
+            "four",
+            "two"
+          ],
+          "feedback": {
+            "correct": "Reading left to right and writing only kept values preserves their order.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Read and write positions have different jobs. One finds input; the other marks where the next kept value belongs.",
+      "next": "Try [0, 0] and explain the kept length.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "USACO Guide: two pointers",
+          "url": "https://usaco.guide/silver/two-pointers"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-006",
+      "guideId": "fixed-window",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T07",
+        "T08"
+      ],
+      "title": "Reuse the previous total",
+      "prompt": "Find the largest total of exactly three neighbouring values in [2, 4, 1, 7, 3, 5]. The first total is 7.",
+      "constraints": [
+        "Use exactly three values.",
+        "Do not skip positions inside the group."
+      ],
+      "hints": [
+        "Which values stay inside the group?",
+        "The next total is 7 - 2 + 7."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          2,
+          4,
+          1,
+          7,
+          3,
+          5
+        ],
+        "range": [
+          0,
+          3
+        ]
+      },
+      "questions": [
+        {
+          "id": "next",
+          "kind": "number",
+          "prompt": "2 leaves and 7 enters. What is the new total?",
+          "expected": 12,
+          "feedback": {
+            "correct": "Reuse 7: subtract 2 and add 7, giving 12.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "best",
+          "kind": "number",
+          "prompt": "After checking every valid group, what is the largest total?",
+          "expected": 15,
+          "feedback": {
+            "correct": "The totals are 7, 12, 11 and 15.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "Neighbouring groups overlap. For a sum, remove the leaving value and add the entering value. The total must describe exactly the current three values.",
+      "next": "Try all-negative values.",
+      "sources": [
+        {
+          "title": "USACO Guide: two pointers",
+          "url": "https://usaco.guide/silver/two-pointers"
+        },
+        {
+          "title": "Java 21: HashMap",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
+        },
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "CP Algorithms: minimum stack and queue",
+          "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html"
+        }
+      ],
+      "frames": [
+        {
+          "scene": {
+            "kind": "sequence",
+            "values": [
+              2,
+              4,
+              1,
+              7,
+              3,
+              5
+            ],
+            "range": [
+              0,
+              3
+            ]
+          },
+          "explanation": "The first group totals 2 + 4 + 1 = 7."
+        },
+        {
+          "scene": {
+            "kind": "sequence",
+            "values": [
+              2,
+              4,
+              1,
+              7,
+              3,
+              5
+            ],
+            "range": [
+              1,
+              4
+            ],
+            "markers": [
+              {
+                "index": 0,
+                "label": "2 leaves"
+              },
+              {
+                "index": 3,
+                "label": "7 enters"
+              }
+            ]
+          },
+          "explanation": "Remove 2 and add 7. The new total is 12."
+        },
+        {
+          "scene": {
+            "kind": "sequence",
+            "values": [
+              2,
+              4,
+              1,
+              7,
+              3,
+              5
+            ],
+            "range": [
+              2,
+              5
+            ]
+          },
+          "explanation": "Remove 4 and add 3. The total is 11."
+        },
+        {
+          "scene": {
+            "kind": "sequence",
+            "values": [
+              2,
+              4,
+              1,
+              7,
+              3,
+              5
+            ],
+            "range": [
+              3,
+              6
+            ]
+          },
+          "explanation": "Remove 1 and add 5. The total is 15."
+        }
+      ]
+    },
+    {
+      "id": "reasoning-007",
+      "guideId": "variable-window",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T05",
+        "T08",
+        "T11",
+        "T02"
+      ],
+      "title": "Find a shorter valid range",
+      "prompt": "Find the shortest non-empty consecutive range totaling at least 5 in [2, 1, 3, 2].",
+      "constraints": [
+        "All values are non-negative.",
+        "Return the length, not the total."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          2,
+          1,
+          3,
+          2
+        ]
+      },
+      "questions": [
+        {
+          "id": "length",
+          "kind": "number",
+          "prompt": "What is the shortest valid length?",
+          "expected": 2,
+          "feedback": {
+            "correct": "The last two values total 5. No single value reaches 5.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "shrink",
+          "kind": "select",
+          "prompt": "Why try moving the left boundary after finding a valid range?",
+          "options": [
+            {
+              "id": "shorter",
+              "label": "To test a shorter valid range"
+            },
+            {
+              "id": "always",
+              "label": "Because every shorter range must work"
+            }
+          ],
+          "expected": "shorter",
+          "feedback": {
+            "correct": "The goal is shortest length. Each smaller range still needs a validity check.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "For this non-negative sum contract, expansion cannot lower the total and shrinking cannot raise it. Negative values can break that useful direction.",
+      "next": "Try [1, -1, 5] with target 5.",
+      "sources": [
+        {
+          "title": "Walkccc: last-seen reference",
+          "url": "https://walkccc.me/LeetCode/problems/3/"
+        },
+        {
+          "title": "USACO Guide: two pointers",
+          "url": "https://usaco.guide/silver/two-pointers"
+        },
+        {
+          "title": "Java 21: HashMap",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
+        },
+        {
+          "title": "Walkccc: minimum-cover state reference",
+          "url": "https://walkccc.me/LeetCode/problems/76/"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-008",
+      "guideId": "sorting-selection",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T06",
+        "T09",
+        "T02"
+      ],
+      "title": "Choose by rank",
+      "prompt": "Order [5, 2, 2, 8] from smallest to largest. Return the third value.",
+      "constraints": [
+        "Repeated values each occupy a position.",
+        "Rank is 1-based: first, second, third."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          5,
+          2,
+          2,
+          8
+        ]
+      },
+      "questions": [
+        {
+          "id": "rank",
+          "kind": "number",
+          "prompt": "What is the third value?",
+          "expected": 5,
+          "feedback": {
+            "correct": "The order is [2, 2, 5, 8].",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "original",
+          "kind": "select",
+          "prompt": "If original positions are required too, what must be kept?",
+          "options": [
+            {
+              "id": "values",
+              "label": "Only sorted values"
+            },
+            {
+              "id": "positions",
+              "label": "Each value with its original position"
+            }
+          ],
+          "expected": "positions",
+          "feedback": {
+            "correct": "Sorting changes positions. Keep original positions when the output requires them.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T01"
+          ]
+        }
+      ],
+      "explanation": "Ordering may simplify a later decision, but sorting time, mutation and position handling still count.",
+      "next": "Ask for the third distinct value instead.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "CP Algorithms: selection conditions",
+          "url": "https://cp-algorithms.com/sequences/k-th.html"
+        },
+        {
+          "title": "USACO Guide: two pointers",
+          "url": "https://usaco.guide/silver/two-pointers"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-009",
+      "guideId": "binary-search",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T08",
+        "T11",
+        "T02"
+      ],
+      "title": "Find the required boundary",
+      "prompt": "The sorted values are [2, 4, 4, 4, 9]. Find the first position whose value is at least 4.",
+      "constraints": [
+        "Positions start at 0.",
+        "The first qualifying position is required."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          2,
+          4,
+          4,
+          4,
+          9
+        ]
+      },
+      "questions": [
+        {
+          "id": "first",
+          "kind": "number",
+          "prompt": "What position should be returned?",
+          "expected": 1,
+          "feedback": {
+            "correct": "Position 1 is the first qualifying value.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "last",
+          "kind": "number",
+          "prompt": "For a different request, what is the last position at most 4?",
+          "expected": 3,
+          "feedback": {
+            "correct": "Position 3 is the final 4.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "Any exact match is not enough for a first-or-last boundary request. Define what each side of the remaining interval means.",
+      "next": "Try targets below and above all values.",
+      "sources": [
+        {
+          "title": "Walkccc: row-major search reference (complexity corrected in this guide)",
+          "url": "https://walkccc.me/LeetCode/problems/74/"
+        },
+        {
+          "title": "CP Algorithms: binary search and predicates",
+          "url": "https://cp-algorithms.com/num_methods/binary_search.html"
+        },
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-010",
+      "guideId": "stack-queue",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T05",
+        "T08"
+      ],
+      "title": "Remember unfinished work",
+      "prompt": "Read the brackets ( [ ) ] from left to right. Before the first closing bracket, the unfinished openings are ( then [.",
+      "constraints": [
+        "The newest unmatched opening closes first.",
+        "A mismatch makes the sequence invalid."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "stack",
+        "values": [
+          "(",
+          "["
+        ]
+      },
+      "questions": [
+        {
+          "id": "valid",
+          "kind": "select",
+          "prompt": "Can ) correctly close the current top?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "The top is [. It needs ], not ).",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        },
+        {
+          "id": "waiting",
+          "kind": "select",
+          "prompt": "A separate queue holds A then B. C joins the back. Who leaves first?",
+          "options": [
+            {
+              "id": "a",
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "label": "B"
+            },
+            {
+              "id": "c",
+              "label": "C"
+            }
+          ],
+          "expected": "a",
+          "feedback": {
+            "correct": "A queue removes the oldest waiting item.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A stack handles the newest unfinished item. A queue handles the oldest waiting item. The problem determines which order is useful.",
+      "next": "Try an empty bracket sequence.",
+      "sources": [
+        {
+          "title": "Java 21: ArrayDeque",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html"
+        },
+        {
+          "title": "USACO Guide: monotonic stacks",
+          "url": "https://usaco.guide/gold/stacks"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-011",
+      "guideId": "monotonic-stack-deque",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T08"
+      ],
+      "title": "Keep unresolved candidates",
+      "prompt": "Temperatures are [30, 35, 33, 40]. Find each position’s wait for a strictly warmer later day.",
+      "constraints": [
+        "Return 0 if no later day is warmer.",
+        "Equal temperatures are not warmer."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          30,
+          35,
+          33,
+          40
+        ]
+      },
+      "questions": [
+        {
+          "id": "wait",
+          "kind": "number",
+          "prompt": "How long does position 1 wait?",
+          "expected": 2,
+          "feedback": {
+            "correct": "35 waits until 40 at position 3: two days.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "remove",
+          "kind": "select",
+          "prompt": "When 40 arrives, may the unresolved 33 be answered and removed?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "yes",
+          "feedback": {
+            "correct": "Its first warmer day has arrived, so its wait is known.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Remove a candidate only for a reason: its answer is known or it can no longer help. The remaining order should make the next decision safe.",
+      "next": "Change the condition to warmer-or-equal.",
+      "sources": [
+        {
+          "title": "USACO Guide: monotonic stacks",
+          "url": "https://usaco.guide/gold/stacks"
+        },
+        {
+          "title": "CP Algorithms: minimum stack and queue",
+          "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html"
+        },
+        {
+          "title": "Walkccc: histogram boundary reference",
+          "url": "https://walkccc.me/LeetCode/problems/84/"
+        },
+        {
+          "title": "Walkccc: prefix/deque solution reference",
+          "url": "https://walkccc.me/LeetCode/problems/862/"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-012",
+      "guideId": "intervals-sweep",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T08",
+        "T11",
+        "T02"
+      ],
+      "title": "Decide whether ranges touch",
+      "prompt": "Merge the closed intervals [1, 3], [3, 5] and [7, 8], including overlaps at a shared endpoint.",
+      "constraints": [
+        "Both endpoints belong to each interval.",
+        "Return the number of merged intervals."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "intervals",
+        "items": [
+          {
+            "id": "a",
+            "label": "A",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "start": 3,
+            "end": 5
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "start": 7,
+            "end": 8
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "prompt": "How many merged intervals remain?",
+          "expected": 2,
+          "feedback": {
+            "correct": "The first two form [1,5]; [7,8] stays separate.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "boundary",
+          "kind": "select",
+          "prompt": "Why do A and B merge?",
+          "options": [
+            {
+              "id": "touch",
+              "label": "They share the included endpoint 3"
+            },
+            {
+              "id": "all",
+              "label": "Every interval must merge"
+            }
+          ],
+          "expected": "touch",
+          "feedback": {
+            "correct": "The endpoint contract makes touching count as overlap.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Write the endpoint rule before choosing a comparison. Half-open ranges can need a different rule.",
+      "next": "Repeat with [1,3) and [3,5).",
+      "sources": [
+        {
+          "title": "USACO Guide: greedy choices and counterexamples",
+          "url": "https://usaco.guide/silver/greedy-sorting"
+        },
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-013",
+      "guideId": "greedy",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T06",
+        "T08",
+        "T11",
+        "T02"
+      ],
+      "title": "Leave room for later work",
+      "prompt": "Choose as many non-overlapping activities as possible from [0,3), [1,2) and [2,4).",
+      "constraints": [
+        "Intervals are half-open.",
+        "One activity may start exactly when another finishes."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "intervals",
+        "items": [
+          {
+            "id": "a",
+            "label": "A",
+            "start": 0,
+            "end": 3
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "start": 1,
+            "end": 2
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "start": 2,
+            "end": 4
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "prompt": "What is the largest count?",
+          "expected": 2,
+          "feedback": {
+            "correct": "Choose [1,2) then [2,4).",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "first",
+          "kind": "select",
+          "prompt": "Which activity finishes earliest?",
+          "options": [
+            {
+              "id": "a",
+              "label": "[0,3)"
+            },
+            {
+              "id": "b",
+              "label": "[1,2)"
+            },
+            {
+              "id": "c",
+              "label": "[2,4)"
+            }
+          ],
+          "expected": "b",
+          "feedback": {
+            "correct": "It finishes at 2, leaving room for the next activity.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "For this unweighted count objective, choosing the earliest finish can be justified by an exchange argument. A plausible local choice still needs a correctness reason.",
+      "next": "Would the rule work with different rewards?",
+      "sources": [
+        {
+          "title": "USACO Guide: greedy choices and counterexamples",
+          "url": "https://usaco.guide/silver/greedy-sorting"
+        },
+        {
+          "title": "Walkccc: jump-layer reference",
+          "url": "https://walkccc.me/LeetCode/problems/45/"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-014",
+      "guideId": "running-state",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T08",
+        "T11",
+        "T02"
+      ],
+      "title": "Keep a real best segment",
+      "prompt": "Find the greatest sum of a non-empty consecutive segment of [-3, -1, -4].",
+      "constraints": [
+        "Choose at least one value.",
+        "An empty segment is not allowed."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          -3,
+          -1,
+          -4
+        ]
+      },
+      "questions": [
+        {
+          "id": "best",
+          "kind": "number",
+          "prompt": "What is the greatest valid sum?",
+          "expected": -1,
+          "feedback": {
+            "correct": "The one-value segment [-1] is best.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "zero",
+          "kind": "select",
+          "prompt": "May the answer remain 0 when no legal segment totals 0?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "That would admit an empty or nonexistent answer.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T01"
+          ]
+        }
+      ],
+      "explanation": "Each state value must represent a legal candidate. A convenient zero can silently change the problem.",
+      "next": "Allow an empty segment and explain the changed answer.",
+      "sources": [
+        {
+          "title": "Walkccc: one-transaction reference",
+          "url": "https://walkccc.me/LeetCode/problems/121/"
+        },
+        {
+          "title": "CP Algorithms: maximum-sum subarray",
+          "url": "https://cp-algorithms.com/others/maximum_average_segment.html"
+        },
+        {
+          "title": "Boyer and Moore: majority vote",
+          "url": "https://www.cs.utexas.edu/~moore/best-ideas/mjrty/"
+        },
+        {
+          "title": "Walkccc: product-state reference",
+          "url": "https://walkccc.me/LeetCode/problems/152/"
+        },
+        {
+          "title": "Java 21: BigInteger arithmetic",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-015",
+      "guideId": "matrix-traversal",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T08",
+        "T11"
+      ],
+      "title": "Visit the outside once",
+      "prompt": "Visit the 2-by-3 grid clockwise around its outside, starting at the top-left cell.",
+      "constraints": [
+        "Visit each cell once.",
+        "The grid is rectangular."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "grid",
+        "cells": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "order",
+          "kind": "order",
+          "prompt": "Put the visited values in order.",
+          "options": [
+            {
+              "id": "1",
+              "label": "1"
+            },
+            {
+              "id": "2",
+              "label": "2"
+            },
+            {
+              "id": "3",
+              "label": "3"
+            },
+            {
+              "id": "4",
+              "label": "4"
+            },
+            {
+              "id": "5",
+              "label": "5"
+            },
+            {
+              "id": "6",
+              "label": "6"
+            }
+          ],
+          "expected": [
+            "1",
+            "2",
+            "3",
+            "6",
+            "5",
+            "4"
+          ],
+          "feedback": {
+            "correct": "Move across the top, down the right edge, then left across the bottom.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Boundary checks prevent visiting a row or column twice when only one remains.",
+      "next": "Try a single row and a single column.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Walkccc: matrix marker reference",
+          "url": "https://walkccc.me/LeetCode/problems/73/"
+        },
+        {
+          "title": "Walkccc: ordered matrix reference",
+          "url": "https://walkccc.me/LeetCode/problems/240/"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-016",
+      "guideId": "linked-pointers",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T08"
+      ],
+      "title": "Keep the unread part",
+      "prompt": "Reverse the links of 1 → 2 → 3 → null. The original last node becomes the new head.",
+      "constraints": [
+        "Keep all three nodes.",
+        "Do not lose the unread part when a next link changes."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "list",
+        "nodes": [
+          {
+            "id": "1",
+            "label": "1"
+          },
+          {
+            "id": "2",
+            "label": "2"
+          },
+          {
+            "id": "3",
+            "label": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "1",
+            "to": "2"
+          },
+          {
+            "from": "2",
+            "to": "3"
+          }
+        ],
+        "directed": true
+      },
+      "questions": [
+        {
+          "id": "head",
+          "kind": "number",
+          "prompt": "Which value is at the new head?",
+          "expected": 3,
+          "feedback": {
+            "correct": "The result is 3 → 2 → 1.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "save",
+          "kind": "select",
+          "prompt": "Before changing node 2.next, what must be saved?",
+          "options": [
+            {
+              "id": "next",
+              "label": "Its original next node, 3"
+            },
+            {
+              "id": "value",
+              "label": "Only its value, 2"
+            }
+          ],
+          "expected": "next",
+          "feedback": {
+            "correct": "The old next link may be the only route to the unread part.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Name each pointer’s job: reversed part, current node and unread part. Save a link before replacing it.",
+      "next": "Trace an empty list and a one-node list.",
+      "sources": [
+        {
+          "title": "Open Data Structures: singly linked lists",
+          "url": "https://opendatastructures.org/ods-java/3_1_SLList_Singly_Linked_Li.html"
+        },
+        {
+          "title": "USACO: recursive search",
+          "url": "https://usaco.guide/bronze/complete-rec"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-017",
+      "guideId": "recursion",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T03",
+        "T08"
+      ],
+      "title": "Give a smaller call a clear job",
+      "prompt": "sum(i) returns the total from position i to the end of [2, 3, 4]. An empty suffix returns 0.",
+      "constraints": [
+        "For a valid position, sum(i) = values[i] + sum(i + 1).",
+        "The input stays unchanged."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "table",
+        "columns": [
+          "Position",
+          "Value"
+        ],
+        "rows": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "suffix",
+          "kind": "number",
+          "prompt": "What does sum(1) return?",
+          "expected": 7,
+          "feedback": {
+            "correct": "The suffix contains 3 and 4, totaling 7.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "base",
+          "kind": "number",
+          "prompt": "What does sum(3) return?",
+          "expected": 0,
+          "feedback": {
+            "correct": "Position 3 is past the last value. This suffix is empty.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "A recursive call needs a precise promise, progress toward a base case, and a way to combine the smaller answer.",
+      "next": "What happens without a base case?",
+      "sources": [
+        {
+          "title": "USACO: recursive search",
+          "url": "https://usaco.guide/bronze/complete-rec"
+        },
+        {
+          "title": "CP Algorithms: DP introduction",
+          "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-018",
+      "guideId": "backtracking",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T03",
+        "T08",
+        "T11",
+        "T02"
+      ],
+      "title": "Undo a choice",
+      "prompt": "Choose subsets of [1, 2]. A subset is a choice of zero or more input values. Each value may be included or left out once.",
+      "constraints": [
+        "Include the empty subset.",
+        "Copy a finished subset before changing the working list."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "tree",
+        "nodes": [
+          {
+            "id": "start",
+            "label": "Start"
+          },
+          {
+            "id": "take1",
+            "label": "Include 1"
+          },
+          {
+            "id": "skip1",
+            "label": "Leave 1 out"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "take1"
+          },
+          {
+            "from": "start",
+            "to": "skip1"
+          }
+        ],
+        "directed": true
+      },
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "prompt": "How many subsets exist?",
+          "expected": 4,
+          "feedback": {
+            "correct": "They are [], [1], [2] and [1,2].",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "undo",
+          "kind": "select",
+          "prompt": "After a branch adds 1, what must happen before trying the branch without 1?",
+          "options": [
+            {
+              "id": "remove",
+              "label": "Remove that choice from the working list"
+            },
+            {
+              "id": "keep",
+              "label": "Keep 1 in every later branch"
+            }
+          ],
+          "expected": "remove",
+          "feedback": {
+            "correct": "The next branch must start from the same earlier state.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Undo restores the state promised to the next branch. Missing undo or unsafe pruning can lose valid results.",
+      "next": "Try repeated input values and define whether duplicate outputs are allowed.",
+      "sources": [
+        {
+          "title": "USACO: recursive search",
+          "url": "https://usaco.guide/bronze/complete-rec"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-019",
+      "guideId": "tree-dfs",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T03",
+        "T08",
+        "T02"
+      ],
+      "title": "Combine child answers",
+      "prompt": "Root 5 has children 2 and 8. Node 2 has children 1 and 3. Height counts nodes on a longest root-to-leaf path.",
+      "constraints": [
+        "An empty tree has height 0.",
+        "A leaf has height 1."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "tree",
+        "nodes": [
+          {
+            "id": "5",
+            "label": "5"
+          },
+          {
+            "id": "2",
+            "label": "2"
+          },
+          {
+            "id": "8",
+            "label": "8"
+          },
+          {
+            "id": "1",
+            "label": "1"
+          },
+          {
+            "id": "3",
+            "label": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "5",
+            "to": "2"
+          },
+          {
+            "from": "5",
+            "to": "8"
+          },
+          {
+            "from": "2",
+            "to": "1"
+          },
+          {
+            "from": "2",
+            "to": "3"
+          }
+        ],
+        "directed": true
+      },
+      "questions": [
+        {
+          "id": "height",
+          "kind": "number",
+          "prompt": "What is the height?",
+          "expected": 3,
+          "feedback": {
+            "correct": "The path 5 → 2 → 1 contains three nodes.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "sum",
+          "kind": "number",
+          "prompt": "What is the total of all node values?",
+          "expected": 19,
+          "feedback": {
+            "correct": "5 + 2 + 8 + 1 + 3 = 19.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "A parent summary is computed after the child summaries it needs. Height uses a maximum; total value uses addition.",
+      "next": "Count height in edges instead. What changes?",
+      "sources": [
+        {
+          "title": "USACO: recursive search",
+          "url": "https://usaco.guide/bronze/complete-rec"
+        },
+        {
+          "title": "CP Algorithms: DFS",
+          "url": "https://cp-algorithms.com/graph/depth-first-search.html"
+        },
+        {
+          "title": "Princeton: binary search trees",
+          "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-020",
+      "guideId": "tree-bfs",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T08"
+      ],
+      "title": "Keep levels separate",
+      "prompt": "A is the root. B and C are its children. D is a child of B; E is a child of C. The root is at depth 0.",
+      "constraints": [
+        "Depth counts edges from the root.",
+        "Return every node at the requested depth."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "tree",
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          },
+          {
+            "id": "D",
+            "label": "D"
+          },
+          {
+            "id": "E",
+            "label": "E"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "B",
+            "to": "D"
+          },
+          {
+            "from": "C",
+            "to": "E"
+          }
+        ],
+        "directed": true
+      },
+      "questions": [
+        {
+          "id": "level",
+          "kind": "multi",
+          "prompt": "Which nodes are at depth 2?",
+          "options": [
+            {
+              "id": "A",
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "label": "C"
+            },
+            {
+              "id": "D",
+              "label": "D"
+            },
+            {
+              "id": "E",
+              "label": "E"
+            }
+          ],
+          "expected": [
+            "D",
+            "E"
+          ],
+          "feedback": {
+            "correct": "D and E are both two edges from A.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "When processing a level with a queue, freeze its current size. Children added during that work belong to the next level.",
+      "next": "What goes wrong if those new children stay in the current level?",
+      "sources": [
+        {
+          "title": "CP Algorithms: BFS",
+          "url": "https://cp-algorithms.com/graph/breadth-first-search.html"
+        },
+        {
+          "title": "Princeton: binary search trees",
+          "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-021",
+      "guideId": "bst",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T05",
+        "T08"
+      ],
+      "title": "Use an ordering promise",
+      "prompt": "A binary search tree has root 8, children 3 and 10, and node 3 has right child 6. Search for 6.",
+      "constraints": [
+        "Left-subtree keys are smaller than their root.",
+        "Right-subtree keys are larger than their root."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "tree",
+        "nodes": [
+          {
+            "id": "8",
+            "label": "8"
+          },
+          {
+            "id": "3",
+            "label": "3"
+          },
+          {
+            "id": "10",
+            "label": "10"
+          },
+          {
+            "id": "6",
+            "label": "6"
+          }
+        ],
+        "edges": [
+          {
+            "from": "8",
+            "to": "3"
+          },
+          {
+            "from": "8",
+            "to": "10"
+          },
+          {
+            "from": "3",
+            "to": "6"
+          }
+        ],
+        "directed": true
+      },
+      "questions": [
+        {
+          "id": "path",
+          "kind": "order",
+          "prompt": "Put the search keys in visited order.",
+          "options": [
+            {
+              "id": "eight",
+              "label": "8"
+            },
+            {
+              "id": "three",
+              "label": "3"
+            },
+            {
+              "id": "six",
+              "label": "6"
+            }
+          ],
+          "expected": [
+            "eight",
+            "three",
+            "six"
+          ],
+          "feedback": {
+            "correct": "6 is smaller than 8, larger than 3, then equal to 6.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "The subtree ordering lets a search rule out one side. Those moves are not justified in an arbitrary binary tree.",
+      "next": "Search for 7 and state when to stop.",
+      "sources": [
+        {
+          "title": "Princeton: binary search trees",
+          "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/32BinarySearchTrees.pdf"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-022",
+      "guideId": "heaps",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T05",
+        "T08",
+        "T09"
+      ],
+      "title": "Keep useful candidates",
+      "prompt": "Read [7, 2, 9, 4]. Keep the two largest values seen after the last input.",
+      "constraints": [
+        "Values do not expire in this task.",
+        "The kept values need not be sorted."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          7,
+          2,
+          9,
+          4
+        ]
+      },
+      "questions": [
+        {
+          "id": "largest",
+          "kind": "multi",
+          "prompt": "Which values must remain?",
+          "options": [
+            {
+              "id": "7",
+              "label": "7"
+            },
+            {
+              "id": "2",
+              "label": "2"
+            },
+            {
+              "id": "9",
+              "label": "9"
+            },
+            {
+              "id": "4",
+              "label": "4"
+            }
+          ],
+          "expected": [
+            "7",
+            "9"
+          ],
+          "feedback": {
+            "correct": "7 and 9 are the two largest values.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A small minimum heap can expose the weakest kept candidate. Replace it only when a better candidate arrives.",
+      "next": "What extra work is needed if old values expire?",
+      "sources": [
+        {
+          "title": "Java 21: PriorityQueue",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-023",
+      "guideId": "trie",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T02",
+        "T08"
+      ],
+      "title": "Separate a prefix from a word",
+      "prompt": "The stored words are car and cat. Query whether ca is a prefix and whether ca is itself stored.",
+      "constraints": [
+        "A prefix may stop before a word ends.",
+        "An end marker records a complete word."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "tree",
+        "nodes": [
+          {
+            "id": "root",
+            "label": "root"
+          },
+          {
+            "id": "c",
+            "label": "c"
+          },
+          {
+            "id": "a",
+            "label": "a"
+          },
+          {
+            "id": "r",
+            "label": "r"
+          },
+          {
+            "id": "t",
+            "label": "t"
+          }
+        ],
+        "edges": [
+          {
+            "from": "root",
+            "to": "c"
+          },
+          {
+            "from": "c",
+            "to": "a"
+          },
+          {
+            "from": "a",
+            "to": "r"
+          },
+          {
+            "from": "a",
+            "to": "t"
+          }
+        ],
+        "directed": true
+      },
+      "questions": [
+        {
+          "id": "prefix",
+          "kind": "select",
+          "prompt": "Does the prefix ca exist?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "yes",
+          "feedback": {
+            "correct": "Both stored words begin with ca.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T01"
+          ]
+        },
+        {
+          "id": "word",
+          "kind": "select",
+          "prompt": "Is ca a stored complete word?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "The path exists, but neither stored word ends at ca.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T01"
+          ]
+        }
+      ],
+      "explanation": "Following characters and reaching an end marker answer different questions. Keep those meanings separate.",
+      "next": "Store ca too and state which marker changes.",
+      "sources": [
+        {
+          "title": "Princeton: tries",
+          "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos226/lectures/52Tries.pdf"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-024",
+      "guideId": "graph-traversal",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T05",
+        "T08"
+      ],
+      "title": "Find every connected group",
+      "prompt": "The undirected edges are A–B, B–C and D–E. There are no other edges.",
+      "constraints": [
+        "Every named node is present.",
+        "Nodes belong to one group when they can reach one another."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          },
+          {
+            "id": "D",
+            "label": "D"
+          },
+          {
+            "id": "E",
+            "label": "E"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "D",
+            "to": "E"
+          }
+        ],
+        "directed": false
+      },
+      "questions": [
+        {
+          "id": "groups",
+          "kind": "number",
+          "prompt": "How many groups are there?",
+          "expected": 2,
+          "feedback": {
+            "correct": "The groups are {A,B,C} and {D,E}.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "A traversal from A cannot reach D or E. Start another traversal at an unvisited node to count all components.",
+      "next": "Add an isolated node F and recount.",
+      "sources": [
+        {
+          "title": "CP Algorithms: BFS",
+          "url": "https://cp-algorithms.com/graph/breadth-first-search.html"
+        },
+        {
+          "title": "CP Algorithms: DFS",
+          "url": "https://cp-algorithms.com/graph/depth-first-search.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-025",
+      "guideId": "topological-order",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T05",
+        "T08"
+      ],
+      "title": "Wait for every prerequisite",
+      "prompt": "A and B must both finish before C. Neither A nor B has a prerequisite.",
+      "constraints": [
+        "An arrow points from a prerequisite to its waiting task.",
+        "All incoming prerequisites must finish."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          }
+        ],
+        "directed": true
+      },
+      "questions": [
+        {
+          "id": "ready",
+          "kind": "multi",
+          "prompt": "Which tasks are ready first?",
+          "options": [
+            {
+              "id": "A",
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "label": "C"
+            }
+          ],
+          "expected": [
+            "A",
+            "B"
+          ],
+          "feedback": {
+            "correct": "A and B have no unfinished prerequisites.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        },
+        {
+          "id": "after",
+          "kind": "select",
+          "prompt": "Only A has finished. Is C ready?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "C is still waiting for B.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A node with no remaining incoming prerequisites is ready. If work remains but none is ready, inspect for a directed cycle.",
+      "next": "Add C → A and explain the problem.",
+      "sources": [
+        {
+          "title": "CP Algorithms: topological order",
+          "url": "https://cp-algorithms.com/graph/topological-sort.html"
+        },
+        {
+          "title": "CP Algorithms: DFS",
+          "url": "https://cp-algorithms.com/graph/depth-first-search.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-026",
+      "guideId": "shortest-paths",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T05",
+        "T08",
+        "T02"
+      ],
+      "title": "Compare total cost",
+      "prompt": "Directed edges are A→B cost 1, A→C cost 4, and B→C cost 1. Find the cheapest cost from A to C.",
+      "constraints": [
+        "Every edge cost is non-negative.",
+        "Path cost is the sum of its edge costs."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "1"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "4"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "1"
+          }
+        ],
+        "directed": true
+      },
+      "questions": [
+        {
+          "id": "cost",
+          "kind": "number",
+          "prompt": "What is the minimum cost?",
+          "expected": 2,
+          "feedback": {
+            "correct": "A→B→C costs 1 + 1 = 2, less than the direct cost 4.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "Fewest edges and lowest cost are different goals. The allowed edge costs determine which shortest-path method is justified.",
+      "next": "Introduce a negative edge and check the assumptions.",
+      "sources": [
+        {
+          "title": "CP Algorithms: BFS",
+          "url": "https://cp-algorithms.com/graph/breadth-first-search.html"
+        },
+        {
+          "title": "CP Algorithms: sparse Dijkstra",
+          "url": "https://cp-algorithms.com/graph/dijkstra_sparse.html"
+        },
+        {
+          "title": "CP Algorithms: 0–1 BFS",
+          "url": "https://cp-algorithms.com/graph/01_bfs.html"
+        },
+        {
+          "title": "CP Algorithms: Bellman–Ford",
+          "url": "https://cp-algorithms.com/graph/bellman_ford.html"
+        },
+        {
+          "title": "CP Algorithms: Floyd–Warshall",
+          "url": "https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html"
+        },
+        {
+          "title": "Java 21: PriorityQueue",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-027",
+      "guideId": "dsu",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T05",
+        "T08"
+      ],
+      "title": "Notice an existing connection",
+      "prompt": "Start with separate nodes 0, 1, 2 and 3. Connect 0–1, then 1–2, then 0–2.",
+      "constraints": [
+        "Connections are undirected.",
+        "A connection within one group does not merge another group."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "0",
+            "label": "0"
+          },
+          {
+            "id": "1",
+            "label": "1"
+          },
+          {
+            "id": "2",
+            "label": "2"
+          },
+          {
+            "id": "3",
+            "label": "3"
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1"
+          },
+          {
+            "from": "1",
+            "to": "2"
+          },
+          {
+            "from": "0",
+            "to": "2"
+          }
+        ],
+        "directed": false
+      },
+      "questions": [
+        {
+          "id": "groups",
+          "kind": "number",
+          "prompt": "How many groups remain?",
+          "expected": 2,
+          "feedback": {
+            "correct": "0,1,2 form one group. Node 3 stays separate.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "merge",
+          "kind": "select",
+          "prompt": "Did the last connection merge different groups?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "0 and 2 were already connected through 1.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A disjoint-set structure tracks which component contains each node. It does not, by itself, store a path between them.",
+      "next": "What else would a path-output request need?",
+      "sources": [
+        {
+          "title": "CP Algorithms: disjoint sets",
+          "url": "https://cp-algorithms.com/data_structures/disjoint_set_union.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-028",
+      "guideId": "mst",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T06",
+        "T08",
+        "T02"
+      ],
+      "title": "Connect all nodes cheaply",
+      "prompt": "Undirected edges are A–B cost 1, B–C cost 2 and A–C cost 5. Connect all nodes without a cycle.",
+      "constraints": [
+        "All three nodes must connect.",
+        "Minimize the total cost of the chosen edges."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "1"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "2"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "5"
+          }
+        ],
+        "directed": false
+      },
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "prompt": "What total cost is enough?",
+          "expected": 3,
+          "feedback": {
+            "correct": "Choose A–B and B–C: 1 + 2 = 3.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "skip",
+          "kind": "select",
+          "prompt": "Why is the cost-5 edge unnecessary after that choice?",
+          "options": [
+            {
+              "id": "cycle",
+              "label": "It would add a cycle"
+            },
+            {
+              "id": "negative",
+              "label": "Its cost is negative"
+            }
+          ],
+          "expected": "cycle",
+          "feedback": {
+            "correct": "All nodes are already connected; the extra edge closes the triangle.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A minimum spanning tree connects all vertices at minimum total edge cost. That differs from shortest paths from one source.",
+      "next": "Try a disconnected graph.",
+      "sources": [
+        {
+          "title": "CP Algorithms: Kruskal with DSU",
+          "url": "https://cp-algorithms.com/graph/mst_kruskal_with_dsu.html"
+        },
+        {
+          "title": "CP Algorithms: Prim",
+          "url": "https://cp-algorithms.com/graph/mst_prim.html"
+        },
+        {
+          "title": "CP Algorithms: disjoint sets",
+          "url": "https://cp-algorithms.com/data_structures/disjoint_set_union.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-029",
+      "guideId": "graph-structure",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T08",
+        "T11"
+      ],
+      "title": "Find an essential connection",
+      "prompt": "The undirected graph has triangle A–B–C–A and one extra edge C–D.",
+      "constraints": [
+        "Remove one edge at a time.",
+        "A bridge is an edge whose removal increases the component count."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          },
+          {
+            "id": "D",
+            "label": "D"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          }
+        ],
+        "directed": false
+      },
+      "questions": [
+        {
+          "id": "bridge",
+          "kind": "multi",
+          "prompt": "Which edges are bridges?",
+          "options": [
+            {
+              "id": "ab",
+              "label": "A–B"
+            },
+            {
+              "id": "bc",
+              "label": "B–C"
+            },
+            {
+              "id": "ca",
+              "label": "C–A"
+            },
+            {
+              "id": "cd",
+              "label": "C–D"
+            }
+          ],
+          "expected": [
+            "cd"
+          ],
+          "feedback": {
+            "correct": "Removing C–D isolates D. Each triangle edge has another route.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A connection is not essential merely because a traversal used it. Check whether another route remains.",
+      "next": "What changes with parallel edges?",
+      "sources": [
+        {
+          "title": "CP Algorithms: bridges",
+          "url": "https://cp-algorithms.com/graph/bridge-searching.html"
+        },
+        {
+          "title": "CP Algorithms: articulation points",
+          "url": "https://cp-algorithms.com/graph/cutpoints.html"
+        },
+        {
+          "title": "CP Algorithms: strong components",
+          "url": "https://cp-algorithms.com/graph/strongly-connected-components.html"
+        },
+        {
+          "title": "CP Algorithms: Euler paths",
+          "url": "https://cp-algorithms.com/graph/euler_path.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-030",
+      "guideId": "dp-state",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T03",
+        "T08",
+        "T11",
+        "T02"
+      ],
+      "title": "Make an exact amount",
+      "prompt": "Use unlimited coins of values 1, 3 and 4 to make exactly 6 with as few coins as possible.",
+      "constraints": [
+        "All coins have positive values.",
+        "A smaller number of coins is better."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          1,
+          3,
+          4
+        ]
+      },
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "prompt": "What is the minimum coin count?",
+          "expected": 2,
+          "feedback": {
+            "correct": "3 + 3 makes 6 with two coins. Choosing 4 first needs three.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "unreachable",
+          "kind": "select",
+          "prompt": "May an impossible positive amount be stored as 0 coins?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "Zero coins is a valid answer for amount 0, not an impossible positive amount.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A state must define the exact smaller question it answers. Compare valid last choices and keep impossible states distinct from valid answers.",
+      "next": "Try only coin 4 with target 6.",
+      "sources": [
+        {
+          "title": "CP Algorithms: DP introduction",
+          "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+        },
+        {
+          "title": "CP Algorithms: knapsack",
+          "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-031",
+      "guideId": "dp-variants",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T03",
+        "T08",
+        "T11",
+        "T02"
+      ],
+      "title": "Respect the reuse rule",
+      "prompt": "Items A and B have (weight,value) pairs (2,3) and (3,4). Capacity is 3. Each item may be used at most once.",
+      "constraints": [
+        "Total weight cannot exceed 3.",
+        "Unused capacity is allowed."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "table",
+        "columns": [
+          "Item",
+          "Weight",
+          "Value"
+        ],
+        "rows": [
+          [
+            "A",
+            2,
+            3
+          ],
+          [
+            "B",
+            3,
+            4
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "best",
+          "kind": "number",
+          "prompt": "What is the largest total value?",
+          "expected": 4,
+          "feedback": {
+            "correct": "Choose B alone: weight 3 and value 4.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "direction",
+          "kind": "select",
+          "prompt": "Which direction in a one-row 0/1 update prevents reusing the current item?",
+          "options": [
+            {
+              "id": "up",
+              "label": "Small capacity to large"
+            },
+            {
+              "id": "down",
+              "label": "Large capacity to small"
+            }
+          ],
+          "expected": "down",
+          "feedback": {
+            "correct": "Descending capacity reads the previous-item state before this item overwrites it.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Similar tables can represent different reuse rules. Derive update order from dependencies, not from a copied loop.",
+      "next": "Change to unlimited item reuse.",
+      "sources": [
+        {
+          "title": "CP Algorithms: DP introduction",
+          "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+        },
+        {
+          "title": "CP Algorithms: knapsack",
+          "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html"
+        },
+        {
+          "title": "CP Algorithms: increasing subsequence",
+          "url": "https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html"
+        },
+        {
+          "title": "USACO: tree DP",
+          "url": "https://usaco.guide/gold/dp-trees"
+        },
+        {
+          "title": "USACO: interval DP",
+          "url": "https://usaco.guide/gold/dp-ranges"
+        },
+        {
+          "title": "USACO: subset DP",
+          "url": "https://usaco.guide/gold/dp-bitmasks"
+        },
+        {
+          "title": "USACO: digit DP",
+          "url": "https://usaco.guide/gold/digit-dp"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-032",
+      "guideId": "bits",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T08"
+      ],
+      "title": "Track differing bits",
+      "prompt": "5 is binary 101 and 3 is binary 011. Use ordinary non-negative integers.",
+      "constraints": [
+        "XOR produces 1 where the two bits differ.",
+        "Leading zeroes do not change a value."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "table",
+        "columns": [
+          "Value",
+          "Binary"
+        ],
+        "rows": [
+          [
+            5,
+            "101"
+          ],
+          [
+            3,
+            "011"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "xor",
+          "kind": "number",
+          "prompt": "What is 5 XOR 3 in decimal?",
+          "expected": 6,
+          "feedback": {
+            "correct": "101 XOR 011 is 110, decimal 6.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "ones",
+          "kind": "number",
+          "prompt": "How many 1 bits are in 5?",
+          "expected": 2,
+          "feedback": {
+            "correct": "101 has two set bits.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "Bit operations need a width and signedness contract. XOR cancellation is useful, but it does not solve every duplicate problem.",
+      "next": "What changes for fixed-width signed values?",
+      "sources": [
+        {
+          "title": "Java 21: shift operators",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.19"
+        },
+        {
+          "title": "Java 21: Integer",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-033",
+      "guideId": "math",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T02",
+        "T08"
+      ],
+      "title": "Reduce a divisor question",
+      "prompt": "Find the greatest positive integer that divides both 18 and 30 with no remainder.",
+      "constraints": [
+        "The inputs are positive integers.",
+        "A common divisor divides both inputs."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "table",
+        "columns": [
+          "a",
+          "b",
+          "a mod b"
+        ],
+        "rows": [
+          [
+            30,
+            18,
+            12
+          ],
+          [
+            18,
+            12,
+            6
+          ],
+          [
+            12,
+            6,
+            0
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "gcd",
+          "kind": "number",
+          "prompt": "What is the greatest common divisor?",
+          "expected": 6,
+          "feedback": {
+            "correct": "6 divides both numbers. It is the last non-zero remainder in the chain.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "Replacing (a,b) with (b,a mod b) preserves their common divisors. Repetition reaches a zero remainder.",
+      "next": "Try equal inputs, then define the zero-input case.",
+      "sources": [
+        {
+          "title": "CP Algorithms: Euclidean algorithm",
+          "url": "https://cp-algorithms.com/algebra/euclid-algorithm.html"
+        },
+        {
+          "title": "CP Algorithms: binomial coefficients",
+          "url": "https://cp-algorithms.com/combinatorics/binomial-coefficients.html"
+        },
+        {
+          "title": "CP Algorithms: oriented area",
+          "url": "https://cp-algorithms.com/geometry/oriented-triangle-area.html"
+        },
+        {
+          "title": "Java 21: shift operators",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.19"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-034",
+      "guideId": "string-matching",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T02",
+        "T08"
+      ],
+      "title": "Keep overlapping matches",
+      "prompt": "Find every occurrence of aba in ababa. Return starting positions. The first character is position 0.",
+      "constraints": [
+        "Overlapping matches count.",
+        "The pattern is non-empty."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          "a",
+          "b",
+          "a",
+          "b",
+          "a"
+        ]
+      },
+      "questions": [
+        {
+          "id": "starts",
+          "kind": "multi",
+          "prompt": "Which positions start a match?",
+          "options": [
+            {
+              "id": "0",
+              "label": "0"
+            },
+            {
+              "id": "1",
+              "label": "1"
+            },
+            {
+              "id": "2",
+              "label": "2"
+            },
+            {
+              "id": "3",
+              "label": "3"
+            },
+            {
+              "id": "4",
+              "label": "4"
+            }
+          ],
+          "expected": [
+            "0",
+            "2"
+          ],
+          "feedback": {
+            "correct": "aba starts at 0 and at 2. These matches overlap.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A completed match can leave a suffix useful as the next prefix. Skipping too far can lose overlapping matches.",
+      "next": "Compare direct search with reuse of a known prefix.",
+      "sources": [
+        {
+          "title": "CP Algorithms: prefix function",
+          "url": "https://cp-algorithms.com/string/prefix-function.html"
+        },
+        {
+          "title": "CP Algorithms: Z function",
+          "url": "https://cp-algorithms.com/string/z-function.html"
+        },
+        {
+          "title": "CP Algorithms: string hashing",
+          "url": "https://cp-algorithms.com/string/string-hashing.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-035",
+      "guideId": "range-structures",
+      "version": 1,
+      "mode": "guided",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T02",
+        "T06"
+      ],
+      "title": "Account for a changed value",
+      "prompt": "Start with [2, 1, 3]. Add 4 at position 1. Then total positions 1 through 2 inclusive.",
+      "constraints": [
+        "Positions start at 0.",
+        "This small example checks correctness, not speed."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          2,
+          1,
+          3
+        ]
+      },
+      "questions": [
+        {
+          "id": "changed",
+          "kind": "number",
+          "prompt": "What is the new value at position 1?",
+          "expected": 5,
+          "feedback": {
+            "correct": "1 + 4 = 5.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "range",
+          "kind": "number",
+          "prompt": "What is the requested total after the update?",
+          "expected": 8,
+          "feedback": {
+            "correct": "The requested values are now 5 and 3, totaling 8.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "Choose a range structure from both its queries and updates. Keep a simple correct baseline to check a faster implementation.",
+      "next": "Compare rare updates with frequent interleaved updates.",
+      "sources": [
+        {
+          "title": "CP Algorithms: Fenwick tree",
+          "url": "https://cp-algorithms.com/data_structures/fenwick.html"
+        },
+        {
+          "title": "CP Algorithms: segment tree",
+          "url": "https://cp-algorithms.com/data_structures/segment_tree.html"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-036",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "guided",
+      "kind": "bridge",
+      "skills": [
+        "T01",
+        "T02"
+      ],
+      "title": "Keep a changing value",
+      "prompt": "A box named total starts at 3. Add 2 to its current value.",
+      "constraints": [
+        "Use only the rule stated in the question."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          3,
+          2
+        ]
+      },
+      "questions": [
+        {
+          "id": "value",
+          "kind": "number",
+          "prompt": "What value does total hold now?",
+          "expected": 5,
+          "feedback": {
+            "correct": "3 + 2 = 5.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "A variable names a value that can change. Read the old value before applying an update.",
+      "next": "Subtract 1 from the new value.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-037",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "guided",
+      "kind": "bridge",
+      "skills": [
+        "T01",
+        "T02",
+        "T08"
+      ],
+      "title": "Follow a condition",
+      "prompt": "Keep a value only when it is at least 5. The current value is 4.",
+      "constraints": [
+        "Use only the rule stated in the question."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          4
+        ]
+      },
+      "questions": [
+        {
+          "id": "keep",
+          "kind": "select",
+          "prompt": "Should 4 be kept?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "4 is smaller than 5.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A condition asks a true-or-false question. Use the boundary exactly as stated.",
+      "next": "Test the boundary value 5.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-038",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "guided",
+      "kind": "bridge",
+      "skills": [
+        "T01",
+        "T02"
+      ],
+      "title": "Repeat a small action",
+      "prompt": "Start at 0. Add 2 three times.",
+      "constraints": [
+        "Use only the rule stated in the question."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          0,
+          2,
+          2,
+          2
+        ]
+      },
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "prompt": "What is the final total?",
+          "expected": 6,
+          "feedback": {
+            "correct": "The totals are 2, 4 and 6.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "Repetition applies the same rule again. A trace records what changes after each repetition.",
+      "next": "Try zero repetitions.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-039",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "guided",
+      "kind": "bridge",
+      "skills": [
+        "T01",
+        "T02"
+      ],
+      "title": "Read a position",
+      "prompt": "The values are [8, 3, 6]. Positions start at 0.",
+      "constraints": [
+        "Use only the rule stated in the question."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          8,
+          3,
+          6
+        ]
+      },
+      "questions": [
+        {
+          "id": "value",
+          "kind": "number",
+          "prompt": "Which value is at position 1?",
+          "expected": 3,
+          "feedback": {
+            "correct": "Positions 0, 1 and 2 contain 8, 3 and 6.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "A position tells where a value is. The position and the value are different numbers.",
+      "next": "Which position contains 6?",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-040",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "guided",
+      "kind": "bridge",
+      "skills": [
+        "T01",
+        "T02",
+        "T08"
+      ],
+      "title": "Keep neighbours together",
+      "prompt": "The values are [5, 1, 4, 2]. Choose exactly two neighbouring positions.",
+      "constraints": [
+        "Use only the rule stated in the question."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          5,
+          1,
+          4,
+          2
+        ]
+      },
+      "questions": [
+        {
+          "id": "pair",
+          "kind": "select",
+          "prompt": "Which position pair is consecutive?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Positions 0 and 2"
+            },
+            {
+              "id": "b",
+              "label": "Positions 1 and 2"
+            }
+          ],
+          "expected": "b",
+          "feedback": {
+            "correct": "Positions 1 and 2 touch. The other pair skips a position.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Consecutive means no position is skipped inside a range. A subarray is a consecutive part of an array.",
+      "next": "Compare choosing neighbours with choosing any two positions.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-041",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "guided",
+      "kind": "bridge",
+      "skills": [
+        "T01",
+        "T02"
+      ],
+      "title": "Read an input and a result",
+      "prompt": "A function returns twice its input. Its input is 3.",
+      "constraints": [
+        "Use only the rule stated in the question."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          3
+        ]
+      },
+      "questions": [
+        {
+          "id": "result",
+          "kind": "number",
+          "prompt": "What does it return?",
+          "expected": 6,
+          "feedback": {
+            "correct": "Twice 3 is 6.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "A function takes an input and has a defined job. Its promise makes the result useful to other work.",
+      "next": "Try input 0.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-042",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "guided",
+      "kind": "bridge",
+      "skills": [
+        "T01",
+        "T02"
+      ],
+      "title": "Remember a running total",
+      "prompt": "Read [2, 4, -1] left to right, adding each read value to a total.",
+      "constraints": [
+        "Use only the rule stated in the question."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          2,
+          4,
+          -1
+        ]
+      },
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "prompt": "What is the total after the first two values?",
+          "expected": 6,
+          "feedback": {
+            "correct": "2 + 4 = 6.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "State is the information kept at one moment. Define which part of the input a total describes.",
+      "next": "Include the last value -1.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-043",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "guided",
+      "kind": "bridge",
+      "skills": [
+        "T01",
+        "T02"
+      ],
+      "title": "Count the actual work",
+      "prompt": "There are 8 boxes. Inspect every box once, doing the same fixed amount of work each time.",
+      "constraints": [
+        "Use only the rule stated in the question."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "questions": [
+        {
+          "id": "visits",
+          "kind": "number",
+          "prompt": "How many inspections occur?",
+          "expected": 8,
+          "feedback": {
+            "correct": "One per box gives 8 inspections.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "Runtime reasoning asks how work grows with input size. A small measured example alone does not prove a general bound.",
+      "next": "Apply the same rule to 16 boxes.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-044",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "guided",
+      "kind": "bridge",
+      "skills": [
+        "T01",
+        "T02"
+      ],
+      "title": "Read the requested output",
+      "prompt": "For [7, 7, 1], return how many positions contain 7.",
+      "constraints": [
+        "Use only the rule stated in the question."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          7,
+          7,
+          1
+        ]
+      },
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "prompt": "What count should be returned?",
+          "expected": 2,
+          "feedback": {
+            "correct": "Two positions contain 7.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "How many asks for a count. Returning the value 7 or its first position 0 answers a different question.",
+      "next": "Rewrite the task so that 0 is the right output.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-045",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "guided",
+      "kind": "bridge",
+      "skills": [
+        "T01",
+        "T02",
+        "T08"
+      ],
+      "title": "Check an empty input",
+      "prompt": "An array contains no values. Positions would normally start at 0.",
+      "constraints": [
+        "Use only the rule stated in the question."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": []
+      },
+      "questions": [
+        {
+          "id": "position",
+          "kind": "select",
+          "prompt": "Does this array have a valid position 0?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "There are no positions to read.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "A boundary case is at the edge of the allowed input. Decide whether it is allowed and what its output means.",
+      "next": "Define a search result for an empty array.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ]
+    },
+    {
+      "id": "reasoning-046",
+      "guideId": "fixed-window",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T08",
+        "T11",
+        "T02"
+      ],
+      "title": "Find a real maximum",
+      "prompt": "Find the greatest sum of exactly two consecutive values in [-5, -2, -4].",
+      "constraints": [
+        "Choose a non-empty block of exactly two values.",
+        "Negative values are allowed."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          -5,
+          -2,
+          -4
+        ]
+      },
+      "questions": [
+        {
+          "id": "best",
+          "kind": "number",
+          "prompt": "What is the greatest valid sum?",
+          "expected": -6,
+          "feedback": {
+            "correct": "The candidate sums are -7 and -6. The greater one is -6.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "Zero is not a legal answer here. A direct check of both blocks and a correctly updated total agree.",
+      "next": "What change would make an empty choice legal?",
+      "sources": [
+        {
+          "title": "USACO Guide: two pointers",
+          "url": "https://usaco.guide/silver/two-pointers"
+        },
+        {
+          "title": "Java 21: HashMap",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
+        },
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "CP Algorithms: minimum stack and queue",
+          "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html"
+        }
+      ],
+      "transferOf": "reasoning-006"
+    },
+    {
+      "id": "reasoning-047",
+      "guideId": "variable-window",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T05",
+        "T11",
+        "T12",
+        "T02"
+      ],
+      "title": "A shorter range may be hidden",
+      "prompt": "Find the shortest non-empty consecutive range totaling at least 5 in [1, -1, 5].",
+      "constraints": [
+        "Negative values are allowed.",
+        "Return the length."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          1,
+          -1,
+          5
+        ]
+      },
+      "questions": [
+        {
+          "id": "length",
+          "kind": "number",
+          "prompt": "What is the shortest valid length?",
+          "expected": 1,
+          "feedback": {
+            "correct": "The one-value range [5] is already valid.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "A shrink rule that stops after removing the first 1 can miss [5]. Recheck a method’s assumptions when negative values are introduced.",
+      "next": "Construct another case that breaks an unsafe rule.",
+      "sources": [
+        {
+          "title": "Walkccc: last-seen reference",
+          "url": "https://walkccc.me/LeetCode/problems/3/"
+        },
+        {
+          "title": "USACO Guide: two pointers",
+          "url": "https://usaco.guide/silver/two-pointers"
+        },
+        {
+          "title": "Java 21: HashMap",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
+        },
+        {
+          "title": "Walkccc: minimum-cover state reference",
+          "url": "https://walkccc.me/LeetCode/problems/76/"
+        }
+      ],
+      "transferOf": "reasoning-007"
+    },
+    {
+      "id": "reasoning-048",
+      "guideId": "hashing",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T08",
+        "T12",
+        "T02"
+      ],
+      "title": "Use different positions",
+      "prompt": "Do two different positions in [4, 4] contain values totaling 8?",
+      "constraints": [
+        "Equal values at different positions may pair.",
+        "A position cannot pair with itself."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          4,
+          4
+        ]
+      },
+      "questions": [
+        {
+          "id": "exists",
+          "kind": "select",
+          "prompt": "Does a valid pair exist?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "yes",
+          "feedback": {
+            "correct": "The two copies of 4 are at different positions.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        },
+        {
+          "id": "count",
+          "kind": "number",
+          "prompt": "How many unordered position pairs exist here?",
+          "expected": 1,
+          "feedback": {
+            "correct": "Only the pair {0,1} exists.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "A value and its position are not interchangeable. Equal values can occupy two valid positions.",
+      "next": "Try the one-value input [4].",
+      "sources": [
+        {
+          "title": "Java 21: HashMap",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
+        },
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ],
+      "transferOf": "reasoning-002"
+    },
+    {
+      "id": "reasoning-049",
+      "guideId": "hashing",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T05",
+        "T12",
+        "T08"
+      ],
+      "title": "Compare complete counts",
+      "prompt": "Compare [1, 1, 2] with [1, 2, 2]. Ignore order, but count every copy.",
+      "constraints": [
+        "The arrays have equal length.",
+        "The number of copies matters."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "table",
+        "columns": [
+          "First array",
+          "Second array"
+        ],
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "id": "same",
+          "kind": "select",
+          "prompt": "Do the arrays have the same values with the same counts?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "no",
+          "feedback": {
+            "correct": "One array has two 1s; the other has two 2s.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T08"
+          ]
+        }
+      ],
+      "explanation": "Equal sets do not imply equal counts. Keep the information the comparison actually needs.",
+      "next": "Give two different orders that should be equal.",
+      "sources": [
+        {
+          "title": "Java 21: HashMap",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
+        },
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ],
+      "transferOf": "reasoning-002"
+    },
+    {
+      "id": "reasoning-050",
+      "guideId": "prefix-difference",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T06",
+        "T12",
+        "T02"
+      ],
+      "title": "Return only the requested total",
+      "prompt": "For [3, 1, 4, 2], return the sum from position 1 through 3 inclusive.",
+      "constraints": [
+        "Positions start at 0.",
+        "Exclude position 0."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          3,
+          1,
+          4,
+          2
+        ]
+      },
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "prompt": "What is the sum?",
+          "expected": 7,
+          "feedback": {
+            "correct": "The values 1, 4 and 2 total 7.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "Direct addition works. Stored earlier totals can help with many such queries, while the required answer remains the same.",
+      "next": "What would a million queries change?",
+      "sources": [
+        {
+          "title": "Walkccc: prefix/suffix product reference",
+          "url": "https://walkccc.me/LeetCode/problems/238/"
+        },
+        {
+          "title": "Java 21: BigInteger arithmetic",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html"
+        },
+        {
+          "title": "USACO Guide: prefix sums",
+          "url": "https://usaco.guide/silver/prefix-sums"
+        },
+        {
+          "title": "USACO Guide: more prefix sums and difference arrays",
+          "url": "https://usaco.guide/silver/more-prefix-sums"
+        },
+        {
+          "title": "Java 21: HashMap",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ],
+      "transferOf": "reasoning-003"
+    },
+    {
+      "id": "reasoning-051",
+      "guideId": "binary-search",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T05",
+        "T06",
+        "T11",
+        "T02"
+      ],
+      "title": "Check the ordering promise",
+      "prompt": "The values are [3, 1, 2]. Return the original position containing 1.",
+      "constraints": [
+        "The input is not sorted.",
+        "Preserve original positions."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          3,
+          1,
+          2
+        ]
+      },
+      "questions": [
+        {
+          "id": "position",
+          "kind": "number",
+          "prompt": "What position is required?",
+          "expected": 1,
+          "feedback": {
+            "correct": "1 is at original position 1.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "valid",
+          "kind": "multi",
+          "prompt": "Which approaches respect the contract?",
+          "options": [
+            {
+              "id": "scan",
+              "label": "Inspect every original position"
+            },
+            {
+              "id": "sort",
+              "label": "Sort value-and-original-position pairs, then search"
+            },
+            {
+              "id": "blind",
+              "label": "Discard half as if the original input were sorted"
+            }
+          ],
+          "expected": [
+            "scan",
+            "sort"
+          ],
+          "feedback": {
+            "correct": "A scan works. Sorting can work when original positions are kept. Unjustified elimination can lose the answer.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T06"
+          ]
+        }
+      ],
+      "explanation": "A method is valid because its assumptions support its decisions. Familiar wording cannot supply a missing ordering promise.",
+      "next": "Compare costs of the valid approaches.",
+      "sources": [
+        {
+          "title": "Walkccc: row-major search reference (complexity corrected in this guide)",
+          "url": "https://walkccc.me/LeetCode/problems/74/"
+        },
+        {
+          "title": "CP Algorithms: binary search and predicates",
+          "url": "https://cp-algorithms.com/num_methods/binary_search.html"
+        },
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ],
+      "transferOf": "reasoning-009"
+    },
+    {
+      "id": "reasoning-052",
+      "guideId": "dp-state",
+      "version": 1,
+      "mode": "independent",
+      "kind": "activity",
+      "skills": [
+        "T06",
+        "T11",
+        "T12",
+        "T02"
+      ],
+      "title": "Find the fewest pieces",
+      "prompt": "Use unlimited coins with values [1, 4, 6] to make exactly 8 with the fewest coins.",
+      "constraints": [
+        "Use positive whole coins.",
+        "Reach 8 exactly."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          1,
+          4,
+          6
+        ]
+      },
+      "questions": [
+        {
+          "id": "coins",
+          "kind": "number",
+          "prompt": "What is the minimum count?",
+          "expected": 2,
+          "feedback": {
+            "correct": "4 + 4 uses two coins. Starting with 6 needs 6 + 1 + 1, three coins.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "The largest-first choice does not work for every coin system. Compare all valid last choices or use a complete small reference.",
+      "next": "Try [4,6] with target 5.",
+      "sources": [
+        {
+          "title": "CP Algorithms: DP introduction",
+          "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
+        },
+        {
+          "title": "CP Algorithms: knapsack",
+          "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html"
+        }
+      ],
+      "transferOf": "reasoning-030"
+    },
+    {
+      "id": "reasoning-053",
+      "guideId": "shortest-paths",
+      "version": 1,
+      "mode": "transfer",
+      "kind": "activity",
+      "skills": [
+        "T01",
+        "T05",
+        "T12",
+        "T02"
+      ],
+      "title": "Count cost rather than edges",
+      "prompt": "Directed edges are A→B cost 1, B→D cost 10, A→C cost 2, C→E cost 1 and E→D cost 1. Find the cheapest cost from A to D.",
+      "constraints": [
+        "Costs are non-negative.",
+        "The number of edges is not the objective."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "A",
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "label": "C"
+          },
+          {
+            "id": "D",
+            "label": "D"
+          },
+          {
+            "id": "E",
+            "label": "E"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "1"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "10"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "2"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "label": "1"
+          },
+          {
+            "from": "E",
+            "to": "D",
+            "label": "1"
+          }
+        ],
+        "directed": true
+      },
+      "questions": [
+        {
+          "id": "cost",
+          "kind": "number",
+          "prompt": "What is the minimum cost?",
+          "expected": 4,
+          "feedback": {
+            "correct": "A→C→E→D costs 4. The two-edge route A→B→D costs 11.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        }
+      ],
+      "explanation": "Fewest moves and smallest weighted cost can disagree. Read both the objective and the edge-cost rules.",
+      "next": "Set every edge cost to 1 and compare.",
+      "sources": [
+        {
+          "title": "CP Algorithms: BFS",
+          "url": "https://cp-algorithms.com/graph/breadth-first-search.html"
+        },
+        {
+          "title": "CP Algorithms: sparse Dijkstra",
+          "url": "https://cp-algorithms.com/graph/dijkstra_sparse.html"
+        },
+        {
+          "title": "CP Algorithms: 0–1 BFS",
+          "url": "https://cp-algorithms.com/graph/01_bfs.html"
+        },
+        {
+          "title": "CP Algorithms: Bellman–Ford",
+          "url": "https://cp-algorithms.com/graph/bellman_ford.html"
+        },
+        {
+          "title": "CP Algorithms: Floyd–Warshall",
+          "url": "https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html"
+        },
+        {
+          "title": "Java 21: PriorityQueue",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html"
+        }
+      ],
+      "transferOf": "reasoning-026"
+    },
+    {
+      "id": "reasoning-054",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "diagnostic",
+      "kind": "diagnostic",
+      "skills": [
+        "T01",
+        "T02",
+        "T05",
+        "T11"
+      ],
+      "title": "Find a useful starting point — A",
+      "prompt": "This short check samples reading, tracing, assumptions and boundaries. It does not measure all of your DSA skill.",
+      "constraints": [
+        "No timer is required.",
+        "You may skip the check and browse."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          4,
+          4
+        ]
+      },
+      "questions": [
+        {
+          "id": "contract",
+          "kind": "select",
+          "prompt": "Two different positions contain 4 and 4. Can they form a pair totaling 8?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "yes",
+          "feedback": {
+            "correct": "Their positions are different, even though the values match.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T01"
+          ]
+        },
+        {
+          "id": "trace",
+          "kind": "number",
+          "prompt": "A total starts at 2. Add 3 twice. What is the result?",
+          "expected": 8,
+          "feedback": {
+            "correct": "Apply the update twice, keeping the first updated value.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "property",
+          "kind": "select",
+          "prompt": "A method discards values based on their order. Which promise matters?",
+          "options": [
+            {
+              "id": "sorted",
+              "label": "The values obey the required ordering"
+            },
+            {
+              "id": "large",
+              "label": "There are many values"
+            }
+          ],
+          "expected": "sorted",
+          "feedback": {
+            "correct": "The ordering must justify what is discarded.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T05"
+          ]
+        },
+        {
+          "id": "boundary",
+          "kind": "number",
+          "prompt": "Choose one value from [-3, -1]. What is the largest legal sum?",
+          "expected": -1,
+          "feedback": {
+            "correct": "Choose the less negative value. An empty choice is not allowed.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "test",
+          "kind": "select",
+          "prompt": "Which extra test directly checks equal values at different positions?",
+          "options": [
+            {
+              "id": "duplicate",
+              "label": "An input with repeated equal values"
+            },
+            {
+              "id": "rename",
+              "label": "The same input with a renamed variable"
+            }
+          ],
+          "expected": "duplicate",
+          "feedback": {
+            "correct": "Repeated values directly test that condition.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T11"
+          ]
+        }
+      ],
+      "explanation": "Use these observations to choose one small next activity. A few answers do not establish broad mastery or a permanent weakness.",
+      "next": "Open a useful bridge or try a different problem.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ],
+      "diagnosticForm": "A"
+    },
+    {
+      "id": "reasoning-055",
+      "guideId": "foundations",
+      "version": 1,
+      "mode": "diagnostic",
+      "kind": "diagnostic",
+      "skills": [
+        "T01",
+        "T02",
+        "T05",
+        "T11"
+      ],
+      "title": "Find a useful starting point — B",
+      "prompt": "This short check samples reading, tracing, assumptions and boundaries. It does not measure all of your DSA skill.",
+      "constraints": [
+        "No timer is required.",
+        "You may skip the check and browse."
+      ],
+      "hints": [
+        "Trace one small case by hand. Keep the required output in view."
+      ],
+      "scene": {
+        "kind": "sequence",
+        "values": [
+          5,
+          5
+        ]
+      },
+      "questions": [
+        {
+          "id": "contract",
+          "kind": "select",
+          "prompt": "Two different positions contain 5 and 5. Can they form a pair totaling 10?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "expected": "yes",
+          "feedback": {
+            "correct": "Their positions are different, even though the values match.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T01"
+          ]
+        },
+        {
+          "id": "trace",
+          "kind": "number",
+          "prompt": "A total starts at 3. Add 2 twice. What is the result?",
+          "expected": 7,
+          "feedback": {
+            "correct": "Apply the update twice, keeping the first updated value.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "property",
+          "kind": "select",
+          "prompt": "A method discards values based on their order. Which promise matters?",
+          "options": [
+            {
+              "id": "sorted",
+              "label": "The values obey the required ordering"
+            },
+            {
+              "id": "large",
+              "label": "There are many values"
+            }
+          ],
+          "expected": "sorted",
+          "feedback": {
+            "correct": "The ordering must justify what is discarded.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T05"
+          ]
+        },
+        {
+          "id": "boundary",
+          "kind": "number",
+          "prompt": "Choose one value from [-4, -2]. What is the largest legal sum?",
+          "expected": -2,
+          "feedback": {
+            "correct": "Choose the less negative value. An empty choice is not allowed.",
+            "incorrect": "Work through the small input and check the requested output again."
+          },
+          "skills": [
+            "T02"
+          ]
+        },
+        {
+          "id": "test",
+          "kind": "select",
+          "prompt": "Which extra test directly checks equal values at different positions?",
+          "options": [
+            {
+              "id": "duplicate",
+              "label": "An input with repeated equal values"
+            },
+            {
+              "id": "rename",
+              "label": "The same input with a renamed variable"
+            }
+          ],
+          "expected": "duplicate",
+          "feedback": {
+            "correct": "Repeated values directly test that condition.",
+            "incorrect": "Check the input conditions and try each choice on the example."
+          },
+          "skills": [
+            "T11"
+          ]
+        }
+      ],
+      "explanation": "Use these observations to choose one small next activity. A few answers do not establish broad mastery or a permanent weakness.",
+      "next": "Open a useful bridge or try a different problem.",
+      "sources": [
+        {
+          "title": "Java 21: Arrays",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+        },
+        {
+          "title": "Java 21: numeric promotion",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6"
+        }
+      ],
+      "diagnosticForm": "B"
     }
   ]
 }

@@ -1,8 +1,60 @@
 ## CS Notes and DSA reader implementation — 31 December 2026
 
+## DSA full-plan audit — 1 January 2027
+
+Source/record review only: compared the supplied 42-section plan and all eight stages with current teaching UI, 55-activity metadata, attempts/evidence, My Plan/review, Dashboard, history, source checks and prior execution records. [Findings](docs/refinement-plans/dsa-thinking-ui/full-plan-gap-audit.md). No new app/server/browser suites or live operations. Existing passing checks retain their original scope; they do not verify absent adaptive/review/interactive features. Hint-before-refresh while signed in is identified from code, not newly browser-reproduced. The owner approves publication; that is not verification of deployment or a blanket waiver of unfinished work. Documentation/JSON and diff consistency were checked.
+
+Owner-only commit commands for this audit (not executed):
+
+```powershell
+git add BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/content/checks/dsa-thinking-interactive-output.json docs/refinement-plans/dsa-thinking-ui/full-plan-gap-audit.md
+git commit -m "Audit remaining DSA Thinking work and record publication approval"
+```
+
+## DSA shared typography — 1 January 2027
+
+Owner requests the same font as the rest of PrepStack. Replaced all seven module-specific Georgia/Cambria heading/card declarations with `var(--font-display)`, which resolves to the shared Geist family. Existing body/UI and monospace tokens, sizes, spacing, content and behaviour are preserved. Verified all seven substitutions and that no serif declaration remains in the DSA module. No broad tests, build or browser rerun for this CSS-only font-family change.
+
+Suggested commit: `Use shared PrepStack typography throughout DSA Thinking`. Owner-only commands: `git add client/src/pages/dsaThinking/thinking.css docs/refinement-plans/dsa-thinking-ui/design-brief.md PROJECT_STATUS.md TESTING.md` then `git commit -m "Use shared PrepStack typography throughout DSA Thinking"`. No commit performed.
+
+## DSA Thinking interactive correction — 1 January 2027
+
+Implemented the approved visual home/topic/guide/practice direction and simple-English teaching layer. Existing35 guides, 125 variations,105 manual tasks,17 sets and five sheets remain. New 55 original activities contain90 structured questions; these checks do not establish working-code correctness, independent reasoning or interview readiness.
+
+| Executed check | Result / scope |
+|---|---|
+| Client: `npx vitest run src/pages/dsaThinking/activities.test.jsx src/pages/dsaThinking/thinking.test.js src/data/destinations.test.js src/seo/pages.test.js` |47 passed; current scenes/checkers, invalid responses/drafts, blocked storage, catalogue/legacy links, navigation and metadata. |
+| Server: `node --test --test-concurrency=1 --test-force-exit test/dsa-thinking.test.js test/learning-evidence.test.js test/plan-learning.test.js` |44 passed at the integration boundary. |
+| Server final: `node --test --test-force-exit test/dsa-thinking.test.js` |10 passed, including all55 activities, privacy/ownership/revisions, finalisation retries, prior-help ordering and deletion races; 8 overlap the 44-case run. |
+| Server: `node --test --test-force-exit test/learning-catalog.test.js` |8 passed after correcting the old DBMS parsed-content version; 54 distinct server checks across the green runs. |
+| `node docs/content/checks/dsa-thinking-activities-check.cjs` |55 activities,90 questions,35 guides,61 finite reference/explicit-contract checks; option/scene bounds, per-question skill subsets, exact mirror and inherited source bindings. |
+| Browser: `npx playwright test e2e/dsa-discovery.spec.js --reporter=line` with `BROWSER_REPL_SET=1` |Four distinct journeys passed across focused runs: light/dark desktop discovery and mobile guest reload; navbar upward close/Escape; real disposable-replica-set account save/resume/check/retry/history; mobile topic chooser, keyboard ordering, multi-select, guided frames and graph text alternative. The final control journey was run separately with the default disposable fixture. |
+| `npm run lint` and final changed-file ESLint |Passed. |
+| `npm run build` |Passed;499 prerender pages,248 indexable,zero SEO warnings. New JSON import warning fixed; existing >500kB chunk warnings remain. |
+| `node docs/content/checks/governance-check.cjs` |Passed:66 sections,467 topics,2198 claims,zero open corrections. Tracking, not independent human approval. |
+| `git diff --check` / preservation comparison |Passed.155/158 previously protected files unchanged; authorised navbar components and opt-in plan controller are the three differences. No old Notes/DSA source content changed. |
+
+Final help-status wording and disabling familiarity changes while a save is in flight passed changed-file ESLint after the browser/build runs; those cosmetic/control-lock refinements were not followed by another broad test/build cycle.
+
+The initial navbar probe raced route focus and sampled geometry/opacity across different frames. It now opens by keyboard after focus settles and samples geometry/opacity together; its focused rerun passed. The earlier catalogue failure was traced to `CONTENT_REGISTER.sections[dbms-indexing-file-organization].contentVersion` holding the raw Markdown hash. Only that parsed-content version is corrected; raw source, topic and review hashes are preserved. This was a metadata repair, not a content re-baseline.
+
+The server uses the existing private auth and transactional evidence services. The optional planner adapter tests actual preview non-mutation, checksum apply, duplicate suppression and unchanged sheet solves. No second scheduler, new Today control or silent schedule write. Guest checks make no Thinking API calls. Scratchpad text is absent from account payloads and clears on reload.1,000 saved attempts/account and latest 200 listing are disclosed; no silent account-history deletion.
+
+[Technical evidence](docs/content/checks/dsa-thinking-interactive-output.json), [content evidence](docs/content/checks/dsa-thinking-activities-output.json). Browser screenshots are local under `.tmp/dsa-discovery/`. Existing source references are reused; no fresh complete URL audit, new Java run, paid provider, live Atlas, seed, embeddings, deployment, learner pilot, delayed-transfer efficacy or physical-device test is claimed. Reduced-motion fallbacks are retained and reviewed in code; no new physical-device/motion preference certification. Full unrelated suites were not rerun, following the owner's focused-testing instruction.
+
+Owner Git commands (not executed by the agent; unrelated `.claude/settings.local.json` remains excluded):
+
+```powershell
+git add client/src/pages/dsaThinking client/src/app.routes.jsx client/src/data/destinations.js client/src/data/destinations.test.js client/src/data/dsaThinkingActivities.json client/src/pages/legal/PrivacyPolicy.jsx client/src/seo/pages.js client/e2e/dsa-discovery.spec.js
+git add server/src/modules/dsa-thinking/thinking.service.js server/src/modules/plan/planLearning.controller.js server/src/shared/content/dsaThinkingActivities.json server/test/dsa-thinking.test.js server/test/helpers/browser-server.js
+git add BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md docs/plans/MY_PLAN_PLAN.md docs/content/CONTENT_REGISTER.json docs/content/checks/dsa-thinking-activities-check.cjs docs/content/checks/dsa-thinking-activities-output.json docs/content/checks/dsa-thinking-interactive-output.json docs/refinement-plans/dsa-thinking-ui/design-brief.md docs/refinement-plans/dsa%20thinking%20fix.md docs/research/DSA_THINKING_USER_RESEARCH.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md
+git diff --cached --stat
+git commit -m "Add visual DSA reasoning practice with saved attempts and optional study-plan suggestions"
+```
+
 **Result:** scoped 9.2–9.3 presentation implemented locally; owner visual acceptance is pending. Five newly supplied visual-teaching references were discussed, not implemented or assumed approved. [Evidence, source hashes and protection baseline](docs/content/checks/phase9293-reading-output.json).
 
-- **244 tests / seven files passed:** `npx vitest run src/components/learning/readingText.test.jsx src/pages/dsaThinking/thinking.test.js src/components/notes/quizScoring.test.js src/components/notes/diagramLayout.test.js src/hooks/problemNotesSync.test.js src/utils/sheetTopicLinks.test.js src/utils/dsaThinkingLinks.test.js src/test/theme.test.js` from client. The filter includes an absent filename; seven actual files ran. Tests cover every Notes topic field, all 127 diagram associations, 130 structured fields, stale-payload fallback/escaped HTML, reference-ledger provenance, outline order, all 35 DSA guides/105 tasks, existing quiz, diagram, note-sync and link/help logic.
+- **244 tests / seven files passed:** `npx vitest run src/components/learning/readingText.test.jsx src/pages/dsaThinking/thinking.test.js src/components/notes/quizScoring.test.js src/components/notes/diagramLayout.test.js src/hooks/problemNotesSync.test.js src/utils/sheetTopicLinks.test.js src/utils/dsaThinkingLinks.test.js src/test/theme.test.js` from client. The filter includes an absent filename; seven actual files ran. Tests cover every Notes topic field, all 127 diagram associations, 130 structured fields, stale-payload fallback/escaped HTML, reference-ledger provenance, outline order, all 35 DSA guides / 105 tasks, existing quiz, diagram, note-sync and link/help logic.
 - **Focused Playwright coverage:** ten distinct journeys passed across initial and follow-up runs: five-subject Notes rendering, code/sources, mobile outlines and try-first keyboard reveal; directory alignment; topic-first browsing; trace/partial quiz/Java; neutral practice/help tracking; guide exposure; global search assistance; all five sheets with signed-out filters/save gating; signed-in progress retained through reader visits and reload; reduced motion. Sampled widths 320/390/768/1366/1440 depending on journey. The final three journeys rechecked alignment and Notes navigation/dark mode after refinements. Screenshots are in `.tmp/reading-ui/`.
 - **Failures found and corrected:** an extensionless Windows import selected a similarly named model module; Intl sentence segmentation could split beside an inline-code closing backtick; diagram outline order and a 140px active-heading threshold disagreed with the 176px anchor margin. Relevant reruns pass. The first dark screenshot used an incorrect localStorage key; final tests assert `data-theme=dark` with the actual `prepstack-theme` preference and recapture it.
 - **Client lint, production build, prerender and SEO passed:** 442 pages, 248 indexable, zero SEO warnings. Existing >500kB chunk warning remains; no new whole-site performance certification.

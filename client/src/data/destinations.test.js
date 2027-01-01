@@ -5,7 +5,7 @@ describe("navigation destinations", () => {
   it('finds individual Thinking guides using titles and familiar route aliases without indexing task content', () => {
     expect(matchDestinations('fixed size sliding window')[0].to).toBe('/dsa/thinking/fixed-window');
     expect(matchDestinations('prefix difference')[0].to).toBe('/dsa/thinking/prefix-difference');
-    const guides = DESTINATIONS.filter(item => item.to.startsWith('/dsa/thinking/'));
+    const guides = DESTINATIONS.filter(item => item.to.startsWith('/dsa/thinking/') && !['/dsa/thinking/start', '/dsa/thinking/progress'].includes(item.to));
     expect(guides).toHaveLength(35);
     expect(guides.every(item => Object.keys(item).every(key => ['label', 'to', 'aliases'].includes(key)))).toBe(true);
   });

@@ -8,6 +8,7 @@ import { lldPages } from './lldPages.js';
 import SECTIONS from './content.js';
 import roadmapCatalog from '../data/roadmapDirectory.json' with { type: 'json' };
 import thinking from '../data/dsaThinkingCatalog.json' with { type: 'json' };
+import thinkingActivities from '../data/dsaThinkingActivities.json' with { type: 'json' };
 import linearManifest from '../pages/dsaThinking/content/linear/manifest.json' with { type: 'json' };
 import advancedManifest from '../pages/dsaThinking/content/advanced/manifest.json' with { type: 'json' };
 
@@ -87,7 +88,7 @@ const pages = [
     path: '/dsa/thinking', kind: 'index', priority: 0.8, changefreq: 'monthly', parent: { name: 'DSA', path: '/dsa' },
     title: 'DSA Thinking: Recognize Patterns and Solve Problems',
     description: 'Learn how to read DSA problems, recognize useful patterns, explain why an approach works and practise your reasoning with worked examples and self-checks.',
-    h1: 'Learn how to approach DSA problems',
+    h1: 'Learn how to think through DSA problems.',
     intro: ['Choose a topic, compare approaches and practise reasoning before looking at a solution.'],
     links: thinking.patterns.map(pattern => link(`/dsa/thinking/${pattern.id}`, pattern.title)),
   },
@@ -97,8 +98,8 @@ const pages = [
     h1: pattern.title, intro: [thinkingDescription(pattern.title)],
     links: [link('/dsa/thinking', 'All DSA thinking guides'), link('/dsa/practice', 'Mixed practice')],
   })),
-  ...['/dsa/practice', ...[...linearManifest, ...advancedManifest].flatMap(entry => entry.taskIds.map(id => `/dsa/practice/${id}`))].map(path => ({
-    path, kind: 'static', noindex: true, title: 'DSA Reasoning Practice | PrepStack', description: 'Practise explaining an approach, testing its assumptions and comparing your reasoning. Answers are not saved or automatically graded.',
+  ...['/dsa/thinking/start', '/dsa/thinking/progress', '/dsa/practice', ...thinkingActivities.activities.map(activity => `/dsa/practice/${activity.id}`), ...[...linearManifest, ...advancedManifest].flatMap(entry => entry.taskIds.map(id => `/dsa/practice/${id}`))].map(path => ({
+    path, kind: 'static', noindex: true, title: 'DSA Reasoning Practice | PrepStack', description: 'Try DSA reasoning questions, check structured answers and review examples. Sign in to save supported attempts. Original self-review tasks remain open.',
     h1: 'DSA reasoning practice', intro: ['Give your own reasoning first, then compare and check your work.'], links: [link('/dsa/thinking', 'DSA Thinking')],
   })),
   {

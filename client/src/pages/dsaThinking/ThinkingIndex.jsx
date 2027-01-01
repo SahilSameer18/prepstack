@@ -6,7 +6,7 @@ import TopicSketch from './TopicSketch';
 import WindowDiscovery from './WindowDiscovery';
 import { EmptyState } from '../../components/ui/StateComponents';
 import {
-  THINKING_TOPICS, TOPIC_GROUPS, guidePath, topicPath, topicGuidePath,
+  THINKING_TOPICS, TOPIC_GROUPS, topicPath, topicGuidePath,
   legacyBrowseContext, searchThinking,
 } from './thinkingCatalog';
 
@@ -50,8 +50,8 @@ function TopicPage({ topic, headingRef }) {
             );
           }
           return (
-            <details key={id} open={index < initiallyOpen} className="dt-approach-card group"><p className="dt-problem-label">{approachIntent(id)}</p>
-              <summary className="flex cursor-pointer list-none items-center gap-3 py-3 font-display text-xl font-semibold text-fg [&::-webkit-details-marker]:hidden"><CaretDown aria-hidden="true" className="shrink-0 -rotate-90 text-base text-muted transition-transform group-open:rotate-0 motion-reduce:transition-none" />{group.title}</summary>
+            <details key={id} open={index < initiallyOpen} className="dt-approach-card group">
+              <summary className="flex cursor-pointer list-none items-center gap-3 py-3 font-display text-xl font-semibold text-fg [&::-webkit-details-marker]:hidden"><CaretDown aria-hidden="true" className="shrink-0 -rotate-90 text-base text-muted transition-transform group-open:rotate-0 motion-reduce:transition-none" /><span><span className="dt-problem-label block">{approachIntent(id)}</span>{group.title}</span></summary>
               <p className="mb-2 text-sm leading-relaxed text-muted">{group.description}</p>
               <ul className="ml-1 border-l border-ink/10 pl-4 sm:ml-2 sm:pl-5">
                 {group.links.map(link => (
@@ -103,7 +103,7 @@ export default function ThinkingIndex() {
         <div><p className="dt-small-label">DSA Thinking</p>
           <h1 ref={headingRef} tabIndex={-1} style={{ outline: 'none' }}>Learn how to think through DSA problems.</h1>
           <p className="dt-intro">Understand the question. Find a useful approach. Explain why it works.</p>
-          <div className="dt-actions"><Link to={guidePath('foundations')} className="amber-specular-button dt-primary">Start learning <ArrowRight aria-hidden="true" /></Link><a href="#thinking-topics" className="dt-secondary">Know the basics? Choose a topic →</a></div>
+          <div className="dt-actions"><Link to="/dsa/thinking/start" className="amber-specular-button dt-primary">Start learning <ArrowRight aria-hidden="true" /></Link><a href="#thinking-topics" className="dt-secondary">Know the basics? Choose a topic →</a></div>
           <p className="dt-subtle">Basic loops, functions and arrays help with the code. Short refreshers are available when you need them.</p>
         </div><WindowDiscovery />
       </header>

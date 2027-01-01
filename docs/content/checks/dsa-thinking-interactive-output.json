@@ -1,0 +1,105 @@
+{
+  "date": "2027-01-01",
+  "status": "implemented-and-technically-verified-locally; learner-pilot-and-release-pending",
+  "ownerCheckpoint": "a65d62f",
+  "scope": "Approved DSA interactive correction inside existing phase numbers; no commit, deployment, live seed or embedding operation.",
+  "content": {
+    "preservedGuides": 35,
+    "preservedVariations": 125,
+    "preservedManualTasks": 105,
+    "preservedMixedSets": 17,
+    "preservedSheets": 5,
+    "newActivities": 55,
+    "newStructuredQuestions": 90,
+    "optionalBridges": 10,
+    "independentOrTransfer": 8,
+    "optionalDiagnostics": 2,
+    "finiteReferenceChecks": 61,
+    "sourceEvidence": "docs/content/checks/dsa-thinking-activities-output.json",
+    "dataSha256": "abd522bf8f377fa1c4f480aeae17fecdd4b30bfe76dc4d490a5bb96ec8fe0cec"
+  },
+  "verification": {
+    "client": {
+      "passed": 47,
+      "command": "cd client; npx vitest run src/pages/dsaThinking/activities.test.jsx src/pages/dsaThinking/thinking.test.js src/data/destinations.test.js src/seo/pages.test.js"
+    },
+    "server": {
+      "distinctPassed": 54,
+      "runs": [
+        "44 combined DSA/shared-evidence/planner checks",
+        "10 final DSA checks (8 overlap the combined run)",
+        "8 shared catalogue/legacy compatibility checks after correcting parsed-version metadata"
+      ]
+    },
+    "browser": {
+      "distinctJourneysPassed": 4,
+      "coverage": [
+        "1440px light/dark discovery, guide and 390px guest draft/reload",
+        "Upward dropdown close, visible movement, Escape focus restoration",
+        "Real disposable-replica-set account save/resume/complete/retry/history; scratchpad absent from requests",
+        "390px topic chooser, guided frames, keyboard ordering, multi-select and graph text alternative"
+      ],
+      "file": "client/e2e/dsa-discovery.spec.js",
+      "note": "Across focused runs; the initial timing-sensitive navbar probe was corrected, then passed. These are local Chrome checks, not physical-device or learner validation."
+    },
+    "clientLint": "passed; full run and final changed-file check",
+    "build": {
+      "status": "passed",
+      "pages": 499,
+      "indexable": 248,
+      "seoWarnings": 0,
+      "remainingWarning": "Existing chunks over 500 kB. JSON import attribute warning corrected."
+    },
+    "governance": "passed: 66 sections / 467 topics / 2198 claims / 0 open corrections",
+    "diffCheck": "passed",
+    "finalRefinement": "After the recorded browser/build runs, help-status copy and the familiarity control lock during save received changed-file ESLint only; no broad rerun."
+  },
+  "preservation": {
+    "baselineFiles": 158,
+    "unchanged": 155,
+    "authorisedChanges": [
+      "server/src/modules/plan/planLearning.controller.js",
+      "client/src/components/Navbar.jsx",
+      "client/src/components/NavigationGroup.jsx"
+    ],
+    "note": "Prior scoped baseline is retained. Navbar changes answer the later reverse-close request; plan controller adds opt-in offers. No authored legacy DSA or Notes source changed.",
+    "baselineEvidence": "docs/content/checks/phase9293-reading-output.json#/protection/sourceHashes"
+  },
+  "storage": {
+    "guest": "At most20 sessionStorage structured drafts, no account writes. Blocked-storage fallback is explicit.",
+    "account": "Up to1000 versioned structured attempts; latest200 listed; transactional ownership/revision/finalization/evidence and account erasure. MongoDB replica set required.",
+    "scratchpad": "Component memory only, never submitted or saved.",
+    "plan": "Existing My Plan preview/checksum/apply only; no automatic sheet solves or schedule changes."
+  },
+  "metadataCorrection": {
+    "file": "docs/content/CONTENT_REGISTER.json",
+    "section": "dbms-indexing-file-organization",
+    "reason": "contentVersion incorrectly held the Markdown file hash; learningCatalog hashes JSON.stringify(parsedSection). Corrected only that field. Raw source/review hashes and teaching content remain unchanged.",
+    "old": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
+    "new": "a8e22ed7995a3988dc436237317a5ef003b6db2d13325d52a273105254ac921f"
+  },
+  "limits": [
+    "No automatic grading of working code, unrestricted reasoning or105 original manual tasks.",
+    "No proof of outside-help absence, global mastery, interview readiness or learning efficacy.",
+    "Source links reuse existing guide ledgers; no fresh complete URL audit or new Java execution.",
+    "New55 structured activities are separate from the existing public Knowledge corpus; no live RAG/embedding operation.",
+    "Suggestions are bounded next-activity choices, not calibrated weakness diagnoses or a new review scheduler.",
+    "No new language curriculum or standalone simulations; no restoration of removed scope.",
+    "Human pilot, delayed unseen transfer, independent human review, physical devices, live publication and production data validation remain open."
+  ],
+  "fullPlanAudit": {
+    "date": "2027-01-01",
+    "document": "docs/refinement-plans/dsa-thinking-ui/full-plan-gap-audit.md",
+    "status": "all-eight-stages-partial-against-full-plan; implemented-baseline-retained",
+    "method": "Source/record audit; no new suite or live inspection",
+    "remainingWorkGroups": 18,
+    "releaseSensitiveFinding": "Signed-in hint use is not persisted by hint() before Save/Check and can be lost on refresh; owner-scoped exposure handling also needs focused verification."
+  },
+  "ownerPublicationApproval": {
+    "date": "2027-01-01",
+    "approved": true,
+    "scope": "Publish the current DSA Thinking version",
+    "deployment": "not executed or verified by this audit",
+    "note": "Does not establish full-plan completion, independent review, learner efficacy or blanket acceptance of undisclosed gaps."
+  }
+}

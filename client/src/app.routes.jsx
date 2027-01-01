@@ -45,11 +45,15 @@ const ThinkingPractice = lazy(
 const ThinkingPracticeSets = lazy(
   () => import("./pages/dsaThinking/ThinkingPracticeSets"),
 );
+const ThinkingStart = lazy(() => import('./pages/dsaThinking/ThinkingStart'));
+const ThinkingProgress = lazy(() => import('./pages/dsaThinking/ThinkingProgress'));
 const thinkingRoutes = [
   {
     element: <ThinkingLayout />,
     children: [
       { path: "/dsa/thinking", element: <ThinkingIndex /> },
+      { path: "/dsa/thinking/start", element: <ThinkingStart /> },
+      { path: "/dsa/thinking/progress", element: <ThinkingProgress /> },
       { path: "/dsa/thinking/:patternId", element: <ThinkingGuide /> },
       { path: "/dsa/practice/:taskId", element: <ThinkingPractice /> },
       { path: "/dsa/practice", element: <ThinkingPracticeSets /> },

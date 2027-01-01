@@ -6,7 +6,7 @@ const sheets = t.sheetSeedData();
 let listener;
 
 async function start() {
-  const app = await t.start();
+  const app = await t.start({ replSet: process.env.BROWSER_REPL_SET === '1' });
   const { DSASheet, Notes } = t.getModels();
   await DSASheet.insertMany(sheets);
   // Include every subject so section rendering and the subject switcher use real notes.

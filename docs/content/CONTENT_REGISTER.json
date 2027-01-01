@@ -5600,7 +5600,7 @@
           }
         }
       ],
-      "contentVersion": "30025d2b4cbf37f930efbb93927b4fac2ecc01142d7f995df03e1f08dce95023",
+      "contentVersion": "a8e22ed7995a3988dc436237317a5ef003b6db2d13325d52a273105254ac921f",
       "claims": [
         "DEPTH/DBMS31/dbms-indexing-file-organization/overview",
         "DEPTH/DBMS31/dbms-indexing-file-organization/questions",
