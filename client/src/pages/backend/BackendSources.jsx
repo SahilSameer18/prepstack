@@ -23,7 +23,7 @@ export default function BackendSources() {
       <p className="be-breadcrumb">{topic.title} / Technical sources</p>
       <h1>
         Know which promise
-        <br />
+        {" "}
         you are relying on.
       </h1>
       <p className="be-lead">
@@ -33,9 +33,12 @@ export default function BackendSources() {
       <div>
         {sources.map((source) => (
           <section id={source.id} key={source.id} className="be-source-row">
-            <p>{source.kind}</p>
-            <div>
+            <div className="be-source-identity">
               <h2>{source.title}</h2>
+              <p>{source.kind}</p>
+            </div>
+            <div className="be-source-purpose">
+              <h3>Why it matters</h3>
               <p>{source.scope}</p>
               <a href={source.url} target="_blank" rel="noreferrer">
                 Read the primary source <ArrowSquareOut aria-hidden="true" />

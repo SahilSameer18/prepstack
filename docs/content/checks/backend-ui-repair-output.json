@@ -1,0 +1,62 @@
+{
+  "scope": "Backend Engineering presentation only",
+  "status": "implemented locally",
+  "preservation": {
+    "protectedFiles": 827,
+    "changed": [],
+    "boundary": "All server files, authored Backend data/downloads and every client source outside pages/backend remain byte-identical. Navbar, homepage, DSA, Notes, SQL, LLD, Roadmaps and progress services are untouched."
+  },
+  "changes": [
+    "Lesson request lifelines, step timeline and lost-reply state derive from the existing requestEvent model",
+    "Compact overview places request controls before the prerequisite/audience information; all original words/links retained",
+    "Natural title wrapping and tighter curriculum/reader spacing",
+    "Recovery-practice event chain and full-width explanation layout",
+    "Source-focused rail and two-column source identity/purpose rows",
+    "Service-work incident timeline and replay diagram; case evidence uses flow and contract cards instead of stacked code-like prose"
+  ],
+  "verification": {
+    "unitTests": {
+      "files": 3,
+      "passed": 13
+    },
+    "lint": "passed before final overview block reorder; no new symbols added by reorder",
+    "build": "passed on final source, 12.04s; existing chunk-size advisory",
+    "prerender": {
+      "pages": 517,
+      "indexable": 248,
+      "seoWarnings": 0
+    },
+    "browser": {
+      "themeViewportChecks": 32,
+      "finalOverviewChecks": 4,
+      "pageErrors": 0,
+      "interactions": [
+        "lost reply",
+        "protected/unprotected replay counts",
+        "restart",
+        "practice draft/reasoning/clear",
+        "curriculum search/empty/reset",
+        "reduced-motion request state",
+        "source deep link"
+      ],
+      "artifacts": [
+        ".tmp/backend-ui-repair/results.json",
+        ".tmp/backend-ui-repair/final-check.json"
+      ]
+    },
+    "preservation": "827 hashes unchanged",
+    "serverTests": "not rerun: no server or executable/content/download change; owner requested relevant checks only"
+  },
+  "transientImportIssue": "BackendLayout briefly imported the new stylesheet before it existed. Created stylesheet, verified module returned HTTP 200, and final browser/build checks passed.",
+  "limits": [
+    "Representative Chrome viewport checks at 1440/390 in both themes, not every reader on physical devices",
+    "Original SVG/cabinet scene remains an illustration, not pixel-identical photoreal imagery",
+    "No new human learning or field-performance claim"
+  ],
+  "next": "9.5 Roadmaps, per owner steering; saved references are ready, implementation not started in this Backend-only task",
+  "dependenciesAdded": 0,
+  "paidCalls": 0,
+  "embeddings": 0,
+  "productionWrites": 0,
+  "commits": 0
+}

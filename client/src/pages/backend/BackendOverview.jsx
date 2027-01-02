@@ -29,13 +29,7 @@ export default function BackendOverview() {
             Follow a request. See what can fail. Learn to make decisions you can
             explain.
           </p>
-          <p className="be-caption">
-            <strong>Before you start:</strong> Assumes you have built a basic
-            HTTP API and read/written to a database before. New to that?{" "}
-            <Link className="be-source-ref" to="/roadmaps/backend">
-              Start with the Backend Roadmap first.
-            </Link>
-          </p>
+
           <div className="be-actions">
             <Link className="be-button" to={firstBackendTopicPath()}>
               Read the first lesson <ArrowRight />
@@ -44,13 +38,20 @@ export default function BackendOverview() {
               Explore the curriculum
             </Link>
           </div>
-          <ul className="be-audience" aria-label="Course approach">
+
+        </div>
+        <RequestTrace presentation="overview" />
+        <div className="be-overview-foundations">          <p className="be-caption">
+            <strong>Before you start:</strong> Assumes you have built a basic
+            HTTP API and read/written to a database before. New to that?{" "}
+            <Link className="be-source-ref" to="/roadmaps/backend">
+              Start with the Backend Roadmap first.
+            </Link>
+          </p>          <ul className="be-audience" aria-label="Course approach">
             <li>For 0–4 YOE</li>
             <li>Concepts before frameworks</li>
             <li>Free to read</li>
-          </ul>
-        </div>
-        <RequestTrace />
+          </ul></div>
       </section>
       <Reveal keepVisible as="section" className="be-learning-band">
         <h2>

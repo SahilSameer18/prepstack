@@ -16,6 +16,8 @@ Latest checks: five focused Playwright journeys passed, six homepage/model tests
 
 ## Current execution
 
+**Backend-only repair delivered locally; 9.5 Roadmaps next per owner:** sequence diagrams, practice/source/case layouts and overview density repaired with unchanged content/progress boundaries. [Evidence](docs/content/checks/backend-ui-repair-output.json). Roadmaps implementation has not started in this pass.
+
 **DSA-only repair delivered locally:** discovery, explorer, guide, mixed-practice and Sheets composition repaired; additional signed-in notes-view work left per owner instruction. Other modules stay outside this repair. [Evidence](docs/content/checks/dsa-ui-repair-output.json).
 
 **Fresh visual comparison correction:** 9.2–9.4 have implementation changes, but reference fidelity is still incomplete. Current local inspection confirms substantial gaps in LLD and Backend compositions and partial matches in Notes/DSA/SQL; 9.5 Roadmaps references remain unimplemented. Functional/overflow checks do not close visual acceptance. [Page-by-page findings](docs/content/checks/ui-reference-comparison.md).

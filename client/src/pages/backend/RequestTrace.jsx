@@ -8,8 +8,9 @@ import {
 } from "@phosphor-icons/react";
 import { requestEvent } from "../../data/backend/lesson";
 import ActorCabinet from './ActorCabinet';
+import RequestSequence from './RequestSequence';
 
-export default function RequestTrace() {
+export default function RequestTrace({ presentation = 'lesson' }) {
   const calm = useReducedMotion();
   const [step, setStep] = useState(0);
   const [protectedRetry, setProtectedRetry] = useState(true);
@@ -20,6 +21,7 @@ export default function RequestTrace() {
       aria-label="Interactive request and database model"
       data-orders={event.count}
       data-event={step}
+      data-presentation={presentation}
     >
       <div className="be-trace-heading">
         <strong>Follow the request</strong>
@@ -47,14 +49,14 @@ export default function RequestTrace() {
           </button>
         ))}
       </div>
-      <motion.div className="be-actors" aria-hidden="true" initial={calm ? false : { y: 16 }} animate={{ y: 0 }} transition={{ duration: .85, delay: .15, ease: [.23, 1, .32, 1] }}>
+      {presentation === 'lesson' ? <RequestSequence step={step} protectedRetry={protectedRetry} /> : <motion.div className="be-actors" aria-hidden="true" initial={calm ? false : { y: 16 }} animate={{ y: 0 }} transition={{ duration: .85, delay: .15, ease: [.23, 1, .32, 1] }}>
         <span><ActorCabinet /><span className="be-actor-role"><Desktop />Client</span></span>
         <ArrowRight key={`request-${step}`} />
         <span><ActorCabinet /><span className="be-actor-role"><GearSix />Service</span></span>
         <ArrowRight key={`write-${step}`} />
         <span><ActorCabinet /><span className="be-actor-role"><Database />Database</span></span>
-      </motion.div>
-      {step === 2 && <div className="be-lost-reply" aria-hidden="true">← Reply lost ×</div>}
+      </motion.div>}
+      {presentation === 'overview' && step === 2 && <div className="be-lost-reply" aria-hidden="true">← Reply lost ×</div>}
       <motion.div key={`${step}-${protectedRetry}`} className="be-trace-event" aria-live="polite" aria-atomic="true" initial={calm ? false : { y: 5 }} animate={{ y: 0 }} transition={{ duration: .24 }}>
         <p className="be-event-title">{event.title}</p>
         <p>{event.note}</p>

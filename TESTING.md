@@ -1,3 +1,21 @@
+## Backend-only UI repair — focused verification
+
+Backend-only repair is delivered locally: request lifelines/timeline and lost reply, compact overview/curriculum, recovery event flow, source-focused navigation and incident/contract layouts. All 827 protected server/data/download/other-client files remain byte-identical. Thirteen focused tests, lint, final production build/prerender/SEO and 32 theme/viewport checks plus four final overview checks passed. No commit, deployment, paid call or embeddings. The owner chose 9.5 Roadmaps next; its references are saved, and this task did not change Roadmaps.
+
+- 13 tests across Backend readers, cases and content passed. Full client lint passed; final overview reorder introduced no new imports/symbols. Final Vite runner build passed, followed by prerender/SEO: 517 pages / 248 indexable / zero SEO warnings. Existing chunk-size advisory remains.
+- 32 representative layout checks (eight views × light/dark × 1440/390), zero page errors/document overflow. Request mode/reset/uncertainty, practice draft/compare/clear, curriculum empty/search/reset and reduced-motion state passed. Four final overview checks verify desktop controls are visible; source hash navigation passed.
+- Reviewed screenshots of the overview, lost-reply sequence, recovery practice, sources, service-work directory and worker-replay case, including dark/phone examples. Evidence uses the canonical 10-unit fixture; no invented +500 values or timestamps. No physical-device, all-reader or pixel-identical photoreal claim.
+- Hash check: 827 protected files unchanged, covering server, authored data/downloads and other client modules. No server/Node fixture/PostgreSQL suite rerun because executables and contracts are unchanged. Temporary missing stylesheet during editing was corrected; module HTTP 200 and final browser/build checks passed.
+
+[Machine-readable evidence](docs/content/checks/backend-ui-repair-output.json). Local scripts/screenshots: .tmp/backend-ui-repair. Next: 9.5 Roadmaps, per owner. No implementation of Roadmaps in this pass.
+
+Owner commands, not executed:
+
+```powershell
+git add client/src/pages/backend BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/content/checks/backend-ui-repair-output.json
+git commit -m "Align Backend lessons, practice and service cases with UI references"
+```
+
 ## DSA-only UI repair — focused verification
 
 DSA-only visual repair is implemented locally: compact discovery/explorer/practice layouts, larger approach diagrams, worked-example-first guides, grouped sheet comparisons and compact labelled problem rows. All 481 protected server/data/progress files are byte-identical; shared navbar/homepage and other modules are unchanged. 42 focused tests, lint, final production build/prerender/SEO and representative light/dark desktop/phone checks passed. Additional signed-in inline-notes reference work was left at the owner’s instruction; existing save/retry behavior remains. No commit, deployment or embeddings.

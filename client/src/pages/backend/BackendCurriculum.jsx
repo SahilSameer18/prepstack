@@ -30,7 +30,7 @@ export default function BackendCurriculum() {
         <p className="be-breadcrumb">Backend Engineering / Curriculum</p>
         <h1>
           One path.
-          <br />
+          {" "}
           The full service in view.
         </h1>
         <p className="be-lead">
@@ -50,7 +50,7 @@ export default function BackendCurriculum() {
           </Link>
           <p className="be-caption">
             8 groups · 34 topic families.
-            <br />
+            {" "}
             {availableBackendTopics.length} lesson families are available with practice and sources.
           </p>
           <Link className="be-back" to="/backend/practice">Try connected service work <ArrowRight /></Link>

@@ -1,3 +1,7 @@
+## Backend-only UI repair — local delivery
+
+Backend-only repair is delivered locally: request lifelines/timeline and lost reply, compact overview/curriculum, recovery event flow, source-focused navigation and incident/contract layouts. All 827 protected server/data/download/other-client files remain byte-identical. Thirteen focused tests, lint, final production build/prerender/SEO and 32 theme/viewport checks plus four final overview checks passed. No commit, deployment, paid call or embeddings. The owner chose 9.5 Roadmaps next; its references are saved, and this task did not change Roadmaps. [Evidence](content/checks/backend-ui-repair-output.json).
+
 ## DSA-only UI repair — local delivery
 
 DSA-only visual repair is implemented locally: compact discovery/explorer/practice layouts, larger approach diagrams, worked-example-first guides, grouped sheet comparisons and compact labelled problem rows. All 481 protected server/data/progress files are byte-identical; shared navbar/homepage and other modules are unchanged. 42 focused tests, lint, final production build/prerender/SEO and representative light/dark desktop/phone checks passed. Additional signed-in inline-notes reference work was left at the owner’s instruction; existing save/retry behavior remains. No commit, deployment or embeddings. [Evidence](content/checks/dsa-ui-repair-output.json).
