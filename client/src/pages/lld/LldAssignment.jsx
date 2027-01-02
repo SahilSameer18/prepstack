@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { assignmentBySlug } from '../../data/lld/assignments';
 import NotFound from '../NotFound';
@@ -58,6 +59,7 @@ function ReferenceConfirmation({ onCancel, onReveal }) {
 }
 
 function AssignmentReader({ item }) {
+  const calm = useReducedMotion();
   const [params, setParams] = useSearchParams();
   const { form, view } = assignmentQuery(params);
   const variant = item.forms[form];
@@ -123,6 +125,7 @@ function AssignmentReader({ item }) {
           <Link key={id} to={assignmentPath(item.slug, id)} preventScrollReset
             aria-current={id === form ? 'page' : undefined}>
             {item.forms[id].label}
+            {id === form && <motion.i className="lld-nav-marker" aria-hidden="true" layoutId="lld-assignment-form" transition={{ duration: calm ? 0 : .24 }} />}
           </Link>
         ))}
       </nav>

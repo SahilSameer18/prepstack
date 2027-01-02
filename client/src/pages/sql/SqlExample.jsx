@@ -23,7 +23,7 @@ export function SqlCode({ sql, label = "PostgreSQL", copyLabel = "Copy SQL" }) {
         </button>
       </figcaption>
       <pre tabIndex={0} aria-label={`${label} source`}>
-        <code>{sql}</code>
+        <code>{sql.split(/(\b(?:SELECT|FROM|WHERE|AND|OR|LEFT JOIN|INNER JOIN|RIGHT JOIN|FULL JOIN|ON|AS|GROUP BY|ORDER BY|HAVING|LIMIT|DESC|ASC|COUNT|SUM|AVG|INSERT INTO|UPDATE|DELETE|RETURNING|WITH|BEGIN|COMMIT|ROLLBACK)\b)/gi).map((token, index) => index % 2 ? <span className="sql-keyword" key={index}>{token}</span> : token)}</code>
       </pre>
       {message && (
         <p className="sql-copy-status" role="status">
@@ -33,7 +33,7 @@ export function SqlCode({ sql, label = "PostgreSQL", copyLabel = "Copy SQL" }) {
     </figure>
   );
 }
-export function SqlTable({ title, columns = [], rows = [], note }) {
+export function SqlTable({ title, columns = [], rows = [], note, highlightZero = false }) {
   return (
     <figure className="sql-table-panel">
       {title && (
@@ -64,7 +64,7 @@ export function SqlTable({ title, columns = [], rows = [], note }) {
             {rows.map((row, i) => (
               <tr key={i}>
                 {row.map((cell, j) => (
-                  <td key={j}>
+                  <td key={j} className={highlightZero && cell === '0' ? 'sql-cell-zero' : undefined}>
                     {cell === null ? (
                       <span className="sql-null">NULL</span>
                     ) : cell === "" ? (
@@ -132,7 +132,7 @@ export default function SqlExample({
           ))}
         </div>
       )}
-      <div className={compact ? "" : "sql-grid-two sql-query-result"}>
+      <div className="sql-grid-two sql-query-result">
         <div className="sql-query-source">
           {steps.map((step, i) => (
             <SqlCode
@@ -147,7 +147,7 @@ export default function SqlExample({
         <div>
           {result?.columns && (
             <SqlTable
-              title={compact ? undefined : "Expected output"}
+              title="Expected output"
               columns={result.columns}
               rows={result.expected || []}
             />

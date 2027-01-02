@@ -1,3 +1,11 @@
+## SQL, LLD and Backend refinement delivered locally — 2 January 2027
+
+SQL, LLD and Backend now have their module-specific reference-inspired layouts, original SVG scenes, working trace/disclosure/navigation motion, separate topic links and expand controls, and responsive readers. Fixed the reported Backend stacked headings with full-width compact sections. All 539 protected content/download/server files are byte-identical; content depth, progress, planner/Today, shared navbar and homepage hero are preserved. No new dependency, embedding, production write, commit or deployment.
+
+32 focused client tests, nine final functional browser journeys, final lint, production build, prerender and SEO passed (517 pages, 248 indexable, zero SEO warnings). Both-theme audits recorded 2,512 viewport/state checks across 314 views at 320/390/768/1440 px with zero detected page errors or clipping. SQL completed all 736 assertions but its command exited 1 during trace-artifact teardown; subsequent runs used isolated output folders and the final nine-flow run passed. Focused scene checks cover actual trace states, reduced motion and full-page lower sections. Existing bundle-size warnings remain.
+
+Follow the [execution plan](refinement-plans/PREPSTACK_PHASE_9_4_EXECUTION_MASTER_PLAN_V1.md), [current execution](../BUILD_CHECKLIST.md#current-execution) and [recorded evidence](content/checks/phase94-refinement-output.json). Temporary approval-review failure is resolved; inspection completed on an accepted retry. Do not restart implementation or repeat exhaustive tests without a new finding. Owner visual acceptance/deployment, physical devices and field performance are separate; no pixel-identical photoreal-art claim. Dedicated preview used 5175; user 5173 was untouched. 9.5 has not started.
+
 ## DSA Thinking and Sheets refinement — implemented locally
 
 The owner authorized end-to-end 9.3 implementation, then approved separate topic links and expand buttons. The sidebar now expands on one click without navigation, keeps deliberate choices during navigation, reveals the current topic by default, marks the current guide/variation, supports keyboard/Escape focus, and has a mobile Topics panel. The extra Browse topics layer is removed.

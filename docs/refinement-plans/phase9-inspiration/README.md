@@ -1,3 +1,19 @@
+## Active 9.4 delivery — implemented locally
+
+The [execution master plan](../PREPSTACK_PHASE_9_4_EXECUTION_MASTER_PLAN_V1.md) and all 25 saved references guided SQL, LLD and Backend compositions, original SVG scenes, scoped motion and approved sidebar controls. Saved images remain unchanged. [Verification and limitations](../../content/checks/phase94-refinement-output.json). Owner visual acceptance/deployment remain separate; no pixel-identical photoreal-art claim. Earlier reference-only entries record earlier saves.
+
+## Saved Backend Engineering references
+
+All seven supplied images are saved unchanged in [backend-v5](backend-v5/README.md), covering overview, curriculum, lesson/prediction, recovery practice, sources and connected service work. [Source paths and verified hashes](backend-v5/references.json). Together with the eight SQL and ten LLD images, all **25 supplied Phase 9.4 references** are now retained. No application code changed.
+
+## Saved LLD & Machine Coding references
+
+All ten supplied images are saved unchanged in [lld-v5](lld-v5/README.md), including overview alternatives, foundation directory/reader, case catalogue/model and assignment/task/reference/self-review states. [Source paths and verified hashes](lld-v5/references.json). Reference-only update; no application code or final design selection.
+
+## Saved SQL references
+
+All eight supplied SQL images are saved unchanged in [sql-v5](sql-v5/README.md), covering overview, lesson directory, joins reader, practice directory and question/hints/solution states. [Source paths and verified hashes](sql-v5/references.json). Reference-only update; no application code changed.
+
 ## DSA Thinking and Sheets refinement — implemented locally
 
 The owner authorized end-to-end 9.3 implementation, then approved separate topic links and expand buttons. The sidebar now expands on one click without navigation, keeps deliberate choices during navigation, reveals the current topic by default, marks the current guide/variation, supports keyboard/Escape focus, and has a mobile Topics panel. The extra Browse topics layer is removed.

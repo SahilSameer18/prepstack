@@ -1,13 +1,17 @@
+import { useState } from 'react';
 import { Link, NavLink, Outlet, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, CaretDown } from '@phosphor-icons/react';
 import { availableBackendTopics, backendTopics, backendTopicPath } from '../../data/backend/catalog';
 import { backendLessons } from '../../data/backend/content';
-import { sources as idempotencySources } from '../../data/backend/lesson';
+import { lessonSections, sources as idempotencySources } from '../../data/backend/lesson';
+import { useActiveHeading } from '../../hooks/useActiveHeading';
 
 export default function BackendReaderLayout() {
+  const [expanded, setExpanded] = useState({});
   const { slug } = useParams();
   const topic = backendTopics.find(item => item.slug === slug);
   const content = slug === 'idempotency' ? { sources: idempotencySources } : backendLessons[slug];
+  const currentSection = useActiveHeading(slug === 'idempotency' ? lessonSections.map(([id]) => id) : (content?.sections || []).map(section => section.id));
   if (topic?.status !== 'available' || !content) return <section className="be-page-heading">
     <p className="be-breadcrumb">Backend Engineering</p><h1>This lesson isn’t available.</h1>
     <p className="be-lead">This address does not match an available lesson. Choose a topic from the curriculum.</p>
@@ -20,7 +24,11 @@ export default function BackendReaderLayout() {
   const peers = backendTopics.filter(item => item.groupId === topic.groupId);
   return <div className="be-reader-layout">
     <aside className="be-reader-side"><Link to="/backend/curriculum">All learning groups <ArrowRight /></Link><p>{topic.groupTitle}</p>
-      {peers.map(item => item.slug === slug ? <strong key={item.id}>{item.title}</strong> : item.status === 'available' ? <Link key={item.id} to={backendTopicPath(item.slug)}>{item.title}</Link> : <span key={item.id}>{item.title} · outline</span>)}
+      {peers.map(item => {
+        const sections = item.slug === 'idempotency' ? lessonSections : backendLessons[item.slug]?.sections.map(section => [section.id, section.title]) || [];
+        const open = expanded[item.slug] ?? item.slug === slug;
+        return <div className="be-side-topic" key={item.id}><div><Link to={backendTopicPath(item.slug)} aria-current={item.slug === slug ? 'page' : undefined}>{item.title}</Link>{sections.length > 0 && <button type="button" aria-label={`${open ? 'Collapse' : 'Expand'} ${item.title} sections`} aria-expanded={open} aria-controls={`be-outline-${item.slug}`} onClick={() => setExpanded(current => ({ ...current, [item.slug]: !(current[item.slug] ?? item.slug === slug) }))}><CaretDown aria-hidden="true" /></button>}</div>{open && <nav id={`be-outline-${item.slug}`} aria-label={`${item.title} sections`}>{sections.map(([id, label]) => <Link key={id} aria-current={item.slug === slug && id === currentSection ? 'location' : undefined} to={`${backendTopicPath(item.slug)}#${id}`}>{label}</Link>)}</nav>}</div>;
+      })}
       {content.prerequisites?.length > 0 && <><p>Helpful foundations</p>{content.prerequisites.map(item => <Link key={item.to} to={item.to}>{item.label} <ArrowRight /></Link>)}</>}
       {slug === 'idempotency' && <><p>Helpful foundations</p><Link to="/backend/lessons/transactions">Transactions and external calls <ArrowRight /></Link><Link to="/sql/learn/safe-data-changes">Constraints and safe writes <ArrowRight /></Link></>}
     </aside>

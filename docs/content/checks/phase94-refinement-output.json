@@ -1,0 +1,143 @@
+{
+  "phase": "9.4",
+  "checkpointDate": "2027-01-02",
+  "status": "implemented-locally-owner-visual-acceptance-pending",
+  "ownerAuthorizedImplementation": true,
+  "specification": "docs/refinement-plans/PREPSTACK_PHASE_9_4_EXECUTION_MASTER_PLAN_V1.md",
+  "specificationSha256": "d372256beb84bf09ee7b5f13b6d973123689230245bf8b3961794b058c7dbdc7",
+  "savedReferenceImages": 25,
+  "implementedPresentation": [
+    "SQL overview with canonical input/query/output data, drawn connectors and zero-count emphasis",
+    "SQL curriculum columns, reader, practice panels, code contrast and highlighting",
+    "LLD studio overview, chapter catalogue, guide/case/assignment presentation and existing parking trace transitions",
+    "Requirements guide visual restatement of its existing parking story",
+    "Backend observatory, curriculum disclosures, readers, sources and service-work catalogue",
+    "Separate topic links and expand controls; title-first mobile readers and visible prerequisite links",
+    "Scoped entry, scroll, disclosure and trace motion using existing Framer Motion; reduced-motion fallbacks",
+    "Original inline SVG cabinet and car artwork; no image dependency or WebGL",
+    "Stable module layout lifetime preserves manual sidebar choices and allows shared navigation/stage/form indicators to glide",
+    "Learning scroll reveals retain readable content before intersection and settle on small screens/reduced motion",
+    "Corrected Backend lower-section typography and spacing; checked below the fold"
+  ],
+  "preservation": {
+    "baseline": ".tmp/phase94/preservation.json",
+    "protectedFiles": 539,
+    "changedProtectedFiles": [],
+    "authoredDataAndDownloadsUnchanged": true,
+    "serverRuntimeUnchanged": true,
+    "progressAndPlannerRuntimeUnchanged": true,
+    "navbarAndHomepageHeroSourceUnchanged": true,
+    "dependenciesAdded": 0,
+    "knowledgeOrEmbeddingOperations": 0,
+    "productionWrites": 0,
+    "commitsOrPushes": 0
+  },
+  "verification": {
+    "focusedClientTests": {
+      "passed": 32,
+      "files": 7,
+      "scope": "SQL content; LLD catalogue, draft storage and assistance context; Backend content, readers and cases"
+    },
+    "lint": "passed on final source",
+    "build": "production bundle passed on final source; prerender/SEO passed",
+    "prerenderedPages": 517,
+    "indexablePages": 248,
+    "seoWarnings": 0,
+    "buildWarnings": "Existing chunks larger than 500 kB remain",
+    "configLoader": "Default Vite config bundling failed on an ancestor-directory sandbox read. Supported --configLoader runner built successfully within the existing sandbox.",
+    "sqlInitialFunctionalChecks": "11 distinct checks passed across the initial run and two targeted corrections; precedes later presentation/motion changes",
+    "sqlEarlierResponsiveSweep": {
+      "passedConfigurations": 176,
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "widths": [
+        390,
+        1440
+      ],
+      "coverage": "All 42 routes plus representative hint and revealed-solution states; all authored lesson paragraphs retained",
+      "artifacts": ".tmp/phase94/sql-visual"
+    },
+    "expandedLayoutAudit": {
+      "widths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "motionPreference": "reduce",
+      "screenshots": ".tmp/phase94/responsive",
+      "lld": {
+        "views": 109,
+        "checks": 872,
+        "pageErrors": 0,
+        "clippingFindings": 0,
+        "status": "passed at audited revision; later changed templates covered by focused final browser checks"
+      },
+      "backend": {
+        "views": 113,
+        "checks": 904,
+        "pageErrors": 0,
+        "clippingFindings": 0,
+        "status": "passed at audited revision; later changed templates covered by focused final browser checks"
+      },
+      "sql": {
+        "plannedViews": 92,
+        "completedViews": 92,
+        "checks": 736,
+        "pageErrors": 0,
+        "clippingFindings": 0,
+        "reportComplete": true,
+        "status": "All recorded layout assertions completed; Playwright subsequently exited 1 during trace teardown because concurrent runs used the same artifact directory",
+        "resolution": "Following runs use distinct --output directories. Final isolated functional/navigation run passed 9 tests; no further duplicate exhaustive sweep was run."
+      },
+      "limits": "Layout assertions establish rendering/reflow at captured revisions. Focused final scene checks cover corrected Backend lower sections, mobile reveals and trace states. Original SVG artwork is not claimed pixel-identical to photoreal references."
+    },
+    "sqlMotionCapture": ".tmp/phase94/captures",
+    "newLldBackendMotionInspection": "completed successfully after the earlier temporary approval-review failure; actual videos and full-page captures recorded",
+    "serverJavaPostgresReruns": "not run; protected executable content and server runtime are unchanged",
+    "finalFunctionalBrowserChecks": {
+      "passed": 9,
+      "artifactDirectory": ".tmp/phase94/final-validation",
+      "scope": "SQL, LLD and Backend sidebar choices; source and keyboard navigation; LLD drafts, forms, reveal, Back/reset; Backend curriculum, traces and ephemeral practice"
+    },
+    "sceneBrowserChecks": {
+      "distinctPassed": 5,
+      "additionalTargetedRerunsPassed": 3,
+      "scope": "Backend full-page lower sections in both themes; all 7 parking steps; both 5-step retry modes and reduced motion; SQL opening/scroll; LLD/Backend topic-choice persistence",
+      "artifacts": [
+        ".tmp/phase94/browser-results",
+        ".tmp/phase94/final-scene-results",
+        ".tmp/phase94/parking-final",
+        ".tmp/phase94/final-validation"
+      ]
+    },
+    "finalProductionPipeline": "Fresh Vite runner build passed (10.25s), then prerender passed (517 pages, 248 URLs) and SEO passed with zero warnings. A redundant prerender invocation on already-prerendered output first rejected its missing template marker; rebuilding restored the expected clean input. No application source change was needed."
+  },
+  "latestOwnerScreenshotCorrection": {
+    "issue": "Backend lower-section headings were oversized inside an unchanged 240px column, creating stacked words and excessive empty space",
+    "change": "Use a single full-width column, moderate heading size, natural wrapping and compact section spacing; preserve all words and the navbar",
+    "browserRecheck": "passed in light/dark at 1440 and 390, including full-page lower sections",
+    "scopedLint": "passed"
+  },
+  "remaining": [
+    "Owner final visual acceptance of the implemented reference-inspired interface; do not claim pixel-identical photoreal artwork",
+    "Physical-device, human-comprehension and field-performance evidence are not newly claimed",
+    "Owner deployment and optional live verification are separate; no ingestion required for unchanged canonical content"
+  ],
+  "toolBlocker": {
+    "action": "New local LLD/Backend visual and motion inspection",
+    "earlierFailure": "Automatic approval review temporarily failed with workspace out of credits",
+    "resolved": true,
+    "resolution": "Later owner-requested retry was accepted and inspection completed",
+    "bypassed": false
+  },
+  "releaseRecommended": false,
+  "completedAt": "2027-01-02T07:20:03.562Z",
+  "releaseStatus": "Local implementation delivered for owner visual acceptance; no deployment performed"
+}

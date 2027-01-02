@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { caseBySlug, CASE_STAGES } from '../../data/lld/cases';
@@ -8,6 +9,7 @@ import LldDraft from './LldDraft';
 import LldDownload from './LldDownload';
 
 function CaseReader({ item }) {
+  const calm = useReducedMotion();
   const [params] = useSearchParams();
   const requested = params.get('stage');
   const stageId = CASE_STAGES.some(([id]) => id === requested) ? requested : 'understand';
@@ -57,6 +59,7 @@ function CaseReader({ item }) {
           >
             <span aria-hidden="true">{String(position + 1).padStart(2, '0')}</span>
             {label}
+            {stageId === id && <motion.i className="lld-nav-marker" aria-hidden="true" layoutId="lld-case-stage" transition={{ duration: calm ? 0 : .24 }} />}
           </Link>
         ))}
       </nav>

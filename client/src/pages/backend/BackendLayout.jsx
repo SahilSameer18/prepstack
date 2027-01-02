@@ -1,10 +1,14 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { motion, useReducedMotion } from 'framer-motion';
 import { firstBackendTopicPath } from "../../data/backend/catalog";
 import "./backend.css";
+import "./backend-refinement.css";
 
 export default function BackendLayout() {
+  const calm = useReducedMotion();
   const { pathname } = useLocation();
   const topicPath = pathname.match(/^\/backend\/lessons\/[^/]+/)?.[0] || firstBackendTopicPath();
+  const label = text => ({ isActive }) => <>{text}{isActive && <motion.i className="be-nav-marker" aria-hidden="true" layoutId="backend-module-nav" transition={{ duration: calm ? 0 : .24 }} />}</>;
   return (
     <div className="backend-module">
       <header className="be-module-nav">
@@ -13,15 +17,16 @@ export default function BackendLayout() {
         </NavLink>
         <nav aria-label="Backend Engineering sections">
           <NavLink to="/backend" end>
-            Overview
+            {label('Overview')}
           </NavLink>
-          <NavLink to="/backend/curriculum">Curriculum</NavLink>
+          <NavLink to="/backend/curriculum">{label('Curriculum')}</NavLink>
           <NavLink
             to={topicPath}
             className={pathname.startsWith("/backend/lessons/") ? "active" : ""}
           >
-            Lesson
+            {label('Lesson')}
           </NavLink>
+          <NavLink to="/backend/practice">{label('Service work')}</NavLink>
         </nav>
         <span className="be-language">Language independent</span>
       </header>

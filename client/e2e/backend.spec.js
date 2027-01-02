@@ -20,7 +20,7 @@ test('all five public views retain brand tokens and fit desktop, tablet and phon
       await page.setViewportSize({ width, height: 940 });
       await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-      await expect(page.getByRole('navigation', { name: 'Backend Engineering sections' }).getByRole('link')).toHaveCount(3);
+      await expect(page.getByRole('navigation', { name: 'Backend Engineering sections' }).getByRole('link')).toHaveCount(4);
       if ((width === 1440 && theme === 'light') || (width === 390 && theme === 'dark')) {
         await page.evaluate(() => document.fonts.ready);
         if (path === '/backend') await expect(page.locator('.be-hero')).toHaveCSS('opacity', '1');

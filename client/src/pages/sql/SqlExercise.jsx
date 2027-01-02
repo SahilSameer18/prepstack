@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, DownloadSimple } from "@phosphor-icons/react";
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import PlanDialog from "../../components/ui/PlanDialog";
 import {
   exercises,
@@ -55,6 +56,7 @@ export default function SqlExercise() {
 }
 
 function ExerciseReader({ exercise }) {
+  const calm = useReducedMotion();
   const [params, setParams] = useSearchParams();
   const requestedView = params.get("view");
   const view = ["hints", "solution"].includes(requestedView)
@@ -124,7 +126,7 @@ function ExerciseReader({ exercise }) {
   }
 
   return (
-    <article className="sql-exercise">
+    <article className="sql-exercise" data-view={visibleView}>
       <header className="sql-exercise-heading">
         <p className="sql-small">
           <Link to="/sql/practice">Practice</Link>
@@ -132,7 +134,7 @@ function ExerciseReader({ exercise }) {
           {String(exercise.order).padStart(2, "0")}
         </p>
         <h1 ref={titleRef} tabIndex={-1}>{exercise.title}</h1>
-        <p className="sql-lead">{exercise.summary}</p>
+        {visibleView !== 'question' && <p className="sql-lead">{exercise.summary}</p>}
         <div className="sql-exercise-meta">
           <span className="sql-tag">{exercise.level}</span>
           <span>PostgreSQL</span>
@@ -241,11 +243,11 @@ function ExerciseReader({ exercise }) {
                         </span>
                       </button>
                     </h3>
-                    {openHints.includes(index) && (
-                      <div id={`sql-hint-${index}`}>
+                    <AnimatePresence initial={false}>{openHints.includes(index) && (
+                      <motion.div id={`sql-hint-${index}`} initial={calm ? false : { height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: calm ? 0 : .22 }} style={{ overflow: 'hidden' }}>
                         <p>{hint.body}</p>
-                      </div>
-                    )}
+                      </motion.div>
+                    )}</AnimatePresence>
                     {index >= unlockedHints && (
                       <p className="sql-hint-locked">
                         Open hint {index} first.

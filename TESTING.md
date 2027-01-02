@@ -1,3 +1,35 @@
+## SQL, LLD and Backend refinement — local verification, 2 January 2027
+
+Implementation delivered locally. All 539 protected content/download/server files remain byte-identical; depth, progress, planner/Today, shared navbar and homepage hero are preserved. [Machine-readable evidence](docs/content/checks/phase94-refinement-output.json).
+
+- 32 focused client tests across seven files passed: SQL content, LLD catalogue/drafts/assistance context and Backend content/readers/cases. Final lint passed. Production bundle, prerender and SEO passed: 517 pages / 248 indexable / zero SEO warnings. Existing large-chunk warnings remain. Supported Vite runner config loading avoids the default bundler's sandbox ancestor-directory read failure.
+- Nine final functional browser journeys passed after the last layout lifecycle changes: sidebar choices persist across navigation; separate link/disclosure controls; keyboard, sources, LLD drafts/forms/help/history/reset, Backend curriculum/traces/unsaved practice. Artifacts: .tmp/phase94/final-validation.
+- Both-theme responsive reports cover SQL 92 views / 736 checks, LLD 109 / 872 and Backend 113 / 904 at 320/390/768/1440 px: 2,512 checks, zero detected page errors/clipping. SQL completed all assertions and wrote complete:true, but its command exited 1 during trace teardown because concurrent runs shared an artifact folder. Subsequent runs use isolated output directories; the final nine-flow command passed. This is not described as an exit-zero exhaustive SQL command. Reports: .tmp/phase94/responsive. Later changed templates received focused final coverage rather than another full sweep.
+- Five distinct scene checks passed across focused runs, plus targeted reruns: SQL entry/scroll, all seven parking states, both five-step request modes, reduced motion, Backend full-page lower sections in light/dark desktop/phone, and sidebar persistence. Recordings/captures: .tmp/phase94/browser-results, final-scene-results, parking-final, final-validation and captures. Phone reveal geometry was corrected and rechecked.
+- Exhaustive audit is opt-in via PREPSTACK_VISUAL_AUDIT=1 and optional PREPSTACK_VISUAL_MODULE; it does not add a routine broad test burden. No full server/Java/PostgreSQL rerun: protected executable sources/downloads are unchanged, following the owner's test-scope instruction. The old planner failure remains separately tracked.
+
+A redundant prerender on already-generated HTML rejected its missing template marker; the fresh build → prerender → SEO pipeline then passed. No source correction was needed.
+
+The temporary browser approval-review failure resolved on an accepted retry; inspection completed. Owner visual acceptance, physical devices, human comprehension, field performance and deployment are not claimed. Original SVG scenes follow reference compositions without claiming identical photoreal rendering. No dependency, paid model call, embedding, production write, commit or push.
+
+Owner-only commands, not executed; excludes unrelated local settings:
+
+```powershell
+git add client/src/pages/sql client/src/pages/lld client/src/pages/backend client/src/layout/MainLayout.jsx client/src/components/ui/Reveal.jsx client/e2e/sql-learning.spec.js client/e2e/backend.spec.js client/e2e/learning-scenes.spec.js client/e2e/module-responsive.spec.js BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md docs/plans/MY_PLAN_PLAN.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/content/checks/phase94-refinement-output.json docs/refinement-plans/PREPSTACK_PHASE_9_4_EXECUTION_MASTER_PLAN_V1.md docs/refinement-plans/phase9-inspiration
+git commit -m "Refine SQL, LLD and Backend learning interfaces and motion"
+```
+
+## Planner legacy remainder follow-up — documentation only
+
+Owner requests retaining the isolated legacy partial-remainder read-back failure for correction before/during Phase 10D. Added its reproduction, preservation rules and focused acceptance to the [existing My Plan upgrade plan](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#legacy-split-remainder-follow-up), Current execution and the existing 9.3 evidence record. Historical results are unchanged: initial server run 1,303/1,306; two Knowledge fixes passed separately; one planner failure remains open. No runtime edit or test rerun. JSON parsing and diff-whitespace checks only.
+
+Owner-only commands, not executed:
+
+```powershell
+git add BUILD_CHECKLIST.md TESTING.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/content/checks/phase93-refinement-output.json
+git commit -m "Track legacy planner remainder recovery for My Plan refinement"
+```
+
 ## DSA learning, sidebar and Sheets refinement — local verification
 
 Implemented against V5 sections 9–15 and all ten saved references. Latest sidebar instruction is explicit: topic links navigate; separate disclosure buttons expand with one click. No extra Browse topics wrapper, native keyboard activation, Escape focus return, remembered public navigation choices and mobile Topics panel. Navbar/hero/Notes/Today/planner runtime and all authored DSA content/version identities remain unchanged.

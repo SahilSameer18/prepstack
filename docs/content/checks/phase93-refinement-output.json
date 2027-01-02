@@ -78,5 +78,18 @@
       "https://react.dev/learn/preserving-and-resetting-state",
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html"
     ]
-  }
+  },
+  "openFollowups": [
+    {
+      "id": "planner-legacy-split-readback",
+      "status": "Open; not fixed",
+      "target": "Before or during Phase 10D clarity/recovery; earlier if current learner progress is at risk",
+      "test": "server/test/plan-api.test.js:528",
+      "case": "restores a missing split remainder after a second rebuild and credits it only when finished",
+      "scope": "Legacy partial-remainder read-back after item-level unscheduledMinutes removal; retain coverage and completion history",
+      "plan": "direction/whole/MODULE_IMPLEMENTATION_PLANS.md#legacy-split-remainder-follow-up",
+      "newRuntimeChange": false,
+      "newTestRun": false
+    }
+  ]
 }

@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
+import { ArrowRight, CaretDown, MagnifyingGlass } from "@phosphor-icons/react";
 import catalog from "../../data/backend/catalog.json" with { type: "json" };
 import { availableBackendTopics, firstBackendTopicPath, backendTopicPath } from "../../data/backend/catalog";
 
 export default function BackendCurriculum() {
   const [query, setQuery] = useState("");
+  const [expanded, setExpanded] = useState({});
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
@@ -88,7 +89,8 @@ export default function BackendCurriculum() {
               id={group.slug}
               key={group.id}
             >
-              <h2>{group.title}</h2>
+              <div className="be-group-heading"><h2><a href={`#${group.slug}`}>{group.title}</a></h2><button type="button" aria-label={`${expanded[group.id] ?? (catalog[0].id === group.id || hash === `#${group.slug}`) ? 'Collapse' : 'Expand'} ${group.title}`} aria-expanded={Boolean(query.trim()) || (expanded[group.id] ?? (catalog[0].id === group.id || hash === `#${group.slug}`))} aria-controls={`be-group-${group.id}`} disabled={Boolean(query.trim())} onClick={() => setExpanded(current => ({ ...current, [group.id]: !(current[group.id] ?? (catalog[0].id === group.id || hash === `#${group.slug}`)) }))}><span>{group.topics.length} topics</span><CaretDown aria-hidden="true" /></button></div>
+              <div id={`be-group-${group.id}`} className="be-group-topics" hidden={!(Boolean(query.trim()) || (expanded[group.id] ?? (catalog[0].id === group.id || hash === `#${group.slug}`)))}>
               {group.topics.map((topic) =>
                 topic.status === "available" ? (
                   <Link
@@ -114,6 +116,7 @@ export default function BackendCurriculum() {
                   </details>
                 ),
               )}
+              </div>
             </section>
           ))}
         </div>

@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Cube, TreeStructure } from '@phosphor-icons/react';
 import Reveal from '../../components/ui/Reveal';
@@ -8,14 +9,19 @@ const AskPrepStack = lazy(() => import('../../components/notes/AskPrepStack'));
 
 export default function LldOverview() {
   const [askOpened, setAskOpened] = useState(false);
+  const hero = useRef(null);
+  const calm = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
+  const depth = useTransform(scrollYProgress, [0, 1], [0, 24]);
   return (
     <>
-      <Reveal onLoad className="lld-hero">
+      <header className="lld-hero" ref={hero}>
+        <motion.div className="lld-studio-light" aria-hidden="true" style={{ y: calm ? 0 : depth }} />
         <p className="lld-eyebrow">Low-level design · Java · 0–4 years of experience</p>
-        <h1>
+        <motion.h1 initial={calm ? false : { y: 18 }} animate={{ y: 0 }} transition={{ duration: calm ? 0 : .95, ease: [.23, 1, .32, 1] }}>
           Learn to <em>design</em>
           <br className="lld-desktop-break" /> software.
-        </h1>
+        </motion.h1>
         <p className="lld-deck">
           Turn a real problem into clear rules, a small model and code you can explain.
         </p>
@@ -27,7 +33,7 @@ export default function LldOverview() {
             Browse curriculum
           </Link>
         </div>
-      </Reveal>
+      </header>
       <div className="lld-overview-example">
         <ParkingTrace />
         <div className="lld-example-note">
@@ -46,7 +52,7 @@ export default function LldOverview() {
           </Link>
         </div>
       </div>
-      <section className="lld-three-paths" aria-label="Ways to learn">
+      <Reveal keepVisible as="section" className="lld-three-paths" aria-label="Ways to learn">
         {[
           [
             '01',
@@ -83,8 +89,8 @@ export default function LldOverview() {
             </div>
           </div>
         ))}
-      </section>
-      <section className="lld-first-steps">
+      </Reveal>
+      <Reveal keepVisible as="section" x={-24} className="lld-first-steps">
         <div className="lld-section-title">
           <h2>Your first steps</h2>
           <Link to="/notes/oops/oops-basics">
@@ -122,7 +128,7 @@ export default function LldOverview() {
             </Link>
           ))}
         </div>
-      </section>
+      </Reveal>
       <details className="lld-depth" onToggle={(event) => {
         if (event.currentTarget.open) setAskOpened(true);
       }}>

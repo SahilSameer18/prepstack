@@ -37,6 +37,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('all 14 SQL lessons render on desktop and phone without document overflow', async ({ page }) => {
+  test.setTimeout(120000);
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   for (const width of [1440, 390]) {
@@ -82,7 +83,7 @@ test('overview, curriculum and practice have working public destinations and exp
   await expect(page.locator('.sql-module-row')).toHaveCount(14);
   await page.goto('/sql');
   await expect(page.locator('.sql-proof')).toContainText('14 available lessons');
-  await expect(page.locator('.sql-hero-example tbody tr')).toHaveCount(4);
+  await expect(page.locator('.sql-hero-example .sql-query-result tbody tr')).toHaveCount(4);
   await page.getByRole('link', { name: 'Start learning', exact: true }).click();
   await expect(page).toHaveURL(/\/sql\/learn\/query-foundations$/);
   await page.goto('/sql/practice');
@@ -94,6 +95,25 @@ test('overview, curriculum and practice have working public destinations and exp
   await downloadLink.click();
   expect((await download).suggestedFilename()).toBe('prepstack-sql-lessons-v1.zip');
   await expect(page.getByRole('link', { name: 'Find related exercises' })).toHaveAttribute('href', '/sql/practice?module=joins');
+});
+
+test('topic expansion takes one click and never navigates', async ({ page }) => {
+  await page.goto('/sql/learn/joins');
+  const sidebar = page.getByRole('navigation', { name: 'SQL learning path' });
+  const collapse = sidebar.locator('button[aria-controls="sql-outline-joins"]');
+  await collapse.click();
+  await expect(page).toHaveURL(/\/sql\/learn\/joins$/);
+  await expect(collapse).toHaveAttribute('aria-expanded', 'false');
+  await collapse.click();
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  const other = sidebar.locator('button[aria-controls="sql-outline-query-foundations"]');
+  await other.click();
+  await expect(page).toHaveURL(/\/sql\/learn\/joins$/);
+  await expect(other).toHaveAttribute('aria-expanded', 'true');
+  const region = page.locator(`#${await other.getAttribute('aria-controls')}`);
+  await region.getByRole('link').first().click();
+  await expect(page).toHaveURL(/\/sql\/learn\/[^#]+#/);
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
 });
 
 test('mobile picker supports repeated toggles, keyboard selection and Back navigation', async ({ page }) => {

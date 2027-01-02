@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react';
 import catalog from '../../data/lld/catalog.json' with { type: 'json' };
+import Reveal from '../../components/ui/Reveal';
 
 const COPY = {
   guides: {
@@ -25,6 +26,13 @@ const COPY = {
   },
 };
 
+function CatalogRow({ item, kind }) {
+  const index = catalog[kind].indexOf(item);
+  const destination = kind === 'guides' ? 'guides' : kind === 'cases' ? 'cases' : 'practice';
+  const body = <><span className="lld-row-number">{String(index + 1).padStart(2, '0')}</span><span className="lld-row-title">{item.title}</span><span className="lld-row-summary">{item.summary}</span><span className="lld-availability">{item.status === 'sample' ? 'Short example' : item.status === 'planned' ? 'Coming soon' : index === 0 ? 'Start here' : <ArrowRight aria-label={kind === 'cases' ? 'Open case' : kind === 'assignments' ? 'Open assignment' : 'Open guide'} />}</span></>;
+  return <li>{item.status === 'available' ? <Link className={`lld-curriculum-row ${index === 0 ? 'lld-recommended' : ''}`} to={`/lld/${destination}/${item.slug}`}>{body}</Link> : <div className="lld-curriculum-row lld-upcoming">{body}</div>}</li>;
+}
+
 export default function LldCatalog({ kind }) {
   const [query, setQuery] = useState('');
   const fieldId = useId();
@@ -33,7 +41,7 @@ export default function LldCatalog({ kind }) {
     `${item.title} ${item.summary}`.toLowerCase().includes(query.trim().toLowerCase()),
   );
   return (
-    <div className="lld-catalog">
+    <div className={`lld-catalog lld-catalog-${kind}`}>
       <header className="lld-page-heading">
         <p className="lld-eyebrow">
           {kind === 'guides'
@@ -44,6 +52,7 @@ export default function LldCatalog({ kind }) {
         </p>
         <h1>{copy.title}</h1>
         <p className="lld-deck">{copy.intro}</p>
+        {kind === 'cases' && <div className="lld-casebook-drawing" aria-hidden="true">{['X', '', '', '', 'O', '', '', '', ''].map((mark, index) => <span key={index}>{mark}</span>)}</div>}
         <div className="lld-actions">
           {kind === 'guides' ? (
             <Link className="lld-button" to="/lld/guides/requirements">
@@ -93,54 +102,10 @@ export default function LldCatalog({ kind }) {
           </button>
         </div>
       )}
-      <ol className="lld-curriculum">
-        {rows.map((item) => {
-          const index = catalog[kind].indexOf(item);
-          const to =
-            kind === 'guides' && item.status === 'available'
-              ? `/lld/guides/${item.slug}`
-              : kind === 'cases' && item.status === 'available'
-                ? `/lld/cases/${item.slug}`
-                : kind === 'assignments' && item.status === 'available'
-                  ? `/lld/practice/${item.slug}`
-                  : null;
-          const body = (
-            <>
-              <span className="lld-row-number">{String(index + 1).padStart(2, '0')}</span>
-              <span className="lld-row-title">{item.title}</span>
-              <span className="lld-row-summary">{item.summary}</span>
-              <span className="lld-availability">
-                {item.status === 'sample' ? (
-                  'Short example'
-                ) : item.status === 'planned' ? (
-                  'Coming soon'
-                ) : index === 0 ? (
-                  'Start here'
-                ) : (
-                  <ArrowRight aria-label={kind === 'cases' ? 'Open case' : kind === 'assignments' ? 'Open assignment' : 'Open guide'} />
-                )}
-              </span>
-            </>
-          );
-          return (
-            <li key={item.id}>
-              {kind === 'guides' && [0, 4, 9].includes(index) && (
-                <h2>{copy.groups[index === 0 ? 0 : index === 4 ? 1 : 2]}</h2>
-              )}
-              {to ? (
-                <Link
-                  className={`lld-curriculum-row ${index === 0 ? 'lld-recommended' : ''}`}
-                  to={to}
-                >
-                  {body}
-                </Link>
-              ) : (
-                <div className="lld-curriculum-row lld-upcoming">{body}</div>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+      {kind === 'guides' ? <div className="lld-chapters">{[[0, 4], [4, 9], [9, 12]].map(([start, end], index) => {
+        const chapterRows = rows.filter(item => { const order = catalog.guides.indexOf(item); return order >= start && order < end; });
+        return chapterRows.length > 0 && <Reveal keepVisible as="section" className="lld-chapter" key={start} x={index % 2 ? 16 : -16}><header><span className="lld-eyebrow">Chapter</span><strong>{String.fromCharCode(65 + index)}</strong><h2>{copy.groups[index].slice(3)}</h2></header><ol className="lld-curriculum">{chapterRows.map(item => <CatalogRow key={item.id} item={item} kind={kind} />)}</ol></Reveal>;
+      })}</div> : <ol className="lld-curriculum">{rows.map(item => <CatalogRow key={item.id} item={item} kind={kind} />)}</ol>}
       {kind === 'assignments' && (
         <aside className="lld-callout">
           <h2>Start with the rules. Finish with evidence.</h2>

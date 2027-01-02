@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, DownloadSimple } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, CaretDown, DownloadSimple } from '@phosphor-icons/react';
 import SelectField from '../../components/ui/SelectField';
 import { modules, moduleBySlug } from '../../data/sql/modules';
 import { sharedNotesById } from '../../data/sql/content';
@@ -14,6 +14,7 @@ export default function SqlLesson() {
   const navigate = useNavigate();
   const headingRef = useRef(null);
   const [showAsk, setShowAsk] = useState(false);
+  const [expanded, setExpanded] = useState({});
   const pickerNavigationRef = useRef(false);
   const module = Object.hasOwn(moduleBySlug, slug) ? moduleBySlug[slug] : null;
   useEffect(() => {
@@ -58,14 +59,17 @@ export default function SqlLesson() {
         <h2>SQL learning path</h2>
         <p className="sql-small">{modules.length} available lessons</p>
         {modules.map(item => <div key={item.id}>
+          <div className="sql-side-topic">
           <Link className={`sql-side-row${item.slug === slug ? ' sql-selected' : ''}`} aria-current={item.slug === slug ? 'page' : undefined} to={`/sql/learn/${item.slug}`}>
             <span>
               {String(item.order).padStart(2, '0')}
             </span>
             {item.title}
           </Link>
-          {item.slug === slug && <div className="sql-side-sections">
-            {item.sections.map(section => <Link className={location.hash === `#${section.id}` ? 'sql-selected' : ''} key={section.id} to={`#${section.id}`}>
+          <button type="button" aria-label={`${expanded[item.slug] ?? item.slug === slug ? 'Collapse' : 'Expand'} ${item.title} sections`} aria-expanded={expanded[item.slug] ?? item.slug === slug} aria-controls={`sql-outline-${item.slug}`} onClick={() => setExpanded(current => ({ ...current, [item.slug]: !(current[item.slug] ?? item.slug === slug) }))}><CaretDown aria-hidden="true" /></button>
+          </div>
+          {(expanded[item.slug] ?? item.slug === slug) && <div className="sql-side-sections" id={`sql-outline-${item.slug}`}>
+            {item.sections.map(section => <Link className={item.slug === slug && location.hash === `#${section.id}` ? 'sql-selected' : ''} aria-current={item.slug === slug && location.hash === `#${section.id}` ? 'location' : undefined} key={section.id} to={`/sql/learn/${item.slug}#${section.id}`}>
               {section.title}
             </Link>)}
           </div>}
@@ -73,6 +77,12 @@ export default function SqlLesson() {
       </nav>
     </aside>
     <article className="sql-article">
+      <header>
+        <p className="sql-eyebrow">Module {module.order} · SQL</p>
+        <h1 ref={headingRef} tabIndex={-1}>{module.title}</h1>
+        <p className="sql-intro">{module.goal}</p>
+        {module.prerequisites?.length > 0 && <p className="sql-small">Before you start: {module.prerequisites.map((prerequisite, i) => <span key={prerequisite}>{i > 0 && ', '}<Link className="sql-text-link" to={`/sql/learn/${prerequisite}`}>{Object.hasOwn(moduleBySlug, prerequisite) ? moduleBySlug[prerequisite].title : prerequisite}</Link></span>)}</p>}
+      </header>
       <div className="sql-mobile-picker">
         <SelectField
           aria-label="Choose a SQL lesson or section"
@@ -88,21 +98,6 @@ export default function SqlLesson() {
           }}
         />
       </div>
-      <header>
-        <p className="sql-eyebrow">Module {module.order} · SQL</p>
-        <h1 ref={headingRef} tabIndex={-1}>
-          {module.title}
-        </h1>
-        <p className="sql-intro">
-          {module.goal}
-        </p>
-        {module.prerequisites?.length > 0 && <p className="sql-small">Before you start: {module.prerequisites.map((prerequisite, i) => <span key={prerequisite}>
-            {i > 0 && ', '}
-            <Link className="sql-text-link" to={`/sql/learn/${prerequisite}`}>
-              {Object.hasOwn(moduleBySlug, prerequisite) ? moduleBySlug[prerequisite].title : prerequisite}
-            </Link>
-          </span>)}</p>}
-      </header>
       {sharedNotes.length > 0 && <details className="sql-disclosure sql-core-notes">
         <summary>A quick refresher from DBMS Notes</summary>
         {sharedNotes.map(note => <section key={note.id}>

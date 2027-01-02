@@ -1,0 +1,55 @@
+{
+  "scope": "9.4 Backend Engineering UI references",
+  "status": "Owner-supplied references saved unchanged; no implementation or approval of individual technical details inferred.",
+  "notes": [
+    "Preserve the approved shared navbar, hero, Geist/Geist Mono, PrepStack colours, soothing dark mode and current content/progress contracts. Screenshot serif headings, logos and navigation differences do not override those decisions.",
+    "Keep the existing HTTP API/database prerequisite and normal-flow-first teaching with advanced failure/recovery depth.",
+    "Reconcile curriculum counts, case labels, scenario amounts, timeline order and source claims against canonical content before implementation; illustrations are not executable evidence.",
+    "Preserve existing service-work downloads, local test contracts, draft/privacy/help semantics and source provenance. No live backend, payment or automatically graded free-text behavior is implied.",
+    "Derive mobile/light variants from the shared design system when implementation is authorized; these supplied concepts are predominantly desktop dark compositions."
+  ],
+  "files": [
+    {
+      "file": "01-idempotency-lesson.png",
+      "description": "Idempotency reader with request timeline and prediction",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-30a9a474-d508-4d13-bcda-31bb6b7eb793.png",
+      "sha256": "13733273c3b830ca6007c1087bdcbc88d04d58b1013ed02ed62190d4a35f7a89"
+    },
+    {
+      "file": "02-recovery-practice.png",
+      "description": "Recovery reasoning practice and changed conditions",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-004206ab-f977-413e-aab9-3638ac4fe5c8.png",
+      "sha256": "fea5f14d1c75316ab50a4f343c76614ba53a9de055d8abce3db612795de174e0"
+    },
+    {
+      "file": "03-curriculum.png",
+      "description": "Eight-group Backend Engineering curriculum",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-38296077-e1aa-49ad-9a56-f2bf759ae1a1.png",
+      "sha256": "9d995961932048f3a84f79f71bd4dce4a7f7281488945c173d3bc9a5e371019b"
+    },
+    {
+      "file": "04-service-work-directory.png",
+      "description": "Connected service-work incident catalogue",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-1dbdc939-44a5-4a03-8c6f-377b9ed0bfcf.png",
+      "sha256": "1077fde853615308a309325f9b3c9c30748254ca175226c5490252a208f8d2c7"
+    },
+    {
+      "file": "05-overview.png",
+      "description": "Overview with request illustration and prerequisite",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-94c7f4bd-0838-4f84-bcdc-341310afdf38.png",
+      "sha256": "b037f014d98c5c9b2c04848aa035d96b387e2832240aff8d6fda2a17588be810"
+    },
+    {
+      "file": "06-lesson-sources.png",
+      "description": "Lesson sources and their applicability limits",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-56a56d09-5e03-43bd-a5aa-12e5ba8768fe.png",
+      "sha256": "3f92063319a03fa01d8d9bd2e0dac2b4b878a5a3c9caa00a0b0f2fa5ae2587c7"
+    },
+    {
+      "file": "07-service-case-investigation.png",
+      "description": "Service case contract, downloads and local verification",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-311a6e09-0d28-4ac5-8afd-e5b677fbfd48.png",
+      "sha256": "6022e7a2f3670dbad6bf2530a09a2b41b5592945ec0f0fdb456a309fa5082405"
+    }
+  ]
+}

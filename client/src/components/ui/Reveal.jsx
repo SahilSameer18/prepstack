@@ -8,7 +8,7 @@ const at = (x, y) => `translate3d(${x}px, ${y}px, 0)`;
 // Fades and slides its content in on page load (onLoad) or when it scrolls into view.
 // spring: a small bounce for things that should feel alive. Reduce motion: a short fade, no movement.
 // The full transform string (not the x/y shorthands) keeps it on the GPU while the page is busy.
-export default function Reveal({ as = "div", children, delay = 0, x = 0, y = 18, onLoad = false, spring = false, className, ...rest }) {
+export default function Reveal({ as = "div", children, delay = 0, x = 0, y = 18, onLoad = false, spring = false, keepVisible = false, className, ...rest }) {
   const calm = useReducedMotion();
   const ref = useRef(null);
   const seen = useRevealed(ref);
@@ -22,8 +22,9 @@ export default function Reveal({ as = "div", children, delay = 0, x = 0, y = 18,
     <Tag
       ref={ref}
       className={className}
+      data-learning-reveal={keepVisible ? 'true' : undefined}
       {...rest}
-      initial={calm ? { opacity: 0 } : { opacity: 0, transform: at(x, y) }}
+      initial={calm ? { opacity: keepVisible ? 1 : 0 } : { opacity: keepVisible ? 1 : 0, transform: at(x, y) }}
       animate={onLoad || seen ? shown : undefined}
       transition={transition}
     >

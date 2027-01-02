@@ -1,6 +1,7 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
-import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, CaretDown } from '@phosphor-icons/react';
 
 import { guideBySlug, guides } from '../../data/lld/guides';
 
@@ -16,9 +17,20 @@ import LldDraft from './LldDraft';
 import ParkingTrace from './ParkingTrace';
 
 import SelectField from '../../components/ui/SelectField';
+import RequirementsFlow from './RequirementsFlow';
 
-function GuideBody({ guide }) {
+function GuideBody({ guide, expanded, setExpanded }) {
   const navigate = useNavigate();
+  const { hash } = useLocation();
+  const heading = useRef(null);
+  useEffect(() => {
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { id = ''; }
+    const target = id ? document.getElementById(id) : heading.current;
+    if (target?.tagName === 'DETAILS') target.open = true;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, [guide.id, hash]);
 
   const previous = guides[guide.order - 2];
 
@@ -44,6 +56,7 @@ function GuideBody({ guide }) {
           <ol>
             {catalog.guides.map((item) => (
               <li key={item.id}>
+                <div className="lld-sidebar-topic">
                 {item.status === 'available' ? (
                   <Link
                     to={`/lld/guides/${item.slug}`}
@@ -59,6 +72,9 @@ function GuideBody({ guide }) {
                     <small>Coming soon</small>
                   </span>
                 )}
+                {item.status === 'available' && <button type="button" aria-label={`${expanded[item.slug] ?? item.slug === guide.slug ? 'Collapse' : 'Expand'} ${item.title} sections`} aria-expanded={expanded[item.slug] ?? item.slug === guide.slug} aria-controls={`lld-outline-${item.slug}`} onClick={() => setExpanded(current => ({ ...current, [item.slug]: !(current[item.slug] ?? item.slug === guide.slug) }))}><CaretDown aria-hidden="true" /></button>}
+                </div>
+                {(expanded[item.slug] ?? item.slug === guide.slug) && <div className="lld-sidebar-sections" id={`lld-outline-${item.slug}`}>{guides.find(entry => entry.slug === item.slug)?.sections.map((section, index) => <Link key={section.title} aria-current={item.slug === guide.slug && hash === `#${section.id || `lld-section-${index}`}` ? 'location' : undefined} to={`/lld/guides/${item.slug}#${section.id || `lld-section-${index}`}`}>{section.title}</Link>)}</div>}
               </li>
             ))}
           </ol>
@@ -70,7 +86,7 @@ function GuideBody({ guide }) {
           <p className="lld-eyebrow">
             <Link to="/lld/guides">Foundations</Link> / Guide {String(guide.order).padStart(2, '0')}
           </p>
-          <h1 tabIndex={-1} ref={(element) => element?.focus({ preventScroll: true })}>
+          <h1 tabIndex={-1} ref={heading}>
             {guide.question}
           </h1>
           <p className="lld-deck">{guide.intro}</p>
@@ -96,8 +112,8 @@ function GuideBody({ guide }) {
           </nav>
         )}
 
-        {guide.sections.map((section) => (
-          <LldSection key={section.title} section={section} />
+        {guide.sections.map((section, index) => (
+          <LldSection key={section.title} section={{ ...section, id: section.id || `lld-section-${index}` }} visual={guide.slug === 'requirements' && index === 0 ? <RequirementsFlow /> : undefined} />
         ))}
 
         <section className="lld-checkpoint">
@@ -188,8 +204,9 @@ function GuideBody({ guide }) {
 
 export default function LldGuide() {
   const { slug } = useParams();
+  const [expanded, setExpanded] = useState({});
 
   const guide = Object.hasOwn(guideBySlug, slug) ? guideBySlug[slug] : null;
 
-  return guide ? <GuideBody key={guide.id} guide={guide} /> : <NotFound />;
+  return guide ? <GuideBody key={guide.id} guide={guide} expanded={expanded} setExpanded={setExpanded} /> : <NotFound />;
 }

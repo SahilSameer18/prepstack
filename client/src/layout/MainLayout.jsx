@@ -10,6 +10,9 @@ import RouteSeo from "../seo/Seo";
 
 const MainLayout = () => {
   const { pathname } = useLocation();
+  // Preserve module navigation and deliberate sidebar choices between lessons.
+  // Other routes keep their existing page-entry lifecycle.
+  const studyModule = /^\/(sql|lld|backend)(\/|$)/.exec(pathname)?.[1];
   return (
     <div className="relative min-h-screen flex flex-col bg-canvas text-body selection:bg-brand/25 selection:text-fg overflow-x-clip">
       <a className="skip-to-content" href="#main-content" onClick={(event) => {
@@ -41,7 +44,7 @@ const MainLayout = () => {
       <CommandPalette />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="app-main flex-grow px-4 pb-4 overflow-x-clip relative z-10">
-        <div key={pathname} className={`route-enter mx-auto ${pathname === '/' ? 'max-w-[96rem]' : 'max-w-7xl'}`}>
+        <div key={studyModule || pathname} className={`route-enter mx-auto ${pathname === '/' || studyModule ? 'max-w-[96rem]' : 'max-w-7xl'}`}>
           <Suspense fallback={<RouteFallback />}>
             <Outlet /> {/* Render the child route pages here */}
           </Suspense>

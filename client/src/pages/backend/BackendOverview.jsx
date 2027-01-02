@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from "@phosphor-icons/react";
 import Reveal from "../../components/ui/Reveal";
 import { IDEMPOTENCY_PATH } from "../../data/backend/lesson";
@@ -10,18 +12,19 @@ import {
 } from "../../data/backend/catalog";
 
 export default function BackendOverview() {
+  const hero = useRef(null);
+  const calm = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
+  const depth = useTransform(scrollYProgress, [0, 1], [0, 32]);
   return (
     <>
-      <Reveal onLoad className="be-hero">
+      <section ref={hero} className="be-hero">
+        <motion.div className="be-observatory-light" aria-hidden="true" style={{ y: calm ? 0 : depth }} />
         <div>
           <p className="be-breadcrumb">Learn / Backend Engineering</p>
-          <h1>
-            Understand what
-            <br />
-            your backend
-            <br />
-            is really doing.
-          </h1>
+          <motion.h1 initial={calm ? false : { y: 18 }} animate={{ y: 0 }} transition={{ duration: calm ? 0 : .95, ease: [.23, 1, .32, 1] }}>
+            Understand what your<br /> backend is really doing.
+          </motion.h1>
           <p className="be-lead">
             Follow a request. See what can fail. Learn to make decisions you can
             explain.
@@ -48,12 +51,10 @@ export default function BackendOverview() {
           </ul>
         </div>
         <RequestTrace />
-      </Reveal>
-      <section className="be-learning-band">
+      </section>
+      <Reveal keepVisible as="section" className="be-learning-band">
         <h2>
-          Build a mental model.
-          <br />
-          Then put it under pressure.
+          Build a mental model. Then put it under pressure.
         </h2>
         <p>
           Start with how a service works. Follow the same ideas through
@@ -61,8 +62,8 @@ export default function BackendOverview() {
           deployments. Use diagrams and small exercises to explain <em>why</em>{" "}
           a design holds up.
         </p>
-      </section>
-      <section className="be-start-grid">
+      </Reveal>
+      <Reveal keepVisible as="section" x={-24} className="be-start-grid">
         <div>
           <div className="be-section-heading">
             <h2>A clear place to start</h2>
@@ -114,12 +115,10 @@ export default function BackendOverview() {
             setup.
           </p>
         </aside>
-      </section>
-      <section className="be-learning-band">
+      </Reveal>
+      <Reveal keepVisible as="section" x={24} className="be-learning-band">
         <h2>
-          Put the service
-          <br />
-          under pressure.
+          Put the service under pressure.
         </h2>
         <div>
           <p>
@@ -130,7 +129,7 @@ export default function BackendOverview() {
             Explore eight service-work cases <ArrowRight />
           </Link>
         </div>
-      </section>
+      </Reveal>
       <BackendHelp />
     </>
   );

@@ -2,7 +2,7 @@ import LldCode from './LldCode';
 import LldDiagram from './LldDiagram';
 import Diagram from '../../components/notes/Diagram';
 
-export default function LldSection({ section }) {
+export default function LldSection({ section, visual }) {
   const body = (
     <>
       {section.paragraphs.map((text) => (
@@ -16,6 +16,7 @@ export default function LldSection({ section }) {
           ))}
         </ul>
       )}
+      {visual}
 
       {section.table && (
         <div className="lld-table-scroll" role="region" aria-label={section.title} tabIndex={0}>
@@ -50,12 +51,12 @@ export default function LldSection({ section }) {
   );
 
   return section.reference || section.title.startsWith('Go deeper:') ? (
-    <details className="lld-depth" id={section.id}>
+    <details className="lld-depth" id={section.id} tabIndex={-1}>
       <summary>{section.reference ? `Reference: ${section.title}` : section.title}</summary>
       {body}
     </details>
   ) : (
-    <section className="lld-prose-section" id={section.id}>
+    <section className="lld-prose-section" id={section.id} tabIndex={-1}>
       <h2>{section.title}</h2>
       {body}
     </section>

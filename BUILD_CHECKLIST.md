@@ -16,14 +16,26 @@ Latest checks: five focused Playwright journeys passed, six homepage/model tests
 
 ## Current execution
 
-### Current 9.3 checkpoint — local implementation delivered
+### Current 9.4 delivery — implemented locally, 2 January 2027
+
+- [x] Deliver SQL → LLD → Backend against the [supplied specification](docs/refinement-plans/PREPSTACK_PHASE_9_4_EXECUTION_MASTER_PLAN_V1.md) and all 25 saved references, with original SVG artwork and scoped choreography.
+- [x] Fix the reported Backend narrow-column headings and below-fold whitespace; keep reading visible during scroll reveals.
+- [x] Preserve all 539 protected files, content depth, progress, approved navbar/homepage hero and existing storage semantics.
+- [x] Verify single-click independent disclosure buttons and remembered sidebar choices across navigation; mobile and reduced-motion behavior.
+- [x] Complete focused tests, final lint/build/prerender/SEO and both-theme responsive audit; record the SQL trace-artifact teardown failure accurately.
+- [x] Complete accepted browser-inspection retry and update docs last.
+- [ ] Owner final visual acceptance and deployment; physical-device/field-performance observations remain separate.
+
+[Evidence and limitations](docs/content/checks/phase94-refinement-output.json). Local implementation is delivered; no pixel-identical photoreal-art claim. No commit, deployment, paid model call or embedding operation. 9.5 remains paused.
+
+### Earlier 9.3 checkpoint — local implementation delivered
 
 - [x] Implement Thinking discovery/start/explorer/guide/practice/history and all five Sheets against the saved references; preserve Geist, soothing dark mode, navbar and hero.
 - [x] Replace double-action topic rows with separate links and one-click expand buttons; remove Browse topics nesting; preserve deliberate choices, active links and keyboard/mobile access.
 - [x] Preserve all guide/variation/task/question IDs, content versions, progress, personal notes and optional My Plan confirmation. No planner/Today runtime change.
 - [x] Verify affected client behavior, all authored Java/reference content and local production build; record save/retry/account and responsive browser evidence.
 - [x] Follow latest owner instruction: stop broad reruns; repair the concrete URL-state issue and run only the two affected browser checks plus scoped lint.
-- [ ] Existing unrelated planner legacy split-remainder read-back failure remains recorded; do not call the full server suite green or Phase 9 cross-site closure complete.
+- [ ] Fix the existing planner legacy split-remainder read-back failure before/during Phase 10D clarity/recovery, earlier if current progress is at risk. [Reproduction and acceptance](direction/whole/MODULE_IMPLEMENTATION_PLANS.md#legacy-split-remainder-follow-up). The full server suite is not claimed green; planner/Today runtime remains unchanged.
 - [ ] Deployment, real learner observations/physical devices and field performance are separate and unclaimed. Notes review/embeddings are already owner complete.
 
 [Evidence](docs/content/checks/phase93-refinement-output.json). [Detailed plan](docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md#910-current-93-delivery-plan--thinking-and-sheets). 9.4+ remains paused.

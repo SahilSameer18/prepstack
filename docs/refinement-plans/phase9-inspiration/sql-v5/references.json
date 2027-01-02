@@ -1,0 +1,59 @@
+{
+  "scope": "9.4 SQL UI references",
+  "status": "Owner-supplied references saved unchanged. Saving does not authorize implementation or replace existing navbar, hero, fonts, content, progress or storage contracts.",
+  "notes": [
+    "Light desktop concepts only; derive soothing dark/mobile states from existing PrepStack tokens when implementation is authorized.",
+    "Check all example inputs, query outputs, exercise descriptions, counts and PostgreSQL version labels against canonical material before implementation; the mockups contain inconsistent sample states.",
+    "Illustrated reasoning is not live query execution. Preserve existing local downloads and help/reveal semantics."
+  ],
+  "files": [
+    {
+      "file": "01-practice-solution-card.png",
+      "description": "Worked solution with output and follow-ups",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-3946a6cc-e31d-45c9-a8be-bb741a06404c.png",
+      "sha256": "571a4ddf372cfe49afbb4c31d2a4a513ab756d43e1e219dba8ea4a51def110d9"
+    },
+    {
+      "file": "02-overview.png",
+      "description": "SQL overview and illustrated customer-order example",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-6c110761-37e7-454e-8013-469510b6461c.png",
+      "sha256": "53df3e9889a449c240d0e9f44f68f09a1f5d16f95d98a44c64b5842729757736"
+    },
+    {
+      "file": "03-practice-solution-reader.png",
+      "description": "Worked solution reader and row-flow explanation",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-96e472a1-25ba-4828-a794-cefb9f75fc2c.png",
+      "sha256": "878fc87041f462b73ef768f3eec3884e42f1038321c31b4488333929ce42be92"
+    },
+    {
+      "file": "04-learn-directory.png",
+      "description": "Fourteen-lesson learning directory",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-1f5c28a6-831a-4d42-8edd-9cea77dac9cc.png",
+      "sha256": "5a848855cf19b8585a27963f41c6d218e6bdf3c03ccbcf1d75c9dd9eb4c2a58a"
+    },
+    {
+      "file": "05-lesson-joins.png",
+      "description": "Joins lesson with sidebar, matching tables and SQL",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-59106b25-c24b-4f36-92b8-508f26997a0b.png",
+      "sha256": "b8fde9341114f9ab10c358f039a13468f02869d6469d2863c37a155a82ad76f0"
+    },
+    {
+      "file": "06-practice-hints.png",
+      "description": "Progressive hints with task context",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-53efa51c-8f4d-4721-9de5-da30591c46a6.png",
+      "sha256": "a907920947ece275d8f7910362a594cb67c7daf6c96d4056e6c2ca292c5d2630"
+    },
+    {
+      "file": "07-practice-question.png",
+      "description": "Practice question, sample tables and local task downloads",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-faebed11-9265-4598-af8c-10b8e0b3fcb6.png",
+      "sha256": "6b7d223b5b5becc0d7e002e9d1fe550bf30aae67d751ba33bca0fc1b1465733c"
+    },
+    {
+      "file": "08-practice-directory.png",
+      "description": "Exercise directory with search and filters",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-83570490-1b26-4ce1-92b1-64c620b5e828.png",
+      "sha256": "b4ef6c3baf00196b143b5c73d020b944075d681def3f3b1ef19f85625807e55a"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { ArrowRight, Car, ArrowCounterClockwise } from '@phosphor-icons/react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, ArrowCounterClockwise } from '@phosphor-icons/react';
+import ParkingCar from './ParkingCar';
 
 // An illustrative trace, not a Java runner or a progress/evidence submission.
 const STEPS = [
@@ -31,6 +33,7 @@ const STEPS = [
 ];
 
 export default function ParkingTrace() {
+  const calm = useReducedMotion();
   const [index, setIndex] = useState(0);
   const step = STEPS[index];
   return (
@@ -44,7 +47,7 @@ export default function ParkingTrace() {
       <div className="lld-spots">
         {step.cars.map((car, spot) => (
           <div key={spot} className={car ? 'occupied' : ''}>
-            <Car size={42} weight={car ? 'fill' : 'regular'} aria-hidden="true" />
+            <motion.div key={car || 'free'} initial={calm || !car ? false : { y: -24 }} animate={{ y: 0 }} transition={{ duration: calm ? 0 : .38, ease: [.23, 1, .32, 1] }}>{car ? <ParkingCar /> : <span className="lld-empty-car" aria-hidden="true" />}</motion.div>
             <strong>P{spot + 1}</strong>
             <span>{car || 'Free'}</span>
           </div>

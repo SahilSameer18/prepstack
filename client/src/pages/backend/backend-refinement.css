@@ -1,0 +1,147 @@
+/* Systems Under Pressure: scoped presentation, canonical lesson state stays unchanged. */
+.backend-module { font-size:16px; }
+.backend-module h1,.backend-module h2 { font-family:var(--font-display); }
+.backend-module .be-module-nav { margin-bottom:28px; }
+.backend-module .be-module-nav nav a.active:after { display:none; }
+.be-nav-marker { position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--brand); pointer-events:none; }
+.be-mobile-outline { display:none; }
+.be-cabinet-art { display:none; }
+.be-actors .be-actor-role { display:flex; align-items:center; justify-content:center; gap:8px; padding:0; border:0; background:transparent; }
+.backend-module .be-hero { display:block; text-align:center; position:relative; isolation:isolate; padding:20px 0 34px; }
+.be-observatory-light { pointer-events:none; position:absolute; z-index:-1; inset:20% 2% 0; background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--brand) 12%,transparent),transparent 68%); }
+.backend-module .be-hero h1 { font-size:clamp(2.8rem,5vw,4.7rem); max-width:1150px; margin-inline:auto; }
+.backend-module .be-hero .be-lead { max-width:75ch; margin:20px auto 0; font-size:20px; }
+.backend-module .be-hero>div>.be-caption { max-width:90ch; margin:16px auto; }
+.backend-module .be-hero .be-actions,.backend-module .be-hero .be-audience { justify-content:center; }
+.backend-module .be-hero .be-trace { display:grid; grid-template-columns:1fr 1fr; text-align:left; gap:18px 28px; padding:28px 0 0; background:transparent; border:0; box-shadow:none; position:relative; }
+.be-hero .be-trace-heading { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.backend-module .be-hero .be-actors { grid-column:1/-1; grid-row:1; grid-template-columns:1fr 80px 1fr 80px 1fr; gap:20px; padding:20px 5% 26px; }
+.backend-module .be-hero .be-actors>span { position:relative; display:block; min-height:260px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.backend-module .be-hero .be-actors>span>.be-cabinet-art { display:block; width:100%; height:280px; }
+.backend-module .be-hero .be-actors .be-actor-role { position:absolute; top:25%; left:12%; right:28%; min-height:100px; flex-direction:column; color:#f5f1e8; font-size:18px; gap:12px; }
+.backend-module .be-hero .be-actor-role>svg { width:43px; height:43px; }
+.backend-module .be-hero .be-actors>svg { width:80px; height:36px; color:var(--brand); }
+.backend-module .be-hero .be-trace-event { grid-column:1/-1; grid-row:2; border-block:1px solid var(--line); padding:16px 20px; border-radius:0; background:var(--card); }
+.be-hero .be-trace-event .be-event-title { margin-top:0!important; font-size:18px; }
+.be-hero .be-trace-event>p:nth-child(2) { min-height:0; font-size:15px; }
+.backend-module .be-hero .be-trace dl { display:grid; grid-template-columns:repeat(3,1fr); margin-top:16px; border:0; gap:24px; }
+.backend-module .be-hero .be-trace dl>div { display:block; border:0; border-left:2px solid var(--line); padding:0 0 0 16px; font-size:14px; }
+.be-hero .be-trace dl dt { color:var(--brand); margin-bottom:5px; }
+.be-hero .be-segment { grid-column:1; grid-row:3; margin:0; align-self:center; }
+.be-hero .be-trace-controls { grid-column:2; grid-row:3; margin:0; }
+.be-hero .be-trace>.be-caption { grid-column:1/-1; grid-row:4; text-align:center; }
+.be-lost-reply { color:var(--brand); border-bottom:2px dashed var(--brand); text-align:center; font:14px/1.8 var(--font-mono); padding:0 8px; }
+.be-hero .be-lost-reply { position:absolute; top:242px; left:17%; width:33%; z-index:1; background:var(--canvas); }
+.backend-module .be-learning-band { grid-template-columns:minmax(0,1fr); gap:14px; padding-block:28px; margin:0 0 28px; }
+.backend-module .be-learning-band h2 { max-width:32ch; font-size:clamp(1.4rem,2.1vw,2rem); line-height:1.25; }
+.backend-module .be-learning-band p { max-width:85ch; font-size:1rem; }
+.be-learning-band .be-button { margin-top:14px; }
+.backend-module .be-start-link { border-radius:0; background:transparent; border-inline:0; border-top:0; border-bottom:1px solid var(--line); padding:24px 8px; }
+.backend-module .be-start-grid { gap:32px 50px; }
+.backend-module .be-case-feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:48px; padding:32px; margin:30px 0; border:1px solid var(--line); border-radius:8px; }
+.backend-module .be-case-feature h2 { font-size:clamp(1.6rem,2.7vw,2.6rem); }
+.backend-module .be-case-feature p { margin-block:16px; }
+.backend-module .be-case-feature .be-code { margin:0!important; align-self:center; }
+.backend-module .be-case-feature pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+.backend-module .be-page-heading h1 { font-size:clamp(2.5rem,4.7vw,4.5rem); }
+.backend-module .be-curriculum-layout { display:flex; flex-direction:column; align-items:stretch; gap:30px; }
+.be-curriculum-layout>div { counter-reset:be-group; }
+.backend-module .be-curriculum-aside { order:2; position:static; border-top:1px solid var(--line); padding-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:16px 40px; }
+.backend-module .be-curriculum-group { padding:18px 0 18px 28px; border-left:2px solid var(--brand); margin:0; position:relative; counter-increment:be-group; }
+.be-curriculum-group:before { content:''; position:absolute; width:12px; height:12px; border:2px solid var(--brand); background:var(--canvas); border-radius:50%; left:-7px; top:34px; }
+.be-group-heading { display:flex; align-items:center; gap:18px; }
+.backend-module .be-group-heading h2 { margin:0; flex:1; font-size:clamp(18px,2vw,27px); }
+.be-group-heading h2:before { content:counter(be-group,decimal-leading-zero); margin-right:22px; font:15px var(--font-mono); color:var(--brand); }
+.be-group-heading button { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:12px; min-height:44px; min-width:140px; cursor:pointer; font-size:13px; }
+.be-group-heading button svg { transition:transform 220ms ease; }
+.be-group-heading button[aria-expanded=true] svg { transform:rotate(180deg); }
+.backend-module .be-group-topics:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 48px; padding:16px 0 12px 50px; }
+.backend-module .be-topic-available { border:0; border-bottom:1px solid var(--line); border-radius:0; padding:16px 0; margin:0; background:transparent; }
+.backend-module .be-topic-available>span { font-size:12px; }
+.backend-module .be-topic-available h3 { font-size:16px; }
+.backend-module .be-reader-layout { grid-template-columns:245px minmax(0,1fr); gap:34px; }
+.backend-module .be-reader-side { max-height:calc(100dvh - 135px); overflow:auto; scrollbar-width:thin; }
+.be-side-topic>div { display:flex; align-items:start; gap:8px; }
+.be-side-topic>div>a { flex:1; padding-block:10px; }
+.be-side-topic a[aria-current=page] { color:var(--fg); border-left:2px solid var(--brand); padding-left:12px; font-weight:650; }
+.be-side-topic button { display:grid; place-items:center; min-height:44px; min-width:32px; cursor:pointer; }
+.be-side-topic button svg { transition:transform 180ms; }
+.be-side-topic button[aria-expanded=true] svg { transform:rotate(180deg); }
+.be-side-topic nav { padding:0 0 12px 16px; }
+.be-side-topic nav a { display:block; padding:8px 0; color:var(--muted); font-size:12px; }
+.be-side-topic nav a[aria-current=location] { color:var(--brand); font-weight:600; }
+.backend-module .be-lesson-layout { grid-template-columns:minmax(0,1fr) 160px; gap:32px; }
+.backend-module .be-article { max-width:1100px; }
+.backend-module .be-article h1 { font-size:clamp(2rem,3.25vw,3.2rem); }
+.backend-module .be-article section>p { max-width:72ch; line-height:1.75; }
+.backend-module .be-code { background:#22221f; color:#f5f1e8; border-color:#45443d; }
+.backend-module .be-code figcaption { color:#e0d9ca; background:#2b2b27; }
+.backend-module .be-code pre { color:#f5f1e8; font-size:13px; }
+.backend-module .be-mechanism { background:transparent; border-radius:4px; padding:24px; }
+.backend-module .be-mechanism-detail { padding:18px 24px; background:var(--inset); margin-block:24px; min-height:150px; }
+.backend-module .be-mechanism-detail dd { font:14px/1.8 var(--font-mono); }
+.backend-module .be-source-ref { white-space:normal; overflow-wrap:anywhere; }
+.backend-module .be-source-row { padding-block:28px; }
+.backend-module .be-source-row h2 { font-size:clamp(1.25rem,2.2vw,2rem); }
+.backend-module .be-practice textarea { min-height:190px; font:16px/1.75 var(--font-sans); }
+.backend-module .be-practice>.be-lead { max-width:75ch; }
+.backend-module .be-practice .be-quiet-panel { background:var(--inset); border-radius:5px; box-shadow:none; }
+.backend-module .be-disclosure { padding-block:22px; }
+.backend-module :is(h1,h2,section[id]) { scroll-margin-top:calc(var(--spacing-nav-height) + var(--spacing-nav-inset) + 28px); }
+@media(min-width:1101px) and (max-width:1600px) {
+  .backend-module .be-lesson-layout { display:block; }
+  .backend-module .be-outline { display:none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .be-side-topic nav,.be-group-topics:not([hidden]) { animation:be-panel-enter 240ms ease-out; }
+  .be-trace[data-event] .be-actors>svg { animation:be-connection-enter 350ms ease-out; }
+  @keyframes be-panel-enter { from { transform:translateY(8px); } to { transform:translateY(0); } }
+  @keyframes be-connection-enter { from { transform:scaleX(.7); opacity:.6; } to { transform:scaleX(1); opacity:1; } }
+}
+@media(prefers-reduced-motion:reduce) {
+  .backend-module .be-hero h1,.be-actors,.be-trace-event,.be-mechanism-detail { transform:none!important; }
+  .backend-module [data-learning-reveal] { transform:none!important; }
+}
+@media(pointer:coarse) { .be-observatory-light { display:none; } }
+@media(max-width:1100px) {
+  .backend-module .be-reader-layout { grid-template-columns:200px minmax(0,1fr); gap:24px; }
+  .backend-module .be-lesson-layout { display:block; }
+  .backend-module .be-outline { display:none; }
+  .be-mobile-outline { display:block; border-block:1px solid var(--line); margin:22px 0 30px; padding-block:14px; }
+  .be-mobile-outline summary { cursor:pointer; font-size:14px; font-weight:600; }
+  .be-mobile-outline nav,.be-mobile-outline>div { display:flex; flex-direction:column; gap:14px; padding-top:18px; font-size:14px; }
+}
+@media(max-width:800px) {
+  .backend-module [data-learning-reveal] { transform:none!important; }
+  .backend-module .be-module-nav nav { gap:22px; width:100%; justify-content:space-between; }
+  .backend-module .be-module-nav nav a { font-size:13px; }
+  .backend-module .be-language { display:none; }
+  .backend-module .be-hero { padding-top:10px; }
+  .backend-module .be-hero h1 { font-size:clamp(2.4rem,8vw,3.7rem); }
+  .backend-module .be-hero h1 br { display:none; }
+  .backend-module .be-hero .be-lead { font-size:17px; }
+  .backend-module .be-hero .be-trace { display:flex; flex-direction:column; gap:20px; }
+  .backend-module .be-hero .be-actors { grid-template-columns:1fr 20px 1fr 20px 1fr; gap:5px; padding:12px 0; }
+  .backend-module .be-hero .be-actors>span { min-height:145px; }
+  .backend-module .be-hero .be-actors>span>.be-cabinet-art { width:100%; height:145px; }
+  .backend-module .be-hero .be-actors .be-actor-role { min-height:52px; font-size:10px; top:27%; left:12%; right:28%; gap:5px; }
+  .backend-module .be-hero .be-actor-role>svg { width:24px; height:24px; }
+  .backend-module .be-hero .be-actors>svg { width:20px; }
+  .be-hero .be-actors>span:after { bottom:10px; }
+  .be-hero .be-lost-reply { position:static; width:100%; order:0; }
+  .backend-module .be-hero .be-trace dl { display:flex; flex-direction:column; gap:12px; }
+  .backend-module .be-hero .be-trace-event { padding:16px; }
+  .backend-module .be-hero .be-segment { align-self:stretch; }
+  .backend-module .be-reader-layout { display:block; }
+  .backend-module .be-reader-side { display:none; }
+  .backend-module .be-group-topics:not([hidden]) { grid-template-columns:1fr; padding:10px 0 0 0; }
+  .be-group-heading { align-items:start; gap:4px; }
+  .be-group-heading h2:before { display:block; margin:0 0 8px; }
+  .be-group-heading button { min-width:44px; padding-inline:8px; }
+  .be-group-heading button span { display:none; }
+  .backend-module .be-curriculum-aside { display:block; }
+  .backend-module .be-case-feature { grid-template-columns:1fr; padding:20px; gap:20px; }
+  .backend-module .be-curriculum-aside>* { margin-bottom:18px; }
+  .backend-module .be-article h1 { font-size:clamp(1.9rem,7.5vw,2.7rem); }
+  .be-observatory-light { display:none; }
+}

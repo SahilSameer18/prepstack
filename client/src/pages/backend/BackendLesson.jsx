@@ -4,6 +4,7 @@ import { ArrowRight } from "@phosphor-icons/react";
 import { IDEMPOTENCY_PATH, lessonSections } from "../../data/backend/lesson";
 import RequestTrace from "./RequestTrace";
 import { useActiveHeading } from "../../hooks/useActiveHeading";
+import BackendMobileOutline from './BackendMobileOutline';
 
 const sectionIds = lessonSections.map(([id]) => id);
 
@@ -42,6 +43,7 @@ export default function BackendLesson() {
             whose outcome is unknown.
           </p>
         </div>
+        <BackendMobileOutline sections={lessonSections} current={current} />
         <section id="problem">
           <h2>The work and the reply are separate.</h2>
           <p>

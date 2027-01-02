@@ -1,0 +1,72 @@
+{
+  "scope": "9.4 LLD and Machine Coding UI references",
+  "status": "Owner-supplied references saved unchanged; no implementation or final design selection inferred.",
+  "notes": [
+    "Preserve the approved global navbar, hero, Geist/Geist Mono, PrepStack colours, soothing dark mode and existing content/progress contracts. Screenshot fonts and alternative navigation do not replace these decisions.",
+    "Two overview treatments are retained as alternatives, not a selected final composition. Derive mobile and consistent light/dark behavior during authorized planning/implementation.",
+    "Reconcile screenshot guide/assignment numbering, active module tabs, object relationships, examples and rule variants with canonical content before implementation.",
+    "Illustrations do not imply browser Java execution; preserve existing local Java starters/tests/references, separate guided/independent drafts, help history and honest self-review semantics."
+  ],
+  "files": [
+    {
+      "file": "01-parking-lot-model-dark.png",
+      "description": "Parking Lot object model and concurrency illustration",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-0d54da82-635d-4a0b-a21d-6957043cc015.png",
+      "sha256": "a00866a510062c2ff31908beb7daa31996b3171bd835f5aef98c23f9745b415b"
+    },
+    {
+      "file": "02-learn-directory-light.png",
+      "description": "Foundation guide directory grouped into chapters",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-057db608-855a-4782-a89c-ef02d306e86b.png",
+      "sha256": "60565d483d5070a775028c4f8de0a3a9bfff48eb9980c70450263b8b82a7b811"
+    },
+    {
+      "file": "03-overview-parking-trace-dark.png",
+      "description": "Overview with manually stepped parking illustration",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-0cacde3b-e4c2-4f18-9fad-093d4d743785.png",
+      "sha256": "b9e367e280e8582be76098768fa991251659981cc044c25c2aa5bc61b52aead2"
+    },
+    {
+      "file": "04-assignment-review-dark.png",
+      "description": "Snake and Ladder self-review rubric and defense",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-78887ade-3e41-4248-9fca-b1d505270d2b.png",
+      "sha256": "107bc98c59334a3d51dcc6f6fdc10de3c63392acb310dd9eabd66fd2c8f77512"
+    },
+    {
+      "file": "05-build-directory-light.png",
+      "description": "Ten-assignment Build catalogue and local workflow",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-ba839770-3465-4547-b972-e4c5c68eb9f8.png",
+      "sha256": "d1418c6bd06e4a86dd6a73493bffb0f3360290a1372b0fb1bae05eb528169539"
+    },
+    {
+      "file": "06-assignment-reference-light.png",
+      "description": "Assignment reference explanation and transition flow",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-083cc2e8-af16-4d33-b283-261252df9263.png",
+      "sha256": "45a1d32c3ac17763615c94a9150d5df7efbbceadc3534daa0a3466ff9db2b42a"
+    },
+    {
+      "file": "07-design-directory-dark.png",
+      "description": "Worked design case catalogue",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-f57d4487-9aac-44dd-ae3b-b635e1cdaaeb.png",
+      "sha256": "9b459de5a6771dfbce394e2e2d0a7241a7c981d7e50e1ede0baf7f7311b304c8"
+    },
+    {
+      "file": "08-overview-cinematic-dark.png",
+      "description": "Cinematic parking overview alternative",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-dc0d9815-1ebd-44e8-8ae7-d95bcc0ebc2c.png",
+      "sha256": "e9d143c6f2ad099aa223a103d70bfa6cf76e42a424ab05ff235877daa8e0df02"
+    },
+    {
+      "file": "09-requirements-guide-light.png",
+      "description": "Requirements reader with sidebar, rules and illustration",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-bc11e65c-2ecc-4f46-b1d0-5a96367dce66.png",
+      "sha256": "a2db4dbc49973ea58cf442b4a520912d02dde52ef7cd758c01853a686edb840d"
+    },
+    {
+      "file": "10-guided-assignment-light.png",
+      "description": "Guided assignment contract, example and local Java setup",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-c3e6c49c-72d6-45ff-8e1f-d95b965031c5.png",
+      "sha256": "c0796825b5cf2d1ac5aa80f03151d5181c52eb19f835b4ae615d7a7495951081"
+    }
+  ]
+}

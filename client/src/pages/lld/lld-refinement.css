@@ -1,0 +1,145 @@
+/* Engineering studio: existing models, drafts and versioned local projects remain authoritative. */
+.lld-module h1,.lld-module h2,.lld-module .lld-number { font-family:var(--font-display); font-weight:650; }
+.lld-module h1 em { font-style:normal; }
+.lld-module-header nav a,.lld-case-stages a,.lld-assignment-forms a { position:relative; }
+.lld-module-header nav a.active,.lld-module .lld-case-stages a[aria-current=step],.lld-assignment-forms a[aria-current] { border-bottom-color:transparent; }
+.lld-nav-marker { position:absolute; left:0; right:0; bottom:-2px; height:3px; background:var(--brand); pointer-events:none; }
+.lld-module .lld-hero { text-align:center; padding:44px 0 10px; position:relative; isolation:isolate; }
+.lld-studio-light { position:absolute; inset:0 -2% -300px; z-index:-1; background:radial-gradient(ellipse at 50% 65%,color-mix(in srgb,var(--brand) 12%,transparent),transparent 65%); pointer-events:none; }
+.lld-module .lld-hero h1 { margin-inline:auto; max-width:1300px; font-size:clamp(3rem,5.6vw,5.5rem); }
+.lld-module .lld-desktop-break { display:none; }
+.lld-module .lld-hero .lld-deck { margin-inline:auto; max-width:65ch; }
+.lld-module .lld-hero .lld-actions { justify-content:center; }
+.lld-module .lld-overview-example { display:block; margin:0 0 42px; }
+.lld-overview-example .lld-parking { background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--brand) 12%,transparent),transparent 65%),var(--card); padding:clamp(20px,4vw,54px); border:0; border-block:1px solid var(--line); border-radius:0; }
+.lld-overview-example .lld-spots { max-width:1050px; margin:30px auto; gap:0; border:9px solid #4c4b41; border-top-width:22px; border-bottom-width:9px; background:linear-gradient(165deg,#45453b,#25271f 45%,#1b1e17); box-shadow:0 22px 28px -24px var(--fg),inset 0 12px 20px #0005; }
+.lld-overview-example .lld-spots>div { min-height:280px; border:0; border-right:3px solid #eeb14d; border-radius:0; background:transparent; position:relative; gap:10px; color:#f5edda; }
+.lld-overview-example .lld-spots>div:last-child { border-right:0; }
+.lld-overview-example .lld-spots>div:before { content:''; width:44%; height:7px; background:var(--line); position:absolute; top:20px; box-shadow:0 2px 3px color-mix(in srgb,var(--fg) 20%,transparent); }
+.lld-overview-example .lld-spots>div.occupied { background:linear-gradient(180deg,#ffad2110,#ffad211a); }
+.lld-spots .lld-car-art { width:66px; height:90px; }
+.lld-overview-example .lld-spots .lld-car-art { width:132px; height:168px; }
+.lld-overview-example .lld-spots>div>span { color:#f5edda; }
+.lld-empty-car { display:block; width:66px; height:90px; }
+.lld-overview-example .lld-empty-car { width:132px; height:168px; }
+.lld-overview-example .lld-trace-result { min-height:58px; text-align:center; font:15px/1.75 var(--font-mono); }
+.lld-overview-example .lld-parking .lld-actions { justify-content:center; }
+.lld-overview-example .lld-parking>p:last-child { text-align:center; }
+.lld-parking figcaption>.lld-small { white-space:nowrap; flex-shrink:0; }
+.lld-module .lld-example-note { display:grid; grid-template-columns:1fr 1.2fr; gap:12px 48px; padding:28px 0 0; }
+.lld-example-note .lld-eyebrow { grid-column:1 / -1; }
+.lld-example-note h2 { grid-row:2 / span 2; }
+.lld-example-note h2 br { display:none; }
+.lld-module .lld-three-paths h2 { font-size:32px; }
+.lld-module .lld-entry-links { grid-template-columns:1fr; }
+.lld-module .lld-entry-links a { border:0; border-bottom:1px solid var(--line); border-radius:0; padding:22px 0; }
+.lld-module .lld-entry-links a>span { flex:1; }
+.lld-module .lld-catalog { padding-top:38px; }
+.lld-module .lld-page-heading { max-width:1100px; }
+.lld-module .lld-catalog .lld-page-heading h1 { font-size:clamp(2.6rem,5.8vw,5.3rem); }
+.lld-module .lld-catalog-cases .lld-curriculum,.lld-module .lld-catalog-assignments .lld-curriculum { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:48px; }
+.lld-module .lld-curriculum-row { border-radius:0; }
+.lld-module .lld-chapter { display:grid; grid-template-columns:300px minmax(0,1fr); gap:70px; border-top:1px solid var(--line); padding:30px 0; }
+.lld-chapter>header { display:grid; grid-template-columns:80px 1fr; gap:12px 24px; align-content:start; }
+.lld-chapter>header>.lld-eyebrow { grid-column:1/-1; }
+.lld-chapter>header>strong { font-size:76px; font-weight:500; line-height:1; border-right:1px solid var(--line); }
+.lld-module .lld-chapter h2 { font-size:29px; margin:0; }
+.lld-module .lld-chapter .lld-curriculum { margin:0; }
+.lld-module .lld-chapter .lld-curriculum-row { grid-template-columns:34px minmax(0,1fr) 24px; padding:15px 12px; }
+.lld-chapter .lld-row-summary { grid-column:2; }
+.lld-chapter .lld-availability { grid-column:3; grid-row:1 / span 2; }
+.lld-module .lld-catalog-cases .lld-page-heading { position:relative; max-width:none; padding-right:34%; min-height:270px; }
+.lld-casebook-drawing { position:absolute; right:7%; top:25px; width:220px; height:220px; display:grid; grid-template-columns:repeat(3,1fr); transform:perspective(600px) rotateX(22deg) rotateZ(-8deg); color:var(--brand); }
+.lld-casebook-drawing span { border:1px solid var(--line); display:grid; place-items:center; font-size:42px; font-weight:400; background:var(--card); }
+.lld-module .lld-catalog-assignments .lld-page-heading { padding:30px; border-bottom:1px solid var(--line); background:linear-gradient(110deg,var(--canvas),var(--inset)); max-width:none; }
+.lld-module .lld-catalog-cases .lld-curriculum-row,.lld-module .lld-catalog-assignments .lld-curriculum-row { height:100%; grid-template-columns:36px minmax(0,1fr) 24px; align-content:center; padding-block:26px; }
+.lld-catalog-cases .lld-row-summary,.lld-catalog-assignments .lld-row-summary { grid-column:2; }
+.lld-catalog-cases .lld-availability,.lld-catalog-assignments .lld-availability { grid-column:3; grid-row:1 / span 2; }
+.lld-module .lld-reader { grid-template-columns:250px minmax(0,1fr); gap:40px; }
+.lld-module .lld-lesson { max-width:1080px; }
+.lld-module .lld-lesson-heading h1 { font-size:clamp(2rem,3.5vw,3.3rem); }
+.lld-module .lld-lesson-heading h1:focus { outline:none; }
+.lld-module .lld-button { background:var(--brand-grad-top); color:var(--on-grad); }
+.lld-module .lld-button:hover:not(:disabled) { background:var(--brand-grad-hover-top); color:var(--on-grad); }
+.lld-module .lld-button.lld-secondary { background:transparent; color:var(--fg); }
+.lld-module .lld-button.lld-secondary:hover:not(:disabled) { background:var(--inset); color:var(--fg); }
+.lld-module .lld-catalog>.lld-page-heading { padding-top:0; }
+.lld-requirements-flow { border-block:1px solid var(--line); padding:22px 0; margin-block:26px; }
+.lld-requirements-flow figcaption { color:var(--fg-2); font-size:13px; }
+.lld-module .lld-requirements-flow ol { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; padding:0; margin:20px 0 0; list-style:none; }
+.lld-requirements-flow li { display:flex; flex-direction:column; align-items:center; position:relative; padding:20px 10px; border:1px solid var(--line); background:var(--inset); gap:12px; text-align:center; font-size:13px; }
+.lld-requirements-flow li>svg:first-child { color:var(--brand); }
+.lld-visit-arrow { position:absolute; right:-22px; top:44%; color:var(--brand); }
+.lld-module .lld-prose-section>p,.lld-module .lld-depth>p { font-size:16px; line-height:1.75; max-width:72ch; }
+.lld-module .lld-prose-section h2 { font-size:clamp(1.5rem,2.2vw,2rem); }
+.lld-module .lld-sidebar-topic { display:flex; align-items:start; }
+.lld-sidebar-topic>a { flex:1; }
+.lld-sidebar-topic button { display:grid; place-items:center; min-height:44px; flex:0 0 36px; cursor:pointer; border-radius:4px; }
+.lld-sidebar-topic button:hover { background:var(--inset); }
+.lld-sidebar-topic button svg { transition:transform 180ms; }
+.lld-sidebar-topic button[aria-expanded=true] svg { transform:rotate(180deg); }
+.lld-module .lld-sidebar .lld-sidebar-sections a { font-size:12px; padding:9px 12px 9px 28px; display:block; }
+.lld-module .lld-sidebar .lld-sidebar-sections { padding-bottom:12px; }
+.lld-module .lld-sidebar .lld-sidebar-sections a[aria-current] { color:var(--brand); background:var(--inset); }
+.lld-module :is(.lld-prose-section,.lld-depth)[tabindex]:focus { outline:none; }
+.lld-module .lld-code { background:#22221f; color:#f5f1e8; }
+.lld-module .lld-code figcaption,.lld-module .lld-code button,.lld-module .lld-code pre,.lld-module .lld-code .lld-small { color:#f5f1e8; }
+.lld-module .lld-code figcaption { background:#2b2b27; }
+.lld-module .lld-class-boxes { gap:24px; }
+.lld-module .lld-class-box { border-radius:3px; border-color:color-mix(in srgb,var(--fg) 40%,var(--line)); box-shadow:4px 4px 0 var(--inset); }
+.lld-module .lld-class-box h3 { background:var(--inset); }
+.lld-module .lld-object-model { padding:24px; background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:32px 32px; }
+.lld-module .lld-object-model figcaption { background:var(--canvas); padding:16px; margin-top:24px; }
+.lld-module .lld-case-stages { border-block:1px solid var(--line); padding-block:8px; }
+.lld-module .lld-case-stages a { border-radius:5px; }
+.lld-module .lld-case-stages a[aria-current=step] { background:var(--inset); }
+.lld-module .lld-assignment { padding-top:38px; }
+.lld-module .lld-assignment>header h1,.lld-module .lld-case>.lld-page-heading h1 { font-size:clamp(2.1rem,3.5vw,3.4rem); }
+.lld-module .lld-assignment-setup { border-radius:10px; background:var(--card); }
+.lld-module .lld-assignment-forms a[aria-current] { background:var(--inset); padding-inline:18px; }
+.lld-module .lld-assignment-contract { border-top:1px solid var(--line); padding-top:28px; }
+.lld-module .lld-assignment-rubric>section { padding-block:22px; }
+.lld-module .lld-assignment-rubric h3 { font-size:18px; }
+.lld-module :is(h1,h2,[id]) { scroll-margin-top:calc(var(--spacing-nav-height) + var(--spacing-nav-inset) + 28px); }
+@media(min-width:768px) and (prefers-reduced-motion:no-preference) {
+  .lld-studio-light { animation:lld-studio-enter 1100ms ease-out both; }
+  @keyframes lld-studio-enter { from { opacity:.35; scale:1.025; } to { opacity:1; scale:1; } }
+}
+@media(prefers-reduced-motion:reduce) {
+  .lld-module .lld-hero h1,.lld-spots>div>div { transform:none!important; }
+  .lld-module [data-learning-reveal] { transform:none!important; }
+}
+@media(pointer:coarse) { .lld-studio-light { display:none; } }
+@media(max-width:1000px) {
+  .lld-module .lld-reader { grid-template-columns:210px minmax(0,1fr); gap:24px; }
+}
+@media(max-width:767px) {
+  .lld-module [data-learning-reveal] { transform:none!important; }
+  .lld-module .lld-reader { display:flex; flex-direction:column; gap:0; }
+  .lld-module .lld-mobile-guide-picker { order:2; margin-top:20px; width:100%; }
+  .lld-module .lld-lesson { display:contents; }
+  .lld-module .lld-lesson-heading { order:1; }
+  .lld-module .lld-lesson>*:not(.lld-lesson-heading) { order:3; width:100%; }
+  .lld-module .lld-hero { padding-top:30px; }
+  .lld-studio-light { display:none; }
+  .lld-module .lld-hero h1 { font-size:clamp(2.7rem,10vw,4.5rem); }
+  .lld-overview-example .lld-spots>div { min-height:170px; }
+  .lld-overview-example .lld-spots .lld-car-art { width:64px; height:90px; }
+  .lld-overview-example .lld-empty-car { width:64px; height:90px; }
+  .lld-overview-example .lld-spots>div:before { top:10px; }
+  .lld-overview-example .lld-trace-result { min-height:84px; font-size:12px; text-align:left; }
+  .lld-module .lld-example-note { display:block; }
+  .lld-module .lld-catalog-cases .lld-curriculum,.lld-module .lld-catalog-assignments .lld-curriculum { display:block; }
+  .lld-module .lld-chapter { grid-template-columns:1fr; gap:20px; }
+  .lld-chapter>header { grid-template-columns:54px 1fr; }
+  .lld-chapter>header>strong { font-size:48px; }
+  .lld-module .lld-chapter h2 { font-size:24px; }
+  .lld-module .lld-catalog-cases .lld-page-heading { padding-right:0; min-height:0; }
+  .lld-casebook-drawing { position:relative; width:170px; height:170px; right:auto; top:auto; margin:22px auto; }
+  .lld-module .lld-catalog-assignments .lld-page-heading { padding:20px 0; }
+  .lld-module .lld-assignment-setup { grid-row:auto; position:static; }
+  .lld-module .lld-object-model { padding:12px; }
+  .lld-module .lld-lesson-heading h1 { font-size:clamp(1.9rem,7.5vw,2.7rem); }
+  .lld-module .lld-requirements-flow ol { grid-template-columns:repeat(2,1fr); gap:16px; }
+  .lld-visit-arrow { display:none; }
+}

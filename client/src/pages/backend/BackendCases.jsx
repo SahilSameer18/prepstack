@@ -5,13 +5,15 @@ import { backendTopics, backendTopicPath } from '../../data/backend/catalog';
 import { TopicPractice } from './BackendPractice';
 
 export default function BackendCases() {
+  const featured = cases.find(item => item.slug === 'worker-replay');
   return <article className="be-page-heading">
     <p className="be-breadcrumb">Backend Engineering / Service work</p>
-    <h1>Investigate. Change.<br />Verify recovery.</h1>
+    <h1>Practice on a service that can fail.</h1>
     <p className="be-lead">Eight small service investigations. Read the ticket, inspect the evidence, make a local change and defend the result.</p>
     <p className="be-caption">Invented service fixtures, realistic boundaries. No cloud account or paid tools. The optional starter tests initially fail; implement one case at a time. No work is saved in your account.</p>
+    {featured && <section className="be-case-feature"><div><p className="be-breadcrumb">Service investigation</p><h2>{featured.title}</h2><p>{featured.summary}</p><Link className="be-button" to={`/backend/practice/${featured.slug}`}>Investigate case <ArrowRight aria-hidden="true" /></Link></div><figure className="be-code"><figcaption>{featured.evidence[0].label}</figcaption><pre tabIndex={0}><code>{featured.evidence[0].text}</code></pre></figure></section>}
     <div className="be-start-grid">
-      {cases.map((item, index) => <Link key={item.id} className="be-start-link" to={`/backend/practice/${item.slug}`}>
+      {cases.map((item, index) => item === featured ? null : <Link key={item.id} className="be-start-link" to={`/backend/practice/${item.slug}`}>
         <span>{String(index + 1).padStart(2, '0')}</span><div><h2>{item.title}</h2><p>{item.summary}</p></div><ArrowRight />
       </Link>)}
     </div>

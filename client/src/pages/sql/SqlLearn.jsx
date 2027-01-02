@@ -1,20 +1,25 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '@phosphor-icons/react';
 import { modules } from '../../data/sql/modules';
+import { examplesById } from '../../data/sql/content';
+import Reveal from '../../components/ui/Reveal';
+import { SqlCode } from './SqlExample';
 const groups = [['Start with the basics', 0, 6], ['Build stronger queries', 6, 10], ['Use SQL in real services', 10, 14]];
 export default function SqlLearn() {
   return <>
     <header className="sql-heading">
-      <p className="sql-eyebrow">Learn SQL</p>
-      <h1>One clear path. Start here.</h1>
+      <h1>Learn SQL, step by step.</h1>
       <p className="sql-lead">Follow the modules in order, or return to the idea you need. Every module connects an explanation, an example and a small check.</p>
     </header>
+    <div className="sql-actions sql-curriculum-actions"><Link className="sql-button" to="/sql/learn/query-foundations">Start with query foundations <ArrowRight aria-hidden="true" /></Link><Link className="sql-text-link" to="/notes/dbms/dbms-sql">Open DBMS notes ↗</Link></div>
     <div className="sql-curriculum">
       <div>
-        {groups.map(([title, start, end]) => <section className="sql-module-group" key={title}>
+        {groups.map(([title, start, end], groupIndex) => <Reveal keepVisible as="section" delay={groupIndex * .08} className="sql-module-group" key={title}>
           <h2>
+            <span className="sql-chapter-number">0{groupIndex + 1}</span>{' '}
             {title}
           </h2>
+          <div className="sql-curriculum-code"><SqlCode sql={(() => { const example = examplesById[groupIndex === 1 ? 'm07-offsets' : modules[start].sections.find(section => section.caseId).caseId]; return example.sql || example.steps[0].sql; })()} label={`Example from module ${start + 1}`} /></div>
           {modules.slice(start, end).map(module => <Link to={`/sql/learn/${module.slug}`} key={module.id} className={`sql-module-row${module.order === 1 ? ' sql-first-row' : ''}`}>
             <span className="sql-index">
               {String(module.order).padStart(2, '0')}
@@ -23,7 +28,7 @@ export default function SqlLearn() {
               <strong>
                 {module.title}
               </strong>
-              <p>
+              <p className="sr-only">
                 {module.summary}
               </p>
             </div>
@@ -32,7 +37,7 @@ export default function SqlLearn() {
             </span>
             <ArrowRight aria-hidden="true" />
           </Link>)}
-        </section>)}
+        </Reveal>)}
       </div>
       <aside className="sql-aside">
         <p className="sql-eyebrow">Your first step</p>

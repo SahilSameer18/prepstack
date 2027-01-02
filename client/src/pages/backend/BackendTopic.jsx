@@ -4,6 +4,7 @@ import { ArrowRight } from '@phosphor-icons/react';
 import { useActiveHeading } from '../../hooks/useActiveHeading';
 import IdempotencyLesson from './BackendLesson';
 import MechanismTrace from './MechanismTrace';
+import BackendMobileOutline from './BackendMobileOutline';
 
 export default function BackendTopic() {
   const { topic, content, path } = useOutletContext();
@@ -22,6 +23,7 @@ function TopicArticle({ topic, content, path }) {
   }, [hash, content]);
   return <div className="be-lesson-layout"><article className="be-article">
     <p className="be-breadcrumb">{topic.groupTitle} / {topic.title}</p><h1>{content.title}</h1><p className="be-deck">{content.deck}</p><div className="be-goal"><strong>Your goal</strong><p>{content.goal}</p></div>
+    <BackendMobileOutline sections={content.sections.map(section => [section.id, section.title])} current={current} />
     {content.sections.map(section => <section id={section.id} key={section.id}>
       <h2>{section.title}</h2>{section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
       {section.bullets && <ul>{section.bullets.map(item => <li key={item}>{item}</li>)}</ul>}

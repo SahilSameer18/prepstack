@@ -1,12 +1,15 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import './sql.css';
+import './sql-refinement.css';
 export default function SqlLayout() {
+  const calm = useReducedMotion();
   return <div className="sql-module">
     <header className="sql-module-header">
       <NavLink to="/sql" end className="sql-module-name">SQL</NavLink>
       <nav aria-label="SQL sections">
         {[["/sql", "Overview"], ["/sql/learn", "Learn"], ["/sql/practice", "Practice"]].map(([to, label]) => <NavLink key={to} to={to} end={to === '/sql'}>
-          {label}
+          {({ isActive }) => <>{label}{isActive && <motion.span className="sql-nav-marker" layoutId="sql-nav-marker" transition={{ duration: calm ? 0 : .24, ease: [.23, 1, .32, 1] }} />}</>}
         </NavLink>)}
       </nav>
     </header>
