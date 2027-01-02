@@ -119,7 +119,12 @@ describe('Knowledge Phase 1: chunker, manifest, embedder & retriever', () => {
 
     for (const chunk of buildChunks()) {
       if (chunk.sourceType === 'notes') {
-        assert.ok(validNoteUrls.has(chunk.url), `Invalid note url: ${chunk.url}`);
+        const url = new URL(chunk.url, 'https://example.com');
+        assert.ok(validNoteUrls.has(url.pathname), `Invalid note url: ${chunk.url}`);
+        if (url.hash) {
+          const teaching = require('../src/shared/content/notesTeaching.json');
+          assert.ok(teaching.units.some(unit => unit.url === chunk.url), `Unknown teaching anchor: ${chunk.url}`);
+        }
       } else if (chunk.sourceType === 'roadmap') {
         assert.ok(validRoadmapUrls.has(chunk.url), `Invalid roadmap url: ${chunk.url}`);
       } else if (chunk.sourceType === 'dsa-guide') {

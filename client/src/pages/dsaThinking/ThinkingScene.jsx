@@ -1,15 +1,17 @@
 import { useId } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 // Each scene is explicit authored data. A trace's prose is never parsed into a graph.
 export default function ThinkingScene({ scene, selected = [], onSelect, label = 'Example representation' }) {
   const arrow = useId().replaceAll(':', '');
+  const reduced = useReducedMotion();
   if (!scene) return null;
   const { kind } = scene;
   if (kind === 'sequence' || kind === 'stack') {
     const values = (scene.values || []);
     return <figure className={`dt-scene dt-scene-${kind}`} aria-label={label}>
       {scene.caption && <figcaption>{scene.caption}</figcaption>}
-      <div className="dt-sequence" aria-label={kind === 'stack' ? 'Stack contents' : 'Positions and values'}>{values.map((value, index) => {
+      <div className={`dt-sequence${scene.range ? ' dt-sequence-range' : ''}`} style={scene.range ? { '--dt-columns': values.length, '--dt-range-size': scene.range[1] - scene.range[0] } : undefined} aria-label={kind === 'stack' ? 'Stack contents' : 'Positions and values'}>{scene.range && <motion.span className="dt-trace-boundary" aria-hidden="true" initial={false} animate={{ x: `${scene.range[0] * 100}%` }} transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 32 }} />}{values.map((value, index) => {
         const active = selected.includes(index) || (scene.range && index >= scene.range[0] && index < scene.range[1]);
         const marker = scene.markers?.filter(item => item.index === index).map(item => item.label).join(', ');
         const contents = <><span className="dt-sequence-index">{scene.labels?.[index] ?? index}</span><strong>{String(value)}</strong>{marker && <span className="dt-sequence-marker">{marker}</span>}</>;
@@ -45,7 +47,7 @@ export default function ThinkingScene({ scene, selected = [], onSelect, label = 
           if (edge.from === edge.to) return <g key={i}><path className="dt-self-loop" d={`M ${from.x - 12} ${from.y - 16} C ${from.x - 48} ${from.y - 65}, ${from.x + 48} ${from.y - 65}, ${from.x + 12} ${from.y - 16}`} markerEnd={scene.directed ? `url(#${arrow})` : undefined} />{edge.label && <text x={from.x} y={from.y - 48}>{edge.label}</text>}</g>;
           return <g key={i}><line x1={from.x} y1={from.y} x2={to.x} y2={to.y} markerEnd={scene.directed ? `url(#${arrow})` : undefined} />{edge.label && <text x={(from.x + to.x) / 2} y={(from.y + to.y) / 2 - 7}>{edge.label}</text>}</g>;
         })}
-        {nodes.map(node => { const point = points.get(node.id); return <g key={node.id}><circle cx={point.x} cy={point.y} r="20" /><text x={point.x} y={point.y + 5}>{node.label}</text></g>; })}
+        {nodes.map(node => { const point = points.get(node.id); return <g key={node.id}><circle cx={point.x} cy={point.y} r="20" data-active={scene.active?.includes(node.id) || undefined} data-visited={scene.visited?.includes(node.id) || undefined} /><text x={point.x} y={point.y + 5}>{node.label}</text></g>; })}
       </svg>
       <details className="dt-scene-text"><summary>Read the connections as text</summary><ul>{(scene.edges || []).map((edge, i) => <li key={i}>{nodes.find(node => node.id === edge.from)?.label ?? edge.from} {scene.directed ? '→' : '—'} {nodes.find(node => node.id === edge.to)?.label ?? edge.to}{edge.label ? ` (${edge.label})` : ''}</li>)}</ul></details>
     </figure>;

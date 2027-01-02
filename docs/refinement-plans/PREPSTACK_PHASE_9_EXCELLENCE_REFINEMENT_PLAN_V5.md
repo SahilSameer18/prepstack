@@ -1,3 +1,9 @@
+## Current 9.3 implementation checkpoint
+
+The owner authorized implementation and the final two-action sidebar design. The local Thinking and Sheets implementation is delivered; see [the evidence record](../content/checks/phase93-refinement-output.json). Keep original technical/preservation contracts below. All authored content and versions remain; original traces and static/text alternatives remain where a full structural simulator is not implemented. The extra Browse topics layer is replaced by topic links plus independent one-click expansion, keyboard support and mobile Topics control. Navigation preferences last only for the current app visit; they do not store learner data or change progress.
+
+474 client tests, full lint/build/SEO/governance and finite Java/content checks passed. The final URL-state correction then passed scoped lint and two focused browser checks. The owner requested stopping broad verification; no further full-suite rerun is claimed. Two stale Knowledge tests were corrected; the existing planner legacy remainder read-back failure remains outside this UI change, with planner/Today unchanged. Physical-device/learner/field-performance outcomes and deployment are not asserted. 9.4+ remains paused until the owner decides the next work.
+
 ## Latest owner confirmation and next scope
 
 All CS Notes are **verified by the owner; no further Notes content/UI review is needed**. The owner confirms the **embedding refresh is done**. This supersedes earlier pending Notes review/ingestion requirements for the delivered scope; retain historical check evidence. Client/server deployment was not newly confirmed. Next is 9.3 planning only: see [the eight-package delivery plan](#910-current-93-delivery-plan--thinking-and-sheets). No production changes or new embedding call.
@@ -1030,7 +1036,7 @@ Integrate this work within R6/R7 and G4, with shared R1 and §§14–15 regressi
 
 ### 9.10 Current 9.3 delivery plan — Thinking and Sheets
 
-**Status:** planning only, requested after the Notes work. No production changes, data migration, deployment or paid calls are authorized by this plan. Keep numbering: 9.3 includes DSA Thinking **and** DSA Sheets; 9.4 and later remain paused. This section makes §§9–15 executable; it does not replace their depth, preservation or release requirements. Source baseline: `bd78520de18b928e8692cbbd05f6c7bd7518d99a`. [Local planning inventory](../content/checks/phase93-refinement-plan-output.json) records counts, IDs, source hashes and the ten unchanged image hashes. Pin the implementation HEAD again before edits.
+**Status:** implementation subsequently authorized and delivered locally; see the current implementation checkpoint above. No deployment, migration or paid call was performed. Keep numbering: 9.3 includes DSA Thinking **and** DSA Sheets; 9.4 and later remain paused. This section makes §§9–15 executable; it does not replace their depth, preservation or release requirements. Source baseline: `bd78520de18b928e8692cbbd05f6c7bd7518d99a`. [Local planning inventory](../content/checks/phase93-refinement-plan-output.json) records counts, IDs, source hashes and the ten unchanged image hashes. Pin the implementation HEAD again before edits.
 
 **Latest Notes decision:** the owner confirms all CS Notes are reviewed and verified by them, with no further Notes content/UI review required. The owner also confirms the embedding refresh is done. These decisions supersede pending owner-review and ingestion wording for the delivered Notes scope. Preserve the approved Notes result; no repeat review or embedding run. This is owner confirmation, not a new agent database inspection or a confirmation of client/server deployment.
 

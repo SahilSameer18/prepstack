@@ -28,7 +28,7 @@ describe('Phase 4.5 local integration', () => {
   });
   it('exports only authored guide material and preserves every existing chunk', async () => {
     assert.deepEqual(await buildDsaKnowledge(), exported);
-    const base = buildChunks({ includeDsaThinking: false, includeLld: false, includeSql: false }), preview = buildChunks({ includeLld: false, includeSql: false });
+    const base = buildChunks({ includeDsaThinking: false, includeLld: false, includeSql: false, includeBackend: false, includeNotesTeaching: false }), preview = buildChunks({ includeLld: false, includeSql: false, includeBackend: false, includeNotesTeaching: false });
     assert.equal(buildChunks().length, manifest.totalChunks);
     assert.deepEqual(preview.slice(0, base.length), base);
     assert.equal(preview.length - base.length, 125);

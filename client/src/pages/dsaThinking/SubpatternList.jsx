@@ -1,5 +1,6 @@
 import ReadingText from '../../components/learning/ReadingText';
 import TracePlayer from './TracePlayer';
+import ThinkingCode from './ThinkingCode';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
@@ -41,7 +42,7 @@ export default function SubpatternList({ subpatterns }) {
                   <TracePlayer values={unit.example.values} trace={unit.example.trace} />
                   <details>
                     <summary className="cursor-pointer py-4 font-semibold text-brand">Compare this variation with Java</summary>
-                    <pre tabIndex={0} className="overflow-x-auto rounded-xl border border-ink/15 bg-card p-4 text-sm leading-relaxed"><code>{unit.example.code}</code></pre>
+                    <ThinkingCode text={unit.example.code} />
                     <ReadingText text={unit.example.codeNote} className="mt-3 text-sm text-muted" />
                   </details>
                 </>

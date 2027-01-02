@@ -9,6 +9,15 @@ const note = (over = {}) => ({ pattern: 'Greedy', timeComplexity: 'O(N)', spaceC
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
 const journal = (data = new Map()) => ({ getItem: (key) => data.get(key) ?? null, setItem: (key, value) => data.set(key, value), removeItem: (key) => data.delete(key) });
 describe('ordered, recoverable note saves', () => {
+  it('reports each note separately while another note is saving or failing', async () => {
+    const pending=deferred();const save=vi.fn().mockReturnValueOnce(pending.promise).mockRejectedValueOnce(new Error('offline'));
+    const q=createNoteSaveQueue({save,remove:vi.fn(),storage:journal(),userId:'status-account',delay:60000});
+    q.enqueue('a',{approach:'first'});const running=q.flush();
+    expect(q.statusFor('a')).toBe('saving');expect(q.statusFor('b')).toBe('saved');
+    pending.resolve();await running;expect(q.statusFor('a')).toBe('saved');
+    q.enqueue('b',{approach:'second'});await q.flush();expect(q.statusFor('b')).toBe('error');expect(q.statusFor('a')).toBe('saved');q.stop();
+  });
+
   it('still saves to the server when browser storage is unavailable', async () => {
     const blocked = () => { throw new Error('storage blocked'); };
     const save = vi.fn().mockResolvedValue(), states = [];

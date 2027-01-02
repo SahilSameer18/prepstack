@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowSquareOut, Article, FileText, YoutubeLogo } from "@phosphor-icons/react";
 import Tick from '../../../components/ui/Tick';
@@ -41,6 +41,8 @@ const ProblemRow = ({
   isCompleted,
   noteData,
   saveStatus,
+  pending = false,
+  onRetrySave,
   isDrawerOpen,
   onToggleSolved,
   onToggleDrawer,
@@ -49,6 +51,7 @@ const ProblemRow = ({
   onCloseDrawer,
 }) => {
   const calm = useReducedMotion();
+  const noteButton = useRef(null);
   // counts only the ticks the user makes now, so rows that load already solved do not pop
   const [tickPops, setTickPops] = useState(0);
   const hasNote = Boolean(
@@ -56,7 +59,7 @@ const ProblemRow = ({
   );
 
   return (
-    <div id={anchorId} className="sheet-problem border-b border-ink/[0.06] last:border-b-0">
+    <div id={anchorId} tabIndex={-1} className="sheet-problem border-b border-ink/[0.06] last:border-b-0">
       <div className={`group flex flex-col justify-between gap-2 py-2 transition-colors md:flex-row md:items-center md:gap-4 ${isDrawerOpen ? 'bg-ink/[0.03]' : 'hover:bg-ink/[0.02]'}`}>
         <div className="flex min-w-0 flex-1 items-center gap-3.5">
           {/* Solved tick */}
@@ -65,6 +68,8 @@ const ProblemRow = ({
             onClick={(e) => { if (!isCompleted) setTickPops((n) => n + 1); onToggleSolved(e, problem.link); }}
             className="-m-2.5 flex h-11 w-11 flex-shrink-0 cursor-pointer items-center justify-center active:scale-90"
             aria-pressed={isCompleted}
+            disabled={pending}
+            aria-busy={pending || undefined}
             aria-label={isCompleted ? `Mark ${problem.title} as unsolved` : `Mark ${problem.title} as solved`}
             title={isCompleted ? 'Mark as unsolved' : 'Mark as solved'}
           >
@@ -103,6 +108,7 @@ const ProblemRow = ({
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); onToggleDrawer(problem.link); }}
+            ref={noteButton}
             aria-expanded={isDrawerOpen}
             aria-label={hasNote ? `View or edit approach notes for ${problem.title}` : `Add approach notes for ${problem.title}`}
             title={hasNote ? 'View or edit approach & invariant notes' : 'Add approach notes'}
@@ -138,13 +144,15 @@ const ProblemRow = ({
       </div>
 
       <ProblemNoteDrawer
+        title={problem.title}
+        onRetry={onRetrySave}
         isOpen={isDrawerOpen}
         noteData={noteData}
         hasNote={hasNote}
         saveStatus={saveStatus}
         onUpdate={(updates) => onUpdateNote(problem.link, updates)}
         onClear={() => onClearNote(problem.link)}
-        onClose={onCloseDrawer}
+        onClose={() => { onCloseDrawer(); noteButton.current?.focus(); }}
       />
     </div>
   );

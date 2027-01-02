@@ -1,3 +1,31 @@
+## DSA learning, sidebar and Sheets refinement — local verification
+
+Implemented against V5 sections 9–15 and all ten saved references. Latest sidebar instruction is explicit: topic links navigate; separate disclosure buttons expand with one click. No extra Browse topics wrapper, native keyboard activation, Escape focus return, remembered public navigation choices and mobile Topics panel. Navbar/hero/Notes/Today/planner runtime and all authored DSA content/version identities remain unchanged.
+
+Executed evidence:
+
+- Full client: **474 tests / 43 files passed** (`.tmp/dsa93/client-final.log`). Focused DSA/Sheets/notes: **71 passed** (`focused-final.log`).
+- Full lint passed (`lint-complete.log`); the final URL-state handler change also passed file-scoped ESLint.
+- Production build/prerender/SEO passed: **517 pages, 248 indexable, zero SEO warnings**, existing large-chunk warnings (`build-final.log`). This build preceded the final URL-state correction, which was then checked in the live local Vite browser and scoped lint; no second full build per the owner's minimal-verification instruction.
+- Existing exact authored Java/reference checks passed: 15 linear guides/59 variations/45 tasks (609,313 reference assertions); 20 advanced guides/66 variations/60 tasks (34,311 reference assertions). Activity checker:73 activities/132 questions/103 finite reference checks. `phase93-content-check.cjs` records all retained unit IDs/hashes/teaching fields and dispositions; this is finite verification, not comprehensive independent human review.
+- Full server: **1,303 passed / 3 failed / 1,306 tests**. Two obsolete Knowledge assumptions were corrected: isolate the original DSA prefix check from newer Backend/Notes teaching units; validate Notes teaching fragments against their authored units. Both corrected checks pass in isolation (`knowledge-regression-final.log`). The existing planner legacy split-remainder read-back failure at `server/test/plan-api.test.js:528` reproduces in isolation; diagnostic confirms the first rebuild has correct partial data but read-back after direct legacy-field removal does not restore it. No planner/Today runtime changes were made. Full server suite is not claimed green.
+- Earlier browser runs covered home themes/1440/768/390, guide/reset/code/graph and reduced motion/320, then proper sidebar click/keyboard/mobile, authenticated Sheets progress+notes retry/persistence, saved hint refresh/account isolation, mixed skip/recap and font/zoom/accessibility sampling. Initial locator and auth-refresh classification issues in new tests were corrected. A rapid clue/search sequence exposed a real stale-URL update; repaired with the latest requested search params. Owner asked to stop broad verification; batch stopped rather than claimed complete.
+- **Final targeted browser run: two passed** (`browser-focused.log`): guest help/draft/scratchpad privacy and rapid clue/search context across reload. No broad rerun afterward. A physical phone, human learning study, Firefox/Safari, full WCAG/field performance and live deployment are not claimed.
+- Governance passed with zero open corrections.672 protected baseline source files byte-identical;21 intended existing client source files changed. All35 guides125 variations105 self-review tasks17 sets73 activities132 questions remain. No dependency, paid call, live DB/embedding operation, commit or push. Existing CS Notes owner verification and completed embedding refresh remain recorded.
+
+[Implementation evidence](docs/content/checks/phase93-refinement-output.json). [Full retained content ledger](docs/content/checks/phase93-content-audit.json). Screens and local video traces: `.tmp/dsa93/screens` and `.tmp/browser-results`.
+
+Owner-only commands (not executed):
+
+```powershell
+git add client/src/pages/dsaThinking client/src/pages/DsaSheets client/src/hooks/problemNotesSync.js client/src/hooks/problemNotesSync.test.js client/src/hooks/useProblemNotes.js client/e2e/dsa-refinement.spec.js
+git add server/test/dsa-integration.test.js server/test/knowledge-phase1.test.js docs/content/checks/phase93-content-check.cjs docs/content/checks/phase93-content-audit.json docs/content/checks/phase93-refinement-output.json docs/content/checks/dsa-thinking-activities-output.json
+git add BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md docs/refinement-plans/phase9-inspiration/README.md
+git commit -m "Refine DSA learning navigation and practice sheets"
+```
+
+No embedding command is needed for this presentation/state update: canonical public DSA teaching export and manifests are unchanged; private answers/notes remain excluded.
+
 ## DSA refinement planning and owner Notes confirmation
 
 Planning-only update: reviewed refined V5 DSA sections 9–15 and the existing A1–A18/42-section audit; inspected current discovery/guide/practice/history, mixed/help and Sheets/notes persistence code; recounted canonical local source definitions without opening environment files or connecting to a database. Verified all ten saved DSA SHA256 hashes. Current source baseline: `bd78520de18b928e8692cbbd05f6c7bd7518d99a`.

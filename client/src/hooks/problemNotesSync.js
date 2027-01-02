@@ -112,6 +112,7 @@ export const createNoteSaveQueue = ({ save, remove, storage, userId, onStatus = 
   };
   const queue = {
     connect(listener, loaded) { onStatus = listener; ready = loaded; stopped = false; },
+    statusFor: link => failed.has(link) ? 'error' : pending.has(link) || running.has(link) ? 'saving' : 'saved',
     pendingNotes: () => Object.fromEntries([...pending].map(([link, entry]) => [link, entry.note])),
     enqueue(link, note) {
       if (stopped) return;

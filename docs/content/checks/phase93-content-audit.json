@@ -1,0 +1,3688 @@
+{
+  "status": "All retained units inventoried; finite contracts verified. Independent technical and learner review not claimed.",
+  "guides": 35,
+  "variations": 125,
+  "selfReviewTasks": 105,
+  "checkedActivities": 73,
+  "questions": 132,
+  "checks": [
+    "Stable source hashes/IDs/versions",
+    "Conditions/proof/limits/costs/code and finite trace fields",
+    "Client and canonical server activity mirror",
+    "Existing Java reference check outputs recorded separately"
+  ],
+  "guideLedger": [
+    {
+      "id": "inward-pointers",
+      "source": "client/src/pages/dsaThinking/content/linear/inward-pointers.js",
+      "sha256": "7f2de045afcaaecb98a374d20f9c7ef1fae4c85f0392a66a1543e6d5510b717a",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "sorted-pair",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "symmetric-ends",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "anchor-and-pair",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "limiting-wall",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "side-bounded-water",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-001",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-002",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-003",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "foundations",
+      "source": "client/src/pages/dsaThinking/content/linear/foundations.js",
+      "sha256": "8b0bd8329170d899f9800dbe0d99a45d0eaf1377a7bb01c03d1e967344c86514",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "output-contract",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "trace-state",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "boundaries-and-cost",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-004",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-005",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-006",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "hashing",
+      "source": "client/src/pages/dsaThinking/content/linear/hashing.js",
+      "sha256": "3255af7ef8d0f48c5e2ce4a3b6779b77b957f2f7afeb10618001146d28b5e295",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "complement-lookup",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "frequency-counts",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "canonical-grouping",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "set-runs",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-007",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-008",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-009",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "prefix-difference",
+      "source": "client/src/pages/dsaThinking/content/linear/prefix-difference.js",
+      "sha256": "2c1ae7e06f109387a6a6ae3574b5554b7c7295277d19fc503563d6dec99bc2c8",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "static-range-sums",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "prefix-frequency",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "offline-difference",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "rectangle-prefix",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "prefix-suffix-product",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-010",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-011",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-012",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "read-write-pointers",
+      "source": "client/src/pages/dsaThinking/content/linear/read-write-pointers.js",
+      "sha256": "26bba0dee0390bc7f02aef56f688f65c5f83f01b6af3411f6b6cae7679a540b6",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "stable-filter",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "sorted-deduplication",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "three-way-partition",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-013",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-014",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-015",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "fixed-window",
+      "source": "client/src/pages/dsaThinking/content/linear/fixed-window.js",
+      "sha256": "e236f7a1cbbd4703db11f6a743b90441e5403ef67bce98188c26cd157121c040",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "fixed-sum",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "fixed-frequency",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "fixed-anagram",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-016",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-017",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-018",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "variable-window",
+      "source": "client/src/pages/dsaThinking/content/linear/variable-window.js",
+      "sha256": "15f6e00ff0bc737825237648f73597d138a58e1690a80374e23ce8afcfa0d5da",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "longest-at-most",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "shortest-nonnegative-sum",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "minimum-cover",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "exactly-k-via-at-most",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "last-seen-jump",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-019",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-020",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-021",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "sorting-selection",
+      "source": "client/src/pages/dsaThinking/content/linear/sorting-selection.js",
+      "sha256": "2bdc895014025ee130113b14dc5de2a4fd8d8ecf702c6a4e2f451f90686c17d2",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "sort-and-scan",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "merge-sorted-streams",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "partition-selection",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "merge-inversions",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-022",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-023",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-024",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "binary-search",
+      "source": "client/src/pages/dsaThinking/content/linear/binary-search.js",
+      "sha256": "b3de001f0688136dd530fa2c74bb2b9ab39f8623733fe5f753ce54c782a2206d",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "lower-upper-bound",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "monotone-predicate",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "rotated-order",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "search-answer-space",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "row-major-search",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-025",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-026",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-027",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "stack-queue",
+      "source": "client/src/pages/dsaThinking/content/linear/stack-queue.js",
+      "sha256": "0bb042cb45bfa21f23189a8e50f356cf75a26f97d8a9e09a163894a0b18edb5a",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "nested-delimiters",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 4,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "postfix-evaluation",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "fifo-simulation",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 4,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-028",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-029",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-030",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "monotonic-stack-deque",
+      "source": "client/src/pages/dsaThinking/content/linear/monotonic-stack-deque.js",
+      "sha256": "9f31541e124d5f15413b165fb113cef1a8ed4efc0f9b2c177207faa72271d511",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "next-greater",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "histogram-boundaries",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "window-extreme",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "negative-sum-shortest",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-031",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-032",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-033",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "intervals-sweep",
+      "source": "client/src/pages/dsaThinking/content/linear/intervals-sweep.js",
+      "sha256": "b3ddf86a280eff76895afd1abe9612fbb49a965cfdd85d31267083be9ee0a839",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "merge-closed",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "half-open-peak",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "union-length",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-034",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-035",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-036",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "greedy",
+      "source": "client/src/pages/dsaThinking/content/linear/greedy.js",
+      "sha256": "42441c03dbad3da8570cefca7deb338e735b4851ed57f272ea2883e60c024cbc",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "earliest-finish",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "farthest-reachable",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "minimum-jump-layers",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-037",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-038",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-039",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "running-state",
+      "source": "client/src/pages/dsaThinking/content/linear/running-state.js",
+      "sha256": "902f5f4267a223e2f1cc814d380339183077c2a8a222931f1a470a1a253f7b95",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "kadane-ending-here",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 4,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "product-extremes",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "majority-candidate",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "two-majority-candidates",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "earlier-minimum",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-040",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-041",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-042",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "matrix-traversal",
+      "source": "client/src/pages/dsaThinking/content/linear/matrix-traversal.js",
+      "sha256": "4f6c80fcb3c70756c6cae2afac987cf75993e746bcc359b69e095d39621c0fdf",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "spiral-boundaries",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "square-rotation",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "row-column-markers",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "staircase-search",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-043",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-044",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-045",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "linked-pointers",
+      "source": "client/src/pages/dsaThinking/content/advanced/linked-pointers.js",
+      "sha256": "dcfd9e1d426c9c55b313eed2ae39367e566813525bb3cdd9107bf2d74ca4953d",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "save-next-reverse",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "dummy-gap-removal",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "slow-fast-entry",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "merge-linked-frontiers",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-046",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-047",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-048",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "recursion",
+      "source": "client/src/pages/dsaThinking/content/advanced/recursion.js",
+      "sha256": "39c1dd9a276edeb8fd729c50e145c5db9919bc759cb6e9665a62178740065ff3",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "recursive-contract",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "divide-shrinking-region",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "reuse-one-half-result",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-049",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-050",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-051",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "backtracking",
+      "source": "client/src/pages/dsaThinking/content/advanced/backtracking.js",
+      "sha256": "3a2da66165605e302bf7a107480339514a6b5f8e24381f029760b86e58001a98",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "subset-choose-skip",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "permutation-used-choices",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "positive-combination-pruning",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "grid-path-undo",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-052",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-053",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-054",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "tree-dfs",
+      "source": "client/src/pages/dsaThinking/content/advanced/tree-dfs.js",
+      "sha256": "b8cd48a74e25db382c3b2f6bf5082e101dcd45e65c1392b91e3e9ec3c062916a",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "subtree-height-diameter",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "root-leaf-carried-state",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "tree-path-gain",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "lowest-common-identity",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-055",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-056",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-057",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "tree-bfs",
+      "source": "client/src/pages/dsaThinking/content/advanced/tree-bfs.js",
+      "sha256": "80c2e49543db1b7fc9a96b67b515f58cf20bd4be06bd8c3440a60b5860ed0683",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "snapshot-level-size",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "first-real-leaf",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-058",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-059",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-060",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "bst",
+      "source": "client/src/pages/dsaThinking/content/advanced/bst.js",
+      "sha256": "75fb16d490c39dc0c750010fa855f0ceb06b7d875618c610cee9bf64d74b4cba",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "bst-safe-subtree",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "ancestor-bounds",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "inorder-rank",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-061",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-062",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-063",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "heaps",
+      "source": "client/src/pages/dsaThinking/content/advanced/heaps.js",
+      "sha256": "5cb43958f29525bb81a03100da80e82c1cd75c4eb86298fdd583807dceadf9ea",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "bounded-top-k",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "heap-merge-frontiers",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "two-heap-median",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-064",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-065",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-066",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "trie",
+      "source": "client/src/pages/dsaThinking/content/advanced/trie.js",
+      "sha256": "89ec8e79c13edce31cc20957564ce999e91aa8e9c9415e875c94e600f4cda4ad",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "trie-terminal-prefix",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "trie-wildcard-branching",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-067",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-068",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-069",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "graph-traversal",
+      "source": "client/src/pages/dsaThinking/content/advanced/graph-traversal.js",
+      "sha256": "282e073b52d73906a7a46ce8a6efe8f4219c99c3fee6b9e0dd5c0c39b76e168d",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Existing trace plus added queue/component walkthrough",
+      "variations": [
+        {
+          "id": "component-outer-loop",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "multi-source-grid",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "bipartite-colouring",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "state-key-inventory",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-070",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-071",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-072",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "topological-order",
+      "source": "client/src/pages/dsaThinking/content/advanced/topological-order.js",
+      "sha256": "9486540af3585f9392fe61b80cb2b29a795ac7509856f2d41180fe72f0c543aa",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "unmet-dependency-queue",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "active-finished-dfs",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-073",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-074",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-075",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "dsu",
+      "source": "client/src/pages/dsaThinking/content/advanced/dsu.js",
+      "sha256": "c4a96d1e8812cad85bbb12d3ab3e1d730ce870de65e2666dea051bee7b884dbf",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "union-connectivity",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "union-cycle-edge",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-076",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-077",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-078",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "shortest-paths",
+      "source": "client/src/pages/dsaThinking/content/advanced/shortest-paths.js",
+      "sha256": "f7512cbf356a83cd8d28288e9ef80a15f4ec286d8fd030b878279c848bd1d870",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "nonnegative-relaxation",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "zero-one-relaxation",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "negative-edge-passes",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "all-pairs-intermediate",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-079",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-080",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-081",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "mst",
+      "source": "client/src/pages/dsaThinking/content/advanced/mst.js",
+      "sha256": "7018cd39328422002c5b1faf7e44ad11e6d06c32a5cb5676010ba8fa875777d7",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "kruskal-safe-join",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "prim-cut-frontier",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-082",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-083",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-084",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "graph-structure",
+      "source": "client/src/pages/dsaThinking/content/advanced/graph-structure.js",
+      "sha256": "a4611e252ffc16cd08849e60c88a4afaa2a31257844cfde6cd34e6dde6cd03aa",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "lowlink-bridge-identity",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "lowlink-cut-root",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "mutual-reachability-reference",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "euler-edge-contract",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-085",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-086",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-087",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "dp-state",
+      "source": "client/src/pages/dsaThinking/content/advanced/dp-state.js",
+      "sha256": "eb8ea18957919d2c643903b7468b38536f51eb091f1eac42356c52fceb0c7b49",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "memo-complete-state",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "grid-dependency-order",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "minimum-unreachable-state",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-088",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-089",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-090",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "dp-variants",
+      "source": "client/src/pages/dsaThinking/content/advanced/dp-variants.js",
+      "sha256": "784f4467e2ec233049d9082e2c76cf50d372a85ebfdc1c0a41109e6cc2b5934b",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "zero-one-capacity",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "unbounded-capacity",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "sequence-reconstruction",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "strict-increasing-tails",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "tree-selected-state",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "interval-split-order",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "subset-assignment-state",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "digit-state-reference",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-091",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-092",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-093",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "bits",
+      "source": "client/src/pages/dsaThinking/content/advanced/bits.js",
+      "sha256": "18a324cd12fcb6f94ee62a19d1e07a7ba393ec5417f8007154505222c3642b0d",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "xor-paired-counts",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "fixed-width-one-bits",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "bounded-subset-masks",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 3,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-094",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-095",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-096",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "source": "client/src/pages/dsaThinking/content/advanced/math.js",
+      "sha256": "c2bc43bd029c3f0109b88eb03a28d5880f3ca7a904a8dfa97b04a854292c3c3d",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "remainder-gcd",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "exact-choice-count",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "exact-turn-orientation",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-097",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-098",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-099",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "string-matching",
+      "source": "client/src/pages/dsaThinking/content/advanced/string-matching.js",
+      "sha256": "0bf6feef71be7ebf4c10a859a25d5b33c708c66248aeeb46a7978fec48562844",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "kmp-border-fallback",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "z-prefix-window",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "hash-filter-exact-check",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-100",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-101",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-102",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    },
+    {
+      "id": "range-structures",
+      "source": "client/src/pages/dsaThinking/content/advanced/range-structures.js",
+      "sha256": "8b8a75ef0e04de8ac78231edd1a84c3c0bd4e94d89529635553d57e00be2b843",
+      "disposition": "Restructure",
+      "reason": "Keep authored depth and source identity; clearer guide navigation, prose rendering, Java copy and reset.",
+      "scene": "Authored manually stepped values/text trace; no claim of full structure simulation",
+      "variations": [
+        {
+          "id": "dynamic-sum-reference",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 2,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "associative-summary-reference",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        },
+        {
+          "id": "range-update-contract-reference",
+          "disposition": "Keep",
+          "reason": "Conditions, reasoning, failure cases, costs, Java and finite trace retained; shared presentation/reset/copy improvements apply.",
+          "traceSteps": 1,
+          "technicalEvidence": "Exact authored Java and independent finite reference checkers; not exhaustive proof or human learner review"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "dev-dsa-check-103",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-104",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        },
+        {
+          "id": "dev-dsa-check-105",
+          "disposition": "Keep",
+          "assessment": "Original self-review; not automatically graded"
+        }
+      ]
+    }
+  ],
+  "activityLedger": [
+    {
+      "id": "reasoning-001",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "position",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-002",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "needed",
+          "kind": "number",
+          "skills": [
+            "T05"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "timing",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-003",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "formula",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-004",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "sum",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "move",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-005",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "length",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "order",
+          "kind": "order",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-006",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "next",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "best",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-007",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "length",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "shrink",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-008",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "rank",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "original",
+          "kind": "select",
+          "skills": [
+            "T01"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-009",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "first",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "last",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-010",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "valid",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "waiting",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-011",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "wait",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "remove",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-012",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "boundary",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-013",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "first",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-014",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "best",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "zero",
+          "kind": "select",
+          "skills": [
+            "T01"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-015",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "order",
+          "kind": "order",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-016",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "head",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "save",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-017",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "suffix",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "base",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-018",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "undo",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-019",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "height",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "sum",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-020",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "level",
+          "kind": "multi",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-021",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "path",
+          "kind": "order",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-022",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "largest",
+          "kind": "multi",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-023",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "prefix",
+          "kind": "select",
+          "skills": [
+            "T01"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "word",
+          "kind": "select",
+          "skills": [
+            "T01"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-024",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "groups",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-025",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "ready",
+          "kind": "multi",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "after",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-026",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "cost",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-027",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "groups",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "merge",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-028",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "skip",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-029",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "bridge",
+          "kind": "multi",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-030",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "unreachable",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-031",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "best",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "direction",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-032",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "xor",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "ones",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-033",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "gcd",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-034",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "starts",
+          "kind": "multi",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-035",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "changed",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "range",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-036",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "value",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-037",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "keep",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-038",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-039",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "value",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-040",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "pair",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-041",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "result",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-042",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-043",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "visits",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-044",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-045",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "guided",
+      "questions": [
+        {
+          "id": "position",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-046",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "best",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-047",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "length",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-048",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "exists",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "count",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-049",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "same",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-050",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-051",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "position",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "valid",
+          "kind": "multi",
+          "skills": [
+            "T06"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-052",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "coins",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-053",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "cost",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-054",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "diagnostic",
+      "questions": [
+        {
+          "id": "contract",
+          "kind": "select",
+          "skills": [
+            "T01"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "trace",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "property",
+          "kind": "select",
+          "skills": [
+            "T05"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "boundary",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "test",
+          "kind": "select",
+          "skills": [
+            "T11"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-055",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "diagnostic",
+      "questions": [
+        {
+          "id": "contract",
+          "kind": "select",
+          "skills": [
+            "T01"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "trace",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "property",
+          "kind": "select",
+          "skills": [
+            "T05"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "boundary",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "test",
+          "kind": "select",
+          "skills": [
+            "T11"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-056",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "distinct",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "memory",
+          "kind": "select",
+          "skills": [
+            "T09"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-057",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "open",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "change",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-058",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "height",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "parts",
+          "kind": "select",
+          "skills": [
+            "T03"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-059",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "moves",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "repeat",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "work",
+          "kind": "select",
+          "skills": [
+            "T09"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-060",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "start",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "remove",
+          "kind": "select",
+          "skills": [
+            "T12"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-061",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "half",
+          "kind": "select",
+          "skills": [
+            "T01"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "closed",
+          "kind": "select",
+          "skills": [
+            "T12"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-062",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "payment",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "rule",
+          "kind": "select",
+          "skills": [
+            "T12"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-063",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "count",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "stop",
+          "kind": "select",
+          "skills": [
+            "T12"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-064",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "change",
+          "kind": "select",
+          "skills": [
+            "T07"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-065",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "routes",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "parts",
+          "kind": "select",
+          "skills": [
+            "T03"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-066",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "once",
+          "kind": "number",
+          "skills": [
+            "T01"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "reuse",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "changed",
+          "kind": "select",
+          "skills": [
+            "T12"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-067",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "first",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "baseline",
+          "kind": "select",
+          "skills": [
+            "T04"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "keep",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-068",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "matches",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "comparisons",
+          "kind": "number",
+          "skills": [
+            "T09"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "baseline",
+          "kind": "select",
+          "skills": [
+            "T04"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-069",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "size",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "signed",
+          "kind": "select",
+          "skills": [
+            "T12"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-070",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "total",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "reads",
+          "kind": "number",
+          "skills": [
+            "T09"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "cached",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-071",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "independent",
+      "questions": [
+        {
+          "id": "result",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "returns",
+          "kind": "order",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "smaller",
+          "kind": "select",
+          "skills": [
+            "T03"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-072",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "next",
+          "kind": "select",
+          "skills": [
+            "T08"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "policy",
+          "kind": "select",
+          "skills": [
+            "T12"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    },
+    {
+      "id": "reasoning-073",
+      "version": 1,
+      "disposition": "Keep",
+      "mode": "transfer",
+      "questions": [
+        {
+          "id": "cost",
+          "kind": "number",
+          "skills": [
+            "T02"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        },
+        {
+          "id": "final",
+          "kind": "select",
+          "skills": [
+            "T12"
+          ],
+          "disposition": "Keep",
+          "feedback": true
+        }
+      ],
+      "hints": 3
+    }
+  ],
+  "limits": [
+    "Sources retained; no claim of fresh primary-source review of all old claims.",
+    "Static/value trace alternatives remain where no full structural simulation exists.",
+    "No human learning outcomes, physical-device or production check asserted."
+  ]
+}

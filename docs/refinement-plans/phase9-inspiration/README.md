@@ -1,3 +1,17 @@
+## DSA Thinking and Sheets refinement — implemented locally
+
+The owner authorized end-to-end 9.3 implementation, then approved separate topic links and expand buttons. The sidebar now expands on one click without navigation, keeps deliberate choices during navigation, reveals the current topic by default, marks the current guide/variation, supports keyboard/Escape focus, and has a mobile Topics panel. The extra Browse topics layer is removed.
+
+Delivered: problem-led Thinking home and exact stepped window, optional starting-point choices, query-preserving topic/clue explorer, compact guide outline, simple baseline before the trace, Java copy/reset, an actual graph queue/component walkthrough, focused practice, version-aware question-level evidence/history, and all five Sheets in the comparative Practice Ledger. Sheet toggles serialize and require a fresh read after uncertain writes; inline personal notes retain account-specific recovery, per-note save status and explicit retry. Notes, navbar, hero, shared fonts/theme and planner/Today runtime remain unchanged.
+
+Preservation: all 35 guides / 125 variations / 105 self-review tasks / 17 legacy sets / 73 checked activities / 132 questions and source/version identities remain. 672 baseline source files are byte-identical; 21 intended existing client source files changed. No new dependency, migration, live database operation, embedding call, commit or deployment. CS Notes remain owner verified with embeddings owner confirmed complete.
+
+Verification: 474 client tests, 71 focused checks, full client lint, production build/prerender/SEO (517 pages / 248 indexable / zero SEO warnings), governance and exact-Java/independent finite content checks passed. The last URL-state correction passed scoped lint and two focused browser checks; no broad rerun afterward, per owner request. Earlier browser work exercised desktop/mobile light/dark, guide/reset/graph, single-click sidebar/keyboard, real sheet solves and notes retry, account hint isolation, mixed recap and zoom/reduced motion. The broader batch was stopped at owner request rather than claimed fully passed.
+
+The full server run had 1,303/1,306 passing tests. Two stale Knowledge contracts were corrected and pass in isolation; one existing planner legacy split-remainder read-back failure remains reproducible. Planner/Today source is byte-identical and this unrelated failure is recorded, not silently waived. Existing large-chunk warnings remain. Human learning observations, physical devices and field performance are not claimed. Local implementation is delivered; deployment and complete cross-site closure are separate.
+
+[Implementation evidence](../../../docs/content/checks/phase93-refinement-output.json). [Delivery plan](../../../docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md#910-current-93-delivery-plan--thinking-and-sheets).
+
 ## Current decision: plan DSA Thinking and Sheets; Notes verified by owner
 
 The owner confirms **all CS Notes are reviewed and verified by them; no further Notes content/UI review is required**, and confirms the **embedding refresh is completed**. This supersedes pending Notes review/ingestion wording below. Historical technical results remain unchanged; no new agent Atlas check or client/server deployment is claimed.

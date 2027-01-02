@@ -10,6 +10,8 @@ import { catalog, guidePath, practicePath, topicsForPattern, areasForGuide, topi
 import { useThinkingContent } from './useThinkingContent';
 import ThinkingState from './ThinkingState';
 import TracePlayer from './TracePlayer';
+import ThinkingCode from './ThinkingCode';
+import ComponentWalkthrough from './ComponentWalkthrough';
 import SubpatternList from './SubpatternList';
 import { rememberHelp } from './previewSession';
 
@@ -77,7 +79,7 @@ function GuideBody({ guide, pattern }) {
         <details className="my-6 border-y border-ink/10 py-2">
           <summary className="cursor-pointer py-4 font-semibold text-brand">Java types and helpers used below</summary>
           <p className="mb-3 text-sm leading-relaxed text-muted">Place these shared definitions and the example methods inside one class. Examples use java.util and, where needed, java.math.BigInteger.</p>
-          <pre tabIndex={0} className="overflow-x-auto rounded-xl border border-ink/15 bg-card p-4 text-sm leading-relaxed"><code>{[guide.supportCode].flat().join('\n\n')}</code></pre>
+          <ThinkingCode text={[guide.supportCode].flat().join('\n\n')} />
         </details>
       )}
       <section id="guide-approach" className="learning-guide-section">
@@ -90,8 +92,10 @@ function GuideBody({ guide, pattern }) {
         <div className="min-w-0 space-y-6 pb-5">
           <h3 className="text-lg font-semibold">{guide.example.title}</h3>
           <ReadingText text={guide.example.prompt} className="text-base leading-relaxed text-fg-3" />
+          <section id="guide-baseline"><h3 className="dt-topic-heading">Try the simple way</h3><ReadingText text={guide.baseline} className="text-sm leading-relaxed text-fg-3" /></section>
+          <h3 className="dt-topic-heading">Follow the decisions</h3>
           <TracePlayer values={guide.example.values} trace={guide.example.trace} />
-          <ReadingText text={guide.baseline} className="text-sm leading-relaxed text-fg-3" />
+          {guide.patternId === 'graph-traversal' && <ComponentWalkthrough />}
           <section aria-labelledby="partial-check-heading">
             <h3 id="partial-check-heading" className="mb-4 text-lg font-semibold">Supply the missing decision</h3>
             <p className="mb-4 text-sm leading-relaxed text-muted">This is a separate check. Use the input stated in the question below, rather than the current walkthrough step.</p>
@@ -99,14 +103,14 @@ function GuideBody({ guide, pattern }) {
           </section>
           <details>
             <summary className="cursor-pointer py-4 font-semibold text-brand">Compare with Java</summary>
-            <pre tabIndex={0} className="overflow-x-auto rounded-xl border border-ink/15 bg-card p-4 text-sm leading-relaxed"><code>{guide.example.code}</code></pre>
+            <ThinkingCode text={guide.example.code} />
             <ReadingText text={guide.example.codeNote} className="mt-3 text-sm leading-relaxed text-muted" />
           </details>
         </div>
       </section>
       <div className="space-y-7">
         {guide.reasoning.slice(1).map((section) => (
-          <section key={section.title}>
+          <section key={section.title} id={`guide-reasoning-${guide.reasoning.indexOf(section)}`} className="learning-guide-section">
             <h2 className="font-display text-xl font-bold">{section.title}</h2>
             <ReadingText text={section.text} className="mt-2 text-base leading-relaxed text-fg-3" />
           </section>

@@ -10,7 +10,10 @@ export const useProblemNotes = () => {
   const { user } = useAuth();
   const userId = user?._id || user?.id;
   const [visible, setVisible] = useState({ userId: null, notes: {} });
-  const [saveStatus, setSaveStatus] = useState('saved');
+  const [saveState, setSaveState] = useState({ status: 'saved' });
+  const saveStatus = saveState.status;
+  const [readError, setReadError] = useState(null);
+  const [reload, reloadNotes] = useState(0);
   const mapRef = useRef({});
   const queueRef = useRef(null);
 
@@ -24,7 +27,7 @@ export const useProblemNotes = () => {
     const ready = new Promise((resolve) => { allowWrites = resolve; });
     const edited = new Set();
     const queue = createNoteSaveQueue({ save: saveNote, remove: deleteNote, storage, userId, ready,
-      onStatus: (status) => { if (live) setSaveStatus(status); } });
+      onStatus: (status) => { if (live) setSaveState({ status }); } });
     const recovered = queue.pendingNotes();
     queueRef.current = { queue, edited };
     const apply = (base) => {
@@ -38,6 +41,7 @@ export const useProblemNotes = () => {
       try {
         const serverMap = listToMap((await listNotes())?.data?.notes);
         if (!live) return;
+        setReadError(null);
         const local = readLocalNotes(storage);
         loaded = mergeNotes(local, serverMap);
         apply(loaded);
@@ -48,7 +52,7 @@ export const useProblemNotes = () => {
           const fresh = listToMap((await listNotes())?.data?.notes);
           if (live) apply(fresh);
         }
-      } catch { if (live) { apply(loaded); setSaveStatus('error'); } }
+      } catch { if (live) { apply(loaded); setReadError(userId); setSaveState({ status: 'error' }); } }
       finally { allowWrites(); }
       if (live) void queue.flush();
     })();
@@ -65,7 +69,7 @@ export const useProblemNotes = () => {
       queue.stop(); // Pending text stays recoverable even if the browser cancels a request.
       queueRef.current = null;
     };
-  }, [userId]);
+  }, [userId, reload]);
 
   const changeNote = (link, note) => {
     const current = queueRef.current;
@@ -78,5 +82,7 @@ export const useProblemNotes = () => {
   };
   const updateNote = (link, updates) => changeNote(link, { ...(mapRef.current[link] || {}), ...updates, problemLink: link });
   const clearNote = (link) => changeNote(link, null);
-  return { notesMap: visible.userId === userId ? visible.notes : {}, updateNote, clearNote, saveStatus };
+  const saveStatusFor = link => visible.userId !== userId ? 'loading' : readError === userId ? 'load-error' : queueRef.current?.queue.statusFor(link) || saveStatus;
+  const retrySave = () => { if (readError === userId) reloadNotes(value => value + 1); else if (queueRef.current) void queueRef.current.queue.flush(); };
+  return { saveStatusFor, retrySave, notesMap: visible.userId === userId ? visible.notes : {}, updateNote, clearNote, saveStatus };
 };

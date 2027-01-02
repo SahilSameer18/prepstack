@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight, CaretDown, MagnifyingGlass } from '@phosphor-icons/react';
 import ThinkingSidebar from './ThinkingSidebar';
 import TopicSketch from './TopicSketch';
@@ -29,50 +29,46 @@ function TopicCard({ topic }) {
 }
 
 function TopicPage({ topic, headingRef }) {
-  // Match the approved desktop/mobile defaults without resetting the reader's choices on resize.
-  const [initiallyOpen] = useState(() => window.matchMedia('(min-width: 768px)').matches ? 2 : 1);
-  return (
-    <div className="dt-topic-layout"><ThinkingSidebar area={topic} /><article className="dt-topic-main [overflow-wrap:anywhere]">
-      <Link to="/dsa/thinking" className="mb-3 inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-brand"><ArrowLeft aria-hidden="true" />All topics</Link>
-      <h1 ref={headingRef} tabIndex={-1} style={{ outline: 'none' }} className="font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">{topic.title}</h1>
-      <p className="dt-intro">{topic.description} Choose what you want to work out, then learn when an approach fits.</p>
-      <TopicSketch topic={topic.id} />
-      <h2 className="dt-topic-heading">Choose the problem you want to solve</h2>
-      <div className="dt-approach-grid">
-        {topic.groups.map((id, index) => {
-          const group = TOPIC_GROUPS[id];
-          if (group.links.length === 1) {
-            return (
-              <section key={id} className="dt-approach-card">
-                <p className="dt-problem-label">{approachIntent(id)}</p><h2 className="font-display text-xl font-semibold"><Link to={topicGuidePath(group.links[0], topic.id)} className="group flex min-h-11 items-center justify-between gap-4 text-fg hover:text-brand">{group.title}<ArrowRight aria-hidden="true" className="shrink-0 text-base text-muted" /></Link></h2>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{group.description}</p>
-              </section>
-            );
-          }
-          return (
-            <details key={id} open={index < initiallyOpen} className="dt-approach-card group">
-              <summary className="flex cursor-pointer list-none items-center gap-3 py-3 font-display text-xl font-semibold text-fg [&::-webkit-details-marker]:hidden"><CaretDown aria-hidden="true" className="shrink-0 -rotate-90 text-base text-muted transition-transform group-open:rotate-0 motion-reduce:transition-none" /><span><span className="dt-problem-label block">{approachIntent(id)}</span>{group.title}</span></summary>
-              <p className="mb-2 text-sm leading-relaxed text-muted">{group.description}</p>
-              <ul className="ml-1 border-l border-ink/10 pl-4 sm:ml-2 sm:pl-5">
-                {group.links.map(link => (
-                  <li key={`${link.guide}:${link.variation || ''}`}>
-                    <Link to={topicGuidePath(link, topic.id)} aria-label={link.label} className="flex min-h-12 items-center justify-between gap-4 py-3 text-base font-medium text-fg-2 transition-colors hover:text-brand">
-                      <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-5">
-                        <span>{link.label}</span>
-                        {link.description && <span className="text-sm font-normal leading-relaxed text-muted">{link.description}</span>}
-                      </span>
-                      <ArrowRight aria-hidden="true" className="shrink-0 text-muted" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          );
-        })}
-      </div>
-      <p className="mt-6 text-sm leading-relaxed text-muted">An approach may appear under several topics. Each link opens the same shared guide or a relevant variation. Check the problem's conditions and the guide's prerequisites.</p>
-    </article></div>
-  );
+  const [params, setParams] = useSearchParams();
+  const view = params.get('view') === 'clues' ? 'clues' : 'topic';
+  const query = params.get('q') || '';
+  const latestParams = useRef(params);
+  useEffect(() => { latestParams.current = params; }, [params]);
+  const groups = topic.groups.filter(id => `${TOPIC_GROUPS[id].title} ${TOPIC_GROUPS[id].description} ${approachIntent(id)} ${TOPIC_GROUPS[id].links.map(link => link.label).join(' ')}`.toLowerCase().includes(query.toLowerCase()));
+  function update(key, value) {
+    // Router search updates do not queue like React state updates. Keep rapid
+    // filter + search actions on the latest requested URL, not a stale render.
+    const next = new URLSearchParams(latestParams.current);
+    if (value) next.set(key, value); else next.delete(key);
+    latestParams.current = next;
+    setParams(next, { replace: true });
+  }
+  return <div className="dt-topic-layout"><ThinkingSidebar area={topic} /><article className="dt-topic-main [overflow-wrap:anywhere]">
+    <Link to="/dsa/thinking" className="dt-back"><ArrowLeft aria-hidden="true" />All topics</Link>
+    <h1 ref={headingRef} tabIndex={-1} style={{ outline: 'none' }}>{topic.title}</h1>
+    <p className="dt-intro">{topic.description} Compare the clues, then check the conditions before choosing an approach.</p>
+    <div className="dt-explorer-toolbar"><label className="dt-search"><MagnifyingGlass aria-hidden="true" /><span className="sr-only">Find an approach in {topic.title}</span><input type="search" value={query} onChange={event => update('q', event.target.value)} placeholder="Find a topic or pattern" /></label><div className="dt-view-switch" role="group" aria-label="Browse approaches">{[['topic', 'By topic'], ['clues', 'By problem clues']].map(([value,label]) => <button key={value} type="button" aria-pressed={view === value} onClick={() => update('view', value)}>{label}</button>)}</div></div>
+    <p className="dt-subtle">Clues suggest approaches. They do not prove that an approach fits every problem.</p>
+    <h2 className="dt-topic-heading">{view === 'clues' ? 'What does the problem tell you?' : 'Choose the problem you want to solve'}</h2>
+    <div className="dt-approach-grid">{groups.map(id => {
+      const group = TOPIC_GROUPS[id];
+      return <section key={id} className="dt-approach-card">
+        <div className="dt-approach-picture" aria-hidden="true"><TopicSketch topic={sketchTopic(id, topic.id)} compact /></div>
+        <div><h3 className="dt-problem-label">{view === 'clues' ? approachIntent(id) : group.title}</h3><p>{group.description}</p></div>
+        <ul className="dt-approach-links">{group.links.map(link => <li key={`${link.guide}:${link.variation || ''}`}><Link to={topicGuidePath(link, topic.id)} aria-label={link.label}><span>{link.label}</span><ArrowRight aria-hidden="true" /></Link>{link.description && <p>{link.description}</p>}</li>)}</ul>
+      </section>;
+    })}</div>
+    {!groups.length && <EmptyState icon={MagnifyingGlass} title="No matches" text="Try another word, or clear your search to see every approach." action={{ label: 'Clear search', onClick: () => update('q', '') }} />}
+    <p className="dt-subtle">Some approaches appear under several topics. Each link opens the same guide or a relevant variation, with its assumptions, alternatives and limits.</p>
+  </article></div>;
+}
+
+function sketchTopic(group, fallback) {
+  if (['graphs','paths','mst','structure','dependencies','connectivity'].includes(group)) return 'graphs';
+  if (['trees','bst','tree-dp'].includes(group)) return 'trees-bst';
+  if (group.includes('linked')) return 'linked-lists';
+  if (['dp','grid-dp'].includes(group)) return 'dynamic-programming';
+  return fallback;
 }
 
 export default function ThinkingIndex() {
@@ -101,12 +97,13 @@ export default function ThinkingIndex() {
     <div className="mx-auto max-w-7xl [overflow-wrap:anywhere]">
       <header className="dt-home-hero">
         <div><p className="dt-small-label">DSA Thinking</p>
-          <h1 ref={headingRef} tabIndex={-1} style={{ outline: 'none' }}>Learn how to think through DSA problems.</h1>
-          <p className="dt-intro">Understand the question. Find a useful approach. Explain why it works.</p>
+          <h1 ref={headingRef} tabIndex={-1} style={{ outline: 'none' }}>Recognize the pattern.<br /><span className="dt-heading-accent">Build the logic.</span></h1>
+          <p className="dt-intro">Learn to solve unfamiliar DSA problems, one idea at a time.</p>
           <div className="dt-actions"><Link to="/dsa/thinking/start" className="amber-specular-button dt-primary">Start learning <ArrowRight aria-hidden="true" /></Link><a href="#thinking-topics" className="dt-secondary">Know the basics? Choose a topic →</a></div>
           <p className="dt-subtle">Basic loops, functions and arrays help with the code. Short refreshers are available when you need them.</p>
-        </div><WindowDiscovery />
+        </div>
       </header>
+      <WindowDiscovery />
       <section className="dt-journey" aria-label="How to use DSA Thinking">
         {[['Understand', 'Read the question and try a small example.'], ['Find an approach', 'Compare what each method needs.'], ['Follow the reasoning', 'Trace decisions, not just code.'], ['Try it yourself', 'Choose an approach without the labels.']].map(([title, description], i) => <div key={title}><span aria-hidden="true">{i + 1}</span><div><h2>{title}</h2><p>{description}</p></div></div>)}
       </section>

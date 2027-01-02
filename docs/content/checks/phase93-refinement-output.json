@@ -1,0 +1,82 @@
+{
+  "status": "Implemented locally; final documentation record",
+  "content": {
+    "guides": 35,
+    "variations": 125,
+    "selfReviewTasks": 105,
+    "activities": 73,
+    "questions": 132,
+    "unchangedAuthoredContent": true
+  },
+  "preservation": {
+    "baselineFiles": 693,
+    "unchangedFiles": 672,
+    "intentionalChangedFiles": [
+      "client/src/hooks/problemNotesSync.js",
+      "client/src/hooks/problemNotesSync.test.js",
+      "client/src/hooks/useProblemNotes.js",
+      "client/src/pages/DsaSheets/Sheets.jsx",
+      "client/src/pages/DsaSheets/SheetsDetail.jsx",
+      "client/src/pages/DsaSheets/components/ProblemNoteDrawer.jsx",
+      "client/src/pages/DsaSheets/components/ProblemRow.jsx",
+      "client/src/pages/DsaSheets/components/SheetHeader.jsx",
+      "client/src/pages/dsaThinking/ReasoningPractice.jsx",
+      "client/src/pages/dsaThinking/SubpatternList.jsx",
+      "client/src/pages/dsaThinking/ThinkingGuide.jsx",
+      "client/src/pages/dsaThinking/ThinkingIndex.jsx",
+      "client/src/pages/dsaThinking/ThinkingLayout.jsx",
+      "client/src/pages/dsaThinking/ThinkingPracticeSets.jsx",
+      "client/src/pages/dsaThinking/ThinkingProgress.jsx",
+      "client/src/pages/dsaThinking/ThinkingScene.jsx",
+      "client/src/pages/dsaThinking/ThinkingSidebar.jsx",
+      "client/src/pages/dsaThinking/ThinkingStart.jsx",
+      "client/src/pages/dsaThinking/TracePlayer.jsx",
+      "client/src/pages/dsaThinking/WindowDiscovery.jsx",
+      "client/src/pages/dsaThinking/thinking.css"
+    ],
+    "unexpectedChanges": [],
+    "navbarHeroNotesServerRuntime": "Byte-identical to implementation baseline"
+  },
+  "verification": {
+    "client": "474 tests passed",
+    "focusedClient": "71 tests passed",
+    "lint": "Full client lint passed; final URL handler scoped lint passed",
+    "productionBuild": "517 prerendered pages; 248 indexable; zero SEO warnings; existing large-chunk warnings",
+    "content": "35 guides/125 variations/105 tasks kept; 73 activities/132 questions; 103 activity reference checks; exact Java/reference checks passed",
+    "governance": "Passed; zero open corrections",
+    "serverFullRun": {
+      "tests": 1306,
+      "passed": 1303,
+      "failed": 3
+    },
+    "serverFailureFollowup": {
+      "knowledge": "Two old contract tests corrected and pass in isolation",
+      "planner": "Existing legacy partial-remainder read-back failure reproduced in isolation; planner/Today runtime unchanged"
+    },
+    "browser": "Two final targeted checks passed; broader batch deliberately stopped at owner request. See TESTING.md for earlier completed journeys and initial corrections.",
+    "productionBuildScope": "Passed before final URL-state handler correction; that correction then passed scoped lint and focused browser checks. No broad rebuild afterward per owner instruction."
+  },
+  "limits": [
+    "No deployment, live database inspection, seed or embedding call",
+    "No independent human learning study, physical phone or field performance claim",
+    "Generic value/text traces retained where no complete family structure simulator exists",
+    "No full-suite rerun after the owner requested minimal testing"
+  ],
+  "evidence": {
+    "browser": ".tmp/dsa93/browser-final.log",
+    "focusedBrowser": ".tmp/dsa93/browser-focused.log",
+    "screens": ".tmp/dsa93/screens",
+    "client": ".tmp/dsa93/client-final.log",
+    "server": ".tmp/dsa93/server-tests.log",
+    "planner": ".tmp/dsa93/planner-diagnostic.log",
+    "build": ".tmp/dsa93/build-final.log",
+    "lint": ".tmp/dsa93/lint-complete.log",
+    "sources": [
+      "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/",
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+      "https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-left-panel/guidelines",
+      "https://react.dev/learn/preserving-and-resetting-state",
+      "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html"
+    ]
+  }
+}

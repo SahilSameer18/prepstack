@@ -16,13 +16,25 @@ Latest checks: five focused Playwright journeys passed, six homepage/model tests
 
 ## Current execution
 
-### Current next work — 9.3 plan ready; implementation not started
+### Current 9.3 checkpoint — local implementation delivered
+
+- [x] Implement Thinking discovery/start/explorer/guide/practice/history and all five Sheets against the saved references; preserve Geist, soothing dark mode, navbar and hero.
+- [x] Replace double-action topic rows with separate links and one-click expand buttons; remove Browse topics nesting; preserve deliberate choices, active links and keyboard/mobile access.
+- [x] Preserve all guide/variation/task/question IDs, content versions, progress, personal notes and optional My Plan confirmation. No planner/Today runtime change.
+- [x] Verify affected client behavior, all authored Java/reference content and local production build; record save/retry/account and responsive browser evidence.
+- [x] Follow latest owner instruction: stop broad reruns; repair the concrete URL-state issue and run only the two affected browser checks plus scoped lint.
+- [ ] Existing unrelated planner legacy split-remainder read-back failure remains recorded; do not call the full server suite green or Phase 9 cross-site closure complete.
+- [ ] Deployment, real learner observations/physical devices and field performance are separate and unclaimed. Notes review/embeddings are already owner complete.
+
+[Evidence](docs/content/checks/phase93-refinement-output.json). [Detailed plan](docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md#910-current-93-delivery-plan--thinking-and-sheets). 9.4+ remains paused.
+
+### Earlier 9.3 planning checkpoint — superseded by implementation above
 
 - [x] Record owner verification of **all CS Notes**, with **no further Notes content/UI review required**.
 - [x] Record owner confirmation that the Notes embedding refresh is complete; no duplicate ingestion run.
 - [x] Read the refined DSA contracts, current implementation and original gap audit; verify all ten saved DSA image hashes and recount the local inventory.
 - [x] Update the existing [9.3 delivery plan](docs/refinement-plans/PREPSTACK_PHASE_9_EXCELLENCE_REFINEMENT_PLAN_V5.md#910-current-93-delivery-plan--thinking-and-sheets): eight work packages, all ten reference states, full guide/task review, preserved IDs/progress/help/notes, motion and release checks.
-- [ ] Owner authorizes 9.3 implementation; then execute the plan. This planning request makes no production changes and does not authorize deployment. 9.4+ remains paused.
+- [x] Owner subsequently authorized 9.3 implementation; local result is recorded above. Deployment is separate.
 
 [Planning evidence](docs/content/checks/phase93-refinement-plan-output.json). Deployment was not newly confirmed; prior local verification records remain historical.
 

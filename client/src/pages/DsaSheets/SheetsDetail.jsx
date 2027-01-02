@@ -1,5 +1,6 @@
 import '../../components/learning/learning.css';
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import './sheets.css';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { ArrowLeft, CaretDown, MagnifyingGlass } from "@phosphor-icons/react";
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { findSheetTopic } from '../../utils/sheetTopicLinks';
@@ -18,6 +19,7 @@ import SheetHeader from './components/SheetHeader';
 import ProblemRow from './components/ProblemRow';
 import ThinkingLinks from '../../components/dsa/ThinkingLinks';
 import { SPRING } from "../../utils/motion";
+import { createSheetProgressSession } from './sheetProgress';
 
 const LEVEL_FILTERS = ['All', 'Easy', 'Medium', 'Hard'];
 
@@ -30,8 +32,7 @@ const levelOf = (problem) => {
 };
 
 // ── Main Component ─────────────────────────────────────────────────────────
-const SheetsDetail = () => {
-  const { slug } = useParams();
+const SheetWorkspace = ({ slug, user, authLoading }) => {
   const [searchParams] = useSearchParams();
   const requestedTopic = searchParams.get('topic');
   const calm = useReducedMotion();
@@ -40,14 +41,19 @@ const SheetsDetail = () => {
   const gate = useLoadingGate(loading);
   const [fetchError, setFetchError] = useState(null);
   const [solved, setSolved] = useState([]);
-  const [openTopics, setOpenTopics] = useState(new Set());
+  const [openTopics, setOpenTopics] = useState(new Set([0]));
   const [closedLinkedTopic, setClosedLinkedTopic] = useState(null);
   const [level, setLevel] = useState('All');
   const [hideSolved, setHideSolved] = useState(false);
   const [query, setQuery] = useState('');
-  const { notesMap, updateNote, clearNote, saveStatus } = useProblemNotes();
+  const { notesMap, updateNote, clearNote, saveStatusFor, retrySave } = useProblemNotes();
   const [activeNoteLink, setActiveNoteLink] = useState(null);
-  const { user, loading: authLoading } = useAuth();
+  const request = useRef(0);
+  const progressSession = useRef(null);
+  const [pending, setPending] = useState(new Set());
+  const [progressStatus, setProgressStatus] = useState('loading');
+  const [mutationError, setMutationError] = useState('');
+  const [nextTarget, setNextTarget] = useState(null);
   const [showSignIn, setShowSignIn] = useState(false);
   const linkedIndex = findSheetTopic(sheet?.topics || [], requestedTopic);
   const linkedKey = `${slug}:${requestedTopic}`;
@@ -73,35 +79,48 @@ const SheetsDetail = () => {
 
   // The sheet is public. Only the visitor's own progress needs an account, so it is never requested without one.
   const fetchData = useCallback(async () => {
+    const id = ++request.current;
     try {
       setLoading(true);
       setFetchError(null);
       const sheetRes = await getSheetBySlug(slug);
+      if (request.current !== id) return;
       if (sheetRes.success && sheetRes.data) setSheet(sheetRes.data);
+      else throw new Error('Sheet unavailable');
     } catch (err) {
-      console.error('Error fetching sheet data:', err);
+      if (request.current !== id) return;
       setFetchError(
         err?.response?.data?.message ||
         'Failed to load the sheet. Please check your connection and try again.'
       );
     } finally {
-      setLoading(false);
+      if (request.current === id) setLoading(false);
     }
   }, [slug]);
 
+  const invalidateFetch = useCallback(() => { request.current++; }, []);
   useEffect(() => {
     fetchData();
-  }, [fetchData]);
+    return invalidateFetch;
+  }, [fetchData, invalidateFetch]);
 
   const userId = user?._id || user?.id;
   useEffect(() => {
     if (authLoading) return undefined;
-    if (!userId) { setSolved([]); return undefined; }
-    let live = true;
-    getSheetProgress(slug)
-      .then((res) => { if (live) setSolved(res.data?.solvedProblems || []); })
-      .catch(() => {}); // a failed progress load shows an unticked sheet, as before
-    return () => { live = false; };
+    if (!userId) { setSolved([]); setProgressStatus('guest'); return undefined; }
+    const session = createSheetProgressSession({
+      load: () => getSheetProgress(slug),
+      toggle: link => toggleProblem(slug, link),
+      onChange: state => {
+        setSolved(state.solved);
+        setProgressStatus(state.loading ? 'loading' : state.ready ? 'ready' : 'error');
+        setMutationError(state.error);
+        setPending(new Set(state.pending ? [state.pending] : []));
+      },
+    });
+    progressSession.current = session;
+    void session.load();
+    return () => { session.stop(); if (progressSession.current === session) progressSession.current = null; };
   }, [slug, userId, authLoading]);
 
   const toggleTopic = (index) => {
@@ -114,24 +133,10 @@ const SheetsDetail = () => {
     setOpenTopics(newOpen);
   };
 
-  const handleToggleProblem = async (e, link) => {
-    e.stopPropagation();
+  const handleToggleProblem = (event, link) => {
+    event.stopPropagation();
     if (!user) { setShowSignIn(true); return; }
-    if (typeof window !== 'undefined' && typeof navigator?.vibrate === 'function') {
-      try {
-        navigator.vibrate(10);
-      } catch {
-        // Safe fallback for browsers/platforms without haptic vibration support
-      }
-    }
-    const isSolved = solved.includes(link);
-    setSolved((prev) => isSolved ? prev.filter(l => l !== link) : [...prev, link]);
-    try {
-      await toggleProblem(slug, link);
-    } catch (err) {
-      console.error('Failed to toggle problem', err);
-      setSolved((prev) => isSolved ? [...prev, link] : prev.filter(l => l !== link));
-    }
+    void progressSession.current?.toggle(link);
   };
 
   // Counts are by unique problem link, as the saved progress is. The Easy/Medium/Hard split and the next unsolved problem come from the same pass.
@@ -169,9 +174,19 @@ const SheetsDetail = () => {
     const { ti, pi } = stats.next;
     clearFilters();
     setOpenTopics((prev) => new Set(prev).add(ti));
-    // wait for the topic to finish opening before scrolling to the row
-    setTimeout(() => document.getElementById(`p-${ti}-${pi}`)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }), 350);
+    setNextTarget({ id: `p-${ti}-${pi}`, topic: ti, wait: !calm && !openTopics.has(ti) && !filtersActive && !(linkedTopicOpen && ti === linkedIndex) });
   };
+
+  useEffect(() => {
+    if (!nextTarget || nextTarget.wait) return undefined;
+    const frame=requestAnimationFrame(()=>{
+      const row=document.getElementById(nextTarget.id);
+      row?.focus({preventScroll:true});
+      row?.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+      setNextTarget(null);
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[nextTarget,calm]);
 
   if (gate === 'blank') return <div className="min-h-[60vh]" />;
   if (gate === 'skeleton') return <SkeletonSheetDetail />;
@@ -199,7 +214,7 @@ const SheetsDetail = () => {
     .filter(({ shown }) => !filtersActive || shown.length > 0);
 
   return (
-    <div className="learning-surface relative">
+    <div className="learning-surface ds-ledger ds-detail relative">
       <PageBackdrop />
       <div className="relative z-10 mx-auto max-w-7xl pb-12 pt-2 text-fg">
         <Link to="/dsa" className="group mb-3 inline-flex min-h-[44px] items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
@@ -216,8 +231,11 @@ const SheetsDetail = () => {
           byLevel={stats.byLevel}
           hasNext={Boolean(stats.next)}
           onContinue={goToNext}
+          progressStatus={authLoading ? 'loading' : progressStatus}
+          pending={pending.size > 0}
         />
 
+        {(mutationError || progressStatus === 'error') && <div role="alert" className="ds-message"><p>{mutationError || 'Your saved progress could not be loaded. It is not shown as zero.'}</p><button type="button" onClick={()=>{void progressSession.current?.load();}}>Reload saved progress</button></div>}
         {requestedTopic && linkedIndex < 0 && <p role="status" className="mb-4 text-sm text-muted">
           This topic link is no longer available. All topics in this sheet are listed below.
           {' '}<Link to={`/dsa/${encodeURIComponent(slug)}`} className="text-brand underline">Browse the sheet</Link>
@@ -321,6 +339,7 @@ const SheetsDetail = () => {
                     <motion.div
                       initial={calm ? false : { height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
+                      onAnimationComplete={() => { if (nextTarget?.topic === index && nextTarget.wait) setNextTarget(previous => previous ? { ...previous, wait: false } : null); }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={calm ? { duration: 0 } : SPRING.smooth}
                       className="overflow-hidden"
@@ -335,7 +354,9 @@ const SheetsDetail = () => {
                           index={pIdx}
                           isCompleted={solvedSet.has(problem.link)}
                           noteData={notesMap[problem.link] || null}
-                          saveStatus={saveStatus}
+                          saveStatus={saveStatusFor(problem.link)}
+                          onRetrySave={retrySave}
+                          pending={pending.size > 0 || progressStatus !== 'ready' && Boolean(user)}
                           isDrawerOpen={activeNoteLink === problem.link}
                           onToggleSolved={handleToggleProblem}
                           onToggleDrawer={toggleNoteDrawer}
@@ -358,5 +379,11 @@ const SheetsDetail = () => {
     </div>
   );
 };
+
+function SheetsDetail() {
+  const {slug}=useParams();
+  const {user,loading}=useAuth();
+  return <SheetWorkspace key={`${slug}:${user?._id || user?.id || 'guest'}`} slug={slug} user={user} authLoading={loading} />;
+}
 
 export default SheetsDetail;
