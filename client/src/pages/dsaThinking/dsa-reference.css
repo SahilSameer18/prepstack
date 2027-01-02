@@ -1,0 +1,134 @@
+/* DSA-only composition. The shared navbar, theme and authored content stay intact. */
+.dt-module .dt-module-nav { font-size: 1rem; margin-bottom: 1.6rem; }
+.dt-module .dt-module-name { font-size: 1.35rem; }
+.dt-module .dt-home-hero { padding: 0 0 1.4rem; }
+.dt-home-hero .dt-small-label { margin-bottom: .6rem; }
+.dt-module .dt-home-hero h1 { max-width: 26ch; font-size: clamp(2.4rem,4.6vw,3.8rem); }
+.dt-home-hero .dt-intro { margin-top: .75rem; font-size: 1.15rem; }
+.dt-home-hero .dt-actions { margin-top: 1.1rem; }
+.dt-home-hero .dt-subtle { max-width: none; margin-top: .65rem; }
+.dt-module .dt-window-demo { grid-template-columns: 10rem minmax(0,1.5fr) minmax(16rem,1fr); gap: 1rem 1.6rem; padding: 1.5rem; }
+.dt-module .dt-demo-label { grid-column: 1; grid-row: 1/3; align-self: stretch; display: flex; align-items: flex-start; padding: .2rem 1.4rem 0 0; border-right: 1px solid var(--line); font-size: 1.65rem; line-height: 1.3; font-weight: 650; }
+.dt-module .dt-demo-heading { grid-column: 2/4; }
+.dt-module .dt-demo-work { grid-column: 2; padding-top: 1.8rem; }
+.dt-module .dt-demo-result { grid-column: 3; grid-row: 2; padding-left: 1.4rem; }
+.dt-demo-change { min-height: 2.5em; margin-top: .7rem; }
+.dt-module .dt-discovery-array { gap: .4rem; }
+.dt-discovery-array > div { border-radius: .45rem; }
+.dt-demo-controls { gap: .5rem; }
+.dt-demo-controls button { font-size: .78rem; }
+.dt-module .dt-journey { margin-block: 1rem 1.5rem; gap: 1.4rem; padding-bottom: 1rem; }
+.dt-journey > div > span { border: 0; background: none; width: auto; height: auto; font-size: 1.2rem; }
+.dt-journey h2 { font-size: 1rem; }
+.dt-journey p { margin-top: .15rem; }
+.dt-topic-directory { display: grid; grid-template-columns: minmax(0,1fr) minmax(16rem,27rem); align-items: center; column-gap: 2rem; }
+.dt-topic-directory > h2 { font-size: 1.8rem; }
+.dt-topic-directory > label { margin-top: 0; }
+.dt-topic-directory > :not(h2):not(label) { grid-column: 1/-1; }
+.dt-topic-directory .dt-topic-grid { margin-top: .7rem; }
+.dt-module .learning-topic-link { padding-block: .8rem; }
+.dt-topic-layout,.dt-guide-layout { gap: 2rem; }
+.dt-sidebar { scrollbar-width: thin; }
+.dt-sidebar-guides { margin-bottom: .5rem; }
+.dt-sidebar-guides a { padding-block: .5rem; font-size: .84rem; }
+.dt-subtopics[data-expanded=true] > div { max-height: 23rem; overflow-y: auto; scrollbar-width: thin; }
+.dt-guide-sections { border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
+.dt-guide-sections a { font-size: .94rem; padding-block: .5rem; }
+.dt-module .dt-topic-main h1 { max-width: none; }
+.dt-explorer-toolbar { margin-top: 1rem; }
+.dt-module .dt-approach-card { grid-template-columns: minmax(11rem,.9fr) minmax(0,1.25fr) minmax(0,1fr); padding: 1.15rem 0; gap: 1.4rem; }
+.dt-approach-picture { display: block; padding-right: 1rem; border-right: 1px solid var(--line); }
+.dt-approach-diagram { display: block; width: 100%; max-width: 20rem; margin-inline: auto; stroke: var(--fg); }
+.dt-approach-diagram text { stroke: none; fill: var(--fg); font-size: 17px; font-family: var(--font-sans); text-anchor: middle; }
+.dt-approach-diagram .dt-diagram-highlight { fill: color-mix(in srgb,var(--brand) 22%,var(--canvas)); }
+.dt-approach-picture .dt-topic-sketch-small { max-width: 18rem; }
+.dt-approach-picture .dt-cell { min-height: 2.5rem; min-width: 1.8rem; }
+.dt-approach-picture .dt-cell strong { font-size: 1rem; }
+.dt-approach-card .dt-problem-label { font-size: 1.35rem; line-height: 1.25; }
+.dt-approach-card p { font-size: .95rem; }
+.dt-approach-links a { font-size: .97rem; }
+.dt-topic-main > .dt-topic-heading { margin-block: 1.1rem .8rem; font-size: 1.3rem; }
+.dt-guide-main > header h1 { max-width: 34ch; font-size: clamp(2rem,3.6vw,3.3rem); }
+.dt-guide-main > header .learning-intro { max-width: 70ch; margin-top: .8rem; }
+.dt-module .dt-guide-approach { border: 0; padding-block: 1.1rem .5rem; margin-top: .6rem; }
+.dt-guide-approach .reading-text { line-height: 1.65; }
+.dt-guide-example { margin-top: 1rem; padding-block: 1.2rem; border-block: 1px solid var(--line); }
+.dt-guide-example > h2 { margin-bottom: .8rem; }
+.dt-guide-example > div { display: grid; gap: .85rem; }
+.dt-guide-example > div > * { margin-block: 0; }
+.dt-guide-example > div > h3 { font-size: 1.1rem; }
+.dt-guide-example #guide-baseline { border-left: 3px solid var(--brand); padding-left: 1rem; }
+.dt-guide-example #guide-baseline h3 { margin-block: .5rem; font-size: 1.2rem; }
+.dt-guide-example .reading-text { line-height: 1.65; }
+.dt-guide-main .dt-walkthrough { padding: 1.4rem; border-radius: .35rem; }
+.dt-trace-layout { grid-template-columns: minmax(0,1fr); }
+.dt-trace-layout .dt-scene { max-width: 42rem; margin-inline: auto; }
+.dt-trace-layout .dt-cell { min-height: 4rem; }
+.dt-trace-layout .dt-cell strong { font-size: 1.7rem; }
+.dt-trace-state { justify-content: center; }
+.dt-trace-explanation { border-left: 0; border-top: 1px solid var(--line); padding: 1rem 0 0; }
+.dt-trace-nav { justify-content: space-between; }
+.dt-guide-preparation { margin-block: 1.2rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1.3rem; }
+.dt-guide-preparation > details { margin-block: 0; }
+.dt-guide-preparation .learning-outline { border: 0; border-block: 1px solid var(--line); border-radius: 0; background: none; padding: .5rem 0; }
+.dt-practice-back { float: right; }
+.dt-practice-catalog > .learning-eyebrow { margin-bottom: .6rem; }
+.dt-module .dt-practice-catalog > h1 { max-width: none; }
+.dt-practice-catalog > p { margin-top: .6rem; }
+.dt-module .dt-mixed-launcher { position: relative; border: 1px solid var(--line); border-radius: 0; padding: 1.6rem 35% 1.2rem 1.6rem; margin-top: 1.5rem; }
+.dt-mixed-launcher > .dt-small-label { font-size: .7rem; margin-bottom: .4rem; }
+.dt-mixed-launcher > h2 { font-size: clamp(2rem,3.6vw,3rem); line-height: 1.1; }
+.dt-mixed-launcher > p { margin-block: .65rem; }
+.dt-mixed-art { position: absolute; top: 2rem; right: 1.5rem; width: 29%; bottom: 2rem; border-left: 1px solid var(--line); padding-left: 1.5rem; display: flex; align-items: center; color: var(--fg); pointer-events: none; }
+.dt-mixed-art svg { width: 100%; }
+.dt-mixed-launcher fieldset { margin-block: .65rem; }
+.dt-mixed-launcher fieldset legend { margin-bottom: 0; font-size: .8rem; }
+.dt-mixed-launcher fieldset label { font-size: .87rem; }
+.dt-mixed-size { display: inline-flex; gap: 0; border: 1px solid var(--line); border-radius: .3rem; overflow: hidden; margin-bottom: .5rem; margin-right: .7rem; }
+.dt-mixed-size button { min-height: 44px; padding: .5rem .75rem; font-size: .85rem; border-right: 1px solid var(--line); }
+.dt-mixed-size button:last-child { border: 0; }
+.dt-mixed-size button[aria-pressed=true] { background: var(--brand); color: var(--on-brand,var(--canvas)); }
+.dt-mixed-launcher > .dt-scene-note { font-size: .72rem; line-height: 1.5; }
+.dt-checked-catalog { margin-top: 1.7rem; }
+.dt-checked-catalog > .dt-intro { margin-top: .5rem; }
+.dt-module .dt-activity-grid { display: block; }
+.dt-module .dt-activity-grid > section { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.8fr) auto; align-items: center; gap: 1rem; padding: .8rem .4rem; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+.dt-activity-grid h3 { font-size: 1.05rem; }
+.dt-activity-grid p { margin: 0; font-size: .9rem; }
+.dt-activity-grid .dt-inline-action { white-space: nowrap; }
+.dt-practice-grid { max-width: 65rem; }
+.dt-practice-grid .dt-problem .dt-scene { max-width: none; }
+.dt-practice-grid .dt-question legend { font-size: 1.15rem; }
+@media(max-width:1050px) {
+  .dt-module .dt-window-demo { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); }
+  .dt-module .dt-demo-label { grid-column: 1/-1; grid-row: auto; border: 0; padding: 0; font-size: 1.15rem; }
+  .dt-module .dt-demo-heading { grid-column: 1/-1; }
+  .dt-module .dt-demo-work { grid-column: 1; }
+  .dt-module .dt-demo-result { grid-column: 2; grid-row: 3; }
+  .dt-module .dt-approach-card { grid-template-columns: minmax(8rem,.8fr) minmax(0,1fr); }
+  .dt-approach-links { grid-column: 2; border: 0; padding-left: 0; }
+  .dt-approach-picture { grid-row: span 2; }
+  .dt-module .dt-mixed-launcher { padding-right: 1.4rem; }
+  .dt-mixed-art { display: none; }
+}
+@media(max-width:767px) {
+  .dt-module .dt-module-nav { font-size: .85rem; }
+  .dt-module .dt-module-name { font-size: 1rem; max-width: 7rem; }
+  .dt-module .dt-window-demo { display: block; padding: 1.1rem; }
+  .dt-module .dt-demo-label { display: block; margin-bottom: .8rem; }
+  .dt-module .dt-demo-work { padding-top: 2rem; }
+  .dt-module .dt-demo-result { padding: 1rem 0 0; margin-top: .5rem; border: 0; border-top: 1px solid var(--line); }
+  .dt-module .dt-journey { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .dt-topic-directory { display: block; }
+  .dt-topic-directory > label { margin-top: 1rem; }
+  .dt-approach-picture { grid-row: auto; border: 0; padding: 0; }
+  .dt-module .dt-approach-card { grid-template-columns: minmax(0,1fr); gap: .8rem; }
+  .dt-approach-diagram { max-width: 19rem; }
+  .dt-approach-links { grid-column: auto; }
+  .dt-guide-preparation { grid-template-columns: minmax(0,1fr); }
+  .dt-module .dt-activity-grid > section { grid-template-columns: minmax(0,1fr); gap: .4rem; }
+  .dt-practice-back { float: none; }
+  .dt-module .dt-mixed-launcher { padding: 1.2rem; }
+  .dt-mixed-size { display: flex; width: fit-content; margin-right: 0; }
+  .dt-mixed-size button { padding-inline: .6rem; }
+}

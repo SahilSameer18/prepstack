@@ -12,7 +12,8 @@ export default function WindowDiscovery() {
   const reduce = useReducedMotion();
   const current = steps[index];
   return <section className="dt-window-demo" aria-label="Explore a sliding window">
-    <div className="dt-demo-heading"><p className="dt-small-label">Try it yourself</p><h2>Find the largest sum of 3 consecutive numbers.</h2><p>Consecutive means next to each other.</p></div>
+    <p className="dt-demo-label">Try it yourself</p>
+    <div className="dt-demo-heading"><h2>Find the largest sum of 3 consecutive numbers.</h2><p>Consecutive means next to each other.</p></div>
     <div className="dt-demo-work">
       <div className="dt-discovery-array" aria-label="Numbers and selected group">
         <motion.span aria-hidden="true" className="dt-window-boundary" initial={false} animate={{ x: `${current.start * 100}%` }} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 280, damping: 30 }} style={{ width: `${100 / values.length}%` }} />

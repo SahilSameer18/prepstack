@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight, CaretDown, MagnifyingGlass } from '@phosphor-icons/react';
 import ThinkingSidebar from './ThinkingSidebar';
 import TopicSketch from './TopicSketch';
+import ApproachSketch from './ApproachSketch';
 import WindowDiscovery from './WindowDiscovery';
 import { EmptyState } from '../../components/ui/StateComponents';
 import {
@@ -53,7 +54,7 @@ function TopicPage({ topic, headingRef }) {
     <div className="dt-approach-grid">{groups.map(id => {
       const group = TOPIC_GROUPS[id];
       return <section key={id} className="dt-approach-card">
-        <div className="dt-approach-picture" aria-hidden="true"><TopicSketch topic={sketchTopic(id, topic.id)} compact /></div>
+        <div className="dt-approach-picture" aria-hidden="true"><ApproachSketch group={id} fallback={sketchTopic(id, topic.id)} /></div>
         <div><h3 className="dt-problem-label">{view === 'clues' ? approachIntent(id) : group.title}</h3><p>{group.description}</p></div>
         <ul className="dt-approach-links">{group.links.map(link => <li key={`${link.guide}:${link.variation || ''}`}><Link to={topicGuidePath(link, topic.id)} aria-label={link.label}><span>{link.label}</span><ArrowRight aria-hidden="true" /></Link>{link.description && <p>{link.description}</p>}</li>)}</ul>
       </section>;
@@ -112,7 +113,7 @@ export default function ThinkingIndex() {
         {legacy.areas.length > 1 && <ul className="mt-2 flex flex-wrap gap-x-5">{legacy.areas.map(topic => <li key={topic.id}><Link to={topicPath(topic.id)} className="inline-flex min-h-11 items-center text-brand">{topic.title}</Link></li>)}</ul>}
         {legacy.sheet && <Link to={`/dsa/${legacy.sheet.slug}`} className="mt-1 inline-flex min-h-11 items-center text-brand">Open {legacy.sheet.title}</Link>}
       </aside>}
-      <section aria-labelledby="thinking-topics">
+      <section className="dt-topic-directory" aria-labelledby="thinking-topics">
         <h2 id="thinking-topics" className="font-display text-2xl font-bold text-fg">Choose a topic</h2>
         <label htmlFor="thinking-search" className="mt-5 flex items-center gap-3 rounded-xl border border-ink/15 bg-card px-4 focus-within:border-brand/60">
           <MagnifyingGlass aria-hidden="true" className="shrink-0 text-muted" />

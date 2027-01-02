@@ -1,3 +1,20 @@
+## DSA-only UI repair — focused verification
+
+DSA-only visual repair is implemented locally: compact discovery/explorer/practice layouts, larger approach diagrams, worked-example-first guides, grouped sheet comparisons and compact labelled problem rows. All 481 protected server/data/progress files are byte-identical; shared navbar/homepage and other modules are unchanged. 42 focused tests, lint, final production build/prerender/SEO and representative light/dark desktop/phone checks passed. Additional signed-in inline-notes reference work was left at the owner’s instruction; existing save/retry behavior remains. No commit, deployment or embeddings.
+
+- Client: 42 tests / four files passed (thinking, activities, mixed sessions and sheet progress). Full client lint passed after JSX changes; final spacing-only CSS followed. Final Vite runner build passed, then prerender/SEO: 517 pages / 248 indexable / zero SEO warnings. Existing bundle-size advisory remains.
+- Browser: 28 light/dark × 1440/390 checks across discovery/explorer/guide/practice/question/sheet-directory/detail; 16 targeted follow-ups after final template corrections; eight extra guide/graph/start/history checks at 1440/320 and reduced-motion state passed. No detected page errors or document/text clipping in the primary sweep. Window next/reset, sidebar one-click, guide baseline hash, trace controls, mixed-set length/start and guest solve/notes gates exercised.
+- Canonical local sheet fixtures and stubbed signed-out APIs; no production or personal data. Signed-in inline-editor visual work was left per the owner's final instruction. Server suite not rerun: server/progress services are unchanged. No all-guide, physical-device or field-performance claim.
+
+[Evidence](docs/content/checks/dsa-ui-repair-output.json). Temporary scripts/captures: .tmp/dsa-ui-repair. Protected-file hash verification: 481 unchanged. Diff reviewed; whitespace check passed.
+
+Owner commands, not executed (DSA changes only):
+
+```powershell
+git add client/src/pages/dsaThinking client/src/pages/DsaSheets client/e2e/dsa-release.spec.js BUILD_CHECKLIST.md PROJECT_STATUS.md TESTING.md docs/HANDOFF.md direction/whole/MODULE_IMPLEMENTATION_PLANS.md docs/content/checks/dsa-ui-repair-output.json
+git commit -m "Align DSA discovery, practice and sheets with the UI references"
+```
+
 ## SQL, LLD and Backend refinement — local verification, 2 January 2027
 
 Implementation delivered locally. All 539 protected content/download/server files remain byte-identical; depth, progress, planner/Today, shared navbar and homepage hero are preserved. [Machine-readable evidence](docs/content/checks/phase94-refinement-output.json).

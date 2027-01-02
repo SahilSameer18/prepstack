@@ -9,7 +9,6 @@ import { getSheetBySlug, getSheetProgress, toggleProblem } from '../../api/servi
 import { PageErrorState } from '../../components/ui/ErrorComponents';
 import { SkeletonSheetDetail } from '../../components/ui/Skeletons';
 import { useLoadingGate } from '../../hooks/useLoadingGate';
-import PageBackdrop from '../../components/ui/PageBackdrop';
 import ProgressMarks from '../../components/ui/ProgressMarks';
 import { getSheetMeta } from '../../data/sheetMeta';
 import { useProblemNotes } from '../../hooks/useProblemNotes';
@@ -215,7 +214,6 @@ const SheetWorkspace = ({ slug, user, authLoading }) => {
 
   return (
     <div className="learning-surface ds-ledger ds-detail relative">
-      <PageBackdrop />
       <div className="relative z-10 mx-auto max-w-7xl pb-12 pt-2 text-fg">
         <Link to="/dsa" className="group mb-3 inline-flex min-h-[44px] items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
           <ArrowLeft className="transition-transform group-hover:-translate-x-0.5" />
@@ -314,7 +312,7 @@ const SheetWorkspace = ({ slug, user, authLoading }) => {
                   style={{ scrollMarginTop: '10rem' }}
                   onClick={() => { if (!filtersActive) toggleTopic(index); }}
                   aria-expanded={isOpen}
-                  className="grid w-full cursor-pointer grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-5 text-left transition-colors hover:bg-ink/[0.02] sm:grid-cols-[40px_minmax(0,1fr)_150px_56px_24px]"
+                  className="ds-topic-toggle grid w-full cursor-pointer grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-5 text-left transition-colors hover:bg-ink/[0.02] sm:grid-cols-[40px_minmax(0,1fr)_150px_56px_24px]"
                 >
                   <span className="font-code text-sm text-muted">{String(index + 1).padStart(2, '0')}</span>
                   <h2 className="min-w-0 font-display text-lg font-bold tracking-tight text-fg [overflow-wrap:anywhere] sm:text-xl">{topic.title || topic.topic || `Topic ${index + 1}`}</h2>
@@ -344,7 +342,8 @@ const SheetWorkspace = ({ slug, user, authLoading }) => {
                       transition={calm ? { duration: 0 } : SPRING.smooth}
                       className="overflow-hidden"
                     >
-                      <div className="mb-4 ml-0 border-t border-ink/[0.08] sm:ml-14">
+                      <div className="ds-problems mb-4 border-t border-ink/[0.08]">
+                      <div className="ds-problem-columns" aria-hidden="true"><span>Solved</span><span>Problem</span><span>Difficulty</span><span>Notes</span><span>Learn</span><span>Open</span></div>
                       <ThinkingLinks sheet={slug} topic={topic.id} />
                       {shown.map(({ problem, pIdx }) => (
                         <ProblemRow

@@ -1,3 +1,7 @@
+## Saved Roadmaps references for 9.5
+
+All three newly supplied images are saved unchanged in [roadmaps-v5](roadmaps-v5/README.md): step reader, grouped directory and interactive map concept. [Verified source paths and hashes](roadmaps-v5/references.json). No application code, content, progress or runtime behavior changed; implementation remains a separate task.
+
 ## Active 9.4 delivery — implemented locally
 
 The [execution master plan](../PREPSTACK_PHASE_9_4_EXECUTION_MASTER_PLAN_V1.md) and all 25 saved references guided SQL, LLD and Backend compositions, original SVG scenes, scoped motion and approved sidebar controls. Saved images remain unchanged. [Verification and limitations](../../content/checks/phase94-refinement-output.json). Owner visual acceptance/deployment remain separate; no pixel-identical photoreal-art claim. Earlier reference-only entries record earlier saves.

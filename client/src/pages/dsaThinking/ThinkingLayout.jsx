@@ -1,5 +1,6 @@
 import '../../components/learning/learning.css';
 import './thinking.css';
+import './dsa-reference.css';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 

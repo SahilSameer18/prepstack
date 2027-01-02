@@ -16,6 +16,10 @@ Latest checks: five focused Playwright journeys passed, six homepage/model tests
 
 ## Current execution
 
+**DSA-only repair delivered locally:** discovery, explorer, guide, mixed-practice and Sheets composition repaired; additional signed-in notes-view work left per owner instruction. Other modules stay outside this repair. [Evidence](docs/content/checks/dsa-ui-repair-output.json).
+
+**Fresh visual comparison correction:** 9.2–9.4 have implementation changes, but reference fidelity is still incomplete. Current local inspection confirms substantial gaps in LLD and Backend compositions and partial matches in Notes/DSA/SQL; 9.5 Roadmaps references remain unimplemented. Functional/overflow checks do not close visual acceptance. [Page-by-page findings](docs/content/checks/ui-reference-comparison.md).
+
 ### Current 9.4 delivery — implemented locally, 2 January 2027
 
 - [x] Deliver SQL → LLD → Backend against the [supplied specification](docs/refinement-plans/PREPSTACK_PHASE_9_4_EXECUTION_MASTER_PLAN_V1.md) and all 25 saved references, with original SVG artwork and scoped choreography.

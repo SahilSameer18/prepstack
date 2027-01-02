@@ -49,7 +49,7 @@ export default function Sheets() {
   const entries=state.sheets.reduce((n,sheet)=>n+(sheet.totalProblems||0),0);
   function row(sheet){
     const saved=progressReady?progress.sheets[sheet.slug]:null;
-    return <Link key={sheet.slug} to={`/dsa/${sheet.slug}`} className="ds-sheet-row"><div><h3>{sheet.name}</h3><p>{descriptions[sheet.slug]||sheet.description}</p></div><span>{state.status==='ready'&&Number.isFinite(sheet.totalProblems)?`${sheet.totalProblems} problems`:'Count unavailable'}</span>{owner&&<span className="ds-row-progress">{saved?`${saved.solved} of ${saved.total} solved`:progressReady?'No progress summary':progress.owner===owner&&progress.status==='error'?'Progress unavailable':'Loading progress…'}</span>}<span className="ds-row-open">Open sheet →</span></Link>;
+    return <Link key={sheet.slug} to={`/dsa/${sheet.slug}`} className="ds-sheet-row"><h3>{sheet.name}</h3><p className="ds-sheet-reason">{descriptions[sheet.slug]||sheet.description}</p><span>{state.status==='ready'&&Number.isFinite(sheet.totalProblems)?`${sheet.totalProblems} problems`:'Count unavailable'}</span>{owner&&<span className="ds-row-progress">{saved?`${saved.solved} of ${saved.total} solved`:progressReady?'No progress summary':progress.owner===owner&&progress.status==='error'?'Progress unavailable':'Loading progress…'}</span>}<span className="ds-row-open">Open sheet →</span></Link>;
   }
   const known=new Set(groups.flatMap(group=>group.slugs));
   return <main className="learning-surface ds-ledger mx-auto max-w-7xl"><header className="ds-directory-header"><p className="learning-eyebrow">DSA Sheets</p><h1>Choose your practice track.</h1><p>Build your foundations, prepare for interviews, or revise the essentials.</p></header>
@@ -59,7 +59,7 @@ export default function Sheets() {
       {groups.filter(group=>category==='all'||group.id===category).map(group=>{
         const sheets=group.slugs.flatMap(slug=>matches.filter(sheet=>sheet.slug===slug));
         if(!sheets.length)return null;
-        return <section key={group.id} className="ds-track"><div className="ds-track-intro"><p className="learning-eyebrow">{group.label}</p><h2>{group.title}</h2><p>{group.text}</p></div><div className="ds-track-sheets">{sheets.map(row)}</div></section>;
+        return <section key={group.id} className="ds-track"><div className="ds-track-intro"><p className="learning-eyebrow">{group.label}</p><h2>{group.title}</h2><svg className="ds-track-route" aria-hidden="true" viewBox="0 0 160 24"><path d="M10 12h140" /><circle cx="10" cy="12" r="5" /><circle cx="56" cy="12" r="5" /><circle cx="103" cy="12" r="5" /><circle cx="150" cy="12" r="5" /></svg><p>{group.text}</p></div><div className="ds-track-sheets"><div className="ds-sheet-columns" aria-hidden="true"><span>Sheet</span><span>Why this sheet</span><span>Size</span><span /></div>{sheets.map(row)}</div></section>;
       })}
       {category==='all'&&matches.filter(sheet=>!known.has(sheet.slug)).map(row)}
       {!matches.some(sheet=>category==='all'||groups.find(group=>group.id===category)?.slugs.includes(sheet.slug))&&<p role="status" className="ds-message">No sheets match. Try another search or choose All sheets.</p>}

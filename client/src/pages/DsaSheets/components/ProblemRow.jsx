@@ -60,8 +60,8 @@ const ProblemRow = ({
 
   return (
     <div id={anchorId} tabIndex={-1} className="sheet-problem border-b border-ink/[0.06] last:border-b-0">
-      <div className={`group flex flex-col justify-between gap-2 py-2 transition-colors md:flex-row md:items-center md:gap-4 ${isDrawerOpen ? 'bg-ink/[0.03]' : 'hover:bg-ink/[0.02]'}`}>
-        <div className="flex min-w-0 flex-1 items-center gap-3.5">
+      <div className={`ds-problem-main group flex flex-col justify-between gap-2 py-2 transition-colors md:flex-row md:items-center md:gap-4 ${isDrawerOpen ? 'bg-ink/[0.03]' : 'hover:bg-ink/[0.02]'}`}>
+        <div className="ds-problem-title flex min-w-0 flex-1 items-center gap-3.5">
           {/* Solved tick */}
           <button
             type="button"
@@ -100,9 +100,9 @@ const ProblemRow = ({
           </div>
         </div>
 
-        <div className="flex flex-shrink-0 flex-wrap items-center gap-x-3 gap-y-1 pl-10 md:grid md:grid-cols-[84px_repeat(4,44px)] md:gap-0 md:pl-0">
+        <div className="ds-problem-actions">
           {/* Difficulty */}
-          <span className={`w-16 text-sm font-semibold md:w-auto ${getDifficultyColor(problem.difficulty)}`}>{problem.difficulty || 'Medium'}</span>
+          <span data-level={problem.difficulty || 'Medium'} className={`ds-difficulty w-16 text-sm font-semibold md:w-auto ${getDifficultyColor(problem.difficulty)}`}>{problem.difficulty || 'Medium'}</span>
 
           {/* The visitor's own approach notes */}
           <button
@@ -114,9 +114,10 @@ const ProblemRow = ({
             title={hasNote ? 'View or edit approach & invariant notes' : 'Add approach notes'}
             className={`${ICON_BUTTON} ${hasNote ? 'text-brand' : ''}`}
           >
-            <FileText weight={hasNote ? 'fill' : 'regular'} aria-hidden="true" />
+            <FileText weight={hasNote ? 'fill' : 'regular'} aria-hidden="true" /><span className="ds-action-label">Notes</span>
           </button>
 
+          <div className="ds-learning-actions">
           {/* The author's own learning links, when the sheet has them */}
           {problem.video ? (
             <a href={problem.video} target="_blank" rel="noopener noreferrer" title="Watch the video lecture (takeUforward)" aria-label={`Watch the video lecture for ${problem.title}, on takeUforward`} className={ICON_BUTTON}>
@@ -129,6 +130,7 @@ const ProblemRow = ({
             </a>
           ) : <span aria-hidden="true" className="hidden md:block" />}
 
+          </div>
           {/* The problem itself, on its own site */}
           <a
             href={problem.link}
@@ -138,7 +140,7 @@ const ProblemRow = ({
             aria-label={`Open ${problem.title} on its own site`}
             className={`${ICON_BUTTON} text-brand hover:text-brand`}
           >
-            {getPlatformIcon(problem.link)}
+            <span className="ds-platform">{getPlatformIcon(problem.link)}</span><span className="ds-action-label">Open</span><ArrowSquareOut aria-hidden="true" />
           </a>
         </div>
       </div>

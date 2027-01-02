@@ -42,8 +42,9 @@ function MixedPracticeBody({ owner, signedIn }) {
   }
 
   return <section className="dt-mixed-launcher" aria-labelledby="mixed-practice-heading">
+    <div className="dt-mixed-art" aria-hidden="true"><svg viewBox="0 0 360 170" fill="none"><g stroke="currentColor" strokeWidth="1.5"><path d="M15 25h150v34H15zM45 25v34m30-34v34m30-34v34m30-34v34" /><circle cx="36" cy="125" r="17" /><circle cx="98" cy="125" r="17" /><circle cx="160" cy="125" r="17" /><path d="M53 125h28m-7-6 7 6-7 6m41-6h28m-7-6 7 6-7 6M270 37l-42 48m42-48 43 48m0 0-23 48m23-48 25 48" /><circle cx="270" cy="25" r="13" /><circle cx="220" cy="96" r="13" /><circle cx="315" cy="96" r="13" /><circle cx="282" cy="145" r="13" /><circle cx="342" cy="145" r="13" /></g></svg></div>
     <p className="dt-small-label">A short set, with different kinds of questions</p>
-    <h2 id="mixed-practice-heading">Practise choosing an approach</h2>
+    <h2 id="mixed-practice-heading">Mixed practice</h2>
     <p>Work on one question at a time. The set mixes different topics and prefers questions you have not checked here. You can skip or leave whenever you need.</p>
     {recap && <div className="dt-mixed-recap" role="region" aria-label="Mixed practice recap">
       <h3>Your set so far</h3>
@@ -56,7 +57,7 @@ function MixedPracticeBody({ owner, signedIn }) {
       <label><input type="radio" name="mixed-mode" value="own" checked={mode === 'own'} onChange={() => setMode('own')} />Choose my own approach</label>
       <label><input type="radio" name="mixed-mode" value="guided" checked={mode === 'guided'} onChange={() => setMode('guided')} />With guidance</label>
     </fieldset>
-    <div className="dt-mixed-size"><label htmlFor="mixed-set-length">Set length</label><select id="mixed-set-length" value={size} disabled={busy} onChange={event => setSize(Number(event.target.value))}><option value={3}>3 questions</option><option value={5}>5 questions</option><option value={8}>8 questions</option></select></div>
+    <div className="dt-mixed-size" role="group" aria-label="Set length">{[3,5,8].map(value => <button key={value} type="button" aria-pressed={size === value} disabled={busy} onClick={() => setSize(value)}>{value} questions</button>)}</div>
     <button type="button" disabled={busy} onClick={start} className="dt-primary amber-specular-button">{busy ? 'Preparing your set…' : 'Start mixed practice →'}</button>
     {error && <p role="alert">{error}</p>}
     <p className="dt-scene-note">No timer. Help stays recorded. One bounded set is kept per account in this tab; creating a new set replaces its local recap. Scratchpads are never saved.</p>

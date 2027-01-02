@@ -55,3 +55,80 @@
 @media(max-width:900px) { .ds-track { grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 1.5rem; } .ds-sheet-row { grid-template-columns: minmax(0,1fr) auto; } .ds-row-open { grid-column: 1/-1; } }
 @media(max-width:767px) { .ds-track { display: block; padding-block: 1.3rem; } .ds-track-intro { border: 0; padding: 0 0 .6rem; } .ds-track-intro > p:last-child { max-width: 55ch; } .ds-sheet-row { column-gap: .7rem; } .ds-sheet-row > div { grid-column: 1/-1; } .ds-row-open { grid-column: 2; } .ds-directory-tools { gap: .8rem; } .ds-directory-tools > label,.ds-directory-tools input { width: 100%; } .ds-note-fields { grid-template-columns: minmax(0,1fr); } .ds-notebook { padding: 1rem; } .ds-notebook-heading > div { margin-left: 0; } .ds-detail .sheet-filters { position: static; } }
 @media(prefers-reduced-motion:reduce) { .ds-ledger * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Compact practice ledger, matching the saved directory and sheet references. */
+.ds-directory-header { padding-bottom: 1.2rem; }
+.ds-directory-tools { margin-block: .4rem 1.5rem; gap: 1.5rem; }
+.ds-directory-tools input { width: min(27vw,25rem); }
+.ds-track { grid-template-columns: minmax(0,.68fr) minmax(0,2fr); gap: 2rem; padding-block: 1.4rem; }
+.ds-track-intro h2 { font-size: clamp(1.5rem,2.4vw,2rem); }
+.ds-track-route { width: 10rem; height: 1.5rem; margin-top: .65rem; stroke: var(--brand); fill: var(--canvas); stroke-width: 2; }
+.ds-track-route circle:nth-of-type(-n+2) { fill: var(--brand); }
+.ds-sheet-columns,.ds-sheet-row { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1.4fr) 7rem 7rem; gap: 1.2rem; }
+.ds-sheet-columns { padding: .25rem 0 .6rem; border-bottom: 1px solid var(--line); font-size: .73rem; letter-spacing: .1em; text-transform: uppercase; }
+.ds-sheet-row { min-height: 4.3rem; padding-block: .7rem; }
+.ds-sheet-row h3 { font-size: 1.12rem; }
+.ds-sheet-row .ds-sheet-reason { margin: 0; font-size: .92rem; line-height: 1.45; }
+.ds-row-progress { grid-row: 2; grid-column: 1/-1; }
+.ds-detail .ds-description { max-width: 85ch; }
+.ds-header-actions { margin-block: 1rem; }
+.ds-progress-strip { padding-block: .8rem; }
+.ds-progress-strip dl > div { align-items: baseline; }
+.ds-progress-strip dd { order: -1; font-size: 1.4rem; }
+.ds-progress-strip [data-level=Easy] dd { color: var(--ok); }
+.ds-progress-strip [data-level=Medium] dd { color: var(--yellow); }
+.ds-progress-strip [data-level=Hard] dd { color: var(--bad); }
+.ds-progress-empty { height: .45rem; margin-top: .65rem; border-radius: 1rem; background: var(--line); }
+.ds-detail .sheet-filters { border-bottom: 1px solid var(--line); margin-bottom: 0; padding-block: 1rem; }
+.ds-detail .sheet-filters button { border-radius: .45rem; }
+.ds-detail .ds-topic-toggle { padding: .85rem .7rem; grid-template-columns: 24px minmax(0,1fr) 150px 56px 24px; gap: .8rem; }
+.ds-topic-toggle[aria-expanded=true] { background: color-mix(in srgb,var(--brand) 12%,var(--canvas)); }
+.ds-problem-columns { display: grid; grid-template-columns: 56px minmax(0,1fr) 100px 100px 104px 120px; align-items: center; padding: .65rem .7rem; border-bottom: 1px solid var(--line); font-size: .85rem; font-weight: 650; }
+.ds-detail .ds-problem-main { display: grid; grid-template-columns: minmax(0,1fr) 424px; gap: 0; min-height: 48px; padding: 0 .7rem; border-radius: 0; }
+.ds-problem-title { gap: 1.2rem; }
+.ds-problem-title > button { margin: 0; width: 36px; flex-basis: 36px; }
+.ds-problem-title .font-code { display: none; }
+.ds-problem-title .font-medium { font-size: 1rem; }
+.ds-problem-actions { display: grid; grid-template-columns: 100px 100px 104px 120px; align-items: center; }
+.ds-problem-actions > :is(a,button) { justify-content: flex-start; min-height: 44px; border-radius: .25rem; font-size: .9rem; padding-inline: .5rem; }
+.ds-problem-actions svg { width: 1.2rem; height: 1.2rem; }
+.ds-difficulty { width: fit-content; padding: .2rem .6rem; border-radius: .3rem; background: var(--inset); }
+.ds-difficulty[data-level=Easy] { background: color-mix(in srgb,var(--ok) 12%,var(--canvas)); }
+.ds-difficulty[data-level=Medium] { background: color-mix(in srgb,var(--yellow) 13%,var(--canvas)); }
+.ds-difficulty[data-level=Hard] { background: color-mix(in srgb,var(--bad) 12%,var(--canvas)); }
+.ds-learning-actions { display: flex; align-items: center; }
+.ds-learning-actions > a { min-width: 44px; padding-inline: .5rem; }
+.ds-platform { display: none; }
+.ds-problems > details { margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .2rem .7rem; font-size: .85rem; }
+.ds-problems > details > summary { padding-block: .3rem; }
+.ds-notebook { margin: 0; padding: 1rem 1.3rem; }
+@media(max-width:1100px) {
+  .ds-track { grid-template-columns: minmax(0,.7fr) minmax(0,1.5fr); gap: 1.3rem; }
+  .ds-sheet-columns,.ds-sheet-row { grid-template-columns: minmax(0,1fr) 7rem 7rem; gap: .8rem; }
+  .ds-sheet-columns > span:nth-child(2) { display: none; }
+  .ds-sheet-row .ds-sheet-reason { grid-row: 2; grid-column: 1/-1; }
+  .ds-problem-columns { grid-template-columns: 48px minmax(0,1fr) 80px 90px 88px 90px; }
+  .ds-detail .ds-problem-main { grid-template-columns: minmax(0,1fr) 348px; }
+  .ds-problem-actions { grid-template-columns: 80px 90px 88px 90px; }
+}
+@media(max-width:767px) {
+  .ds-directory-tools input { width: 100%; }
+  .ds-track { display: block; }
+  .ds-track-intro { padding-bottom: 1rem; }
+  .ds-sheet-columns { display: none; }
+  .ds-sheet-row { grid-template-columns: minmax(0,1fr) auto; gap: .4rem .7rem; padding-block: 1rem; }
+  .ds-sheet-row > h3 { grid-column: 1; }
+  .ds-sheet-row .ds-sheet-reason { grid-column: 1/-1; grid-row: 2; }
+  .ds-sheet-row > span:not(.ds-row-open):not(.ds-row-progress) { grid-row: 3; grid-column: 1; }
+  .ds-sheet-row .ds-row-open { grid-row: 3; grid-column: 2; }
+  .ds-row-progress { grid-row: 4; }
+  .ds-detail .ds-topic-toggle { grid-template-columns: 24px minmax(0,1fr) auto; }
+  .ds-topic-toggle > span:nth-last-child(2) { grid-column: 2; }
+  .ds-problem-columns { display: none; }
+  .ds-detail .ds-problem-main { grid-template-columns: minmax(0,1fr); gap: .2rem; padding: .4rem .3rem; }
+  .ds-problem-title { gap: .5rem; }
+  .ds-problem-actions { padding-left: 44px; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 88px; gap: .2rem; }
+  .ds-learning-actions { grid-row: 2; grid-column: 1/-1; }
+  .ds-progress-strip dl { gap: 1rem; }
+  .ds-progress-strip dd { font-size: 1.15rem; }
+}

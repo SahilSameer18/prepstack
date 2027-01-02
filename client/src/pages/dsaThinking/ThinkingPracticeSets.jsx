@@ -14,7 +14,7 @@ export default function ThinkingPracticeSets() {
   const visible = expanded ? matches : matches.slice(0, 8);
   return (
     <article className="dt-practice-catalog [overflow-wrap:anywhere]">
-      <Link to="/dsa/thinking" className="mb-6 inline-flex min-h-11 items-center text-sm text-muted">← Browse guides</Link>
+      <Link to="/dsa/thinking" className="dt-practice-back inline-flex min-h-11 items-center text-sm text-muted">← Browse guides</Link>
       <p className="learning-eyebrow">DSA / Mixed practice</p>
       <h1 className="font-display text-3xl font-bold sm:text-4xl">Practice how you think.</h1>
       <p className="mt-4 text-base leading-relaxed text-fg-3">Choose a short mixed set. Give your own reasoning first. Compare answers, check assumptions and accept other valid approaches.</p>

@@ -68,7 +68,7 @@ test('a guest finishes a balanced mixed set with checks, a skip and a reloadable
   const privateCalls = [];
   page.on('request', request => { if (request.url().includes('/api/dsa-thinking')) privateCalls.push(request.url()); });
   await page.goto('/dsa/practice');
-  await page.getByLabel('Set length', { exact: true }).selectOption('3');
+  await page.getByRole('group', { name: 'Set length', exact: true }).getByRole('button', { name: '3 questions', exact: true }).click();
   await page.getByRole('button', { name: 'Start mixed practice', exact: false }).click();
   await expect(page.getByRole('region', { name: 'Current mixed practice set' })).toContainText('Question 1 of 3');
   await answerCurrent(page);

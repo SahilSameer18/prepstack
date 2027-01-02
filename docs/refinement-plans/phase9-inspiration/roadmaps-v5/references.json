@@ -1,0 +1,30 @@
+{
+  "scope": "9.5 Roadmaps UI references",
+  "status": "Owner-supplied references saved unchanged; implementation not started by this save.",
+  "notes": [
+    "Preserve canonical roadmap content, topic identities, links and existing progress. Reference counts, prerequisites and suggested ordering require reconciliation with actual data.",
+    "Preserve approved shared navbar, homepage hero, Geist/Geist Mono and current theme system; screenshot logos, serif fonts and navbar differences do not override these decisions.",
+    "Topic links navigate; separate disclosure buttons expand with one click. Readiness checks are manual self-checks, not automatic completion or evidence writes.",
+    "Reference compositions cover directory, map with optional branches and preview, and step reader. Responsive, dark-mode and reduced-motion behavior need explicit implementation when authorized."
+  ],
+  "files": [
+    {
+      "file": "01-step-reader.jpg",
+      "description": "Step reader: topic outline, learning groups, resources, practice and manual readiness checks",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-ef2799d7-65a7-499b-a3a2-42a1a163683b.jpg",
+      "sha256": "61253cb96758be8e4939a7ced9797de701e162ee9097f361f496ed5183e35b89"
+    },
+    {
+      "file": "02-roadmaps-directory.jpg",
+      "description": "Roadmaps directory: search, category filters and grouped learning paths",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-b391301e-544e-438c-9e37-7bc7e327c63f.jpg",
+      "sha256": "8ac3bc902a0cd76e0412a385e70323de0b980c02b3872a319268e3aeae00090f"
+    },
+    {
+      "file": "03-roadmap-map.jpg",
+      "description": "Roadmap map: suggested path, optional branches, selected topic preview and map controls",
+      "source": "C:\\Users\\SAHILS~1\\AppData\\Local\\Temp\\codex-clipboard-a3c56c6f-c55d-41d3-887e-ce4bbf3b1e67.jpg",
+      "sha256": "af41fd3d5a6e1f518c018c805a689790fd6905ed8e70a74a49d1c3d3988c276a"
+    }
+  ]
+}

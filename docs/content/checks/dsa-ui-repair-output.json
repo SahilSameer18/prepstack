@@ -1,0 +1,61 @@
+{
+  "scope": "DSA Thinking, practice and Sheets presentation only",
+  "status": "implemented locally; additional signed-in inline-notes reference work deferred by owner",
+  "preservation": {
+    "protectedFiles": 481,
+    "changed": [],
+    "serverAndAuthoredDataUnchanged": true,
+    "progressStorageServicesUnchanged": true,
+    "navbarHomepageAndOtherModulesUnchanged": true
+  },
+  "changes": [
+    "Compact three-part discovery demo and topic directory",
+    "Larger topic-specific approach illustrations and readable explorer rows",
+    "Worked example moved before supporting reading; baseline remains available with working deep links",
+    "Compact mixed-practice banner, original decorative diagrams and three/five/eight-question buttons",
+    "Grouped sheet comparison columns and compact detail rows with visible Notes/Open labels",
+    "Removed sheet grid/glow backdrop; retained all content, learning links, progress filters and note controls"
+  ],
+  "verification": {
+    "unitTests": {
+      "passed": 42,
+      "files": 4
+    },
+    "lint": "passed after JSX changes; later CSS spacing-only change covered by final build",
+    "productionBuild": "passed on final source (15.03s); existing large-chunk advisory",
+    "prerender": 517,
+    "indexable": 248,
+    "seoWarnings": 0,
+    "browser": {
+      "initialThemeViewportChecks": 28,
+      "targetedFollowup": 16,
+      "extraStartHistoryGraphAndGuide": 8,
+      "interactions": [
+        "window next/reset",
+        "single-click sidebar",
+        "baseline hash opens disclosure",
+        "trace next/reset",
+        "three-question mixed launch",
+        "guest solve and notes gate",
+        "reduced-motion state"
+      ]
+    },
+    "artifacts": [
+      ".tmp/dsa-ui-repair/results.json",
+      ".tmp/dsa-ui-repair/final/results.json",
+      ".tmp/dsa-ui-repair/final/extra-results.json"
+    ],
+    "serverTests": "not rerun: server/progress runtime unchanged; owner requested relevant checks only"
+  },
+  "limits": [
+    "Representative Chrome viewport/theme checks, not every guide or physical-device certification",
+    "Signed-in inline notes editor visual comparison was explicitly left by owner; its save/retry implementation was not changed",
+    "Geist, approved navbar, original content and current data take precedence over conflicting screenshot fonts/counts",
+    "Other modules retain their existing visual gaps and were not repaired in this task"
+  ],
+  "dependenciesAdded": 0,
+  "paidCalls": 0,
+  "embeddings": 0,
+  "productionWrites": 0,
+  "commits": 0
+}

@@ -4,7 +4,7 @@ import ThinkingSidebar from './ThinkingSidebar';
 import ReadingText from '../../components/learning/ReadingText';
 import { useEffect, useState } from 'react';
 import AskPrepStack from '../../components/notes/AskPrepStack';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import Quiz from '../../components/notes/Quiz';
 import { catalog, guidePath, practicePath, topicsForPattern, areasForGuide, topicPath } from './thinkingCatalog';
 import { useThinkingContent } from './useThinkingContent';
@@ -38,9 +38,18 @@ function Connections({ pattern }) {
 }
 
 function GuideBody({ guide, pattern }) {
+  const { hash } = useLocation();
   const { user, loading } = useAuth();
   const owner = user?._id || user?.id || 'guest';
   const [knowledgeOpen, setKnowledgeOpen] = useState(false);
+  useEffect(() => {
+    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    for (let node = target; node; node = node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
+  }, [hash, guide.id]);
   // The title and explanations already reveal an approach. A linked practice
   // attempt must not call this same-visit exposure independent work.
   useEffect(() => {
@@ -55,6 +64,33 @@ function GuideBody({ guide, pattern }) {
         <ReadingText text={guide.goal} className="learning-intro mt-4" />
         {guide.scope && <ReadingText text={guide.scope} className="mt-4 border-l-2 border-brand pl-3 text-sm leading-relaxed text-muted" />}
       </header>
+      <section data-testid="worked-example" aria-labelledby="worked-example-heading" className="dt-guide-example">
+        <h2 id="worked-example-heading" className="mb-5 font-display text-2xl font-bold text-fg">Worked example</h2>
+        <div className="min-w-0 space-y-6 pb-5">
+          <h3 className="text-lg font-semibold">{guide.example.title}</h3>
+          <ReadingText text={guide.example.prompt} className="text-base leading-relaxed text-fg-3" />
+          <details id="guide-baseline"><summary>Try the simple way</summary><ReadingText text={guide.baseline} className="text-sm leading-relaxed text-fg-3" /></details>
+          <h3 className="dt-topic-heading">Follow the decisions</h3>
+          <TracePlayer values={guide.example.values} trace={guide.example.trace} />
+          {guide.patternId === 'graph-traversal' && <ComponentWalkthrough />}
+          <section aria-labelledby="partial-check-heading">
+            <h3 id="partial-check-heading" className="mb-4 text-lg font-semibold">Supply the missing decision</h3>
+            <p className="mb-4 text-sm leading-relaxed text-muted">This is a separate check. Use the input stated in the question below, rather than the current walkthrough step.</p>
+            <Quiz quiz={[guide.partial]} showSummary={false} />
+          </section>
+          <details>
+            <summary className="cursor-pointer py-4 font-semibold text-brand">Compare with Java</summary>
+            <ThinkingCode text={guide.example.code} />
+            <ReadingText text={guide.example.codeNote} className="mt-3 text-sm leading-relaxed text-muted" />
+          </details>
+        </div>
+      </section>
+      <section id="guide-approach" className="learning-guide-section dt-guide-approach">
+        <h2 className="font-display text-xl font-bold">{guide.reasoning[0].title}</h2>
+        <ReadingText text={guide.reasoning[0].text} className="mt-2 text-base leading-relaxed text-fg-3" />
+        <p className="mt-3 text-sm leading-relaxed text-muted"><strong>Costs and limits:</strong> {guide.subpatterns[0].costs}</p>
+      </section>
+      <div className="dt-guide-preparation">
       <details className="learning-outline">
         <summary>In this guide</summary>
         <nav aria-label="In this guide">
@@ -82,32 +118,7 @@ function GuideBody({ guide, pattern }) {
           <ThinkingCode text={[guide.supportCode].flat().join('\n\n')} />
         </details>
       )}
-      <section id="guide-approach" className="learning-guide-section">
-        <h2 className="font-display text-xl font-bold">{guide.reasoning[0].title}</h2>
-        <ReadingText text={guide.reasoning[0].text} className="mt-2 text-base leading-relaxed text-fg-3" />
-        <p className="mt-3 text-sm leading-relaxed text-muted"><strong>Costs and limits:</strong> {guide.subpatterns[0].costs}</p>
-      </section>
-      <section data-testid="worked-example" aria-labelledby="worked-example-heading" className="mt-8 border-y border-ink/15 py-5">
-        <h2 id="worked-example-heading" className="mb-5 font-display text-2xl font-bold text-fg">Worked example</h2>
-        <div className="min-w-0 space-y-6 pb-5">
-          <h3 className="text-lg font-semibold">{guide.example.title}</h3>
-          <ReadingText text={guide.example.prompt} className="text-base leading-relaxed text-fg-3" />
-          <section id="guide-baseline"><h3 className="dt-topic-heading">Try the simple way</h3><ReadingText text={guide.baseline} className="text-sm leading-relaxed text-fg-3" /></section>
-          <h3 className="dt-topic-heading">Follow the decisions</h3>
-          <TracePlayer values={guide.example.values} trace={guide.example.trace} />
-          {guide.patternId === 'graph-traversal' && <ComponentWalkthrough />}
-          <section aria-labelledby="partial-check-heading">
-            <h3 id="partial-check-heading" className="mb-4 text-lg font-semibold">Supply the missing decision</h3>
-            <p className="mb-4 text-sm leading-relaxed text-muted">This is a separate check. Use the input stated in the question below, rather than the current walkthrough step.</p>
-            <Quiz quiz={[guide.partial]} showSummary={false} />
-          </section>
-          <details>
-            <summary className="cursor-pointer py-4 font-semibold text-brand">Compare with Java</summary>
-            <ThinkingCode text={guide.example.code} />
-            <ReadingText text={guide.example.codeNote} className="mt-3 text-sm leading-relaxed text-muted" />
-          </details>
-        </div>
-      </section>
+      </div>
       <div className="space-y-7">
         {guide.reasoning.slice(1).map((section) => (
           <section key={section.title} id={`guide-reasoning-${guide.reasoning.indexOf(section)}`} className="learning-guide-section">

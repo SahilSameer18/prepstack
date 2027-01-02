@@ -1,3 +1,7 @@
+## DSA-only UI repair — local delivery
+
+DSA-only visual repair is implemented locally: compact discovery/explorer/practice layouts, larger approach diagrams, worked-example-first guides, grouped sheet comparisons and compact labelled problem rows. All 481 protected server/data/progress files are byte-identical; shared navbar/homepage and other modules are unchanged. 42 focused tests, lint, final production build/prerender/SEO and representative light/dark desktop/phone checks passed. Additional signed-in inline-notes reference work was left at the owner’s instruction; existing save/retry behavior remains. No commit, deployment or embeddings. [Evidence](docs/content/checks/dsa-ui-repair-output.json).
+
 ## SQL, LLD and Backend refinement — implemented locally, 2 January 2027
 
 SQL, LLD and Backend now have their module-specific reference-inspired layouts, original SVG scenes, working trace/disclosure/navigation motion, separate topic links and expand controls, and responsive readers. Fixed the reported Backend stacked headings with full-width compact sections. All 539 protected content/download/server files are byte-identical; content depth, progress, planner/Today, shared navbar and homepage hero are preserved. No new dependency, embedding, production write, commit or deployment.
